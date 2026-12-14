@@ -1,0 +1,107 @@
+{
+  "source": "R3037789L102:ef39e381cec80f2df2a1ce3d2b74a71477671aa6602f456ccd3f1947592f4a27",
+  "quote": "ישלם בעדו המעסיק תמורת חופשה 4% לפחות משכר העבודה",
+  "effect": "A wage worker (as defined in §1) who worked at least one but fewer than 75 consecutive days for one employer or at one workplace, within one or two consecutive work years and without a written contract for a continuous period over 74 days, is covered by the employer's duty to pay holiday compensation of at least 4% of wages. This rule supports only the duty's existence, not its amount or recipient.",
+  "limits": "Does not model the 4% amount, the wage base, or payment to a holiday fund or by another regulated route (§15(b)-(e)). Assumes the Act applies and that 'consecutive' days are counted as in §4(b), where listed breaks (reserve duty, rest days, holidays, strikes, illness and others) do not interrupt the count. Does not decide who is a wage worker under §1 or how to treat a casual worker under §35(a)(3), and models only the §35(a)(1) exclusion as an input. A failed test leaves other grounds open, such as ordinary leave under §3 for workers who passed 74 days. Assumes the written-contract condition refers to a written contract for a continuous period over 74 days. Workers in a group (§34) are not modeled.",
+  "facts": {
+    "isWageWorker": "Bool",
+    "excludedBySection35": "Bool",
+    "consecutiveDays": "Nat",
+    "workYearsSpanned": "Nat",
+    "writtenContractOver74Days": "Bool"
+  },
+  "when": "isWageWorker and not excludedBySection35 and consecutiveDays >= 1 and consecutiveDays < 75 and workYearsSpanned >= 1 and workYearsSpanned <= 2 and not writtenContractOver74Days",
+  "requires": "consecutiveDays <= 74",
+  "examples": [
+    {
+      "input": {
+        "isWageWorker": true,
+        "excludedBySection35": false,
+        "consecutiveDays": 30,
+        "workYearsSpanned": 1,
+        "writtenContractOver74Days": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWageWorker": true,
+        "excludedBySection35": false,
+        "consecutiveDays": 74,
+        "workYearsSpanned": 2,
+        "writtenContractOver74Days": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWageWorker": true,
+        "excludedBySection35": false,
+        "consecutiveDays": 1,
+        "workYearsSpanned": 1,
+        "writtenContractOver74Days": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWageWorker": true,
+        "excludedBySection35": false,
+        "consecutiveDays": 75,
+        "workYearsSpanned": 1,
+        "writtenContractOver74Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWageWorker": true,
+        "excludedBySection35": false,
+        "consecutiveDays": 0,
+        "workYearsSpanned": 1,
+        "writtenContractOver74Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWageWorker": true,
+        "excludedBySection35": false,
+        "consecutiveDays": 30,
+        "workYearsSpanned": 1,
+        "writtenContractOver74Days": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWageWorker": false,
+        "excludedBySection35": false,
+        "consecutiveDays": 30,
+        "workYearsSpanned": 1,
+        "writtenContractOver74Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWageWorker": true,
+        "excludedBySection35": true,
+        "consecutiveDays": 30,
+        "workYearsSpanned": 1,
+        "writtenContractOver74Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWageWorker": true,
+        "excludedBySection35": false,
+        "consecutiveDays": 30,
+        "workYearsSpanned": 3,
+        "writtenContractOver74Days": false
+      },
+      "supports": false
+    }
+  ]
+}
