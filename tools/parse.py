@@ -51,7 +51,9 @@ def parse_section_head(rest):
     return "", m.group(1).strip()
 
 
-def parse_page(pageid, title, text):
+def parse_page(pageid, title, text, *, observe_revision=None):
+    """Preserve raw section spans only for the opt-in, revision-bound audit."""
+    original = text
     # The CSV source_line must refer to the original Wikisource revision.
     text = COMMENT.sub(lambda m: "\n" * m[0].count("\n"), text)
     name_m = NAME.search(text)
@@ -143,6 +145,9 @@ def parse_page(pageid, title, text):
                 "line": lineno,
             })
             prev_end = m.end()
+    if observe_revision is not None:
+        from section_versions import observe
+        inst["occurrences"] = observe(inst, original, observe_revision)
     return inst
 
 
