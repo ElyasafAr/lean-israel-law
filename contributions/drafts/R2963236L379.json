@@ -1,0 +1,287 @@
+{
+  "source": "R2963236L379:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "המעסיק נער ביודעו שהוא מועסק גם על ידי מעסיק אחר, רואים את מי שהעבידו אותו יום או אותו שבוע שעות העודפות על שמונה ליום או על ארבעים לשבוע כמעסיקו של הנער בכל השעות, אלא אם לא ידע, ולא יכול היה לדעת, את מספר השעות שבהן כבר הועסק הנער על ידי מעסיק אחר.",
+  "effect": "An employer who knowingly employs a minor who also works for another employer, and whose hours come after the other employer's hours and push the minor past 8 hours that day or 40 hours that week, is deemed the minor's employer for all the hours, unless he neither knew nor could have known the hours already worked elsewhere. Where the 9 hour day of §20(א1) may apply, the daily branch needs more than 9 hours.",
+  "limits": "Models only whether this employer is deemed the minor's employer. Related rules are not modeled: the 8 and 40 hour limits of §20(א), the offense in §33א(2) and pay under §40א. 'requires' states the two necessary conditions in the text: the exception does not apply and the combined hours pass 8 a day or 40 a week. 'בכל השעות' is unresolved: it may mean all the hours of that day or week, including the other employer's, or only all of this employer's own hours; the model takes no side. ORDER: reads 'את מי שהעבידו ... שעות העודפות' chronologically, so this employer is deemed only if its hours reach past the 8th hour of the day or the 40th of the week; the exception's 'already employed' points the same way. The two otherEarlier facts are therefore the minutes the minor worked for all other employers combined before the end of this employer's last working period that day or week, not plain totals. Example 16 shows that an employer whose 3 hours came first, before 6 hours elsewhere, is not deemed. Example 19 treats one minute after 9 hours elsewhere as an excess minute. Which employer is deemed when several others are involved, and what must be known about each, is not modeled. The rule needs minutes with both employers in the same period. That is the model's narrowing, not an exclusion in the text. Examples 10 and 17 (the employer's own hours alone pass the limit) expect false only because this case is left to §20; the Hebrew may also reach it, since the employer knows of the other job and employs the minor over the limit. The deeming adds nothing for the employer's own hours, so the case matters only if 'בכל השעות' reaches the other employer's hours. The mirror case, the other employer's hours alone, is also false (Examples 11 and 18). THRESHOLDS: 480 and 2400 minutes are §34's fixed 8 and 40 hours. Whether §20(א1), which lets a צעיר work up to 9 hours a day at some workplaces, changes the daily threshold is unresolved. nineHourDayAllowed marks that case. When true, the daily branch needs more than 540 minutes, which passes under either reading; from 481 to 540 minutes the model leaves the question open (Examples 13 and 14). When false, Example 12 follows the literal 8 hours. The weekly branch is not affected. §20(ב) (7 hours before a rest day) would only lower the threshold; it is not modeled, so it affects completeness, not soundness. Assumes the hours counted in §34 are 'שעות עבודה' as defined in §20(ג), which §34 does not say; the same applies to the other employer's hours. Day minutes are assumed to be part of the same week's minutes; the inputs are not checked for that. The text does not define the day or the week. What counts as employment by the other employer (§1(ב) is broad) and the minute counts are external judgments. KNOWLEDGE: the opening clause needs actual knowledge that the minor works for another employer (Example 8); constructive knowledge of that is not modeled, nor is the moment when the knowledge is required (hiring or when the excess hours were worked). The exception needs both not knowing and not being able to know the number of hours; either one keeps the deeming. knewHours true with couldHaveKnownHours false is not a coherent pattern and appears only in Example 15, to show that actual knowledge alone keeps the deeming. The text does not say who bears the burden of proof. Age under 18 is 'נער' (§1(א)). Assumes the pinned text, as amended in תשע\"ד and תשע\"ו, applies to the dates in question. A failed test leaves other rules open.",
+  "facts": {
+    "ageYears": "Nat",
+    "knewOtherEmployer": "Bool",
+    "otherEarlierDayMinutes": "Nat",
+    "thisDayMinutes": "Nat",
+    "otherEarlierWeekMinutes": "Nat",
+    "thisWeekMinutes": "Nat",
+    "knewHours": "Bool",
+    "couldHaveKnownHours": "Bool",
+    "nineHourDayAllowed": "Bool"
+  },
+  "when": "ageYears < 18 and knewOtherEmployer and (knewHours or couldHaveKnownHours) and ((otherEarlierDayMinutes > 0 and thisDayMinutes > 0 and otherEarlierDayMinutes + thisDayMinutes > 480 and (not nineHourDayAllowed or otherEarlierDayMinutes + thisDayMinutes > 540)) or (otherEarlierWeekMinutes > 0 and thisWeekMinutes > 0 and otherEarlierWeekMinutes + thisWeekMinutes > 2400))",
+  "requires": "(knewHours or couldHaveKnownHours) and (otherEarlierDayMinutes + thisDayMinutes > 480 or otherEarlierWeekMinutes + thisWeekMinutes > 2400)",
+  "examples": [
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 300,
+        "thisDayMinutes": 240,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 240,
+        "thisDayMinutes": 240,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 240,
+        "thisDayMinutes": 241,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 120,
+        "thisDayMinutes": 120,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 1200,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 120,
+        "thisDayMinutes": 120,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 1201,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 300,
+        "thisDayMinutes": 240,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": false,
+        "couldHaveKnownHours": false,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 300,
+        "thisDayMinutes": 240,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": false,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": false,
+        "otherEarlierDayMinutes": 300,
+        "thisDayMinutes": 240,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": false,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 18,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 300,
+        "thisDayMinutes": 240,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 0,
+        "thisDayMinutes": 540,
+        "otherEarlierWeekMinutes": 0,
+        "thisWeekMinutes": 540,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 540,
+        "thisDayMinutes": 0,
+        "otherEarlierWeekMinutes": 900,
+        "thisWeekMinutes": 300,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 270,
+        "thisDayMinutes": 240,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 300,
+        "thisDayMinutes": 240,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 300,
+        "thisDayMinutes": 241,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 300,
+        "thisDayMinutes": 240,
+        "otherEarlierWeekMinutes": 1200,
+        "thisWeekMinutes": 600,
+        "knewHours": true,
+        "couldHaveKnownHours": false,
+        "nineHourDayAllowed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 0,
+        "thisDayMinutes": 180,
+        "otherEarlierWeekMinutes": 0,
+        "thisWeekMinutes": 180,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 0,
+        "thisDayMinutes": 480,
+        "otherEarlierWeekMinutes": 0,
+        "thisWeekMinutes": 2500,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 0,
+        "thisDayMinutes": 0,
+        "otherEarlierWeekMinutes": 2500,
+        "thisWeekMinutes": 0,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "knewOtherEmployer": true,
+        "otherEarlierDayMinutes": 540,
+        "thisDayMinutes": 1,
+        "otherEarlierWeekMinutes": 540,
+        "thisWeekMinutes": 1,
+        "knewHours": true,
+        "couldHaveKnownHours": true,
+        "nineHourDayAllowed": false
+      },
+      "supports": true
+    }
+  ]
+}
