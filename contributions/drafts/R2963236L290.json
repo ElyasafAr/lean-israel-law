@@ -1,0 +1,202 @@
+{
+  "source": "R2963236L290:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "אדם הנמצא במקום שאליו בא מפקח עבודה בתוקף סמכויותיו לפי סעיף קטן (א), וכן נער שיש למפקח עבודה יסוד להניח שהוא עובד או רוכל - רשאי מפקח עבודה לחקור אותו אדם, אותו נער ואת הוריו, בכל ענין הנוגע לחוק זה, אך לא יידרש איש ליתן תשובה או עדות העלולות להפלילו.",
+  "effect": "A Labour Inspector may question this person about a matter relating to the Youth Labour Law, under the first sentence of section 29(b), if the person was found at a place the inspector came to under section 29(a), or is a youth (under 18) whom the inspector has a basis to assume works or peddles, or is that youth's parent.",
+  "limits": "Models only who a labour inspector may question under the first sentence of section 29(b) and about what: a matter relating to this law, and either a person found at a place the inspector came to under 29(a), or the youth the inspector has a basis to assume works or peddles, or that youth's parents. NOT MODELED, the proviso: no one shall be required to give an answer or testimony liable to incriminate him (אך לא יידרש איש ליתן תשובה או עדות העלולות להפלילו). It bars requiring such an answer from the person asked, and does not remove the power to question, so it limits what may be required, not who may be questioned. A true result is therefore no authority to require a self-incriminating answer. On its wording the proviso protects the person answering; an answer that incriminates only a third party is not addressed. Also not modeled: the inspector's own powers under 29(a) (borrowed from section 2 of the Labour Inspection Organization Law, 1954, which is outside the staged source), recording answers in a protocol (second sentence), the evidentiary status of the protocol (29(c)), any sanction for obstructing an inspector (section 33ח), whether a non-incriminating answer can be compelled, and sections 1(b) (deemed employment; 'work' includes peddling) and 39(b) (a youth found where work is done or machines run is treated as working there unless the contrary is proved). Section 29(b) says 'works' (עובד), not 'employed'; whether 1(b) widens it is not decided, and 1(b) and 39(b) may bear on the inspector's basis, which is taken as given. External judgments taken as given: that the questioner is a labour inspector as defined in section 1; that the inspector came to the place under 29(a); that the inspector has a basis (יסוד) to assume the youth works or peddles; that the matter relates to this law; and that the person counts as the youth or as the youth's parent. 'basisYouthWorksOrPeddles', 'personIsTheYouth', 'personIsParentOfTheYouth' and 'youthAge' must all refer to the same youth; the facts cannot enforce this. 'youthAge' is the age of that youth, also when the person questioned is the parent; it is read only by the youth limb, and for a person found at the place any value is allowed (examples use 30). 'Youth' (נער) is read as under 18 (section 1: a child under 16 or a young person of 16 to 17). Section 16(a) treats some workers under 21 as youths, but its text reaches only 'this chapter' (Chapter 3) and Chapter 6, and section 33ב repeats those two chapters; section 29 is in Chapter 7, so it is not applied here. 'Parents' follows section 1 and includes a guardian and anyone in whose possession, supervision or care the youth is; that may reach an employer who supervises the youth, which the fact leaves to the reader's judgment. Committed reading, not left open: the youth limb (the youth and his parents) is independent of any visited place, since the clause lists the youth after 'וכן' in parallel with the person found at the place, and section 1(a) defines peddling (רוכלות) as sale or service in the public domain, in a public place or from house to house. Under the competing reading that ties the youth limb to a visited place, examples 6 and 7 (the 17-year-old and the parent of a 15-year-old, questioned away from any visited place) would flip to false and no other example changes. A false result only means this passage alone does not establish the effect; other powers may still apply.",
+  "facts": {
+    "isLabourInspector": "Bool",
+    "cameUnderSection29a": "Bool",
+    "personFoundAtPlace": "Bool",
+    "basisYouthWorksOrPeddles": "Bool",
+    "personIsTheYouth": "Bool",
+    "personIsParentOfTheYouth": "Bool",
+    "youthAge": "Nat",
+    "matterRelatesToLaw": "Bool"
+  },
+  "when": "isLabourInspector and matterRelatesToLaw and ((cameUnderSection29a and personFoundAtPlace) or (basisYouthWorksOrPeddles and youthAge < 18 and (personIsTheYouth or personIsParentOfTheYouth)))",
+  "requires": "cameUnderSection29a or basisYouthWorksOrPeddles",
+  "examples": [
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": true,
+        "personFoundAtPlace": true,
+        "basisYouthWorksOrPeddles": false,
+        "personIsTheYouth": false,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 30,
+        "matterRelatesToLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": true,
+        "personFoundAtPlace": true,
+        "basisYouthWorksOrPeddles": false,
+        "personIsTheYouth": false,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 30,
+        "matterRelatesToLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLabourInspector": false,
+        "cameUnderSection29a": true,
+        "personFoundAtPlace": true,
+        "basisYouthWorksOrPeddles": false,
+        "personIsTheYouth": false,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 30,
+        "matterRelatesToLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": false,
+        "personFoundAtPlace": true,
+        "basisYouthWorksOrPeddles": false,
+        "personIsTheYouth": false,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 30,
+        "matterRelatesToLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": true,
+        "personFoundAtPlace": false,
+        "basisYouthWorksOrPeddles": false,
+        "personIsTheYouth": false,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 30,
+        "matterRelatesToLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": false,
+        "personFoundAtPlace": false,
+        "basisYouthWorksOrPeddles": true,
+        "personIsTheYouth": true,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 17,
+        "matterRelatesToLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": false,
+        "personFoundAtPlace": false,
+        "basisYouthWorksOrPeddles": true,
+        "personIsTheYouth": false,
+        "personIsParentOfTheYouth": true,
+        "youthAge": 15,
+        "matterRelatesToLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": false,
+        "personFoundAtPlace": false,
+        "basisYouthWorksOrPeddles": true,
+        "personIsTheYouth": true,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 18,
+        "matterRelatesToLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": false,
+        "personFoundAtPlace": false,
+        "basisYouthWorksOrPeddles": true,
+        "personIsTheYouth": false,
+        "personIsParentOfTheYouth": true,
+        "youthAge": 18,
+        "matterRelatesToLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": true,
+        "personFoundAtPlace": true,
+        "basisYouthWorksOrPeddles": true,
+        "personIsTheYouth": true,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 18,
+        "matterRelatesToLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": false,
+        "personFoundAtPlace": false,
+        "basisYouthWorksOrPeddles": false,
+        "personIsTheYouth": true,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 16,
+        "matterRelatesToLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": false,
+        "personFoundAtPlace": false,
+        "basisYouthWorksOrPeddles": true,
+        "personIsTheYouth": false,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 16,
+        "matterRelatesToLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLabourInspector": false,
+        "cameUnderSection29a": false,
+        "personFoundAtPlace": false,
+        "basisYouthWorksOrPeddles": true,
+        "personIsTheYouth": true,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 16,
+        "matterRelatesToLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLabourInspector": true,
+        "cameUnderSection29a": false,
+        "personFoundAtPlace": false,
+        "basisYouthWorksOrPeddles": true,
+        "personIsTheYouth": true,
+        "personIsParentOfTheYouth": false,
+        "youthAge": 16,
+        "matterRelatesToLaw": false
+      },
+      "supports": false
+    }
+  ]
+}
