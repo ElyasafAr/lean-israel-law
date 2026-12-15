@@ -1,0 +1,150 @@
+{
+  "source": "R3008074L136:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "לא יהיה עובד זכאי לפיצויים או יהיה זכאי לפיצויים חלקיים בלבד, הכל לפי הענין, אם פוטר בנסיבות, שעל פי הסכם קיבוצי החל על המעסיק והעובד - ובאין הסכם כזה, על פי ההסכם הקיבוצי החל על המספר הגדול ביותר של העובדים באותו ענף - מצדיקות פיטורים ללא פיצויים או בפיצויים חלקיים בלבד.",
+  "effect": "A dismissed worker has no severance if the governing collective agreement says the circumstances justify none, or only partial severance if they justify only that; modeled together as: no full statutory severance entitlement under this law. The governing agreement is the one applying to this employer and worker; only if there is none, the one applying to the largest number of workers in the sector. Not for police or prison service staff, where section 30(b)(4) replaces the agreement with the service rules.",
+  "limits": "Facts are external judgments supplied by the caller. dismissedByEmployer means an actual dismissal by the employer. directAgreement means a collective agreement applies to this employer and this worker; directJustifies means that agreement says the circumstances of the dismissal justify no severance or only partial severance. sectorAgreement and sectorJustifies are the same for the agreement applying to the largest number of workers in the sector. A justifies fact is meaningful only when its agreement fact is true; incoherent combinations are not modeled. Reading of 'ובאין הסכם כזה': the sector agreement is a fallback only if no agreement applies to this employer and worker, so an applicable direct agreement that does not justify the reduction, or is silent on it, blocks the fallback (example 4). A competing reading, 'such an agreement' as an agreement that addresses the matter, is not modeled. Section 19 words its fallback differently ('ובאין הסכם קיבוצי לאותו ענין'), which favors the draft's reading but does not settle it. Human review is needed. 'None or partial, as the case may be' (הכל לפי הענין) is deliberately collapsed into no full entitlement, and no amount of partial severance is modeled. Police and prison service: section 30(b)(4) replaces the collective agreement of section 16 with the service rules, so policeOrPrisonService excludes the case and the service-rules route is not modeled. Resignations or events the law treats as dismissal (sections 4, 5, 6, 7, 7א, 8, 9(א), 11) are modeled as dismissedByEmployer = false. Several are phrased 'for purposes of this law' and may well reach section 16, so a false result there is a limit, not a negative finding; whether they count is unresolved. Not modeled: section 17 (labour court where the sector has no agreement); section 18 (ministerial certificate as conclusive evidence of which agreement applies); section 19 (a separate rule on dismissal for reduced work with a priority-return right, with its own fallback to a special agreement and a bar on permanent waiver, so the two sections may both point to an agreement); sections 14, 15, 28 and 29 (other routes that replace or alter severance); section 31(a) (rights under other law, agreement or contract are preserved), so the rule concerns only severance under this law. Eligibility (section 1), calculation (sections 12 to 13) and whether the text is current are not checked. No numeric threshold exists in this section, so the boundary tested is the switch from the direct agreement to the sector fallback. A false result means this rule alone does not establish the effect.",
+  "facts": {
+    "dismissedByEmployer": "Bool",
+    "policeOrPrisonService": "Bool",
+    "directAgreement": "Bool",
+    "directJustifies": "Bool",
+    "sectorAgreement": "Bool",
+    "sectorJustifies": "Bool"
+  },
+  "when": "dismissedByEmployer and not policeOrPrisonService and ((directAgreement and directJustifies) or (not directAgreement and sectorAgreement and sectorJustifies))",
+  "requires": "directAgreement or sectorAgreement",
+  "examples": [
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": false,
+        "directAgreement": true,
+        "directJustifies": true,
+        "sectorAgreement": false,
+        "sectorJustifies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": false,
+        "directAgreement": false,
+        "directJustifies": false,
+        "sectorAgreement": true,
+        "sectorJustifies": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": false,
+        "directAgreement": true,
+        "directJustifies": false,
+        "sectorAgreement": false,
+        "sectorJustifies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": false,
+        "directAgreement": true,
+        "directJustifies": false,
+        "sectorAgreement": true,
+        "sectorJustifies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": false,
+        "directAgreement": true,
+        "directJustifies": true,
+        "sectorAgreement": true,
+        "sectorJustifies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": false,
+        "directAgreement": true,
+        "directJustifies": true,
+        "sectorAgreement": true,
+        "sectorJustifies": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": false,
+        "directAgreement": false,
+        "directJustifies": false,
+        "sectorAgreement": true,
+        "sectorJustifies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": false,
+        "directAgreement": false,
+        "directJustifies": false,
+        "sectorAgreement": false,
+        "sectorJustifies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": false,
+        "policeOrPrisonService": false,
+        "directAgreement": true,
+        "directJustifies": true,
+        "sectorAgreement": false,
+        "sectorJustifies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": false,
+        "policeOrPrisonService": false,
+        "directAgreement": false,
+        "directJustifies": false,
+        "sectorAgreement": true,
+        "sectorJustifies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": true,
+        "directAgreement": true,
+        "directJustifies": true,
+        "sectorAgreement": false,
+        "sectorJustifies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "policeOrPrisonService": true,
+        "directAgreement": false,
+        "directJustifies": false,
+        "sectorAgreement": true,
+        "sectorJustifies": true
+      },
+      "supports": false
+    }
+  ]
+}
