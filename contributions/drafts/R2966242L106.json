@@ -1,0 +1,133 @@
+{
+  "source": "R2966242L106:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "בעד השבוע הראשון שלאחר המועד לתשלום שכר העבודה - החלק העשרים מהשכר המולן, ובעד כל שבוע או חלק משבוע שלאחריו - החלק העשירי מהשכר המולן",
+  "effect": "Under the weekly method of section 17(a)(1), a wage left unpaid past the determining day yields a delay-compensation figure of at least three twentieths (15%) of the late wage: one twentieth for the first week after the due date plus one tenth for the second week or part of it. This is the statutory formula amount before any reduction or cancellation by the court (section 18), any limitation bar (section 17א) or any adjustment under section 26ג(א). It is not a finding that this sum is finally owed.",
+  "limits": "Models only a floor drawn from section 17(a)(1), read with the section 1 definitions of late wage (שכר מולן) and determining day (היום הקובע). Section 17(a) gives the higher of paragraph (1) and paragraph (2); paragraph (2) is the indexation differences plus 20% per month of the combined late wage and indexation differences, pro rata for part of a month. Paragraph (2) and any rate above 15% are not modeled, so the true figure can be higher. Reading used for the weeks: they run from the payment due date, not from the determining day. The quote says 'שלאחר המועד לתשלום שכר העבודה' (after the date for payment of the wage), while section 1 uses a different term, 'היום הקובע', for the ninth (or twenty-first) day, and paragraph (2) likewise counts from 'המועד לתשלום'. The competing reading (weeks counted from the determining day, giving only 5% at day 10) is therefore textually weak rather than evenly balanced; the day-10 example with a claim of 150 on a wage of 1000 separates the two readings. Paragraph (1) itself states no end date for the weeks; the draft assumes they run to the day the wage was paid, as paragraph (2) says expressly. The first week carries one twentieth and each later week or part of a week one tenth. A wage unpaid past the determining day (day 9 after the due date, or day 21 for the special category) has therefore already entered its second week, so at least 5% + 10% = 15% applies. The 15% is exact only for days 10-14 of an ordinary worker; it is a deliberately loose floor elsewhere. Each further week or part of a week adds one tenth, so paragraph (1) gives 25% from day 15, 35% from day 22 and 55% at day 40. For the special category the first late day (day 22) is already in week 4, so paragraph (1) alone gives 35% there. A claim above 15% (for example 350 on a wage of 1000 at day 22) therefore returns supports=false, which means not modeled, not not entitled. Boundary reading: the wage is late wage only once the determining day has passed. Section 1 says 'שלא שולם עד ליום הקובע', section 25ב(ב1)(1) says the wage became late wage after 'חלף היום הקובע' (the determining day had passed), and section 17א(א) runs time from the day the wage is considered late. The text therefore leans toward treating payment on day 9 (day 21) as timely, so the wage is late only from day 10 (day 22). The opposite reading would move each boundary by one day; this is left to a human reviewer. Facts: wageAmount is the amount of the single wage payment at issue, in whole shekels, treated as one undivided payment; whether it is late comes from daysAfterDue and penalServiceWork, not from this fact, and wageAmount > 0 only excludes an empty payment. daysAfterDue counts the due date as day 0 and is the day on which the wage was actually paid; for a wage still unpaid, use the last day already completed unpaid, which is a safe lower bound because payment can only come later, and it leaves the day-9 boundary to the false outcome. The due date is whichever date sections 9, 10, 11, 13, 14 or 16(ב) (section 12 by reference to 9-11) or an agreement under section 10 fixes; it is not checked here. compensationClaimed is the minimum amount being tested, in whole shekels; the check compares it with exactly 15% of wageAmount (the text gives no rounding rule). penalServiceWork is true for the special category named in the section 1 definition of the determining day (the Hebrew 'עובד שירות בעבודת משק' under Subchapter ב'1 of Chapter ו' of the Penal Law, 1977); 'penal service' is only a working label, and the translation and scope of that category were not checked. For that category section 6(ב) routes the wage through the Prison Service or the Employment Service and section 28(א)(3) gives those bodies a direct claim; neither is modeled. Not modeled: the court's power to reduce or cancel the compensation for an honest mistake, circumstances beyond the employer's control or a real dispute (section 18); the limitation period (section 17א); the court's power under section 26ג(א) to take a conviction or financial sanction for the same act into account when awarding section 17 compensation; section 17(ב) (the compensation counts as wage for every purpose except section 17); insolvency (section 19); provident-fund (קופת גמל) debts (section 19א); pension delay (section 16); partial or staged payments; wage disputes; and which amendment version of section 17 or section 1 governs an older delay. The 'requires' condition (daysAfterDue > 9) says the delay is past the earliest determining day, which holds in both branches of 'when'; it follows from the lateness test and is not an independent legal test. Case law was not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "wageAmount": "Nat",
+    "daysAfterDue": "Nat",
+    "penalServiceWork": "Bool",
+    "compensationClaimed": "Nat"
+  },
+  "when": "wageAmount > 0 and compensationClaimed * 20 <= wageAmount * 3 and ((not penalServiceWork and daysAfterDue > 9) or (penalServiceWork and daysAfterDue > 21))",
+  "requires": "daysAfterDue > 9",
+  "examples": [
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 10,
+        "penalServiceWork": false,
+        "compensationClaimed": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 9,
+        "penalServiceWork": false,
+        "compensationClaimed": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 8,
+        "penalServiceWork": false,
+        "compensationClaimed": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 10,
+        "penalServiceWork": false,
+        "compensationClaimed": 151
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 12,
+        "penalServiceWork": false,
+        "compensationClaimed": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 40,
+        "penalServiceWork": false,
+        "compensationClaimed": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageAmount": 1999,
+        "daysAfterDue": 10,
+        "penalServiceWork": false,
+        "compensationClaimed": 299
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageAmount": 1999,
+        "daysAfterDue": 10,
+        "penalServiceWork": false,
+        "compensationClaimed": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageAmount": 0,
+        "daysAfterDue": 10,
+        "penalServiceWork": false,
+        "compensationClaimed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 12,
+        "penalServiceWork": true,
+        "compensationClaimed": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 21,
+        "penalServiceWork": true,
+        "compensationClaimed": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 22,
+        "penalServiceWork": true,
+        "compensationClaimed": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageAmount": 1000,
+        "daysAfterDue": 22,
+        "penalServiceWork": true,
+        "compensationClaimed": 350
+      },
+      "supports": false
+    }
+  ]
+}
