@@ -1,0 +1,111 @@
+{
+  "source": "R2963236L320:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "מעסיק יביא לידיעת נער המועסק על ידיו את הוראות חוק זה.",
+  "effect": "An employer is under a duty to bring the provisions of the Youth Employment Law to the knowledge of each minor (under 18) whom the law treats as employed by it. Only the existence of the duty is modeled, not whether, when or how it was performed. Work that falls in the parent exclusion of §1(ב)(1) is left to other rules.",
+  "limits": "Models only whether the duty to inform attaches. Not modeled: the content of the notice (the text says 'the provisions of this law' and does not say whether that means every provision or only those relevant to the minor), the timing, whether general display of a summary is enough or each minor must be told individually, whether the duty was performed, and any penalty. §32(ב) lets the Minister set ways of informing, and a note cites regulations on displaying a summary of the law; their content is not in this source. Separate rules: the offence of not informing (§33ג(א)(7)), strict liability (§33ו), corporate liability (§33ה), officer supervision (§38) and which of several employers owes the duty (§34). Unlike §31(ב), §32(א) names no designation by the Minister as a condition. Age: 'minor' (נער) is a child under 16 or a young person from 16 to under 18 (§1(א)), read by completed years at the time of employment. Someone aged 18 or over is outside this rule even if compulsory schooling or §33ב still applies to them for other duties. ageYears is an external fact; §39(א) makes a population-registry extract evidence of age. worksForEmployer is an external judgment that the work meets at least one positive limb of §1(ב)(1)-(3) or §1(ג), before the exclusion at the end of §1(ב)(1) is applied. The limbs are: work for the minor's parents in their business or profession (1); work for another person in any work, including peddling, whether or not an employment relationship exists (2); work in any place where the work is not solely for the minor's own needs, even if not for business or profit, including a vocational training centre declared by the Minister (3); and a child's public, artistic or advertising appearance or advertising photography, even if one-off, unpaid or without an employment relationship (§1(ג)). So the absence of an employment relationship does not by itself defeat the duty. §39(ב) presumes that a minor found where work is done or machines run is working there unless the opposite is proved. §41 treats the State as an employer like any other, so no exception for State employers is modeled. Here worksForEmployer is read before the exclusion. Sibling draft R2963236L314 uses the same fact name for the net judgment that already reflects the exclusion, so the two should not be bound by name without reconciling them. parentCarveOut is an external judgment that the work is for the minor's 'הורים' as defined in §1(א), and that it falls within the exclusion in §1(ב)(1): occasional work outside industry (עבודה ארעית שלא בתעשיה) or agricultural work on the parents' farm. 'הורים' includes a guardian and anyone in whose possession, supervision or care the minor is, so it is not limited to the minor's own parents. How far that definition reaches, for example to an ordinary supervising employer through 'בפיקוחו', is unresolved and not modeled. The Hebrew 'עבודה ארעית שלא בתעשיה' can be read as one limb (occasional work, outside industry) or as two, so one Bool is a simplification. Work for parents that is not for their business or profession is not employment under §1(ב)(1) at all; whether another limb still reaches it is left to the worksForEmployer judgment. Priority: when parentCarveOut is true this rule gives no support, whichever limb (including §1(ב)(3) and §1(ג)) makes worksForEmployer true. The Hebrew does not say that the exclusion, which is written inside §1(ב)(1), overrides §1(ב)(3) or §1(ג). A competing reading, under which §1(ב)(3) still catches occasional work for parents or §1(ג) still catches a parent's own advertising use of a child, is not modeled. A false result in these cases means only that this passage does not establish the duty, not that no duty exists. Lawfulness: whether the employment is lawful (age floor and exceptions in §2, §2א and §4, permits, compulsory schooling) is not modeled. The text of §32(א) does not make the duty depend on lawfulness, so this draft adopts the reading that lawfulness is irrelevant. Hints in the same direction, which do not settle it: §33(א) and §33א call a person who employs a minor in breach of §2 and other sections 'המעסיק נער', and §40א says employment contrary to the law does not release the employer from paying wages. The age-14 and age-10 examples take that text-only reading. They stand for employment that is unlawful, for example outside the §2א, §2(ג) and §4 exceptions, and would flip under a competing reading that limits the duty to lawful employment. The requires condition restates the age conjunct of when. The text gives no deadline or other independent necessary condition, so the Lean proof adds little beyond the examples. Lean checks only the implication and the examples, not correspondence with the Hebrew. Assumes the pinned text applies to the relevant dates; the section was amended more than once, as the heading shows. A failed test leaves other rules open.",
+  "facts": {
+    "worksForEmployer": "Bool",
+    "ageYears": "Nat",
+    "parentCarveOut": "Bool"
+  },
+  "when": "worksForEmployer and ageYears < 18 and not parentCarveOut",
+  "requires": "ageYears <= 17",
+  "examples": [
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 16,
+        "parentCarveOut": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 17,
+        "parentCarveOut": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 18,
+        "parentCarveOut": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 19,
+        "parentCarveOut": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 15,
+        "parentCarveOut": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 14,
+        "parentCarveOut": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 10,
+        "parentCarveOut": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "worksForEmployer": false,
+        "ageYears": 16,
+        "parentCarveOut": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 16,
+        "parentCarveOut": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": false,
+        "ageYears": 40,
+        "parentCarveOut": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 17,
+        "parentCarveOut": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 10,
+        "parentCarveOut": true
+      },
+      "supports": false
+    }
+  ]
+}
