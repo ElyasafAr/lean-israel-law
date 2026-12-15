@@ -1,0 +1,175 @@
+{
+  "source": "R2966242L117:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "בית הדין האזורי רשאי להפחית פיצוי הלנת שכר או לבטלו, אם נוכח כי שכר העבודה לא שולם במועדו בטעות כנה, או בגלל נסיבה שלמעסיק לא היתה שליטה עליה או עקב חילוקי דעות בדבר עצם החוב, שיש בהם ממש לדעת בית הדין האזורי, ובלבד שהסכום שלא היה שנוי במחלוקת שולם במועדו.",
+  "effect": "The regional labour court has power (discretion, not duty) to reduce or cancel wage-delay compensation when it is satisfied that the wage was late through sincere mistake, a circumstance beyond the employer's control, or a substantive dispute over the existence of the debt. The closing proviso (the undisputed amount was paid on time) is modeled as conditioning only the dispute ground.",
+  "limits": "Models only whether the discretionary power (רשאי) exists, not whether the court uses it or by how much. Each ground is the court's own finding (נוכח; לדעת בית הדין), so no view is taken on whether a mistake, outside circumstance or real dispute is actually made out. foundSubstantialDispute means a dispute over the existence of the debt (עצם החוב) that has substance in the court's view; whether a dispute only over the amount counts is left to that finding, and a dispute finding presupposes that something was contested (not checked). regionalCourt means a regional labour court as defined in the Labour Court Law, 1969 (see §17א(א)). compensationAccrued means the wage was שכר מולן (unpaid by the §1 determining day) so that §17 compensation arose; it is given, not tested. Amounts are fictional whole shekels. undisputedAmount is the part of the claimed wage the employer did not contest, whatever the court thinks of the contested part; if only a contest with substance made a sum 'in dispute', the undisputed part would be larger, and the model does not split a contested sum. undisputedPaidOnTime is the on-time payment (by the statutory payment date) that the employer did not assign to the contested part; a payment toward the contested part must not be counted. A payment above the undisputed amount still satisfies the proviso, since the text asks only that the undisputed amount was paid. Open reading: the closing proviso (ובלבד שהסכום שלא היה שנוי במחלוקת שולם במועדו) is modeled as conditioning only the dispute ground, not the sincere-mistake or beyond-control grounds. The single sentence is comma-separated and does not settle this. For the narrow reading: if the proviso conditioned every ground, then with no dispute the whole wage is undisputed and would have to be paid on time, contradicting the premise that it was late, so the first two grounds would be nearly empty. §26ג(ג), a sentencing provision that is not modeled, attaches a similar proviso only to its dispute limb, but it says 'שולם' without 'במועדו'. The competing reading would flip examples 1, 2, 8 and 9 from true to false. 'On time' is taken as paid by the statutory payment date, not the §1 determining day (the ninth day after it); whether payment inside that grace period counts is unresolved. Omits the §17א time bar; §18א interest and linkage under the Interest and Linkage Law, which applies where the compensation is cancelled under §18 (the text names cancellation, not reduction) or the right has lapsed under §17א; §19 employer insolvency orders; §19א pension-fund debts treated as late wages with their own compensation formula; §16(ד) application to pensions; §20(ד) severance pay (extra grounds); and any appeal court. A failed test leaves other grounds open.",
+  "facts": {
+    "regionalCourt": "Bool",
+    "compensationAccrued": "Bool",
+    "foundSincereMistake": "Bool",
+    "foundBeyondControl": "Bool",
+    "foundSubstantialDispute": "Bool",
+    "undisputedAmount": "Nat",
+    "undisputedPaidOnTime": "Nat"
+  },
+  "when": "regionalCourt and compensationAccrued and (foundSincereMistake or foundBeyondControl or (foundSubstantialDispute and undisputedPaidOnTime >= undisputedAmount))",
+  "requires": "foundSincereMistake or foundBeyondControl or (foundSubstantialDispute and undisputedPaidOnTime >= undisputedAmount)",
+  "examples": [
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": true,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": false,
+        "undisputedAmount": 1000,
+        "undisputedPaidOnTime": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": false,
+        "foundBeyondControl": true,
+        "foundSubstantialDispute": false,
+        "undisputedAmount": 1000,
+        "undisputedPaidOnTime": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": false,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": true,
+        "undisputedAmount": 700,
+        "undisputedPaidOnTime": 700
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": false,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": true,
+        "undisputedAmount": 700,
+        "undisputedPaidOnTime": 701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": false,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": true,
+        "undisputedAmount": 700,
+        "undisputedPaidOnTime": 699
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": false,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": true,
+        "undisputedAmount": 700,
+        "undisputedPaidOnTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": false,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": true,
+        "undisputedAmount": 0,
+        "undisputedPaidOnTime": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": true,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": true,
+        "undisputedAmount": 700,
+        "undisputedPaidOnTime": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": false,
+        "foundBeyondControl": true,
+        "foundSubstantialDispute": true,
+        "undisputedAmount": 700,
+        "undisputedPaidOnTime": 699
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": false,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": false,
+        "undisputedAmount": 700,
+        "undisputedPaidOnTime": 700
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": true,
+        "foundSincereMistake": false,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": false,
+        "undisputedAmount": 1000,
+        "undisputedPaidOnTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCourt": false,
+        "compensationAccrued": true,
+        "foundSincereMistake": true,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": false,
+        "undisputedAmount": 1000,
+        "undisputedPaidOnTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCourt": true,
+        "compensationAccrued": false,
+        "foundSincereMistake": true,
+        "foundBeyondControl": false,
+        "foundSubstantialDispute": false,
+        "undisputedAmount": 1000,
+        "undisputedPaidOnTime": 0
+      },
+      "supports": false
+    }
+  ]
+}
