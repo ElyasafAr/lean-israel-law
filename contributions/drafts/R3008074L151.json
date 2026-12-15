@@ -1,0 +1,287 @@
+{
+  "source": "R3008074L151:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "שר העבודה, לאחר התייעצות בשר האוצר ובאישור ועדת העבודה של הכנסת, רשאי להורות, בצו, למעסיקים להפקיד בקופת גמל כהגדרתה [[בחוק הפיקוח על שירותים פיננסיים (קופות גמל), התשס\"ה-2005]] (להלן - קופת גמל), סכומים בשיעור שייקבע בצו, כדי להבטיח הצטברותם של פיצויי הפיטורים שהמעסיקים עשויים לשלם לעובדיהם על פי חוק זה (להלן - צו הפקדה).",
+  "effect": "An instrument that is an order (צו) of the Minister of Labor, directing employers to deposit sums, at a rate the order itself fixes, into a provident fund (קופת גמל) as defined in the 2005 law, in order to secure the accumulation of severance pay, meets the section 21 preconditions for a deposit order (צו הפקדה) when the Finance Minister was consulted before the order and the Knesset Labor Committee approved it before the order (the text says only ובאישור, so prior approval is assumed). This does not show the order is valid, published or in force: publication, covered employers and start date (section 22) are not assessed.",
+  "limits": "Sufficient condition only: a true result means this passage's own preconditions for treating the instrument as a deposit order (צו הפקדה) are met, not that the order is valid, published or in force. A false result means this rule alone does not establish it, not that the order is invalid. The section is permissive (רשאי): nothing here obliges the Minister to issue an order, and a true result does not show that an order exists. External judgments supplied as inputs and not checked: instrumentIsOrder means the instrument is an order (צו), not a circular or other guidance; issuedByLaborMinister means the Minister of Labor issued it (which minister holds the portfolio, transfers of powers and renamed ministries are not modeled); fundMeets2005LawDefinition means the designated fund meets the definition of קופת גמל in the 2005 provident-funds law; orderDirectsEmployersToDeposit means the order directs employers to make deposits; rateSetInOrder means the order itself fixes the rate (the text does not say whether it may refer to a formula or a rate fixed elsewhere, so only an order that fixes the rate itself is treated as supported); securesSeveranceAccumulation means the order is made to secure accumulation of severance pay the employers may pay under this law. That purpose clause is read here as a condition and not only as a description of the aim, which is the conservative reading. Dates: financeMinisterConsultationDay, laborCommitteeApprovalDay and orderDay are whole days on one common count starting at 1, and 0 means that step never happened; time of day is not modeled. orderDay is the day the Minister issues (signs) the order, not its publication in Reshumot or its start date, which section 22 treats separately and which is not modeled. The consultation and the approval are assumed to concern the order in the form finally issued; changes to the rate or terms after approval are not modeled. The text says 'after consultation with' the Finance Minister (לאחר התייעצות), so the consultation must come strictly before the order. For the committee it says only 'with the approval' (ובאישור), without 'after'. This draft assumes prior approval and also requires it strictly before the order. Later approval or ratification is a plausible competing reading and stays open for human review. Same-day sequences are treated as not established because the order of events within a day is unknown. That is a conservative convention, not a holding that same-day consultation or approval fails. The text does not rank consultation against approval. This draft reads that literally, so approval before the consultation also passes (see the example with approval on day 5 and consultation on day 10). A stricter reading, that the committee must approve after the consultation, is a plausible competing reading left for human review. The requires line is only a derived consequence of the date gates (the earliest qualifying order day is 2, and no same-day sequence qualifies), not an independent legal requirement. Not assessed: whether the consultation was genuine or adequate, the committee's internal procedure, and defective or curable approvals. The committee is called the Labor Committee here but the Labor and Welfare Committee elsewhere in this law (sections 5(b1)(4), 7(d) and 7(e)); the rename is not modeled. Section 32 requires consultation with worker and employer organizations before regulations (תקנות) are made. It is worded for regulations, while section 21 provides for an order (צו), so this draft does not treat it as a condition for a deposit order; that reading is left for human review. The section has no express exception, so the examples test competing readings instead. Not modeled: which employers the order covers, its publication and its start date (section 22 requires publication and no start before it), regulations on investment and payment of the deposited funds (section 23), collection as tax (section 24), the 42-day deposit deadline (section 25), earmarking of the funds (section 26), and the separate routes in sections 14 and 20 (payments in place of severance, collective-agreement deposits), which are not deposit orders. The pinned text carries amendment marks for 5765 and 5774 and is assumed current.",
+  "facts": {
+    "instrumentIsOrder": "Bool",
+    "issuedByLaborMinister": "Bool",
+    "financeMinisterConsultationDay": "Nat",
+    "laborCommitteeApprovalDay": "Nat",
+    "orderDay": "Nat",
+    "orderDirectsEmployersToDeposit": "Bool",
+    "fundMeets2005LawDefinition": "Bool",
+    "rateSetInOrder": "Bool",
+    "securesSeveranceAccumulation": "Bool"
+  },
+  "when": "instrumentIsOrder and issuedByLaborMinister and financeMinisterConsultationDay > 0 and financeMinisterConsultationDay < orderDay and laborCommitteeApprovalDay > 0 and laborCommitteeApprovalDay < orderDay and orderDirectsEmployersToDeposit and fundMeets2005LawDefinition and rateSetInOrder and securesSeveranceAccumulation",
+  "requires": "orderDay > 1 and financeMinisterConsultationDay != orderDay and laborCommitteeApprovalDay != orderDay",
+  "examples": [
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 29,
+        "laborCommitteeApprovalDay": 29,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 1,
+        "laborCommitteeApprovalDay": 1,
+        "orderDay": 2,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 5,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 30,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 31,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 30,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 31,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 31,
+        "laborCommitteeApprovalDay": 32,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 0,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 0,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 5,
+        "laborCommitteeApprovalDay": 5,
+        "orderDay": 0,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 1,
+        "laborCommitteeApprovalDay": 1,
+        "orderDay": 1,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": false,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": false,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": false,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": false,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": false,
+        "securesSeveranceAccumulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "issuedByLaborMinister": true,
+        "financeMinisterConsultationDay": 10,
+        "laborCommitteeApprovalDay": 20,
+        "orderDay": 30,
+        "orderDirectsEmployersToDeposit": true,
+        "fundMeets2005LawDefinition": true,
+        "rateSetInOrder": true,
+        "securesSeveranceAccumulation": false
+      },
+      "supports": false
+    }
+  ]
+}
