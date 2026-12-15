@@ -1,0 +1,277 @@
+{
+  "source": "R3001693L130:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "לא יתן שר העבודה צו הרחבה אלא אם קויימו תנאים אלה:\n: (1) הוראות ההסכם הקיבוצי הנדון שהן נושא לצו ההרחבה אינן פוגעות בזכות אדם לעבודה עקב חברותו או אי־חברותו בארגון עובדים;\n: (2) ההוראות בהסכם הקיבוצי שהן נושא לצו ההרחבה אינן בסתירה לאמנת עבודה בינלאומית שישראל אישרה אותה;\n: (3) המועצה ליחסי עבודה הפועלת מכוח [[חוק יישוב סכסוכי עבודה, תשי\"ז-1957]] (להלן - המועצה), דנה בענין וחוות דעתה הובאה לפני שר העבודה, המועצה רשאית לאצול סמכותה לפי פסקה זו לועדה מבין חבריה ובה נציגי עובדים ונציגי מעסיקים שווה בשווה.\n: (4) שר העבודה החליט בערר שהוגש לפי [[סעיף 26]].",
+  "effect": "Section 27 bars the Minister of Labour from giving a proposed extension order over a general collective agreement because at least one of its four conditions is not fulfilled: the provisions to be extended must not harm anyone's right to work because of membership or non-membership in a workers' organization; they must not contradict an international labour convention Israel ratified; the Labour Relations Council (Settlement of Labour Disputes Law, 5717-1957) must have discussed the matter and its opinion must have been brought before the Minister; and the Minister must have decided the objection filed under §26.",
+  "limits": "Models only the bar in §27, as a sufficient condition: the four conditions on source lines 132-135 (§27(1)-(4)) are read as cumulative, so one unmet condition on a proposed order supports the bar. orderProposed means a proposed §25 extension order over a general collective agreement (§2(2)); a Labour Relations Council appointed under Labour Disputes Law §38 is assumed to exist. Facts are assessed at the moment the Minister would give the order. Human judgments supplied as inputs: whether the provisions the order would extend (not the whole agreement) harm a person's right to work because of membership or non-membership in a workers' organization, or contradict an international labour convention Israel ratified; whether the Council or its delegate committee discussed the matter and its opinion was brought before the Minister (adequacy not modelled). delegatedToCommittee is true only when that discussion was held by a delegate committee rather than the full Council. Inference, not express text: §27(3) says only that the Council may delegate to a committee of its members with workers' and employers' representatives 'שווה בשווה'. This rule reads that as equal headcounts with at least one of each (Labour Disputes Law §39(א) uses the same phrase for the Council itself), so an unequal committee, or one with no representatives (0 and 0), is outside the delegation and its discussion is ineffective. The examples with unequal or empty committees show this reading and the limb can be removed without touching the rest. Competing reading: נציגי is plural, so one of each might not suffice; this rule treats 1 and 1 as enough. Other committee members and whether members come from the Council are not modelled. Objections: objectionFiled is true if at least one objection was filed under §26 (a §26A urgent objection is assumed to count, since §26A(b)(2) calls it an objection within the meaning of §26); objectionDecided is true only if the Minister decided every filed objection and means nothing unless one was filed. If none was filed, §27(4) may be read as vacuous or as unmet; this rule treats only a filed, undecided objection as a failure, so false in that case is deliberately neutral. The objection window and procedure come from regulations that were not read, and an order given before the window closes is not modelled. Not modelled: the Minister's discretion in §25, the notice and consultation steps in §26, the content of the order in §28 and the consequence of breach. §29 (heading: presumption of validity) says an order 'published as stated' (כאמור) is not open to challenge on validity; the reach of כאמור and whether a breach of §27 survives that protection are unresolved, so this rule concerns the Minister's authority to give the order, not the validity of a published one. requires only records that a bar needs a proposed order and at least one engaged condition family; the Lean proof does not test the legal readings. A false result only means this rule alone does not establish the bar. Amendments (the heading lists תשל\"ה-2 and תשע\"ד) and whether the provision applies today were not checked.",
+  "facts": {
+    "orderProposed": "Bool",
+    "provisionsHarmRightToWorkByMembership": "Bool",
+    "provisionsContradictConvention": "Bool",
+    "councilOrDelegateDiscussed": "Bool",
+    "opinionBeforeMinister": "Bool",
+    "delegatedToCommittee": "Bool",
+    "committeeWorkerReps": "Nat",
+    "committeeEmployerReps": "Nat",
+    "objectionFiled": "Bool",
+    "objectionDecided": "Bool"
+  },
+  "when": "orderProposed and (provisionsHarmRightToWorkByMembership or provisionsContradictConvention or not councilOrDelegateDiscussed or not opinionBeforeMinister or (delegatedToCommittee and (committeeWorkerReps != committeeEmployerReps or committeeWorkerReps == 0)) or (objectionFiled and not objectionDecided))",
+  "requires": "orderProposed and (provisionsHarmRightToWorkByMembership or provisionsContradictConvention or not councilOrDelegateDiscussed or not opinionBeforeMinister or delegatedToCommittee or objectionFiled)",
+  "examples": [
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": false,
+        "committeeWorkerReps": 0,
+        "committeeEmployerReps": 0,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": false,
+        "committeeWorkerReps": 0,
+        "committeeEmployerReps": 0,
+        "objectionFiled": true,
+        "objectionDecided": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": false,
+        "committeeWorkerReps": 0,
+        "committeeEmployerReps": 0,
+        "objectionFiled": true,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": true,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": false,
+        "committeeWorkerReps": 0,
+        "committeeEmployerReps": 0,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": true,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": false,
+        "committeeWorkerReps": 0,
+        "committeeEmployerReps": 0,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": false,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": false,
+        "committeeWorkerReps": 0,
+        "committeeEmployerReps": 0,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": false,
+        "delegatedToCommittee": false,
+        "committeeWorkerReps": 0,
+        "committeeEmployerReps": 0,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": true,
+        "committeeWorkerReps": 1,
+        "committeeEmployerReps": 1,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": true,
+        "committeeWorkerReps": 2,
+        "committeeEmployerReps": 2,
+        "objectionFiled": true,
+        "objectionDecided": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": true,
+        "committeeWorkerReps": 3,
+        "committeeEmployerReps": 2,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": true,
+        "committeeWorkerReps": 2,
+        "committeeEmployerReps": 3,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": true,
+        "committeeWorkerReps": 0,
+        "committeeEmployerReps": 0,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": true,
+        "committeeWorkerReps": 3,
+        "committeeEmployerReps": 0,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": false,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": true,
+        "committeeWorkerReps": 1,
+        "committeeEmployerReps": 1,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": false,
+        "provisionsContradictConvention": false,
+        "councilOrDelegateDiscussed": true,
+        "opinionBeforeMinister": true,
+        "delegatedToCommittee": false,
+        "committeeWorkerReps": 5,
+        "committeeEmployerReps": 1,
+        "objectionFiled": false,
+        "objectionDecided": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderProposed": false,
+        "provisionsHarmRightToWorkByMembership": true,
+        "provisionsContradictConvention": true,
+        "councilOrDelegateDiscussed": false,
+        "opinionBeforeMinister": false,
+        "delegatedToCommittee": true,
+        "committeeWorkerReps": 3,
+        "committeeEmployerReps": 0,
+        "objectionFiled": true,
+        "objectionDecided": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderProposed": true,
+        "provisionsHarmRightToWorkByMembership": true,
+        "provisionsContradictConvention": true,
+        "councilOrDelegateDiscussed": false,
+        "opinionBeforeMinister": false,
+        "delegatedToCommittee": true,
+        "committeeWorkerReps": 0,
+        "committeeEmployerReps": 2,
+        "objectionFiled": true,
+        "objectionDecided": false
+      },
+      "supports": true
+    }
+  ]
+}
