@@ -1,0 +1,124 @@
+{
+  "source": "R3084928L180:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "לא יעסיק מעסיק עובדת או עובד בידעו שהם בתקופת לידה והורות",
+  "effect": "An employer who knows that a female or male worker is within the childbirth-and-parenthood period, and who actually has that worker perform work during it (the reading of 'employ' used here), acts contrary to the section 8 prohibition on employing the worker. The prohibition applies only while the worker is inside the period as determined under section 6.",
+  "limits": "Takes as given, as external judgments, whether the employer really knew and what counts as 'employing'. Knowledge: the text says only 'בידעו'; whether willful blindness or 'should have known' suffices is not decided, and the wider wording 'ידע או שהיה עליו לדעת' appears elsewhere only for dismissal (sections 9ב(1), 13א(ב)(2)). Employing: read as actually having the worker perform work, not merely keeping the employment relationship. That is an inference, not stated in section 8. It rests on section 6(א) (the employer gives the period and does not employ the worker in it), section 6(ט) (the absence does not harm seniority, so the relationship is expected to continue) and section 9(ג)(1) (dismissal in the period is barred separately). Section 16 presumes that a woman present while work is done or machines run is employed there unless the contrary is proved; it is not modeled and bears on employsWorker. 'Employer' is read as the worker's own legal employer; section 8 does not address the actual user of contractor staff (compare 9(ב1) on dismissal and 13(ה) on supervision). periodWeeks is the length of the worker's own period under section 6, set by the caller: 26 weeks, or 15 weeks (under 12 months with the same employer or workplace, or a lawful shortening, which may not go below 15 weeks or that period plus extensions already exercised), plus extensions such as hospitalization or multiple births, or the shorter periods in section 6(ה). Use 0 where section 6 gives the worker no period, for example a male worker who does not meet section 6(ז1) or (ח), or an adoptive, intended or foster parent whose spouse was chosen under section 9ג(ג)(1) (except for the balance of a shorter absence under its proviso). weeksElapsed counts completed weeks from the first day of the period, which may begin up to 7 weeks before the estimated birth date. The model assumes one contiguous period with one start day. A split period under 6(ב1)(2) or 6(ד)(2), where the worker is lawfully back at work in the gap, is not modeled, and neither is a day before the period begins: on those days the caller must treat the worker as outside the period (for example by supplying periodWeeks 0), because weeksElapsed < periodWeeks would otherwise wrongly hold. The same applies to a male worker: his period under 6(ז1) lasts only while its conditions hold, and the partial or 7-day periods under 6(ח) sit at a position inside his partner's period that the model does not fix. The 26- and 15-week figures assume birth on the estimated date; section 6(ב)(1) and (5) measure the part before the birth to the estimated date and the rest from the actual birth day, so with an early or late birth the caller must derive periodWeeks and weeksElapsed from the actual days. Calendar day-counting rules are not modeled. Not modeled: the notice and approval steps for shortening or extending (section 6(ב)(3), (ב1), (ד)), the adaptations for adoptive, intended and foster parents in sections 9ג to 9ו (including the self-employed spouse case in 9ג(ג)(2)), the amendment dated תשפ\"ו (5786) that the heading of section 6 lists and its effective dates (the staged text does not say what it changed or when it took effect), whether section 18 (cooperative societies) reaches section 8, and the penal (section 14(א)(5)) and civil (section 13א) consequences. The text has no consent exception, so the worker's own wish to work is not a fact here. A failed test leaves other grounds open: for a female worker section 6(א) separately bars employing in the period with no knowledge element; whether that reaches a male worker is unclear, since 6(א) names only עובדת, although section 14(א)(4) refers to an עובדת או עובד employed contrary to section 6 and penalizes it without a knowledge element.",
+  "facts": {
+    "employerKnows": "Bool",
+    "employsWorker": "Bool",
+    "weeksElapsed": "Nat",
+    "periodWeeks": "Nat"
+  },
+  "when": "employerKnows and employsWorker and weeksElapsed < periodWeeks",
+  "requires": "employerKnows and employsWorker and periodWeeks > 0",
+  "examples": [
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": true,
+        "weeksElapsed": 0,
+        "periodWeeks": 26
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": true,
+        "weeksElapsed": 12,
+        "periodWeeks": 26
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": true,
+        "weeksElapsed": 25,
+        "periodWeeks": 26
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": true,
+        "weeksElapsed": 26,
+        "periodWeeks": 26
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": true,
+        "weeksElapsed": 14,
+        "periodWeeks": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": true,
+        "weeksElapsed": 15,
+        "periodWeeks": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": true,
+        "weeksElapsed": 27,
+        "periodWeeks": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": true,
+        "weeksElapsed": 27,
+        "periodWeeks": 26
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerKnows": false,
+        "employsWorker": true,
+        "weeksElapsed": 12,
+        "periodWeeks": 26
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": false,
+        "weeksElapsed": 12,
+        "periodWeeks": 26
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerKnows": true,
+        "employsWorker": true,
+        "weeksElapsed": 0,
+        "periodWeeks": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerKnows": false,
+        "employsWorker": false,
+        "weeksElapsed": 30,
+        "periodWeeks": 26
+      },
+      "supports": false
+    }
+  ]
+}
