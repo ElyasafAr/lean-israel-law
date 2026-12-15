@@ -1,0 +1,97 @@
+{
+  "source": "R2966242L31:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "מקום עבודה שאין העובד יכול להשיג בו מצרכים או לקבל שירותים שהוא זקוק להם, וסיפק אותם המעסיק בעצמו או על ידי מי שקשור בו או במפעלו, יסופקו לעובד מצרכים ושירותים אלה במחיר הוגן שאין בו ריווח",
+  "effect": "Where the employee cannot obtain needed goods or services at the workplace and the employer, or a person connected to him or his enterprise, supplies them, this passage requires a fair price that contains no profit. Treating a price above the supplier's full cost as containing a profit, such a price does not meet the no-profit part of that requirement. Only the no-profit part is modeled, not fairness.",
+  "limits": "Models only the no-profit part of the 'fair price with no profit' requirement in the second subsection, for supply by the employer or a person connected to him or his enterprise. Price and cost are one fictional per-item amount in the same whole unit (shekels). Whether the no-profit test applies per item or across the whole supply (for example cross-subsidy between items) is unresolved. Draft assumption, not stated in the text: a price above the supplier's cost contains a profit (ריווח) and a price at or below it contains none. For that to be sound, supplierCost must be the supplier's total cost, including any overhead the law might allow recovering. If only direct cost is known, do not apply the rule, because a price above direct cost may only recover overhead and not be profit. What counts as cost, and whose cost counts when a connected person supplies and the employer resells, are external judgments. Other external judgments: employeeCannotObtainAtWorkplace follows the text 'שאין העובד יכול להשיג בו' (in the workplace) and is true only for goods or services the employee needs ('שהוא זקוק להם'). The need element and the breadth of 'מצרכים' are folded into this fact and not modeled separately. How far 'at the workplace' (בו) extends (the premises, the locality or practical access) is unresolved, so a source away from the workplace is not decided here. Who is connected (קשור) to him or his enterprise is also an external judgment. Whether 'no profit' is an additional requirement beyond 'fair' or only explains it is unresolved. A price at or below cost is not shown to be fair, so a false result leaves the fairness part open. Omitted: supply by an outsider with the employer's knowledge (fair price only); the workers' committee consent to the price and the price fixed by the Labor Minister's appointee in a dispute (whether consent could validate a price with profit is unresolved); the first subsection (no obliging purchases from the employer or connected persons), whose interaction with this subsection is unresolved, since where the employee has no alternative a purchase may be de facto compelled; and the section 3 cap of the value attributed to wages in kind at the market-customary value (whether the no-profit price also caps that value is unresolved). requires restates the two textual preconditions as a consistency check and is not an independent safeguard. No further necessary condition was found in the passage, and the legal content lies in those two gates, not in the arithmetic. A false result leaves other grounds open. This uses the pinned Wikisource text. The 2014 amendment listed for the section replaced the term מעביד with מעסיק, and present force of the text was not checked.",
+  "facts": {
+    "employeeCannotObtainAtWorkplace": "Bool",
+    "suppliedByEmployerOrConnected": "Bool",
+    "priceCharged": "Nat",
+    "supplierCost": "Nat"
+  },
+  "when": "employeeCannotObtainAtWorkplace and suppliedByEmployerOrConnected and priceCharged > supplierCost",
+  "requires": "employeeCannotObtainAtWorkplace and suppliedByEmployerOrConnected",
+  "examples": [
+    {
+      "input": {
+        "employeeCannotObtainAtWorkplace": true,
+        "suppliedByEmployerOrConnected": true,
+        "priceCharged": 30,
+        "supplierCost": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeCannotObtainAtWorkplace": true,
+        "suppliedByEmployerOrConnected": true,
+        "priceCharged": 20,
+        "supplierCost": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeCannotObtainAtWorkplace": true,
+        "suppliedByEmployerOrConnected": true,
+        "priceCharged": 21,
+        "supplierCost": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeCannotObtainAtWorkplace": true,
+        "suppliedByEmployerOrConnected": true,
+        "priceCharged": 15,
+        "supplierCost": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeCannotObtainAtWorkplace": false,
+        "suppliedByEmployerOrConnected": true,
+        "priceCharged": 30,
+        "supplierCost": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeCannotObtainAtWorkplace": true,
+        "suppliedByEmployerOrConnected": false,
+        "priceCharged": 30,
+        "supplierCost": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeCannotObtainAtWorkplace": true,
+        "suppliedByEmployerOrConnected": true,
+        "priceCharged": 0,
+        "supplierCost": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeCannotObtainAtWorkplace": true,
+        "suppliedByEmployerOrConnected": true,
+        "priceCharged": 1,
+        "supplierCost": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeCannotObtainAtWorkplace": false,
+        "suppliedByEmployerOrConnected": false,
+        "priceCharged": 30,
+        "supplierCost": 20
+      },
+      "supports": false
+    }
+  ]
+}
