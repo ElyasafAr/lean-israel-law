@@ -1,0 +1,88 @@
+{
+  "source": "R3023928L237:bcad1da8c003db951db111f3355f04fcde931d343dc3dcb45f4fdee77ae99e23",
+  "quote": "התקיימו הנסיבות האמורות [[בסעיף 18יג(א)]], או התקבלה החלטה לפי הוראות [[סעיף 18יג(ב)]], יודיע הנציב האזורי על כך בכתב למתלונן; הנציב האזורי יצרף להודעה את הנימוקים להחלטתו, זולת אם החליט להגיש תביעה אזרחית.",
+  "effect": "When the §18יג(א) circumstances exist or a §18יג(ב) decision was made, the regional commissioner must attach the reasons for the decision to the written notice sent to the complainant, except where the decision was to file a civil claim.",
+  "limits": "Models only the duty to attach reasons, not the duty to notify in writing, which continues even when the exception applies. Assumes a written complaint under §18יב was submitted to the regional commissioner, so a complainant exists. notAViolation and pendingInCourt are the two §18יג(א) circumstances, taken as already established; whether a matter is a violation or is pending in court is an external judgment. decisionMade means any decision under §18יג(ב)(1) to (6), including the interim (ב)(4) inquiry and the consent-based (ב)(3) mediation referral; the text says any decision under (ב), and whether every kind calls for the same reasons is not separately addressed. decidedCivilClaim means a decision to file a civil claim under §18יג(ב)(5), including one to which a related cause is joined under §18יג(ג); it implies decisionMade. The facts are independent Bools, so the model does not exclude incoherent combinations; the examples use only coherent inputs. Under §18יג(ג) a joined cause may proceed despite §18יג(א)(1), so notAViolation and decidedCivilClaim can both be true; the exception then wins. A (ב)(4) inquiry into whether to file a civil claim is not read as a decision to file one, so reasons are required. A request for a general order under §18יג(ב)(6) is likewise treated as a different decision, because (ב)(4) and (ב)(6) list it separately from the civil claim; that reading is unresolved. The reasons duty is read as covering §18יג(א) refusals as well as §18יג(ב) decisions, since one notice covers both triggers; a narrower reading would cover only (ב) decisions, and that is unresolved. The exception is applied even when a court case is pending only because the commissioner filed the claim. The proved implication restates the statutory exception, so passing it does not validate the legal reading. The national commissioner's parallel powers under §18ד(ב) are not modeled. No deadline, form or content standard for the reasons is stated. A false result does not mean reasons may be withheld, since another rule or general administrative law may still require them.",
+  "facts": {
+    "notAViolation": "Bool",
+    "pendingInCourt": "Bool",
+    "decisionMade": "Bool",
+    "decidedCivilClaim": "Bool"
+  },
+  "when": "(notAViolation or pendingInCourt or decisionMade) and not decidedCivilClaim",
+  "requires": "not (decidedCivilClaim and (decisionMade or pendingInCourt or notAViolation))",
+  "examples": [
+    {
+      "input": {
+        "notAViolation": false,
+        "pendingInCourt": false,
+        "decisionMade": true,
+        "decidedCivilClaim": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notAViolation": true,
+        "pendingInCourt": false,
+        "decisionMade": false,
+        "decidedCivilClaim": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notAViolation": false,
+        "pendingInCourt": true,
+        "decisionMade": false,
+        "decidedCivilClaim": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notAViolation": false,
+        "pendingInCourt": false,
+        "decisionMade": true,
+        "decidedCivilClaim": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notAViolation": false,
+        "pendingInCourt": false,
+        "decisionMade": false,
+        "decidedCivilClaim": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notAViolation": false,
+        "pendingInCourt": true,
+        "decisionMade": true,
+        "decidedCivilClaim": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notAViolation": true,
+        "pendingInCourt": true,
+        "decisionMade": false,
+        "decidedCivilClaim": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notAViolation": true,
+        "pendingInCourt": false,
+        "decisionMade": true,
+        "decidedCivilClaim": true
+      },
+      "supports": false
+    }
+  ]
+}
