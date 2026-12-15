@@ -1,0 +1,202 @@
+{
+  "source": "R3011349L244:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "לא ננקטו אמצעים כאמור בהתראה, חזקה היא שהעובד האחראי ברשות הציבורית הפר את חובתו לפי סעיף קטן (א), אלא אם כן הוכיח כי עשה כל שניתן כדי למלא את חובתו",
+  "effect": "When a public authority that is an employer violated a Second Schedule provision, the Commissioner sent a warning to its responsible employee (the manager of the authority), the period stated in the warning has ended (on the reading that measures 'as stated in the warning' are due within that period; an inference, see limits), and the measures stated in the warning were not taken, the responsible employee is presumed to have breached his duty under subsection (א) to supervise the taking of those measures, unless he proves he did all that was possible to fulfil his duty.",
+  "limits": "Models only the presumption-of-breach clause of Section 35(ב), as a sufficient condition. Supports means that the presumption that the responsible employee breached his duty under Section 35(א) arises and is not rebutted. Human judgments supplied as inputs: publicAuthority (the body is a government ministry or a ministry subordinate unit that is not a corporation, Section 34; false for any corporation, whose general manager falls under Section 14 when the corporation is an employer, and for any other body); authorityIsEmployer (the authority is the employer of the workers concerned, not a service orderer: Section 36 covers a public authority that orders contractor services, and Section 50 treats the State as an employer or service orderer like any other, as the case may be); secondScheduleViolated (the authority violated a provision listed in the Second Schedule, whose header names Sections 35 and 51(ב); Section 51(ב) lets the Minister amend the Second Schedule by order, and the source header lists changes in ק\"ת תשע\"ד 1584 and תשע\"ז 1258, so this input must be judged against the schedule as currently in force, not only as it appears in the pinned text); warningToManager (one Bool that carries several judgments: the Commissioner sent a Section 35(א) warning, it was addressed to the responsible employee, whom Section 34 defines as the manager of the public authority, it states the measures to be taken, it states a period, and it concerns the specific violation; false for a Section 15 administrative warning to the employer, a Section 14(b) warning to a corporation's general manager, a warning to a deputy or any other person, or no warning at all; the draft assumes the warned manager is still the manager when the period ends, and a change of manager during the period, or a manager placed differently in the ministry than the subordinate unit, is not modelled); measuresTaken (true when the measures stated in the warning were taken as stated; whether partial or late compliance counts is unresolved, since the text does not say whether measures taken after the stated period, or only some of them, are 'not taken as stated in the warning'; in doubt supply true, so that nothing is supported); proofAllPossible (the responsible employee proved that he did all that was possible to fulfil his duty; burden, standard of proof and forum are not modelled, and the exception is read as defeating the presumption; in doubt supply true). warningPeriodDays is the period stated in the warning, in days. 0 means that no period was stated, which is read here as not a warning under Section 35(א), because that subsection speaks of the period stated in the warning; the draft therefore does not support the presumption. This is a convention, not a textual result, and the example with a period of 0 shows the convention only. A stated period shorter than one day, or stated in another form such as a calendar date, must be supplied as a whole number of days counted from sending, rounded up to at least 1; rounding up is the conservative choice. daysEndedSinceWarning is the number of complete 24-hour days that have elapsed since the moment the warning was sent; the day of sending is not itself counted. Section 35(א) says only that the Commissioner may send (לשלוח) the warning; it does not say whether the period runs from sending, from receipt or from a date the warning states. Counting from sending is an assumption; a reviewer who prefers another start should supply the count from that start. The statutory rules for counting periods of time were not checked. The 13, 14 and 15 day boundary examples depend on this convention. That the stated period must have ended is an inference from 'כאמור בהתראה' read with 'בפרק הזמן הנקוב בהתראה' in Section 35(א); Section 35(ב) does not say it. The necessary condition checked in Lean (the deadline, daysEndedSinceWarning >= warningPeriodDays) restates that inference and one conjunct of the rule; it is not a separate provision of Section 35, so the proof confirms only internal consistency. Section 2 defines the Commissioner (הממונה) as a senior labour inspector appointed for Chapter 2, while Section 35 sits in Chapter 5; it is read here as the same office. Not modelled: the penalty clause 'ודינו - הקנס' (the fine under Section 61(א)(2) of the Penal Law, an external provision whose amount and current wording were not checked); whether the Commissioner sends a warning at all, which Section 35(א) leaves to discretion; Section 38 (an indictment under this chapter needs the Attorney General's approval); Section 39 (an offence under this chapter is also a disciplinary offence of the responsible employee); how the presumption operates in criminal procedure; and any other ground of liability of the manager. Currency: in revision 3011349 Section 35 is marked as amended only in תשע\"ד, and no later amendment marker appears on it. The pinned source is a Wikisource text, not the official consolidated law, and it was not compared with the official text. A false result only means this passage alone does not establish the presumption.",
+  "facts": {
+    "publicAuthority": "Bool",
+    "authorityIsEmployer": "Bool",
+    "secondScheduleViolated": "Bool",
+    "warningToManager": "Bool",
+    "warningPeriodDays": "Nat",
+    "daysEndedSinceWarning": "Nat",
+    "measuresTaken": "Bool",
+    "proofAllPossible": "Bool"
+  },
+  "when": "publicAuthority and authorityIsEmployer and secondScheduleViolated and warningToManager and warningPeriodDays > 0 and daysEndedSinceWarning >= warningPeriodDays and not measuresTaken and not proofAllPossible",
+  "requires": "daysEndedSinceWarning >= warningPeriodDays",
+  "examples": [
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 14,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 15,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 13,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 0,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 0,
+        "daysEndedSinceWarning": 5,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 30,
+        "daysEndedSinceWarning": 29,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 30,
+        "daysEndedSinceWarning": 30,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": true,
+        "proofAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": false,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": false,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": false,
+        "secondScheduleViolated": true,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "authorityIsEmployer": true,
+        "secondScheduleViolated": false,
+        "warningToManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false
+      },
+      "supports": false
+    }
+  ]
+}
