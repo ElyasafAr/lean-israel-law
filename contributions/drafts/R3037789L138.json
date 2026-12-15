@@ -1,0 +1,139 @@
+{
+  "source": "R3037789L138:ef39e381cec80f2df2a1ce3d2b74a71477671aa6602f456ccd3f1947592f4a27",
+  "quote": "שר העבודה רשאי לבטל את הסמכתה של קרן חופשה, או לפרק קרן חופשה שהוקמה על ידיו, בכל אחד משלושה אלה:\n:: (1) אין הקרן מקיימת את התנאים שנקבעו להסמכתה;\n:: (2) אין הקרן ממלאה אחרי תקנות שהותקנו לפי חוק זה;\n:: (3) הביטול או הפירוק רצוי, לדעת שר העבודה, לטובת האנשים שלהם משתלמת תמורת חופשה.",
+  "effect": "The Minister of Labour has statutory power to cancel the authorization of an authorized vacation fund when at least one listed ground exists: an authorization condition is unmet, the fund does not comply with regulations made under this Law, or the Minister is of the opinion that cancellation is desirable for the benefit of those to whom vacation compensation is payable. Using the power is separately conditioned on prior consultation under section 37, which this rule does not model (see the separate draft R3037789L217).",
+  "limits": "Models only the cancellation-of-authorization limb. Dissolving a fund the Minister established is a separate limb and is not modeled, so a fund established but not authorized gives false here. 'Vacation fund' is the section 1 term, meaning a fund the Minister established or authorized under section 18. The clause 'established by him' is read as qualifying only the dissolution limb. Section 24 lists funds with an authorization date and, for some, a cancellation of authorization, which suggests that cancelling an authorization is the usual case for funds that were authorized. Under the competing reading the cancellation limb would apply to almost nothing. Ground 1: conditionsSet counts only the conditions set for the authorization under section 18(a), and conditionsMet is meant to be at most conditionsSet; a larger count is inconsistent and gives false. A fund fails ground 1 if any one condition is unmet; the competing reading, that all conditions must fail, is not adopted. Ground 2: breachesRegulations means the fund fails to follow some regulations or binding rule. regulationsUnderThisLaw means at least one of those was made under this Law, and it is meaningful only when breachesRegulations is true. Regulations made under another law do not count. A breach of the fund's own charter (section 21) is not treated as a breach of regulations under ground 2, although it could fall under ground 1 if the charter was among the conditions set at authorization. Ground 3 takes the Minister's opinion that cancellation is desirable for those to whom vacation compensation is payable as an input fact. It does not test reasonableness, hearing rights or judicial review. actorIsMinister is a simplified stand-in for section 25(b), which bars transferring this power to the registrar. No other delegation or office-holder is modeled. Not modeled: the duty in section 37 to consult, before using this power, the national workers' organization that represents the largest number of workers and the national employers' organizations that the Minister considers representative and concerned (see the separate draft R3037789L217); the order on the fund's money in 23(b); and publication in section 24. A true result is not a finding that a cancellation is valid without that consultation. Assumes the section is in force as staged and that the current office-holder is the Minister meant by the text. False means this passage alone does not establish the power. Other provisions may still apply.",
+  "facts": {
+    "actorIsMinister": "Bool",
+    "fundAuthorized": "Bool",
+    "conditionsSet": "Nat",
+    "conditionsMet": "Nat",
+    "breachesRegulations": "Bool",
+    "regulationsUnderThisLaw": "Bool",
+    "ministerOpinesDesirable": "Bool"
+  },
+  "when": "actorIsMinister and fundAuthorized and (conditionsMet < conditionsSet or (breachesRegulations and regulationsUnderThisLaw) or ministerOpinesDesirable)",
+  "requires": "actorIsMinister and fundAuthorized and (conditionsMet < conditionsSet or breachesRegulations or ministerOpinesDesirable)",
+  "examples": [
+    {
+      "input": {
+        "actorIsMinister": true,
+        "fundAuthorized": true,
+        "conditionsSet": 3,
+        "conditionsMet": 2,
+        "breachesRegulations": false,
+        "regulationsUnderThisLaw": false,
+        "ministerOpinesDesirable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "fundAuthorized": true,
+        "conditionsSet": 3,
+        "conditionsMet": 3,
+        "breachesRegulations": false,
+        "regulationsUnderThisLaw": false,
+        "ministerOpinesDesirable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "fundAuthorized": true,
+        "conditionsSet": 3,
+        "conditionsMet": 0,
+        "breachesRegulations": false,
+        "regulationsUnderThisLaw": false,
+        "ministerOpinesDesirable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "fundAuthorized": true,
+        "conditionsSet": 2,
+        "conditionsMet": 2,
+        "breachesRegulations": true,
+        "regulationsUnderThisLaw": true,
+        "ministerOpinesDesirable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "fundAuthorized": true,
+        "conditionsSet": 2,
+        "conditionsMet": 2,
+        "breachesRegulations": true,
+        "regulationsUnderThisLaw": false,
+        "ministerOpinesDesirable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "fundAuthorized": true,
+        "conditionsSet": 2,
+        "conditionsMet": 2,
+        "breachesRegulations": false,
+        "regulationsUnderThisLaw": false,
+        "ministerOpinesDesirable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "fundAuthorized": true,
+        "conditionsSet": 0,
+        "conditionsMet": 0,
+        "breachesRegulations": false,
+        "regulationsUnderThisLaw": false,
+        "ministerOpinesDesirable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": false,
+        "fundAuthorized": true,
+        "conditionsSet": 3,
+        "conditionsMet": 0,
+        "breachesRegulations": true,
+        "regulationsUnderThisLaw": true,
+        "ministerOpinesDesirable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "fundAuthorized": false,
+        "conditionsSet": 3,
+        "conditionsMet": 2,
+        "breachesRegulations": true,
+        "regulationsUnderThisLaw": true,
+        "ministerOpinesDesirable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsMinister": true,
+        "fundAuthorized": true,
+        "conditionsSet": 3,
+        "conditionsMet": 4,
+        "breachesRegulations": false,
+        "regulationsUnderThisLaw": false,
+        "ministerOpinesDesirable": false
+      },
+      "supports": false
+    }
+  ]
+}
