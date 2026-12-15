@@ -1,0 +1,117 @@
+{
+  "source": "R2967518L22:1e289899a29fb4c9d5aa0700d13aee749f9f63166b0d078dd01e3622121b7c38",
+  "quote": "בתובענה לפי חוק זה רשאי בית הדין לעבודה, על פי בקשת אחד הצדדים, למנות מומחה לניתוח עיסוקים מטעמו של בית הדין, אשר יחווה את דעתו לענין השאלה האם העבודות שבמחלוקת הן אותן עבודות, עבודות שוות בעיקרן או עבודות שוות ערך, לפי הענין (להלן - המומחה); לא ביקש צד כלשהו למנות מומחה, רשאי בית הדין למנותו, אם ראה צורך בכך, בנסיבות מיוחדות",
+  "effect": "Supports the Labour Court's discretionary power (not a duty) to appoint a court-side occupational-analysis expert on whether the disputed jobs are the same, substantially equal or of equal value, in a claim under this law.",
+  "limits": "Models only the power to appoint, as a sufficient condition. It does not say the court must appoint, who the expert is or what the opinion decides. A false result means only that §5(א) alone does not establish the power. It does not mean the court cannot appoint an expert under other provisions or procedure rules. claimUnderLaw and expertOnJobComparison are external judgments. claimUnderLaw means the claim is under this law. The appointing court is taken to be the Labour Court because §4(א) gives it exclusive jurisdiction over such claims, so no separate forum fact is modelled. expertOnJobComparison means the appointment sought is of the occupational-analysis expert described in this passage, on whether the jobs are the same, substantially equal or of equal value. False only means this passage does not establish the power for that appointment. Other appointment powers are not excluded. courtSeesNeed and specialCircumstances are taken as inputs and not tested. The text frames only the need as the court's own view (אם ראה צורך), while בנסיבות מיוחדות is a bare qualifier. Assumes the special-circumstances clause governs only appointment when no party asked, and that both need and special circumstances are then required. The wording could be read to attach it to the request branch too; examples 1 and 2 follow the narrower reading. partiesRequesting counts parties to the claim, and one is enough. Non-parties allowed to be heard under §10 are not counted. §10 itself calls them אינם צדדים לתובענה, which supports this. An organization that files the claim under §9 is taken to be a party. Whether the worker it acts for also counts as a party able to request is not resolved. requires is a weaker consequence of when. It records that without a party request, special circumstances are necessary. The Lean proof of it is a consistency check, not independent legal support. Omitted: expert fees and who pays (§5(ב)), procedure rules and the maximum fee (§5(ג)), the procedure regulations in §15(ב), and the burden of proof once the court finds equal work (§6(ב)). The only count boundary is zero versus one requesting party; the passage has no numeric threshold. The §5 heading carries no amendment marker in source revision 2967518. That is not proof it was never amended. Later amendments to other sections were not checked for indirect effect, and commencement (§17) and the §16 repeal of the 1964 law are not modelled. Based on a Wikisource text, not an official current version; whether it applies today is unchecked.",
+  "facts": {
+    "claimUnderLaw": "Bool",
+    "expertOnJobComparison": "Bool",
+    "partiesRequesting": "Nat",
+    "courtSeesNeed": "Bool",
+    "specialCircumstances": "Bool"
+  },
+  "when": "claimUnderLaw and expertOnJobComparison and (partiesRequesting >= 1 or (courtSeesNeed and specialCircumstances))",
+  "requires": "partiesRequesting > 0 or specialCircumstances",
+  "examples": [
+    {
+      "input": {
+        "claimUnderLaw": true,
+        "expertOnJobComparison": true,
+        "partiesRequesting": 1,
+        "courtSeesNeed": false,
+        "specialCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderLaw": true,
+        "expertOnJobComparison": true,
+        "partiesRequesting": 2,
+        "courtSeesNeed": false,
+        "specialCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderLaw": true,
+        "expertOnJobComparison": true,
+        "partiesRequesting": 0,
+        "courtSeesNeed": true,
+        "specialCircumstances": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderLaw": true,
+        "expertOnJobComparison": true,
+        "partiesRequesting": 0,
+        "courtSeesNeed": true,
+        "specialCircumstances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderLaw": true,
+        "expertOnJobComparison": true,
+        "partiesRequesting": 0,
+        "courtSeesNeed": false,
+        "specialCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderLaw": true,
+        "expertOnJobComparison": true,
+        "partiesRequesting": 0,
+        "courtSeesNeed": false,
+        "specialCircumstances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderLaw": false,
+        "expertOnJobComparison": true,
+        "partiesRequesting": 1,
+        "courtSeesNeed": true,
+        "specialCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderLaw": true,
+        "expertOnJobComparison": false,
+        "partiesRequesting": 1,
+        "courtSeesNeed": false,
+        "specialCircumstances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderLaw": true,
+        "expertOnJobComparison": false,
+        "partiesRequesting": 0,
+        "courtSeesNeed": true,
+        "specialCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderLaw": true,
+        "expertOnJobComparison": true,
+        "partiesRequesting": 1,
+        "courtSeesNeed": true,
+        "specialCircumstances": true
+      },
+      "supports": true
+    }
+  ]
+}
