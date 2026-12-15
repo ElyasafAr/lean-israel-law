@@ -1,0 +1,172 @@
+{
+  "source": "R3011349L52:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "בהפרה חוזרת ייווסף על העיצום הכספי שהיה ניתן להטיל בשלה אילו היתה הפרה ראשונה, סכום השווה לעיצום הכספי כאמור; לעניין זה, \"הפרה חוזרת\" - הפרת הוראה המנויה [[בתוספת השנייה]], בתוך שנתיים מהפרה קודמת של אותה הוראה שבשלה הוטל על המפר עיצום כספי או שבשלה הורשע",
+  "effect": "The new violation counts as a repeat violation under section 4(b): a violation of a Second Schedule provision within two years of an earlier violation of the same provision, for which the same violator was sanctioned or convicted. Section 4(b) then adds, to the sanction that could have been imposed for a first violation, an amount equal to it. This rule supports only the classification as a repeat violation. It does not say that any sanction is imposed or owed, or what the amount is.",
+  "limits": "Models only the classification of a repeat violation, not the amount, the section 4(a) daily addition, or whether the Commissioner imposes a sanction at all. The addition attaches only to a financial sanction actually imposed for the new violation. That is discretionary (section 3 says the Commissioner may; section 7(a) decision; an administrative warning under 15(a) may replace a notice of intent) and no proceedings continue after an indictment (13(b)). Reductions under section 8 and updating under section 9 are not modelled, so whether the added amount follows a reduced or an updated sanction is unresolved. The four Bool facts are external judgments: the new act violates a provision listed in the Second Schedule; the earlier act violated the same provision; the person now in violation is the person on whom the sanction was imposed or who was convicted for the earlier violation (the text says on the violator; successors, transferred businesses and corporation versus officer are not resolved); and a financial sanction was imposed, or a conviction entered, for the earlier violation (sanction and conviction are not distinguished). The relative pronoun in the text is read as referring to the earlier violation, though violation and provision are both feminine. daysSincePrior is the whole number of days from the date of the earlier violation (day 0) to the date of the new violation. windowDays is the number of days from the date of the earlier violation to the same date two years later. The reader supplies it from the calendar and nothing here checks it: 730, or 731 if a 29 February falls inside the span. Only those two values are accepted, so the same elapsed time can give opposite results (731 days is outside a 730-day window and inside a 731-day one). For an earlier continuing violation (section 4(a)) the start date is unresolved. Following the Interpretation Law section 10(b) as staged in sources/2934042.txt and not checked for later amendment, a period of years after an event ends on the same-numbered day two years later (the last day of the month if it lacks that day), so the second anniversary is treated as inside the window. Whether that law governs a look-back period of this kind is for a human reviewer. Section 10(c) of that law, under which rest days at the end of a period do not count, could lengthen the window and is not modelled. A new violation on the same day as the earlier one (0 days) is not supported. The text does not decide it, so this is a conservative modelling choice, and the 0-day example records that choice and not a result from the text. Time runs from the earlier violation, as the text says, not from the date of the sanction or conviction. That competing reading is not adopted, and no example tests it because no input records the sanction date. The text does not say whether the earlier sanction or conviction must predate the new violation; the reader decides priorPenalized. Examples with windowDays outside 730 to 731 (365, 1000) test only this draft's input guard, not the statute. Not modelled: a sanction under appeal or with payment stayed (9(a), 22(a)), cancelled or reduced on appeal (20, 22(b)), repayment after an indictment (13(b)); whether two violations of different sections bundled in one Second Schedule entry (for example Part A item 3 or Part B item 2) are the same provision, which is left to sameProvision; changes to the Second Schedule over time (it is amendable by order and some items, such as Part A item 5, are deleted); corporate or officer liability (14); a history of only an administrative warning, where 15(d)(2) has its own route that runs two years from delivery of the warning and not from the violation; and section 16(b), which applies this subchapter, section 4 included, to service orderers for Third Schedule violations, so scheduledProvision false does not rule out the addition by that route. False means this rule alone does not establish the classification.",
+  "facts": {
+    "scheduledProvision": "Bool",
+    "sameProvision": "Bool",
+    "sameViolator": "Bool",
+    "priorPenalized": "Bool",
+    "daysSincePrior": "Nat",
+    "windowDays": "Nat"
+  },
+  "when": "scheduledProvision and sameProvision and sameViolator and priorPenalized and daysSincePrior > 0 and windowDays >= 730 and windowDays <= 731 and daysSincePrior <= windowDays",
+  "requires": "daysSincePrior <= 731",
+  "examples": [
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 200,
+        "windowDays": 730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 1,
+        "windowDays": 730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 730,
+        "windowDays": 730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 731,
+        "windowDays": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 731,
+        "windowDays": 731
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 732,
+        "windowDays": 731
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 800,
+        "windowDays": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": false,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 100,
+        "windowDays": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": false,
+        "priorPenalized": true,
+        "daysSincePrior": 100,
+        "windowDays": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": false,
+        "daysSincePrior": 100,
+        "windowDays": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduledProvision": false,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 100,
+        "windowDays": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 0,
+        "windowDays": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 100,
+        "windowDays": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduledProvision": true,
+        "sameProvision": true,
+        "sameViolator": true,
+        "priorPenalized": true,
+        "daysSincePrior": 900,
+        "windowDays": 1000
+      },
+      "supports": false
+    }
+  ]
+}
