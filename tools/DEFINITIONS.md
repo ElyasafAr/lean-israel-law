@@ -19,6 +19,7 @@ This is a comparison of texts. It is not a legal conclusion.
 | Same except grammatical gender or number | See the first rule below | `כהגדרתו` and `כהגדרתה` with one target |
 | Same through the reference | One text matches the definition that the other refers to | `עובד במשכורת` in חוק הודעה מוקדמת, through חוק פיצויי פיטורים, and חוק דמי מחלה |
 | Same words that may point to a different provision | Equal words such as `בחוק זה` or `סעיף 2` can mean something else in each law | |
+| May refer to it | The text cites this law, but the exact definition is not confirmed. The reference line explains why | `מאגר מידע` in תקנות הגנת הפרטיות cites section 7, and the law now defines it in sections 3 and 23 |
 | Different text | None of the labels above applies | `מזמין שירות`: `מקבלן שירות` in חוק עבודת הנוער, `מקבלן` in חוק להגברת האכיפה |
 
 Different text can still have the same meaning. Terms that contain the search
@@ -43,7 +44,9 @@ and many definitions open with `בחוק זה`. Each result shows its stated sco
 **Explicit contradictions.** The tool reports only three kinds:
 
 - different age limits or minimum ages in a short definition
-- different numbers in an otherwise equal sentence, apart from calendar years
+- different numbers in an otherwise equal sentence. Calendar years and the
+  numbers of sections, standards and other cited sources do not count. `22`,
+  `22.00` and `22:00` are one time if any of the texts prints that place as a time
 - one text that includes exactly what another excludes (`לרבות` and `למעט`)
 
 Each one shows the values, the type of each instrument, its rank and its date.
@@ -76,6 +79,18 @@ References use the links in the Wikisource pages and the same
 words without a link. A result states when a target is not identified, when the
 cited year differs, and when the term was not found at the target.
 
+A target is confirmed only if the citation leads to exactly one definition: the
+only one in each cited section, or the only one in a law cited as a whole. A
+schedule counts separately from the body. Otherwise the definitions found there
+are candidates. They stay visible with a warning. The tool does not say that the
+text refers to them, does not use them to call texts the same, and does not list
+such a pair as a contradiction. These cases give candidates:
+
+- the term is defined in the cited law, but not in the cited section
+- the law or the section has several definitions of the term
+- the text cites a chapter, part or schedule, or a place that was not decoded
+- the cited year differs, or the text names an instrument other than the linked one
+
 Sometimes the text names one instrument and the link leads to another. Section
 25 of חוק הפרשנות reads a reference as including a provision that replaced the
 cited one, so the link can be right. The result shows both names.
@@ -101,5 +116,7 @@ python3 tools/make-site.py --ui-only
 ```
 
 The files in `docs/data/definitions/` are separate from the search index and the
-finding IDs. `python3 tools/definitions.py --check` compares them with the source
-pages. The site build stops if they belong to another catalog or revision.
+finding IDs. `--check` compares the catalog, the page revisions and the file
+hashes. It does not read the source pages, so it cannot find an outdated
+extraction. `--check-source` rebuilds everything from the pages and compares each
+file. The site build stops if the files belong to another catalog or revision.

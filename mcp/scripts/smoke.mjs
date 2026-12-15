@@ -212,7 +212,14 @@ try {
   const sick = definitionIn(salaried, "חוק דמי מחלה");
   assert.equal(notice.kind, "by_reference");
   assert.deepEqual(notice.references[0].target, { law_id: severance.instrument.law_id, title: "חוק פיצויי פיטורים", sections: ["12"] });
-  assert.equal(notice.references[0].possible_definitions[0].definition_id, severance.definition_id);
+  assert.equal(notice.references[0].confirmed_definitions[0].definition_id, severance.definition_id);
+  const citing = (await call("compare_definitions", { term: "מאגר מידע", limit: 25 })).definitions
+    .flatMap(item => item.references ?? []).find(ref => ref.definition === "in_cited_instrument_but_another_section");
+  assert.equal(citing.target_confirmed, false);
+  assert.equal(citing.confirmed_definitions, undefined);
+  assert.ok(citing.possible_definitions.length);
+  assert.equal((await call("compare_definitions", { term: "משכנתה" })).term, "משכנתה");
+  assert.equal((await call("compare_definitions", { term: "עבודת לילה", contradictions_only: true })).matches, 0);
   assert.deepEqual(severance.instrument.in_force, { date: "1964-01-01", basis: "commencement_stated_in_text" });
   const compared = await call("compare_definitions", { term: "עובד במשכורת", compare_to: notice.definition_id });
   assert.equal(compared.definitions[0].definition_id, notice.definition_id);

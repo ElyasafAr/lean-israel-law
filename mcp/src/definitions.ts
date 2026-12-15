@@ -20,7 +20,9 @@ const roles: Record<string, string> = {
 const names = {
   refers: "selected_definition_refers_to_this", referred: "refers_to_selected_definition", "same-target": "same_reference_target",
   same: "same_text", spelling: "same_except_spelling_or_punctuation", form: "same_except_gender_or_number",
-  via: "same_through_reference", own: "same_words_possibly_different_provision", different: "different_text", deleted: "repealed",
+  via: "same_through_reference",
+  "maybe-refers": "selected_definition_may_refer_to_this", "maybe-referred": "may_refer_to_selected_definition",
+  own: "same_words_possibly_different_provision", different: "different_text", deleted: "repealed",
 } as const;
 const statuses: Record<string, string> = {
   resolved: "resolved", year: "cited_year_differs", several: "several_targets", ambiguous: "ambiguous",
@@ -34,6 +36,7 @@ const notes = [
   "Interpretation Law ss. 5-6: masculine and feminine, and singular and plural, include one another. Recognized differences of this kind are not reported as different text.",
   "Harmony is the tool's working principle: definitions are read together unless an explicit contradiction is listed. Interpretation Law s. 2 itself extends a definition only to regulations made under the same enactment. Check each scope.",
   "Rank: Basic Law (1), law or ordinance (2), regulations, orders and other executive acts (3), internal guideline (4, no force of law). Null means that the title does not settle the rank. Emergency regulations can temporarily change a law (Basic Law: The Government, s. 39(c)).",
+  "confirmed_definitions are reached through the exact instrument and section that the text cites. possible_definitions are candidates only: do not state that the text refers to them.",
   "Contradictions are limited to ages, numbers in the same sentence, and including what another text excludes. Others can exist.",
 ];
 
@@ -82,7 +85,8 @@ export async function readDefinitions(data: SnapshotData, options: {
     words: ref.w, status: statuses[ref.s],
     ...(ref.to !== undefined && { target: { law_id: laws[ref.to][0], title: laws[ref.to][1], sections: ref.l ?? [] } }),
     ...(ref.f && { definition: located[ref.f] }),
-    ...(ref.d && { possible_definitions: ref.d.slice(0, 5).map(target), possible_definition_count: ref.d.length }),
+    ...(ref.d && { confirmed_definitions: ref.d.slice(0, 5).map(target), confirmed_definition_count: ref.d.length }),
+    ...(ref.m && { possible_definitions: ref.m.slice(0, 5).map(target), possible_definition_count: ref.m.length, target_confirmed: false }),
     ...(ref.e && { named_in_text: ref.e, warning: "Wikisource links these words to a different instrument. It may be a replacement under Interpretation Law s. 25." }),
   });
   const contradiction = (i: number, j: number) => {
@@ -123,7 +127,7 @@ export async function readDefinitions(data: SnapshotData, options: {
         : { relation_counts: {
           same_text: counts.same ?? 0, same_except_spelling_or_punctuation: counts.spelling ?? 0,
           same_except_gender_or_number: counts.form ?? 0, same_through_reference: counts.via ?? 0,
-          same_reference_target: counts["same-target"] ?? 0, referred_to_by: counts.referred ?? 0,
+          same_reference_target: counts["same-target"] ?? 0, referred_to_by: counts.referred ?? 0, possibly_referred_to_by: counts["maybe-referred"] ?? 0,
           same_words_possibly_different_provision: counts.own ?? 0, different_text: counts.different ?? 0,
         } }),
       contradictions: clashes.slice(0, 5).map(i => contradiction(i, j)), contradiction_count: clashes.length,

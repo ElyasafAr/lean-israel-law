@@ -1,18 +1,23 @@
 // Compare extracted definitions. Shared by the website and the MCP server.
 // tools/definitions.py does the reading. This file only relates its results.
 
-/** @typedef {{w: string, s: string, to?: number, l?: string[], c?: string, e?: string, u?: boolean, t?: string, f?: string, d?: number[]}} Ref */
+/** @typedef {{w: string, s: string, to?: number, l?: string[], c?: string, e?: string, u?: boolean, t?: string, f?: string, d?: number[], m?: number[]}} Ref */
+// d lists confirmed targets. m lists candidates: shown with a warning, never asserted.
 /** @typedef {{id: number, law: number, t: string, n: number, x: string, g: number[], sec?: string, sc?: string, q?: string, r?: string, all?: string[], own?: 1, del?: 1, cut?: 1, refs?: Ref[]}} Definition */
 /** @typedef {{id: number, law: number, t: string, sec: string, x: string}} Outside */
-/** @typedef {{d: Definition[], c?: [string, [number, string | number][]][], o?: Outside[]}} Entry */
+/** @typedef {{d: Definition[], c?: [string, [number, string | number, string?][]][], o?: Outside[]}} Entry */
 /** @typedef {[type: string, start: (string | number | null)[], gendered?: 1]} Instrument */
-/** @typedef {"refers" | "referred" | "same-target" | "same" | "spelling" | "form" | "via" | "own" | "different" | "deleted"} Relation */
+/** @typedef {"refers" | "referred" | "maybe-refers" | "maybe-referred" | "same-target" | "same" | "spelling" | "form" | "via" | "own" | "different" | "deleted"} Relation */
 
-/** @param {string} text @param {Record<string, string>} forms */
+/** Must give the key that term_key in tools/definitions.py gives.
+ * @param {string} text @param {Record<string, string>} forms */
 export function termKey(text, forms) {
-  const clean = text.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[”“„״‟]/g, '"').replace(/[׳’‘]/g, "'");
+  const clean = text.normalize("NFKD").replace(/[\p{M}\p{Cf}]/gu, "").replace(/[”“„״‟]/g, '"').replace(/[׳’‘]/g, "'");
   const words = clean.match(/[א-ת]+(?:["'][א-ת]+)?'?|[A-Za-z]+|\d+(?:[.,:/]\d+)*%?/g) ?? [];
-  return words.map(word => forms[word] ?? word).join(" ").replace(/(^| )(?:בת|בני|בנות) זוג(?= |$)/g, "$1בן זוג");
+  const keys = words.map(word => forms[word] ?? word);
+  // המבקשת / המבקש
+  if (keys.length === 1 && keys[0][0] === "ה" && (forms[keys[0].slice(1)] ?? "").length > 2) keys[0] = "ה" + forms[keys[0].slice(1)];
+  return keys.join(" ").replace(/(^| )(?:בת|בני|בנות) זוג(?= |$)/g, "$1בן זוג");
 }
 
 /** @param {string} key */
@@ -41,6 +46,7 @@ export function findTerms(query, index, limit = 12) {
 
 const adopts = (/** @type {Definition} */ d) => d.r === "whole" || d.r === "plus";
 const targets = (/** @type {Definition} */ d) => adopts(d) ? (d.refs ?? []).flatMap(ref => ref.d ?? []) : [];
+const candidates = (/** @type {Definition} */ d) => adopts(d) ? (d.refs ?? []).flatMap(ref => ref.m ?? []) : [];
 /** @type {WeakMap<Definition, string>} */
 const addresses = new WeakMap();
 /** @param {Definition} d */
@@ -58,8 +64,10 @@ function sameTarget(a, b) {
   if (!adopts(a) || !adopts(b) || a.refs?.length !== 1 || b.refs?.length !== 1) return false;
   const [x, y] = [a.refs[0], b.refs[0]];
   if (x.to === undefined || x.to !== y.to || x.s !== "resolved" || y.s !== "resolved" || (x.t ?? "") !== (y.t ?? "")) return false;
+  // The text names one instrument and the link leads to another, so the source is not certain.
+  if (x.e || y.e) return false;
   if (x.d && y.d) return x.d.join() === y.d.join();
-  return !x.d && !y.d && !x.u && !y.u && JSON.stringify(x.l ?? []) === JSON.stringify(y.l ?? []);
+  return !x.d && !y.d && !x.u && !y.u && (x.c ?? "") === (y.c ?? "") && JSON.stringify(x.l ?? []) === JSON.stringify(y.l ?? []);
 }
 
 /** How definition b stands to definition a, reading from a.
@@ -73,6 +81,9 @@ export function relations(entry, i, j) {
   const ta = targets(a), tb = targets(b);
   if (ta.includes(b.id)) found.push("refers");
   if (tb.includes(a.id)) found.push("referred");
+  const possible = [];
+  if (candidates(a).includes(b.id)) possible.push(/** @type {const} */ ("maybe-refers"));
+  if (candidates(b).includes(a.id)) possible.push(/** @type {const} */ ("maybe-referred"));
   if (sameTarget(a, b)) found.push("same-target");
 
   const level = a.g.findIndex((group, n) => group === b.g[n]);
@@ -90,20 +101,22 @@ export function relations(entry, i, j) {
     if ((fa || fb) && ea.id !== eb.id && !ea.own && !eb.own && ea.g.some((group, n) => group === eb.g[n])) found.push("via");
     if (!found.length) found.push("different");
   }
-  return found;
+  const weak = (/** @type {Relation} */ name) => name === "own" || name === "different";
+  return [...found.filter(name => !weak(name)), ...possible, ...found.filter(weak)];
 }
 
 /** Explicitly incompatible values. A different wording alone is never listed.
+ * A pair that a reference joins, or may join, is not called a contradiction.
  * @param {Entry} entry @param {number} i @param {number} j */
 export function conflict(entry, i, j) {
   if (i === j || relations(entry, i, j).some(r => !["different", "own"].includes(r))) return null;
   for (const [kind, members] of entry.c ?? []) {
-    const mine = members.filter(m => m[0] === i).map(m => m[1]);
-    const other = members.filter(m => m[0] === j).map(m => m[1]);
+    const mine = members.filter(m => m[0] === i).map(m => [m[1], m[2] ?? m[1]]);
+    const other = members.filter(m => m[0] === j).map(m => [m[1], m[2] ?? m[1]]);
     const clash = mine.length && other.length && (kind === "scope"
-      ? String(mine[0]).split(" ")[0] !== String(other[0]).split(" ")[0]
-      : mine[0] !== other[0]);
-    if (clash) return { kind, values: [mine[0], other[0]] };
+      ? String(mine[0][0]).split(" ")[0] !== String(other[0][0]).split(" ")[0]
+      : mine[0][1] !== other[0][1]);
+    if (clash) return { kind, values: [mine[0][0], other[0][0]] };
   }
   return null;
 }

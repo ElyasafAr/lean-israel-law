@@ -6,7 +6,8 @@ the decoder in refs.py. Writes docs/data/definitions/, which is separate
 from the search index because published finding IDs depend on that index.
 
     python3 tools/definitions.py              rebuild from source/wikisource
-    python3 tools/definitions.py --check      validate the committed files
+    python3 tools/definitions.py --check      catalog, revisions and file hashes only
+    python3 tools/definitions.py --check-source  rebuild from the pages and compare
     python3 tools/definitions.py --term עובד  print the definitions of a term
 
 The result compares texts. It does not decide what a term means in law.
@@ -19,6 +20,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 import unicodedata
 
 import refs
@@ -145,10 +147,16 @@ class Words:
 
 
 def term_key(term):
-    """One lookup entry for grammatical forms of a person, and only for those."""
-    words = Words()
-    text = re.sub(r"(?<![א-ת])(?:בת|בני|בנות)[ -]זוג(?![א-ת])", "בן זוג", exact_key(term))
-    return " ".join(words.form(w) if len(w) > 3 or w in FORMS else w for w in WORD.findall(text))
+    """One lookup entry for grammatical forms of a person, and only for those.
+
+    termKey in site-src/definitions-core.js must give the same key for every printed
+    term. Do not use Words here: its suffix rules are for running text, where
+    "כהגדרתה" equals "כהגדרתו". In a term they would turn עמותה into עמותו.
+    """
+    words = [FORMS.get(w, w) for w in WORD.findall(exact_key(term))]
+    if len(words) == 1 and words[0][0] == "ה" and len(FORMS.get(words[0][1:], "")) > 2:
+        words = ["ה" + FORMS[words[0][1:]]]      # המבקשת / המבקש
+    return re.sub(r"(^| )(?:בת|בני|בנות) זוג(?= |$)", r"\1בן זוג", " ".join(words))
 
 
 def visible(raw):
@@ -446,6 +454,19 @@ AGE = re.compile(r"(?:(?<![א-ת])ש?(?:עדיין\s+)?(טרם|לא)\s+)?ש?מל
 INCLUDE = re.compile(r"(?<![א-ת])ו?(לרבות|למעט)\s+([^,;.:()]{3,80}?)(?=\s*(?:[,;.:()]|$|\s(?:לרבות|ולרבות|למעט|ולמעט|ובלבד)\s))")
 
 
+# A standard or provision number names a source. It is not a quantity.
+IDENTIFIER = re.compile(
+    r"(?<![א-ת])[ובלמשהכ]{0,3}(?:ת\"י|תקן|תקנים|פ\.א\.ר\.?|סעי(?:ף|פים)|תקנ(?:ה|ות)|פסק(?:ה|אות)|פרק|סימן|חלק|פרט|פריט|"
+    r"טופס|תוספת|נספח|מס')(?:\s+(?:ישראלי|קטן|קטנה|משנה|מס'))?\s+\d+(?:[./]\d+)*(?![\d%])")
+# The same applies to every number that an adopting phrase cites, up to the next clause.
+CITATION = re.compile(ADOPT.pattern + r".*?(?=[,:](?!\d)|;|\s(?:ו?ש?אינ[א-ת]*|ו?ש?לא|ובלבד|ו?לענ?י?ין|ו?לרבות|ו?למעט|ו?ה?ש?עול[א-ת]*)(?![א-ת])|$)", re.S)
+
+
+def spell_digits(match):
+    """Keep a cited number in the sentence as letters, so that two sources stay two sentences."""
+    return re.sub(r"\d", lambda d: "abcdefghij"[int(d[0])], match[0])
+
+
 def facts(text, linked, words):
     """Values that can be set against another definition without reading intent."""
     out = {}
@@ -464,6 +485,8 @@ def facts(text, linked, words):
         if shown:
             masked = masked.replace(shown, " " + re.sub(r"\d", "#", shown) + " ")
 
+    masked = IDENTIFIER.sub(spell_digits, CITATION.sub(spell_digits, masked))
+
     def take(match):
         # Two budget years or index months describe different periods, not a conflict.
         if re.fullmatch(r"1[89]\d\d|20\d\d", match[0]):
@@ -478,13 +501,34 @@ def facts(text, linked, words):
 
 
 def number_key(value):
-    return re.sub(r"^0+(?=\d)", "", value.replace(",", "").replace(":", "."))
+    """1,200 equals 1200, and 3.50 equals 3.5."""
+    value = re.sub(r"^0+(?=\d)", "", value.replace(",", ""))
+    return re.sub(r"\.?0+(?=%?$)", "", value) if re.fullmatch(r"\d+\.\d+%?", value) else value
+
+
+def clock(value):
+    """22, 22.00 and 22:00 as one time of day, or None."""
+    match = re.fullmatch(r"(\d{1,2})(?:[.:](\d\d))?", value)
+    if not match or int(match[1]) > 24 or int(match[2] or 0) > 59:
+        return None
+    return f"{int(match[1]) % 24:02d}:{match[2] or '00'}"
+
+
+def value_keys(members):
+    """Comparable values for one sentence. A slot that any text prints as 22:00 holds a time in all of them."""
+    columns = []
+    for column in zip(*members, strict=True):
+        times = [clock(v) for v in column]
+        timed = None not in times and any(":" in v for v in column)
+        columns.append(times if timed else [number_key(v) for v in column])
+    return [" · ".join(row) for row in zip(*columns, strict=True)]
 
 
 def contradictions(group):
     """Pairs of texts that state incompatible values. Everything else stays 'different'.
 
     Returns [kind, [[position, value], ...]] sets. Members with equal values agree.
+    A third item is the value to compare by, when equal values are printed differently.
     """
     out, frames, ages = [], collections.defaultdict(list), collections.defaultdict(list)
     includes, excludes = collections.defaultdict(list), collections.defaultdict(list)
@@ -495,7 +539,7 @@ def contradictions(group):
         if "age" in f:
             ages[f["age"][0]].append([i, f["age"][1]])
         elif "frame" in f:
-            frames[f["frame"]].append([i, " · ".join(f["values"])])
+            frames[f["frame"]].append([i, f["values"]])
         for key, phrase in f.get("in", {}).items():
             includes[key].append([i, phrase])
         for key, phrase in f.get("out", {}).items():
@@ -504,9 +548,12 @@ def contradictions(group):
         if len({v for _, v in members}) > 1:
             out.append(["age-" + side, members])
     for members in frames.values():
-        if len({" ".join(number_key(x) for x in v.split(" · ")) for _, v in members}) > 1:
-            out.append(["value", members])
-    for key in includes.keys() & excludes.keys():
+        keys = value_keys([v for _, v in members])
+        if len(set(keys)) > 1:
+            shown = [" · ".join(v) for _, v in members]
+            plainly = len(set(shown)) == len(set(keys))
+            out.append(["value", [[i, v] if plainly else [i, v, key] for (i, _), v, key in zip(members, shown, keys)]])
+    for key in sorted(includes.keys() & excludes.keys()):
         members = [[i, "לרבות " + p] for i, p in includes[key]] + [[i, "למעט " + p] for i, p in excludes[key]]
         if len({i for i, _ in members}) > 1:
             out.append(["scope", members])
@@ -534,6 +581,8 @@ def collect(insts, texts, redirects, pairs=()):
 
     # Keep the decoder's view of one instrument only where a definition needs it.
     raw = {k: list(extract(text)) for k, text in texts.items()}
+    # Section 1 of a schedule is not section 1 of the law.
+    starts = {k: [(s["line"], s["ctx"]) for s in insts[k]["sections"]] for k in raw}
     for k, text in texts.items():
         read = {p[0] for d in raw[k] for p in d["parts"]}
         for n, line in enumerate(COMMENT.sub(lambda m: "\n" * m[0].count("\n"), text).split("\n"), 1):
@@ -568,7 +617,9 @@ def collect(insts, texts, redirects, pairs=()):
                            if j < len(p[3]) and p[3][j][0] >= p[1])
             alias = bool(linked) and exact_key(text) == exact_key(linked[0])
             out.append(dict(
-                law=k, terms=terms, section=d["section"], title=d["title"], line=d["line"], kind=d["kind"],
+                law=k, terms=terms, section=d["section"],
+                ctx=next((ctx for line, ctx in reversed(starts[k]) if line <= d["line"]), "body"),
+                title=d["title"], line=d["line"], kind=d["kind"],
                 scope=d["scope"], qualifier=d["qualifier"], text=text, deleted=deleted, refs=found,
                 role="alias" if alias and not found else role(d, found, text),
                 own=bool(internal or RELATIVE.search(text)),
@@ -588,9 +639,31 @@ def collect(insts, texts, redirects, pairs=()):
             if d["role"] == "part" and not ref["term"]:
                 continue
             hits = [j for t in options for j in by_law.get((ref["to"], term_key(t)), ()) if j != i]
-            inside = [j for j in hits if out[j]["section"] in ref["labels"]]
-            ref["target"] = sorted(set(inside if inside else hits))
+            ref["target"] = sorted(set(hits))
     return out, skipped
+
+
+# "סעיף 6 לחוק" without a decoded section number: the place is cited but not known.
+PLACE = re.compile(r"(?<![א-ת])[ובלמשה]{0,3}(?:סעי(?:ף|פים)|תקנה|פסקה|פרט|תוספת|פרק|סימן|חלק|נספח)(?![א-ת])")
+
+
+def locate(ref, hits, definitions):
+    """Split the definitions found at the cited instrument: (where, confirmed, candidates).
+
+    A target is confirmed only if the text leads to exactly one definition: the only one in
+    each cited section, or the only one in an instrument cited as a whole.
+    """
+    inside = [j for j in hits if definitions[j]["section"] in ref["labels"] and definitions[j]["ctx"] == ref["ctx"]]
+    where = "none" if not hits else "section" if inside else "elsewhere" if ref["labels"] else "law"
+    found = inside or hits
+    if ref["labels"]:
+        sure = bool(inside) and len({definitions[j]["section"] for j in inside}) == len(inside)
+    else:
+        sure = len(hits) == 1 and not ref.get("unit") and not PLACE.search(ref["words"])
+    # A different year, or a printed name that the link does not match, leaves the instrument itself open.
+    if ref["status"] != "resolved" or ref.get("editor"):
+        sure = False
+    return where, found if sure else [], [] if sure else found
 
 
 def display_ref(ref, key, whole, definitions):
@@ -598,9 +671,9 @@ def display_ref(ref, key, whole, definitions):
     row = {"w": ref["words"], "s": ref["status"]}
     wanted = term_key(ref["term"]) if ref["term"] else key
     target = [j for j in ref["target"] if wanted in map(term_key, definitions[j]["terms"])]
+    where, confirmed, candidates = locate(ref, target, definitions)
     if ref["to"] is not None and (whole or ref["term"]):
-        inside = any(definitions[j]["section"] in ref["labels"] for j in target)
-        row["f"] = ("none" if not target else "section" if inside else "elsewhere" if ref["labels"] else "law")
+        row["f"] = where
     if ref["to"] is not None:
         row["to"] = ref["to"]
     if ref["labels"]:
@@ -610,8 +683,10 @@ def display_ref(ref, key, whole, definitions):
     for source, name in (("editor", "e"), ("unit", "u"), ("term", "t")):
         if ref.get(source):
             row[name] = ref[source]
-    if target:
-        row["d"] = target
+    if confirmed:
+        row["d"] = confirmed
+    if candidates:
+        row["m"] = candidates
     return row
 
 
@@ -649,7 +724,7 @@ def package(definitions):
         if conflicts:
             entry["c"] = conflicts
         # Include the adopted text, so a reference can be read and compared in place.
-        outside = sorted({j for row in rows for r in row.get("refs", ()) for j in r.get("d", ())} - set(ids))
+        outside = sorted({j for row in rows for r in row.get("refs", ()) for j in (*r.get("d", ()), *r.get("m", ()))} - set(ids))
         if outside:
             entry["o"] = [{"id": j, "law": definitions[j]["law"], "t": definitions[j]["terms"][0],
                            "sec": definitions[j]["section"], "x": definitions[j]["text"][:TEXT_LIMIT]} for j in outside]
@@ -708,6 +783,13 @@ def validate(laws, revisions, out):
     return manifest
 
 
+def stale(expected, out):
+    """Names of the files that a rebuild would change."""
+    names = {p.name for p in expected.glob("*.json")} | {p.name for p in out.glob("*.json")}
+    return sorted(n for n in names if not (expected / n).exists() or not (out / n).exists() or
+                  (expected / n).read_bytes() != (out / n).read_bytes())
+
+
 def load_source(source, laws, revisions):
     manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
     pages = {p["title"]: p for p in manifest}
@@ -736,7 +818,8 @@ def show(term, laws):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", type=Path, default=ROOT / "source/wikisource")
-    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--check", action="store_true", help="check the catalog, revisions and file hashes, without source pages")
+    parser.add_argument("--check-source", action="store_true", help="rebuild from --source and compare every file")
     parser.add_argument("--term")
     args = parser.parse_args()
     data = ROOT / "docs/data"
@@ -744,13 +827,20 @@ def main():
     revisions = json.loads((data / "search/manifest.json").read_text(encoding="utf-8"))["revisions"]
     if args.check:
         validate(laws, revisions, OUT)
-        print("Definition files match the catalog")
+        print("Definition files match the catalog and their recorded hashes. Source pages were not read.")
         return 0
     if args.term:
         return show(args.term, laws)
     pairs = json.loads((data / "search/spelling.json").read_text(encoding="utf-8"))["pairs"]
     insts, texts, redirects = load_source(args.source, laws, revisions)
     definitions, skipped = collect(insts, texts, redirects, pairs)
+    if args.check_source:
+        with tempfile.TemporaryDirectory() as dirname:
+            write(Path(dirname), laws, revisions, insts, texts, definitions, skipped)
+            changed = stale(Path(dirname), OUT)
+        print("Definition files differ from a rebuild: " + ", ".join(changed) if changed
+              else "Definition files match a rebuild from the source pages")
+        return 1 if changed else 0
     manifest = write(OUT, laws, revisions, insts, texts, definitions, skipped)
     print(json.dumps({k: v for k, v in manifest.items() if k != "hashes"}, ensure_ascii=False, indent=1))
     return 0

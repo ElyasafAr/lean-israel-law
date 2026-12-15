@@ -124,6 +124,7 @@ class Rules(unittest.TestCase):
 
     def test_gender_and_number_follow_the_interpretation_law(self):
         self.assertEqual(D.term_key("עובדות"), D.term_key("עובד"))
+        self.assertEqual(D.term_key("המבקשת"), D.term_key("המבקש"))
         self.assertEqual(self.words.form_key("כהגדרתה בחוק העיקרי"), self.words.form_key("כהגדרתם בחוק העיקרי"))
         self.assertEqual(self.words.form_key("מי שהוא עובד"), self.words.form_key("מי שהיא עובדת").replace("שהיא", "שהוא"))
 
@@ -144,6 +145,58 @@ class Rules(unittest.TestCase):
         cited = [dict(facts=D.facts(f"כל מי שחל עליו {s} לחוק זה", [s], self.words), deleted=False)
                  for s in ("סעיף 5", "סעיף 9")]
         self.assertEqual(D.contradictions(cited), [])
+
+    def test_one_time_written_two_ways_is_not_a_contradiction(self):
+        # עבודת לילה in two real instruments.
+        text = "עבודה ששתי שעות ממנה, לפחות, הן בתחום השעות שבין {} ובין {};"
+        short, full, later = (self.facts(text.format(*t)) for t in (("22", "06.00"), ("22:00", "06:00"), ("23:00", "06:00")))
+        self.assertEqual(D.contradictions([short, full]), [])
+        (kind, members), = D.contradictions([short, full, later])
+        self.assertEqual(kind, "value")
+        # Printed forms stay as printed. The third item lets a client see that the first two agree.
+        self.assertEqual([m[1] for m in members], ["22 · 06.00", "22:00 · 06:00", "23:00 · 06:00"])
+        self.assertEqual(members[0][2], members[1][2])
+        self.assertNotEqual(members[1][2], members[2][2])
+
+    def test_identifiers_of_cited_sources_are_not_quantities(self):
+        for a, b in (("כהגדרתם בתקנת פ.א.ר 117.3;", "כהגדרתם בתקנת פ.א.ר 121.467;"),
+                     ('כהגדרתם בת"י 1918 חלק 6;', 'כהגדרתם בת"י 1918 חלק 1;'),
+                     ('מוצר שעומד בכל דרישות ת"י 900 לפי העניין', 'מוצר שעומד בכל דרישות ת"י 1220 לפי העניין')):
+            self.assertEqual(D.contradictions([self.facts(a), self.facts(b)]), [], a)
+
+    def test_a_changed_threshold_is_still_a_contradiction(self):
+        text = "יצרן שמכסתו הקובעת אינה עולה על {} ליטרים;"
+        (kind, members), = D.contradictions([self.facts(text.format(n)) for n in ("700,000", "300,000")])
+        self.assertEqual((kind, members), ("value", [[0, "700,000"], [1, "300,000"]]))
+        self.assertEqual(D.contradictions([self.facts(text.format(n)) for n in ("700,000", "700000")]), [])
+        # A quantity that follows a citation, after a new clause, still counts.
+        text = "כהגדרתו בתקנות ההתחשבנות, ולעניין בית חולים בפריפריה - מכפלת מספר המיטות ב-{};"
+        self.assertEqual(len(D.contradictions([self.facts(text.format(n)) for n in ("1.3", "1.15")])), 1)
+
+    def test_contradictions_come_in_a_fixed_order(self):
+        things = ["עובד זר", "חייל", "מתנדב", "קטין", "אסיר"]
+        pair = [self.facts("; ".join("לרבות " + t for t in order)) for order in (things, things[::-1])]
+        pair.append(self.facts("; ".join("למעט " + t for t in things)))
+        keys = [members[0][1].removeprefix("לרבות ") for _, members in D.contradictions(pair)]
+        self.assertEqual(len(keys), 5)
+        self.assertEqual(keys, sorted(keys))
+
+    def test_only_one_exact_place_confirms_a_target(self):
+        found = [dict(section=s, ctx=c) for s, c in (("3", "body"), ("23", "body"), ("3", "sch1"), ("3", "body"))]
+
+        def locate(hits, **changes):
+            ref = dict(words="כהגדרתו בחוק", labels=[], ctx="body", status="resolved") | changes
+            return D.locate(ref, hits, found)
+        self.assertEqual(locate([0], labels=["3"]), ("section", [0], []))
+        self.assertEqual(locate([0, 1], labels=["3", "23"]), ("section", [0, 1], []))
+        self.assertEqual(locate([0, 1], labels=["7"]), ("elsewhere", [], [0, 1]))
+        self.assertEqual(locate([2], labels=["3"]), ("elsewhere", [], [2]))
+        self.assertEqual(locate([0, 3], labels=["3"]), ("section", [], [0, 3]))
+        self.assertEqual(locate([0]), ("law", [0], []))
+        self.assertEqual(locate([0, 1]), ("law", [], [0, 1]))
+        self.assertEqual(locate([], labels=["3"]), ("none", [], []))
+        for change in (dict(unit=True), dict(status="year"), dict(editor="פקודה אחרת"), dict(words="כהגדרתו בסעיף 6 לחוק")):
+            self.assertEqual(locate([0], **change), ("law", [], [0]), change)
 
     def test_age_as_one_condition_is_not_the_meaning(self):
         text = "יחיד שהוא תושב ישראל, שמלאו לו 21 שנים ושהיתה לו הכנסת עבודה בשנת המס"
@@ -172,6 +225,19 @@ class Rules(unittest.TestCase):
 
 
 class PublishedFiles(unittest.TestCase):
+    def test_every_printed_term_leads_to_its_own_entry(self):
+        missed = [(d["t"], key) for path in D.OUT.glob("[0-9a-f][0-9a-f].json")
+                  for key, entry in json.loads(path.read_text(encoding="utf-8")).items()
+                  for d in entry["d"] if D.term_key(d["t"]) != key or D.bucket(key) != path.stem]
+        self.assertEqual(missed, [])
+
+    def test_a_changed_file_is_reported_by_name(self):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            for name, texts in {"00.json": "xx", "01.json": "xy", "02.json": "x"}.items():
+                for folder, text in zip((a, b), texts):
+                    (Path(folder) / name).write_text(text, encoding="utf-8")
+            self.assertEqual(D.stale(Path(a), Path(b)), ["01.json", "02.json"])
+
     def test_files_match_the_catalog_and_detect_changes(self):
         laws = json.loads((DATA / "laws.json").read_text(encoding="utf-8"))
         revisions = json.loads((DATA / "search/manifest.json").read_text(encoding="utf-8"))["revisions"]

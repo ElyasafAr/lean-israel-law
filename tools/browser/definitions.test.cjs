@@ -57,6 +57,57 @@ test("equal words that point into each law are not called the same", () => {
   assert.deepEqual(core.relations({ d: [row(1, 1, cites(7)), row(2, 2, cites(8))] }, 0, 1), ["own"]);
 });
 
+const shards = () => fs.readdirSync(path.join(site, "data/definitions"))
+  .filter(name => /^[0-9a-f]{2}\.json$/.test(name)).map(name => [name.slice(0, 2), json(`definitions/${name}`)]);
+
+test("every printed term finds its own entry in the published index", () => {
+  const known = new Set(index.terms.map(row => row[0])), missed = [];
+  let checked = 0;
+  for (const [name, shard] of shards()) for (const [key, e] of Object.entries(shard)) for (const d of e.d) {
+    checked++;
+    if (core.termKey(d.t, index.forms) !== key || core.bucket(key) !== name || !known.has(key)) missed.push([d.id, d.t, key]);
+  }
+  assert.ok(checked > 59000);
+  assert.deepEqual(missed, []);
+  for (const term of ["משכנתה", "עמותה"]) assert.equal(core.findTerms(term, index).exact[0], term);
+});
+
+test("a candidate target is shown but never asserted", () => {
+  // Definition 15769 cites section 7. The law defines the term in sections 3 and 23.
+  const e = entry("מאגר מידע");
+  const citing = e.d.findIndex(d => d.refs?.[0].w === "כהגדרתם בסעיף 7 לחוק" && d.refs[0].f === "elsewhere");
+  const law = at(e, "חוק הגנת הפרטיות", "3");
+  assert.deepEqual(e.d[citing].refs[0].m.includes(e.d[law].id), true);
+  assert.equal(e.d[citing].refs[0].d, undefined);
+  assert.deepEqual(core.relations(e, citing, law), ["maybe-refers", "different"]);
+  assert.deepEqual(core.relations(e, law, citing), ["maybe-referred", "different"]);
+  for (const [, shard] of shards()) for (const [key, other] of Object.entries(shard)) for (const d of other.d) for (const ref of d.refs ?? []) {
+    if (ref.d) assert.ok(ref.s === "resolved" && !ref.e && !ref.u && ["section", "law", undefined].includes(ref.f), key);
+    assert.ok(!(ref.d && ref.m), key);
+  }
+});
+
+test("a candidate neither proves equality nor a contradiction", () => {
+  const row = (id, g, extra = {}) => ({ id, law: id, t: "א", n: 1, x: "א", g: [g, g, g], ...extra });
+  const citing = extra => row(1, 0, { r: "whole", refs: [{ w: "כהגדרתו בסעיף 7 לחוק", s: "resolved", to: 2, f: "elsewhere", l: ["7"], ...extra }] });
+  const e = extra => ({ d: [citing(extra), row(2, 1), row(3, 1)], c: [["value", [[0, "5"], [1, "6"]]]] });
+  assert.deepEqual(core.relations(e({ d: [2] }), 0, 2), ["via"]);
+  assert.deepEqual(core.relations(e({ m: [2] }), 0, 2), ["different"]);
+  assert.equal(core.conflict(e({ m: [2] }), 0, 1), null);
+});
+
+test("notation and identifiers do not make a contradiction, a changed threshold does", () => {
+  const any = e => e.d.some((_, i) => e.d.some((_, j) => core.conflict(e, i, j)));
+  for (const term of ["עבודת לילה", "זמן מנוחה", "ניגוד חזותי"]) assert.equal(any(entry(term)), false, term);
+  const small = entry("יצרן קטן");
+  const at700 = small.d.findIndex(d => d.x.includes("אינה עולה על 700,000")), at300 = small.d.findIndex(d => d.x.includes("אינה עולה על 300,000"));
+  assert.deepEqual(core.conflict(small, at700, at300), { kind: "value", values: ["700,000", "300,000"] });
+  const row = id => ({ id, law: id, t: "א", n: 1, x: "א", g: [id, id, id] });
+  const times = { d: [row(0), row(1), row(2)], c: [["value", [[0, "22", "22:00"], [1, "22:00", "22:00"], [2, "23:00", "23:00"]]]] };
+  assert.equal(core.conflict(times, 0, 1), null);
+  assert.deepEqual(core.conflict(times, 0, 2).values, ["22", "23:00"]);
+});
+
 test("contradictions are explicit and carry the legal rank", () => {
   const e = entry("עובד");
   const safety = at(e, "פקודת הבטיחות בעבודה"), insurance = at(e, "חוק הביטוח הלאומי", "94");
@@ -118,6 +169,9 @@ for (const language of ["he", "en"]) test(`definitions page in ${language}`, asy
 
   await page.goBack();
   await page.locator(".pivot").waitFor({ state: "detached" });
+  await page.fill("#term", "מאגר מידע");
+  await page.locator(".definition", { hasText: "כהגדרתם בסעיף 7 לחוק" })
+    .getByText(language === "en" ? "The exact target is not confirmed. Possible definitions: 2" : "היעד המדויק לא אומת. הגדרות אפשריות: 2").first().waitFor();
   await page.fill("#term", "מונחשאינוקיים");
   await page.getByText(language === "en" ? /No marked definition/ : /לא נמצאה הגדרה מסומנת/).first().waitFor();
 });

@@ -46,6 +46,8 @@ function load() {
 const labels = {
   refers: ["ההגדרה הנבחרת מפנה לכאן", "The selected definition refers here", "ref"],
   referred: ["מפנה להגדרה הנבחרת", "Refers to the selected definition", "ref"],
+  "maybe-refers": ["ייתכן שההגדרה הנבחרת מפנה לכאן", "The selected definition may refer here", "warn"],
+  "maybe-referred": ["ייתכן שמפנה להגדרה הנבחרת", "May refer to the selected definition", "warn"],
   "same-target": ["מפנות לאותו מקור", "Both adopt the same source", "ref"],
   same: ["נוסח זהה", "Same text", "same"],
   spelling: ["זהה למעט כתיב או פיסוק", "Same except spelling or punctuation", "same"],
@@ -97,7 +99,7 @@ function reference(data, ref) {
     if (ref.u) node.append(tr(" · ההפניה היא לפרק, לסימן או לתוספת", " · Cites a chapter, part or schedule"));
     if (ref.f === "none") node.append(tr(" · הגדרת המונח לא אותרה שם", " · No definition of the term was located there"));
     if (ref.f === "elsewhere") node.append(tr(" · המונח מוגדר שם, אך לא בסעיף שצוין", " · Defined there, but not in the cited section"));
-    if (ref.d?.length > 1) node.append(tr(` · ${ref.d.length} הגדרות אפשריות`, ` · ${ref.d.length} possible definitions`));
+    if (ref.m) node.append(tr(` · היעד המדויק לא אומת. הגדרות אפשריות: ${ref.m.length}`, ` · The exact target is not confirmed. Possible definitions: ${ref.m.length}`));
   } else {
     node.append({
       several: tr("כמה יעדים. ראו את נוסח ההגדרה", "several. See the definition text"),
@@ -169,8 +171,9 @@ function card(data, entry, j, pivot = null) {
   } else {
     const { counts, conflicts } = summary(entry, j);
     if (conflicts) tags.append(tag(contradiction, ": " + conflicts));
-    for (const name of ["same", "spelling", "form", "via", "same-target", "referred", "own", "different"]) {
-      if (counts[name]) tags.append(tag(name === "referred" ? ["הגדרות שמפנות לכאן", "Definitions that refer here", "ref"] : labels[name], ": " + counts[name]));
+    for (const name of ["same", "spelling", "form", "via", "same-target", "referred", "maybe-referred", "own", "different"]) {
+      if (counts[name]) tags.append(tag(name === "referred" ? ["הגדרות שמפנות לכאן", "Definitions that refer here", "ref"]
+        : name === "maybe-referred" ? ["הגדרות שייתכן שמפנות לכאן", "Definitions that may refer here", "warn"] : labels[name], ": " + counts[name]));
     }
   }
   if (meta[2]) tags.append(tag(["שם החוק מתייחס למין מסוים", "Gender-specific title", "warn"]));
@@ -187,8 +190,10 @@ function card(data, entry, j, pivot = null) {
   if (d.cut) node.append(el("p", tr("הנוסח קוצר. ההמשך במקור.", "Text shortened. See the source for the rest."), "meta"));
   for (const ref of d.refs ?? []) {
     node.append(reference(data, ref));
-    if (d.r !== "part" && ref.d?.length === 1) {
-      const target = entry.d.find(x => x.id === ref.d[0]) ?? entry.o?.find(x => x.id === ref.d[0]);
+    // A single candidate is shown too, under the warning in the line above it.
+    const shown = ref.d ?? ref.m ?? [];
+    if (d.r !== "part" && shown.length === 1) {
+      const target = entry.d.find(x => x.id === shown[0]) ?? entry.o?.find(x => x.id === shown[0]);
       if (target?.x) node.append(hebrew("blockquote", target.x, "target"));
     }
   }
@@ -247,7 +252,7 @@ function clashes(data, entry) {
   return node;
 }
 
-const order = ["refers", "referred", "same-target", "same", "spelling", "form", "via", "own", "different", "deleted"];
+const order = ["refers", "referred", "same-target", "same", "spelling", "form", "via", "maybe-refers", "maybe-referred", "own", "different", "deleted"];
 const filters = {
   "": ["כל ההגדרות", "All definitions"], ref: ["הגדרות בדרך של הפניה", "Defined by reference"],
   same: ["הגדרות עם נוסח זהה במקום אחר", "Same text elsewhere"], unique: ["נוסח שאינו מופיע במקום אחר", "Text found nowhere else"],
