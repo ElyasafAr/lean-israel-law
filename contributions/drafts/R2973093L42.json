@@ -1,0 +1,215 @@
+{
+  "source": "R2973093L42:63371cac729f89462ccc4c5160b18991c5cd8593123a94f0f8a7c01f7e7bed45",
+  "quote": "הגנות ותרופות לפי חוק זה יינתנו רק לגבי תלונה שהתקיימו בה כל אלה:\n: (1) התלונה הוגשה בידי העובד בתום לב או שהעובד סייע בהגשת התלונה בתום לב;\n: (2) התלונה הוגשה על הפרת חיקוק במקום העבודה, או על הפרת חיקוק בקשר לעבודת העובד או בקשר לעסקו או לפעילותו של המעסיק, ובגוף ציבורי - גם אם התלונה הוגשה על פגיעה בטוהר המידות או במינהל התקין;\n: (3) התלונה הוגשה לרשות המוסמכת לקבל תלונה או המוסמכת לבדוק או לחקור בענין המשמש נושא התלונה.",
+  "effect": "The complaint falls within the scope gate of s.4, the only complaints for which the Law's protections and remedies are given: the employee filed it, or helped file it, in good faith; it was filed about a breach of a statute at the workplace or in connection with the employee's work or the employer's business or activity (or, in a public body, about harm to integrity or proper administration); and it was made to an authority competent to receive it or to examine or investigate the matter. This tests the s.4 scope gate only, not whether s.2 was violated or whether any remedy follows.",
+  "limits": "Models the s.4 scope gate. Section 4 says the Law's protections and remedies are given 'only' (רק) for a complaint in which all (כל אלה) three items hold, so the items are cumulative and `when` is that gate as modelled. A false result caused by a missing element means the complaint is outside the protections of this Law under s.4. Section 7 leaves other laws untouched but is not another route into this Law. A false result caused only by an unknown or unmodelled input establishes nothing. The Lean check proves only that `when` implies `requires` and replays the examples. It checks the internal consistency of the transcription, not whether s.4 is read correctly, and the 'only' wording is encoded by the false examples, not proved. Passing the gate is not a finding that s.2 was violated or that a remedy follows. Not modelled: the s.2 prohibition and causation, including its requirement that the complaint be against the employer or against another employee of the same employer; s.3(ב), which limits only the s.3(א) labour-court civil proceedings and remedies to employers that are public bodies and to non-public employers with more than 25 employees, so passing this gate does not show that a civil remedy is available against a private employer with 25 or fewer employees; s.6, under which the Minister may add bodies to the Addendum, so the staged Addendum may be out of date; s.8, under which the State is treated as any other employer (Addendum item (1) already lists government ministries and State institutions); the s.3(ג) false-complaint rule; the s.3א burden of proof; the s.5 limitation period; the s.5א penalty; and the effective dates of the תשס\"ח and תשע\"ד amendments or whether this text is in force today. There are no numeric thresholds in s.4, so no equality or just-over-boundary example exists; each false example instead removes one element. The three facts whose names begin with 'complaintAbout' mean that the complaint was filed about a breach or harm of that kind, as alleged, whether or not it is later proved. Section 4(2) tests what the complaint was filed about (התלונה הוגשה על ...), and the truth of the complaint is not tested here; s.3(ג) deals separately with false complaints. External judgments taken as given in the facts: whether the employee acted in good faith (s.4(1) does not define it); whether something is a statute (חיקוק, not defined in this Law); whether a breach is at the workplace or connected with the employee's work or the employer's business or activity; whether the body is a public body (גוף ציבורי is a body listed in the Addendum under s.1); whether the complaint is about harm to integrity or proper administration (טוהר המידות או מינהל תקין); and whether the recipient is competent to receive the complaint or to examine or investigate the matter. Unresolved readings: (1) the two 'or' arms of s.4(1) (the employee filed in good faith, or the employee assisted in good faith) and of s.4(3) (competent to receive, or competent to examine or investigate) are separate facts joined by 'or', so single-arm cases can be tested; a complaint filed by someone else whom the employee did not assist fails s.4(1). (2) 'ובגוף ציבורי' is read as extending item (2) so that, in a public body, a complaint about integrity or proper administration also qualifies without a statutory breach, and 'public body' is read as the employer or workplace concerned, not any public body the complaint is about. (3) In 'בקשר לעסקו או לפעילותו של המעסיק' the model reads both 'עסקו' and 'פעילותו' as the employer's, because 'של המעסיק' follows both nouns; a reading of 'עסקו' as the employee's own business is not modelled. (4) The text does not say whether a complaint made only inside the workplace (for example to the employer or an internal officer) is made to a competent authority, so that is left to the two authority facts. The `requires` condition is a scope check and not independent assurance: it says that the good-faith item and the competent-authority item are both met and that some route to coverage exists, either a statutory-breach connection or a public body, so the integrity extension never helps a complaint in a private body.",
+  "facts": {
+    "employeeFiledInGoodFaith": "Bool",
+    "employeeAssistedInGoodFaith": "Bool",
+    "complaintAboutBreachAtWorkplace": "Bool",
+    "complaintAboutBreachConnectedToWorkOrEmployerActivity": "Bool",
+    "publicBody": "Bool",
+    "complaintAboutIntegrityOrProperAdminHarm": "Bool",
+    "filedWithAuthorityCompetentToReceive": "Bool",
+    "filedWithAuthorityCompetentToExamineOrInvestigate": "Bool"
+  },
+  "when": "(employeeFiledInGoodFaith or employeeAssistedInGoodFaith) and (complaintAboutBreachAtWorkplace or complaintAboutBreachConnectedToWorkOrEmployerActivity or (publicBody and complaintAboutIntegrityOrProperAdminHarm)) and (filedWithAuthorityCompetentToReceive or filedWithAuthorityCompetentToExamineOrInvestigate)",
+  "requires": "(employeeFiledInGoodFaith or employeeAssistedInGoodFaith) and (filedWithAuthorityCompetentToReceive or filedWithAuthorityCompetentToExamineOrInvestigate) and (complaintAboutBreachAtWorkplace or complaintAboutBreachConnectedToWorkOrEmployerActivity or publicBody)",
+  "examples": [
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": true,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": false,
+        "complaintAboutIntegrityOrProperAdminHarm": false,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": false,
+        "employeeAssistedInGoodFaith": true,
+        "complaintAboutBreachAtWorkplace": false,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": true,
+        "publicBody": false,
+        "complaintAboutIntegrityOrProperAdminHarm": false,
+        "filedWithAuthorityCompetentToReceive": false,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": false,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": true,
+        "complaintAboutIntegrityOrProperAdminHarm": true,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": false,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": false,
+        "complaintAboutIntegrityOrProperAdminHarm": true,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": false,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": true,
+        "complaintAboutIntegrityOrProperAdminHarm": false,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": false,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": true,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": false,
+        "complaintAboutIntegrityOrProperAdminHarm": false,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": true,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": false,
+        "complaintAboutIntegrityOrProperAdminHarm": false,
+        "filedWithAuthorityCompetentToReceive": false,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": false,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": true,
+        "complaintAboutIntegrityOrProperAdminHarm": true,
+        "filedWithAuthorityCompetentToReceive": false,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": false,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": false,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": true,
+        "complaintAboutIntegrityOrProperAdminHarm": true,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": true,
+        "complaintAboutBreachAtWorkplace": true,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": true,
+        "publicBody": true,
+        "complaintAboutIntegrityOrProperAdminHarm": true,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": true,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": true,
+        "complaintAboutIntegrityOrProperAdminHarm": false,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": false,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": false,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": false,
+        "complaintAboutIntegrityOrProperAdminHarm": false,
+        "filedWithAuthorityCompetentToReceive": false,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": false,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": false,
+        "complaintAboutIntegrityOrProperAdminHarm": false,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": true,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": false,
+        "publicBody": false,
+        "complaintAboutIntegrityOrProperAdminHarm": true,
+        "filedWithAuthorityCompetentToReceive": true,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeFiledInGoodFaith": true,
+        "employeeAssistedInGoodFaith": false,
+        "complaintAboutBreachAtWorkplace": false,
+        "complaintAboutBreachConnectedToWorkOrEmployerActivity": true,
+        "publicBody": false,
+        "complaintAboutIntegrityOrProperAdminHarm": false,
+        "filedWithAuthorityCompetentToReceive": false,
+        "filedWithAuthorityCompetentToExamineOrInvestigate": false
+      },
+      "supports": false
+    }
+  ]
+}
