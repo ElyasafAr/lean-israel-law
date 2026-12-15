@@ -1,0 +1,88 @@
+{
+  "source": "R2967511L39:5add7b47b8e7cc46a138879fefa9226b4d3a297d317d8109f4f21b59401be1ca",
+  "quote": "הוראות [[סעיפים 1 עד 1ב]] יחולו, בשינויים המחויבים, לגבי עובד שהוא הורה במשפחת אומנה, ואולם ההיעדרות של עובד כאמור תיזקף או תימנה רק אם הורהו הטבעי או הורהו המאמץ, של הילד או של האדם עם המוגבלות, לפי הענין, לא מימש, באותם ימים או שעות, את זכאותו לזקיפה או להיעדרות מכוח אותה זכות",
+  "effect": "As far as this section is concerned, sections 1 to 1b extend, with the necessary changes, to a parent in a foster family, but that parent's absence is credited or counted only if the natural or adoptive parent of the child (or of the person with a disability, under section 1b) did not use the same right on those same days or hours. The rule supports crediting or counting the whole absence when the foster-parent status and the other conditions of sections 1 to 1b hold, there is an absence, and no natural or adoptive parent used the same right on any of those days. Non-use is only a necessary condition. It is not by itself a ground for crediting.",
+  "limits": "The quote is the extension of sections 1 to 1b to a foster-family parent, with the necessary changes, plus the restriction that follows the word \"ואולם\" (however). The passage states the restriction as an \"only if\". Foster-parent status comes from the first clause. Whether the family is a foster family under the Foster Care for Children Law, 2016 (defined in the last clause of this section, outside the quote) is an external judgment and an input. baseConditionsMet bundles everything else that sections 1, 1א and 1ב require, adapted as needed (age of the child, seniority, disability definition, annual caps, the spouse and sole-custody variants). Which adaptations are needed is not resolved here. The relevant natural or adoptive parent is the parent of the child (sections 1 and 1א) or of the person with a disability (section 1ב), as the case may be. naturalOrAdoptiveSameDays counts only days within absentDays on which any such parent used the same right for that same child or person. The model adopts the ordinary reading that use by either a natural or an adoptive parent blocks, and counts each such parent. A narrower reading, where only joint use blocks, is not modelled. The only-if condition is encoded in when (naturalOrAdoptiveSameDays == 0). requires states a weaker consequence that holds under every reading: at least one absent day is free of the other parent's use. Partial overlap is left open on purpose. One reading credits the non-overlapping days (the text says \"באותם ימים או שעות\", on those same days or hours). Another bars the whole absence. A false result with some overlap, as in the partial-overlap examples, means only that this rule alone does not establish crediting. It does not mean the non-overlapping days are barred. absentDays > 0 is a modelling guard, because there is nothing to credit without an absence. It is not text from the section. Days are whole days. For hours, enter hours for both numbers, and zero then means no whole unit of absence was entered. Mixed day and hour use, such as the other parent using part of a day, and the part-day counting in section 1ב(א1)(1) are not modelled. Only crediting or counting is modelled. Not modelled: whether the restriction (\"או להיעדרות\", or absence) reaches the 52-hour absence without pay deduction in section 1ב(א2), and how sick pay is counted from the first day under section 1א1 and section 1ב(א1)(2). Not decided: whether use of a different right on the same day counts as use of the same right, which parent's use comes first in time, and notice or proof rules under section 2. Section 3 preserves rights under other law or agreement. Dates of the amendments and whether this text is in force today are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "fosterFamilyParent": "Bool",
+    "baseConditionsMet": "Bool",
+    "absentDays": "Nat",
+    "naturalOrAdoptiveSameDays": "Nat"
+  },
+  "when": "fosterFamilyParent and baseConditionsMet and absentDays > 0 and naturalOrAdoptiveSameDays == 0",
+  "requires": "absentDays > naturalOrAdoptiveSameDays",
+  "examples": [
+    {
+      "input": {
+        "fosterFamilyParent": true,
+        "baseConditionsMet": true,
+        "absentDays": 3,
+        "naturalOrAdoptiveSameDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fosterFamilyParent": true,
+        "baseConditionsMet": true,
+        "absentDays": 1,
+        "naturalOrAdoptiveSameDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fosterFamilyParent": true,
+        "baseConditionsMet": true,
+        "absentDays": 3,
+        "naturalOrAdoptiveSameDays": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterFamilyParent": true,
+        "baseConditionsMet": true,
+        "absentDays": 3,
+        "naturalOrAdoptiveSameDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterFamilyParent": true,
+        "baseConditionsMet": true,
+        "absentDays": 5,
+        "naturalOrAdoptiveSameDays": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterFamilyParent": true,
+        "baseConditionsMet": true,
+        "absentDays": 0,
+        "naturalOrAdoptiveSameDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterFamilyParent": false,
+        "baseConditionsMet": true,
+        "absentDays": 3,
+        "naturalOrAdoptiveSameDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterFamilyParent": true,
+        "baseConditionsMet": false,
+        "absentDays": 3,
+        "naturalOrAdoptiveSameDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
