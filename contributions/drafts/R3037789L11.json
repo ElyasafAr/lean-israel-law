@@ -1,0 +1,106 @@
+{
+  "source": "R3037789L11:ef39e381cec80f2df2a1ce3d2b74a71477671aa6602f456ccd3f1947592f4a27",
+  "quote": "\"עובד בשכר\" פירושו - עובד שגמול עבודתו, כולו או חלקו, משתלם שלא על בסיס של חודש או תקופה ארוכה מזו",
+  "effect": "An employee whose pay for the work, wholly or in part, is paid on a basis other than a month or a longer period is a wage employee (עובד בשכר) for the purposes of this law, provided the law applies to the person at all (not excluded under §35(א)). This tests only that status, not the consequences that other sections attach to it.",
+  "limits": "Reading of 'basis': it is the basis on which a part of the pay is set (for example hour, day, week, task or piece), not how often it is transferred. So an hourly rate that is paid out monthly is a shorter-basis part, and a monthly salary paid in two instalments is one monthly-basis part. This is the drafter's reading, not something the text states. Sufficient condition for the status only. A false result means this rule alone does not establish it, not that the person is a monthly employee. Taken as given from outside this passage: that the person is an employee (עובד); how many separate parts the pay for the work has; and which of them are paid 'on the basis of a month or a longer period'. Also taken as given: that §35 does not take the person out of the law (§35(א)(1) agricultural work paid wholly in a share of the crop, services or money's worth; §35(א)(3) casual work not for the employer's business or profession; (א)(2) is repealed). §35 says the law does not apply. It does not rewrite the §1 definition, so excluding those workers here is a conservative modelling choice. The text does not say what a 'month' is, or what separates one part of the pay from another. It does not settle whether overtime, commissions, bonuses or allowances are parts of 'גמול עבודתו'. §10(ג) defines 'שכר עבודה' for §10(ב) as pay for the regular working hours, while §1 says 'גמול עבודתו' with no such restriction. The different wording may show that §1 is broader, but the text does not decide it. Threshold: the text says 'כולו או חלקו' with no threshold, so one part on a shorter basis is enough here. A competing reading would treat as wage employees only those whose pay is predominantly or wholly on a shorter basis. It is not modelled, and the monthly-salary-plus-hourly-overtime example would be false under it. Timing: the definition is in the present tense and gives no reference period for judging the pay basis. The pay parts are supplied as one snapshot. A change of pay basis during the employment, and which window counts for §4(א) or §10(ב)(2), is not modelled. The same words appear in §10(ב)(1) ('כולו או חלקו' on a monthly basis), so an employee with mixed pay can satisfy both that test and this definition. How §10(ב) treats such an employee is not resolved here. A salaried employee with no shorter-basis part is not a wage employee under this rule. §34 deems a work-group member to be an employee of the person who gave the group the work, if a direct relationship would have made the member one. It also deems the member a wage employee who worked fewer than 75 consecutive days and for whom §15 payment is due. That is another route to the status (and to isEmployee). It is not modelled, so a false result leaves it open. Not modelled: the consequences of the status (§4(א) the 75-day rule, §10(ב)(2) the average daily wage, §15 payment in lieu of leave), the definition's commencement or amendment history (the section header notes an amendment of תשס\"ה), and whether this Wikisource revision is in force today. §38 preserves rights under other law, a collective agreement, an employment contract or custom, so a false result does not limit them. Inputs are assumed consistent: partsOnMonthlyOrLongerBasis should not exceed payParts. The checker does not enforce this, and an input where it does exceed gives false and is outside the intended use. The requires condition (isEmployee and payParts > 0: the person is an employee with some pay for the work) follows from the monthly parts being fewer than all parts. It is a scope check, not independent assurance. The count examples (1/1, 2/2, 5/4, 1/2) test the encoding, not a legal threshold, because the Hebrew has no numeric boundary.",
+  "facts": {
+    "isEmployee": "Bool",
+    "excludedBySection35": "Bool",
+    "payParts": "Nat",
+    "partsOnMonthlyOrLongerBasis": "Nat"
+  },
+  "when": "isEmployee and not excludedBySection35 and partsOnMonthlyOrLongerBasis < payParts",
+  "requires": "isEmployee and payParts > 0",
+  "examples": [
+    {
+      "input": {
+        "isEmployee": true,
+        "excludedBySection35": false,
+        "payParts": 1,
+        "partsOnMonthlyOrLongerBasis": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "excludedBySection35": false,
+        "payParts": 2,
+        "partsOnMonthlyOrLongerBasis": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "excludedBySection35": false,
+        "payParts": 2,
+        "partsOnMonthlyOrLongerBasis": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "excludedBySection35": false,
+        "payParts": 5,
+        "partsOnMonthlyOrLongerBasis": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "excludedBySection35": false,
+        "payParts": 1,
+        "partsOnMonthlyOrLongerBasis": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "excludedBySection35": false,
+        "payParts": 2,
+        "partsOnMonthlyOrLongerBasis": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "excludedBySection35": false,
+        "payParts": 1,
+        "partsOnMonthlyOrLongerBasis": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "excludedBySection35": false,
+        "payParts": 0,
+        "partsOnMonthlyOrLongerBasis": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": false,
+        "excludedBySection35": false,
+        "payParts": 1,
+        "partsOnMonthlyOrLongerBasis": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "excludedBySection35": true,
+        "payParts": 1,
+        "partsOnMonthlyOrLongerBasis": 0
+      },
+      "supports": false
+    }
+  ]
+}
