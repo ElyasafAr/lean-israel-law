@@ -1,0 +1,139 @@
+{
+  "source": "R3008074L76:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "רואים אותו לענין חוק זה כאילו פוטר, זולת אם הציע לו המעסיק לחדש את החוזה",
+  "effect": "On the reading that §9(ב) sets the deadline for the renewal offer that blocks deemed dismissal: when a fixed-term contract reaches its end, the worker did not refuse renewal, the contract was not renewed, and no renewal offer was delivered to the worker at least three months before the end of the term (none at all, or a late one), the worker is treated as dismissed for purposes of the Severance Pay Law.",
+  "limits": "Open question for human review: the text does not say what a renewal offer delivered less than three months before the end of the term does. This draft reads §9(ב) (“הצעת המעסיק לחדש את החוזה כאמור בסעיף קטן (א) צריך שתימסר לעובד לפחות שלושה חדשים לפני תום תקופת החוזה”) as the deadline for the offer that blocks the deemed dismissal in §9(א), so a late offer counts as no offer. Only the late-offer examples (offer delivered 2 months and 0 months before the end) depend on that reading; a competing reading, that any offer defeats the deemed dismissal, would turn them false. The no-offer and timely-offer examples follow the text of §9(א) directly. No case law was consulted. The three-month threshold comes from §9(ב), not from the quoted words. The worker's reaction is handled conservatively. §9(א) also says “סירב העובד לחדש את החוזה - רואים אותו, לענין חוק זה, כאילו התפטר”, with no timing qualifier. This draft does not model that sentence. Whenever the worker refused, or accepted and the contract was renewed, the rule gives no support (false), and the deemed-resignation sentence or the continuing employment may decide instead. Whether a refusal of a late offer falls under the resignation sentence is left open. Models only the deemed-dismissal result of §9(א), not entitlement to pay: the qualifying period of §1 (a year of continuous work, or two seasons in two consecutive years for a seasonal worker) and the amount rules of §12 are separate, and other provisions (for example §§14-17 and 28) can still replace or reduce severance. Months are whole months between delivery of the offer to the worker (not the date it was written or decided) and the end of the term. How calendar months are counted is left open, and the months fact is ignored when no offer was delivered. Also left open: whether the contract is truly fixed-term (the law does not define it), what counts as a renewal offer (for example, on what terms), what happens if the worker neither accepts nor refuses a timely offer, contracts shorter than three months, and whether the pinned text applies on a given date. A false result only means this rule alone does not establish deemed dismissal; another rule may still apply.",
+  "facts": {
+    "fixedTerm": "Bool",
+    "termEnded": "Bool",
+    "offerDelivered": "Bool",
+    "offerDeliveredMonthsBefore": "Nat",
+    "workerRefused": "Bool",
+    "contractRenewed": "Bool"
+  },
+  "when": "fixedTerm and termEnded and not workerRefused and not contractRenewed and (not offerDelivered or offerDeliveredMonthsBefore < 3)",
+  "requires": "termEnded and not (offerDelivered and offerDeliveredMonthsBefore >= 3)",
+  "examples": [
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": true,
+        "offerDelivered": false,
+        "offerDeliveredMonthsBefore": 0,
+        "workerRefused": false,
+        "contractRenewed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": true,
+        "offerDelivered": true,
+        "offerDeliveredMonthsBefore": 4,
+        "workerRefused": false,
+        "contractRenewed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": true,
+        "offerDelivered": true,
+        "offerDeliveredMonthsBefore": 3,
+        "workerRefused": false,
+        "contractRenewed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": true,
+        "offerDelivered": true,
+        "offerDeliveredMonthsBefore": 2,
+        "workerRefused": false,
+        "contractRenewed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": true,
+        "offerDelivered": true,
+        "offerDeliveredMonthsBefore": 0,
+        "workerRefused": false,
+        "contractRenewed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedTerm": false,
+        "termEnded": true,
+        "offerDelivered": false,
+        "offerDeliveredMonthsBefore": 0,
+        "workerRefused": false,
+        "contractRenewed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": false,
+        "offerDelivered": false,
+        "offerDeliveredMonthsBefore": 0,
+        "workerRefused": false,
+        "contractRenewed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": true,
+        "offerDelivered": false,
+        "offerDeliveredMonthsBefore": 0,
+        "workerRefused": true,
+        "contractRenewed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": true,
+        "offerDelivered": true,
+        "offerDeliveredMonthsBefore": 4,
+        "workerRefused": true,
+        "contractRenewed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": true,
+        "offerDelivered": true,
+        "offerDeliveredMonthsBefore": 2,
+        "workerRefused": true,
+        "contractRenewed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTerm": true,
+        "termEnded": true,
+        "offerDelivered": true,
+        "offerDeliveredMonthsBefore": 2,
+        "workerRefused": false,
+        "contractRenewed": true
+      },
+      "supports": false
+    }
+  ]
+}
