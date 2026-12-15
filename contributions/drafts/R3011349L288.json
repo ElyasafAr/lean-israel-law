@@ -1,0 +1,128 @@
+{
+  "source": "R3011349L288:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "לא יהיה עובד של קבלן או של מזמין שירות שהוא עורך בדיקות תקופתיות לגביו או לפי בקשתו",
+  "effect": "A certified wage inspector who is an employee of a contractor about which the inspector conducts periodic inspections, or of a service-orderer at whose request the inspector conducts periodic inspections, holds a position that section 44 forbids as a conflict of interest.",
+  "limits": "Models only the first listed example of a conflict (employee of an inspected or requesting contractor or service-orderer). The employee-of-an-affiliate and office-holder examples and the general ban on acting in a conflict of interest are omitted, so a false result means this rule alone does not establish a conflict, not that the conduct is permitted. holdsCertificate means a current recognition certificate under section 40; the text does not say whether a suspended or revoked certificate still counts (sections 2 and 43). entityIsContractor and entityIsServiceOrderer use the section 2 definitions (a service-orderer receives a First Schedule service from a contractor in the course of its business; the State can be one, section 50); one entity can be both. inspectionsAboutEntity counts the periodic inspections the inspector currently conducts about the entity, whoever asked for them. inspectionsRequestedByEntity counts those the inspector currently conducts at the entity's request, whoever they concern. One inspection may be counted in both. Both mean periodic inspections under chapters ג' and ד' and section 45, whose content and manner the regulations set; completed, planned and non-statutory work is left open because the Hebrew is in the present tense. employedByEntity is an external labour-law judgment; section 46 neither creates nor by itself rules out an employment relationship between a service-orderer and a contractor's worker. Unresolved reading of 'שהוא עורך בדיקות תקופתיות לגביו או לפי בקשתו': it may qualify both nouns (for each entity, inspections about it or at its request), only 'מזמין שירות' (then employment with any contractor would be barred), or apply respectively (about the contractor, at the request of the service-orderer). The rule is limited to the two cases barred under all three readings: a contractor the inspector inspects, and a service-orderer at whose request the inspector inspects. A contractor with only requested inspections and a service-orderer with only inspections about it are left open, and the reverse pairing is not considered. Assumes one current inspection suffices although 'בדיקות' is plural. Does not model past or future employment, the regulations under sections 40(b) and 45, commencement and transitional provisions (sections 53 and 54) or the consequences under section 43.",
+  "facts": {
+    "holdsCertificate": "Bool",
+    "employedByEntity": "Bool",
+    "entityIsContractor": "Bool",
+    "entityIsServiceOrderer": "Bool",
+    "inspectionsAboutEntity": "Nat",
+    "inspectionsRequestedByEntity": "Nat"
+  },
+  "when": "holdsCertificate and employedByEntity and ((entityIsContractor and inspectionsAboutEntity > 0) or (entityIsServiceOrderer and inspectionsRequestedByEntity > 0))",
+  "requires": "employedByEntity and (entityIsContractor or entityIsServiceOrderer) and inspectionsAboutEntity + inspectionsRequestedByEntity > 0",
+  "examples": [
+    {
+      "input": {
+        "holdsCertificate": true,
+        "employedByEntity": true,
+        "entityIsContractor": true,
+        "entityIsServiceOrderer": false,
+        "inspectionsAboutEntity": 3,
+        "inspectionsRequestedByEntity": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "employedByEntity": true,
+        "entityIsContractor": false,
+        "entityIsServiceOrderer": true,
+        "inspectionsAboutEntity": 0,
+        "inspectionsRequestedByEntity": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "employedByEntity": true,
+        "entityIsContractor": true,
+        "entityIsServiceOrderer": false,
+        "inspectionsAboutEntity": 1,
+        "inspectionsRequestedByEntity": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "employedByEntity": true,
+        "entityIsContractor": true,
+        "entityIsServiceOrderer": false,
+        "inspectionsAboutEntity": 0,
+        "inspectionsRequestedByEntity": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "employedByEntity": true,
+        "entityIsContractor": true,
+        "entityIsServiceOrderer": false,
+        "inspectionsAboutEntity": 0,
+        "inspectionsRequestedByEntity": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "employedByEntity": true,
+        "entityIsContractor": false,
+        "entityIsServiceOrderer": true,
+        "inspectionsAboutEntity": 2,
+        "inspectionsRequestedByEntity": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "employedByEntity": false,
+        "entityIsContractor": true,
+        "entityIsServiceOrderer": false,
+        "inspectionsAboutEntity": 3,
+        "inspectionsRequestedByEntity": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": false,
+        "employedByEntity": true,
+        "entityIsContractor": true,
+        "entityIsServiceOrderer": false,
+        "inspectionsAboutEntity": 3,
+        "inspectionsRequestedByEntity": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "employedByEntity": true,
+        "entityIsContractor": false,
+        "entityIsServiceOrderer": false,
+        "inspectionsAboutEntity": 3,
+        "inspectionsRequestedByEntity": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "employedByEntity": true,
+        "entityIsContractor": true,
+        "entityIsServiceOrderer": true,
+        "inspectionsAboutEntity": 0,
+        "inspectionsRequestedByEntity": 1
+      },
+      "supports": true
+    }
+  ]
+}
