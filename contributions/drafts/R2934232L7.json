@@ -1,0 +1,187 @@
+{
+  "source": "R2934232L7:dfe575fa0eb69e765123eabccfb3bb01fe4e6d49d6ee048497ac57eb36d5052b",
+  "quote": "עובד זכאי לזקוף עד שבעה ימים בשנה של היעדרות, בהתאם לכללים שקבע שר העבודה והרווחה, בשל טיפולים או בדיקות הקשורים להריון בת זוגו, או בשל לידה של בת זוגו, על חשבון תקופת המחלה הצבורה שלו",
+  "effect": "The employee is entitled, in accordance with the Minister's rules, to charge the requested days of absence for tests or treatments related to his spouse's pregnancy, or for her giving birth, against his accrued sick leave, up to seven days a year in total, provided the accrued balance covers the days (a modelling assumption; see limits).",
+  "limits": "Sufficient condition for section 1 only. Assumes an employee covered by the law (the State counts as an employer, s.4). Whether the person is the employee's 'בת זוג', whether the absence is for pregnancy-related tests or treatments or for the birth, and whether the Minister's rules on proof of the pregnancy or birth, necessity of the absence and notice to the employer (s.2; the rules are not in this source) were met are external judgments; rulesMet is one yes/no summary of the last group. The text speaks of an 'עובד' and his 'בת זוגו' (and s.2 of 'בת הזוג'). Whether a female employee or a same-sex couple is covered is not resolved here; isEmployeesSpouse only records the external judgment that the pregnant or birthing person is the employee's spouse. Reads the seven-day ceiling as one combined annual cap for both grounds, because the text says 'עד שבעה ימים בשנה' once. chargedEarlier counts days already charged under this section in the same year for either ground and does not record the ground, so the examples cannot test a separate seven days for each ground; that competing reading is not modelled. The example with 4 earlier days and 4 requested for birth applies the combined cap and assumes the earlier days were charged for the other ground. The text does not define 'year' (calendar or employment year), so the caller must decide which year the days fall in. Whole days only; partial days are not modelled. A request for zero days is treated as no claim (a modelling choice; the text only says 'up to seven'). The test asks whether the whole request fits. A false result for a request over the remaining cap or balance does not mean no entitlement, because a partial charge of the days that remain may still be supported and is not modelled. sickBalance is the accrued sick-leave days still uncharged when the request is made, after the days already counted in chargedEarlier. Requiring the balance to cover the request is a conservative assumption, not text: the text says only 'על חשבון תקופת המחלה הצבורה שלו' and is silent on a shortfall, so the examples with balance 3 and balance 2 test this assumption, not the Hebrew. Not modelled: how sick leave accrues, charging against vacation (this section names only accrued sick leave), sick-leave rights for a spouse's illness under other laws, and whether this Wikisource revision is the law in force today. The 2014 terminology amendment (מעביד to מעסיק) is tagged on s.2 and s.4, not on s.1; its effective date is not checked. A false result only means this rule alone does not establish the entitlement: section 3 preserves other rights under law or agreement.",
+  "facts": {
+    "isEmployeesSpouse": "Bool",
+    "pregnancyCare": "Bool",
+    "birth": "Bool",
+    "rulesMet": "Bool",
+    "chargedEarlier": "Nat",
+    "daysRequested": "Nat",
+    "sickBalance": "Nat"
+  },
+  "when": "isEmployeesSpouse and (pregnancyCare or birth) and rulesMet and daysRequested > 0 and chargedEarlier + daysRequested <= 7 and daysRequested <= sickBalance",
+  "requires": "chargedEarlier < 7 and daysRequested <= 7",
+  "examples": [
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": true,
+        "birth": false,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 2,
+        "sickBalance": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": false,
+        "birth": true,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 3,
+        "sickBalance": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": true,
+        "birth": false,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 7,
+        "sickBalance": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": true,
+        "birth": false,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 8,
+        "sickBalance": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": false,
+        "birth": true,
+        "rulesMet": true,
+        "chargedEarlier": 4,
+        "daysRequested": 3,
+        "sickBalance": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": false,
+        "birth": true,
+        "rulesMet": true,
+        "chargedEarlier": 4,
+        "daysRequested": 4,
+        "sickBalance": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": true,
+        "birth": false,
+        "rulesMet": true,
+        "chargedEarlier": 7,
+        "daysRequested": 1,
+        "sickBalance": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": false,
+        "birth": false,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 2,
+        "sickBalance": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": true,
+        "birth": false,
+        "rulesMet": false,
+        "chargedEarlier": 0,
+        "daysRequested": 2,
+        "sickBalance": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": false,
+        "pregnancyCare": true,
+        "birth": false,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 2,
+        "sickBalance": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": true,
+        "birth": false,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 3,
+        "sickBalance": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": true,
+        "birth": false,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 3,
+        "sickBalance": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": true,
+        "birth": false,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 0,
+        "sickBalance": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployeesSpouse": true,
+        "pregnancyCare": true,
+        "birth": true,
+        "rulesMet": true,
+        "chargedEarlier": 0,
+        "daysRequested": 1,
+        "sickBalance": 30
+      },
+      "supports": true
+    }
+  ]
+}
