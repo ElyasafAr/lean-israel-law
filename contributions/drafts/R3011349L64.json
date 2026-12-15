@@ -1,0 +1,151 @@
+{
+  "source": "R3011349L64:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "מעסיק שנמסרה לו הודעה על כוונת חיוב לפי הוראות [[סעיף 5]] רשאי לטעון את טענותיו, בכתב, לפני הממונה, לעניין הכוונה להטיל עיצום כספי ולעניין סכומו, בתוך 30 ימים ממועד מסירת ההודעה",
+  "effect": "A written claim made before the Commissioner, by the employer to whom a section 5 notice of intent was delivered, about the intent to impose a financial sanction or its amount, within 30 days after delivery of the notice, is a proper and timely exercise of the section 6 right to argue.",
+  "limits": "Models only the section 6 right to argue, from Wikisource revision 3011349. The heading marks section 6 as amended (תשע\"ד); notices delivered under earlier or later wording, and the commencement date in section 53, are not modeled. section5NoticeDelivered is true only for a notice of intent under section 5, including one given to a service orderer under section 16(b). Set it false for a section 15 administrative warning, a section 14(b) warning, the section 16(a) pre-notice, a payment demand or no notice. Whether a section 15(d)(2) notice of intent for a repeat violation carries the section 6 right is not decided, and neither is whether a notice that lacks the section 5(b) contents starts the 30 days. claimantIsRecipient is true when the person making the claim is the employer (section 3; for a service orderer, section 16(b)) to whom that notice was delivered. Whether a representative's claim counts is not modeled. toCommissioner refers to the הממונה defined in section 2, a senior labor inspector appointed by the Minister for Chapter 2. Filing channels and a claim sent to another office are not modeled. daysSinceDelivery is the number of days from the delivery date to the day the claim is submitted (0 = the delivery day itself, 30 = the last day). It follows Interpretation Law section 10(a), which excludes the starting day, and assumes that rule applies here (its section 1) and also covers the wording 'ממועד'. Whether the count stops when the claim is sent or when the Commissioner receives it is not decided. Under Interpretation Law section 10(c) a rest day, holiday or Shabbat is not counted when it is the last day of the period, so the period can run past day 30; false at day 31 only means this rule does not establish timeliness. Delivery method and disputes about the delivery date are not modeled. Treats a claim on either the intent or the amount as enough. Does not say what happens to a late claim: section 7(c) treats the notice as a payment demand at the end of the 30 days if the employer has not submitted claims within 30 days of delivery, section 18 expressly lets the appeals committee extend its own deadline, and sections 6 and 7 state no extension. Whether any discretion exists is left open. Does not model the Commissioner's decision (section 7) or appeal (section 18). A failed test leaves other grounds open.",
+  "facts": {
+    "section5NoticeDelivered": "Bool",
+    "claimantIsRecipient": "Bool",
+    "inWriting": "Bool",
+    "toCommissioner": "Bool",
+    "claimsOnIntent": "Bool",
+    "claimsOnAmount": "Bool",
+    "daysSinceDelivery": "Nat"
+  },
+  "when": "section5NoticeDelivered and claimantIsRecipient and inWriting and toCommissioner and (claimsOnIntent or claimsOnAmount) and daysSinceDelivery <= 30",
+  "requires": "daysSinceDelivery <= 30",
+  "examples": [
+    {
+      "input": {
+        "section5NoticeDelivered": true,
+        "claimantIsRecipient": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "claimsOnIntent": true,
+        "claimsOnAmount": false,
+        "daysSinceDelivery": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": true,
+        "claimantIsRecipient": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "claimsOnIntent": false,
+        "claimsOnAmount": true,
+        "daysSinceDelivery": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": true,
+        "claimantIsRecipient": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "claimsOnIntent": true,
+        "claimsOnAmount": true,
+        "daysSinceDelivery": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": true,
+        "claimantIsRecipient": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "claimsOnIntent": false,
+        "claimsOnAmount": true,
+        "daysSinceDelivery": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": true,
+        "claimantIsRecipient": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "claimsOnIntent": true,
+        "claimsOnAmount": true,
+        "daysSinceDelivery": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": true,
+        "claimantIsRecipient": true,
+        "inWriting": false,
+        "toCommissioner": true,
+        "claimsOnIntent": true,
+        "claimsOnAmount": true,
+        "daysSinceDelivery": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": true,
+        "claimantIsRecipient": true,
+        "inWriting": true,
+        "toCommissioner": false,
+        "claimsOnIntent": true,
+        "claimsOnAmount": true,
+        "daysSinceDelivery": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": true,
+        "claimantIsRecipient": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "claimsOnIntent": false,
+        "claimsOnAmount": false,
+        "daysSinceDelivery": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": false,
+        "claimantIsRecipient": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "claimsOnIntent": true,
+        "claimsOnAmount": true,
+        "daysSinceDelivery": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": false,
+        "claimantIsRecipient": true,
+        "inWriting": true,
+        "toCommissioner": true,
+        "claimsOnIntent": true,
+        "claimsOnAmount": true,
+        "daysSinceDelivery": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section5NoticeDelivered": true,
+        "claimantIsRecipient": false,
+        "inWriting": true,
+        "toCommissioner": true,
+        "claimsOnIntent": true,
+        "claimsOnAmount": true,
+        "daysSinceDelivery": 10
+      },
+      "supports": false
+    }
+  ]
+}
