@@ -1,0 +1,150 @@
+{
+  "source": "R3011349L319:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "השר, בהסכמת שר האוצר, בהתייעצות עם הארגונים ובאישור ועדת העבודה הרווחה והבריאות של הכנסת, רשאי, בצו, לשנות את [[התוספת הראשונה]], ובלבד שלא יוסיף [[תוספת ראשונה|לתוספת]] תחום שהשכר הממוצע המשולם בו לפי נתוני הלשכה המרכזית לסטטיסטיקה עולה על השכר הממוצע כהגדרתו [[בחוק הביטוח הלאומי [נוסח משולב], התשנ\"ה-1995]]",
+  "effect": "Section 51(a) permits an order by the Minister to add a field to the First Schedule when the Finance Minister consented, the Organizations were consulted, the Knesset Labor, Welfare and Health Committee approved, and the field's average wage per Central Bureau of Statistics data does not exceed the average wage as defined in the National Insurance Law.",
+  "limits": "Models only an order that adds a field to the First Schedule. It does not model removing or otherwise changing a field, and it does not model section 51(b) on the Second and Third Schedules, so a false result leaves those open and does not mean an order is invalid. The Minister as issuer and the three procedural conditions come from the main clause of 51(a); the model treats them, together with the wage ceiling, as sufficient under this section alone. Each Bool fact is an external judgment made elsewhere: that the order is issued by the Minister as defined in section 2 (the text names the Minister of Industry, Trade and Employment; the effect of later changes to ministry names or portfolios is not modeled), that the Finance Minister's consent (not merely consultation) was given, that the Organizations (defined in section 2 as the largest workers' organization plus employer organizations the Minister regards as representative and concerned) were consulted, and that the committee approved. Assumes the two wages are whole-shekel amounts in the same unit and for comparable periods; the text names no unit or period. The text does not say which Central Bureau of Statistics dataset or period fixes the field's average wage, which date fixes the National Insurance average wage, what happens if the Bureau has no data for the field, or whether a change that widens an existing field counts as adding a field. Do not enter 0 for missing Bureau data, because 0 passes the ceiling; leave that case unmodeled. Reads the proviso as allowing equality, because it bars only a wage that exceeds the average. The Lean implication only confirms that \"does not exceed\" means at most; the equality reading itself is pinned by the 10000 against 10000 example, not by the proof. Assumes approval comes before the order, though the text gives no sequence. Does not cover publication or entry into force of the order, or general administrative-law limits. Fictional figures only.",
+  "facts": {
+    "issuedByMinister": "Bool",
+    "financeMinisterConsent": "Bool",
+    "consultedOrganizations": "Bool",
+    "committeeApproved": "Bool",
+    "fieldAverageWage": "Nat",
+    "nationalAverageWage": "Nat"
+  },
+  "when": "issuedByMinister and financeMinisterConsent and consultedOrganizations and committeeApproved and not (fieldAverageWage > nationalAverageWage)",
+  "requires": "fieldAverageWage <= nationalAverageWage",
+  "examples": [
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": true,
+        "committeeApproved": true,
+        "fieldAverageWage": 8000,
+        "nationalAverageWage": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": true,
+        "committeeApproved": true,
+        "fieldAverageWage": 9999,
+        "nationalAverageWage": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": true,
+        "committeeApproved": true,
+        "fieldAverageWage": 10000,
+        "nationalAverageWage": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": true,
+        "committeeApproved": true,
+        "fieldAverageWage": 10001,
+        "nationalAverageWage": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": true,
+        "committeeApproved": true,
+        "fieldAverageWage": 18000,
+        "nationalAverageWage": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": true,
+        "committeeApproved": true,
+        "fieldAverageWage": 11500,
+        "nationalAverageWage": 12000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": true,
+        "committeeApproved": true,
+        "fieldAverageWage": 12001,
+        "nationalAverageWage": 12000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": false,
+        "consultedOrganizations": true,
+        "committeeApproved": true,
+        "fieldAverageWage": 8000,
+        "nationalAverageWage": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": false,
+        "committeeApproved": true,
+        "fieldAverageWage": 8000,
+        "nationalAverageWage": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedByMinister": true,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": true,
+        "committeeApproved": false,
+        "fieldAverageWage": 8000,
+        "nationalAverageWage": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedByMinister": false,
+        "financeMinisterConsent": true,
+        "consultedOrganizations": true,
+        "committeeApproved": true,
+        "fieldAverageWage": 8000,
+        "nationalAverageWage": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedByMinister": false,
+        "financeMinisterConsent": false,
+        "consultedOrganizations": false,
+        "committeeApproved": false,
+        "fieldAverageWage": 0,
+        "nationalAverageWage": 10000
+      },
+      "supports": false
+    }
+  ]
+}
