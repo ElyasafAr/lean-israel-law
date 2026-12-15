@@ -1,0 +1,202 @@
+{
+  "source": "R3099032L64:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "יערכו המתווך או הצדדים הסכם בכתב לענין זה ובו יפורטו כל התנאים שלפיהם יושב הסכסוך; ההסכם ייחתם בידי הצדדים ויקויים בחתימת המתווך",
+  "effect": "A settlement of a labor dispute reached in mediation meets the form that section 9 requires when it is a written agreement that itemizes every agreed settlement term, is signed by both parties and is confirmed by the mediator's signature.",
+  "limits": "Models only the formal checklist of section 9. External judgments supplied as inputs: whether the dispute is a labor dispute under section 2 (one of the four subjects, not an individual dispute); whether the parties reached agreement in mediation under chapter 2, on their own or on the mediator's proposal (agreementReachedInMediation is the only mediation fact); who the parties are under section 3 and whether each signer is authorized (section 4 lets an employers' organization stand for the employer). The mediator is whoever acts under section 6, or under section 44א when the State is the employer (the Labor Minister decides on mediation and the mediator comes from an agreed list); that identity and authority is also an external judgment. Exactly two sides are modeled, as in sections 2 to 4 (the employer, or an employers' organization acting for it, against the workers' organization or the elected representation). A dispute with one side or with three or more sides returns false, which here means undecided, not invalid. termsAgreed counts the terms on which the dispute was settled. At least one is assumed because the rule is about settling a dispute; the zero-term example is only a degenerate control and is not stated by the text. agreedTermsOmitted counts how many of those agreed terms do not appear in the written agreement (it cannot exceed termsAgreed) and must be zero for 'all the terms'. Extra items in the paper that were never agreed are not addressed by the text and are not modeled; they cannot offset an omission because only agreed terms are counted. inWriting and agreementReachedInMediation are treated as independent inputs, so the single-factor examples that flip each one are controls and may be rare in practice. The order and timing of the signatures are not modeled (the text has the parties sign and the mediator confirm by signature). Unresolved: whether section 9 is a condition of validity or only a duty, and whether an agreement the parties signed without the mediator's confirmation still counts. Sections 10, 11(a) and 14 speak of an agreement that was or was not signed (נחתם) under section 9, not of one that was confirmed, so the question stays open and the unconfirmed example only means this rule does not establish the effect. Who drafted the document does not matter. Not modeled: the 14-day limit and report in section 11, resumed mediation in section 12, confidentiality in section 13, section 14 inadmissibility, the section 10 stamp-duty exemption, the later legal status of the agreement. Section 9 has no recorded amendment. Sections 2 to 4 are marked as amended in תשע\"ד, apparently the replacement of מעביד by מעסיק, which was not checked. The source header also lists a High Court interim order (בג\"ץ 47996-10-25) after the 2026 broadcasting amendment; its scope was not checked and it appears to concern that amendment, not chapter 2. Any later amendment is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "isLaborDispute": "Bool",
+    "agreementReachedInMediation": "Bool",
+    "inWriting": "Bool",
+    "termsAgreed": "Nat",
+    "agreedTermsOmitted": "Nat",
+    "partiesCount": "Nat",
+    "partiesSigned": "Nat",
+    "mediatorSigned": "Bool"
+  },
+  "when": "isLaborDispute and agreementReachedInMediation and inWriting and termsAgreed > 0 and agreedTermsOmitted == 0 and partiesCount == 2 and partiesSigned == 2 and mediatorSigned",
+  "requires": "partiesSigned == 2 and mediatorSigned and termsAgreed > agreedTermsOmitted",
+  "examples": [
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 2,
+        "partiesSigned": 2,
+        "mediatorSigned": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 1,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 2,
+        "partiesSigned": 2,
+        "mediatorSigned": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 1,
+        "partiesCount": 2,
+        "partiesSigned": 2,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 5,
+        "partiesCount": 2,
+        "partiesSigned": 2,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": false,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 2,
+        "partiesSigned": 2,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": false,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 2,
+        "partiesSigned": 2,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": false,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 2,
+        "partiesSigned": 2,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 2,
+        "partiesSigned": 1,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 2,
+        "partiesSigned": 0,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 2,
+        "partiesSigned": 2,
+        "mediatorSigned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 3,
+        "partiesSigned": 2,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 3,
+        "partiesSigned": 3,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 5,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 1,
+        "partiesSigned": 1,
+        "mediatorSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLaborDispute": true,
+        "agreementReachedInMediation": true,
+        "inWriting": true,
+        "termsAgreed": 0,
+        "agreedTermsOmitted": 0,
+        "partiesCount": 2,
+        "partiesSigned": 2,
+        "mediatorSigned": true
+      },
+      "supports": false
+    }
+  ]
+}
