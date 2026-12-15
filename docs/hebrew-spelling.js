@@ -37,7 +37,7 @@ function* edits(word) {
 
 /**
  * @param {{pairs: string[][], words: string, protected: string}} data
- * @param {{families: string[][], protected: string}} reviewed
+ * @param {{families: string[][], aliases: string[][], protected: string}} reviewed
  */
 export function createSpellingSearch(data, reviewed) {
   const known = new Set(data.words.split(" "));
@@ -48,6 +48,11 @@ export function createSpellingSearch(data, reviewed) {
       if (!evidence.has(word)) evidence.set(word, new Set());
       for (const other of family) if (other !== word) evidence.get(word).add(other);
     }
+  }
+
+  // Spellings the corpus lacks. They lead to its forms, never the reverse.
+  for (const [word, ...forms] of reviewed.aliases) {
+    evidence.set(word, new Set([...evidence.get(word) || [], ...forms]));
   }
 
   /** @param {string} word */

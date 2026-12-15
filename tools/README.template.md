@@ -115,6 +115,7 @@ match in the indexed vocabulary.
 
 A [reviewed list](tools/hebrew_families.txt) adds equivalent endings and
 spellings, such as משכנתה/משכנתא, נזיקין/נזיקים, תפיסה/תפישה and מסוים/מסויים.
+Verified stems match across inflections, such as נסיונם/ניסיונם.
 An unfamiliar ending such as משכנטה also works when one indexed word fits.
 
 The site shows the extra spellings it searches. Choose **Use exact spelling**

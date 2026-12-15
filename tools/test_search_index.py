@@ -91,17 +91,29 @@ class SpellingTests(unittest.TestCase):
         self.assertEqual(parse_families(text), [{"גרסה", "גרסא", "גירסה", "גירסא"},
                                                 {"גרסות", "גירסות"}, {"נזיקים", "נזיקין"}])
         self.assertEqual(attested_families({"גרסה", "גירסא", "גרסות", "נזיקין", "בנזיקים"}, text),
-                         [("גירסא", "גרסה"), ("נזיקים", "נזיקין")])
-        for bad in ("גרסה", "גרס : ה", "gרס : ה/א", ": ה/א"):
+                         ([("גירסא", "גרסה"), ("נזיקים", "נזיקין")],
+                          [["גירסה", "גירסא", "גרסה"], ["גירסות", "גרסות"],
+                           ["גרסא", "גירסא", "גרסה"]]))
+        for bad in ("גרסה", "גרס : ה", "gרס : ה/א", ": ה/א", "נסיון=ניסיון : ים", "=גרס : ה"):
             with self.assertRaises(ValueError):
                 parse_families(bad)
+
+    def test_inflected_stems_keep_the_ending_on_both_sides(self):
+        families = parse_families("נסיונ=ניסיונ : *")
+        for pair in ({"נסיון", "ניסיון"}, {"נסיונם", "ניסיונם"}, {"נסיונותיו", "ניסיונותיו"}):
+            self.assertIn(pair, families)
+        self.assertTrue(all(len(family) == 2 for family in families))
+        reviewed = parse_families((ROOT / "tools/hebrew_families.txt").read_text(encoding="utf-8"))
+        for a, b in [("תפקידו", "תפקידיו"), ("מבטח", "מבוטח"), ("שכר", "שכיר"), ("שכר", "שוכר"),
+                     ("שעורה", "שיעורה"), ("למוד", "לימוד"), ("יזמות", "יוזמות"), ("תכנות", "תוכנות")]:
+            self.assertFalse(any({a, b} <= family for family in reviewed), (a, b))
 
     def test_ending_changes_never_link_two_observed_words(self):
         self.assertEqual(set(ending_forms("משכנטה")), {"משכנתה", "משכנתא", "משכנטא"})
         self.assertEqual(list(ending_forms("פיטורין")), ["פיטורים"])
         self.assertEqual(list(ending_forms("מיטה")), [])
         data = reviewed_spellings({"הפרטה", "הפרתה"}, {"הפרטה"}, "")
-        self.assertEqual(data, {"families": [], "protected": "הפרתה"})
+        self.assertEqual(data, {"families": [], "aliases": [], "protected": "הפרתה"})
         linked = [set(family) for family in parse_families(
             (ROOT / "tools/hebrew_families.txt").read_text(encoding="utf-8"))]
         for a, b in [("הפרטה", "הפרתה"), ("מיטה", "מיתה"), ("שליטה", "שליטא"),

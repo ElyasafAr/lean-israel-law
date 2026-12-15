@@ -158,7 +158,10 @@ words close to these candidates are protected against automatic correction.
 cannot establish, such as final ה/א, plural ים/ין, ט/ת in loanwords and
 common י/ו variants. Only add spellings of the same word. After an edit run
 `python3 tools/search_index.py --families`, which needs only committed files,
-then rebuild the site. Forms missing from the snapshot are dropped.
+then rebuild the site. An ending of `*` applies a verified stem, such as
+נסיונ=ניסיונ, to its inflections with the same ending on both sides. Check
+that no inflected short form is another word. A spelling the snapshot lacks
+leads to the forms it has, and is never offered as a variant itself.
 The result is in `families.json`, outside the search manifest, because
 finding IDs include the manifest digest and reviews depend on those IDs.
 

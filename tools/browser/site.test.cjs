@@ -604,13 +604,14 @@ for (const language of ["he", "en"]) {
     assert.equal(new URL(page.url()).searchParams.has("exact"), false);
 
     // The generated vocabulary contains both forms, with no evidence for a merge.
-    for (const word of ["צואה", "פטורים", "הפרטה", "הפרתה", "חומרה", "טובין", "שכר", "שכיר", "שוכר", "קלות", "קולות"]) {
+    for (const word of ["צואה", "פטורים", "הפרטה", "הפרתה", "חומרה", "טובין", "תפקידו", "תפקידיו", "שעורה", "שכר", "שכיר", "שוכר", "קלות", "קולות"]) {
       await page.fill("#q", word);
       assert.ok(await page.isHidden(".spelling-options"), word);
     }
     // Grammatical endings, and an unseen ending with a single real reading.
     for (const [word, forms] of [["פיטורים", ["פיטורין"]], ["נזיקין", ["נזיקים"]],
-      ["תפישה", ["תפיסה"]], ["מסויים", ["מסוים"]], ["משכנטה", ["משכנתה", "משכנתא"]],
+      ["מיסי", ["מסי"]], ["נסיונם", ["ניסיונם"]], ["צבורית", ["ציבורית"]],
+      ["חנוכי", ["חינוכי"]], ["תפישה", ["תפיסה"]], ["מסויים", ["מסוים"]], ["משכנטה", ["משכנתה", "משכנתא"]],
       ["אוניברסיתה", ["אוניברסיטה"]]]) {
       await page.fill("#q", word);
       assert.deepEqual((await page.locator(".spelling-options bdi").textContent()).split(", ").sort(),

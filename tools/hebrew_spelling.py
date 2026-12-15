@@ -9,8 +9,12 @@ from pathlib import Path
 import re
 
 WORD = re.compile(r"[א-ת]+")
+FORM = re.compile(r"[אבגדהוזחטיכלמנסעפצקרשת]+[א-ת]")  # no final letter mid-word
 PREFIXES = "ובכלמשה"
 FAMILIES = Path(__file__).with_name("hebrew_families.txt")
+FINAL = dict(zip("כמנפצ", "ךםןףץ"))
+INFLECTIONS = ("- י ו ה ם ן נו ת תו תה תם תן ים יו יה יהם יהן ינו ית יות יים "
+               "ות ותי ותיו ותיה ותיהם ותיהן").split()
 ENDINGS = (("תה", "טה", "תא", "טא"), ("ה", "א"), ("ים", "ין"))
 
 
@@ -31,6 +35,10 @@ def ending_forms(word):
                 return
 
 
+def inflect(stem, ending):
+    return stem[:-1] + FINAL.get(stem[-1], stem[-1]) if ending == "-" else stem + ending
+
+
 def parse_families(text):
     """Expand the reviewed stems and endings into sets of equivalent words."""
     families = []
@@ -39,35 +47,44 @@ def parse_families(text):
         if not line:
             continue
         stems, colon, endings = line.partition(":")
-        if not colon or not stems.strip() or not endings.split():
+        if not colon or not all(stem.strip() for stem in stems.split("=")) or not endings.split():
             raise ValueError(f"Bad spelling family on line {number}: {raw}")
-        for group in endings.split():
-            words = {stem.strip() + ("" if ending == "-" else ending)
+        groups = [group for item in endings.split()
+                  for group in (INFLECTIONS if item == "*" else [item])]
+        for group in groups:
+            words = {inflect(stem.strip(), ending)
                      for stem, ending in product(stems.split("="), group.split("/"))}
-            if len(words) < 2 or not all(WORD.fullmatch(word) for word in words):
+            if len(words) < 2 or not all(FORM.fullmatch(word) for word in words):
                 raise ValueError(f"Bad spelling family on line {number}: {raw}")
             families.append(words)
     return families
 
 
 def attested_families(observed, text=None):
-    """Keep forms found in the snapshot, alone or after one attached prefix."""
+    """Split each family by whether the snapshot has the form.
+
+    A form counts as present alone or after one attached prefix. Present forms
+    match each other. An absent spelling, if typed, leads to the present ones.
+    """
     if text is None:
         text = FAMILIES.read_text(encoding="utf-8")
-    kept = set()
+    kept, aliases = set(), {}
     for family in parse_families(text):
         words = tuple(sorted(word for word in family if word in observed or
                              any(p + word in observed for p in PREFIXES)))
         if len(words) > 1:
             kept.add(words)
-    return sorted(kept)
+        for word in family.difference(words) if words else ():
+            aliases.setdefault(word, set()).update(words)
+    return sorted(kept), [[word, *sorted(forms)] for word, forms in sorted(aliases.items())]
 
 
 def reviewed_spellings(observed, candidates, text=None):
     """Families, and rare real words which an ending guess must not correct."""
     protected = {word for word in observed if word not in candidates and
                  any(other in candidates for other in ending_forms(word))}
-    return dict(families=attested_families(observed, text), protected=" ".join(sorted(protected)))
+    kept, aliases = attested_families(observed, text)
+    return dict(families=kept, aliases=aliases, protected=" ".join(sorted(protected)))
 
 
 def shorter_forms(word):
