@@ -1,0 +1,150 @@
+{
+  "source": "R2966242L100:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "לגבי הפרש הנובע משינוי בסכום הקצבה לאחר שהוחל בתשלומה, לא יראו קצבה כמולנת עד תום החודש שלאחר החודש שבו נסתיימו ששים ימים לאחר המועד שבו נקבע השינוי האמור או שבו הוא חל, הכל לפי המועד המאוחר יותר",
+  "effect": "For a difference arising from a change in the amount of a pension that was already being paid (read as an amount owed to the recipient), the pension is not treated as delayed (מולנת) in any review month up to the end of the month after the month in which sixty days ended, counted from the later of the date the change was determined and the date it applies.",
+  "limits": "Assumes the payment is a pension (קצבה) and that §16 would otherwise apply. The definition of קצבה in §16(א) opens 'בסעיף זה', so reading it into §16ב is an assumption. §16ב opens 'על אף האמור בסעיף 16', and this draft assumes that overrides all of §16, including the import of §14, §17א and §18 into pensions by §16(ד). Covers only a difference owed to the recipient because the pension amount was increased, not a reduction or recovery of an overpayment, and not the pension already payable. 'After payment began' is read as: the change was determined after payment of the pension had begun, whatever the date from which it applies. That reading is unresolved. Months are numbered consecutively on one scale with one origin for all three month inputs (March = 3, January of the next year = 13). The two end-month inputs are the month in which sixty days ended after the date the change was determined and after the date it applies, worked out from a calendar outside the model. The later date is taken to be the one with the later end-month, so a tie means the same month. reviewMonth is the month in which one asks whether the still unpaid difference is treated as delayed, on the same scale. It is assumed to fall after the change was determined, and the rule says nothing about later months. Whether the day of the date itself counts is not settled, so avoid inputs where one day changes the month. Whether the date of a change is its decision, notice or publication is an external judgment. 'Until the end of the month' is read as including the whole of that month. Not modeled: the due date of a retroactive increase under §14(א), imported by §16(ד), where the court may fix another date or instalments, and how it interacts with this grace; the ninth-day rule in the definition of the determining day in §1; the limitation period in §17א; the court power under §18 to reduce or cancel compensation; compensation under §16(ג); and first payments under §16א. A failed test only means this rule alone does not establish that the pension is not delayed, and does not mean the pension is delayed.",
+  "facts": {
+    "isPensionPayment": "Bool",
+    "changeAfterPaymentBegan": "Bool",
+    "isDifferenceFromChange": "Bool",
+    "sixtyDaysEndMonthFromDetermination": "Nat",
+    "sixtyDaysEndMonthFromEffect": "Nat",
+    "reviewMonth": "Nat"
+  },
+  "when": "isPensionPayment and changeAfterPaymentBegan and isDifferenceFromChange and ((sixtyDaysEndMonthFromEffect >= sixtyDaysEndMonthFromDetermination and reviewMonth <= sixtyDaysEndMonthFromEffect + 1) or (sixtyDaysEndMonthFromDetermination >= sixtyDaysEndMonthFromEffect and reviewMonth <= sixtyDaysEndMonthFromDetermination + 1))",
+  "requires": "reviewMonth <= sixtyDaysEndMonthFromDetermination + 1 or reviewMonth <= sixtyDaysEndMonthFromEffect + 1",
+  "examples": [
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 5,
+        "reviewMonth": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 5,
+        "reviewMonth": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 5,
+        "reviewMonth": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 3,
+        "reviewMonth": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 3,
+        "reviewMonth": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 8,
+        "reviewMonth": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 8,
+        "reviewMonth": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 12,
+        "sixtyDaysEndMonthFromEffect": 12,
+        "reviewMonth": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 12,
+        "sixtyDaysEndMonthFromEffect": 12,
+        "reviewMonth": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": false,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 5,
+        "reviewMonth": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPensionPayment": true,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": false,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 5,
+        "reviewMonth": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPensionPayment": false,
+        "changeAfterPaymentBegan": true,
+        "isDifferenceFromChange": true,
+        "sixtyDaysEndMonthFromDetermination": 5,
+        "sixtyDaysEndMonthFromEffect": 5,
+        "reviewMonth": 5
+      },
+      "supports": false
+    }
+  ]
+}
