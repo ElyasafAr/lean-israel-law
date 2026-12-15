@@ -1,0 +1,150 @@
+{
+  "source": "R3084928L353:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "הרואה עצמו נפגע מהחלטת שר התעשיה המסחר והתעסוקה לעניין מתן היתר לפי הוראות חוק זה, רשאי לערער עליה לפני בית דין אזורי לעבודה, בתוך 45 ימים מהיום שבו הגיעה ההחלטה לידיעתו.",
+  "effect": "A person who sees themself harmed by the decision of the Minister of Industry, Trade and Employment concerning the granting of a permit under this law may appeal to a regional labour court, and an appeal filed there within 45 days of the day the decision came to their knowledge is in time.",
+  "limits": "Models only the right to appeal and its 45-day clock. Fact meanings: permitMatter is true when the decision is in the matter of granting a permit under this law (the Hebrew 'לעניין מתן היתר' is wider than 'a decision to grant'); seesSelfAggrieved is true when the person sees themself harmed by that decision; decisionByMinister is true when the decision is the Minister's own; filedWithRegionalLabourCourt is true when the appeal is filed with a regional labour court (the text says 'a' court, not a particular one). daysSinceKnowledge and daysSinceDecision are whole days counted from the day of knowledge or of the decision (day 0) to the day of filing. The clock runs from the day the decision came to the person's knowledge, not from its issue. Day counting: Interpretation Law §10(א) (pinned source 2934042) says the starting day of a period in days is not counted, so day 45 is the last day; a count that treats the knowledge day as day one, which would make day 44 the last day, is not used. §10(ג) of that law, under which rest, recess and holiday days are counted unless they are the last days of the period, is not modelled, so a filing on day 46 may still be in time and a false result for 46 means only that this rule alone does not establish it. daysSinceDecision and the conjunct knowledge <= decision are an input-validity guard, not statutory text: knowledge cannot come before the decision, and a false result for inconsistent dates (the example with knowledge 20 and decision 10) reflects the guard, not §13ד. Omitted: any power to extend time or hear a late appeal, court recess, procedure, any stay of the decision and the merits. Unresolved: (1) what 'came to his knowledge' means (actual awareness, receipt of the letter or service); the reader settles this before entering daysSinceKnowledge. (2) 'Sees himself aggrieved' is read as the person's own view; a stricter standing test would be an external judgment. (3) Whether a refusal, a conditional permit, a general permit or the start-date decision of §9ב is 'in the matter of granting a permit'; the staged text mentions a general permit (היתר כללי) only in the exclusion in §22(א) and has no provision that grants one. (4) Delegation: §22(א) lets the Minister of Labour delegate every power under the law except regulations, a general permit and §11(ב) notices, and §22(ב) requires publication in Reshumot, so individual permit powers can be delegated. decisionByMinister is true only for a decision the Minister took personally; whether a delegate's decision counts as the Minister's is left open and entered as false, so this rule reaches fewer cases than permit decisions generally. (5) The text names the minister differently: 'Labour' (§§1, 11(ב), 20 to 22), 'Labour and Welfare' (§§2(א), 9(א), 9(ד)), 'Economy and Industry' (§7ב) and 'Industry, Trade and Employment' (§§9(ג)(1א), 9(ג)(2), 9(ה), 9א, 9ב, 13ד). Section 13ד names only the last; that it reaches permits under §9(א) and §9(ד) and that the titles are one office is assumed, not decided. A false result leaves other grounds open.",
+  "facts": {
+    "seesSelfAggrieved": "Bool",
+    "decisionByMinister": "Bool",
+    "permitMatter": "Bool",
+    "filedWithRegionalLabourCourt": "Bool",
+    "daysSinceKnowledge": "Nat",
+    "daysSinceDecision": "Nat"
+  },
+  "when": "seesSelfAggrieved and decisionByMinister and permitMatter and filedWithRegionalLabourCourt and daysSinceKnowledge <= daysSinceDecision and daysSinceKnowledge <= 45",
+  "requires": "daysSinceKnowledge <= 45",
+  "examples": [
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 10,
+        "daysSinceDecision": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 0,
+        "daysSinceDecision": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 45,
+        "daysSinceDecision": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 46,
+        "daysSinceDecision": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 20,
+        "daysSinceDecision": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 46,
+        "daysSinceDecision": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": false,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 10,
+        "daysSinceDecision": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": false,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 10,
+        "daysSinceDecision": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": false,
+        "daysSinceKnowledge": 10,
+        "daysSinceDecision": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": false,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 10,
+        "daysSinceDecision": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 20,
+        "daysSinceDecision": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seesSelfAggrieved": true,
+        "decisionByMinister": true,
+        "permitMatter": true,
+        "filedWithRegionalLabourCourt": true,
+        "daysSinceKnowledge": 45,
+        "daysSinceDecision": 50
+      },
+      "supports": true
+    }
+  ]
+}
