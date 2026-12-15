@@ -1,0 +1,163 @@
+{
+  "source": "R3011349L213:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "בניגוד להוראות סעיף קטן (א), דינו - הקנס הקבוע",
+  "effect": "Entering a contract with a contractor that meets Section 28(a)(1) or (2) supports the criminal fine of Section 31(b) for each worker employed under the contract.",
+  "limits": "The quote is the operative breach-and-fine clause of Section 31(b). The trigger (a contract with a condition from Section 28(a)(1) or (2)) and the per-worker count are the neighbouring words of (b), outside the quote because they sit beside links. Takes the Section 2 definitions as external judgments: service orderer (a First Schedule service of security, cleaning or staff catering, received from a contractor in business, profession or public activity) and contractor. Uses only conditions (1) and (2) of Section 28(a). Condition (3), actual payment below the hour value, is left out because Section 31 names only (1) and (2). No fact or example models it, and a contract that is clean on (1) and (2) is not supported by this rule even if the orderer later underpays. For (1), nothingListedInWriting means none of the four listed items (wage components, minimum labor cost, the contractor's declaration of extra costs and profit, the orderer's undertaking) is in writing in the contract or the contractor's offer. This cautious reading is enough under either reading of the text. Omitting only some listed items, or having the terms only in the offer, is unresolved and left unsupported. Condition (1) does not depend on an hour value existing. The minimum labor cost is itself a listed item, so nothingListedInWriting true is meant to imply minCostStated false. The rule does not detect that inconsistent input, and the caller must supply consistent facts. For (2), the rule compares one stated minimum hourly labor cost with one applicable hour value, both read as hourly figures in agorot (the Hebrew names no unit). Section 28(b)(1) lets the Minister set the value by type of service and by variable data, including seniority. The caller must supply the value that applies to this contract, and contracts with mixed seniority or a blended stated cost are not resolved. 0 means no value was set, so (2) cannot be met. The rule does not check that a regulation was in force on the contract date. The fine is per worker employed under the contract, so zero workers is treated as not establishing the fine, although whether the act is still an offense then is unresolved. Section 27 defenses apply only to civil actions under Section 25 and are not modeled. Section 31 states no exception of its own. Omitted: the fine amount in Penal Law Section 61(a)(1), the mental element and general defenses, the general-manager duty and presumption in Section 31(c) and (d), the public-authority rule in Section 37, the Attorney General approval in Section 38 (it appears to cover only Chapter 5 offenses), and the commencement date in Section 53.",
+  "facts": {
+    "isServiceOrderer": "Bool",
+    "contractWithContractor": "Bool",
+    "nothingListedInWriting": "Bool",
+    "minCostStated": "Bool",
+    "statedMinCostAgorot": "Nat",
+    "hourValueAgorot": "Nat",
+    "workersEmployed": "Nat"
+  },
+  "when": "isServiceOrderer and contractWithContractor and workersEmployed > 0 and (nothingListedInWriting or (minCostStated and statedMinCostAgorot < hourValueAgorot))",
+  "requires": "nothingListedInWriting or statedMinCostAgorot < hourValueAgorot",
+  "examples": [
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": true,
+        "minCostStated": false,
+        "statedMinCostAgorot": 0,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": false,
+        "minCostStated": true,
+        "statedMinCostAgorot": 4999,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": false,
+        "minCostStated": true,
+        "statedMinCostAgorot": 5000,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": false,
+        "minCostStated": true,
+        "statedMinCostAgorot": 5001,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": false,
+        "minCostStated": true,
+        "statedMinCostAgorot": 3000,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isServiceOrderer": false,
+        "contractWithContractor": true,
+        "nothingListedInWriting": true,
+        "minCostStated": false,
+        "statedMinCostAgorot": 0,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": false,
+        "nothingListedInWriting": true,
+        "minCostStated": false,
+        "statedMinCostAgorot": 0,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": true,
+        "minCostStated": false,
+        "statedMinCostAgorot": 0,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": false,
+        "minCostStated": true,
+        "statedMinCostAgorot": 6500,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": false,
+        "minCostStated": false,
+        "statedMinCostAgorot": 0,
+        "hourValueAgorot": 5000,
+        "workersEmployed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": false,
+        "minCostStated": true,
+        "statedMinCostAgorot": 0,
+        "hourValueAgorot": 0,
+        "workersEmployed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceOrderer": true,
+        "contractWithContractor": true,
+        "nothingListedInWriting": true,
+        "minCostStated": false,
+        "statedMinCostAgorot": 0,
+        "hourValueAgorot": 0,
+        "workersEmployed": 2
+      },
+      "supports": true
+    }
+  ]
+}
