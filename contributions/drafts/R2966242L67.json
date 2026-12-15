@@ -1,0 +1,70 @@
+{
+  "source": "R2966242L67:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "שר העבודה רשאי, באישור ועדת העבודה של הכנסת, לקבוע מועד לתשלום שכר עבודה שלא נקבע לו מועד [[בסעיפים 9 עד 12]].",
+  "effect": "A payment date set by the Minister of Labor for a wage is within the power in §13, as far as §13's own conditions go: the power only fills a gap, for a wage whose date §§9-12 do not fix, and only with the approval of the Knesset Labor Committee.",
+  "limits": "Models only what §13 itself states: the Minister's date, the approval of the Knesset Labor Committee, and the gap left by §§9-12, for a payment that is wage. It does not model whether the chosen date is reasonable, how or where the determination is published, or what it does later. The text says the Minister may (רשאי): this rule never says the Minister must act. `requires` isolates the two restrictions that come from the §13 text (committee approval and the §§9-12 gap); its Lean proof is only conjunction elimination, and setByLaborMinister and isWorkWage are equally necessary but are left out of it. Not modelled: §32 bars the Minister from making regulations under §13 without prior consultation with the workers' organization representing the largest number of workers and with the representative national employers' organizations that the Minister considers concerned (see the separate §32 draft R2966242L267); §31 gives him a general power to make regulations for carrying out the law. §32 treats a §13 determination as made by regulations, although §13 itself does not say so. So a date supported here is not fully authorized by this rule alone: the §32 consultation is a further precondition outside it, and this rule does not say it was met. External judgments: isWorkWage means the payment is wage (שכר עבודה) as §1 defines it, which includes payments for holidays, productivity and overtime and other payments due to the worker because of and during his work (עקב עבודתו ובמשך עבודתו). Severance pay has its own date and late-payment rules in §20 and is not treated as wage here. A pension (קצבה) is also treated as not wage: §16(ב) fixes its date, §16(ד) extends only §§14, 17א and 18 to pensions, not §13, and §8(ה) deems a pension wage only for the purposes of §8. This reading is an inference from what the text omits and needs human review. dateFixedBy9to12 is true when §9 (wage on a monthly basis, or a longer period pro rata), §10 (hourly, daily, weekly or output wage), §11 (one particular job lasting more than 14 days) or §12 (a worker who stopped being employed) already fixes the date for this wage. Set it true when in doubt, which claims no authority. This covers two unresolved readings. (1) §10 yields to a different date set in a collective agreement or employment contract, and §34 preserves rights under statute, collective agreement, contract or custom; whether such an agreed date counts as set in §§9-12 is unresolved. (2) Whether a date for pay-rise arrears under §14 blocks §13 is unresolved. For counting it, §2(א) speaks of the dates fixed in §§9 to 14, and the §1 definition of the determining day lists §§9, 10, 11, 13, 14 and 16(ב) as sources of the payment date. Against counting it, §13 names only §§9-12, and §14(א) falls back on the nearest wage payment date, which is itself derived from the wage dates. Any date from outside §§9-12 whose effect is unclear is therefore taken as true here. committeeApproved means the Knesset Labor Committee approved this determination; whether approval must come before the Minister acts or may follow is unresolved, so set it false unless approval was given. setByLaborMinister means the date was set by the Minister of Labor named in this text. The identity of the office and the committee is an external judgment: the §13 heading records one amendment (תשכ\"ד), and §24(ד)-(ה) uses other names (the Minister of Industry, Trade and Employment and the Labor, Welfare and Health Committee of the Knesset) where §§6, 13 and 25 say the Labor Committee of the Knesset, so which office and committee count today is not checked here. No numeric boundary exists in this section, so the examples vary the conditions one or two at a time instead. Example 3 also stands for the §10 contract-date and §14 arrears doubts under the cautious reading above, so its result comes from that guidance and not from a settled reading. Omitted: the use of a §13 date in the definition of the determining day (§1), late-wage compensation (§§17, 17א, 18), penalties, later amendments and current applicability. A failed test leaves other grounds open.",
+  "facts": {
+    "setByLaborMinister": "Bool",
+    "committeeApproved": "Bool",
+    "isWorkWage": "Bool",
+    "dateFixedBy9to12": "Bool"
+  },
+  "when": "setByLaborMinister and committeeApproved and isWorkWage and not dateFixedBy9to12",
+  "requires": "committeeApproved and not dateFixedBy9to12",
+  "examples": [
+    {
+      "input": {
+        "setByLaborMinister": true,
+        "committeeApproved": true,
+        "isWorkWage": true,
+        "dateFixedBy9to12": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setByLaborMinister": true,
+        "committeeApproved": false,
+        "isWorkWage": true,
+        "dateFixedBy9to12": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByLaborMinister": true,
+        "committeeApproved": true,
+        "isWorkWage": true,
+        "dateFixedBy9to12": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByLaborMinister": true,
+        "committeeApproved": true,
+        "isWorkWage": false,
+        "dateFixedBy9to12": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByLaborMinister": false,
+        "committeeApproved": true,
+        "isWorkWage": true,
+        "dateFixedBy9to12": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setByLaborMinister": false,
+        "committeeApproved": false,
+        "isWorkWage": true,
+        "dateFixedBy9to12": false
+      },
+      "supports": false
+    }
+  ]
+}
