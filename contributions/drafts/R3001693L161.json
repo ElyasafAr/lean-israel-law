@@ -1,0 +1,189 @@
+{
+  "source": "R3001693L161:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "בטל צו הרחבה מכוח [[סעיף 31]] או בוטל מכוח [[סעיף 32]], מוסיפות ההוראות האישיות של ההסכם הקיבוצי שהורחבו בצו לעמוד בתקפן כחלק מחוזי העבודה שהיו קיימים בהיות הצו בתקפו, כל עוד לא שונו או לא בוטלו בחוזי עבודה חדשים",
+  "effect": "After an extension order is void under §31 or cancelled under §32, a personal provision (§19) that the order extended to this employee and employer stays in force as a term of their employment contract, unless a new employment contract changed or cancelled it. Modelled narrowly: only for a contract that began on or before the order's last day and was still running after it.",
+  "limits": "Models §33 only as a sufficient condition for one provision in one employer-employee contract. A false result only means this rule alone does not establish continuation; it does not mean the provision ended. Inputs that are human legal judgments: (1) orderVoidUnderS31 or orderCancelledUnderS32: the order is void under §31 (the collective agreement's validity ended) or cancelled under §32. At most one is expected to be true and either suffices here. Whether the agreement's validity ended depends on §13 (a fixed-term agreement continues as an indefinite one without timely notice) and §14 (minimum one year), which are not modelled. (2) personalProvision: the provision is a personal provision as defined in §19 (conditions of work, termination of work, and personal duties and rights of employee and employer). (3) extendedByOrder: the order's list of extended provisions (§28(a)) includes it. (4) partiesCoveredByOrder: this employee and employer belong to the classes of workers and employers the order applies to (§28(a), §30(a)), so the provision became part of their contract. (5) changedOrCancelledByNewContract: a new employment contract changed or cancelled the provision at or before the point in time being asked about. The Hebrew is temporal (as long as not changed or cancelled) but this Bool has no timing, so continuation up to the date of a later change is not modelled. Not decided: whether a new contract signed while the order was still in force counts, or whether the change is effective given §20 (no waiver of personal-provision rights) and §22 (contract term versus personal provision of an agreement). Day numbers are plain counters. orderLastDay is the last day the order was in force. Choosing it needs a legal reading of when the order lapsed: when the agreement's validity ends (§31), or the cancellation date (§32), which cannot precede the date the notice of cancellation is published. Whether the cancellation date itself counts as a day in force is not modelled. contractStartDay and contractEndDay are the first and last day of the contract, both inclusive. An indefinite contract is entered with any end day after orderLastDay. Unresolved reading of 'contracts that existed while the order was in force'. The start condition (began on or before orderLastDay) and the end condition (ends after orderLastDay) are this draft's modelling choice, a proxy for a contract still running after the order lapsed, not a reading of the Hebrew. A contract that ended on or before the last day, or began after it, is not established by this rule alone; claims for the period the order was in force fall under §30. A broader reading that counts any contract overlapping the order is left open. The necessary condition checked in Lean (contractStartDay < contractEndDay) is only a consistency check on the contract's span. Not modelled: whether a change to the existing contract by other means (an amendment, a later collective agreement) ends the continuation, since the text names only new employment contracts; other ways an order can end; and the parallel continuation of personal provisions under §19 for workers bound by the agreement itself. Provisions that are not personal provisions are outside the rule. The pinned revision 3001693 shows no amendment note on §31, §32 or §33; later amendments and whether the provision applies today were not checked.",
+  "facts": {
+    "orderVoidUnderS31": "Bool",
+    "orderCancelledUnderS32": "Bool",
+    "personalProvision": "Bool",
+    "extendedByOrder": "Bool",
+    "partiesCoveredByOrder": "Bool",
+    "changedOrCancelledByNewContract": "Bool",
+    "orderLastDay": "Nat",
+    "contractStartDay": "Nat",
+    "contractEndDay": "Nat"
+  },
+  "when": "(orderVoidUnderS31 or orderCancelledUnderS32) and personalProvision and extendedByOrder and partiesCoveredByOrder and not changedOrCancelledByNewContract and contractStartDay <= orderLastDay and contractEndDay > orderLastDay",
+  "requires": "contractStartDay < contractEndDay",
+  "examples": [
+    {
+      "input": {
+        "orderVoidUnderS31": true,
+        "orderCancelledUnderS32": false,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": false,
+        "orderCancelledUnderS32": true,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": false,
+        "orderCancelledUnderS32": false,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": true,
+        "orderCancelledUnderS32": false,
+        "personalProvision": false,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": true,
+        "orderCancelledUnderS32": false,
+        "personalProvision": true,
+        "extendedByOrder": false,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": true,
+        "orderCancelledUnderS32": false,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": false,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": true,
+        "orderCancelledUnderS32": false,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": true,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": false,
+        "orderCancelledUnderS32": true,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 365,
+        "contractEndDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": true,
+        "orderCancelledUnderS32": false,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 366,
+        "contractEndDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": true,
+        "orderCancelledUnderS32": false,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 366
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": true,
+        "orderCancelledUnderS32": false,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderVoidUnderS31": true,
+        "orderCancelledUnderS32": false,
+        "personalProvision": true,
+        "extendedByOrder": true,
+        "partiesCoveredByOrder": true,
+        "changedOrCancelledByNewContract": false,
+        "orderLastDay": 365,
+        "contractStartDay": 10,
+        "contractEndDay": 200
+      },
+      "supports": false
+    }
+  ]
+}
