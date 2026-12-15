@@ -1,0 +1,117 @@
+{
+  "source": "R3008074L26:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "פיטורים סמוך לפני סוף שנת עבודה ראשונה, יראו אותם - אם לא הוכח היפוכו של דבר - כאילו נעשו מתוך כוונה להימנע מחובת תשלום פיצויי פיטורים ואין פיטורים כאלה פוגעים בזכות הפיצויים",
+  "effect": "A dismissal shortly before the first work year ends is presumed, unless the contrary is proved, to have been made to avoid the duty to pay severance, and such a dismissal does not impair the right to severance pay. This draft models the second clause as supported only where the contrary has not been proved.",
+  "limits": "The only effect modeled is that such a dismissal does not impair the right to severance pay. The text does not say what that does for a worker who has not completed a year: it could treat the first year as complete, give proportional pay under §12(א), or only stop the employer from relying on the missing year. This draft decides none of these and no amount, and a true result is not a finding that severance is owed. The text joins the presumption and the non-impairment clause with a plain 'and'. The parenthetical about proof of the contrary sits in the first clause, and 'such dismissals' could be read as making the second clause independent of it. This draft takes the narrower reading: where the contrary is proved, this rule alone does not establish the effect, and a reading in which non-impairment survives rebuttal is not modeled. contraryProved is true only when it has been proved that the dismissal was not made to avoid severance pay. The section does not say who proves this or to what standard, so it is one yes/no fact. nearFirstYearEnd is an external judgment of 'shortly before the end of the first work year' with no day threshold. It is separate from monthsEmployed, so the model takes it as given and does not itself reject 'near' with very few months, which is not claimed to be realistic. monthsEmployed counts completed months of continuous employment (§2) in a 12-month first year with one employer or at one workplace; leap years, day-level boundaries, continuity gaps and service carried over under §1(ב) are not modeled. requires restates the first-year bound that is also part of when, so Lean's proof of it adds no independent legal assurance. seasonalWorker is true when the worker is judged seasonal, a term the Act does not define. §1(א) uses a different test for seasonal workers (two seasons in two consecutive years), what the first work year means for them is left open, and the rule is not claimed for them. dismissedByEmployer is true only for an actual dismissal. Resignations and non-renewals that the Act treats as dismissals (§§4-9, 11) are not modeled, and whether §3 reaches them is left open. policeSec9OrPrisonsSec16Dismissal is true only when the worker belongs to the police or prison service and was dismissed under section 9 of the Police Ordinance or section 16 of the Prisons Ordinance, 1946, which is the dismissal that §30(ב)(2) removes from §3. A dismissal of such a worker under another provision is not excluded by it. A true result does not displace §§14-17 (pension or provident payments, a statutory benefit, a collective-agreement or court finding of no or partial severance), §28 (agreed inclusion in wages) or §29 (settlement). Whether this text applies on a given date was not verified; the staged text shows no amendment note on §3, which does not establish that it is in force as written. A failed test leaves other grounds open.",
+  "facts": {
+    "dismissedByEmployer": "Bool",
+    "seasonalWorker": "Bool",
+    "nearFirstYearEnd": "Bool",
+    "monthsEmployed": "Nat",
+    "contraryProved": "Bool",
+    "policeSec9OrPrisonsSec16Dismissal": "Bool"
+  },
+  "when": "dismissedByEmployer and not seasonalWorker and nearFirstYearEnd and monthsEmployed < 12 and not contraryProved and not policeSec9OrPrisonsSec16Dismissal",
+  "requires": "monthsEmployed < 12",
+  "examples": [
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "seasonalWorker": false,
+        "nearFirstYearEnd": true,
+        "monthsEmployed": 11,
+        "contraryProved": false,
+        "policeSec9OrPrisonsSec16Dismissal": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "seasonalWorker": false,
+        "nearFirstYearEnd": true,
+        "monthsEmployed": 10,
+        "contraryProved": false,
+        "policeSec9OrPrisonsSec16Dismissal": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "seasonalWorker": false,
+        "nearFirstYearEnd": true,
+        "monthsEmployed": 12,
+        "contraryProved": false,
+        "policeSec9OrPrisonsSec16Dismissal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "seasonalWorker": false,
+        "nearFirstYearEnd": true,
+        "monthsEmployed": 13,
+        "contraryProved": false,
+        "policeSec9OrPrisonsSec16Dismissal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "seasonalWorker": false,
+        "nearFirstYearEnd": true,
+        "monthsEmployed": 11,
+        "contraryProved": true,
+        "policeSec9OrPrisonsSec16Dismissal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "seasonalWorker": false,
+        "nearFirstYearEnd": true,
+        "monthsEmployed": 11,
+        "contraryProved": false,
+        "policeSec9OrPrisonsSec16Dismissal": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "seasonalWorker": false,
+        "nearFirstYearEnd": false,
+        "monthsEmployed": 6,
+        "contraryProved": false,
+        "policeSec9OrPrisonsSec16Dismissal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": false,
+        "seasonalWorker": false,
+        "nearFirstYearEnd": true,
+        "monthsEmployed": 11,
+        "contraryProved": false,
+        "policeSec9OrPrisonsSec16Dismissal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "seasonalWorker": true,
+        "nearFirstYearEnd": true,
+        "monthsEmployed": 11,
+        "contraryProved": false,
+        "policeSec9OrPrisonsSec16Dismissal": false
+      },
+      "supports": false
+    }
+  ]
+}
