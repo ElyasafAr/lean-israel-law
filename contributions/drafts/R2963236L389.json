@@ -1,0 +1,245 @@
+{
+  "source": "R2963236L389:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "נעברה עבירה לפי [[סעיפים 33]], [[33א]], [[33ב]], [[33ג]], [[33ד]] [[ו-33ד1]] בידי תאגיד, חזקה היא כי נושא משרה הפר חובתו האמורה בסעיף זה, אלא אם כן הוכיח כי נהג ללא מחשבה פלילית וללא רשלנות, ועשה כל שניתן כדי למלא את חובתו.",
+  "effect": "When a listed offence (sections 33, 33א, 33ב, 33ג, 33ד or 33ד1) was committed by a corporation, the presumption in §38(b) stands against a person who holds an office-holder role in that corporation (active manager, partner, or responsible official), who is not a limited partner, and who has not proved all of: no criminal thought, no negligence, and that he did everything possible to perform the duty. The presumption is that he breached the supervision duty of §38(a).",
+  "limits": "Models only the §38(b) presumption that the duty in §38(a) was breached. It does not decide that a listed offence occurred, that a corporation committed it, that the duty was in fact breached, or that a fine under §38(a) is due. The quote covers only §38(b). 'Office holder' comes from §38(a), which defines it for this section ('לענין סעיף זה'): \"נושא משרה\" - מנהל פעיל בתאגיד, שותף, למעט שותף מוגבל, ופקיד האחראי מטעם התאגיד על התחום שבו בוצעה העבירה. Each role fact (activeManager, isPartner, responsibleOfficial) means that role in the corporation that committed the offence ('בתאגיד', 'מטעם התאגיד'); a role in an unrelated, sister or parent company does not count. The text does not say at what time the role must be held (offence date or later); that is an external judgment, as is whether a person holds a role and whether an official is responsible for the field in which the offence was committed. 'תאגיד' is not defined in this law. Whether a partnership, the State (§41 treats it as an employer) or a public body (§38א and the First Schedule, which lists for example a corporation controlled by a local authority or established by law) is a 'תאגיד' here, and whether §38א displaces §38 for it, is an external judgment entered in byCorporation; this draft does not resolve it. §38(b) says the offence was committed 'בידי תאגיד'. §33ה uses the same phrase for an offence whose fine is doubled, which supports reading it as the corporation itself being the offender, but §38(a) also mentions offences 'בידי עובד מעובדיו'. Whether an offence committed only by an employee counts is unresolved. byCorporation false covers both a non-corporate offender and that employee-only case, so the rule stays silent for both. Limited partner: the exception 'למעט שותף מוגבל' follows 'שותף' and sits between commas. It can be read as qualifying only the partner category, so that a limited partner who is also an active manager or a responsible official remains an office holder, or as qualifying the whole list, so that he does not. This draft takes neither side: it never establishes the presumption against a limited partner, so a false result for him does not mean he is not an office holder. Enter isLimitedPartner true only for a person who is a partner (isPartner true). The three rebuttal elements are read as cumulative (no criminal thought and no negligence, and did everything possible); the standard of proof is not modeled and the proved facts mean the court accepts the proof. Amendment and commencement dates (the headings of §38 and §33ד1 list amendments including תשפ\"ג) are not modeled, so the version of the list of offences in force on the offence date is an external judgment. A false result means only that this rule does not establish the presumption; other grounds, other sections and general criminal-law defences remain open.",
+  "facts": {
+    "listedOffence": "Bool",
+    "byCorporation": "Bool",
+    "activeManager": "Bool",
+    "isPartner": "Bool",
+    "isLimitedPartner": "Bool",
+    "responsibleOfficial": "Bool",
+    "provedNoCriminalIntent": "Bool",
+    "provedNoNegligence": "Bool",
+    "provedDidEverythingPossible": "Bool"
+  },
+  "when": "listedOffence and byCorporation and not isLimitedPartner and (activeManager or isPartner or responsibleOfficial) and not (provedNoCriminalIntent and provedNoNegligence and provedDidEverythingPossible)",
+  "requires": "(activeManager or isPartner or responsibleOfficial) and not isLimitedPartner",
+  "examples": [
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": true,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": false,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": true,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": false,
+        "isPartner": true,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": false,
+        "isPartner": true,
+        "isLimitedPartner": true,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": true,
+        "isPartner": true,
+        "isLimitedPartner": true,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": false,
+        "isPartner": true,
+        "isLimitedPartner": true,
+        "responsibleOfficial": true,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": true,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": true,
+        "provedNoNegligence": true,
+        "provedDidEverythingPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": false,
+        "isPartner": true,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": true,
+        "provedNoNegligence": true,
+        "provedDidEverythingPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": false,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": true,
+        "provedNoCriminalIntent": true,
+        "provedNoNegligence": true,
+        "provedDidEverythingPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": true,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": true,
+        "provedNoNegligence": true,
+        "provedDidEverythingPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": true,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": true,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": true,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": true,
+        "provedDidEverythingPossible": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": true,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": true,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOffence": false,
+        "byCorporation": true,
+        "activeManager": true,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": false,
+        "activeManager": true,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOffence": true,
+        "byCorporation": true,
+        "activeManager": false,
+        "isPartner": false,
+        "isLimitedPartner": false,
+        "responsibleOfficial": false,
+        "provedNoCriminalIntent": false,
+        "provedNoNegligence": false,
+        "provedDidEverythingPossible": false
+      },
+      "supports": false
+    }
+  ]
+}
