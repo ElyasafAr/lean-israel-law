@@ -1,0 +1,117 @@
+{
+  "source": "R3099032L81:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "לא נחתם הסכם כאמור [[בסעיף 9]], כל הנאמר במהלך התיווך על ידי הצדדים, כל עדות שהושמעה בו וכל הצעה ליישוב הסכסוך שהובאה בו, לא יחייבו את הצדדים ולא ישמשו ראיה בבוררות לפי חוק זה אלא אם הצדדים הסכימו לכך בכתב.",
+  "effect": "Statements made by the parties during the mediation, testimony given in it and settlement proposals brought in it cannot serve as evidence in arbitration under this Law when no §9 agreement was signed and the parties did not all consent in writing.",
+  "limits": "Models only the no-evidence limb, not the limb that these items do not bind the parties. Covers arbitration under this Law only; arbitrationUnderLaw is the caller's judgment, and whether arbitration under §37ה and the Addendum counts is not resolved. No conclusion about courts or other proceedings, the §13 confidentiality duty, the §11 report and its §11(ב) publication, documents that already existed and were merely handed over in mediation, or independent proof of the same facts. partyStatementTestimonyOrProposalInMediation should be true only for something the parties said during the mediation, testimony given in it, or a settlement proposal brought in it. 'By the parties' qualifies only the first category. The text does not say who must make a proposal or give testimony, so a mediator's proposal (§7(1)) is read as covered; a competing reading would limit all three categories to the parties. Other remarks (a mediator's non-proposal remark, an expert's or a non-party's remark) are not modeled, so the fact should be false for them. Parties: §3 makes the parties to an employer-employee dispute the employer and the workers' organization (or elected representation) representing the majority, and §2 names two sides for the other dispute types, so the Law yields two parties and individual employees are not parties; §4 lets an employers' organization stand for the employer. Count only those parties. Inputs with one party, more than two parties, or consents above the number of parties are modeling probes, not text from §14. Reads 'the parties agreed in writing' as every party consenting in writing, as the Law uses joint consent elsewhere (§11(ב), §15(1), §20); oral or one-sided consent is not counted, and a competing reading may let one side's consent suffice. agreementSigned should be true for any agreement the caller treats as made as stated in §9 (written, detailing all the terms of settlement, signed by the parties, confirmed by the mediator); a partial or issue-specific paper may not qualify, and whether a party-signed agreement without the mediator's signature counts is unresolved, so set it true if in doubt. When 'no agreement signed' is assessed, and the timing and specificity of the consent, are left open. §12 extends this chapter, including §14, to renewed mediation; whether 'no agreement signed' is assessed per mediation or after any renewed mediation, and the 14-day period of §11(א), are left open. §24 (the arbitration committee is not bound by the law of evidence) is not reconciled with this bar; the draft reads §14 as a specific exclusion that applies regardless. The requires condition restates the two §14 exceptions, so Lean's proof of it follows directly from the when condition and does not test the Hebrew. The source is a Wikisource snapshot, not an official consolidated text: §14 carries no amendment tag in it, but the header lists later amendments and a High Court interim order whose subject was not checked, so current force is not established. A false result leaves other grounds open.",
+  "facts": {
+    "arbitrationUnderLaw": "Bool",
+    "partyStatementTestimonyOrProposalInMediation": "Bool",
+    "agreementSigned": "Bool",
+    "parties": "Nat",
+    "writtenConsents": "Nat"
+  },
+  "when": "arbitrationUnderLaw and partyStatementTestimonyOrProposalInMediation and not agreementSigned and parties >= 2 and writtenConsents < parties",
+  "requires": "not agreementSigned and writtenConsents < parties",
+  "examples": [
+    {
+      "input": {
+        "arbitrationUnderLaw": true,
+        "partyStatementTestimonyOrProposalInMediation": true,
+        "agreementSigned": false,
+        "parties": 2,
+        "writtenConsents": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "arbitrationUnderLaw": true,
+        "partyStatementTestimonyOrProposalInMediation": true,
+        "agreementSigned": true,
+        "parties": 2,
+        "writtenConsents": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arbitrationUnderLaw": true,
+        "partyStatementTestimonyOrProposalInMediation": true,
+        "agreementSigned": false,
+        "parties": 2,
+        "writtenConsents": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arbitrationUnderLaw": true,
+        "partyStatementTestimonyOrProposalInMediation": true,
+        "agreementSigned": false,
+        "parties": 2,
+        "writtenConsents": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "arbitrationUnderLaw": true,
+        "partyStatementTestimonyOrProposalInMediation": true,
+        "agreementSigned": false,
+        "parties": 2,
+        "writtenConsents": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arbitrationUnderLaw": true,
+        "partyStatementTestimonyOrProposalInMediation": true,
+        "agreementSigned": false,
+        "parties": 3,
+        "writtenConsents": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "arbitrationUnderLaw": true,
+        "partyStatementTestimonyOrProposalInMediation": true,
+        "agreementSigned": false,
+        "parties": 3,
+        "writtenConsents": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arbitrationUnderLaw": false,
+        "partyStatementTestimonyOrProposalInMediation": true,
+        "agreementSigned": false,
+        "parties": 2,
+        "writtenConsents": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arbitrationUnderLaw": true,
+        "partyStatementTestimonyOrProposalInMediation": false,
+        "agreementSigned": false,
+        "parties": 2,
+        "writtenConsents": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arbitrationUnderLaw": true,
+        "partyStatementTestimonyOrProposalInMediation": true,
+        "agreementSigned": false,
+        "parties": 1,
+        "writtenConsents": 0
+      },
+      "supports": false
+    }
+  ]
+}
