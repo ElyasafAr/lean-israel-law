@@ -1,0 +1,79 @@
+{
+  "source": "R2966242L299:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "מספר ימי המחלה שנוצלו בתקופת התשלום ויתרת תקופת המחלה הצבורה; אם העובד מבוטח על ידי מעסיקו בביטוח דמי מחלה לפי [[סעיף 8 לחוק דמי מחלה, התשל\"ו-1976]], אין חובה לציין את יתרת תקופת המחלה הצבורה.",
+  "effect": "Where the section 24 payslip duty applies and the employee is not insured by the employer in sick-pay insurance under section 8 of the Sick Pay Law, the payslip must state the employee's remaining accrued sick-leave balance (Schedule item 4(6)). An employee so insured is outside this duty.",
+  "limits": "Models only the duty to state the accrued sick-leave balance and its single insurance exception. Not modelled: the separate duty in the same item to state sick days used in the period (the exception does not reach it), the other items 4(1)-(5), the payroll ledger, delivery and timing (24(c), the 'determining day'), and the consequences of omission (25B(a)(2) fine, 26A(b) compensation). External judgments, taken as inputs: (1) whether the section 24 duty applies at all: 24(d) excludes an individual who employs someone outside his business or profession unless the Minister provides otherwise, and 24(e) lets the Minister amend the Schedule; (2) insuredByEmployer: whether the employer, not the employee or a third party, arranged the sick-pay insurance; (3) insuranceMeetsSection8: whether that insurance passes the fund-and-terms test of section 8 of the Sick Pay Law, read from the staged Sick Pay Law text only. Section 8 is tiered, not a free choice among three routes: (1) the fund in which the most employees in the employee's sector are insured by collective agreement; (2) only where no such sector agreement exists, a fund to which the employee consented in writing, on terms not inferior to those under which the most employees in the State are insured by collective agreement; (3) where consent under (2) was not given, the fund in which the most employees in the State are insured. Each route also needs terms not inferior to its stated benchmark. Section 9 of that law (written consent of a majority of the workers at a workplace is treated as the consent of all, and changing it needs two thirds) bears on route (2) and is not modelled. Section 8 is itself worded as the employer having insured the employee, so insuranceMeetsSection8 is read here as the fund-and-terms test only, and the employer element is carried by insuredByEmployer alone. On that reading the combination insuredByEmployer=false with insuranceMeetsSection8=true is a hypothetical purposive probe, not a state the text itself classifies, and its example depends on that reading. The exception is read as requiring both conjuncts of the clause: insured by his employer AND per section 8. A purposive reading might exempt equivalent cover that the employee arranged himself; the literal text does not. Unresolved: the clause is in the present tense and does not say when the insurance must exist (the payment period, the payslip date or the whole accrual), or how cover that starts or lapses mid-period, or a balance accrued before the cover began, is treated; each of the two insurance inputs is taken as one fact for the whole payment period. Also unresolved: whether a zero balance, or a period with no sick days used, still needs the balance shown (the text sets no such condition and is read as requiring it); whether employees whose sick pay is settled by collective agreement (outside the Sick Pay Law's definition of employee) still need a balance; how the balance is counted. Assumes the current consolidated text governs the payment period. The commencement date of the amendment tagged on this item (תשע\"ד) is not in the staged text and was not checked. The Lean check proves only that the exception is excluded and that the Boolean encoding is internally consistent, because requires restates the exception's logic; correspondence with the Hebrew rests on human review. Stating the balance despite the exception is not forbidden. A failed test leaves other grounds open.",
+  "facts": {
+    "payslipDutyApplies": "Bool",
+    "insuredByEmployer": "Bool",
+    "insuranceMeetsSection8": "Bool"
+  },
+  "when": "payslipDutyApplies and (not insuredByEmployer or not insuranceMeetsSection8)",
+  "requires": "not (insuredByEmployer and insuranceMeetsSection8)",
+  "examples": [
+    {
+      "input": {
+        "payslipDutyApplies": true,
+        "insuredByEmployer": false,
+        "insuranceMeetsSection8": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payslipDutyApplies": true,
+        "insuredByEmployer": true,
+        "insuranceMeetsSection8": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payslipDutyApplies": true,
+        "insuredByEmployer": true,
+        "insuranceMeetsSection8": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payslipDutyApplies": true,
+        "insuredByEmployer": false,
+        "insuranceMeetsSection8": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payslipDutyApplies": false,
+        "insuredByEmployer": false,
+        "insuranceMeetsSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payslipDutyApplies": false,
+        "insuredByEmployer": true,
+        "insuranceMeetsSection8": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payslipDutyApplies": false,
+        "insuredByEmployer": true,
+        "insuranceMeetsSection8": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payslipDutyApplies": false,
+        "insuredByEmployer": false,
+        "insuranceMeetsSection8": true
+      },
+      "supports": false
+    }
+  ]
+}
