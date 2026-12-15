@@ -1,0 +1,88 @@
+{
+  "source": "R3084928L381:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "אשה הנמצאת במקום בזמן שנעשית בו עבודה או פועלות בו מכונות - להוציא זמן הפסקות לסעודה - רואים אותה כמועסקת באותו מקום באותו תהליך ייצור ובאותה שעה, אם לא הוכח ההיפך.",
+  "effect": "A woman who is present at a place while work is done or machines run there, other than during meal breaks, is treated as employed at that place, in that production process and at that hour, unless the contrary is proved. This is a rebuttable presumption of employment only.",
+  "limits": "Evidence rule only. It does not decide whether any work, process or place was prohibited or restricted (§1 and, while no regulations are made, §24(ב)), whether night or overtime work was unlawful (§§2, 10), whether an offence was committed (§14) or whether anyone is liable. isWoman is an external judgment that the person is a woman as the section words it. The text names a woman only, and this draft does not extend it to others. The text does not define the place or require that she be an employee of whoever runs it. This draft does not decide whether the person or the workplace is otherwise covered by the law, so a visitor or customer who is present while work or machines are active falls within the literal wording unless the contrary is proved. contraryProved is an external judgment that the contrary was proved, meaning that she was not employed at that place, in that process or at that hour. The text does not say who must prove it or to what standard. When contraryProved is true this draft makes no claim, and it does not say whether the presumption survives for any of the three elements (place, process, hour) that was not rebutted. An unproved allegation does not defeat the presumption. The minutes are a modeling choice that the text does not state. minutesPresentWhileActive counts the minutes of her presence while work was being done or machines were operating at the place. Zero covers both absence and presence at idle premises. mealBreakMinutes counts how many of those minutes fell within meal breaks. Whether the excluded breaks are the workplace's scheduled breaks or her own, and how a partial break is counted, are unresolved. The draft treats any positive remainder as enough and sets no minimum duration, and the one-minute example deliberately encodes this literal reading. A brief visit might not count under a stricter reading of the hour. It does not model who performs the work or how work and machine time overlap. The only recorded amendment to §16 is tagged תשע\"ד-3. In the source's amendment list that tag appears to be the law replacing the term מעביד (ס\"ח תשע\"ד, 603). Its exact effect on §16 was not checked, and the dates from which the section applies are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "isWoman": "Bool",
+    "contraryProved": "Bool",
+    "minutesPresentWhileActive": "Nat",
+    "mealBreakMinutes": "Nat"
+  },
+  "when": "isWoman and not contraryProved and minutesPresentWhileActive > mealBreakMinutes",
+  "requires": "isWoman and minutesPresentWhileActive > 0",
+  "examples": [
+    {
+      "input": {
+        "isWoman": true,
+        "contraryProved": false,
+        "minutesPresentWhileActive": 120,
+        "mealBreakMinutes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "contraryProved": false,
+        "minutesPresentWhileActive": 30,
+        "mealBreakMinutes": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "contraryProved": false,
+        "minutesPresentWhileActive": 31,
+        "mealBreakMinutes": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "contraryProved": false,
+        "minutesPresentWhileActive": 45,
+        "mealBreakMinutes": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "contraryProved": false,
+        "minutesPresentWhileActive": 0,
+        "mealBreakMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "contraryProved": true,
+        "minutesPresentWhileActive": 120,
+        "mealBreakMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWoman": false,
+        "contraryProved": false,
+        "minutesPresentWhileActive": 120,
+        "mealBreakMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWoman": true,
+        "contraryProved": false,
+        "minutesPresentWhileActive": 1,
+        "mealBreakMinutes": 0
+      },
+      "supports": true
+    }
+  ]
+}
