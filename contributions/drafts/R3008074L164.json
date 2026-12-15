@@ -1,0 +1,63 @@
+{
+  "source": "R3008074L164:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "[[פקודת המסים (גביה)]] - להוציא [[-|סעיף 12 שבה]] - חלה על גביית הכספים שיש להפקידם בהתאם לצו הפקדה כאילו היו מס כמשמעותו [[בפקודה האמורה]]",
+  "effect": "For a sum that must be deposited under a deposit order (section 21), the Taxes (Collection) Ordinance applies to collecting it as if the sum were a tax as defined in that Ordinance, except for the Ordinance's section 12. This draft only tests whether a given section of the Ordinance is excluded by this sentence. True means not excluded by section 24(a), not that the section applies.",
+  "limits": "Takes as given, from outside this text, that a deposit order under sections 21 and 22 is validly made and in force for this employer and wage period, and that the sum is one the order requires to be deposited. Whether any such order exists today is left open. Every scope judgment about the sum is folded into the single fact depositOrderSum, so no example can test it separately and the caller decides it. Two readings are adopted and are readings, not text: a sum deposited only under a collective agreement (section 20) is outside this sentence, because the sentence speaks of a deposit order, which section 21 defines, and section 26(a) lists deposits under section 20 and under section 21 as separate categories; and severance pay owed directly to a dismissed worker is not a sum to be deposited under a deposit order. Left open: whether an increase for late deposit under section 23(4) is a sum to be deposited. Section 23(4) calls the increased sums 'הסכומים שיש להפקיד בהתאם לצו הפקדה', nearly the wording of this sentence, which points toward inclusion, but regulations may set the increase and the text does not say it is made by the order. Models only the carve-out: every Ordinance section other than 12 is not excluded by this sentence. It does not say that the invoked section's own conditions are met, that it exists, or that it fits the collection step at issue. The `requires` field restates the carve-out: the text gives no deadline or threshold, so no independent necessary condition exists, the Lean implication is only a small arithmetic step, and the examples carry the real testing. The Nat encoding cannot express lettered sections such as 12א, and this draft does not decide whether the carve-out reaches them. The content of Ordinance section 12 is not in this source and is not modeled. Sub-sections, renumbering and later amendments of the Ordinance are not modeled. Omits subsection (b) (the Minister of Labor may appoint a person who has the powers of a district commissioner and district officer for purposes of the Ordinance and fills those officers' functions for purposes of this section), section 25 (deposit within 42 days after the wages are paid, extendable by up to three months) and section 26 (protection of deposited sums). This section sets no time condition for collection, and whether a sum not yet due can be collected is not decided. No numeric threshold exists, so the boundary tested is the carve-out number: 11 and 13 are in, 12 is out, which rejects the readings 'up to 12' and '12 onward'. A false result means this rule alone does not establish the effect.",
+  "facts": {
+    "depositOrderSum": "Bool",
+    "ordinanceSection": "Nat"
+  },
+  "when": "depositOrderSum and (ordinanceSection < 12 or ordinanceSection > 12)",
+  "requires": "ordinanceSection != 12",
+  "examples": [
+    {
+      "input": {
+        "depositOrderSum": true,
+        "ordinanceSection": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrderSum": true,
+        "ordinanceSection": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrderSum": true,
+        "ordinanceSection": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderSum": true,
+        "ordinanceSection": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrderSum": false,
+        "ordinanceSection": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderSum": false,
+        "ordinanceSection": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderSum": false,
+        "ordinanceSection": 12
+      },
+      "supports": false
+    }
+  ]
+}
