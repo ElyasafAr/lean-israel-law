@@ -1,0 +1,97 @@
+{
+  "source": "R3023928L36:bcad1da8c003db951db111f3355f04fcde931d343dc3dcb45f4fdee77ae99e23",
+  "quote": "מעסיק לא ידרוש מדורש עבודה או מעובד את הפרופיל הצבאי שלו",
+  "effect": "An employer's demand for a job seeker's or employee's own military profile, in a matter listed in section 2(a)(1)-(6), is prohibited by section 2A(a), where the employer is not the General Security Service or the Mossad.",
+  "limits": "Models only the demand prong of 2A(a). The use prong (using a profile that reached the employer) and 2A(b) (no retaliation for refusal) are omitted, so a false result leaves them open. 'demandedOwnProfile' is true only for a demand for the 2A(d) 'military profile' (the numeric code the IDF assigns to show a person's medical fitness for service in various units and roles), made of the job seeker or employee about himself or herself. Other military information (service record, discharge papers, medical details, a bare question whether the person served, another person's profile) is not modeled and leaves the question open. Whether a mere request or a voluntary offer counts as a 'demand' is not decided; the Bool records the user's judgment. 'demandInListedMatter' is true when the demand was made in at least one of the matters in 2(a)(1)-(6): hiring, work conditions, promotion, training, dismissal or severance pay, retirement benefits. A demand with no stated purpose is not modeled; leave the Bool false and the rule stays silent. The phrase 'in any matter listed in 2(a)(1)-(6)' follows the use clause, so its attachment to the demand clause is unresolved. The model reads it as limiting the demand too, which is the conservative choice. A false result for a demand outside the listed matters means only that this passage, read narrowly, does not establish the ban. Under the plain-grammar reading that case would be supported. The General Security Service and the Mossad are deliberately left open. 2A(c) exempts them 'as employer, regarding workers in those bodies or regarding hiring workers to those bodies'. The text does not say 'own', and 20A(b) extends 2A to contractor staff, so contractor staff placed there may be inside the exemption. Every case where the employer is one of those bodies therefore returns false, and the model makes no claim for it. 'The Mossad' is read as the full name 'המוסד למודיעין ולתפקידים מיוחדים'. Assumes the 2(c) role-nature defense is unavailable, because it speaks of discrimination 'under this section', meaning section 2. Applies the general exclusions of section 21(b) (work not for the employer's business, assumed to cover the work offered to an applicant) and 21(c) (an employer with fewer than six employees). 21(c) turns on the employer's headcount, which includes contractor staff placed with it, so 'employees' must be counted that way. The date of the count is not stated and is not modeled. Assumes the actor is the direct employer. Not modeled: manpower-contractor and actual-employer liability (20A(b)), penalties (15), burden of proof (9, 15(d)), other security bodies and dates of effect. 'requires' only records the 21(b), 21(c) and 2A(c) carve-outs as necessary conditions. It restates three conjuncts of 'when', so the Lean implication proof is weak assurance and does not check the Hebrew. Provisional reading, not legal advice.",
+  "facts": {
+    "demandedOwnProfile": "Bool",
+    "demandInListedMatter": "Bool",
+    "employerIsShabakOrMossad": "Bool",
+    "employees": "Nat",
+    "employedForEmployersBusiness": "Bool"
+  },
+  "when": "demandedOwnProfile and demandInListedMatter and not employerIsShabakOrMossad and employees >= 6 and employedForEmployersBusiness",
+  "requires": "employees >= 6 and employedForEmployersBusiness and not employerIsShabakOrMossad",
+  "examples": [
+    {
+      "input": {
+        "demandedOwnProfile": true,
+        "demandInListedMatter": true,
+        "employerIsShabakOrMossad": false,
+        "employees": 20,
+        "employedForEmployersBusiness": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedOwnProfile": true,
+        "demandInListedMatter": true,
+        "employerIsShabakOrMossad": false,
+        "employees": 6,
+        "employedForEmployersBusiness": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedOwnProfile": true,
+        "demandInListedMatter": true,
+        "employerIsShabakOrMossad": false,
+        "employees": 5,
+        "employedForEmployersBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedOwnProfile": true,
+        "demandInListedMatter": false,
+        "employerIsShabakOrMossad": false,
+        "employees": 20,
+        "employedForEmployersBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedOwnProfile": false,
+        "demandInListedMatter": true,
+        "employerIsShabakOrMossad": false,
+        "employees": 20,
+        "employedForEmployersBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedOwnProfile": true,
+        "demandInListedMatter": true,
+        "employerIsShabakOrMossad": true,
+        "employees": 500,
+        "employedForEmployersBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedOwnProfile": true,
+        "demandInListedMatter": true,
+        "employerIsShabakOrMossad": false,
+        "employees": 500,
+        "employedForEmployersBusiness": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedOwnProfile": true,
+        "demandInListedMatter": true,
+        "employerIsShabakOrMossad": false,
+        "employees": 6,
+        "employedForEmployersBusiness": false
+      },
+      "supports": false
+    }
+  ]
+}
