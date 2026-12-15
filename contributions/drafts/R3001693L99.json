@@ -1,0 +1,183 @@
+{
+  "source": "R3001693L99:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "הוראה בחוזה עבודה שהיא שונה מהוראה אישית שבהסכם קיבוצי החל על בעלי החוזה - ההוראה שבהסכם הקיבוצי עדיפה; היה השינוי לטובת העובד, עדיפה ההוראה בחוזה העבודה, אם אין בהסכם הקיבוצי דבר המונע במפורש אותו שינוי",
+  "effect": "Section 22 gives priority to an employment-contract provision over a differing personal provision of a collective agreement that applies to the parties to the contract, when the variation is in the employee's favour and the collective agreement contains nothing that expressly prevents that variation. In this model a variation is in the employee's favour when the contract level is higher and larger is better for the employee, or lower and smaller is better.",
+  "limits": "Models only the favourability exception in section 22 as a sufficient condition. The quote is the whole sentence because the scope conditions (a contract provision that differs from a personal provision of a collective agreement that applies to the parties to the contract) come from its first limb. That limb's default rule, that the agreement provision prevails, is quoted for context and is not asserted here. External judgments supplied as inputs and not computed: (1) agreementAppliesToParties: that a collective agreement applies to the parties to the contract. This also presupposes a valid agreement that is in writing, was submitted for registration and is in force (sections 1, 7, 10 and 11 to 14), and that it reaches the parties under section 15, 16 or 18 (section 17 deals with proving membership). An agreement that reaches the parties only through an extension order is outside this model, so supply false for it: section 30(א) treats its provisions as part of an employment contract, section 30(ב) has its own rule that better terms are not reduced and has no express-bar exception, and section 33 keeps personal provisions after an order lapses; none of that is modelled. (2) termIsPersonalProvision: that the agreement provision is a personal provision as section 19 defines it, namely a provision about terms of work, termination of work, or personal duties imposed on, and rights given to, an employee and employer under those provisions. Whether a provision on another subject listed in section 1, such as hiring or labour relations, counts is left to the human reader. (3) expresslyPrevented: that the agreement contains something that expressly bars this variation. The draft reads 'expressly' (במפורש) narrowly: the agreement's own wording must explicitly bar this kind of variation, which includes a general clause that explicitly bars deviations even in the employee's favour. A bar that is only implied, for example an exclusivity clause that does not mention the variation, is not counted. A broader competing reading would count implied bars; it is reached by supplying true here, and this format cannot show which reading is right. (4) largerIsBetterForEmployee: whether, for this term, a larger number is better for the employee (true for paid leave days or hourly pay in agorot; false for weekly hours or the length of a probation period). Favourability is then a higher level when true and a lower level when false. Terms that are not on one numeric scale, and cases where several terms trade off (provision by provision against a package comparison), are unresolved and left open. Equal levels are treated as no difference, so nothing is in conflict (a reading of 'שונה'). The proved requires condition only restates the textual preconditions: an applicable agreement, a differing provision and no express bar. Favourability is carried by when and the examples. Not modelled: statutory minimum rights (section 21 says a collective agreement may add to rights fixed by law but not reduce them; how that interacts with a contract term is left open), the bar on waiving agreement rights (section 20), conflicts between several agreements (section 23), survival of personal provisions after the agreement expires (section 19), agreements made before the Law began on 1 March 1957 (sections 35 and 36), amendments after the staged revision, and whether the Law applies today. A false result only means this rule alone does not establish that the contract provision prevails; another ground may still apply.",
+  "facts": {
+    "agreementAppliesToParties": "Bool",
+    "termIsPersonalProvision": "Bool",
+    "largerIsBetterForEmployee": "Bool",
+    "agreementLevel": "Nat",
+    "contractLevel": "Nat",
+    "expresslyPrevented": "Bool"
+  },
+  "when": "agreementAppliesToParties and termIsPersonalProvision and not expresslyPrevented and ((largerIsBetterForEmployee and contractLevel > agreementLevel) or (not largerIsBetterForEmployee and contractLevel < agreementLevel))",
+  "requires": "agreementAppliesToParties and contractLevel != agreementLevel and not expresslyPrevented",
+  "examples": [
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 20,
+        "contractLevel": 21,
+        "expresslyPrevented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 20,
+        "contractLevel": 20,
+        "expresslyPrevented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 20,
+        "contractLevel": 19,
+        "expresslyPrevented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 20,
+        "contractLevel": 21,
+        "expresslyPrevented": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": false,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 20,
+        "contractLevel": 21,
+        "expresslyPrevented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": false,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 20,
+        "contractLevel": 21,
+        "expresslyPrevented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 20,
+        "contractLevel": 30,
+        "expresslyPrevented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 20,
+        "contractLevel": 30,
+        "expresslyPrevented": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 0,
+        "contractLevel": 1,
+        "expresslyPrevented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": true,
+        "agreementLevel": 0,
+        "contractLevel": 0,
+        "expresslyPrevented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": false,
+        "agreementLevel": 42,
+        "contractLevel": 41,
+        "expresslyPrevented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": false,
+        "agreementLevel": 42,
+        "contractLevel": 42,
+        "expresslyPrevented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": false,
+        "agreementLevel": 42,
+        "contractLevel": 43,
+        "expresslyPrevented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": false,
+        "agreementLevel": 42,
+        "contractLevel": 45,
+        "expresslyPrevented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementAppliesToParties": true,
+        "termIsPersonalProvision": true,
+        "largerIsBetterForEmployee": false,
+        "agreementLevel": 42,
+        "contractLevel": 40,
+        "expresslyPrevented": true
+      },
+      "supports": false
+    }
+  ]
+}
