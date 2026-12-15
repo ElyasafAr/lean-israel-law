@@ -1,0 +1,97 @@
+{
+  "source": "R3099032L269:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "במנין התקופות האמורות [[בתוספת זו]] לא תובא בחשבון התקופה שבה מתקיים תיווך לפי [[הפרק השני לחוק]]",
+  "effect": "Where the Schedule applies and the 30-day period in item 3 was not extended, that period has run once the days elapsed since the request for inquiry exceed 30 plus the days of mediation under Chapter 2 of the law, because item 5(b) leaves those mediation days out of the count.",
+  "limits": "Models only item 5(ב) applied to the 30-day period in item 3, as a sufficient condition. The other periods that 5(ב) also covers (the 7-day periods in items 1 and 3, the 30-day period in item 4) are not modeled. False means this rule alone does not establish that the period has run; other grounds stay open. (1) mediationDays means days of mediation under Chapter 2 of this law (sections 5-14, the only mediation 5(ב) names: לפי הפרק השני לחוק) in this same dispute. Private, voluntary or other mediation is not counted and must not be entered. These days are assumed to fall inside elapsedDays. The text does not say when mediation begins to be held (מתקיים). Whether the days between the decision to mediate (section 6, or section 44א(1) for the State) and the mediator's appointment, including the three-day window in section 44א(3), count is unresolved. The end of a mediation and renewed mediation (sections 11-12) are not modeled. Example 6 (45 mediation days) presupposes renewed mediation under section 12, because section 11 ends a mediation 14 days after the parties are first invited. (2) elapsedDays is whole days after the day of the request for inquiry (the request day is 0). It is 0 before a valid item-1 request exists; a premature, renewed, second or withdrawn request is not modeled. The text says only 'ימים' and 'תוך שלושים יום מיום', so calendar days, the exclusion of the request day and the reading of day 30 as still inside the period are assumptions of this draft, not statements of the text. The boundary examples (30 counted days is not yet run, 31 is run) rest on them. Weekend and holiday rollover and any statutory day-counting rule were not checked. elapsedDays and mediationDays must use one counting convention; how a part-day of mediation counts is unresolved. An input with mediationDays above elapsedDays never supports. (3) periodExtended means any extension of the item-3 period under item 5(א), by the parties or by the parity committee, of any length. Its length, and whether an extension can be granted after the period has lapsed, are left open and no extended deadline is computed. (4) scheduleApplies is an assumed scope fact: section 37ה treats a public-service collective agreement (section 37א: in writing, fixing wage rates, a listed public service) as including the Schedule for a dispute the agreement has no other provision to decide, and section 2 excludes an individual dispute. That deeming step is the separate draft R3099032L219 and is not tested here. The Schedule heading displays 37ד but links to 37ה, and the content matches 37ה, so 37ה is relied on. (5) Item 3 has two arms: the committee did not convene as item 1 requires (7 days), or it reached no agreed decision within thirty days of the request. The thirty days are read as attaching to the second arm; the text could also be read to cover both, and the draft does not settle this. It does not say whether arbitration may then be requested; the sibling draft R3099032L265 covers that and repeats this deduction in its when (with the extension flag named thirtyDayPeriodExtended), so the two should be reviewed together. The requires condition follows from the arithmetic of when (excluding mediation can only lengthen the period), so Lean proves it trivially and it is not independent evidence. The Schedule's תשל\"ב amendment tag, the 2026 amendment and the court interim order in the source header were not checked, and whether the text is in force today is not verified.",
+  "facts": {
+    "scheduleApplies": "Bool",
+    "periodExtended": "Bool",
+    "elapsedDays": "Nat",
+    "mediationDays": "Nat"
+  },
+  "when": "scheduleApplies and not periodExtended and elapsedDays > mediationDays + 30",
+  "requires": "elapsedDays > 30",
+  "examples": [
+    {
+      "input": {
+        "scheduleApplies": true,
+        "periodExtended": false,
+        "elapsedDays": 31,
+        "mediationDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "periodExtended": false,
+        "elapsedDays": 30,
+        "mediationDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "periodExtended": false,
+        "elapsedDays": 44,
+        "mediationDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "periodExtended": false,
+        "elapsedDays": 45,
+        "mediationDays": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "periodExtended": false,
+        "elapsedDays": 40,
+        "mediationDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "periodExtended": false,
+        "elapsedDays": 60,
+        "mediationDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "periodExtended": false,
+        "elapsedDays": 90,
+        "mediationDays": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "periodExtended": true,
+        "elapsedDays": 60,
+        "mediationDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": false,
+        "periodExtended": false,
+        "elapsedDays": 60,
+        "mediationDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
