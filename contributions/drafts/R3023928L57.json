@@ -1,0 +1,327 @@
+{
+  "source": "R3023928L57:bcad1da8c003db951db111f3355f04fcde931d343dc3dcb45f4fdee77ae99e23",
+  "quote": "לשם תיקון הפליה האסורה לפי [[סעיף 2(א)(2)]], לא יהא מעסיק רשאי לגרוע מזכויותיו של עובד אחר או לשנות את מצבו לרעה.",
+  "effect": "Section 5 bars curing prohibited discrimination in terms of work (section 2(a)(2)) by levelling down: for that purpose an employer may not cut another employee's rights or worsen his position. This model also applies three rules that are not in the quoted sentence: the section 21(c) gate (the employer has at least six employees), the section 21(b) gate (the affected employee is employed for the employer's business or occupation) and the section 21(a) exception (preferring the employer's family member is not discrimination for section 2).",
+  "limits": "All facts are reader judgments supplied from the text. purposeIsCorrection: the employer acted in order to cure a disparity between employees. The text says 'לשם תיקון הפליה האסורה', which can be read as the employer's purpose or as the objective existence of prohibited discrimination. This rule requires both (purposeIsCorrection and the three disparity facts), so a false result leaves open an employer who wrongly believed a lawful disparity was prohibited. disparityInTermsOfWork: the disparity being cured concerns terms of work, the only limb section 5 cites (section 2(a)(2)). A disparity in hiring, promotion, training, dismissal or retirement benefits (section 2(a)(1) and (3)-(6)) is entered as false here. A broader reading, that any section 2 discrimination counts, is a competing reading that this model does not adopt, and a false result leaves other grounds open. groundProhibited: the disparity is on a ground listed in section 2(a), or is a condition not of the nature of the matter (section 2(b)), and is not excused by section 2(c) (nature of the role) or section 3 (provisions on pregnancy, pregnancy protection, birth, nursing or fertility in a statute, collective agreement or work contract, and greater rights granted to women). familyPreference: the disparity being cured is a preference for an employee who is a family member of the employer, or for a corporation of its controlling owner, as section 21(a) defines them, which section 21(a) says is not discrimination for section 2. A mixed case, where a disparity rests partly on a listed ground and partly on family preference, is unresolved. affectedIsOtherEmployee: the employee who loses rights or is made worse off is not the employee who was discriminated against ('עובד אחר'). A false result leaves other grounds open. For example, section 6 may apply if the discriminated employee is worsened because she complained or claimed. A competing reading would cover any worsening made for a correction purpose. Pay is modeled by payBefore and payAfter, the affected employee's comparable monthly pay in whole shekels before and after the act, and a lower payAfter is treated as cutting a right. Any cut counts, however small and whether or not it brings the groups level; the text states no amount, so that reading is the drafter's. Equal or higher pay does not support the effect here, so whether freezing a due raise 'worsens his situation' stays unresolved. otherRightCut: a right other than pay is cut, such as leave or a benefit. positionWorsened: another change for the worse, such as a worse role or shift, which the text does not define. employeeCount: section 21(c) excludes the law, except section 7, for a person employing fewer than six employees, counting manpower-contractor workers placed with him. The date and method of counting are unresolved. employedForBusiness: section 21(b) excludes an employee employed other than for the employer's business or occupation. It describes the affected ('other') employee, the one section 5 protects. The discriminated employee's own section 21(b) status is not a separate fact. If she is employed outside the business, section 2 does not apply to her, so whether there is prohibited discrimination is left to groundProhibited. Whether the result differs when the two employees differ in this respect is unresolved. `requires` is a derived check, not a scope gate. It states that unchanged or higher pay, with no other cut and no other worsening, can never support the effect, and Lean proves it follows from `when`. Not modeled: the section 20א(b) extension of section 5 to the actual employer and contractor workers, section 9 burden of proof (written for section 2 claims), section 10 remedies, section 12 standing and section 14 limitation periods. Section 15(a) lists sections 2, 2א, 6 and 8 but not section 5, so criminal liability for breaching section 5 is not established here. Amendments: the only amendment mark on section 5 is תשע\"ד-2, which by the order of the source header's list appears to be the 2014 law replacing מעביד with מעסיק. That is an inference from the header. The source is the pinned Wikisource revision, not a check against the official current text, so later amendments and dates of application are not verified. A failed test leaves other grounds open.",
+  "facts": {
+    "purposeIsCorrection": "Bool",
+    "disparityInTermsOfWork": "Bool",
+    "groundProhibited": "Bool",
+    "familyPreference": "Bool",
+    "affectedIsOtherEmployee": "Bool",
+    "payBefore": "Nat",
+    "payAfter": "Nat",
+    "otherRightCut": "Bool",
+    "positionWorsened": "Bool",
+    "employeeCount": "Nat",
+    "employedForBusiness": "Bool"
+  },
+  "when": "purposeIsCorrection and disparityInTermsOfWork and groundProhibited and not familyPreference and affectedIsOtherEmployee and (payAfter < payBefore or otherRightCut or positionWorsened) and employeeCount > 5 and employedForBusiness",
+  "requires": "payBefore != payAfter or otherRightCut or positionWorsened",
+  "examples": [
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 10999,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 11000,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 12000,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 11000,
+        "otherRightCut": true,
+        "positionWorsened": false,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 11000,
+        "otherRightCut": false,
+        "positionWorsened": true,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 6,
+        "employedForBusiness": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 5,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 40,
+        "employedForBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": false,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": false,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": false,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": false,
+        "positionWorsened": false,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": true,
+        "positionWorsened": true,
+        "employeeCount": 5,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": true,
+        "positionWorsened": true,
+        "employeeCount": 40,
+        "employedForBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": false,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": true,
+        "positionWorsened": true,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": false,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": true,
+        "positionWorsened": true,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": false,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": true,
+        "positionWorsened": true,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": true,
+        "groundProhibited": true,
+        "familyPreference": true,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": true,
+        "positionWorsened": true,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposeIsCorrection": true,
+        "disparityInTermsOfWork": false,
+        "groundProhibited": true,
+        "familyPreference": false,
+        "affectedIsOtherEmployee": true,
+        "payBefore": 11000,
+        "payAfter": 9000,
+        "otherRightCut": true,
+        "positionWorsened": true,
+        "employeeCount": 40,
+        "employedForBusiness": true
+      },
+      "supports": false
+    }
+  ]
+}
