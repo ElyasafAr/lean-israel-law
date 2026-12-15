@@ -1,0 +1,87 @@
+{
+  "source": "R3008074L125:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "על אף הוראות [[סעיף 13]], לא יפחת שכר העבודה שיובא בחשבון לענין חישוב פיצויי פיטורים, משיעור שכר המינימום כהגדרתו [[בסעיף 1 לחוק שכר מינימום, תשמ\"ז-1987]], לפי היקף המשרה",
+  "effect": "When severance pay is owed and the wage that would otherwise enter the severance calculation is strictly below the minimum wage for the employee's job scope, §13B (despite §13) requires the wage used in the calculation to be at least that scope-adjusted minimum wage. A wage equal to or above the floor is not changed by this section.",
+  "limits": "Models only the floor comparison on one wage figure. It does not compute the severance amount (the §12(a) rates, years of service and partial years are not modeled). severanceOwed is a premise supplied from outside, not part of the §13B text (without a severance calculation there is nothing to floor); entitlement and exclusion provisions such as §§1-11א, 14-17 and 28 are not modeled. wageBeforeFloor is whatever wage would enter the calculation without §13B, as produced by §§12, 13 and 13א and the regulations; §13א (a wage reduced temporarily by a collective agreement is treated as not reduced) and §28 are not modeled. Both wage inputs must be in the same unit and pay period; §12(a) separates salaried from wage-based employees, and §13B does not say how the Minimum Wage Law monthly, daily or hourly rates map onto the §12 period for wage-based employees. minimumWageForScope must already be scope-adjusted. §13B refers to the minimum wage 'as defined in §1' of the Minimum Wage Law and says 'according to the job scope' but gives no formula. That §1 defines only the monthly rate (47.5% of the average wage as at 1 April each year, as increased under that law), the daily rate and the hourly rate. Proportional treatment of part-time work comes from §2(b) of the Minimum Wage Law, which §13B does not cite, so it is an inference and unconfirmed for §13B. It is unresolved whether §13B's reference to §1 excludes the reduced rates that regulations may set for under-18s (§16(b)) and for sheltered workshops and employees with disabilities (§17), and the age-18 entitlement in §2(a). The text also does not say which year's or date's rate applies (earning period, termination or payment), how a changing job scope during service is treated, or which period of service the 1996 amendment reaches. Comparing a part-time wage with the full-time minimum is a competing reading that 'according to the job scope' points away from; it is not modeled. §14 pension payments in place of severance and collective agreements are not modeled. A false result only means this section alone does not establish the floor; other rules may still apply.",
+  "facts": {
+    "severanceOwed": "Bool",
+    "wageBeforeFloor": "Nat",
+    "minimumWageForScope": "Nat"
+  },
+  "when": "severanceOwed and wageBeforeFloor < minimumWageForScope",
+  "requires": "minimumWageForScope > 0",
+  "examples": [
+    {
+      "input": {
+        "severanceOwed": true,
+        "wageBeforeFloor": 5000,
+        "minimumWageForScope": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severanceOwed": true,
+        "wageBeforeFloor": 5999,
+        "minimumWageForScope": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severanceOwed": true,
+        "wageBeforeFloor": 6000,
+        "minimumWageForScope": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severanceOwed": true,
+        "wageBeforeFloor": 6001,
+        "minimumWageForScope": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severanceOwed": false,
+        "wageBeforeFloor": 5000,
+        "minimumWageForScope": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severanceOwed": true,
+        "wageBeforeFloor": 4000,
+        "minimumWageForScope": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severanceOwed": true,
+        "wageBeforeFloor": 2500,
+        "minimumWageForScope": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severanceOwed": true,
+        "wageBeforeFloor": 0,
+        "minimumWageForScope": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severanceOwed": true,
+        "wageBeforeFloor": 0,
+        "minimumWageForScope": 0
+      },
+      "supports": false
+    }
+  ]
+}
