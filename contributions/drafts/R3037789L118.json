@@ -1,0 +1,79 @@
+{
+  "source": "R3037789L118:ef39e381cec80f2df2a1ce3d2b74a71477671aa6602f456ccd3f1947592f4a27",
+  "quote": "לא יקים ולא יסמיך שר העבודה יותר מקרן חופשה אחת לענף עבודה אחד",
+  "effect": "Bars the Minister of Labor from establishing or authorizing a vacation fund that would leave one work branch with more than one vacation fund.",
+  "limits": "Counts only vacation funds within the §1 definition (established or authorized under §18) for one work branch; other payment arrangements such as §15(b) do not count. existingFundsInBranch is the number in force for that branch just before the act. newFundsInBranch is the number of additional distinct funds the act would establish or authorize, so varying the conditions of, or re-authorizing, a fund already counted adds none. Reads the cap as one fund per branch with establishing and authorizing counted together, following the §1 definition and the singular 'קרן החופשה של ענף העבודה' in §15(ב); a reading that caps each mode separately is plausible and is not modelled. Assumes a fund whose authorization was cancelled or that was dissolved under §23 no longer counts; the law does not say when it stops counting or how a cancellation and replacement in one act interact with the cap, and neither is modelled. The law does not define ענף עבודה, and the §24 note (editorial, not statutory text) lists two general funds authorized in תשי\"ב and תשנ\"ט, so whether funds serve the same branch is an unresolved external judgment, not decided here. Covers acts of the Minister only: actsByMinister false means only that the actor is not shown to be the Minister. §25(b) lets the Minister delegate the §18 powers to the registrar, and whether the cap also binds a delegate is open and not decided. The necessary condition only restates the arithmetic of the cap. Does not decide the consequence of a breach, the §18(a) conditions or the §37 consultation duty for a permitted act. A false result leaves other grounds open.",
+  "facts": {
+    "actsByMinister": "Bool",
+    "existingFundsInBranch": "Nat",
+    "newFundsInBranch": "Nat"
+  },
+  "when": "actsByMinister and newFundsInBranch > 0 and existingFundsInBranch + newFundsInBranch > 1",
+  "requires": "existingFundsInBranch >= 1 or newFundsInBranch >= 2",
+  "examples": [
+    {
+      "input": {
+        "actsByMinister": true,
+        "existingFundsInBranch": 1,
+        "newFundsInBranch": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actsByMinister": true,
+        "existingFundsInBranch": 0,
+        "newFundsInBranch": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actsByMinister": true,
+        "existingFundsInBranch": 0,
+        "newFundsInBranch": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actsByMinister": true,
+        "existingFundsInBranch": 1,
+        "newFundsInBranch": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actsByMinister": true,
+        "existingFundsInBranch": 2,
+        "newFundsInBranch": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actsByMinister": true,
+        "existingFundsInBranch": 3,
+        "newFundsInBranch": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actsByMinister": false,
+        "existingFundsInBranch": 1,
+        "newFundsInBranch": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actsByMinister": true,
+        "existingFundsInBranch": 0,
+        "newFundsInBranch": 0
+      },
+      "supports": false
+    }
+  ]
+}
