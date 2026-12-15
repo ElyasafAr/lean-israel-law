@@ -1,0 +1,97 @@
+{
+  "source": "R3079166L96:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "קביעת שכר המינימום לפי חוק זה או עדכונו לא ישמשו כשלעצמם עילה לתביעה להעלאת שכר עבודה של עובד מעל שכר המינימום",
+  "effect": "Setting or updating the statutory minimum wage does not, by itself, give an employee a ground for a claim to raise pay above the minimum wage.",
+  "limits": "Sufficient condition for the first limb of section 9 only. supports=false means this passage alone does not establish the effect; it is not a finding that a claim succeeds. The Lean check shows only that the implication and examples are consistent, not that the reading is right. The three Bool facts are external human judgments. claimRestsOnSettingOrUpdate: the claim relies on the minimum wage having been set or updated. independentGround: the claimant also asserts some other basis, such as a statutory or contractual right to a specific amount that does not depend on the minimum wage; the rule then stays silent. agreementTiesPayToMinimum: an agreement term expressly ties the claimed pay or a differential to the minimum wage or its update. That case is deliberately left to human review and the rule stays silent. The passage opens with the words על אף האמור בכל הסכם (notwithstanding anything in any agreement), which are not modeled, and section 11 excludes sections 9 and 10 from the rule that the Law only adds to rights under a collective agreement or work contract. Together these may mean such a term is overridden and the claim fails, so silence here is not a ruling that the agreement wins. Also not modeled: the second limb (או להפרשיות כלשהי בשל קביעת שכר המינימום או עדכונו, any differentials arising from the setting or update; the word להפרשיות is itself unusual) and any rule for who may sue or what remedy follows. Reading of מעל: claimedWage is the wage the claim aims at, so a claim for more than the minimum is covered. The other reading, raising the pay of an employee who already earns above the minimum, is not modeled and there is no current-pay fact. A claim by a below-minimum employee for pay up to the minimum stays under section 2; only the part above the minimum is affected here. Units: claimedWage and minimumWage are whole shekels per month for full-time work, measured on the same basis, namely the pay components that count under section 3. The daily and hourly minima (section 1), part-time proration (section 2(b)) and absences (section 2(c)) are not modeled. Whether above the minimum compares total pay or only pay counted under section 3 is unresolved. minimumWage is an external input set under sections 1, 4 and 6; the dated amount in section 1 is not used and the example amounts are fictional. Setting or update: whether a section 4 increase, an update made by a temporary-order statute or the section 21 temporary amounts counts as an update under this Law is not decided; section 21(b) applies section 10 to the 1987 change and says nothing about section 9. Assumes an adult employee covered by the Law (section 2(a)); coverage of minors or protected-workshop workers by regulation under sections 16 and 17, possibly at a lower minimum, is external and not modeled. Whether a later amendment or other law changes section 9 today is not decided. A failed test leaves other grounds open.",
+  "facts": {
+    "claimRestsOnSettingOrUpdate": "Bool",
+    "independentGround": "Bool",
+    "agreementTiesPayToMinimum": "Bool",
+    "claimedWage": "Nat",
+    "minimumWage": "Nat"
+  },
+  "when": "claimRestsOnSettingOrUpdate and not independentGround and not agreementTiesPayToMinimum and claimedWage > minimumWage",
+  "requires": "claimedWage != minimumWage",
+  "examples": [
+    {
+      "input": {
+        "claimRestsOnSettingOrUpdate": true,
+        "independentGround": false,
+        "agreementTiesPayToMinimum": false,
+        "claimedWage": 7000,
+        "minimumWage": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimRestsOnSettingOrUpdate": true,
+        "independentGround": false,
+        "agreementTiesPayToMinimum": false,
+        "claimedWage": 6001,
+        "minimumWage": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimRestsOnSettingOrUpdate": true,
+        "independentGround": false,
+        "agreementTiesPayToMinimum": false,
+        "claimedWage": 6000,
+        "minimumWage": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimRestsOnSettingOrUpdate": true,
+        "independentGround": false,
+        "agreementTiesPayToMinimum": false,
+        "claimedWage": 5999,
+        "minimumWage": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimRestsOnSettingOrUpdate": true,
+        "independentGround": true,
+        "agreementTiesPayToMinimum": false,
+        "claimedWage": 7000,
+        "minimumWage": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimRestsOnSettingOrUpdate": true,
+        "independentGround": false,
+        "agreementTiesPayToMinimum": true,
+        "claimedWage": 7000,
+        "minimumWage": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimRestsOnSettingOrUpdate": false,
+        "independentGround": true,
+        "agreementTiesPayToMinimum": false,
+        "claimedWage": 7000,
+        "minimumWage": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimRestsOnSettingOrUpdate": false,
+        "independentGround": false,
+        "agreementTiesPayToMinimum": false,
+        "claimedWage": 7000,
+        "minimumWage": 6000
+      },
+      "supports": false
+    }
+  ]
+}
