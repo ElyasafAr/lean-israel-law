@@ -1,0 +1,163 @@
+{
+  "source": "R3099032L70:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "לא נחתם הסכם כאמור [[בסעיף 9]] תוך ארבעה עשר יום מהתאריך שבו הוזמנו הצדדים לראשונה להתייצב לפני המתווך, יסיים המתווך את תיווכו",
+  "effect": "The acting mediator must end the mediation.",
+  "limits": "Models only the first duty in section 11(a), ending the mediation. The same sentence also makes the mediator give the Chief Commissioner a report on the course of the mediation, the parties' claims, the parties' proposals and the mediator's own proposals; the quote stops before that clause, the text sets no separate deadline for the report, and neither the report's content nor its publication under 11(b) (which needs the parties' consent) is modeled. checkDay is the calendar day on which the duty is assessed, on one common numbering with firstInvitationDay, and the agreement facts are read as of that day. firstInvitationDay is the day the parties were first invited to appear before the mediator; the text does not say whether that means the day the invitation was issued, the day it was served or the first scheduled session, so the caller chooses one, and one common date for all parties is assumed. Assumes the invitation day itself is not counted and the fourteenth day still counts as within the period; that counting rule comes from outside this passage and is not checked here. periodNotExtended is the caller's judgment that nothing extends the 14 days (for example a rest-day or holiday rule from outside this law); set it false if an extension may apply, and then this rule alone does not establish the duty. Nothing in the staged text of this law was found extending the section 11 period: item 5 of the Addendum extends only the Addendum's own periods. agreementSignedWithinPeriod means a written section 9 agreement, setting out all the terms of the settlement, signed by the parties and confirmed by the mediator's signature, was signed within the 14 days; that is the exception the text states. agreementSignedAfterPeriod means such an agreement was signed after day 14 but on or before checkDay; the text conditions only on signing within 14 days, so a literal reading could still trigger the duty, but it does not say whether the duty lapses after a late agreement, so the draft conservatively excludes it, and a false result there leaves the question open. Whether a party-signed agreement without the mediator's confirmation counts is unresolved; set the flag true if in doubt. partiesInvited means the parties to a section 2 labor dispute (individual disputes are excluded), as section 3 identifies them, were invited to appear before the acting mediator under section 6; who acts as mediator, and section 44a for disputes involving the State (it changes who decides on mediation and who mediates), are not modeled. Renewed mediation under section 12 is excluded because the text does not say whether the 14 days restart. Not covered: whether a mediator may end the mediation earlier, and whether the duty remains outstanding once the mediator has already ended the mediation and reported. Lean's proof is structural and arithmetic only: the requires condition restates the two textual preconditions (no timely agreement, period elapsed), so the substantive checks are the examples and human review. The source is a Wikisource snapshot, not an official consolidated text: section 11 carries no amendment tag in it, but the header lists later amendments and a High Court interim order whose subject was not checked, so current force is not established. A false result means this rule alone does not establish the duty.",
+  "facts": {
+    "partiesInvited": "Bool",
+    "renewedMediation": "Bool",
+    "agreementSignedWithinPeriod": "Bool",
+    "agreementSignedAfterPeriod": "Bool",
+    "periodNotExtended": "Bool",
+    "firstInvitationDay": "Nat",
+    "checkDay": "Nat"
+  },
+  "when": "partiesInvited and not renewedMediation and not agreementSignedWithinPeriod and not agreementSignedAfterPeriod and periodNotExtended and checkDay > firstInvitationDay + 14",
+  "requires": "not agreementSignedWithinPeriod and checkDay >= firstInvitationDay + 15",
+  "examples": [
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 10,
+        "checkDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 10,
+        "checkDay": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 10,
+        "checkDay": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 10,
+        "checkDay": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": true,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 10,
+        "checkDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": true,
+        "periodNotExtended": true,
+        "firstInvitationDay": 10,
+        "checkDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": true,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 10,
+        "checkDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partiesInvited": false,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 0,
+        "checkDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": false,
+        "firstInvitationDay": 10,
+        "checkDay": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 100,
+        "checkDay": 115
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 0,
+        "checkDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partiesInvited": true,
+        "renewedMediation": false,
+        "agreementSignedWithinPeriod": false,
+        "agreementSignedAfterPeriod": false,
+        "periodNotExtended": true,
+        "firstInvitationDay": 0,
+        "checkDay": 15
+      },
+      "supports": true
+    }
+  ]
+}
