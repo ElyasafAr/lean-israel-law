@@ -1,0 +1,172 @@
+{
+  "source": "R2933982L7:e81d1f15f0ad49d22acd37259e6b7c2a0fbb51fc8ef6a22b58019f728a5c7d60",
+  "quote": "עובד זכאי לזקוף עד 6 ימים בשנה של היעדרות, בשל מחלת בן זוגו, על חשבון תקופת המחלה הצבורה שלו.",
+  "effect": "An employee may charge the days of absence in question against accrued sick leave under s.1, because the spouse counts as ill under the s.3 definition (the spouse fell ill and became totally dependent on others), the absence is due to that illness, the accrued balance covers the days to be charged, and those days together with the days already charged under s.1 this year stay within the 6-day yearly ceiling. This tests the illness link, the balance and the yearly ceiling only.",
+  "limits": "SCOPE. Sufficient condition for the 6-day yearly ceiling of s.1 read with the s.3 definition of illness; it does not establish the full entitlement. s.3 is a separate section of the source, combined here on purpose because it is stated 'לעניין סעיף 1'; a later draft of s.3 alone would overlap this one. A false result only means this rule alone does not establish the entitlement; under s.4 the law adds to rights under other law or agreement, so s.4 and other grounds stay open. EXTERNAL JUDGMENTS TAKEN AS GIVEN. That the person is an employee, who is a spouse (בן זוג), whether the spouse fell ill (spouseFellIll) and whether the spouse is totally dependent on others for daily activities (spouseTotallyDependent) are separate external judgments. The Hebrew 'שחלה והפך להיות תלוי לחלוטין' implies that the dependence arose from the illness and exists while the days are claimed. The model does not check that link: spouseTotallyDependent is assumed to mean dependence that came about through the illness, and the text does not say whether the dependence must be continuous through the claimed days or only present at the start; the caller must judge both. The s.3(2) reference to 'daily activities' as defined in s.223 of the National Insurance Law is not applied. absenceDueToSpouseIllness is the judgment that the claimed days are absent because of the spouse's condition that is relied on as the illness; example 14 sets it true for a spouse who is totally dependent without having fallen ill, to test the first prong of s.3(1) alone. DAY COUNTS. All day counts refer to the same year. daysChargedEarlierThisYear is days already charged under s.1 that year, for all spouses and illnesses together. daysToCharge is only the new request, not the yearly total. accruedSickDays is the remaining accrued sick-leave balance at the time of the request, net of days already charged under s.1; how it accrues is defined outside this text (other sick-pay legislation) and is not modelled. The balance is read from 'על חשבון תקופת המחלה הצבורה' as having to cover the whole request. The text does not say what happens when the balance is short (a partial charge of the available days or something else), so a false result for a short balance or for an over-ceiling request does not mean there is no entitlement to the days that remain. A request for zero days is treated as no claim (a modelling choice, not text). The model uses whole days. UNRESOLVED READINGS. (1) s.3 ('יראו כחולה', stated for s.1) is read as limiting illness for s.1 to total dependence that follows an illness; the competing reading that any illness of a spouse suffices is not modelled, and example 7 would come out differently under it. Example 14 would come out differently under a reading in which total dependence alone suffices. (2) The 6 days are read as a cumulative yearly ceiling across all spouses and illnesses; examples 5 and 6 assume this, and a per-request reading would support both. A per-illness ceiling is not modelled. (3) The model counts only days charged under s.1 in daysChargedEarlierThisYear. It does not apply any reduction for days charged under s.1a or s.1b. s.1a(b) counts s.1 days inside its 60-day ceiling but is silent on the reverse. s.1b(a) says 'בלי לגרוע מהוראות סעיף 1', which leans toward its 7 days being additional. Neither is resolved here. (4) The text does not say whether the year (בשנה) is calendar or work-based, whether days mean working or calendar days, or whether part-days count. OTHER ROUTES. The total-dependence test of s.3 is stated for s.1 only. A spouse who fails it (example 7) may still fall under s.1a (malignant illness, up to 60 days, with a one-year seniority condition) or s.1b (a spouse who is an organ donor, up to 7 days). Those are separate rules and are not modelled here. s.1 states no seniority prerequisite (unlike s.1a), so none is modelled. NOT MODELLED. The s.2 regulations on proof of the illness and notice to the employer, s.5 (the State as employer), the effective dates of the amendments (s.3 carries a תשס\"ט amendment marker; the law has later amendments) and whether this text is in force today. NECESSARY CONDITION. The proved condition says only that a single request is at most 6 days, that fewer than 6 days were already charged, and that some accrued balance exists.",
+  "facts": {
+    "spouseFellIll": "Bool",
+    "spouseTotallyDependent": "Bool",
+    "absenceDueToSpouseIllness": "Bool",
+    "daysChargedEarlierThisYear": "Nat",
+    "daysToCharge": "Nat",
+    "accruedSickDays": "Nat"
+  },
+  "when": "spouseFellIll and spouseTotallyDependent and absenceDueToSpouseIllness and daysToCharge > 0 and daysToCharge <= accruedSickDays and daysChargedEarlierThisYear + daysToCharge <= 6",
+  "requires": "daysToCharge <= 6 and daysChargedEarlierThisYear < 6 and accruedSickDays > 0",
+  "examples": [
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 3,
+        "accruedSickDays": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 6,
+        "accruedSickDays": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 7,
+        "accruedSickDays": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 4,
+        "daysToCharge": 2,
+        "accruedSickDays": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 4,
+        "daysToCharge": 3,
+        "accruedSickDays": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 6,
+        "daysToCharge": 1,
+        "accruedSickDays": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": false,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 3,
+        "accruedSickDays": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": false,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 3,
+        "accruedSickDays": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseFellIll": false,
+        "spouseTotallyDependent": false,
+        "absenceDueToSpouseIllness": false,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 3,
+        "accruedSickDays": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 3,
+        "accruedSickDays": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 3,
+        "accruedSickDays": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 5,
+        "daysToCharge": 1,
+        "accruedSickDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseFellIll": true,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 0,
+        "accruedSickDays": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseFellIll": false,
+        "spouseTotallyDependent": true,
+        "absenceDueToSpouseIllness": true,
+        "daysChargedEarlierThisYear": 0,
+        "daysToCharge": 3,
+        "accruedSickDays": 20
+      },
+      "supports": false
+    }
+  ]
+}
