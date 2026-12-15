@@ -1,0 +1,187 @@
+{
+  "source": "R2966242L70:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "הוסכם בהסכם קיבוצי, או בהסכם בכתב שבין ארגון עובדים למעסיקים אף שאינו הסכם קיבוצי, על הגדלת שכר לתקופה עתידה, מותר שתשלום התוספת לשכר יידחה למועדים שייקבעו בהסכם כאמור, ובלבד שלא יידחה למועד מאוחר מששה חדשים לאחר היום שבו צריך היה להשתלם השכר אילמלא נדחה.",
+  "effect": "Where a collective agreement, or a written agreement between a workers' organization and employers, grants a wage increase for a future period, deferring payment of that increase (only the increase) to dates set in the agreement is permitted, provided no deferred payment falls later than six months after the day the wage would have been due without deferral.",
+  "limits": "Sufficient condition for the permission in s.14(b) only. The quote is subsection (b); subsection (a), which covers an increase agreed for a past period and lets the regional labour court set another date or instalments, is not modelled. 'Permitted' means permitted under this law: s.34 says the law does not reduce any right under law, collective agreement, employment contract or custom, so a better right elsewhere is untouched. Wages only: s.16(d) applies s.14 with the necessary changes to pensions (kitzba) as if they were wages, and that extension is not modelled. External judgments taken as given by the person entering the facts: collectiveAgreement (a collective agreement; whether it binds a given worker is not modelled) and writtenWorkersOrgAgreement (a written agreement between a workers' organization and employers, whether or not it is also a collective agreement, so both facts may be true together, as in the example with both true). The plural 'employers' is not resolved, so whether an agreement with a single employer or only with an employers' organization qualifies is left to the reader. Both facts false stands for no qualifying agreement, including a deal made only between the worker and the employer: s.14(a) mentions such a deal, but (b) names only a collective agreement or a written agreement with a workers' organization, so this rule does not establish the permission for it; how far that contrast with (a) is meant to exclude individual deals is not resolved. Assumptions: increaseForFuturePeriod is true when the person entering the facts judges the whole deferred increase to be for a future period; the text does not say 'future' relative to what (signing, effect or the start of the period), and that reference point is left to that person. An increase covering both past and future periods is not resolved and should be entered as false, so the rule fails closed. onlyIncreaseDeferred is read from 'תשלום התוספת לשכר': the provision speaks of the supplement, not of wage already due; deferring any other part of the wage is not supported by this rule. deferralDatesSetInAgreement reflects 'למועדים שייקבעו בהסכם כאמור': the dates come from an agreement, not from the employer's choice. It is read as true only when the dates are fixed in the agreement that grants the increase; whether dates fixed in another qualifying agreement also suffice under 'כאמור' is not resolved. Encoding of the delay: deferralMonths and deferralExtraDays measure the longest delay among all deferred payments, from the day that payment would have been due without deferral (normally under ss.9-12) to its deferred date. deferralMonths is the greatest whole number of calendar months from that due day that does not pass the deferred date, and deferralExtraDays is the leftover days after those months, so it is shorter than the next month. For example, 5 months and 30 days is a normal entry only where the sixth month has 31 days (due 1 July, deferred to 31 December); due 1 September and deferred to 3 March is 6 months and 2 days, not 5 months and 30 days. The proviso says the date may not be 'later than' six months, so exactly six months is read as allowed and six months and one day is not. How month-end dates are counted is not stated in the text and is left to the person entering the facts. Two modelling choices are not text: a day count above 30 is not accepted as a normal entry, so the rule fails closed (see the example with 5 months and 31 days, which could be exactly six months or a day over depending on the calendar); and a deferral of zero length is treated as no deferral and is not supported (see the example with 0 months and 0 days). Lean checks that when implies requires, but requires restates the six-month deadline that is also the last part of when, so that check is a scope check and gives no independent assurance of the deadline. Not modelled: the consequences of paying after a deferred date (the determining day under s.1 and delay compensation under s.17), the minimum-wage and other protective laws, whether an agreement binds a given worker, and the dates of the amendments listed for s.14 (Hebrew years 5724, 5731, 5745 and 5774) or whether this Wikisource text is in force today. A false result only means this rule alone does not establish the permission; other grounds stay open.",
+  "facts": {
+    "collectiveAgreement": "Bool",
+    "writtenWorkersOrgAgreement": "Bool",
+    "increaseForFuturePeriod": "Bool",
+    "deferralDatesSetInAgreement": "Bool",
+    "onlyIncreaseDeferred": "Bool",
+    "deferralMonths": "Nat",
+    "deferralExtraDays": "Nat"
+  },
+  "when": "(collectiveAgreement or writtenWorkersOrgAgreement) and increaseForFuturePeriod and deferralDatesSetInAgreement and onlyIncreaseDeferred and deferralExtraDays <= 30 and deferralMonths + deferralExtraDays > 0 and (deferralMonths < 6 or (deferralMonths == 6 and deferralExtraDays == 0))",
+  "requires": "deferralMonths < 6 or (deferralMonths == 6 and deferralExtraDays == 0)",
+  "examples": [
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 3,
+        "deferralExtraDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectiveAgreement": false,
+        "writtenWorkersOrgAgreement": true,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 5,
+        "deferralExtraDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 6,
+        "deferralExtraDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 6,
+        "deferralExtraDays": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 7,
+        "deferralExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": true,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 1,
+        "deferralExtraDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 0,
+        "deferralExtraDays": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectiveAgreement": false,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 2,
+        "deferralExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": false,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 2,
+        "deferralExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": false,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 2,
+        "deferralExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": false,
+        "deferralMonths": 2,
+        "deferralExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 0,
+        "deferralExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectiveAgreement": true,
+        "writtenWorkersOrgAgreement": false,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 5,
+        "deferralExtraDays": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectiveAgreement": false,
+        "writtenWorkersOrgAgreement": true,
+        "increaseForFuturePeriod": true,
+        "deferralDatesSetInAgreement": true,
+        "onlyIncreaseDeferred": true,
+        "deferralMonths": 6,
+        "deferralExtraDays": 1
+      },
+      "supports": false
+    }
+  ]
+}
