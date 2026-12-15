@@ -1,0 +1,277 @@
+{
+  "source": "R3099032L113:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "לקנוס בסכום שלא למעלה ממאה לירות כל אדם שנדרש על ידי הועדה להעיד בשבועה או להגיש מסמך ולא עשה כנדרש ולא הצטדק על כך להנחת דעתה של ועדת הבוררים",
+  "effect": "An arbitration committee may fine a person up to 100 lira for not testifying under oath or not submitting a document that the committee required for its functions, unless the person excused the failure to the committee's satisfaction. As assumed here from (a)(1), withholding only an answer that might incriminate the person is not such a failure.",
+  "limits": "Models only paragraph (a)(5) as a power to fine, not a duty. The actor is an arbitration committee appointed under section 17. A sole arbitrator under section 18 has all committee powers by that section's own text, but only 'with necessary changes' and when the Chief Commissioner acted at the parties' request before appointing a committee. Those conditions are not modelled, so enter a sole arbitrator as false: this rule alone then does not establish a fine. The mediator's parallel power in section 8(a)(5) and arbitrators under the Addendum are outside this draft. 'Demanded' means a demand properly made under (a)(2) for sworn testimony or (a)(3) for a document in the person's possession; possession is not tested separately. The chapeau of (a) limits every power to what is needed to carry out the committee's functions, and (a)(1) makes relevance to the submitted dispute the committee's own opinion; demandForCommitteeFunctions takes that judgment as an input. Whether the person did as required and whether an excuse satisfied the committee are the committee's judgments and are inputs. Compliance and excuse are entered separately for the testimony and the document. A demanded act is 'given' or 'submitted' only if fully done; a part-done or late act is entered as not done, and late compliance is not modelled. 'No excuse offered' and 'excuse offered but rejected' are both entered as not excused, and whether the committee's satisfaction can be reviewed is not modelled. The incriminating-answer exception is an assumption that the protection in (a)(1) carries into (a)(5). It applies only to the testimony: onlyIncriminatingAnswersWithheld means every part of the testimony not given was an answer to a question that might incriminate, and it never excuses a document. A zero fine is treated as no fine. The cap is in lira, the statute's own unit, used as a plain number with no conversion, updating or check against later currency or fines legislation. Omitted: affirmation in place of an oath (mentioned in (a)(2) but not in (a)(5)), the separate order, costs and fine for not attending a summons in (a)(4), whether one failure can attract several fines, collection under (b) and any review of the fine. The example with neither demand stands in for an affirmation-only demand, unsworn testimony and a bare summons, and it does not decide whether (a)(5) also reaches them. A person required to testify under oath who did not is treated as in default under (a)(5) whether or not they attended. The Lean implication in 'requires' only restates the need for a demand and the cap; it is a consistency guard, not a test of the law. A failed test leaves other grounds open.",
+  "facts": {
+    "demandedByArbitrationCommittee": "Bool",
+    "demandForCommitteeFunctions": "Bool",
+    "testimonyDemanded": "Bool",
+    "testimonyGiven": "Bool",
+    "onlyIncriminatingAnswersWithheld": "Bool",
+    "testimonyExcusedToCommittee": "Bool",
+    "documentDemanded": "Bool",
+    "documentSubmitted": "Bool",
+    "documentExcusedToCommittee": "Bool",
+    "fineLira": "Nat"
+  },
+  "when": "demandedByArbitrationCommittee and demandForCommitteeFunctions and ((testimonyDemanded and not testimonyGiven and not onlyIncriminatingAnswersWithheld and not testimonyExcusedToCommittee) or (documentDemanded and not documentSubmitted and not documentExcusedToCommittee)) and fineLira > 0 and fineLira <= 100",
+  "requires": "(testimonyDemanded or documentDemanded) and fineLira <= 100",
+  "examples": [
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": false,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": true,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": true,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": true,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": false,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": true,
+        "documentSubmitted": true,
+        "documentExcusedToCommittee": false,
+        "fineLira": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": true,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": true,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": false,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": false,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": false,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": false,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": true,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": true,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": true,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": true,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": false,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": true,
+        "documentDemanded": true,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": false,
+        "fineLira": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandedByArbitrationCommittee": true,
+        "demandForCommitteeFunctions": true,
+        "testimonyDemanded": true,
+        "testimonyGiven": true,
+        "onlyIncriminatingAnswersWithheld": false,
+        "testimonyExcusedToCommittee": false,
+        "documentDemanded": true,
+        "documentSubmitted": false,
+        "documentExcusedToCommittee": true,
+        "fineLira": 40
+      },
+      "supports": false
+    }
+  ]
+}
