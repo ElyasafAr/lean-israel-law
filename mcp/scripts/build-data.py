@@ -15,7 +15,9 @@ from pathlib import Path
 WORKER = Path(__file__).resolve().parents[1]
 ROOT = WORKER.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from proof_inputs import INPUTS, record_matches
+from finding_evidence import compact_item, published
+from proof_inputs import INPUTS, fingerprint, record_matches
+from search_index import signature
 
 SPELLING_INDEX = "docs/data/search/spelling.json"
 SEARCH_MANIFEST = "docs/data/search/manifest.json"
@@ -135,8 +137,9 @@ def build(directory):
     # Unrelated commits (such as a change under mcp/) leave source links pinned
     # to the same revision. This also works with a shallow Git checkout.
     commit, commit_date = git("log", "-1", "--format=%H%n%cI", "--", *DATA_PATHS).splitlines()
+    manifest = read_json(SEARCH_MANIFEST)
     require(hashlib.sha256((ROOT / SPELLING_INDEX).read_bytes()).hexdigest() ==
-            read_json(SEARCH_MANIFEST)["spelling_sha256"], "Stale spelling index")
+            manifest["spelling_sha256"], "Stale spelling index")
     counts = read_json("results/counts.json")
     site_results = read_json("docs/data/results.json")
     require(site_results["counts"] == counts, "Site counts differ from results/counts.json")
@@ -144,6 +147,13 @@ def build(directory):
     require(site_results["verified"] == proof_record_matches, "Site proof flag differs from the reference proof record")
 
     rows = read_json("docs/data/laws.json")
+    revisions = manifest["revisions"]
+    require(manifest["catalog"] == signature(rows) and manifest["latest"] == counts["latest_revision"]
+            and len(revisions) == len(rows) and all(type(n) is int and n > 0 for n in revisions)
+            and len(set(revisions)) == len(rows), "Cannot join source revisions to the current catalog")
+    metadata = published(ROOT)
+    require(metadata.proof_digest == (fingerprint(ROOT) if proof_record_matches else None),
+            "Finding evidence disagrees with the recorded proof inputs")
     title_index = []
     for line in (ROOT / "IlLaw/Index.lean").read_text(encoding="utf-8").split("\n"):
         if line.startswith("def titles_"):
@@ -162,7 +172,7 @@ def build(directory):
     # and make-site.py preserve that order, including subpages with shared Knesset IDs.
     laws = {}
     expected_faults = {}
-    for row, (id, record) in zip(rows, instruments):
+    for row, revision, (id, record) in zip(rows, revisions, instruments):
         title, display_title, knesset_id, section_count, check_count, internal, external = row
         lean_title, sections, checks, proofs, faults = record
         require(
@@ -174,7 +184,7 @@ def build(directory):
             "id": str(id), "title": title, "display_title": display_title, "knesset_id": knesset_id or None,
             "lean_checks": {"total": check_count, "internal_faults_including_unchecked": internal,
                             "external_faults": external},
-            "proofs": proofs, "sections": sections,
+            "proofs": proofs, "sections": sections, "revision": revision,
         }
         expected_faults[title] = faults
 
@@ -188,6 +198,7 @@ def build(directory):
     statuses = {}
     kind_counts = {}
     observed = defaultdict(Counter)
+    finding_ids = set()
     status_references = 0
     for kind in KINDS:
         entries = []
@@ -207,7 +218,16 @@ def build(directory):
                 require(cited in laws, f"Unmatched registry status for {cited}")
                 require(statuses.setdefault(cited, (status, line))[0] == status, f"Conflicting status for {cited}")
                 status_references += int(fields["references"])
-            entry = [kind, law["id"] if law else None, line, fields, proof]
+            # Join the individual CSV occurrence, including repeated rows and
+            # records that only appear in the full export.
+            evidence = compact_item(metadata.rows[kind, line])
+            require(evidence["line"] == line and evidence["revision"] == (law["revision"] if law else None)
+                    and (not law or evidence["instrument"] == title),
+                    f"Evidence does not match {kind}.csv line {line}")
+            require(evidence["id"] and evidence["id"] not in finding_ids,
+                    f"Missing or repeated finding ID for {kind}.csv line {line}")
+            finding_ids.add(evidence["id"])
+            entry = [kind, law["id"] if law else None, line, fields, proof, evidence]
             entries.append(entry)
             if law:
                 per_law[law["id"]].append(entry)
@@ -219,6 +239,7 @@ def build(directory):
         for offset in range(0, len(entries), PAGE_SIZE):
             write(f"findings/{kind}/{offset // PAGE_SIZE}.json", entries[offset:offset + PAGE_SIZE])
 
+    require(len(finding_ids) == len(metadata.rows), "Unmatched finding evidence rows")
     for title, faults in expected_faults.items():
         for name in faults:
             require(faults[name] == observed[title, name], f"CSV rows disagree with {title}'s {name} Lean theorem")
@@ -270,6 +291,7 @@ def build(directory):
     require(set(categories) == set(KINDS), "Missing or unexpected report descriptions")
     write("snapshot.json", {
         "finding_categories": categories,
+        "csv_commit": metadata.csv_commit or commit, "proof_digest": metadata.proof_digest,
         "commit": commit, "commit_date": commit_date, "counts": counts,
         "upstream_reports_proofs_verified": proof_record_matches,
         "finding_counts": kind_counts, "finding_page_size": PAGE_SIZE,

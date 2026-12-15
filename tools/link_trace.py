@@ -55,8 +55,8 @@ def checks(k, state, emitted, instruments, sections):
 def export(output, *, source=None, sample=None, experimental=False, registry=None):
     if bool(source) == bool(sample):
         raise ValueError("select a sample or a pinned source directory")
-    if sample and sample.resolve() == output.resolve():
-        raise ValueError("output would replace the sample")
+    if any(p and p.resolve() == output.resolve() for p in (sample, registry)):
+        raise ValueError("output would replace a trace input")
     if source and source.resolve() in output.resolve().parents:
         raise ValueError("keep trace files outside the snapshot")
     redirects = {} if sample else json.loads((source / "redirects.json").read_bytes())
@@ -94,6 +94,7 @@ def export(output, *, source=None, sample=None, experimental=False, registry=Non
                 origin = origins[k]
                 link_id = fingerprint([origin, anchor["line"], anchor["ordinal"]])
                 row = dict(origin, link_id=link_id, site=anchor["site"], line=anchor["line"],
+                           registry_id=instruments[k]["knesset_id"] or None,
                            end_line=anchor["line"], ordinal=anchor["ordinal"], raw_target=anchor["target"],
                            text=anchor["text"], heading_path=anchor["heading_path"],
                            section_occurrence=anchor["section_occurrence"], before=anchor["before"],

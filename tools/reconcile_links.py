@@ -15,7 +15,7 @@ PAIRS = ("AB", "AC", "BD", "CD", "AD")
 CHECKED = {"matched", "unmatched"}
 FLAGS = {"unmatched", "ambiguous"}
 OUTCOMES = ("resolved", "still_unresolved", "newly_flagged", "unaffected", "unmatchable")
-SOURCE = ("title", "provider", "native_id", "revision", "link_id", "line", "site", "ordinal",
+SOURCE = ("registry_id", "title", "provider", "native_id", "revision", "link_id", "line", "site", "ordinal",
           "text", "raw_target", "before", "after", "heading_path", "section_occurrence",
           "stable_id", "end_line", "source_url", "digest", "occurrence", "context")
 

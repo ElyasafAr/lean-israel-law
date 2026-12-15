@@ -13,7 +13,10 @@ API response with one revision per page, use the second. Both commands write
 `build/section-versions.jsonl` atomically. Keep it local as it contains source
 text. `--check-publication` checks the revision ID and every repeated key and
 multiplicity for each supplied title against the search manifest and unfiltered
-CSV. A successful check on a sample says nothing about omitted pages.
+CSV. The full source mode requires every catalog title. It skips empty pages
+outside the catalog just as the corpus parser does. The recovered December
+dump has one such page (378134, revision 972384). A successful check on a
+sample says nothing about omitted pages.
 
 ```sh
 python3 tools/section_versions.py --source source/wikisource --check-publication

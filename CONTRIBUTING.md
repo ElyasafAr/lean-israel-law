@@ -109,6 +109,10 @@ the same log format.
 
 ## Refresh the corpus
 
+For the existing December edition, use the [offline recovery procedure](tools/RECOVERY.md)
+before considering a new fetch. Preserve the archived registry and source
+bytes, and verify a new proof record separately from the historical log.
+
 Use a separate checkout for a new snapshot. The following commands
 regenerate the index, all proof files, the reports, the website and README.
 The fetcher downloads several hundred MB and reuses an existing Wikisource
@@ -232,8 +236,10 @@ record for the eventual human decision.
 ## Review an existing finding
 
 Choose a [finding category](https://matanpaul.github.io/lean-israel-law/review.html#help).
-Use the source CSV under “How to review a finding” to locate a specific citation
-in a group. Compare it with the official version for that date. Choose “Submit
+Choose **View evidence** to locate the individual citation in a group. Copy
+the finding ID, revision and CSV line. An unpinned page needs independent
+source identification. Consult the [evidence guide](tools/FINDING_REVIEW.md)
+for record format and version checks. Compare it with the official version for that date. Choose “Submit
 evidence” in the row and complete the draft. State whether the citation is
 intentional, the source or parser needs correction, or the evidence is inconclusive.
 

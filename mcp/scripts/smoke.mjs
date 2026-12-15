@@ -6,7 +6,11 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 
 const endpoint = new URL(process.argv[2] ?? "http://127.0.0.1:8794/mcp");
 const headers = { Accept: "application/json, text/event-stream", "Content-Type": "application/json" };
-const snapshot = JSON.parse(await readFile(new URL("../assets/snapshot.json", import.meta.url), "utf8"));
+const readJSON = async path => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
+const [snapshot, catalog, manifest, ambiguousPage] = await Promise.all([
+  readJSON("../assets/snapshot.json"), readJSON("../../docs/data/laws.json"),
+  readJSON("../../docs/data/search/manifest.json"), readJSON("../../docs/data/evidence/ambiguous-0.json"),
+]);
 const methods = ["get_findings", "get_law", "project_stats", "search_laws"];
 
 function post(body, extraHeaders = {}) {
@@ -146,6 +150,12 @@ try {
   const second = await call("get_law", { id: law.id, offset: 1, limit: 1 });
   assert.notDeepEqual(second.sections, law.sections);
   assert.match(law.lean_proofs.internal.url, /\/Gen\/shard-\d+\.lean#L\d+$/);
+  assert.equal(law.revision, manifest.revisions[catalog.findIndex(row => row[0] === law.title)]);
+  assert.equal(law.pinned_source_url, `https://he.wikisource.org/w/index.php?oldid=${law.revision}`);
+  assert.equal(second.revision, law.revision);
+  assert.equal(law.lean_proofs.internal.proof_digest, snapshot.proof_digest);
+  if (snapshot.upstream_reports_proofs_verified) assert.match(snapshot.proof_digest, /^[a-f0-9]{64}$/);
+  else assert.equal(snapshot.proof_digest, null);
   assert.equal(law.registry_status, null);
   assert.equal(law.in_force, null);
   const [repealed] = (await call("search_laws", { query: "חוק שירות נתוני אשראי", limit: 1 })).laws;
@@ -160,10 +170,17 @@ try {
   assert.equal(findings.findings[0].fields.instrument, query);
   assert.deepEqual(findings.findings[0].lean_proof, law.lean_proofs.external);
   assert.match(findings.findings[0].source.url, /\/external-faults\.csv#L\d+$/);
+  const { evidence, source } = findings.findings[0];
+  assert.ok(evidence.id);
+  assert.equal(evidence.line, source.line);
+  assert.equal(evidence.revision, law.revision);
+  assert.equal(evidence.pinned_source_url, law.pinned_source_url);
+  assert.ok(source.url.includes(`/blob/${snapshot.csv_commit}/results/`));
   const count = snapshot.finding_counts["external-faults"];
   const chunkEdge = await call("get_findings", { offset: 99, limit: 2, kind: "external-faults" });
   assert.equal(chunkEdge.findings.length, 2);
   assert.equal(chunkEdge.findings[1].source.line, chunkEdge.findings[0].source.line + 1);
+  assert.notEqual(chunkEdge.findings[0].evidence.id, chunkEdge.findings[1].evidence.id);
   const kindEdge = await call("get_findings", { offset: count - 1, limit: 2 });
   assert.deepEqual(kindEdge.findings.map(finding => finding.kind), ["external-faults", "internal-faults"]);
   const coverage = await call("get_findings", { kind: "registry-in-force-without-text", limit: 1 });
@@ -171,19 +188,35 @@ try {
   assert.equal(findings.findings[0].interpretation.unit[1], "citations");
   assert.equal(coverage.findings[0].law_id, null);
   assert.equal(coverage.findings[0].lean_proof, null);
-  console.log("PASS get_findings law and kind filters, proof links, and CSV and kind pagination");
+  assert.equal(coverage.findings[0].evidence.revision, null);
+  assert.equal(coverage.findings[0].evidence.pinned_source_url, null);
+  assert.equal(coverage.findings[0].evidence.explanation, "registry_id_gap");
+
+  const kind = "ambiguous-sections";
+  const [ambiguous] = (await call("get_findings", { kind, limit: 1 })).findings;
+  assert.equal(ambiguous.lean_proof, null);
+  assert.equal(ambiguous.evidence.result, "ambiguous");
+  assert.deepEqual(ambiguous.evidence.candidates, ambiguous.fields.target_context.split("|"));
+  const { pinned_source_url, ...item } = ambiguous.evidence;
+  assert.deepEqual(item, ambiguousPage.groups[0][0]);
+  assert.equal(pinned_source_url, `https://he.wikisource.org/w/index.php?oldid=${item.revision}`);
+  const same = await call("get_findings", { kind, law_id: ambiguous.law_id, limit: 1 });
+  assert.deepEqual(same.findings[0], ambiguous);
+  console.log("PASS get_findings filters, pagination, pinned evidence, candidates and website parity");
 
   const stats = await call("project_stats");
   assert.deepEqual(stats.counts, snapshot.counts);
   assert.equal(stats.lean_checks_total, stats.counts.kernel_proved.internal_refs_checked
     + stats.counts.kernel_proved.external_refs_checked);
   assert.deepEqual(stats.report_row_counts, snapshot.finding_counts);
+  assert.equal(stats.proof_digest, snapshot.proof_digest);
   console.log("PASS project_stats counts, revision and attribution");
 
   if (process.argv.includes("--examples")) {
     const examples = {
       search_laws: { total: search.total, next_offset: search.next_offset, laws: search.laws },
       get_law: { id: law.id, knesset_id: law.knesset_id, total: law.total, in_force: law.in_force,
+        revision: law.revision, pinned_source_url: law.pinned_source_url,
         next_offset: law.next_offset, sections: law.sections },
       get_findings: { total: findings.total, next_offset: findings.next_offset, findings: findings.findings },
       project_stats: { instruments: stats.counts.instruments, sections: stats.counts.sections,

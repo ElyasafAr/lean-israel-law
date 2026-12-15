@@ -13,6 +13,10 @@ const maxRequestBytes = 16 * 1024;
 const repo = "https://github.com/matanpaul/lean-israel-law";
 const revisionUrl = (snapshot: Snapshot, path: string, line?: number) =>
   `${repo}/blob/${snapshot.commit}/${path}${line ? "#L" + line : ""}`;
+const csvUrl = (snapshot: Snapshot, kind: string, line: number) =>
+  `${repo}/blob/${snapshot.csv_commit}/results/${kind}.csv#L${line}`;
+const pinnedSource = (revision: number | null) =>
+  revision === null ? null : `https://he.wikisource.org/w/index.php?oldid=${revision}`;
 const wikisource = (title: string) =>
   "https://he.wikisource.org/wiki/" + encodeURIComponent(title.replaceAll(" ", "_"));
 
@@ -59,13 +63,14 @@ const findingsInput = z.strictObject({
 const statsInput = z.strictObject({});
 
 function proofRef(snapshot: Snapshot, [claim, path, line]: Proof) {
-  return { claim, path, line, url: revisionUrl(snapshot, path, line) };
+  return { claim, path, line, url: revisionUrl(snapshot, path, line), proof_digest: snapshot.proof_digest };
 }
 
-function reportRow(snapshot: Snapshot, [kind, law_id, line, fields, proof]: Finding) {
+function reportRow(snapshot: Snapshot, [kind, law_id, line, fields, proof, evidence]: Finding) {
   return {
     kind, law_id, fields, interpretation: snapshot.finding_categories[kind],
-    source: { path: `results/${kind}.csv`, line, url: revisionUrl(snapshot, `results/${kind}.csv`, line) },
+    source: { path: `results/${kind}.csv`, line, url: csvUrl(snapshot, kind, line) },
+    evidence: { ...evidence, pinned_source_url: pinnedSource(evidence.revision) },
     lean_proof: proof ? proofRef(snapshot, proof) : null,
   };
 }
@@ -140,7 +145,7 @@ function createServer(data: SnapshotData) {
 
   registerReadTool("get_law", {
     title: "Read law structure / מבנה דבר חקיקה",
-    description: "Read instrument metadata, its numbered sections and subdivisions from Lean, and citation excerpts when available. Registry status is null when this snapshot lacks a direct status for the instrument.",
+    description: "Read the pinned Wikisource revision, instrument metadata, numbered sections and subdivisions from Lean, and citation excerpts when available. Registry status is null when this snapshot lacks a direct status for the instrument.",
     inputSchema: lawInput,
   }, async ({ id, offset = 0, limit = 20 }) => {
     const [snapshot, law] = await Promise.all([snapshotData(), data.law(id)]);
@@ -152,10 +157,11 @@ function createServer(data: SnapshotData) {
     const status = law.registry_status;
     return reply(snapshot, {
       id, title: law.title, display_title: law.display_title, wikisource_url: wikisource(law.title),
+      revision: law.revision, pinned_source_url: pinnedSource(law.revision),
       knesset_id: law.knesset_id,
       registry_status: status?.[0] ?? null,
       in_force: status ? status[0] === "תקף" : null,
-      registry_status_source_url: status ? revisionUrl(snapshot, "results/not-in-force-refs.csv", status[1]) : null,
+      registry_status_source_url: status ? csvUrl(snapshot, "not-in-force-refs", status[1]) : null,
       lean_checks: law.lean_checks,
       lean_proofs: { internal: proofRef(snapshot, law.proofs.internal), external: proofRef(snapshot, law.proofs.external) },
       section_text_coverage: "citation_excerpts_only",
@@ -166,7 +172,7 @@ function createServer(data: SnapshotData) {
 
   registerReadTool("get_findings", {
     title: "Read citation findings / ממצאי בדיקת הפניות",
-    description: "Read rows from the nine upstream findings CSVs. Filter by the citing instrument and/or CSV kind. The three Lean report kinds link to their exact per-instrument claims. Internal-unchecked marks citations in instruments without numbered sections.",
+    description: "Read version-specific evidence and pinned source links where available for the nine findings CSVs. Filter by the citing instrument and/or CSV kind. The three Lean report kinds link to their exact per-instrument claims. Internal-unchecked marks citations in instruments without numbered sections.",
     inputSchema: findingsInput,
   }, async ({ law_id, kind, offset = 0, limit = 10 }) => {
     const snapshot = await snapshotData();
@@ -200,6 +206,7 @@ function createServer(data: SnapshotData) {
       report_row_counts: snapshot.finding_counts,
       report_categories: snapshot.finding_categories, registry_as_of: null,
       upstream_reports_proofs_verified: snapshot.upstream_reports_proofs_verified,
+      proof_digest: snapshot.proof_digest,
       counts_source_url: revisionUrl(snapshot, "results/counts.json"),
       proof_log_url: revisionUrl(snapshot, "results/build-log.txt"),
     });

@@ -200,8 +200,9 @@ The latest Wikisource revision in this snapshot is **{{dump_date}}**.
 The collection contains **{{instruments}} instruments** and **{{sections}} numbered
 section occurrences**. Extracted identifiers match {{knesset_registry.in_force_with_text_here}} of the
 {{knesset_registry.by_status.תקף}} active registry IDs. A missing ID match leaves page and text
-availability open. The registry retrieval date is unknown. The latest page
-revision does not establish when a provision took effect.
+availability open. The [recovered registry files](tools/RECOVERY.md)
+were saved locally on December 10, 2026. The registry's official as-of
+date is unknown. A page revision does not establish when a provision took effect.
 
 | What was checked | What was flagged | Method |
 | --- | --- | --- |
@@ -237,6 +238,9 @@ and pools occurrences within the selected context.
 
 Run `python3 tools/finding_audit.py --check` to compare the exports, site,
 search index and past proof record with the [audit baseline](tools/fixtures/finding-baseline.json).
+With the recovered files, `python3 tools/verify_recovery.py` checks the
+archive, every extracted page, redirects and all four registry tables
+against the [recovery pins](tools/fixtures/recovered-sources.json).
 The [report labels](tools/finding_categories.json) are shared with the site and MCP.
 Legacy CSV names and classification strings remain stable for existing clients.
 
@@ -256,6 +260,19 @@ Of the {{executable.refs_to_laws_not_in_force}} citations to laws marked out of 
 {{executable.refs_to_laws_not_in_force_by_source.in_force}} come from instruments marked in force and
 {{executable.refs_to_laws_not_in_force_by_source.unknown}} from instruments with unknown status.
 A transition clause may deliberately cite an earlier law.
+
+### Inspect the evidence for one finding
+
+Choose **View evidence** on a [finding](https://matanpaul.github.io/lean-israel-law/findings.html?type=ambiguous).
+The panel identifies the source revision when known, the CSV line, the
+machine result and its limits. A grouped title opens individual citations.
+The draft link prepares a review for you to check before posting. Site
+credit is optional.
+
+Use `python3 tools/finding_evidence.py` to export the [local evidence
+file](tools/FINDING_REVIEW.md) for every CSV row, including records outside
+the headline counts. The [MCP tools](mcp/README.md#follow-one-finding)
+use the same identifiers.
 
 ### Trace a citation through two editions
 

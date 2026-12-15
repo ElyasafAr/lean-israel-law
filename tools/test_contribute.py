@@ -47,6 +47,18 @@ class DraftTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             queue.packets(42, data, ["חוק", "חוק", 1, 2])
 
+    def test_a_new_revision_never_reuses_the_old_volunteer_binding(self):
+        rev = 2934042
+        text = (queue.SOURCES / f"{rev}.txt").read_text(encoding="utf-8")
+        row = queue.catalog()[rev]
+        before = queue.packets(rev, text, row)[self.key]
+        self.assertEqual(before, self.section)
+        after = queue.packets(rev + 1, text + ": Added text\n", row)
+        self.assertNotIn(self.key, after)
+        with self.assertRaisesRegex(ValueError, "Source changed"):
+            compile_rule("R2934043L109", after["R2934043L109"], self.example)
+        self.assertEqual(self.example["source"], before["source"])
+
     def test_typed_expressions_and_cases(self):
         for term in ["lambda: True", "defaultsApply or unknown", "defaultsApply > 1",
                      "acting * assigned > 0", "acting", "1 < 2", "acting + -1 > 2",
