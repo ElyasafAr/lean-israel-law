@@ -1,0 +1,139 @@
+{
+  "source": "R3023928L102:bcad1da8c003db951db111f3355f04fcde931d343dc3dcb45f4fdee77ae99e23",
+  "quote": "ארגון העוסק בזכויותיו של מי שאסור להפלותו לפי הוראות [[סעיף 2]], ובלבד שהעובד הסכים לכך",
+  "effect": "An organization that deals with the rights of people whom section 2 forbids discriminating against may file a claim for breach of this law, but only if the worker concerned agreed (section 12(3)). This model supports that standing only where sections 21(b) and (c) do not remove the law from the case: the employee must not be employed outside the employer's business or profession, and the employer must have at least six employees. A claim under section 7 is treated as clearing both exclusions, because sections 21(b) and (c) except section 7 by name. That step is an inference, not stated text (see limits). Lean proves only that the worker's consent, and either a section 7 claim or a headcount of at least six, are necessary. This is the section 12(3) route only.",
+  "limits": "Route (3) only. supports=false means this passage alone does not establish the organization's standing, not that no one can sue. Separate routes are not modeled: the worker (12(1)); the representative workers' organization or, if there is none at the workplace, the workers' organization the worker belongs to (12(2), which states no consent condition); the same organization may be both a 12(2) union and a 12(3) organization and then has both routes; and the Regional Commissioner's own power to sue in the complainant's or the Commission's name (18יג(ב)(5)). Text outside the quote: the quote is item (3) alone. The words 'claim for breach of this law' and 'may be filed by' come from the opening words of section 12 (תובענות בשל הפרת הוראות חוק זה יכול שיוגשו בידי), which are not quoted. Combined reading, not stated in section 12: sections 21(b) and (c) say the provisions of this law, except section 7, do not apply to an employee employed not for the purposes of the employer's business or profession (שלא לצורך עסקו או משלח ידו של מעסיקו), or to a person employing fewer than six employees (workers of a manpower contractor placed with that person are counted). The model treats both exclusions as conditions on section 12 standing, because section 12 is itself a provision of this law. Liberal inference, unresolved: read literally, only section 7 itself survives sections 21(b) and (c), and section 12 is a different provision. The model assumes the section 7 exception also keeps section 12 standing available in a section 7 claim against an employer with fewer than six employees or for an employee employed outside the employer's business or profession. This rests on sections 9(b), 10(a)(1) and 10A(a), which assume that section 7 claims are heard in the Labor Court, and not on any words of section 12. The three examples with claimUnderSection7 true depend on it. The model also keeps the consent condition in a section 7 claim, which is the cautious reading; the text does not say. Fact definitions, all external judgments. claimForBreachOfThisLaw: the proceeding is a civil claim alleging breach of a provision of this law, including a breach of section 29 of the Genetic Information Law, which section 20A(a) treats as a breach of section 2. It is not a judgment that the law applies: sections 21(b) and (c) are tested by the facts below, so it must be true for a claim against an employer with fewer than six employees if that claim alleges a breach. A claim under a statute in the Addendum (the Equal Pay Law, for example) is a claim under 'חקיקת השוויון בעבודה' (section 1), and on the text of section 12 it is not a claim for breach of this law. The opening words say 'תובענות' (claims); whether a criminal proceeding under section 15 counts is unresolved, so enter false for one. claimUnderSection7: meaningful only when claimForBreachOfThisLaw is true, and true only if the whole claim is for harm under section 7; a mixed claim (section 7 together with another section) is unresolved. orgDealsWithS2Rights: the organization really deals with the rights of people whom section 2 forbids discriminating against. Section 2 as a whole counts, including (א1) on a manpower contractor's workers and candidates and (ב) on terms deemed discriminatory. Section 12 does not say how central that work must be, how mixed-purpose bodies count, or whether the organization's field must match the ground at issue. workerConsented: the worker concerned has agreed that the organization may file (ובלבד שהעובד הסכים לכך). The text does not say how or when consent is given, whether it can be withdrawn, or what applies to a worker who cannot consent. The model assumes one identified worker: section 12(3) says 'the worker' in the singular, so a claim for several workers or a group claim is unresolved, and the cautious use is to enter true only if each has agreed. employedOutsideBusinessOrProfession: true only for an employee whom section 21(b) excludes, meaning employed not for the purposes of the employer's business or profession (a matter of purpose, not place). employeeCount: the number of the employer's employees for section 21(c), counting also workers of a manpower contractor placed with the employer. It is taken as given. The date on which it is measured (breach, filing or hearing), whether a group of companies is one employer, and which headcount counts for a manpower contractor's worker (the contractor's or the actual employer's, see sections 2(a1) and 20A(b)) are not decided. Do not use this model for a job seeker's claim. Section 12 names only 'the worker' (העובד), while sections 9 and 14 treat job seekers (דורש עבודה) as claimants and section 7 protects them. Whether section 12 reaches job seekers, and whose consent then counts, is unresolved, and workerConsented has no defined meaning for an applicant. What the Lean check shows: consent is a literal part of `when`, and the headcount condition in `requires` is derived from it. Lean therefore checks that the encoding is consistent and replays the examples; it does not check that the reading is right. Where the section 7 exception applies, supports=true rests on the liberal inference above. Not checked: section 13 (the court may let such an organization be heard, with no consent condition stated), the merits defenses in sections 2(c) and 21(a), the limitation period (14), remedies and jurisdiction (10), later amendments and dates of application.",
+  "facts": {
+    "claimForBreachOfThisLaw": "Bool",
+    "claimUnderSection7": "Bool",
+    "orgDealsWithS2Rights": "Bool",
+    "workerConsented": "Bool",
+    "employedOutsideBusinessOrProfession": "Bool",
+    "employeeCount": "Nat"
+  },
+  "when": "claimForBreachOfThisLaw and orgDealsWithS2Rights and workerConsented and (claimUnderSection7 or (not employedOutsideBusinessOrProfession and employeeCount >= 6))",
+  "requires": "workerConsented and (claimUnderSection7 or employeeCount >= 6)",
+  "examples": [
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": false,
+        "orgDealsWithS2Rights": true,
+        "workerConsented": true,
+        "employedOutsideBusinessOrProfession": false,
+        "employeeCount": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": false,
+        "orgDealsWithS2Rights": true,
+        "workerConsented": true,
+        "employedOutsideBusinessOrProfession": false,
+        "employeeCount": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": false,
+        "orgDealsWithS2Rights": true,
+        "workerConsented": true,
+        "employedOutsideBusinessOrProfession": false,
+        "employeeCount": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": false,
+        "orgDealsWithS2Rights": true,
+        "workerConsented": false,
+        "employedOutsideBusinessOrProfession": false,
+        "employeeCount": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": false,
+        "orgDealsWithS2Rights": false,
+        "workerConsented": true,
+        "employedOutsideBusinessOrProfession": false,
+        "employeeCount": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": false,
+        "claimUnderSection7": false,
+        "orgDealsWithS2Rights": true,
+        "workerConsented": true,
+        "employedOutsideBusinessOrProfession": false,
+        "employeeCount": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": false,
+        "orgDealsWithS2Rights": true,
+        "workerConsented": true,
+        "employedOutsideBusinessOrProfession": true,
+        "employeeCount": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": true,
+        "orgDealsWithS2Rights": true,
+        "workerConsented": true,
+        "employedOutsideBusinessOrProfession": false,
+        "employeeCount": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": true,
+        "orgDealsWithS2Rights": true,
+        "workerConsented": true,
+        "employedOutsideBusinessOrProfession": true,
+        "employeeCount": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": true,
+        "orgDealsWithS2Rights": true,
+        "workerConsented": false,
+        "employedOutsideBusinessOrProfession": false,
+        "employeeCount": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimForBreachOfThisLaw": true,
+        "claimUnderSection7": false,
+        "orgDealsWithS2Rights": false,
+        "workerConsented": false,
+        "employedOutsideBusinessOrProfession": false,
+        "employeeCount": 40
+      },
+      "supports": false
+    }
+  ]
+}
