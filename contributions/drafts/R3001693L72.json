@@ -1,0 +1,128 @@
+{
+  "source": "R3001693L72:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "כל העובדים מהסוגים הכלולים בהסכם, המועסקים על ידי מעסיק שהוא בעל ההסכם או שהוא מיוצג כאמור בפסקה (2), במקצועות או בתפקידים הכלולים בהסכם.",
+  "effect": "A special collective agreement applies to an employee whose type and occupation or position are included in the agreement, when the employer is a party to the agreement or is represented, for that agreement, by an employers' organization that is itself a party.",
+  "limits": "External judgments supplied as inputs. specialAgreement is true only if the reader judges all of the following: the instrument is a collective agreement under section 1 (the definition itself includes that it was made and submitted for registration; it must also be in writing under section 7); it is a special agreement under section 2(1), for a specific enterprise or employer, with the employer or an employers' organization representing it on one side and, on the other, the workers' organization that was the representative one under section 3 when the agreement was made. Later loss of representativeness does not affect the agreement (section 5) and only another workers' organization may raise the point (section 6), so do not enter false for that reason. Not modeled and left open: the two-month filing deadline and its extension (section 10) and what follows from a late or defective filing. employeeTypeIncluded and roleIncluded are judged from the agreement's own text. employerIsParty means this employer is itself a party; whether an employer that joined by accession under section 8 counts as a party is left open, and the reader must decide it. employerRepresented means an employers' organization represents this employer for this agreement. representingOrgIsParty matters only when employerRepresented is true: enter false when no organization represents the employer, and note that a true value without representation does not count (example 10). Readings: 'types included' and 'occupations or positions included' are taken as two cumulative requirements, so an included type in an excluded role, or the reverse, is not covered; the competing reading that either one suffices is not modeled. The lead-in 'a special agreement applies to' is read from line 73 and paragraph (2) from line 75, next to the quoted paragraph (3). Paragraph (2) is read to require representation for this very agreement by an organization that is itself a party, not mere membership in an employers' organization (section 16 uses membership for general agreements); the Hebrew relative clause is singular and attaches to the organization, which supports that reading. Enter an employer that is only a member of a party organization, or an outsider, as not represented. The competing reading that membership suffices cannot be expressed with these inputs and is left to human review. Example 5 (represented by an organization that is not a party) is a hypothetical stress case: section 2(1) makes the employer-side signatory the employer or the organization representing it, so a non-party representing organization is nearly incoherent for a genuine special agreement; the example only tests that paragraph (2) asks for a party. The plant or enterprise to which the agreement is limited under section 2(1), and whether the employee is employed by this employer (rather than, for example, placed by a contractor), are not separate inputs and are folded into the type, role and party judgments. The employee's own union membership is not an input, because the text says all employees of the included types. Not modeled: whether the agreement is in force on the relevant date (sections 11 to 14), a new employer after a transfer, split or merger (section 18), personal provisions and priority between agreements (sections 19 to 23), the amendment history (section 15 is marked as amended in 5774; the source lists a statute replacing the term מעביד, and what else it changed was not checked) and section 35 (the law does not apply to agreements made before 1 March 1957; assumed not to be the case). The Lean obligation only weakens part of the condition; it is structural, adds little beyond the replayed examples and says nothing about the Hebrew. A false result only means this section alone does not establish coverage; another rule may still apply. Whether the text applies today is not assessed.",
+  "facts": {
+    "specialAgreement": "Bool",
+    "employeeTypeIncluded": "Bool",
+    "roleIncluded": "Bool",
+    "employerIsParty": "Bool",
+    "employerRepresented": "Bool",
+    "representingOrgIsParty": "Bool"
+  },
+  "when": "specialAgreement and employeeTypeIncluded and roleIncluded and (employerIsParty or (employerRepresented and representingOrgIsParty))",
+  "requires": "employerIsParty or representingOrgIsParty",
+  "examples": [
+    {
+      "input": {
+        "specialAgreement": true,
+        "employeeTypeIncluded": true,
+        "roleIncluded": true,
+        "employerIsParty": true,
+        "employerRepresented": false,
+        "representingOrgIsParty": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialAgreement": true,
+        "employeeTypeIncluded": true,
+        "roleIncluded": true,
+        "employerIsParty": false,
+        "employerRepresented": true,
+        "representingOrgIsParty": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialAgreement": true,
+        "employeeTypeIncluded": true,
+        "roleIncluded": true,
+        "employerIsParty": true,
+        "employerRepresented": true,
+        "representingOrgIsParty": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialAgreement": true,
+        "employeeTypeIncluded": true,
+        "roleIncluded": true,
+        "employerIsParty": true,
+        "employerRepresented": true,
+        "representingOrgIsParty": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialAgreement": true,
+        "employeeTypeIncluded": true,
+        "roleIncluded": true,
+        "employerIsParty": false,
+        "employerRepresented": true,
+        "representingOrgIsParty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialAgreement": true,
+        "employeeTypeIncluded": true,
+        "roleIncluded": true,
+        "employerIsParty": false,
+        "employerRepresented": false,
+        "representingOrgIsParty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialAgreement": true,
+        "employeeTypeIncluded": false,
+        "roleIncluded": true,
+        "employerIsParty": true,
+        "employerRepresented": false,
+        "representingOrgIsParty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialAgreement": true,
+        "employeeTypeIncluded": true,
+        "roleIncluded": false,
+        "employerIsParty": true,
+        "employerRepresented": false,
+        "representingOrgIsParty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialAgreement": false,
+        "employeeTypeIncluded": true,
+        "roleIncluded": true,
+        "employerIsParty": true,
+        "employerRepresented": false,
+        "representingOrgIsParty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialAgreement": true,
+        "employeeTypeIncluded": true,
+        "roleIncluded": true,
+        "employerIsParty": false,
+        "employerRepresented": false,
+        "representingOrgIsParty": true
+      },
+      "supports": false
+    }
+  ]
+}
