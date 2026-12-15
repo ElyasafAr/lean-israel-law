@@ -1,0 +1,231 @@
+{
+  "source": "R2967511L7:5add7b47b8e7cc46a138879fefa9226b4d3a297d317d8109f4f21b59401be1ca",
+  "quote": "עובד שעמו ילד שלא מלאו לו 16 שנים, זכאי לזקוף בשל מחלת ילדו, על חשבון תקופת המחלה הצבורה שלו, ימי היעדרות במספר ובתנאים אם התקיים אחד מאלה:\n: (א) בן זוגו הוא עובד ולא נעדר מעבודתו מכוח זכאותו כאמור, או שבן זוגו הוא עובד עצמאי שלא נעדר מעסקו או שעסק במשלח ידו בימי היעדרות העובד - עד 8 ימים בשנה",
+  "effect": "An employee with a child under 16 is entitled to count one more day of absence for the child's illness against accrued sick leave under route (א), when the spouse is an employee who is not absent that day by virtue of the same entitlement, or a self-employed person who was not absent from the business or who engaged in the trade on the employee's absence days, and fewer than 8 days have already been counted this year.",
+  "limits": "Models only route (א) of §1 (up to 8 days a year). Route (ב) (exclusive custody or independent parent, up to 16 days) is a separate rule and is not modeled. A false result only means route (א) alone does not support counting one more day; (ב) or other provisions may still apply. The text does not say how the 8 and the 16 combine if both (א) and (ב) hold, and the cap of 8 here is the (א) figure only. The quote runs from the §1 lead-in through clause (א), so the child, illness, accrued sick leave and spouse elements are all quoted. It copies the source layout, including the list marker ': (א)'. Taken as given external judgments: 'שעמו' is read as the child living with, or in the care of, the employee, and 'ילדו' as the employee's own child; the child's age is in completed years on the absence day, and mid-year birthdays are not modeled; whole days only; the accrued sick-leave balance is assumed sufficient, so true does not show a balance exists. 'בן זוג', 'ילד' and 'עובד' are not defined in this law, so the scope of spouse (common-law partner, separated spouse, a spouse who is not the child's parent) is left open. Spouse test: spouseAbsentUnderEntitlement means the spouse was absent that day by virtue of the §1 entitlement ('מכוח זכאותו כאמור'). Absence for other reasons, such as annual leave or ordinary sickness, is read as not blocking, because the text names only absence under the entitlement. Whether absence under §1א or §1ב counts as the same entitlement is unresolved. The words 'בימי היעדרות העובד' attach in the text only to the self-employed limb. Reading the employed-spouse limb per absence day is an assumption, supported only by the alternating-absence rule in §1א1, and whether the test looks at each day or the whole illness or year is unresolved. The two spouse limbs are read as independent alternatives joined by 'או', so an employed spouse who is absent under the entitlement still lets a self-employed spouse who kept to the business qualify. The self-employed phrase 'שלא נעדר מעסקו או שעסק במשלח ידו' is a second 'או'. It is modeled literally as two Bools joined by or, so a spouse who left the business but practised the trade qualifies. Whether the second limb is meant to stand alone, or only covers a different kind of self-employment, is unresolved. Partial-day absence is not modeled. daysAlreadyCounted is read as all days the employee already counted this year under §1 by either route, against one combined cap of 8. This is an assumption, because the text does not say whether days counted under (ב) count toward (א). Other unresolved points: calendar year versus work year, whether the 8 days belong to each parent or are shared between spouses (read here as per employee), and the garbled lead-in 'במספר ובתנאים', read as pointing to the number and conditions that follow. Not modeled: proof and notice rules under §2 and the regulations, the §1א1 rule on counting alternating absences and its declaration about the spouse's absence days, counting under §1א(ב) and §1ב(ג), foster parents (§1ג), rights preserved by §3, and whether this Wikisource revision is the law in force today.",
+  "facts": {
+    "childLivesWithEmployee": "Bool",
+    "childAgeYears": "Nat",
+    "absentDueToChildIllness": "Bool",
+    "spouseIsEmployee": "Bool",
+    "spouseAbsentUnderEntitlement": "Bool",
+    "spouseSelfEmployed": "Bool",
+    "spouseNotAbsentFromBusiness": "Bool",
+    "spouseEngagedInTrade": "Bool",
+    "daysAlreadyCounted": "Nat"
+  },
+  "when": "childLivesWithEmployee and childAgeYears < 16 and absentDueToChildIllness and ((spouseIsEmployee and not spouseAbsentUnderEntitlement) or (spouseSelfEmployed and (spouseNotAbsentFromBusiness or spouseEngagedInTrade))) and daysAlreadyCounted < 8",
+  "requires": "spouseIsEmployee or spouseSelfEmployed",
+  "examples": [
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 15,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 16,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": true,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": false,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": true,
+        "spouseNotAbsentFromBusiness": true,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": false,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": true,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": true,
+        "daysAlreadyCounted": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": false,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": true,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": false,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": false,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": false,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": false,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": true,
+        "spouseSelfEmployed": true,
+        "spouseNotAbsentFromBusiness": true,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childLivesWithEmployee": true,
+        "childAgeYears": 9,
+        "absentDueToChildIllness": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderEntitlement": false,
+        "spouseSelfEmployed": true,
+        "spouseNotAbsentFromBusiness": false,
+        "spouseEngagedInTrade": false,
+        "daysAlreadyCounted": 0
+      },
+      "supports": true
+    }
+  ]
+}
