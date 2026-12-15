@@ -118,6 +118,16 @@ class ScheduleTargets(unittest.TestCase):
         self.assertEqual([r[-1] for r in internal_positions(self.sections, self.citations)], [2, 1, 2])
         self.assertEqual(self.structural, 2)
 
+    def test_note_mark_inside_a_section_number(self):
+        # חוק רישוי עסקים 7ג1, תקנות הדיג 8א and תקנות סימני המסחר 22א carry such a mark.
+        self.decode_pages("@ 1. Main\n[[סעיף 7ג1]]\n[[סעיף 8א]]\n[[סעיף 22א]]\n"
+                          "@ ((7))ג1. Uniform specification <עוגן 7ג1>\n@ 8((א)). Fishing\n"
+                          "@ ((22א)). Amendment (תיקון: תשע\"ד)\n@ ((ראו הערה)). Not a number")
+        self.assertEqual([(s["label"], s["title"]) for s in self.sections],
+                         [("1", "Main"), ("7ג1", "Uniform specification <עוגן 7ג1>"),
+                          ("8א", "Fishing"), ("22א", "Amendment"), ("", "((ראו הערה)). Not a number")])
+        self.assertEqual([r[-1] for r in internal_positions(self.sections, self.citations)], [1, 2, 3])
+
     def test_explicit_missing_section_does_not_fall_back_to_body(self):
         self.decode_pages("@ 1. Main\n[[סעיף 1 לתוספת]]\n= תוספת =\n@ 2. Different")
         self.assertEqual(internal_positions(self.sections, self.citations), [("body:1", "sch1", "1", 2)])
