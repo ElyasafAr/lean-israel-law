@@ -1,0 +1,87 @@
+{
+  "source": "R3001693L173:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "מי שהסמיכו שר העבודה להיות מפקח רשאי לדרוש מכל מפעל מידע כדי לברר אם חל על המפעל צו הרחבה ואם מתקיימות הוראות הצו במפעל, וכן רשאי הוא, לאותה מטרה, ולאחר מתן הודעה מוקדמת, להיכנס לכל מפעל",
+  "effect": "Under §33C(a), a person whom the Minister of Labor has authorized as an inspector may enter a plant, for the clause's stated purpose of finding out whether an extension order applies to the plant and whether the order's provisions are being kept there, provided advance notice was given before the entry.",
+  "limits": "Inputs are external facts or reader judgments. authorizedInspector: the person was authorized by the Minister of Labor to be an inspector for this section (who holds or has delegated that office today is external). purposeIsOrderCheck: the entry is for the purpose stated at the start of subsection (a), finding out whether an extension order applies to the plant and whether its provisions are kept there. The Hebrew joins the two inquiries with ואם...ואם, and לאותה מטרה points back to them. Whether an entry aimed at only one inquiry counts is unresolved and left to the reader's judgment of this input, so no example probes it. The authorization and the purpose come from the opening of the subsection, which the quote includes. noticeCountsAsAdvance: the reader judges that the notice counts as הודעה מוקדמת. The clause sets no minimum period, form or recipient, so this stays a human judgment (for example whether a few minutes, an oral notice or a notice at the gate counts). noticeGivenAt and entryAt are positions on one shared clock (whole minutes in the examples) and test only the sequence: ולאחר means entry comes after the notice, so a notice at or after the entry never supports it. The one-minute example uses a notice the reader has already judged adequate and is not a holding that one minute is enough. A notice and an entry may be inconsistent inputs (adequate notice judged true but given after entry), which the examples use only to test the sequence guard. No maximum lead time is modeled. Lean proves only that supported entry means the notice was not simultaneous with the entry, a weakening of the sequence test that adds no legal rule. Tests only the power to enter. Not modeled: the power to demand information, to question people or to examine books (the grammar leaves open whether the advance-notice condition also governs those), and the secrecy duty in subsection (b), which covers what the inspector learned by virtue of the role under (a). Assumes an extension order was given and has not lapsed or been cancelled (§§25-29, 31-32). The word plant (mifal) is undefined in this section. Coverage by an order need not be proven before entry, since finding that out is a listed purpose. The supervision committee and registry (§§33א, 33ב) are not modeled. §33ד gives the regional labour court exclusive jurisdiction over whether an order applies to a plant and over claims by a worker, employer or inspector arising from §§33ב and 33ג, so an inspector's entry does not decide applicability, and a dispute over entry goes to that court. §33ט is a separate entry provision for union representatives with its own factors (work needs and privacy) that do not appear in §33ג(א). The clause has no textual exception to entry, so the unrelated-purpose example is an exclusion by purpose, not a statutory carve-out. A false result, including for someone who is not an authorized inspector, does not mean entry is barred. It only leaves other grounds open, and other statutes may still apply.",
+  "facts": {
+    "authorizedInspector": "Bool",
+    "purposeIsOrderCheck": "Bool",
+    "noticeCountsAsAdvance": "Bool",
+    "noticeGivenAt": "Nat",
+    "entryAt": "Nat"
+  },
+  "when": "authorizedInspector and purposeIsOrderCheck and noticeCountsAsAdvance and noticeGivenAt < entryAt",
+  "requires": "noticeGivenAt != entryAt",
+  "examples": [
+    {
+      "input": {
+        "authorizedInspector": true,
+        "purposeIsOrderCheck": true,
+        "noticeCountsAsAdvance": true,
+        "noticeGivenAt": 1000,
+        "entryAt": 2440
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedInspector": true,
+        "purposeIsOrderCheck": true,
+        "noticeCountsAsAdvance": true,
+        "noticeGivenAt": 1000,
+        "entryAt": 1001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedInspector": true,
+        "purposeIsOrderCheck": true,
+        "noticeCountsAsAdvance": true,
+        "noticeGivenAt": 1000,
+        "entryAt": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedInspector": true,
+        "purposeIsOrderCheck": true,
+        "noticeCountsAsAdvance": true,
+        "noticeGivenAt": 2000,
+        "entryAt": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedInspector": true,
+        "purposeIsOrderCheck": true,
+        "noticeCountsAsAdvance": false,
+        "noticeGivenAt": 1000,
+        "entryAt": 2440
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedInspector": false,
+        "purposeIsOrderCheck": true,
+        "noticeCountsAsAdvance": true,
+        "noticeGivenAt": 1000,
+        "entryAt": 2440
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedInspector": true,
+        "purposeIsOrderCheck": false,
+        "noticeCountsAsAdvance": true,
+        "noticeGivenAt": 1000,
+        "entryAt": 2440
+      },
+      "supports": false
+    }
+  ]
+}
