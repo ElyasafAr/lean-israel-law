@@ -1,0 +1,117 @@
+{
+  "source": "R2966242L318:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "כל ניכוי אחר, שיפורט לפי סוג הניכוי וסכומו",
+  "effect": "Where section 24 applies and a positive amount was actually deducted from an employee's wages that is not an income-tax, National Insurance, health-insurance or provident-fund deduction, the payroll ledger and the payslip must list that deduction by its type and its amount (Schedule item 6(5), through section 24(b)).",
+  "limits": "Sufficient condition only; a false result leaves other grounds open. Models just Schedule item 6(5), 'any other deduction', which section 24(b) requires in both the payroll ledger and the payslip. Not modelled: items 6(1) to 6(4) and 6(6), the other Schedule items, 24(a) and 24(c), and the consequences of omission. Judgments for the reviewer: (1) deductedAgorot is the amount, in whole agorot, of the single deduction being tested, not the payslip total; the rule is read one deduction at a time. Employer-only payments fall under item 7 and are not counted. (2) householdEmployerExempt glosses 24(d), which exempts an individual employing a worker outside his business or profession unless the Minister, with committee approval, determined otherwise for types of employers or employees, on conditions and in a manner he set (the name says household, but 24(d) is wider). It is false only if 24(d) does not apply, or an applicable order has been checked and leaves the item 6(5) duty unchanged. An unchecked or conditional order counts as true and the rule stays silent. (3) The four flags classify the deduction as 6(1) income tax, 6(2) National Insurance, 6(3) דמי ביטוח בריאות or 6(4) a payment to a קופת גמל. Whether a private health premium is 6(3) or 6(5) is left open. Section 1 defines קופת גמל in limbs: a sick, provident, pension or insurance fund or the like that the employee belongs to (no agreement needed); a fund payable by the employer, or employer and employee, under a collective agreement, extension order or agreement the fund accepted; an insurance fund payable by the employee alone under a collective agreement or extension order; and a body approved under Severance Pay Law section 14. As the first limb names a sick fund, one payment can arguably be both 6(3) and 6(4); example 9 shows that reading. A flagged deduction is treated as named, not 'other', so the rule stays silent. Whether a voluntary payment is 6(4) or 6(5) is open. (4) כל ניכוי ('every deduction') presupposes a deduction, and the Schedule heading speaks of wages that were paid, so the rule arises only for a positive amount actually deducted. Whether a zero or waived deduction must still appear is unresolved; example 2 follows this reading and a competing reading would reach the opposite result. 6(5) does not ask whether section 25 permits the deduction, so one actually taken is not excluded. Also open: one line per type or per deduction, and how the type is named. (5) Item 6 has no amendment tag of its own, but the Schedule heading (תשס\"ח) and section 24 (תשס\"ח, תשע\"ד) do. Commencement dates were not checked, and the Minister may change the Schedule under 24(e)(1). (6) requires only weakens when (section 24 applies and a positive amount), so the Lean check is structural plus the example replay. The residual 'other' classification rests on when and the examples. Correspondence with the Hebrew rests on human review.",
+  "facts": {
+    "householdEmployerExempt": "Bool",
+    "deductedAgorot": "Nat",
+    "incomeTaxDeduction": "Bool",
+    "nationalInsuranceDeduction": "Bool",
+    "healthInsuranceDeduction": "Bool",
+    "providentFundDeduction": "Bool"
+  },
+  "when": "not householdEmployerExempt and deductedAgorot > 0 and not incomeTaxDeduction and not nationalInsuranceDeduction and not healthInsuranceDeduction and not providentFundDeduction",
+  "requires": "not householdEmployerExempt and deductedAgorot > 0",
+  "examples": [
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "deductedAgorot": 25000,
+        "incomeTaxDeduction": false,
+        "nationalInsuranceDeduction": false,
+        "healthInsuranceDeduction": false,
+        "providentFundDeduction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "deductedAgorot": 0,
+        "incomeTaxDeduction": false,
+        "nationalInsuranceDeduction": false,
+        "healthInsuranceDeduction": false,
+        "providentFundDeduction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "deductedAgorot": 1,
+        "incomeTaxDeduction": false,
+        "nationalInsuranceDeduction": false,
+        "healthInsuranceDeduction": false,
+        "providentFundDeduction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "deductedAgorot": 90000,
+        "incomeTaxDeduction": true,
+        "nationalInsuranceDeduction": false,
+        "healthInsuranceDeduction": false,
+        "providentFundDeduction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "deductedAgorot": 30000,
+        "incomeTaxDeduction": false,
+        "nationalInsuranceDeduction": true,
+        "healthInsuranceDeduction": false,
+        "providentFundDeduction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "deductedAgorot": 20000,
+        "incomeTaxDeduction": false,
+        "nationalInsuranceDeduction": false,
+        "healthInsuranceDeduction": true,
+        "providentFundDeduction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "deductedAgorot": 60000,
+        "incomeTaxDeduction": false,
+        "nationalInsuranceDeduction": false,
+        "healthInsuranceDeduction": false,
+        "providentFundDeduction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": true,
+        "deductedAgorot": 25000,
+        "incomeTaxDeduction": false,
+        "nationalInsuranceDeduction": false,
+        "healthInsuranceDeduction": false,
+        "providentFundDeduction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "deductedAgorot": 18000,
+        "incomeTaxDeduction": false,
+        "nationalInsuranceDeduction": false,
+        "healthInsuranceDeduction": true,
+        "providentFundDeduction": true
+      },
+      "supports": false
+    }
+  ]
+}
