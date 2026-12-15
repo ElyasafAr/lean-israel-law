@@ -1,0 +1,279 @@
+{
+  "source": "R2973093L51:63371cac729f89462ccc4c5160b18991c5cd8593123a94f0f8a7c01f7e7bed45",
+  "quote": "פגע מעסיק בענייני עבודה של עובד או פיטר אותו, בניגוד להוראות [[סעיף 2(א)]], או פגע ממונה מטעם המעסיק בענייני עבודה של עובד או גרם לפגיעה בענייני עבודתו או לפיטוריו, בניגוד להוראות [[סעיף 2(ב)]], דינו - מאסר שלוש שנים או קנס כאמור [[בסעיף 61(א)(3) לחוק העונשין, התשל\"ז-1977]].",
+  "effect": "For a retaliatory harm to an employee's work matters, or a dismissal, by the employer (§2(a)) or by a manager appointed by the employer (§2(b), including causing such harm or a dismissal), §5א(א) provides three years' imprisonment or a fine. Reading the three years as a maximum, as penalty clauses are conventionally read, and taking the cautious view that the §4 conditions also apply, a prison term of up to three whole years is within this section and a longer term is not supported by it.",
+  "limits": "Models only §5א(א): the offence elements by cross-reference to §2, and the three-year prison term. imprisonmentYears is the whole-year term under test (round part-years up; 0 means a fine only). It is a proposed sentence, not an observed fact of the case. A false result, for example at 4 years, does not mean the act is not an offence; it means this section alone does not support that term. A false result always leaves other grounds open. Penalty reading: the text says 'מאסר שלוש שנים או קנס' and does not say 'up to'. Reading three years as the maximum is an external judgment about how Israeli penalty clauses are read and was not verified. Whether 'או' is exclusive, or the fine may accompany the term, is unresolved and no example tests it. The fine amount (Penal Law §61(a)(3)) is outside this source and was not checked. The other facts are external judgments supplied by the reader. The harmed person must be the actor's employee; §1 does not define 'עובד', so applicants, former employees and contractors are not addressed. actorIsEmployer: §8 treats the State as an employer. actorIsManager: appointed by the employer over the work matters of this employee or of all employees (§1); a manager whose remit covers only a different employee is not a manager for this purpose. actorHarmedWorkMatters: the actor harmed work matters as §1 defines them (terms of work, promotion, training, dismissal or severance pay, retirement benefits). Because §1(4) lists dismissal as a work matter, a manager's own dismissal of the employee is entered here; employerDismissed is for the employer's dismissal, which may also be entered here, and either suffices. causedHarmOrDismissalByAnother: the manager caused harm or a dismissal carried out by someone else. The text gives 'גרם' only to the manager, so for an employer actor this fact is deliberately not a trigger; an employer that only caused harm through others is left false, and whether the employer is also liable for a manager's act is unresolved and not modeled. harmedEmployeeComplainedOrAssisted: the employee who was harmed or dismissed is the one who filed a complaint against the employer or against an employee of the same employer (§2(a) says 'another employee' and §2(b) says 'an employee'; not distinguished here), or who assisted another employee in connection with filing such a complaint. A complaint against an outsider is outside the text. If a colleague complained but a different employee was harmed, this fact is false. causedByComplaint (בשל כך): the act was done because of a complaint or assistance of that kind, by whoever made it; it is meaningful only when such a complaint exists, so set it false when there is none. Mixed motives, acts in anticipation of a complaint and acts on a mistaken belief that the employee complained are unresolved and not modeled. Section 4 is split into its three prongs. goodFaith (§4(1)): the employee filed the complaint, or assisted in filing it, in good faith. breachComplaint (§4(2)): the complaint was about breach of an enactment (חיקוק) at the workplace, or in connection with the employee's work or the employer's business or activity; in a public body (§1 and the Schedule) also about harm to integrity or proper administration. competentAuthority (§4(3)): the complaint was made to an authority competent to receive it, or competent to examine or investigate its subject. §4 limits 'הגנות ותרופות' (protections and remedies). A competing reading is that it limits only civil protection and not the criminal offence, so a false §4 prong would not show the act was lawful; this draft takes the cautious reading. The §3(ב) threshold (public body, or a private employer with more than 25 employees) is worded for §3(א) only, so no employee count is imported into §5א and a true result holds for employers of any size; whether that is intended is unresolved. Not modeled: who can actually receive the prison term (a company cannot be imprisoned; whether a natural-person employer or an officer of a corporate employer answers is not addressed); §5א(ב), which lets the court consider exemplary damages and ombudsman compensation when fixing a fine; mental element, burden and standard of proof, which come from general criminal law; which court tries the offence; the §3א burden shift; §3 civil remedies and §3(ג) false complaints; §7 other law. Limitation: §5 bars a 'תובענה' in the regional labor court three years after the cause of action arose. Whether it reaches a §5א prosecution, given that §5א(ב) refers to 'בית הדין', is unresolved and not modeled, and general criminal limitation rules were not checked. Amendments and current applicability were not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "actorIsEmployer": "Bool",
+    "actorIsManager": "Bool",
+    "actorHarmedWorkMatters": "Bool",
+    "employerDismissed": "Bool",
+    "causedHarmOrDismissalByAnother": "Bool",
+    "harmedEmployeeComplainedOrAssisted": "Bool",
+    "causedByComplaint": "Bool",
+    "goodFaith": "Bool",
+    "breachComplaint": "Bool",
+    "competentAuthority": "Bool",
+    "imprisonmentYears": "Nat"
+  },
+  "when": "((actorIsEmployer and (actorHarmedWorkMatters or employerDismissed)) or (actorIsManager and (actorHarmedWorkMatters or causedHarmOrDismissalByAnother))) and harmedEmployeeComplainedOrAssisted and causedByComplaint and goodFaith and breachComplaint and competentAuthority and imprisonmentYears <= 3",
+  "requires": "imprisonmentYears <= 3 and (actorIsEmployer or actorIsManager) and (actorHarmedWorkMatters or employerDismissed or causedHarmOrDismissalByAnother)",
+  "examples": [
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": true,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": true,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": true,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": true,
+        "employerDismissed": false,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsEmployer": false,
+        "actorIsManager": true,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": false,
+        "causedHarmOrDismissalByAnother": true,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsEmployer": false,
+        "actorIsManager": true,
+        "actorHarmedWorkMatters": true,
+        "employerDismissed": false,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": true,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": false,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": true,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": false,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": true,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": false,
+        "causedByComplaint": false,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": true,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": false,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": true,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": false,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": true,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": false,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": false,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": true,
+        "employerDismissed": false,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": false,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": false,
+        "actorIsManager": true,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": false,
+        "causedHarmOrDismissalByAnother": false,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsEmployer": true,
+        "actorIsManager": false,
+        "actorHarmedWorkMatters": false,
+        "employerDismissed": false,
+        "causedHarmOrDismissalByAnother": true,
+        "harmedEmployeeComplainedOrAssisted": true,
+        "causedByComplaint": true,
+        "goodFaith": true,
+        "breachComplaint": true,
+        "competentAuthority": true,
+        "imprisonmentYears": 3
+      },
+      "supports": false
+    }
+  ]
+}
