@@ -299,6 +299,18 @@ for (const language of ["he", "en"]) {
       await page.goto(base + "findings.html?type=" + type);
       await page.waitForSelector(".result-line");
       assert.equal(await page.inputValue("#type"), type);
+      const labels = await page.evaluate(key => window.FINDING_CATEGORIES[key], type);
+      const i = language === "he" ? 0 : 1;
+      assert.equal(await page.textContent("#heading"), labels.label[i]);
+      assert.equal(await page.textContent("#about"), labels.reason[i]);
+      assert.ok((await page.textContent("#kind")).startsWith(labels.method[i]));
+      assert.equal(await page.locator("#kind.proved").count(),
+        Number(["internal","external"].includes(type) && results.verified));
+      assert.ok((await page.textContent(".result-line")).includes(labels.unit[i]));
+      assert.ok(await page.isVisible("#raw-report"));
+      assert.equal(await page.getAttribute("#raw-report", "href"),
+        "https://github.com/matanpaul/lean-israel-law/blob/main/results/" + labels.csv);
+      assert.ok(fs.existsSync(path.join(site, "../results", labels.csv)));
       assert.equal(await page.locator("tbody tr").count(), Math.min(25, report.total));
       if (report.total) {
         const link = page.locator(".evidence-link").first();
@@ -307,17 +319,48 @@ for (const language of ["he", "en"]) {
         assert.ok(draft.searchParams.get("title").startsWith("[finding-" + type + "]"));
         assert.ok(draft.searchParams.get("body").includes(results.counts.latest_revision));
         assert.ok(draft.searchParams.get("body").includes(String(report.rows[0][0])));
-        assert.match(await page.getAttribute("#raw-report", "href"), /[.]csv$/);
+      }
+      if (type === "internal") {
+        assert.match(await page.getAttribute("#scope a", "href"), /internal-unchecked[.]csv$/);
+      }
+      if (type === "coverage") {
+        assert.equal(await page.textContent("#heading"), language === "en"
+          ? "Active law without a matching registry ID in this collection"
+          : "חוק בתוקף ללא התאמה לפי מזהה הכנסת");
+        await checkLayout(page);
+      }
+      if (type === "notinforce") {
+        const e = results.counts.executable;
+        const scope = await page.textContent("#scope");
+        for (const n of [e.refs_to_laws_not_in_force, ...Object.values(e.refs_to_laws_not_in_force_by_source)])
+          assert.ok(scope.includes(n.toLocaleString("en-US")));
       }
       if (type === "ambiguous") {
         await checkLayout(page);
-        assert.equal(await page.textContent("#kind"), language === "en" ? "Human review" : "לבדיקה ידנית");
+        assert.ok((await page.textContent("#scope")).includes(
+          results.counts.reference_classes.ambiguous.toLocaleString("en-US")));
         const target = await page.locator("td.cited_section small").first().textContent();
         assert.equal(target, language === "en" ? "Body or this schedule" : "גוף החוק או התוספת");
         assert.ok((await page.locator("td.site").first().textContent()).includes(
           report.rows[0][report.head.indexOf("site_heading")]));
       }
+      if (process.env.FINDING_PREVIEWS && ["ambiguous", "coverage"].includes(type)) {
+        for (const width of [390,1360]) {
+          await page.setViewportSize({width, height:width === 390 ? 1180 : 960});
+          await page.evaluate(() => document.fonts.ready);
+          await page.screenshot({path:path.join(process.env.FINDING_PREVIEWS, language+"-"+type+"-"+width+".png")});
+        }
+      }
     }
+    await page.goto(base + "findings.html?type=external&page=2");
+    await page.waitForSelector("tbody tr");
+    assert.ok((await page.textContent(".result-line")).includes("26–50"));
+    assert.ok((await page.textContent("#scope")).includes(results.counts.kernel_proved.external_faults.toLocaleString("en-US")));
+    await page.focus("#raw-report");
+    await page.keyboard.press("Tab");
+    assert.ok(await page.locator(".help-instructions summary").evaluate(node => node === document.activeElement));
+    await page.keyboard.press("Enter");
+    assert.ok(await page.locator(".help-instructions").evaluate(node => node.open));
   });
 }
 

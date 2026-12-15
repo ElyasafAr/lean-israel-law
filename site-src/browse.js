@@ -491,43 +491,39 @@
     return links;
   }
 
-  const reports = {
-    internal: {
-      title: ["סעיף חסר", "Missing section"],
-      description: ["בבדיקת Lean נדרשת התאמה למספר הסעיף ולמיקומו בגוף החוק או בתוספת מסוימת. ההפניות הבאות נכשלו בבדיקה.", "Lean checks the section number and its location in the main text or a specific schedule. Each citation below failed that check."],
-      proved: true
-    },
-    external: {
-      title: ["שם שלא זוהה", "Unresolved title"],
-      description: ["הפניות שלא נמצאה להן התאמה במיקום שנבחר במפתח הכותרות, לפי השם שצוטט והסיבה המשוערת.", "These references failed a lookup in the title index. We group them by cited name and likely cause."],
-      proved: true
-    },
-    ambiguous: {
-      title: ["יעד לא חד־משמעי", "Ambiguous section"],
-      description: ["אותו מספר סעיף מופיע גם בגוף החוק וגם בתוספת או בנספח שמהם יצאה ההפניה. בלי יעד מפורש, ההפניה מועברת לבדיקה ידנית ואינה נספרת בבדיקות Lean.", "The same number appears in the main text and the citing schedule or annex. These citations need a human decision and are excluded from Lean’s lookup totals."],
-      review: true
-    },
-    cross: {
-      title: ["סעיף חסר בחוק אחר", "Missing in another law"],
-      description: ["דבר החקיקה המצוטט נמצא במאגר, אך הסעיף שההפניה מצביעה עליו חסר בו.", "The cited instrument appears in the collection, but we could not find the cited section in it."]
-    },
-    subdivision: {
-      title: ["סעיף קטן חסר", "Missing subdivision"],
-      description: ["הסעיף קיים, אך הסעיף הקטן או הפסקה שצוטטו אינם מופיעים בו.", "The section exists, but the cited subsection or paragraph is missing from it."]
-    },
-    duplicates: {
-      title: ["מספר סעיף כפול", "Duplicate section"],
-      description: ["מספר סעיף שמופיע יותר מפעם אחת תחת אותה כותרת. לפעמים מדובר בנוסח עתידי של הסעיף.", "One section number appears several times under the same heading. This can happen when the text includes a future version."]
-    },
-    notinforce: {
-      title: ["חוק שאינו בתוקף", "No longer in force"],
-      description: ["הפניות לפי צמדי חוקים. מאגר הכנסת מסמן את החוק המצוטט כבטל, פקע או נושן. הוראות מעבר עשויות להפנות אליו במכוון.", "Citations grouped by source and target. The registry marks the cited law as repealed, expired or obsolete. Transitional provisions may cite it deliberately."]
-    },
-    coverage: {
-      title: ["חוק ללא נוסח", "Missing text"],
-      description: ["חוקים שמאגר הכנסת מסמן כתקפים ואין להם נוסח במאגר זה.", "The Knesset registry marks these laws as in force. This collection lacks their text."]
+  const reports = window.FINDING_CATEGORIES;
+  const resultsBase = "https://github.com/matanpaul/lean-israel-law/blob/main/results/";
+
+  // The table counts groups for some reports. Preserve the separate lookup totals.
+  function reportScope(type) {
+    const {kernel_proved: k, executable: e, reference_classes: c} = data.counts;
+    const bySource = e.refs_to_laws_not_in_force_by_source;
+    switch (type) {
+      case "internal": {
+        const count = fmt(k.internal_refs_in_instruments_without_numbered_sections);
+        return link(resultsBase + "internal-unchecked.csv",
+          tr(count + " הפניות נוספות בטקסטים ללא סעיפים ממוספרים (CSV)",
+             count + " other references in texts without numbered sections (CSV)"), "link");
+      }
+      case "external":
+        return tr(fmt(k.external_faults) + " הפניות מקובצות לפי השם שצוטט וסיבת אי־ההתאמה המשוערת.",
+                  fmt(k.external_faults) + " citations grouped by cited name and possible reason.");
+      case "ambiguous":
+        return tr(fmt(c.ambiguous) + " קישורים סווגו כך. פירוק טווחים יכול ליצור כמה שורות מקישור אחד.",
+                  fmt(c.ambiguous) + " links received this classification. A range can generate several rows.");
+      case "duplicates":
+        return tr(`קובץ ה־CSV כולל גם ${fmt(e.duplicate_sections_numbering_restarts)} קבוצות תחת כותרות שונות ו־${fmt(e.duplicate_sections_schedules)} קבוצות בתוספות ובנספחים.`,
+                  `The CSV also includes ${fmt(e.duplicate_sections_numbering_restarts)} groups under different headings and ${fmt(e.duplicate_sections_schedules)} in schedules and annexes.`);
+      case "notinforce":
+        return tr(`מתוך ${fmt(e.refs_to_laws_not_in_force)} הפניות, ב־${fmt(bySource.in_force)} דבר החקיקה המפנה סומן כתקף וב־${fmt(bySource.unknown)} מעמדו לא ידוע. מועד עדכון המרשם אינו ידוע.`,
+                  `Of ${fmt(e.refs_to_laws_not_in_force)} citations, ${fmt(bySource.in_force)} come from instruments marked active and ${fmt(bySource.unknown)} from instruments with unknown status. The registry date is unknown.`);
+      case "coverage":
+        return tr("מועד עדכון המרשם אינו ידוע.", "The registry date is unknown.");
+      default:
+        return "";
     }
-  };
+  }
+
   const fields = {
     instrument: ["דבר חקיקה", "Instrument"], site: ["מיקום", "Location"],
     cited_section: ["סעיף מצוטט", "Cited section"], reference_text: ["לשון ההפניה", "Citation"],
@@ -543,9 +539,9 @@
   const categories = {
     "same name as a corpus instrument, different year": ["שם זהה, שנה שונה", "Same title, different year"],
     "short name, not resolved": ["שם מקוצר שלא פוענח", "Unresolved short title"],
-    "full citation, instrument not in the corpus": ["ציטוט מלא, ללא נוסח במאגר", "Full title absent from collection"],
+    "full citation, instrument not in the corpus": ["ציטוט מלא ללא התאמה", "Unresolved full citation"],
     "name fits more than one corpus instrument": ["יותר מהתאמה אחת", "Multiple matches"],
-    "in the Knesset registry, no text in the corpus": ["במאגר הכנסת בלבד", "Only in the Knesset registry"],
+    "in the Knesset registry, no text in the corpus": ["התאמת שם במאגר הכנסת", "Registry name match"],
     "same heading": ["תחת אותה כותרת", "Same heading"],
     "body": ["גוף החוק", "Body"],
     "תקף": ["תקף", "In force"], "בטל": ["בטל", "Repealed"],
@@ -573,18 +569,12 @@
     return value || "—";
   }
 
-  const reportFiles = {
-    internal: "internal-faults", external: "external-faults", ambiguous: "ambiguous-sections",
-    cross: "cross-faults", subdivision: "subdivision-faults", duplicates: "duplicates",
-    notinforce: "not-in-force-refs", coverage: "registry-in-force-without-text"
-  };
-
   function evidenceLink(type, row) {
     const report = data[type];
     const issue = new URL("https://github.com/matanpaul/lean-israel-law/issues/new");
     issue.searchParams.set("title", "[finding-" + type + "] " + String(row[0]).slice(0, 100));
     const body = [
-      tr(...reports[type].title) + " · " + data.counts.latest_revision,
+      tr(...reports[type].label) + " · " + data.counts.latest_revision,
       location.href,
       $("#raw-report").href,
       report.head.map((key, i) => key + ": " + row[i]).join("\n"),
@@ -603,11 +593,13 @@
   function renderReports() {
     const group = $("#categories");
     const select = $("#type");
-    const type = select.value || (Object.hasOwn(reports, params.get("type")) ? params.get("type") : "internal");
+    const requested = params.get("type");
+    const type = select.value || (Object.hasOwn(reports, requested) && data[requested]?.rows ? requested : "internal");
     group.replaceChildren();
     select.replaceChildren();
     for (const [key, report] of Object.entries(reports)) {
-      const name = tr(...report.title);
+      if (!data[key]?.rows) continue; // CSV-only reports have no interactive table.
+      const name = tr(...report.label);
       const number = fmt(data[key].rows.length);
       const option = new Option(name + " (" + number + ")", key);
       select.add(option);
@@ -617,15 +609,18 @@
       group.append(item);
     }
     select.value = type;
-    $("#raw-report").href = "https://github.com/matanpaul/lean-israel-law/blob/main/results/" + reportFiles[type] + ".csv";
     const report = reports[type];
-    $("#heading").textContent = tr(...report.title);
-    $("#about").textContent = tr(...report.description);
+    $("#raw-report").href = resultsBase + report.csv;
+    $("#heading").textContent = tr(...report.label);
+    $("#about").textContent = tr(...report.reason);
+    $("#scope").replaceChildren(reportScope(type));
     const kind = $("#kind");
-    kind.className = report.proved && data.verified ? "proved" : "";
-    kind.textContent = report.proved
-      ? (data.verified ? tr("הוכחת Lean", "Lean proof") : tr("הוכחה לא מאומתת", "Proof unconfirmed"))
-      : report.review ? tr("לבדיקה ידנית", "Human review") : tr("בדיקת תוכנה", "Software check");
+    const lean = type === "internal" || type === "external";
+    kind.className = lean && data.verified ? "proved" : "";
+    kind.textContent = tr(...report.method);
+    if (lean) kind.append(data.verified
+      ? tr(" · תיעוד ריצה קודמת", " · recorded run")
+      : tr(" · הריצה לא אומתה", " · run unconfirmed"));
     const head = data[type].head;
     const details = {site: "source_line", reference_text: "attribution", cited_section: "target_context"};
     const hidden = new Set([...Object.values(details), "site_heading", "target_heading"]);
@@ -671,8 +666,8 @@
     columns = [
       { title: tr("דבר חקיקה", "Instrument"), cls: "instrument", value: r => r[1] || r[0] },
       { title: tr("סעיפים", "Sections"), cls: "num", value: r => fmt(r[3]) },
-      { title: tr("הפניות שנבדקו", "Refs checked"), cls: "num", value: r => fmt(r[4]) },
-      { title: tr("סעיפים חסרים", "Missing sections"), cls: "num flag", value: r => r[5] || "—" },
+      { title: tr("בדיקות Lean", "Lean lookups"), cls: "num", value: r => fmt(r[4]) },
+      { title: tr("הפניות פנימיות ללא התאמה", "Unmatched internal refs"), cls: "num flag", value: r => r[5] || "—" },
       { title: tr("שמות שלא זוהו", "Unresolved titles"), cls: "num flag", value: r => r[6] || "—" },
       { title: tr("אפשרויות", "Actions"), cls: "source" }
     ];
@@ -791,7 +786,8 @@
     count.setAttribute("role", "status");
     if (visible.length) {
       count.append(el("bdi", fmt(start + 1) + "–" + fmt(start + visible.length)),
-        tr(" מתוך ", " of "), fmt(filtered.length), tr(" תוצאות", " results"));
+        tr(" מתוך ", " of "), fmt(filtered.length), " ",
+        laws ? tr("תוצאות", "results") : tr(...reports[$("#type").value].unit));
     }
     line.append(count);
     if (q.value || $("#filter")?.value) {

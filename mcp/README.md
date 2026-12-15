@@ -21,7 +21,11 @@ query or filters to retrieve the next page. `null` marks the end. A
 `get_findings` kind is the CSV filename stem in [results/](../results/).
 The duplicate report covers all recorded categories. Each row in
 `not-in-force-refs` represents a pair of instruments and carries a
-`references` count.
+`references` count. Each finding includes an `interpretation` with Hebrew
+and English labels, method, limitations and CSV units in that order within
+each language pair. Title rows count individual citations. The legacy
+coverage filename denotes an unmatched registry ID. Page availability and
+the registry date remain unknown.
 
 The snapshot contains section structure and selected citation fragments from
 the reports. Wikisource links open the live pages for the text and revision

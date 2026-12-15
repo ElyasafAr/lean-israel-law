@@ -11,7 +11,8 @@ includes dependencies covered by its
 ## Legislative data
 
 The editors of the [open law book on Hebrew Wikisource](https://he.wikisource.org/wiki/ספר_החוקים_הפתוח)
-maintain the source markup. Lean Israel Law extracts section structure,
+maintain the source markup. We thank [OpenLawIL](https://olaw.org.il/) for
+feedback on interpreting links and parallel texts. Lean Israel Law extracts section structure,
 indexes titles, decodes links and tabulates potential citation problems.
 We share the resulting corpus in [the title index](IlLaw/Index.lean),
 [generated Lean files](Gen/), [reports](results/) and

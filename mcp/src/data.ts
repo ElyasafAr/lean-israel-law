@@ -21,6 +21,9 @@ export type Snapshot = {
   };
   upstream_reports_proofs_verified: boolean;
   finding_counts: Record<Kind, number>;
+  finding_categories: Record<Kind, {
+    label: [string, string]; method: [string, string]; reason: [string, string]; unit: [string, string];
+  }>;
   finding_page_size: number;
 };
 

@@ -198,18 +198,20 @@ rates, the interpretation and the facts of each case.
 
 The latest Wikisource revision in this snapshot is **2026-12-01**.
 The collection contains **6,239 instruments** and **130,628 numbered
-sections**. It includes text for 1,074 of the
-1,086 laws the registry marked in force.
+section occurrences**. Extracted identifiers match 1,074 of the
+1,086 active registry IDs. A missing ID match leaves page and text
+availability open. The registry retrieval date is unknown. The latest page
+revision does not establish when a provision took effect.
 
 | What was checked | What was flagged | Method |
 | --- | --- | --- |
 | 88,795 internal section lookups | [87 unmatched sections](results/internal-faults.csv) and [12 in texts without numbered sections](results/internal-unchecked.csv) | Lean |
 | 96,457 title lookups | [4,610 unresolved citations](results/external-faults.csv) | Lean |
-| 57,708 section references to other instruments | [121 missing sections](results/cross-faults.csv) | Python |
-| 47,740 subdivision references | [203 missing labels](results/subdivision-faults.csv) | Python |
+| 57,708 section references to other instruments | [121 unmatched section references](results/cross-faults.csv) | Python |
+| 47,740 subdivision references | [203 unmatched labels](results/subdivision-faults.csv) | Python |
 | Repeated section numbers | [138 under the same body heading](results/duplicates.csv) | Python |
 | Citations to laws the registry marked repealed, expired or obsolete | [1,061 citations across 505 pairs](results/not-in-force-refs.csv) | Python |
-| Registry coverage | [12 laws marked in force without text here](results/registry-in-force-without-text.csv) | Python |
+| Registry coverage | [12 active laws with no matching ID here](results/registry-in-force-without-text.csv) | Python |
 
 [Lean](IlLaw/Basic.lean) checks each proposed position against the title
 index or the instrument’s sections. An internal citation must match both
@@ -219,10 +221,38 @@ satisfy a citation to section 7 of the first schedule. The
 lookups across 185,252 checks.
 The recorded run matches the reference proof inputs in this checkout. [Build log](results/build-log.txt) · [Full counts](results/counts.json)
 
+### What each CSV row represents
+
+| Report | Export units | Method |
+| --- | --- | --- |
+| [Unmatched internal reference](results/internal-faults.csv) | references | Lean position check |
+| [Unresolved title in this collection](results/external-faults.csv) | citations | Lean title check |
+| [Multiple possible targets](results/ambiguous-sections.csv) | review rows | Python decoder |
+| [Unmatched cross-law reference](results/cross-faults.csv) | references | Python section lookup |
+| [Unmatched subdivision](results/subdivision-faults.csv) | references | Python label lookup |
+| [Repeated section number](results/duplicates.csv) | groups | Python grouping |
+| [Target marked inactive in the registry](results/not-in-force-refs.csv) | instrument pairs | Registry lookup |
+| [Active law without a matching registry ID in this collection](results/registry-in-force-without-text.csv) | registry laws | Registry ID match |
+| [Reference in text without numbered sections](results/internal-unchecked.csv) | references | Lean record |
+
+The site groups unresolved titles by cited name and possible reason.
+A registry name match in this report counts a citation, while registry
+coverage counts distinct IDs. The repeat export also includes
+336 groups under different body headings and
+496 in schedules and annexes. Parallel versions can share a
+number. The subdivision check tests only the first label at any depth
+and pools occurrences within the selected context.
+
+Run `python3 tools/finding_audit.py --check` to compare the exports, site,
+search index and past proof record with the [audit baseline](tools/fixtures/finding-baseline.json).
+The [report labels](tools/finding_categories.json) are shared with the site and MCP.
+Legacy CSV names and classification strings remain stable for existing clients.
+
 **Which section did the author mean?** The [decoder](tools/refs.py) sets
 aside [811 ambiguous references](https://matanpaul.github.io/lean-israel-law/findings.html?type=ambiguous)
 where the main text and the citing schedule or annex both contain the
-number. These are excluded from the Lean totals. The
+number. These rows are excluded from section checks. The decoder classified
+809 links as ambiguous before range expansion. The
 [review file](results/ambiguous-sections.csv) gives the heading, source
 line and citation for each one.
 
