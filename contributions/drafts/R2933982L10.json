@@ -1,0 +1,247 @@
+{
+  "source": "R2933982L10:e81d1f15f0ad49d22acd37259e6b7c2a0fbb51fc8ef6a22b58019f728a5c7d60",
+  "quote": "עובד שעבד שנה לפחות אצל אותו מעסיק או באותו מקום עבודה, זכאי לזקוף עד 60 ימים בשנה של היעדרות, בשל מחלה ממארת של בן זוגו, על חשבון תקופת המחלה הצבורה שלו או על חשבון ימי החופשה המגיעים לו, לפי בחירת העובד.\n: (ב) בחישוב מספר ימי ההיעדרות לפי סעיף זה, יבואו בחשבון ימי ההיעדרות שזקף העובד לפי [[סעיף 1]]",
+  "effect": "An employee with at least a year at the same employer or at the same workplace may charge the requested days of absence due to a spouse's malignant illness under s.1a, because those days, the days already charged under s.1 and the days already charged earlier under s.1a all stay within the 60-day yearly ceiling (subsection (b) counts the s.1 days inside the 60). This tests the seniority prerequisite, the illness link and the combined ceiling only. It does not test accrued balances or which account (sick leave or vacation) is charged.",
+  "limits": "Sufficient condition for the 60-day yearly ceiling of s.1a(a) read with s.1a(b); it does not establish the full entitlement. The quote runs from the start of (א) through (ב). Subsection (ב), which says days charged under s.1 'יבואו בחשבון', is read as counting them inside the 60 (a combined total of at most 60), not as 60 on top of the 6 days of s.1. The competing additive reading (up to 66 days) is not modelled; examples 5 and 6 assume the counting reading and would come out differently under the additive one. (ב) does not say that the s.1 days must concern the same spouse or illness; the model counts all s.1 days charged that year. Whether the illness is malignant (מחלה ממארת), who is a spouse (בן זוג) and whether the employee is covered are external judgments taken as given in spouseMalignantIllness. absenceDueToIllness is a separate judgment that the claimed days are absent because of that illness. The s.3 total-dependence test is stated for s.1 only and is not applied here. All day counts are assumed to refer to the same year: daysChargedUnderSection1 is days charged under s.1 that year, daysChargedEarlierUnder1a is days already charged under s.1a that year, and daysToCharge is only the new request, not the yearly total. The text does not say whether the year (בשנה) is calendar or work-based, or on what date the year of work is measured (start of the absence, date of the claim, or each day). The model uses whole months, ignores partial months and does not say whether the year of work must be continuous. The two seniority counts are independent: the 'or' (או) lets a year at the same workplace count even if the employer changed, and the model accepts whichever count reaches 12. Whether 'days' means working days or calendar days is not resolved. The 6-day cap of s.1 is not enforced, so a larger daysChargedUnderSection1 is just counted as given. A request for zero days is treated as no claim (a modelling choice, not text). A false result for an over-cap request does not mean no entitlement: the days that remain (60 minus the days already counted) may still be supported. The necessary condition says only that the s.1 and earlier s.1a days together are below 60, since nothing remains once 60 are used. Not modelled: accrued sick-leave and vacation balances, how the employee exercises the choice between them, the s.2 regulations on proof of the illness and notice to the employer, and the effective dates of the תשס\"ט and תשע\"ד amendments or whether this text is in force today. Under s.4 the law adds to rights under other law or agreement. A false result only means this rule alone does not establish the entitlement; s.1, s.4 and other grounds stay open.",
+  "facts": {
+    "spouseMalignantIllness": "Bool",
+    "absenceDueToIllness": "Bool",
+    "monthsSameEmployer": "Nat",
+    "monthsSameWorkplace": "Nat",
+    "daysChargedUnderSection1": "Nat",
+    "daysChargedEarlierUnder1a": "Nat",
+    "daysToCharge": "Nat"
+  },
+  "when": "spouseMalignantIllness and absenceDueToIllness and (monthsSameEmployer >= 12 or monthsSameWorkplace >= 12) and daysToCharge > 0 and daysToCharge + daysChargedUnderSection1 + daysChargedEarlierUnder1a <= 60",
+  "requires": "daysChargedUnderSection1 + daysChargedEarlierUnder1a < 60",
+  "examples": [
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 6,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 54
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 6,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 55
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 6,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 30,
+        "daysToCharge": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 30,
+        "daysToCharge": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 6,
+        "daysChargedEarlierUnder1a": 30,
+        "daysToCharge": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 6,
+        "daysChargedEarlierUnder1a": 30,
+        "daysToCharge": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 12,
+        "monthsSameWorkplace": 0,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 0,
+        "monthsSameWorkplace": 12,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 11,
+        "monthsSameWorkplace": 11,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 5,
+        "monthsSameWorkplace": 14,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 14,
+        "monthsSameWorkplace": 3,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 11,
+        "monthsSameWorkplace": 12,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": false,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": false,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseMalignantIllness": true,
+        "absenceDueToIllness": true,
+        "monthsSameEmployer": 24,
+        "monthsSameWorkplace": 24,
+        "daysChargedUnderSection1": 0,
+        "daysChargedEarlierUnder1a": 0,
+        "daysToCharge": 0
+      },
+      "supports": false
+    }
+  ]
+}
