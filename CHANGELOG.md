@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a page and an MCP tool that compare definitions of a Hebrew term across laws and regulations. They show references, matching text, different text and explicit contradictions, with the type, rank and date of each instrument.
+- נוספו עמוד וכלי MCP להשוואת הגדרות של מונח בחוקים ובתקנות. הם מציגים הפניות, נוסח זהה, נוסח שונה וסתירות מפורשות, לצד הסוג, הדרג והתאריך של כל דבר חקיקה.
+
 - Added offline verification for recovered Wikisource and Knesset inputs. The occurrence audit now skips the empty source page and rejects missing published titles.
 - נוספה בדיקה מקומית של קובצי ויקיטקסט והכנסת ששוחזרו. בדיקת המופעים מדלגת על דף המקור הריק ומוודאת שלא חסרות כותרות מהמהדורה שפורסמה.
 

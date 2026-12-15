@@ -14,6 +14,7 @@ from proof_inputs import record_matches, shards
 from refs import check_alignment
 from validation import progress
 from model_index import models, search_models
+import definitions
 import search_index
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,11 +184,18 @@ def write_site(out, counts, special, verified, laws):
             raise ValueError("AI-only evidence cannot resolve a human review question")
     review_data = json.dumps(reviews, ensure_ascii=False).replace("<", "\\u003c")
     assets.update(review_data.encode("utf-8"))
+    defined = read_json(SITE / "data/definitions/manifest.json")
     special.update({
         "brief_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
             ("brief.css", "bills.js", "claims.js", "pension-links.js", "pension-model.js"))).hexdigest()[:10],
         "impact_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
             ("impact.js", "impact.css", "pension-model.js", "pension-links.js"))).hexdigest()[:10],
+        "definitions_version": hashlib.sha256(b"".join(
+            [(SRC / name).read_bytes() for name in ("definitions.js", "definitions-core.js", "definitions.css")] +
+            [(SITE / "data/definitions/manifest.json").read_bytes()])).hexdigest()[:10],
+        "definition_count": f'{defined["definitions"]:,}',
+        "definition_laws": f'{defined["instruments_with_definitions"]:,}',
+        "definition_missed": f'{defined["skipped"].get("marked line without a recognized pattern", 0):,}',
         "title_groups": f'{data["external"]["total"]:,}',
         "review_data": review_data,
         "validation": progress(laws),
@@ -212,12 +220,14 @@ def write_site(out, counts, special, verified, laws):
     for path in out.glob("*.html"):
         page = path.stem
         content = path.read_text(encoding="utf-8")
-        special["title"] = {"index": "", "claims": "Claim verification · ", "bills": "Legislative impact · ", "impact": "Pension simulator · ", "findings": "Findings · ", "laws": "Legislation · ",
+        special["title"] = {"index": "", "claims": "Claim verification · ", "bills": "Legislative impact · ", "impact": "Pension simulator · ", "findings": "Findings · ", "laws": "Legislation · ", "definitions": "Definitions · ",
                             "review": "Review · ", "rules": "Calculators · "}[page] + "Lean Israel Law"
         special["page_css"] = (f'<link rel="stylesheet" href="{page}.css?v={special["assets"]}">'
                                if page in ("rules", "review") else "")
         if page in ("bills", "claims"):
             special["page_css"] = f'<link rel="stylesheet" href="brief.css?v={special["brief_version"]}">'
+        if page == "definitions":
+            special["page_css"] = f'<link rel="stylesheet" href="definitions.css?v={special["definitions_version"]}">'
         if page == "impact":
             special["page_css"] = f'<link rel="stylesheet" href="impact.css?v={special["impact_version"]}">'
         html = layout.replace("{{content}}", content).replace("{{page}}", page)
@@ -260,6 +270,9 @@ def main():
             else:
                 search_index.build(laws, index)
             search_index.validate(laws, index)
+            # tools/definitions.py writes these from the raw pages. Never reuse them for another catalog.
+            shutil.copytree(SITE / "data/definitions", out / "data/definitions")
+            definitions.validate(laws, read_json(index / "manifest.json")["revisions"], out / "data/definitions")
             from finding_evidence import write_pages
             write_pages(ROOT, out / "data")
             previous = Path(tmp) / "previous"
