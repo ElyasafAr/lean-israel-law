@@ -1,0 +1,95 @@
+{
+  "source": "R2966242L61:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "שכר עבודה המשתלם בעד ביצוע עבודה מסויימת, שביצועה נמשך יותר מארבעה-עשר יום, ישולם ביום גמר ביצוע העבודה אם שולמו תוך ביצוע העבודה מקדמות בהתאם לקבוע בהסכם קיבוצי או בחוזה עבודה.",
+  "effect": "The wage for one particular job whose performance lasted more than 14 days is payable on the day the performance of the job is completed, when advances in line with a collective agreement or employment contract (counted here as at least two) were paid during the work.",
+  "limits": "Timing rule only: it fixes the payment date, not whether the wage is owed, was paid or is late. 'Wage' means שכר עבודה as defined in §1, which includes holiday pay, productivity pay, overtime and other payments due because of the work; whether such a component is already due on the completion day is not decided. External judgments: that the payee is an employee of the payer under this law (a genuinely independent contractor is outside it); specificJob means the wage is payable for one particular job (עבודה מסויימת) rather than per hour, day, week or output quantity (§10), and that contrast with output quantity is inferred from the second sentence, which deems a wage without such advances payable by output quantity. jobDays is the actual duration of performance, counted in complete elapsed 24-hour days from the start of performance to its completion, rounded down, so jobDays > 14 means more than fourteen days however the first and last day are counted; a job of fourteen days plus part of a day is left open. Whether the agreed or expected duration matters instead of the actual one (שביצועה נמשך is in the present tense) is unresolved, and pauses are not modeled. agreedAdvances counts advances paid during the performance of the job that followed what a collective agreement or employment contract sets (בהתאם לקבוע). The timing element, an advance paid during the work and not before it began or after it ended, is an external judgment folded into this count, and no separate fact tests it. An advance paid where the agreement or contract is silent about advances, where no agreement or contract exists, or whose amount or timing departs from what is set, is not counted. Whether such an advance satisfies בהתאם לקבוע is unresolved, so leave it out of the count when in doubt. The text says מקדמות in the plural. Whether a single advance suffices is unresolved, so the rule claims the effect only for at least two agreed advances. Exactly one agreed advance is deliberately left open, and a false result there does not show that the completion-day rule is inapplicable. Without agreed advances this rule alone does not establish the effect: the second sentence deems the wage payable by output quantity, which points to the §10 date (mid-month unless a collective agreement or employment contract sets another date) and is not modeled here. Whether that sentence also reaches a job of 14 days or fewer is unresolved. Unlike §10, the first sentence of §11 has no express carve-out for another agreed date, and whether an agreed later date is valid is unresolved. §34 preserves rights under law, collective agreement, contract or custom, for example an earlier agreed date, which this rule does not test. The requires condition is a weaker restatement of two parts of when, kept as a guard, and Lean proves it only by weakening: it shows that the rule never supports the effect for a job of 14 days or fewer or without at least one agreed advance, whichever way the plural question is resolved. Omitted: §12 (a worker who stopped being employed before the job ended is paid when the wage would have been payable had he kept working, so abandonment or departure is not a completion), §13 special dates, §15 (place of payment and the two-hour limit after the work ends), the §10 proviso, who decides that a job is complete, the 9-day determining day and late-wage compensation (§§1, 17, 18), penalties, amendments and current applicability. A failed test leaves other grounds open.",
+  "facts": {
+    "specificJob": "Bool",
+    "jobDays": "Nat",
+    "agreedAdvances": "Nat"
+  },
+  "when": "specificJob and jobDays > 14 and agreedAdvances > 1",
+  "requires": "jobDays > 14 and agreedAdvances > 0",
+  "examples": [
+    {
+      "input": {
+        "specificJob": true,
+        "jobDays": 30,
+        "agreedAdvances": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specificJob": true,
+        "jobDays": 15,
+        "agreedAdvances": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specificJob": true,
+        "jobDays": 14,
+        "agreedAdvances": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specificJob": true,
+        "jobDays": 7,
+        "agreedAdvances": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specificJob": true,
+        "jobDays": 30,
+        "agreedAdvances": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specificJob": true,
+        "jobDays": 15,
+        "agreedAdvances": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specificJob": true,
+        "jobDays": 30,
+        "agreedAdvances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specificJob": true,
+        "jobDays": 15,
+        "agreedAdvances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specificJob": false,
+        "jobDays": 30,
+        "agreedAdvances": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specificJob": true,
+        "jobDays": 365,
+        "agreedAdvances": 12
+      },
+      "supports": true
+    }
+  ]
+}
