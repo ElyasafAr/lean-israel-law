@@ -1,0 +1,163 @@
+{
+  "source": "R3099032L265:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "לא הגיעה להחלטה מוסכמת תוך שלושים יום מיום בקשת הבירור, יובא הסכסוך, לפי בקשת אחד הצדדים, להכרעה בבוררות",
+  "effect": "If the parity committee reached no agreed decision within thirty counted days of the clarification request, the dispute is to be brought to arbitration at a party's request.",
+  "limits": "Models only the thirty-day limb of item 3, as a sufficient condition. False means this limb alone does not establish referral. Arbitration may still be available earlier under the first limb (the committee did not convene as item 1 requires), which is not modeled, so requires holds for this limb only. It restates the request that anchors the clock and the deadline term of when, so the legal content rests on the readings below, which are the drafter's and not findings of the text. (1) 'תוך שלושים יום' is read as qualifying only the second limb, because the first limb refers back to item 1's own seven-day convening rule. (2) elapsedDays is whole days from the item 1 clarification request (בקשת הבירור) to the arbitration request. The text says only 'days', so calendar days is an assumption. Day 30 is read as still inside the period, so support starts at day 31. Whether the request day itself counts, weekend or holiday rollover and other day-counting rules were not checked. A premature, renewed or second request is not modeled. (3) mediationDays is the days of Chapter 2 mediation that item 5(b) leaves out, assumed to fall inside elapsedDays and the period. They are deducted by comparing elapsedDays with 30 + mediationDays, so an input with mediationDays above elapsedDays never supports. (4) agreedDecisionAnyTime means the committee reached an agreed decision before the arbitration request, within or after the thirty days. Read literally, item 3 is met when no decision came within thirty days, but item 2 gives an agreed decision the force of an arbitral award (section 31(ג)). How a late decision fits is unresolved, so any agreed decision blocks support here. (5) thirtyDayPeriodExtended means any item 5(a) extension of the thirty days, by the parties or the committee and of any length. It leaves the question open and no extended deadline is computed. Scope assumed, not tested: scheduleApplies means section 37ה deems the Schedule part of a written collective agreement fixing wage rates in a public service listed in section 37א, for a dispute the agreement has no other provision to decide (that deeming step is the separate draft R3099032L219). item1Request means a labour dispute under section 2, not an individual dispute, arose, the parties did not agree within seven days on how to decide it, and a party asked for clarification in a parity committee. arbitrationRequested means one of the parties (sections 3 and 4) asked for arbitration; one side suffices. Not modeled: the panel composition and the 30-day arbitration limit in item 4. The Schedule heading displays 37ד but links to 37ה, and the content matches 37ה, so 37ה is relied on. The 2026 amendment and the court interim order in the source header were not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "scheduleApplies": "Bool",
+    "item1Request": "Bool",
+    "arbitrationRequested": "Bool",
+    "thirtyDayPeriodExtended": "Bool",
+    "agreedDecisionAnyTime": "Bool",
+    "elapsedDays": "Nat",
+    "mediationDays": "Nat"
+  },
+  "when": "scheduleApplies and item1Request and arbitrationRequested and not thirtyDayPeriodExtended and not agreedDecisionAnyTime and elapsedDays > 30 + mediationDays",
+  "requires": "item1Request and elapsedDays > 30",
+  "examples": [
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 45,
+        "mediationDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 30,
+        "mediationDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 31,
+        "mediationDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 40,
+        "mediationDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 41,
+        "mediationDays": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 35,
+        "mediationDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": true,
+        "elapsedDays": 45,
+        "mediationDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": false,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 45,
+        "mediationDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": true,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 45,
+        "mediationDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": false,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 45,
+        "mediationDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": false,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 45,
+        "mediationDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "item1Request": true,
+        "arbitrationRequested": true,
+        "thirtyDayPeriodExtended": false,
+        "agreedDecisionAnyTime": false,
+        "elapsedDays": 10,
+        "mediationDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
