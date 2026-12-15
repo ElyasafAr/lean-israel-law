@@ -1,0 +1,202 @@
+{
+  "source": "R3079166L115:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "הועסק עובד בידי קבלן כוח אדם, ולא שולם לו שכר מינימום, דינו של המעסיק בפועל - מאסר שישה חודשים או מחצית הקנס האמור [[בסעיף 14]], ובלבד שהתקיים האמור באחת [[מהפסקאות (1), (2) או (3) בסעיף 6א(א)]]",
+  "effect": "An actual employer of a manpower-contractor worker is exposed to the section 14A(a) penalty (six months' imprisonment or half the section 14 fine) when the minimum wage went unpaid and one of the section 6A(a) triggers has run its 21 days. This follows the literal proviso, which cites only section 6A(a); the 9-day question in section 6A(b) is left open in the limits.",
+  "limits": "Models only §14א(א), not §14א(ב). Assumes the worker was employed by a manpower contractor and placed with the charged actual employer, and that 'actual employer' and 'manpower contractor' have their meaning in the 1996 Manpower Contractors Law (not checked here). Assumes the worker is an 'עובד' entitled to minimum wage under §2(א) (aged 18 or over), or is covered through regulations under §16 or §17 (not checked here); age is not a fact in this rule. 'wageUnpaid' is an external judgment resting on §§2, 3, 16 and 17 (entitlement, wage components, part-time and absence reductions, reduced rates). It is true when, at the end of the 21-day period of the trigger relied on, the worker had not received the full minimum wage owed, from the contractor or from the actual employer; a shortfall counts as unpaid, and whether a small shortfall matters is left to the reader. The rule reads this at the end of the period. It does not decide whether a later payment removes exposure, and one Bool serves all three triggers. 'demandNotice' is true only if BOTH a written demand to the contractor AND a written notice to the actual employer that the demand was made were given (§6א(א)(1)), by the worker, by a workers' organization under §7, or, if the worker agreed, by an organization promoting workers' rights; its count runs from delivery of the notice to the actual employer. 'inspectorNotice' is true only if a labour inspector gave the actual employer written notice that he has information that a contractor's worker employed there did not receive minimum wage (§6א(א)(2)); its count runs from delivery. 'suitOnBoth' is true only if the worker sued for breach of this law against both the contractor and the actual employer, even without an earlier demand or notice (§6א(א)(3)); its count runs from delivery of the claim to the actual employer. Each day count is the number of whole days since that delivery, not counting the delivery day, so 21 means the 21 days have ended (usual convention, not checked against the Interpretation Law). Enter a trigger as false when it did not happen. Each trigger runs its own period; periods are not pooled or added. Open reading (days 21 to 30): §6א(ב) sets the Wage Protection Law 'היום הקובע', the day after which unpaid wage counts as delayed wage, at the 9th day after the 21-day period. §14א(א) cites only the paragraphs of §6א(א) and does not mention §6א(ב), so this rule follows the literal proviso and treats day 21 as enough. Whether the 9 days also postpone criminal exposure under §14א(א), or only the delayed-wage consequences, is not decided. Under the stricter reading days 21 to 30 would not support the effect, and examples 1, 3, 4, 6 and 11 would flip; examples 12 to 14 and the rest do not depend on it. Not modeled: mental element, defenses, the fine amount, the §14 strict-liability wording (§14א repeats none), the §7ב presumptions of non-payment (and whether they apply to a charge against an actual employer), liability of managers of a corporate actual employer under §15, limitation periods under §15א, and whether a later amendment applies today. False only means this passage alone does not establish the effect.",
+  "facts": {
+    "contractorWorker": "Bool",
+    "wageUnpaid": "Bool",
+    "demandNotice": "Bool",
+    "daysSinceDemandNotice": "Nat",
+    "inspectorNotice": "Bool",
+    "daysSinceInspectorNotice": "Nat",
+    "suitOnBoth": "Bool",
+    "daysSinceSuit": "Nat"
+  },
+  "when": "contractorWorker and wageUnpaid and ((demandNotice and daysSinceDemandNotice >= 21) or (inspectorNotice and daysSinceInspectorNotice >= 21) or (suitOnBoth and daysSinceSuit >= 21))",
+  "requires": "wageUnpaid and (daysSinceDemandNotice >= 21 or daysSinceInspectorNotice >= 21 or daysSinceSuit >= 21)",
+  "examples": [
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": true,
+        "daysSinceDemandNotice": 21,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": false,
+        "daysSinceSuit": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": true,
+        "daysSinceDemandNotice": 20,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": false,
+        "daysSinceSuit": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": false,
+        "daysSinceDemandNotice": 0,
+        "inspectorNotice": true,
+        "daysSinceInspectorNotice": 21,
+        "suitOnBoth": false,
+        "daysSinceSuit": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": false,
+        "daysSinceDemandNotice": 0,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": true,
+        "daysSinceSuit": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": false,
+        "daysSinceDemandNotice": 0,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": true,
+        "daysSinceSuit": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": true,
+        "daysSinceDemandNotice": 25,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": false,
+        "daysSinceSuit": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": false,
+        "demandNotice": true,
+        "daysSinceDemandNotice": 40,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": false,
+        "daysSinceSuit": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorWorker": false,
+        "wageUnpaid": true,
+        "demandNotice": false,
+        "daysSinceDemandNotice": 0,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": true,
+        "daysSinceSuit": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": false,
+        "daysSinceDemandNotice": 0,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": false,
+        "daysSinceSuit": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": true,
+        "daysSinceDemandNotice": 10,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 40,
+        "suitOnBoth": false,
+        "daysSinceSuit": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": true,
+        "daysSinceDemandNotice": 5,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": true,
+        "daysSinceSuit": 22
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": false,
+        "daysSinceDemandNotice": 0,
+        "inspectorNotice": true,
+        "daysSinceInspectorNotice": 20,
+        "suitOnBoth": false,
+        "daysSinceSuit": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": true,
+        "daysSinceDemandNotice": 20,
+        "inspectorNotice": true,
+        "daysSinceInspectorNotice": 20,
+        "suitOnBoth": true,
+        "daysSinceSuit": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorWorker": true,
+        "wageUnpaid": true,
+        "demandNotice": true,
+        "daysSinceDemandNotice": 31,
+        "inspectorNotice": false,
+        "daysSinceInspectorNotice": 0,
+        "suitOnBoth": false,
+        "daysSinceSuit": 0
+      },
+      "supports": true
+    }
+  ]
+}
