@@ -1,0 +1,106 @@
+{
+  "source": "R3099032L103:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "מי שפעל כמתווך בסכסוך עבודה מסויים לא יתמנה בורר יחיד או חבר ועדת בוררים לאותו סכסוך, אלא בהסכמת הצדדים בכתב.",
+  "effect": "Infer that this section bars appointing a person who acted as mediator in a labour dispute as sole arbitrator or arbitration committee member for the same dispute, unless the parties consent in writing to the appointment.",
+  "limits": "Models only the bar and its written-consent exception, as a sufficient condition for the section barring the appointment. What follows from a breach (for example a void appointment or award) is not stated in §20 and stays open. Assumes a chapter three arbitration; §15 decides which disputes go there. Arbitration whose arbitrators or manner of appointment are fixed by a collective agreement or the Addendum (§15(2), §37ה, Addendum items 1-3) is not modelled: set chapterThreeApplies to false in that doubt. Parties: §3 makes the parties to an employer-versus-employees dispute two sides, the employer and the workers' organization (or elected representation). §4 lets an employers' organization stand for the employer, and §2 also covers an employers' organization against a workers' organization. So consent is one fact per side, not a count. Who signs for each side is an external judgment. 'The parties' (הצדדים) is read as both sides: consent from one side alone is not enough. That is a reading of the plural, not something the text spells out. Each consent fact means written consent to this appointment of this person. §20 does not say when or in what form consent is given, and whether a joint request under §18 is such consent is unresolved. External judgments: whether the dispute is a labour dispute under §2; sameDispute, including whether a renewed mediation under §12 or a re-erupted dispute is the same dispute; actedAsMediator, where someone only designated under §6 who never acted is outside the model. appointedAsSoleOrMember is true only for an appointment by someone else as sole arbitrator or as a committee member (§§17-19). The chair counts as a member: §19 makes the committee three including the chair, §21 has the chair notify 'the other members' (ליתר חברי הועדה), and §29 gives the chair a vote. §20 says 'shall not be appointed' (לא יתמנה). Whether it reaches the Chief Commissioner taking the sole-arbitrator role himself under §18 (ליטול לידיו) is unresolved, so set appointedAsSoleOrMember to false in that doubt. The rule then abstains, as R3099032L97 does for the same question; abstaining is not a finding that the step is allowed. The requires condition restates the conjuncts that carry the legal effect (acted as mediator, same dispute, not both sides consented). It is a non-degeneracy consequence of when, not a separate legal precondition. §20 has no number, date or deadline to test. The staged §20 carries no amendment tag, but later amendments, the High Court interim order cited in the source header (בג\"ץ 47996-10-25) and whether §20 applies today were not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "chapterThreeApplies": "Bool",
+    "actedAsMediator": "Bool",
+    "sameDispute": "Bool",
+    "appointedAsSoleOrMember": "Bool",
+    "employerSideConsentedInWriting": "Bool",
+    "workersSideConsentedInWriting": "Bool"
+  },
+  "when": "chapterThreeApplies and actedAsMediator and sameDispute and appointedAsSoleOrMember and not (employerSideConsentedInWriting and workersSideConsentedInWriting)",
+  "requires": "actedAsMediator and sameDispute and not (employerSideConsentedInWriting and workersSideConsentedInWriting)",
+  "examples": [
+    {
+      "input": {
+        "chapterThreeApplies": true,
+        "actedAsMediator": true,
+        "sameDispute": true,
+        "appointedAsSoleOrMember": true,
+        "employerSideConsentedInWriting": false,
+        "workersSideConsentedInWriting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterThreeApplies": true,
+        "actedAsMediator": true,
+        "sameDispute": true,
+        "appointedAsSoleOrMember": true,
+        "employerSideConsentedInWriting": true,
+        "workersSideConsentedInWriting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterThreeApplies": true,
+        "actedAsMediator": true,
+        "sameDispute": true,
+        "appointedAsSoleOrMember": true,
+        "employerSideConsentedInWriting": false,
+        "workersSideConsentedInWriting": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterThreeApplies": true,
+        "actedAsMediator": true,
+        "sameDispute": true,
+        "appointedAsSoleOrMember": true,
+        "employerSideConsentedInWriting": true,
+        "workersSideConsentedInWriting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterThreeApplies": true,
+        "actedAsMediator": true,
+        "sameDispute": false,
+        "appointedAsSoleOrMember": true,
+        "employerSideConsentedInWriting": false,
+        "workersSideConsentedInWriting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterThreeApplies": true,
+        "actedAsMediator": false,
+        "sameDispute": true,
+        "appointedAsSoleOrMember": true,
+        "employerSideConsentedInWriting": false,
+        "workersSideConsentedInWriting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterThreeApplies": true,
+        "actedAsMediator": true,
+        "sameDispute": true,
+        "appointedAsSoleOrMember": false,
+        "employerSideConsentedInWriting": false,
+        "workersSideConsentedInWriting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterThreeApplies": false,
+        "actedAsMediator": true,
+        "sameDispute": true,
+        "appointedAsSoleOrMember": true,
+        "employerSideConsentedInWriting": false,
+        "workersSideConsentedInWriting": false
+      },
+      "supports": false
+    }
+  ]
+}
