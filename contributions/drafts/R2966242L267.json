@@ -1,0 +1,115 @@
+{
+  "source": "R2966242L267:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "לא יתקין שר העבודה תקנות לפי [[סעיף 13]] אלא לאחר התייעצות עם ארגון העובדים המייצג את המספר הגדול ביותר של עובדים ועם ארגונים ארציים יציגים של מעבידים שלדעת השר הם נוגעים בדבר.",
+  "effect": "Section 32 bars the Minister of Labour from installing a regulation under §13 (special wage payment dates) until the required prior consultation is complete: either the workers' organization representing the largest number of workers was not consulted, or fewer of the representative national employers' organizations that the Minister considers concerned were consulted than are concerned.",
+  "limits": "Models only the bar in §32 on the Minister installing regulations under §13, as a sufficient condition. The input describes a proposed regulation at the moment of installation. The quote is the whole operative sentence: the bar, the actor (the Minister of Labour) and the §13 reference all come from it. regulationUnder13 is an external judgment that the instrument is a regulation made under §13; a regulation under the general implementation power in §31 is outside §32 and is not covered here. largestWorkersOrgConsulted is an external judgment that the workers' organization representing the largest number of workers was actually consulted; consulting only a smaller organization counts as false. Who that organization is (including a tie, or no workers' organization at all) is not modelled. employerOrgsConcerned is the number of representative national employers' organizations that in the Minister's opinion are concerned, taken as given; the Minister's opinion, any review of it, and who counts as representative or national are not modelled. employerOrgsConsulted is how many of those organizations were actually consulted. A value above employerOrgsConcerned (for example, extra organizations consulted as a courtesy) is treated as no shortfall on the employers' side, because the text does not penalise extra consultation; it never hides a skipped workers' organization (example 10). Unresolved readings. (1) In 'ארגונים ארציים יציגים של מעבידים שלדעת השר הם נוגעים בדבר' the pronoun 'הם' could refer to the organizations or to the employers. This rule reads it as the organizations, as in §24(ה) ('ארגוני מעבידים שהם לדעת השר יציגים ונוגעים בדבר'). In §32 the word 'יציגים' stands outside the Minister's-opinion clause, while in §24(ה) both words are inside it. This rule follows §32, so only 'concerned' rests on the Minister's opinion and representativeness is left to the caller. (2) The Minister's-opinion clause follows the employers' organizations only. This rule reads the consultation of the largest workers' organization as unconditional; a broader reading could let the Minister's opinion qualify it too. (3) 'ארגונים' is plural with no definite article. This rule requires consulting every organization the Minister considers concerned. A reading under which consulting at least one such organization suffices is possible; it would change example 2 (1 of 2 consulted) to no bar, while example 6 (0 of 3) would stay a bar. (4) If the Minister considers no employers' organization concerned, this rule treats the employers' side as satisfied, so the bar rests on the workers' organization alone (examples 4 and 5). A reading that requires consulting at least one employers' organization is possible and would change example 5. (5) 'המספר הגדול ביותר של עובדים' names no population. §24(ה) and §25(א)(3ב) add 'במדינה' (in the State), but §32 does not, so the largest organization could be measured nationwide or among the workers the §13 regulation affects. The caller fixes one measure when setting largestWorkersOrgConsulted. Not modelled: what counts as adequate consultation, its form, timing before installation, or the content given to those consulted; the separate approval of the Knesset Labour Committee that §13 requires; publication; the consequence of a breach, including whether a regulation installed without consultation is invalid, which §32 does not say; whether the Minister of Labour named here is still the office-holder for this function today; and amendments or whether this text applies today. A false result only means this rule alone does not establish the bar. The requires condition is deliberately only the scope condition (a §13 regulation), because every other condition depends on the contested readings above. The quote keeps the source's wiki link markup.",
+  "facts": {
+    "regulationUnder13": "Bool",
+    "largestWorkersOrgConsulted": "Bool",
+    "employerOrgsConcerned": "Nat",
+    "employerOrgsConsulted": "Nat"
+  },
+  "when": "regulationUnder13 and (not largestWorkersOrgConsulted or employerOrgsConsulted < employerOrgsConcerned)",
+  "requires": "regulationUnder13",
+  "examples": [
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": true,
+        "employerOrgsConcerned": 2,
+        "employerOrgsConsulted": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": true,
+        "employerOrgsConcerned": 2,
+        "employerOrgsConsulted": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": false,
+        "employerOrgsConcerned": 3,
+        "employerOrgsConsulted": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": false,
+        "employerOrgsConcerned": 0,
+        "employerOrgsConsulted": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": true,
+        "employerOrgsConcerned": 0,
+        "employerOrgsConsulted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": true,
+        "employerOrgsConcerned": 3,
+        "employerOrgsConsulted": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": true,
+        "employerOrgsConcerned": 2,
+        "employerOrgsConsulted": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnder13": false,
+        "largestWorkersOrgConsulted": false,
+        "employerOrgsConcerned": 2,
+        "employerOrgsConsulted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": false,
+        "employerOrgsConcerned": 2,
+        "employerOrgsConsulted": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": false,
+        "employerOrgsConcerned": 2,
+        "employerOrgsConsulted": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationUnder13": true,
+        "largestWorkersOrgConsulted": true,
+        "employerOrgsConcerned": 1,
+        "employerOrgsConsulted": 1
+      },
+      "supports": false
+    }
+  ]
+}
