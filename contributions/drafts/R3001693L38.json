@@ -1,0 +1,127 @@
+{
+  "source": "R3001693L38:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "החובה להגיש מסמך בר־רישום כאמור בסעיף קטן (א) תחול על כל אחד מהצדדים לו; הגישו אחד מהם - פטורים האחרים.",
+  "effect": "A party to a document that §10(א) requires to be submitted for registration, which did not itself submit it, is exempt from the duty to submit it once another of its parties has submitted it. Only this exemption of the non-filing party is tested, not timeliness, registration or validity.",
+  "limits": "Sufficient condition for the exemption in §10(ב) only. Assumes the Hebrew reads: the duty to submit applies to each party, and when one of them has submitted, the others are exempt. registrableDocument is an external judgment that the document is one that §10(א) requires to be submitted (a collective agreement, agreed rules or a joinder instrument 'as stated in §8', or an amendment, cancellation or extension of these); whether 'כאמור בסעיף 8' qualifies only the last two items or all three is left to that judgment. It is judged on the document as signed, because §1 defines a collective agreement as one 'made and submitted for registration', so registrableDocument and partiesWhoFiled are not fully independent. A written arrangement that is not registrable and is reported under §10ב(א) is read as outside §10(ב), because (ב) refers only to a document 'as stated in subsection (א)'. partyCount is an external judgment on who the parties to the document are. The four kinds of document in §10(א) may have different party structures: for agreed rules the parties are presumably the workers' and employers' organizations (§8(1)), but it is open whether the organizations or only the signing employer are parties to a §8 joinder instrument, and who is a party to an amendment, cancellation or extension instrument. A document with a single party is outside this rule because there is no 'other' party (example 9 has one party and no filer, so it fails on the no-filer condition and does not test the partyCount boundary). partiesWhoFiled counts the parties that submitted it to the Minister of Labor or a designee as §10(א) provides. Whether a submission made for a party through an agent or representative, or one that is incomplete, in the wrong form or sent to the wrong recipient, counts as that party's submission is an external judgment taken as given; a submission by a person who is neither a party nor acting for one is not counted. assessedPartyFiled is true when the party being assessed is itself one of the filers; that party is not one of 'the others' and its duty is performed rather than waived. Inputs that contradict each other (for example every party filed although the assessed party did not, as in example 10) give no support; the conjunct partiesWhoFiled < partyCount reflects that modelling choice and does not come from the Hebrew. The Lean obligation partyCount > 1 follows arithmetically from partiesWhoFiled > 0 and partiesWhoFiled < partyCount, so it is a structural consistency check (an 'other' party needs at least two parties) and says nothing about the Hebrew. The text states no number or deadline that could serve as an independent necessary condition, and a timeliness condition would be an invention. The text says 'one of them' (אחד מהם). The draft reads it as: one submission by any single party exempts all the other parties. Two competing readings are tested: 'exactly one party filed' (example 2, where two of three parties filed and the exemption is still supported) and 'the others are exempt only if every other party also filed' (example 3, where one of three parties filed and the exemption is still supported). Unresolved and not tested by any fact or example: the text does not say whether the exemption depends on the submission being timely (within the two months of §10(א) or an extension under §10(ג)) or on its being complete and valid. The model requires neither, so a late or defective submission by one party is read as exempting the rest; this is a choice for human review. It also does not say whether the exemption is retroactive for a period before the other party submitted, or what happens if the submission is later rejected or withdrawn. Not modelled: the two-month deadline, the extension power of the Chief Commissioner under §10(ג), the notice under §10(ד), the registration regulations, any sanction or remedy for a failure to submit, the role of submission for registration in the §1 definition of a collective agreement, and §35, under which the law does not apply to agreements made before its commencement on 1 March 1957 (assumed not to be the case). §26א(ג) is a temporary provision (from 28.2.2026 until three months after the special situation on the home front ends) that applies notwithstanding the provisions under §§10 and 34 on submitting an agreement for registration, once the Minister has published a notice of intent to issue an expansion order for a general agreement made because of that situation; its terms concern the timing of a §6 capacity claim and of registration. This rule does not check whether it applies, so §10(ב) is read here without any modification by it, and whether it is in force on 2026-12-15 is not decided. The commencement of the תשל\"ו-3 amendment named in the heading is not in the staged text, and whether this text is in force today is not checked. A false result only means this rule alone does not establish the exemption; other grounds stay open.",
+  "facts": {
+    "registrableDocument": "Bool",
+    "assessedIsParty": "Bool",
+    "assessedPartyFiled": "Bool",
+    "partyCount": "Nat",
+    "partiesWhoFiled": "Nat"
+  },
+  "when": "registrableDocument and assessedIsParty and not assessedPartyFiled and partiesWhoFiled > 0 and partiesWhoFiled < partyCount",
+  "requires": "partyCount > 1",
+  "examples": [
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": true,
+        "assessedPartyFiled": false,
+        "partyCount": 2,
+        "partiesWhoFiled": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": true,
+        "assessedPartyFiled": false,
+        "partyCount": 3,
+        "partiesWhoFiled": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": true,
+        "assessedPartyFiled": false,
+        "partyCount": 3,
+        "partiesWhoFiled": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": true,
+        "assessedPartyFiled": false,
+        "partyCount": 2,
+        "partiesWhoFiled": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": true,
+        "assessedPartyFiled": true,
+        "partyCount": 2,
+        "partiesWhoFiled": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": true,
+        "assessedPartyFiled": true,
+        "partyCount": 2,
+        "partiesWhoFiled": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": false,
+        "assessedPartyFiled": false,
+        "partyCount": 2,
+        "partiesWhoFiled": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableDocument": false,
+        "assessedIsParty": true,
+        "assessedPartyFiled": false,
+        "partyCount": 2,
+        "partiesWhoFiled": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": true,
+        "assessedPartyFiled": false,
+        "partyCount": 1,
+        "partiesWhoFiled": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": true,
+        "assessedPartyFiled": false,
+        "partyCount": 2,
+        "partiesWhoFiled": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrableDocument": true,
+        "assessedIsParty": true,
+        "assessedPartyFiled": true,
+        "partyCount": 3,
+        "partiesWhoFiled": 1
+      },
+      "supports": false
+    }
+  ]
+}
