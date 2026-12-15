@@ -1,0 +1,202 @@
+{
+  "source": "R3011349L248:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "לא תוקנה ההפרה בידי הקבלן או לא פעלה הרשות הציבורית בתום לב לביטול החוזה עם הקבלן ולחילוט ערובה שנתן הקבלן כאמור בהתראה שניתנה לפי סעיף קטן (א), חזקה היא שהעובד האחראי ברשות הציבורית הפר את חובתו לפעול כאמור בהתראה, אלא אם כן הוכיח כי עשה כל שניתן כדי למלא את חובתו",
+  "effect": "Supports the presumption that the head of a public authority that orders a service (the responsible employee) breached the duty to act under the Commissioner's warning, once the period stated in the warning has been exceeded with no rectification of the violation by the contractor and no good-faith action by the authority toward cancelling the contract and forfeiting the contractor's guarantee, unless the head proved he did all that could be done. The Hebrew joins the two failures with 'or'; this rule models only the narrower case where both failed.",
+  "limits": "Models only the presumption of breach in subsection (ב), as a sufficient condition; supports means the presumption arises and is not rebutted. External judgments supplied as inputs: publicAuthorityOrderer (the body is a section 34 public authority, meaning a government ministry or a ministry subordinate unit that is not a corporation, and it receives a First Schedule service from a contractor; false for a corporation, which falls under section 32, and for a public authority acting as employer, which falls under section 35; section 50 treats the State as a service orderer like any other); schedule3Violation (the contractor giving the service to this authority violated a provision listed in the Third Schedule, which the Minister may amend under section 51(ב); items, orders and dates are unchecked); warningToManager (the Commissioner sent a section 36(א) warning to the responsible employee, whom section 34 defines as the manager of the public authority, about this contractor's Third Schedule violation, stating the alternatives of having the contractor fix it or acting in good faith to cancel the contract and forfeit the guarantee within a stated period; false for a section 35 warning, a section 32 warning to a corporation's general manager, a section 16 notice to the orderer, a warning to a deputy or any other person, or no warning); contractorRectified (true if the contractor fixed the violation; whether a fix after the stated period counts is unresolved, and in doubt supply true so that nothing is supported); actedInGoodFaithToCancelAndForfeit (true if the authority acted in good faith toward cancelling the contract and forfeiting the contractor's guarantee, even if cancellation or forfeiture is not yet complete, for example a termination notice was sent and a claim on the guarantee is pending; completion is not required because the Hebrew speaks of acting in good faith toward these ends, not of completing them; false for no steps at all and for a sham or bad-faith step; what counts as sufficient effort or good faith is not modelled, and partial effort such as toward cancellation without forfeiture, or a contractor who gave no guarantee, is unresolved, so in doubt supply true); headProvedAllPossible (the head proved he did all that could be done; the text puts the burden on him, and standard of proof and forum are not modelled; in doubt supply true). Time: warningDays is the period stated in the warning, in days; a warning that states no period (0 days) is not modelled and does not support. daysSinceWarning counts whole days from the start of that period. Section 36(א) says only that the Commissioner may send (לשלוח) the warning and fixes no start for the period; section 16 counts from delivery (מסירה) but section 36 does not, so counting from the start of the stated period is an assumption, and a reviewer who prefers another start should supply the count from that start. That the stated period must have been exceeded is read in from subsection (א) ('בפרק הזמן הנקוב בהתראה') and the words 'כאמור בהתראה'; subsection (ב) does not state it. The period is treated as not yet exceeded on its final day, so equality does not support; counting rules, dates stated instead of a number of days and extensions are not modelled. Reading of 'or': subsection (ב) joins the two failures with 'או', but the duty in subsection (א) is alternative (the contractor fixes it, or the authority acts in good faith to cancel and forfeit), so this rule reads the trigger conservatively as BOTH failing. A literal 'or' reading might support a presumption when only one failed, so the examples where only one limb failed mean only that this rule alone does not establish the presumption, and their expected results could flip under the literal reading; the narrower condition here is also sufficient under the literal reading. Not modelled: the fine under Penal Law section 61(א)(1) (amount and current wording unchecked), the offence elements and mens rea, how a statutory presumption operates in a criminal proceeding (burden and standard), section 38 (an indictment under this chapter needs the Attorney General's approval), section 39 (also a disciplinary offence), the section 16 procedure (which section 32 mentions for corporations but section 36 does not), and sections 32 and 35 (separate rules). Section 2 defines the Commissioner (הממונה) as a senior labour inspector appointed for Chapter 2, while section 36 sits in Chapter 5; it is read here as the same office. The section 53 commencement date is unchecked; section 54 changes only sections 27(2) and 33(ב)(4), not section 36. The requires condition restates part of the trigger and is proved by dropping conjuncts, so it guards the warning, its stated period and the deadline against later edits; Lean confirms it follows from the trigger, but necessity under the statute is a reading of subsections (א) and (ב), not a proof. A failed test leaves other grounds open.",
+  "facts": {
+    "publicAuthorityOrderer": "Bool",
+    "schedule3Violation": "Bool",
+    "warningToManager": "Bool",
+    "warningDays": "Nat",
+    "daysSinceWarning": "Nat",
+    "contractorRectified": "Bool",
+    "actedInGoodFaithToCancelAndForfeit": "Bool",
+    "headProvedAllPossible": "Bool"
+  },
+  "when": "publicAuthorityOrderer and schedule3Violation and warningToManager and warningDays > 0 and daysSinceWarning > warningDays and not contractorRectified and not actedInGoodFaithToCancelAndForfeit and not headProvedAllPossible",
+  "requires": "warningToManager and warningDays > 0 and daysSinceWarning > warningDays",
+  "examples": [
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 14,
+        "daysSinceWarning": 90,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 1,
+        "daysSinceWarning": 2,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 30,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 10,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorRectified": true,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": true,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 14,
+        "daysSinceWarning": 20,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": true,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorRectified": true,
+        "actedInGoodFaithToCancelAndForfeit": true,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": false,
+        "warningDays": 30,
+        "daysSinceWarning": 90,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 0,
+        "daysSinceWarning": 5,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": false,
+        "schedule3Violation": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthorityOrderer": true,
+        "schedule3Violation": false,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorRectified": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "headProvedAllPossible": false
+      },
+      "supports": false
+    }
+  ]
+}
