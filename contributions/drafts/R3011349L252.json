@@ -1,0 +1,88 @@
+{
+  "source": "R3011349L252:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "נעברה עבירה לפי [[סעיף 31(ב)]] בידי רשות ציבורית או בידי עובד מעובדיה, חזקה היא שעובד אחראי ברשות הציבורית הפר חובתו האמורה בסעיף זה, אלא אם כן הוכיח כי עשה כל שניתן כדי למלא את חובתו",
+  "effect": "Supports the presumption that a responsible employee (the manager of a public authority) breached his Section 37(א) duty to supervise and do all that was possible to prevent a Section 31(ב) offence, once such an offence was committed by the authority or by one of its employees, unless he proved that he did all that was possible to fulfil his duty.",
+  "limits": "Models only the presumption in Section 37(ב), as a sufficient condition. Supports means the presumption that the responsible employee breached the Section 37(א) duty arises and is not rebutted; false only means this passage alone does not establish it. Not modeled: the Section 37(א) duty itself and its fine (Section 61(א)(1) of the Penal Law, an external provision whose amount was not checked), Section 38 (an indictment under this chapter needs the Attorney General's approval), Section 39 (an offence under this chapter is also a disciplinary offence), how a presumption operates in criminal procedure, mental-state requirements and any other ground of liability. All inputs are human judgments. publicAuthority: the service orderer that committed the offence, or whose employee did, is a 'public authority' under Section 34, that is a government ministry or a ministry subordinate unit that is not a corporation; false for a corporation, whose general manager falls under Sections 31(ג)-(ד) and 32, and for any other body. offenseUnder31b: a Section 31(ב) offence was committed by a service orderer or by one of its employees, that is a contract with a contractor in which a condition of Section 28(א)(1) or (2) exists, made contrary to Section 31(א). Section 28(א)(1) as written: the contract or the contractor's offer did not specify in writing the wage components the contractor will pay its employees, the minimum wage cost, the contractor's declaration of additional costs including profit, and the service orderer's undertaking to pay not less than the minimum wage cost plus those additional costs. Section 28(א)(2): the minimum wage cost under paragraph (1) is lower than the hourly work value set under Section 28(ב). The Section 28(א)(3) condition (actual payment below the hourly value) is not a Section 31 trigger. Unresolved: whether omitting only some of the four items in paragraph (1), or having them only in the offer and not in the contract, is enough; in doubt supply false. Also unresolved or unchecked: whether a conviction is needed before the presumption applies, how a ministry itself commits an offence, and the hourly value set by regulation under Section 28(ב). Service orderer status is not a separate input: a Section 31(ב) offence presupposes a service orderer (Section 2; the State is one like any other under Section 50), and Section 37(א) imposes the duty only on an authority that is one. responsibleManager: the person is the manager of the specific authority in which the offence was committed, whom Section 34 calls the responsible employee, and held that post at the relevant time. The text says 'a responsible employee' without saying which manager is meant when a ministry and its subordinate units each have one, whether the manager of a ministry is the minister or the director-general, or whether the post must be held at the time of the contract or of the offence. These readings are unresolved, and the narrowing used here (the manager of the authority in which the offence was committed, holding the post at the time, not a deputy, a procurement clerk or a successor appointed later) is the drafter's conservative reading, not the text; in doubt supply false. provedAllPossible: he proved he did all that was possible to fulfil his duty. The burden is on him, but the standard of proof and the forum are not stated, and the exception is read as defeating the presumption; in doubt supply true so that nothing is supported. All facts are Bool, so the rule has exactly one satisfying assignment and only one example can support it. The requires condition is then conjunct elimination from when, so the Lean implication adds little beyond the replayed examples; it guards the offence element and the rebuttal exception against later edits. The section contains no number or date, so there is no equality or boundary example. Sections 35 and 36 (warnings from the Supervisor, a senior labor inspector) are separate rules. Section 53(א) sets the general commencement date (six months from publication) and Section 54 temporarily changes the reading of Sections 27(2) and 33(ב)(4) only, not Section 37; whether the text applies today was not checked.",
+  "facts": {
+    "publicAuthority": "Bool",
+    "offenseUnder31b": "Bool",
+    "responsibleManager": "Bool",
+    "provedAllPossible": "Bool"
+  },
+  "when": "publicAuthority and offenseUnder31b and responsibleManager and not provedAllPossible",
+  "requires": "offenseUnder31b and not provedAllPossible",
+  "examples": [
+    {
+      "input": {
+        "publicAuthority": true,
+        "offenseUnder31b": true,
+        "responsibleManager": true,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "offenseUnder31b": true,
+        "responsibleManager": true,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "offenseUnder31b": false,
+        "responsibleManager": true,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "offenseUnder31b": false,
+        "responsibleManager": true,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": false,
+        "offenseUnder31b": true,
+        "responsibleManager": true,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "offenseUnder31b": true,
+        "responsibleManager": false,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "offenseUnder31b": true,
+        "responsibleManager": false,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": false,
+        "offenseUnder31b": false,
+        "responsibleManager": false,
+        "provedAllPossible": false
+      },
+      "supports": false
+    }
+  ]
+}
