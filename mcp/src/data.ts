@@ -8,12 +8,27 @@ export const kinds = [
 
 export type Kind = typeof kinds[number];
 export type Proof = [claim: string, file: string, line: number];
+type Evidence = {
+  id: string;
+  line: number;
+  revision: number | null;
+  instrument: string | null;
+  source_line: number | null;
+  site: string | null;
+  candidates: string[];
+  result: "unmatched" | "ambiguous" | "unchecked";
+  explanation: string;
+  citation: string | null;
+};
 export type Finding = [
   kind: Kind, lawId: string | null, csvLine: number, fields: Record<string, string>, proof: Proof | null,
+  evidence: Evidence,
 ];
 
 export type Snapshot = {
   commit: string;
+  csv_commit: string;
+  proof_digest: string | null;
   commit_date: string;
   counts: {
     latest_revision: string;
@@ -29,6 +44,7 @@ export type Snapshot = {
 
 export type Law = {
   id: string;
+  revision: number;
   title: string;
   display_title: string;
   knesset_id: number | null;

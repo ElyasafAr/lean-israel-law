@@ -7,8 +7,8 @@ session-free initialization. [MCP transport specification](https://modelcontextp
 | Tool | What it returns |
 | --- | --- |
 | `search_laws` | Hebrew title and citation excerpt matches with Wikisource page IDs. Try `חוק הביטוח הלאומי`. |
-| `get_law` | Instrument metadata, numbered section labels, subdivisions and available citation excerpts. |
-| `get_findings` | Rows from nine upstream reports, with optional filters for report kind and citing instrument. |
+| `get_law` | Pinned Wikisource revision, instrument metadata, numbered section labels, subdivisions and available citation excerpts. |
+| `get_findings` | CSV rows and version-specific evidence, with optional filters for report kind and citing instrument. |
 | `project_stats` | Corpus and report totals, snapshot provenance and the status of the recorded reference proof run. |
 
 `search_laws` uses the same [corpus-derived spelling index](../tools/hebrew_spelling.py)
@@ -27,12 +27,29 @@ each language pair. Title rows count individual citations. The legacy
 coverage filename denotes an unmatched registry ID. Page availability and
 the registry date remain unknown.
 
-The snapshot contains section structure and selected citation fragments from
-the reports. Wikisource links open the live pages for the text and revision
-history. CSV and theorem links pin the repository snapshot. An instrument's
-registry status is available where the reports record it directly. A
-`null` status means the MCP snapshot has no direct status for the instrument.
-Check findings against the official text before relying on them.
+## Follow one finding
+
+1. Call `get_findings` with `{"kind":"ambiguous-sections","limit":1}`.
+   The CSV location is in `source`. The website shows `evidence.id` as the
+   finding ID under **View evidence**. It identifies one occurrence in this
+   edition. The CSV line, source line and page revision are distinct.
+2. Compare `evidence.citation`, `evidence.site` and `evidence.candidates`
+   against `evidence.pinned_source_url`. An ambiguous reference can have both
+   body and schedule candidates. The machine result and possible explanation
+   leave the intended meaning open for review. Some exports contain only
+   a group or a pair, so individual citation details can be null.
+3. For a non-null `law_id`, pass that ID to `get_law`. Its `revision` and
+   `pinned_source_url` identify the source text used for the catalog.
+   `wikisource_url` still opens the live page. Registry ID gaps have no
+   identified local law or pinned source and return null for those fields.
+
+`lean_proof` links to the per-instrument structural claim where applicable.
+Each proof reference and `project_stats` include `proof_digest`, the SHA-256
+of the inputs from the matching historical run, or null if unverified.
+CSV and theorem URLs pin the repository revisions for those artifacts.
+The snapshot contains section structure and selected citation fragments.
+A null registry status means the reports record no direct status for that
+instrument. Compare findings with the official text before relying on them.
 
 ## Run locally
 
@@ -52,8 +69,11 @@ Streamable HTTP client at `http://127.0.0.1:8794/mcp`.
 The data build reads the committed `results/`, `docs/data/`,
 `IlLaw/Index.lean` and `Gen/` inputs. It checks the catalog, report counts,
 Lean definitions and recorded proof inputs, then writes `mcp/assets/`. It
-checks the spelling index against its manifest and uses the last commit
-that changed the snapshot inputs for the source links.
+checks the spelling index and source revision list against the search
+manifest and joins each CSV occurrence to [the shared evidence
+builder](../tools/finding_evidence.py). Missing rows, duplicate finding IDs
+and inconsistent revisions fail the build. CSV links use the evidence
+commit when available and otherwise use the snapshot commit.
 The build works offline and requires no Lean installation. The proof flag
 reports whether the recorded run matches the checked-in inputs. To refresh
 the assets, check out the desired corpus revision, rerun `npm run build:data`

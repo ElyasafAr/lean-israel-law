@@ -260,6 +260,8 @@ def main():
             else:
                 search_index.build(laws, index)
             search_index.validate(laws, index)
+            from finding_evidence import write_pages
+            write_pages(ROOT, out / "data")
             previous = Path(tmp) / "previous"
             if SITE.exists():
                 SITE.rename(previous)

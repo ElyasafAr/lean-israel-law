@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Findings now link individual CSV records to pinned source revisions where available. The bilingual evidence view and MCP share finding IDs. Human decisions expire when their evidence changes.
+- הממצאים מקשרים לשורות המקור ולגרסאות שנבדקו כשיש תיעוד. באתר וב־MCP משמשים אותם מזהים. שינוי בגרסת המקור מחייב בדיקה חדשה.
+
 - Added a per-link, four-run comparison with optional schedule and alias rules. The published decoder settings remain unchanged.
 - נוספה השוואה של קישורים בין גרסאות מקור ובין שיטות פענוח. ברירת המחדל נשמרה.
 

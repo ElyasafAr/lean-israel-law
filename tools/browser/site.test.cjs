@@ -364,6 +364,125 @@ for (const language of ["he", "en"]) {
   });
 }
 
+for (const language of ["he", "en"]) {
+  test(language + " inspect a pinned finding without losing the filter or posting a review", async t => {
+    const page = await open(t, language, "findings.html?type=external");
+    const dialog = page.locator("#evidence");
+    const trigger = page.locator(".view-evidence").first();
+    const draft = async () => new URL(await dialog.locator(".evidence-draft").getAttribute("href"));
+    const details = async () => (await draft()).searchParams.get("body");
+    const verifyItem = async (meta, item) => {
+      await dialog.locator(".finding-id").waitFor();
+      assert.equal(await dialog.locator(".finding-id").textContent(), item.id);
+      const url = await draft();
+      assert.equal(url.origin + url.pathname, "https://github.com/matanpaul/lean-israel-law/issues/new");
+      const body = url.searchParams.get("body");
+      assert.ok(body.includes(item.id));
+      const csv = await dialog.locator(".evidence-csv").getAttribute("href");
+      assert.ok(csv.includes("/blob/" + (meta.csv_commit || "main") + "/results/"));
+      assert.ok(csv.endsWith("#L" + item.line));
+      assert.ok(body.includes(csv));
+      if (item.revision) {
+        const source = "https://he.wikisource.org/w/index.php?oldid=" + item.revision;
+        assert.equal(await dialog.locator(".pinned-source").getAttribute("href"), source);
+        assert.ok(body.includes(source));
+      } else {
+        assert.equal(await dialog.locator(".pinned-source").count(), 0);
+      }
+      for (const name of item.candidates) {
+        assert.ok((await dialog.locator(".evidence-candidates").textContent()).includes(name));
+        assert.ok(body.includes(name));
+      }
+    };
+    const preview = async type => {
+      for (const width of [390,1360]) {
+        await page.setViewportSize({width, height:width === 390 ? 1210 : 1060});
+        await page.evaluate(() => document.fonts.ready);
+        assert.ok(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth));
+        if (process.env.FINDING_PREVIEWS) await page.screenshot({
+          path:path.join(process.env.FINDING_PREVIEWS, language+"-evidence-"+type+"-"+width+".png")});
+      }
+    };
+    await trigger.waitFor();
+    assert.equal(await page.evaluate(() => performance.getEntriesByType("resource")
+      .filter(entry => entry.name.includes("/data/evidence/")).length), 0);
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const external = JSON.parse(read("data/evidence/external-0.json"));
+    const items = external.groups[0];
+    assert.equal(items.length, results.external.rows[0][2]);
+    await verifyItem(external, items[0]);
+    assert.ok(await dialog.locator(".evidence-head button").evaluate(node => node === document.activeElement));
+    if (results.verified) assert.ok((await dialog.innerText()).includes(external.proof_digest.slice(0,12)));
+    await preview("external");
+    const credit = dialog.locator("input[type=checkbox]");
+    assert.equal(await credit.isChecked(), false);
+    assert.match(await details(), /No site credit requested|ללא קרדיט באתר/);
+    await credit.check();
+    assert.match(await details(), /I would like site credit|ארצה קרדיט באתר/);
+    await dialog.locator(".evidence-pager button").last().click();
+    await verifyItem(external, items[1]);
+    assert.ok(!(await details()).includes(items[0].id));
+    assert.equal(await credit.isChecked(), false);
+    await dialog.locator("select").selectOption(String(items.length - 1));
+    await verifyItem(external, items.at(-1));
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({state:"hidden"});
+    assert.ok(await trigger.evaluate(node => node === document.activeElement));
+
+    // The 231 citations in the first title group fill the first payload.
+    // The second visible row must request the next page of evidence.
+    if (items.length + results.external.rows[1][2] > 250) {
+      await page.locator(".view-evidence").nth(1).click();
+      const next = JSON.parse(read("data/evidence/external-1.json"));
+      await verifyItem(next, next.groups[0][0]);
+      assert.equal(next.groups[0][0].citation, results.external.rows[1][0]);
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({state:"hidden"});
+    }
+
+    // The first filtered row comes from a later evidence page, not group zero.
+    const index = results.internal.rows.length - 1;
+    const row = results.internal.rows[index];
+    await page.goto(base + "findings.html?type=internal&q=" + encodeURIComponent(row[0]));
+    await page.locator(".view-evidence").last().click();
+    const meta = JSON.parse(read("data/evidence/internal-" + Math.floor(index / 25) + ".json"));
+    await verifyItem(meta, meta.groups[index % 25][0]);
+    await dialog.locator(".evidence-head button").click();
+    assert.equal(await page.inputValue("#q"), row[0]);
+
+    for (const type of ["ambiguous","coverage"]) {
+      await page.goto(base + "findings.html?type=" + type);
+      await trigger.click();
+      const evidence = JSON.parse(read("data/evidence/" + type + "-0.json"));
+      const item = evidence.groups[0][0];
+      await verifyItem(evidence, item);
+      if (type === "ambiguous") {
+        assert.ok(item.candidates.includes("body"));
+        assert.ok(item.candidates.some(name => /^sch/.test(name)));
+      } else {
+        assert.ok((await dialog.innerText()).includes(results.coverage.rows[0][0]));
+        assert.equal(item.revision, null);
+      }
+      await preview(type);
+      await page.keyboard.press("Escape");
+    }
+
+    for (const stale of [false, true]) {
+      await page.route("**/data/evidence/**", route => stale ?
+        route.fulfill({json:{...external,snapshot:"another-edition"}}) : route.abort());
+      await page.goto(base + "findings.html?type=external");
+      await trigger.click();
+      await dialog.locator("[role=status] a").waitFor();
+      assert.equal(await dialog.locator("[role=status] a").getAttribute("href"),
+        await page.getAttribute("#raw-report","href"));
+      assert.equal(await dialog.locator(".evidence-draft").count(), 0);
+      await page.keyboard.press("Escape");
+      assert.ok(await page.locator(".evidence-link").first().isVisible());
+    }
+  });
+}
+
 test("Hebrew law aliases resolve to parent laws and preserve ambiguous names", async t => {
   const page = await open(t, "he", "laws.html?q=" + encodeURIComponent("חוק הלאום"));
   await page.waitForSelector("tbody tr");
