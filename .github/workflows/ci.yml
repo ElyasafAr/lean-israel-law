@@ -36,7 +36,19 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm test
         env:
+          FINDING_PREVIEWS: ${{ runner.temp }}/finding-previews
           PENSION_PREVIEWS: ${{ runner.temp }}/pension-previews
+      - name: Build the offline source comparison fixture
+        run: python3 tools/test_compare_sources.py
+      - name: Save bilingual finding previews and synthetic source comparison
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: finding-review
+          path: |
+            ${{ runner.temp }}/finding-previews
+            build/openlaw-sample.json
+          retention-days: 7
       - name: Save pension design previews for review
         if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
