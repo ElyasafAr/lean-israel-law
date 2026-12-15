@@ -1,0 +1,137 @@
+{
+  "source": "R3023928L111:bcad1da8c003db951db111f3355f04fcde931d343dc3dcb45f4fdee77ae99e23",
+  "quote": "לא יזדקק בית-הדין לעבודה לתביעה אזרחית בשל הפרת הוראות חוק זה שהוגשה לאחר שחלפו חמש שנים מיום שנוצרה העילה, ולעניין תביעה של דורש עבודה - שלוש שנים.",
+  "effect": "The Labour Court will not entertain a civil claim for breach of this law that was filed after five years from the day the cause arose, or after three years if it is a job seeker's claim.",
+  "limits": "Models only the time bar of section 14 for a civil claim for breach of this law before the Labour Court. Inputs are whole years plus extra days between the day the cause arose and filing. extraDaysElapsed is the remainder after the last completed anniversary (0 to 365); inputs outside that contract are not modeled and simply give false. Filing exactly on the anniversary is treated as not barred because day-counting rules are not modeled. Reader-supplied judgments: civilClaimUnderLaw presumes the law applies to this employer and work (the section 21(b) and (c) exclusions, such as an employer of fewer than six employees, are not modeled), includes a breach deemed under section 20א(א), and does not cover claims under the Addendum statutes, because section 14 says only 'this law'. beforeLaborCourt is a separate fact because section 14 names only the Labour Court. Section 10(א) gives that court exclusive jurisdiction, but section 18יג(ב)(5) also mentions another competent court and an employment committee, and the text does not say whether the bar reaches them. jobSeekerClaim means a claim in the capacity of a job seeker (דורש עבודה). Section 1 does not define the term, and the text does not say whether that status is judged at the time of the breach or of filing, or who counts when an organization or the Commissioner sues (sections 12 and 18יג). Not modeled: when a cause arises (continuing or late-discovered breach), tolling or extension under other law if any (including the mediation route in section 18יג(ב)(3), which invokes Courts Law section 79ג, not in the source, so any effect on counting is unknown), whether the defendant must raise the bar, whether the bar is procedural or extinguishes the right, limits in other statutes, and which amended wording governs a cause that arose before the latest amendment. The Commissioner's discretionary power to reject a complaint at the threshold when more than a year has passed since the cause arose (section 18יג(ב)(1)) is a separate, non-court mechanism and is not modeled. A false result leaves other grounds open.",
+  "facts": {
+    "civilClaimUnderLaw": "Bool",
+    "beforeLaborCourt": "Bool",
+    "jobSeekerClaim": "Bool",
+    "wholeYearsElapsed": "Nat",
+    "extraDaysElapsed": "Nat"
+  },
+  "when": "civilClaimUnderLaw and beforeLaborCourt and ((not jobSeekerClaim and (wholeYearsElapsed > 5 or (wholeYearsElapsed == 5 and extraDaysElapsed > 0))) or (jobSeekerClaim and (wholeYearsElapsed > 3 or (wholeYearsElapsed == 3 and extraDaysElapsed > 0))))",
+  "requires": "civilClaimUnderLaw and beforeLaborCourt and wholeYearsElapsed >= 3 and (jobSeekerClaim or wholeYearsElapsed >= 5)",
+  "examples": [
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": false,
+        "wholeYearsElapsed": 5,
+        "extraDaysElapsed": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": false,
+        "wholeYearsElapsed": 4,
+        "extraDaysElapsed": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": false,
+        "wholeYearsElapsed": 5,
+        "extraDaysElapsed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": false,
+        "wholeYearsElapsed": 5,
+        "extraDaysElapsed": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": true,
+        "wholeYearsElapsed": 3,
+        "extraDaysElapsed": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": true,
+        "wholeYearsElapsed": 3,
+        "extraDaysElapsed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": true,
+        "wholeYearsElapsed": 2,
+        "extraDaysElapsed": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": false,
+        "wholeYearsElapsed": 3,
+        "extraDaysElapsed": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": true,
+        "wholeYearsElapsed": 4,
+        "extraDaysElapsed": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": false,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": false,
+        "wholeYearsElapsed": 7,
+        "extraDaysElapsed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": false,
+        "jobSeekerClaim": false,
+        "wholeYearsElapsed": 7,
+        "extraDaysElapsed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaimUnderLaw": true,
+        "beforeLaborCourt": true,
+        "jobSeekerClaim": false,
+        "wholeYearsElapsed": 1,
+        "extraDaysElapsed": 1
+      },
+      "supports": false
+    }
+  ]
+}
