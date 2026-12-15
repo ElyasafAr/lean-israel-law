@@ -1,0 +1,189 @@
+{
+  "source": "R2935343L69:7449713c8270d31669a9075c29f8c8f77189d2b3e56e0ef4c6f190b22dc534b9",
+  "quote": "מעסיק יהיה פטור מחובתו לשלם דמי מחלה לעובדו על פי הוראות",
+  "effect": "Where the employer insured the employee for sick pay in a provident fund (קופת גמל, as defined in §1) by one of the three routes of §8 (the branch collective-agreement fund; failing such an agreement, a fund the employee consented to in writing; failing that consent, the largest national fund), on terms no worse than that route's benchmark, the employer is exempt from its duty to pay sick pay under §§2-7, subject to §4(c), which keeps the entitlement for sick periods the insurance does not pay.",
+  "limits": "Models only the exemption from the sick-pay payment duty under §§2-7 that §8 gives when the employer insured the employee in a provident fund (קופת גמל, as defined in §1) by one of its three routes. SCOPE OF EXEMPTION: §4(c) separately keeps the statutory entitlement for any sick period the insurance does not pay, except a waiting or qualification period in the policy, so a true result does not mean the employee has no sick pay entitlement. §4א (dismissal), §§10-12 and the employer's other duties are not modelled. QUOTE: the quote anchors only the exemption itself. The three routes, their conditions and their order come from paragraphs (1)-(3) of the same section. FACTS ARE READER JUDGMENTS. statutoryEmployee: the person is an employee as defined in §1 (one whose sick pay is not regulated by a collective agreement); a true result presupposes it. branchAgreement: a collective agreement of the kind described in paragraph (1) exists for the employee's branch. 'Collective agreement' has the §1 meaning, which includes another collective arrangement and an extension order, registered or not. 'Branch' (ענף) is not defined in the law, and which fund holds the largest number of insured employees, in the branch or in the country, is not decided here. branchFundInsured: the employer insured the employee in the branch fund of paragraph (1). consentFundInsured: the employer insured the employee in a fund the employee consented to; it is entered false when consentGiven is false. nationalFundInsured: the employer insured the employee in the fund with the largest number of insured employees in the country. Whether a fund is a provident fund as defined in §1 is also the reader's call. TERMS: the three TermsOk facts are three different comparisons, and each is entered false when the employee was not insured by that route. (1) branchTermsOk: terms no worse than the terms of insurance of the largest number of employees in the branch who are insured in that insurance by collective agreement. (2) consentTermsOk: terms no worse than those under which the largest number of employees in the country are insured by collective agreement. (3) nationalTermsOk: terms no worse than the terms of insurance of the employees insured in the largest national fund. Equal terms are entered as true (the text says 'not inferior'). Whether terms are compared as a package or term by term is open. ORDER OF ROUTES: read as a cascade. Paragraph (2) applies 'in the absence of' a paragraph (1) agreement, which its text states. Paragraph (3) says only that consent 'as in paragraph (2)' was not given. This draft also requires no branch agreement for it. A competing reading would let paragraph (3) apply even where a branch agreement exists. The examples with branchAgreement true and only a national-fund insurance record that this passage alone does not establish the exemption on the cascade reading; the competing reading is left open. CONSENT: consentGiven means the employee gave written consent as in paragraph (2) to some fund, whether or not it is the fund the employer used. Consent to fund X while the employer insures in a different fund is entered consentGiven true and consentFundInsured false. This draft then treats paragraph (3) as unavailable, so the result is false. A competing reading would treat consent to a different fund as not being consent as in paragraph (2) and so open paragraph (3). That reading is left open. §9 treats written consent of a majority of the employees at a workplace as consent of all of them and requires two thirds to change it. The reader decides whether that satisfies consentGiven. Timing and withdrawal of consent are not modelled. NOT MODELLED: whether the insurance was in force and premiums were paid for the illness in question. AMENDMENT: the only amendment marked on §8 in the pinned source is תשע\"ד, which matches the terminology replacement (מעביד to מעסיק) listed in the source header. Whether the pinned text is the current consolidated text was not checked against the live law. REQUIRES: the proved necessary condition (some route's insurance exists on terms no worse than its benchmark) follows from all three paragraphs under either reading of the order. It is a restriction on the facts, not an extra rule. A false result leaves other grounds open.",
+  "facts": {
+    "statutoryEmployee": "Bool",
+    "branchAgreement": "Bool",
+    "branchFundInsured": "Bool",
+    "branchTermsOk": "Bool",
+    "consentGiven": "Bool",
+    "consentFundInsured": "Bool",
+    "consentTermsOk": "Bool",
+    "nationalFundInsured": "Bool",
+    "nationalTermsOk": "Bool"
+  },
+  "when": "statutoryEmployee and ((branchAgreement and branchFundInsured and branchTermsOk) or (not branchAgreement and consentGiven and consentFundInsured and consentTermsOk) or (not branchAgreement and not consentGiven and nationalFundInsured and nationalTermsOk))",
+  "requires": "(branchFundInsured and branchTermsOk) or (consentFundInsured and consentTermsOk) or (nationalFundInsured and nationalTermsOk)",
+  "examples": [
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": true,
+        "branchFundInsured": true,
+        "branchTermsOk": true,
+        "consentGiven": false,
+        "consentFundInsured": false,
+        "consentTermsOk": false,
+        "nationalFundInsured": false,
+        "nationalTermsOk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": true,
+        "branchFundInsured": true,
+        "branchTermsOk": false,
+        "consentGiven": false,
+        "consentFundInsured": false,
+        "consentTermsOk": false,
+        "nationalFundInsured": false,
+        "nationalTermsOk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": true,
+        "branchFundInsured": false,
+        "branchTermsOk": false,
+        "consentGiven": true,
+        "consentFundInsured": true,
+        "consentTermsOk": true,
+        "nationalFundInsured": false,
+        "nationalTermsOk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": true,
+        "branchFundInsured": false,
+        "branchTermsOk": false,
+        "consentGiven": false,
+        "consentFundInsured": false,
+        "consentTermsOk": false,
+        "nationalFundInsured": true,
+        "nationalTermsOk": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": false,
+        "branchFundInsured": false,
+        "branchTermsOk": false,
+        "consentGiven": true,
+        "consentFundInsured": true,
+        "consentTermsOk": true,
+        "nationalFundInsured": false,
+        "nationalTermsOk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": false,
+        "branchFundInsured": false,
+        "branchTermsOk": false,
+        "consentGiven": true,
+        "consentFundInsured": true,
+        "consentTermsOk": false,
+        "nationalFundInsured": false,
+        "nationalTermsOk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": false,
+        "branchFundInsured": false,
+        "branchTermsOk": false,
+        "consentGiven": true,
+        "consentFundInsured": false,
+        "consentTermsOk": false,
+        "nationalFundInsured": true,
+        "nationalTermsOk": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": false,
+        "branchFundInsured": false,
+        "branchTermsOk": false,
+        "consentGiven": false,
+        "consentFundInsured": false,
+        "consentTermsOk": false,
+        "nationalFundInsured": true,
+        "nationalTermsOk": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": false,
+        "branchFundInsured": false,
+        "branchTermsOk": false,
+        "consentGiven": false,
+        "consentFundInsured": false,
+        "consentTermsOk": false,
+        "nationalFundInsured": true,
+        "nationalTermsOk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": false,
+        "branchFundInsured": false,
+        "branchTermsOk": false,
+        "consentGiven": false,
+        "consentFundInsured": false,
+        "consentTermsOk": false,
+        "nationalFundInsured": false,
+        "nationalTermsOk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryEmployee": false,
+        "branchAgreement": true,
+        "branchFundInsured": true,
+        "branchTermsOk": true,
+        "consentGiven": false,
+        "consentFundInsured": false,
+        "consentTermsOk": false,
+        "nationalFundInsured": false,
+        "nationalTermsOk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "statutoryEmployee": true,
+        "branchAgreement": true,
+        "branchFundInsured": true,
+        "branchTermsOk": true,
+        "consentGiven": true,
+        "consentFundInsured": false,
+        "consentTermsOk": false,
+        "nationalFundInsured": true,
+        "nationalTermsOk": false
+      },
+      "supports": true
+    }
+  ]
+}
