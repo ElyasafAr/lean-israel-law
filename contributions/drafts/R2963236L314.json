@@ -1,0 +1,87 @@
+{
+  "source": "R2963236L314:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "מעסיק חייב לנהל פנקס שבו יירשמו ביחס לכל נער המועסק על ידיו, הפרטים שייקבעו בתקנות.\n: (ב) שר העבודה יקבע, בהודעה שתפורסם ברשומות, את סוגי המעסיקים שעליהם חל סעיף זה",
+  "effect": "An employer of a minor (under 18) whose type of employer the Minister has designated under §31(b) as a type to which §31 applies is under a duty to keep a register in which the prescribed details of each minor it employs are entered. Only the existence of the duty is modeled, not the register's contents.",
+  "limits": "Models only whether the duty to keep a register attaches. It does not model what must be entered (left to regulations, cited in a note but not in this source), whether the register was actually kept, or any penalty or evidentiary consequence of not keeping it (see §33c(a)(6) and §24a(d)). 'Minor' (נער) is read as under 18 by completed years on the day the duty is assessed, meaning a child under 16 or a young person from 16 to under 18, so someone aged 18 or over is outside this rule even if compulsory schooling still applies to them. A minor who turns 18 during the employment, and whether earlier entries must still be kept, are not modeled. worksForEmployer is an external judgment that the work counts as employment under §1(b) or §1(c): work for another person in any work, including peddling and including without an employment contract (§1(b)(2)); work in a place where the work is not solely for the minor's own needs, including a vocational training centre the Minister declared (§1(b)(3)); work for the minor's parents only in their business or profession, and not occasional work outside industry or agricultural work on the parents' farm (§1(b)(1)); and a child's one-off or unpaid public, artistic or advertising appearance (§1(c)). The examples with worksForEmployer false stand for any of these exclusions without separating them. The designation condition rests on §31(b), which is part of the quote: the Minister fixes, by a notice in Reshumot, 'the types of employers to which this section applies'. This draft reads that as making designation a condition of the duty. The title of the notice cited in a note ('types of employers obliged to keep a register for recording minors'), §26(d) (a permit holder 'if he keeps a register under §31') and §33c(a)(6) (not keeping a register 'in accordance with provisions under §31') point the same way, but they do not settle it. A competing reading that §31(a) binds every employer of a minor unless the Minister excludes a type is not modeled, so a failed test leaves that reading open. The rule stays a sufficient condition under either reading. typeDesignated is an external judgment that the employer's type is among those designated. The notice (Reshumot 5718, p. 391) is only cited in a note, its content is not in this source, and later changes to it are not checked. §41 treats the State as an employer like any other, so no separate exception for State employers is modeled. The Minister's power to make the register part of another register is not modeled. Whether the employment itself is lawful (age floor in §2, permits) is not modeled. §31(a) has no lawfulness condition, so the age-14 example supports the duty, and a competing reading limiting the duty to lawful employment is left open. The requires condition says only that the work is employment and the person is under 18. That is necessary under either reading of §31(a), and it follows directly from the sufficient condition, so the Lean proof adds little beyond the examples. Designation is left out of requires on purpose because it is the unresolved reading. Assumes the pinned text applies to the relevant dates. A failed test leaves other rules open.",
+  "facts": {
+    "worksForEmployer": "Bool",
+    "ageYears": "Nat",
+    "typeDesignated": "Bool"
+  },
+  "when": "worksForEmployer and ageYears < 18 and typeDesignated",
+  "requires": "worksForEmployer and ageYears <= 17",
+  "examples": [
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 15,
+        "typeDesignated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 16,
+        "typeDesignated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 17,
+        "typeDesignated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 14,
+        "typeDesignated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 18,
+        "typeDesignated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 35,
+        "typeDesignated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": true,
+        "ageYears": 16,
+        "typeDesignated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": false,
+        "ageYears": 16,
+        "typeDesignated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "worksForEmployer": false,
+        "ageYears": 17,
+        "typeDesignated": false
+      },
+      "supports": false
+    }
+  ]
+}
