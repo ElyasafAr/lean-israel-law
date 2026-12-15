@@ -257,6 +257,14 @@ Of the {{executable.refs_to_laws_not_in_force}} citations to laws marked out of 
 {{executable.refs_to_laws_not_in_force_by_source.unknown}} from instruments with unknown status.
 A transition clause may deliberately cite an earlier law.
 
+### Compare sources offline
+
+The [OpenLawIL audit](tools/OPENLAW.md) compares a separately pinned export
+with this Wikisource catalog. They share an editorial source. Only unique
+registry identifiers can establish an automatic match in this comparison.
+Title and historical name candidates stay open. Ordinary builds use the
+existing snapshots and need no provider access.
+
 ## Run locally
 
 Preview the checked-in site with Python 3.9 or later.

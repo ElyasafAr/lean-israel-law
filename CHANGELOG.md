@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added optional OpenLawIL snapshot replay, registry gap probes and an offline comparison report.
+- נוספו השוואה מקומית לנתוני OpenLawIL ובדיקות נפרדות של מזהי הכנסת ודפי המקור.
+
 - Findings now describe snapshot lookups, candidate targets and registry ID gaps in both languages. The audit preserves all CSVs and the recorded proof inputs.
 - הממצאים מבחינים בין תוצאות בדיקה, יעדים אפשריים ופערי זיהוי במאגר הכנסת. כל קובצי הנתונים ותוצאות ההוכחה נשמרו.
 

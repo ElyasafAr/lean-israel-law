@@ -265,6 +265,14 @@ Of the 1,061 citations to laws marked out of force,
 642 from instruments with unknown status.
 A transition clause may deliberately cite an earlier law.
 
+### Compare sources offline
+
+The [OpenLawIL audit](tools/OPENLAW.md) compares a separately pinned export
+with this Wikisource catalog. They share an editorial source. Only unique
+registry identifiers can establish an automatic match in this comparison.
+Title and historical name candidates stay open. Ordinary builds use the
+existing snapshots and need no provider access.
+
 ## Run locally
 
 Preview the checked-in site with Python 3.9 or later.
