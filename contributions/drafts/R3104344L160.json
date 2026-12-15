@@ -1,0 +1,117 @@
+{
+  "source": "R3104344L160:08d505618ffbbf9cec25c400df9dcc68d536959d8314fa83c2d5c9411a5ce7fb",
+  "quote": "והוא יעמוד בתוקפו כל עוד ההחלטה על שעת חירום עומדת בתוקפה או עד מועד מוקדם יותר שנקבע בהיתר",
+  "effect": "Under §14(ג), a permit already given under §11(1א) has not lapsed on the checked day when the emergency decision on which it was given is still in force and the earlier date that the permit itself set, if it set one, has not yet been reached.",
+  "limits": "Covers only the duration sentence of §14(ג), for a permit under §11(1א). Whether a permit is a §11(1א) permit (permitUnderSection11_1a) is an external input. permitsOwnDecisionInForce means that the specific emergency decision on which this permit was given is in force on the checked day and has stayed in force since the permit took effect. A different or later decision does not count. If the original decision ended and another was declared later, supply false; the permit's fate under the new decision is not decided here. Overlapping decisions of the three kinds in §11(1א) are not modelled. Whether the decision is in force is an external judgment under the Civil Defense Law, the Reserve Service Law or the Police Ordinance, and for a reserve call-up order, which is issued rather than declared, the day it stops being in force is itself a judgment. The operative text of §11(1א) and of §14(ג) says 'החלטה על שעת חירום', while the definition inside §11(1א) defines 'החלטה על מצב חירום' (three kinds); they are read as one decision, so any of the three kinds counts. Assumes the permit was validly given and had already taken effect on the checked day. Its start date, how it was issued and any early revocation are not modelled. dayChecked and earlierDate are day numbers on one shared count, and earlierDate is ignored when permitSetsEarlierDate is false. The words 'עד מועד' do not say whether the named day is still covered, so the named day itself is left open: a false result there means this rule alone does not establish validity, not that the permit has lapsed. The text gives no rule for a permit that names a later date than the end of the decision; it is treated as not extending the permit beyond the decision, and that reading is not settled. The first part of §14(ג) lets a permit cover the area of the decision or an area outside it. Both are assumed to last the same time and the area is not an input. A true result means only that §14(ג) alone does not end the permit on the checked day. It does not mean the permit is valid or may be relied on. Other omitted rules can still cut it short: §14(א) conditions and limitations, §14(ב) range of hours, §13 orders limiting overtime allowed under §11, and the two-year limit on special permits in §15(ב). Whether that limit applies to a §11(1א) permit, which §14(ג) ties to the decision, and whether such a permit is general or special under §15(א), is unresolved. This text gives no rule on early cancellation of a special permit; §15(ב) only mentions publishing the cancellation or change of a general permit. A failed test leaves other grounds open.",
+  "facts": {
+    "permitUnderSection11_1a": "Bool",
+    "permitsOwnDecisionInForce": "Bool",
+    "permitSetsEarlierDate": "Bool",
+    "dayChecked": "Nat",
+    "earlierDate": "Nat"
+  },
+  "when": "permitUnderSection11_1a and permitsOwnDecisionInForce and (not permitSetsEarlierDate or dayChecked < earlierDate)",
+  "requires": "permitsOwnDecisionInForce",
+  "examples": [
+    {
+      "input": {
+        "permitUnderSection11_1a": true,
+        "permitsOwnDecisionInForce": true,
+        "permitSetsEarlierDate": false,
+        "dayChecked": 120,
+        "earlierDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitUnderSection11_1a": true,
+        "permitsOwnDecisionInForce": true,
+        "permitSetsEarlierDate": true,
+        "dayChecked": 120,
+        "earlierDate": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitUnderSection11_1a": true,
+        "permitsOwnDecisionInForce": true,
+        "permitSetsEarlierDate": true,
+        "dayChecked": 129,
+        "earlierDate": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitUnderSection11_1a": true,
+        "permitsOwnDecisionInForce": true,
+        "permitSetsEarlierDate": true,
+        "dayChecked": 130,
+        "earlierDate": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitUnderSection11_1a": true,
+        "permitsOwnDecisionInForce": true,
+        "permitSetsEarlierDate": true,
+        "dayChecked": 131,
+        "earlierDate": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitUnderSection11_1a": true,
+        "permitsOwnDecisionInForce": false,
+        "permitSetsEarlierDate": false,
+        "dayChecked": 120,
+        "earlierDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitUnderSection11_1a": true,
+        "permitsOwnDecisionInForce": false,
+        "permitSetsEarlierDate": true,
+        "dayChecked": 120,
+        "earlierDate": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitUnderSection11_1a": false,
+        "permitsOwnDecisionInForce": true,
+        "permitSetsEarlierDate": false,
+        "dayChecked": 120,
+        "earlierDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitUnderSection11_1a": true,
+        "permitsOwnDecisionInForce": true,
+        "permitSetsEarlierDate": false,
+        "dayChecked": 120,
+        "earlierDate": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitUnderSection11_1a": true,
+        "permitsOwnDecisionInForce": true,
+        "permitSetsEarlierDate": true,
+        "dayChecked": 0,
+        "earlierDate": 1
+      },
+      "supports": true
+    }
+  ]
+}
