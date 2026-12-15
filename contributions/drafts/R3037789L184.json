@@ -1,0 +1,175 @@
+{
+  "source": "R3037789L184:ef39e381cec80f2df2a1ce3d2b74a71477671aa6602f456ccd3f1947592f4a27",
+  "quote": "חברה, אגודה שיתופית או כל חבר אנשים אחר שלא נתן לעובד חופשה לפי חוק זה או שלא שילם, בלי צידוק מספיק ותוך זמן המתקבל על הדעת, דמי חופשה, פדיון חופשה או תמורת חופשה, רואים כאשם לעבירה גם כל חבר הנהלה, מנהל או פקיד של אותו חבר אנשים, ואפשר להביאו לדין ולהענישו כאילו עבר הוא את העבירה, אם לא הוכיח אחד משני אלה",
+  "effect": "When a company, cooperative society or other body of persons that employs an employee does not give the employee annual leave due under this Law, or does not pay leave pay, leave redemption or leave compensation within a reasonable time and without sufficient justification, each member of its management, manager or clerk is also deemed guilty of that offence and may be prosecuted and punished as if he had committed it himself, unless he proves that the offence was committed without his knowledge or that he took all appropriate measures to ensure that the provisions of this Law in connection with the offence in question would be complied with.",
+  "limits": "Models only the deeming of an officer's guilt in section 29, not the fine (section 28), court-ordered payment (section 30), limitation (section 31) or whether prosecution actually follows. The text does not say whether the body itself must first be charged or convicted, and the draft does not decide it. The two defences read: 'שהעבירה נעברה שלא בידיעתו' and 'שנקט כל האמצעים הנאותים כדי להבטיח שהוראות חוק זה בקשר לעבירה הנידונה יקוימו'; 'נאותים' is rendered 'appropriate'. The facts are external judgments and must carry these meanings. employerIsBodyOfPersons: the employer of the employee concerned is a company, cooperative society or other body of persons. isOfficerOfBody: the person is a member of that body's management, a manager or a clerk (פקיד). dueLeaveNotGiven: annual leave due to the employee under this Law was not given, and the time to give it under sections 6 and 7 has passed (leave may be given in the last month of the work year or during the following work year, and may be accumulated by agreement, so a missing leave mid-year is not enough). Because the leave must be due under this Law, it is false for an employee outside the Law under section 35(a), and for a short-term worker who gets leave compensation instead (sections 4, 15). notPaidWithinReasonableTime: an amount owed as leave pay, leave redemption or leave compensation under sections 10, 13 or 15 was not paid within a reasonable time. The payment dates in sections 11 and 15(c) are the natural reference, but the text does not define 'reasonable time'; forfeiture under section 12 is not modelled. hasSufficientJustification: there was sufficient justification for the failure. The draft reads it as relevant only to the payment limb, as in section 28(a)(2), so a justification never excuses a failure to give leave (examples 10 and 11); a competing reading applies it to both limbs. provedWithoutKnowledge and provedAllAppropriateMeasures: the officer has proved that defence; the text gives no standard of proof. Reads 'אחד משני אלה' as meaning proof of either defence is enough, which is the plain reading; examples 4, 5, 12 and 13 test it on both ways the offence can arise. The section has no numeric threshold, so the boundary cases are the one-defence cases. Based on Hebrew Wikisource revision 3037789, where section 29 carries no amendment marker; the current official text and any later amendment were not checked. A false result only means this section alone does not establish the effect. Needs human legal review.",
+  "facts": {
+    "employerIsBodyOfPersons": "Bool",
+    "isOfficerOfBody": "Bool",
+    "dueLeaveNotGiven": "Bool",
+    "notPaidWithinReasonableTime": "Bool",
+    "hasSufficientJustification": "Bool",
+    "provedWithoutKnowledge": "Bool",
+    "provedAllAppropriateMeasures": "Bool"
+  },
+  "when": "employerIsBodyOfPersons and isOfficerOfBody and (dueLeaveNotGiven or (notPaidWithinReasonableTime and not hasSufficientJustification)) and not provedWithoutKnowledge and not provedAllAppropriateMeasures",
+  "requires": "employerIsBodyOfPersons and isOfficerOfBody and (dueLeaveNotGiven or notPaidWithinReasonableTime) and not provedWithoutKnowledge and not provedAllAppropriateMeasures",
+  "examples": [
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": true,
+        "notPaidWithinReasonableTime": false,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": false,
+        "notPaidWithinReasonableTime": true,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": false,
+        "notPaidWithinReasonableTime": true,
+        "hasSufficientJustification": true,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": true,
+        "notPaidWithinReasonableTime": false,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": true,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": true,
+        "notPaidWithinReasonableTime": false,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": true,
+        "notPaidWithinReasonableTime": true,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": true,
+        "provedAllAppropriateMeasures": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": false,
+        "dueLeaveNotGiven": true,
+        "notPaidWithinReasonableTime": false,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": false,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": true,
+        "notPaidWithinReasonableTime": false,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": false,
+        "notPaidWithinReasonableTime": false,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": true,
+        "notPaidWithinReasonableTime": false,
+        "hasSufficientJustification": true,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": true,
+        "notPaidWithinReasonableTime": true,
+        "hasSufficientJustification": true,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": false,
+        "notPaidWithinReasonableTime": true,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": true,
+        "provedAllAppropriateMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsBodyOfPersons": true,
+        "isOfficerOfBody": true,
+        "dueLeaveNotGiven": false,
+        "notPaidWithinReasonableTime": true,
+        "hasSufficientJustification": false,
+        "provedWithoutKnowledge": false,
+        "provedAllAppropriateMeasures": true
+      },
+      "supports": false
+    }
+  ]
+}
