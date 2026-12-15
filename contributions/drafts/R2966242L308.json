@@ -1,0 +1,175 @@
+{
+  "source": "R2966242L308:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "שולם תשלום מהתשלומים המפורטים בפרט זה בעד תקופה שאינה התקופה האמורה [[בפרט 4(1)]], יש לציין לגבי אותו תשלום את התקופה שבעדה שולם",
+  "effect": "Where section 24 applies and the regular wage or another payment of the kind listed in item 5(2)-(3) of the Schedule was paid, with a payslip, for a period lying wholly before or wholly after the calendar period stated under item 4(1), the payroll ledger and the payslip must each state, for that payment, the period for which it was paid (last sentence of Schedule item 5, applied through section 24(b)).",
+  "limits": "Sufficient condition only; a false result leaves other grounds open and is not a finding that no duty exists. (1) Scope of the reading: the quoted words say 'a period that is not the period stated in item 4(1)', which on its face covers any period that is not identical to the payslip period. This draft claims only the clearest case, where the two day ranges are disjoint (the payment's period lies wholly before or wholly after the payslip period), because then no part of the payment is for the stated period on any reading. That is a conservative modelling choice, not something the text requires. Examples 5 to 8 show the cases it leaves open: a range that overlaps the pay period by one day at either end (70-100, 129-158), a sub-period inside the pay period (105-111), and a range that contains the pay period (1-365, such as annual convalescence pay in a monthly payslip). For those the literal wording may well favour a duty, and false means only that this rule does not establish it. Human review should decide whether to widen it; if widened, requires must change at the same time, because it would then merely restate when. Payments with no single contiguous period (a lump bonus with no stated period, or non-contiguous days) cannot be written as one range and are outside the model. (2) Where the duty comes from: the quoted sentence is impersonal ('יש לציין') and names no bearer or document. That the payroll ledger and the payslip must each carry the period comes from section 24(b), which requires both to include the details listed in the Schedule, read with the Schedule heading and the definitions in 24(a); it is not stated in the quote. (3) Payments covered: only the regular wage (item 5(2)) and the other payments in item 5(3). The hourly value in 5(1) is a rate and 5(4) to 5(6) are totals, so whether 'payments listed in this item' reaches them is left open. Deductions (item 6) and employer contributions (item 7) are not item 5 payments. (4) Facts: the day numbers share one counter and model the calendar period for the payslip (item 4(1)) and the period for which the payment was paid, not the date it was paid. regularOrOtherPayment says the payment is of the item 5(2)-(3) kind. paidWithThisPayslip assumes the payment was actually paid and belongs on this payslip, which the text does not define. householdEmployerExempt glosses 24(d): it is true if an individual employs the worker outside his business or profession and no order of the Minister, approved by the Knesset Labour, Welfare and Health Committee, applies section 24 to that kind of employer; an unchecked or conditional order counts as true and the rule stays silent. That the payer is an employer who owes the worker a payslip is assumed. (5) Dates: the Schedule (תשס\"ח) and item 5 (תשע\"א) carry amendment tags, and the pinned text has no commencement or transitional provision for them (section 36 gives only the 1958 start), so from which payment date this sentence applies is not checked. The Minister may also change the Schedule by order under 24(e)(1); no later order was checked. (6) Not modelled: how the period note must be written, the deadline in 24(c), and the penalties and remedies in 25ב and 26א and the burden-of-proof rule in 26ב. (7) requires only weakens when (section 24 not disapplied and the periods not identical), so the Lean proof is structural plus the example replay and carries no independent legal content; correspondence with the Hebrew rests on human review.",
+  "facts": {
+    "householdEmployerExempt": "Bool",
+    "regularOrOtherPayment": "Bool",
+    "paidWithThisPayslip": "Bool",
+    "payslipPeriodStart": "Nat",
+    "payslipPeriodEnd": "Nat",
+    "paymentPeriodStart": "Nat",
+    "paymentPeriodEnd": "Nat"
+  },
+  "when": "not householdEmployerExempt and regularOrOtherPayment and paidWithThisPayslip and payslipPeriodStart <= payslipPeriodEnd and paymentPeriodStart <= paymentPeriodEnd and (paymentPeriodEnd < payslipPeriodStart or paymentPeriodStart > payslipPeriodEnd)",
+  "requires": "not householdEmployerExempt and (paymentPeriodStart != payslipPeriodStart or paymentPeriodEnd != payslipPeriodEnd)",
+  "examples": [
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 70,
+        "paymentPeriodEnd": 99
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 130,
+        "paymentPeriodEnd": 159
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 50,
+        "paymentPeriodEnd": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 100,
+        "paymentPeriodEnd": 129
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 70,
+        "paymentPeriodEnd": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 129,
+        "paymentPeriodEnd": 158
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 105,
+        "paymentPeriodEnd": 111
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 1,
+        "paymentPeriodEnd": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": true,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 70,
+        "paymentPeriodEnd": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": false,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 70,
+        "paymentPeriodEnd": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": false,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 70,
+        "paymentPeriodEnd": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 100,
+        "payslipPeriodEnd": 129,
+        "paymentPeriodStart": 99,
+        "paymentPeriodEnd": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "householdEmployerExempt": false,
+        "regularOrOtherPayment": true,
+        "paidWithThisPayslip": true,
+        "payslipPeriodStart": 129,
+        "payslipPeriodEnd": 100,
+        "paymentPeriodStart": 70,
+        "paymentPeriodEnd": 99
+      },
+      "supports": false
+    }
+  ]
+}
