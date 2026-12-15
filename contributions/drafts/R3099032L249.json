@@ -1,0 +1,245 @@
+{
+  "source": "R3099032L249:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "אם תוך שלושה ימים מיום ההחלטה על תיווך לא הסכימו הצדדים על מינוי המתווך, רשאי שר העבודה למנות מתווך מתוך הרשימה המוסכמת",
+  "effect": "After a decision to mediate in a labour dispute between the State as employer and the workers' organization that represents the majority of the workers the dispute concerns (§44a(2) with §3), the Minister of Labour may appoint a particular person as mediator, if that person is on the agreed list, once the three-day period from the decision has run out without the parties agreeing on who the mediator will be.",
+  "limits": "Sufficient condition for the Minister's authority to appoint a given person under the second clause of §44a(3). It does not say the Minister must appoint (the text says רשאי, may), who should be chosen, or that the appointment is otherwise valid. When appointeeOnAgreedList is false, this rule alone does not authorise that appointment; it does not decide whether another provision could. Scope facts follow §44a(2) and the lead-in, which are outside the quote. stateIsEmployerParty is that the State, as employer, is a party to the dispute. isSection2LabourDispute is that the dispute is a labour dispute under §2 (a listed subject, not an individual dispute). otherPartyIsRepresentativeOrg is that the other party is the workers' organization that represents the majority of the workers the dispute concerns (§3), not the elected representation that §3 allows only where there is no such organization. Whether (3) also reaches other State-party disputes is unresolved and left open. decidedToMediate is that the decision on mediation was a decision to mediate. A decision not to mediate leaves no mediator to appoint, so it is not supported. Who made the decision (§44a(1) gives it to the Minister) is not modelled. appointeeOnAgreedList is that the person is on the list of mediators who are not State employees, agreed between the State and the organization representing the most State employees, which presupposes that such a list exists and is not exhausted. Day counting is read from the staged Interpretation Law (revision 2934042), which applies by default (its §1) and whose rules §44a does not displace; no contrary context was found. Its §3 defines יום as midnight to midnight, so days are calendar days, not working days. Its §10(א) says that in a period fixed in days מיום פלוני that day is not counted. So daysSinceDecision is the calendar-day index after the day of the decision, with the decision day as 0, and day 3 is the last day of the three-day period. The power is supported only from the next day, day 4. A reading in which the decision day counts as day 1, so that the power arises on day 3, is disfavoured by §10(א) and is not modelled. The day-3 example is false under this rule alone, not a finding that the power is absent. Its §10(ג) counts rest, recess and holiday days unless they are the last days of the period, so such days at the end extend it. restDaysFromDayThree is the number of consecutive rest, recess or statutory holiday days starting with day 3, and 0 when day 3 is an ordinary day. The model ends the period at day 3 plus that number and supports the power only after it. Whether a day is such a day is an external judgment. agreedWithinThreeDays is any agreement of the parties on who the mediator will be, reached by the end of day 3, whether or not the person is on the list. It blocks support because the text conditions on non-agreement. An off-list agreement may be ineffective under (2), but the model still treats it as blocking and leaves that open. agreedAfterThreeDays is such an agreement reached after day 3 and before the Minister appoints. The text does not say whether it displaces the Minister's power or whether the first clause of (3) then makes the agreed mediator serve, so it is read conservatively as blocking and left open. Not modelled: the first clause of (3), the rest of (2), the Chief Commissioner's role in §6, the amendment dates (תשל\"ב, תשע\"ד), and whether the text is in force today. The requires condition (at least 3 days after the decision day) follows from the trigger (more than 3 days plus any rest days) by arithmetic and holds under either day-count reading. Lean checks it, but it is a consistency check, not independent assurance. A failed test leaves other grounds open.",
+  "facts": {
+    "stateIsEmployerParty": "Bool",
+    "isSection2LabourDispute": "Bool",
+    "otherPartyIsRepresentativeOrg": "Bool",
+    "decidedToMediate": "Bool",
+    "daysSinceDecision": "Nat",
+    "restDaysFromDayThree": "Nat",
+    "agreedWithinThreeDays": "Bool",
+    "agreedAfterThreeDays": "Bool",
+    "appointeeOnAgreedList": "Bool"
+  },
+  "when": "stateIsEmployerParty and isSection2LabourDispute and otherPartyIsRepresentativeOrg and decidedToMediate and daysSinceDecision > restDaysFromDayThree + 3 and not agreedWithinThreeDays and not agreedAfterThreeDays and appointeeOnAgreedList",
+  "requires": "daysSinceDecision >= 3",
+  "examples": [
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 4,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 3,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 2,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 0,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": true,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": true,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": false,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": false,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": false,
+        "decidedToMediate": true,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": false,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 0,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 4,
+        "restDaysFromDayThree": 1,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 1,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 5,
+        "restDaysFromDayThree": 2,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateIsEmployerParty": true,
+        "isSection2LabourDispute": true,
+        "otherPartyIsRepresentativeOrg": true,
+        "decidedToMediate": true,
+        "daysSinceDecision": 6,
+        "restDaysFromDayThree": 2,
+        "agreedWithinThreeDays": false,
+        "agreedAfterThreeDays": false,
+        "appointeeOnAgreedList": true
+      },
+      "supports": true
+    }
+  ]
+}
