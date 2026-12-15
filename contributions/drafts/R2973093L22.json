@@ -1,0 +1,95 @@
+{
+  "source": "R2973093L22:63371cac729f89462ccc4c5160b18991c5cd8593123a94f0f8a7c01f7e7bed45",
+  "quote": "הוראות סעיף קטן (א) יחולו על כל מעסיק שהוא גוף ציבורי וכן על כל מעסיק שאינו גוף ציבורי המעסיק יותר מ־25 עובדים.",
+  "effect": "Section 3(a) applies to this employer.",
+  "limits": "Models only §3(b) in the pinned text (oldid 2973093). publicBody is an external classification under §1: a body listed in the Schedule, including a body added under §6. This rule does not read the Schedule. employeeCount is a headcount, not a full-time equivalent. The text does not define part-time workers, and the date of the count is an input. isEmployer is an input because the sentence applies to a מעסיק. A public body has no minimum headcount here, so a count of zero still supports the rule when that body is an employer. יותר מ־25 means strictly more than 25, so 25 workers do not bring a non-public employer inside §3(a). §8, which gives the State the status of any other employer, is not a separate trigger. This rule does not decide a breach of §2, exclusive jurisdiction, damages, the 50,000 or 500,000 exemplary caps, CPI indexation under §3(a2), an injunction, or the false-complaint bar in §3(c). That bar can still deny a remedy. A failed test leaves other grounds open.",
+  "facts": {
+    "isEmployer": "Bool",
+    "publicBody": "Bool",
+    "employeeCount": "Nat"
+  },
+  "when": "isEmployer and (publicBody or (not publicBody and employeeCount > 25))",
+  "requires": "isEmployer and (publicBody or employeeCount > 25)",
+  "examples": [
+    {
+      "input": {
+        "isEmployer": true,
+        "publicBody": true,
+        "employeeCount": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployer": true,
+        "publicBody": true,
+        "employeeCount": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployer": true,
+        "publicBody": true,
+        "employeeCount": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployer": true,
+        "publicBody": false,
+        "employeeCount": 26
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployer": true,
+        "publicBody": false,
+        "employeeCount": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployer": true,
+        "publicBody": false,
+        "employeeCount": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployer": true,
+        "publicBody": false,
+        "employeeCount": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployer": true,
+        "publicBody": false,
+        "employeeCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployer": false,
+        "publicBody": true,
+        "employeeCount": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployer": false,
+        "publicBody": false,
+        "employeeCount": 26
+      },
+      "supports": false
+    }
+  ]
+}
