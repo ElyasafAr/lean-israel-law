@@ -1,0 +1,301 @@
+{
+  "source": "R3011349L96:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "לא ננקטו אמצעים כאמור בהתראה, חזקה היא שהמנהל הכללי בתאגיד הפר את חובתו לפי סעיף קטן (א), וניתן להטיל עליו עיצום כספי בשיעור של 50% מסכום העיצום הכספי שהיה ניתן להטיל על יחיד המעסיק עובדים שלא במסגרת עסק, משלח יד או פעילות ציבורית, בשל אותה הפרה, אלא אם כן הוכיח כי עשה כל שניתן כדי למלא את חובתו",
+  "effect": "When a corporate employer violated a Second Schedule provision, the Commissioner sent a warning to its general manager, the period stated in the warning has ended, and the measures stated in the warning were not taken, a financial sanction on the general manager may be imposed, and the amount this passage supports is exactly 50% of the amount that could be imposed, for the same violation, on an individual who employs workers outside any business, occupation (משלח יד) or public activity, unless the general manager proves he did all that was possible to fulfil his duty under subsection (א).",
+  "limits": "Models only the sanction clause of Section 14(c), as a sufficient condition for one exact amount. The sanction is a permission, not an obligation (Sections 3 and 7(a) leave imposition to the Commissioner), so supports means only that exactly this amount is the one this passage permits. Human judgments supplied as inputs: that the corporation is an employer (or other person bound under Section 3) and violated a Second Schedule provision; that the warning is a Section 14(b) warning sent to this corporation's general manager (warningSentToGeneralManager is false for a Section 15 administrative warning to the employer or a warning to anyone else, and also carries the judgment that the person is the general manager); that the measures stated in the warning were taken (measuresTaken); and that the manager proved he did all that was possible to fulfil his duty under subsection (א) (proofAllPossible; burden, standard and forum are not modelled). measuresTaken is true when the stated measures were taken in full. Late or partial compliance is unresolved: Section 14(b) ties the measures to the period stated in the warning, and the text does not say whether measures taken after that period, or only some of them, are 'not taken as stated in the warning'; in doubt supply true, so that nothing is supported. individualAmount is the whole-shekel amount that could be imposed, for the same violation, on an individual who employs workers outside any business, occupation (משלח יד) or public activity; a human takes it from Sections 3, 4, 8 and 9. In the examples 3010 and 12030 are the 2026 individual figures annotated in the pinned source for Parts A and B of the Second Schedule (current figures were not checked); the other amounts are invented. Whether continuing or repeat violation additions (Section 4), reductions (Section 8) or yearly updates (Section 9) feed into the base, and whether Section 8 reductions can reach the manager's sanction itself, is unresolved. The 50% is treated as an exact rate (ceoSanction * 2 == individualAmount). Section 8(a), which bars amounts below those fixed in the chapter, may support that, but whether 50% is only a ceiling is unresolved. Updated base amounts are multiples of 10 (Section 9(b)), so their halves are whole shekels; a half-shekel can arise only from the one-fiftieth daily addition of Section 4(a). An odd base supports no sanction here, however a half-shekel would be rounded. individualAmount > 0 is a domain guard, since a zero base is no sanction. The requires clause records three consequences of when: at least one whole day has ended, the sanction is positive, and it is strictly below the base, so a 100% reading is not what this rule supports. daysEndedSinceWarning counts whole days that ended after the warning was sent, and warningPeriodDays is the period stated in the warning, in days. Section 14(b) says only that the Commissioner may send (לשלוח) the warning; it does not say whether the period runs from sending, from receipt or from a date the warning states (Sections 5, 7 and 15 speak of delivery), and a period could be stated in a form other than days. Counting from sending is an assumption; a reviewer who prefers another start should supply the count from that start. The 13, 14 and 15 day boundary examples depend on this convention. The sanction is modelled only once the stated period has ended, which follows from 'כאמור בהתראה' read with the period in Section 14(b) but is not stated in Section 14(c) itself. A warning with no stated period (0 days) is treated as not supporting. The exception clause is read as defeating the sanction. It sits at the end of Section 14(c), after the sanction clause, unlike Sections 31(ד), 32(ב) and 35(ב), where it follows the presumption; the modelled outcome is the same whether it defeats only the sanction or also the presumption. Not modelled: the presumption of breach as a separate effect; the procedure for the manager (notice of intent, hearing, payment demand, appeal); Section 13(b) (no chapter proceedings after an indictment of the employer for the same act, with refund), which may or may not reach a Section 14(c) sanction on the manager; Section 14(a) as a free-standing duty without a warning; and service orderers (מזמין שירות), because Section 16(b) excludes Section 14. Chapter 5 covers only public authorities that are not corporations (Section 34), so it does not displace Section 14 for a corporation. Section 14 shows no amendment after תשע\"ד in revision 3011349; whether the provision applies today was not checked. A false result only means this passage alone does not establish the sanction.",
+  "facts": {
+    "corporationIsEmployer": "Bool",
+    "corporationViolated": "Bool",
+    "warningSentToGeneralManager": "Bool",
+    "warningPeriodDays": "Nat",
+    "daysEndedSinceWarning": "Nat",
+    "measuresTaken": "Bool",
+    "proofAllPossible": "Bool",
+    "individualAmount": "Nat",
+    "ceoSanction": "Nat"
+  },
+  "when": "corporationIsEmployer and corporationViolated and warningSentToGeneralManager and warningPeriodDays > 0 and daysEndedSinceWarning >= warningPeriodDays and not measuresTaken and not proofAllPossible and individualAmount > 0 and ceoSanction * 2 == individualAmount",
+  "requires": "daysEndedSinceWarning > 0 and ceoSanction > 0 and ceoSanction < individualAmount",
+  "examples": [
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 14,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 15,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 13,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 0,
+        "daysEndedSinceWarning": 5,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": true,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": true,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": false,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": false,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": false,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1506
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1504
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 3010
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 3005
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 12030,
+        "ceoSanction": 6015
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 12030,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3011,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 30,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 30,
+        "daysEndedSinceWarning": 30,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 3010,
+        "ceoSanction": 1505
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationIsEmployer": true,
+        "corporationViolated": true,
+        "warningSentToGeneralManager": true,
+        "warningPeriodDays": 14,
+        "daysEndedSinceWarning": 20,
+        "measuresTaken": false,
+        "proofAllPossible": false,
+        "individualAmount": 0,
+        "ceoSanction": 0
+      },
+      "supports": false
+    }
+  ]
+}
