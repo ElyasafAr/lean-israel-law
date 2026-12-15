@@ -1,0 +1,61 @@
+{
+  "source": "R2963236L373:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "בית משפט רשאי, בנוסף לכל עונש הקבוע לעבירה לפי חוק זה, שהיא עבירה נמשכת, להטיל על הנידון קנס כאמור [[בסעיף 61(ג) לחוק העונשין]] לכל יום שבו נמשכת העבירה.",
+  "effect": "A court may impose on the person sentenced, in addition to any penalty prescribed for a continuing offense under this law, the fine described in Penal Law §61(ג) for each day on which the offense continues.",
+  "limits": "Models only whether the court has this power. The text says רשאי (may), so a supported result is not a duty and does not predict that the court will impose the fine. The fine is the one described in Penal Law §61(ג) (קנס כאמור בסעיף 61(ג)). Its amount, any ceiling, which days count (for example whether the first day or only days after conviction count) and whether it adds to or replaces other penalties come from that provision, which is not in this source, and none of this is modeled. §33ז states no minimum number of days, so no day count is a fact here; a count of days would be a modeling choice the text does not make. 'Continuing offense' (עבירה נמשכת) is not defined in this law, and whether a given offense is continuing is an external judgment. underYouthLaw means the offense is one under this law. The draft does not list which offenses qualify, and 'עבירה לפי חוק זה' may reach more than §§33-33ח, for example the duties in §§37, 38 and 38א; whether breaches of regulations count is open. byCourt means the court sentencing the person convicted under this law. Whether a labour tribunal or another body counts as בית משפט is an external judgment (§29א uses בית הדין האזורי לעבודה for its own orders). convicted treats הנידון (the person sentenced) as convicted. Corporate liability is not modeled: §33ה doubles the fine fixed for an offense under §§33-33ד1 committed by a corporation, and whether that reaches the discretionary daily fine of §33ז, which is not among the listed sections, is unresolved. The 'requires' condition restates part of 'when', so Lean proves only that the rule is internally consistent, not a further legal result. Assumes the pinned text applies to the dates of the offense. A failed test leaves other rules or authorities open.",
+  "facts": {
+    "byCourt": "Bool",
+    "convicted": "Bool",
+    "underYouthLaw": "Bool",
+    "continuingOffense": "Bool"
+  },
+  "when": "byCourt and convicted and underYouthLaw and continuingOffense",
+  "requires": "convicted and continuingOffense",
+  "examples": [
+    {
+      "input": {
+        "byCourt": true,
+        "convicted": true,
+        "underYouthLaw": true,
+        "continuingOffense": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byCourt": true,
+        "convicted": true,
+        "underYouthLaw": true,
+        "continuingOffense": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byCourt": true,
+        "convicted": true,
+        "underYouthLaw": false,
+        "continuingOffense": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byCourt": true,
+        "convicted": false,
+        "underYouthLaw": true,
+        "continuingOffense": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byCourt": false,
+        "convicted": true,
+        "underYouthLaw": true,
+        "continuingOffense": true
+      },
+      "supports": false
+    }
+  ]
+}
