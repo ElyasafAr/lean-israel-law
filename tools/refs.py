@@ -21,6 +21,7 @@ Classes written out, per reference:
   other      not decoded
 """
 import collections
+from copy import deepcopy
 import json
 import os
 import re
@@ -223,13 +224,16 @@ def schedule_name(text):
     return text.replace("שנייה", "שניה")
 
 
-def schedule_anchor(anchor):
-    """Recognize only a simple section plus a schedule, in either order."""
+def schedule_anchor(anchor, *, experimental=False):
+    """Recognize a simple section and schedule. Audits may also inspect ranges."""
     anchor = anchor.strip(" .,;")
     match = SCHEDULE_SUFFIX.search(anchor) or SCHEDULE_PREFIX.search(anchor)
     if match:
         section = anchor[:match.start()] + anchor[match.end():]
-        if SECWORD.fullmatch(section):
+        # Audit two endpoints of a single explicit range. Never infer
+        # intermediate labels or a context for a nested form.
+        if SECWORD.fullmatch(section) or (experimental and re.fullmatch(
+                SECWORD.pattern + r"\s+עד\s+" + LABEL, section)):
             return schedule_name(match[1]), parse_anchor(section)
     return None
 
@@ -270,8 +274,13 @@ def check_alignment(instruments, decoded):
         raise ValueError("The title index must have unique entries")
 
 
-def decode(insts, redirects):
-    """Decode the linked citations of an ordered collection of parsed pages."""
+def decode(insts, redirects, *, observe=None, experimental=False):
+    """Decode a collection, optionally observing each link and its own outputs.
+
+    observe(instrument_index, link_index, state, emitted) receives zero-based
+    indices, including for skipped links. The experimental rules are opt-in
+    for off-line comparisons and never enabled by the production CLI.
+    """
     idx = Index(insts, redirects)
     sections = [SectionIndex(i) for i in insts]
     stats = collections.Counter()
@@ -339,17 +348,27 @@ def decode(insts, redirects):
                     kind = "section"
             else:
                 kind, labels, sub = parse_anchor(anchor_text)
+            # A maqaf in the shorthand can hide the whole law qualifier
+            # from split_spec. Only a previous explicit definition licenses
+            # the spaced spelling. An unresolved qualifier still blocks local
+            # fallback. Do not rewrite the source text or global alias table.
+            if (experimental and law_mode is None and kind in ("section", "bare", "struct")
+                    and re.search(r"(?:^|\s)(?:ש?[בלמ])?חוק[־-]היסוד$",
+                                  text if anchor_override is not None else spec)):
+                law_text, law_mode = "חוק־היסוד", "name"
+                d["defined_basic_law"] = True
             if "forced_law" in d:
+                d.pop("defined_basic_law", None)
                 law_text, law_mode = d["forced_law"], "name"
             unit = STRUCT.search(anchor_text) if kind == "struct" else None
             if unit:
-                d["schedule"] = schedule_anchor(anchor_text)
+                d["schedule"] = schedule_anchor(anchor_text, experimental=experimental)
             if kind == "section" and anchor_override is not None:
                 # A numeric anchor may display a schedule qualifier, even across laws.
                 shown = split_spec(text)[0]
                 if re.search(r"\b[שבלוה]{0,3}תוספת\b", shown):
                     kind = "struct"
-                    qualified = schedule_anchor(shown)
+                    qualified = schedule_anchor(shown, experimental=experimental)
                     if qualified and qualified[1][1] == labels:
                         d["schedule"] = qualified
             d.update(kind=kind, labels=labels, sub=sub, law_text=law_text, law_mode=law_mode,
@@ -420,11 +439,24 @@ def decode(insts, redirects):
                 if prev and prev.get("schedule"):
                     d["schedule"] = (prev["schedule"][0], ("section", d["labels"], d["sub"]))
                     kind = "struct"
+                elif experimental and prev and prev["akind"] == "struct" and prev["law"]:
+                    # A continuation of an unsupported external structure
+                    # remains unsupported, even when its label exists locally.
+                    kind = "struct"
             d["akind"] = kind
 
             # which law?
             law = None  # (status, idx, name)
-            if d["law_mode"] == "name":
+            if d.get("defined_basic_law"):
+                definitions = {norm(full) for pos, short, full in aliases if pos < n and short == "חוק היסוד"}
+                if len(definitions) == 1:
+                    full = definitions.pop()
+                    status, target = idx.lookup(full)
+                    law = (status, target, full)
+                    d["heur"] = "defined-basic-law"
+                else:
+                    law = ("ambiguous" if definitions else "none", None, d["law_text"])
+            elif d["law_mode"] == "name":
                 law = resolve(d["law_text"], n)
             elif d["law_mode"] == "self":
                 law = ("self", k, "")
@@ -440,9 +472,13 @@ def decode(insts, redirects):
                 law = prev["chain_law"]
             # A bare continuation may carry the context through several links,
             # including a + marker whose target will be resolved in the next pass.
-            if (law and (kind == "section" or d.get("schedule") or d["marker"]) and
+            # An explicit section number cannot settle an unresolved law.
+            # Propagate that uncertainty through the experimental list too.
+            if (law and (kind == "section" or d.get("schedule") or d["marker"]
+                         or (experimental and kind == "struct")) and
                     (law[0] in ("ok", "self", "forward") or
-                     (law[0] in ("year", "none", "ambiguous") and not d["explicit_anchor"]))):
+                     (experimental and law[0] == "shorthand") or
+                     (law[0] in ("year", "none", "ambiguous") and (experimental or not d["explicit_anchor"])))):
                 d["chain_law"] = law
             d["law"] = law
             if law is not None and law[0] in ("ok", "year", "ambiguous", "none") and d["law_mode"] == "name":
@@ -494,9 +530,14 @@ def decode(insts, redirects):
 
         # classify
         rec = {"internal": [], "ambiguous": [], "external": [], "cross": [], "struct": 0}
+        observed = ("internal", "cross", "ambiguous", "external")
         for d in dec:
             if d["cls"] == "skip":
+                if observe is not None:
+                    observe(k, d["n"], deepcopy(d), {name: [] for name in observed})
                 continue
+            if observe is not None:
+                starts = {name: len(rec[name]) for name in observed}
             law, kind = d["law"], d["akind"]
             site = d["site"]
             source_ctx = site.partition(":")[0] if site != "front" else "body"
@@ -560,6 +601,9 @@ def decode(insts, redirects):
                 else:
                     cls = "unattributed"
             d["cls"] = cls
+            if observe is not None:
+                emitted = {name: rec[name][starts[name]:] for name in observed}
+                observe(k, d["n"], deepcopy(d), deepcopy(emitted))
             stats[cls] += 1
             if cls == "external" or (cls in ("cross", "cross-unresolved", "struct") and d["law_mode"] == "name"):
                 stats["ext:" + law[0]] += 1

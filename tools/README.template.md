@@ -257,6 +257,13 @@ Of the {{executable.refs_to_laws_not_in_force}} citations to laws marked out of 
 {{executable.refs_to_laws_not_in_force_by_source.unknown}} from instruments with unknown status.
 A transition clause may deliberately cite an earlier law.
 
+### Trace a citation through two editions
+
+The [four-run audit](tools/RECONCILE.md) separates source edits from decoder
+changes. The [pinned examples](tools/CASE_STUDIES.md) cover a changed railways
+citation, a law alias, ranges and transitional references. Experimental
+targets remain outside published proof inputs and totals.
+
 ### Inspect repeated numbers
 
 The [occurrence audit](tools/SECTION_VERSIONS.md) preserves both texts,
