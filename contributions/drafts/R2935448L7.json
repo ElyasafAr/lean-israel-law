@@ -1,0 +1,128 @@
+{
+  "source": "R2935448L7:eef5a35f2c27b2b354608aecc1a52032b902cd91e2062cd98d9f9019ec0e4dc1",
+  "quote": "עובד זכאי לזקוף עד ששה ימים בשנה של היעדרות בשל מחלת ההורה שלו או של בן זוגו (להלן - ההורה), על חשבון תקופת המחלה הצבורה שלו, ובלבד שבן זוגו הינו עובד ושלא נעדר מעבודתו מכוח זכאותו לפי חוק זה.",
+  "effect": "An employee may charge at most six days in one year of absence for the illness of the employee's parent or the spouse's parent against the accumulated sick period, if the spouse is an employee and did not take absence under this Law.",
+  "limits": "Applies the consolidated text of §1(א) at Wikisource oldid 2935448, including amendment תשנ\"ו, not the 1993 original. daysInYear is the whole-day total already grouped into one year; the statute does not define whether that year is a calendar year or another period. A total of zero is not a charge of absence days. One accumulated day is assumed to cover one charged day, without the counting rules of the Sick Pay Law. parentIllnessAbsence is an input and does not decide the §3 definition (a parent who became fully dependent for daily activities). The proviso is applied to every charge under §1(א), including illness of the employee's own parent, because ובלבד qualifies the entitlement sentence. A competing reading limits that proviso to absence for the spouse's parent. שלא נעדר is read as the spouse, continuing from בן זוגו. A competing reading makes the employee the subject. §1(ב) partial days, the hours ratio, and §1א organ-donation days (up to seven, without derogating from §1) are not counted. §2 regulations on proof, necessity of care, and notices are not applied. §4 keeps other rights in force, and §4א is not a separate case. A failed test leaves other grounds open.",
+  "facts": {
+    "isEmployee": "Bool",
+    "parentIllnessAbsence": "Bool",
+    "spouseIsEmployee": "Bool",
+    "spouseAbsentUnderThisLaw": "Bool",
+    "daysInYear": "Nat",
+    "accumulatedDays": "Nat"
+  },
+  "when": "isEmployee and parentIllnessAbsence and spouseIsEmployee and not spouseAbsentUnderThisLaw and daysInYear >= 1 and daysInYear <= 6 and accumulatedDays >= daysInYear",
+  "requires": "daysInYear <= 6 and accumulatedDays >= daysInYear",
+  "examples": [
+    {
+      "input": {
+        "isEmployee": true,
+        "parentIllnessAbsence": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderThisLaw": false,
+        "daysInYear": 6,
+        "accumulatedDays": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "parentIllnessAbsence": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderThisLaw": false,
+        "daysInYear": 1,
+        "accumulatedDays": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "parentIllnessAbsence": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderThisLaw": false,
+        "daysInYear": 6,
+        "accumulatedDays": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "parentIllnessAbsence": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderThisLaw": false,
+        "daysInYear": 7,
+        "accumulatedDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "parentIllnessAbsence": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderThisLaw": false,
+        "daysInYear": 6,
+        "accumulatedDays": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "parentIllnessAbsence": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderThisLaw": false,
+        "daysInYear": 0,
+        "accumulatedDays": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "parentIllnessAbsence": true,
+        "spouseIsEmployee": false,
+        "spouseAbsentUnderThisLaw": false,
+        "daysInYear": 3,
+        "accumulatedDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "parentIllnessAbsence": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderThisLaw": true,
+        "daysInYear": 3,
+        "accumulatedDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": false,
+        "parentIllnessAbsence": true,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderThisLaw": false,
+        "daysInYear": 3,
+        "accumulatedDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isEmployee": true,
+        "parentIllnessAbsence": false,
+        "spouseIsEmployee": true,
+        "spouseAbsentUnderThisLaw": false,
+        "daysInYear": 3,
+        "accumulatedDays": 10
+      },
+      "supports": false
+    }
+  ]
+}
