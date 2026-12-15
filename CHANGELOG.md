@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The local section audit retains parallel versions, numbering annotations and unresolved commencement conditions.
+- בבדיקת הסעיפים נשמרים נוסחים מקבילים, הערות מספור ותנאי תחילה שטרם הוכרעו.
+
 - Added optional OpenLawIL snapshot replay, registry gap probes and an offline comparison report.
 - נוספו השוואה מקומית לנתוני OpenLawIL ובדיקות נפרדות של מזהי הכנסת ודפי המקור.
 

@@ -11,7 +11,7 @@ Executable checks made here:
   E2  a section cited in another instrument that has no such section
   E3  a cited subdivision that the cited section does not have
   E4  references to laws the Knesset registry marks as not in force
-  E5  coverage: registry laws with no text here, and the reverse
+  E5  registry IDs without a local ID match, and the reverse
 """
 import collections
 import csv
@@ -44,12 +44,22 @@ def subpath(sub):
 
 
 def section_index(inst):
-    """Collect subdivision labels only from sections in the same context."""
+    """Legacy CSV check pools occurrences. Use occurrence_checks for as-of review."""
     index = {}
     for s in inst["sections"]:
         if s["label"]:
             index.setdefault((s["ctx"], s["label"]), set()).update(s["subs"])
     return index
+
+
+def occurrence_checks(inst, as_of=None):
+    """Report each heading path and any explicitly bounded witness separately."""
+    from section_versions import groups, lookup
+    rows = inst["occurrences"]
+    repeated = groups(rows)
+    for group in repeated:
+        group["lookup"] = lookup(rows, group["ctx"], group["label"], as_of=as_of)
+    return repeated
 
 
 def schedule_headings(inst):

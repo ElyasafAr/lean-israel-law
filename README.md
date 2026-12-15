@@ -265,6 +265,14 @@ Of the 1,061 citations to laws marked out of force,
 642 from instruments with unknown status.
 A transition clause may deliberately cite an earlier law.
 
+### Inspect repeated numbers
+
+The [occurrence audit](tools/SECTION_VERSIONS.md) preserves both texts,
+printed schedule names, heading paths and the exact lines of editorial notes.
+As-of comparisons require explicit dates and one eligible occurrence.
+Conditional starts and overlapping versions stay open. This audit runs
+separately from the historical Lean and subdivision reports.
+
 ### Compare sources offline
 
 The [OpenLawIL audit](tools/OPENLAW.md) compares a separately pinned export
