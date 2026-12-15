@@ -200,8 +200,9 @@ The latest Wikisource revision in this snapshot is **{{dump_date}}**.
 The collection contains **{{instruments}} instruments** and **{{sections}} numbered
 section occurrences**. Extracted identifiers match {{knesset_registry.in_force_with_text_here}} of the
 {{knesset_registry.by_status.תקף}} active registry IDs. A missing ID match leaves page and text
-availability open. The registry retrieval date is unknown. The latest page
-revision does not establish when a provision took effect.
+availability open. The [recovered registry files](tools/RECOVERY.md)
+were saved locally on December 10, 2026. The registry's official as-of
+date is unknown. A page revision does not establish when a provision took effect.
 
 | What was checked | What was flagged | Method |
 | --- | --- | --- |
@@ -237,6 +238,9 @@ and pools occurrences within the selected context.
 
 Run `python3 tools/finding_audit.py --check` to compare the exports, site,
 search index and past proof record with the [audit baseline](tools/fixtures/finding-baseline.json).
+With the recovered files, `python3 tools/verify_recovery.py` checks the
+archive, every extracted page, redirects and all four registry tables
+against the [recovery pins](tools/fixtures/recovered-sources.json).
 The [report labels](tools/finding_categories.json) are shared with the site and MCP.
 Legacy CSV names and classification strings remain stable for existing clients.
 

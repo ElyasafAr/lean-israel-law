@@ -222,7 +222,7 @@ def publication(root):
 
 def write_report(output, *, source=None, sample=None, as_of=None, check_root=None):
     from checks import occurrence_checks
-    seen = set()
+    seen, reported = set(), set()
     baseline = publication(check_root) if check_root else None
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -232,11 +232,20 @@ def write_report(output, *, source=None, sample=None, as_of=None, check_root=Non
                 if (any(type(n) != int or n <= 0 for n in (pageid, revid)) or pageid in seen):
                     raise ValueError("Missing revision identifier or duplicate page")
                 seen.add(pageid)
+                key = title.partition(":")[2]
+                # parse.py omits empty source pages. An empty file must never
+                # explain away a page that actually appears in the publication.
+                if not text.strip():
+                    if baseline is not None and key in baseline:
+                        raise ValueError(f"Published source page is empty: {title}")
+                    continue
+                if key in reported:
+                    raise ValueError(f"Duplicate source title: {title}")
+                reported.add(key)
                 inst = parse_page(pageid, title, text, observe_revision=revid)
                 rows = inst["occurrences"]
                 repeated = occurrence_checks(inst, as_of)
                 if baseline is not None:
-                    key = title.partition(":")[2]
                     actual = {(g["ctx"], g["label"]): sum(len(p["occurrences"]) for p in g["paths"])
                               for g in repeated}
                     if baseline.get(key) != (revid, actual):
@@ -246,8 +255,10 @@ def write_report(output, *, source=None, sample=None, as_of=None, check_root=Non
                                 url=f"https://he.wikisource.org/w/index.php?oldid={revid}")
                 item = dict(schema_version=1, source=metadata, as_of=as_of, occurrences=rows, groups=repeated)
                 print(json.dumps(item, ensure_ascii=False), file=stream)
-        if not seen:
+        if not reported:
             raise ValueError("Empty sample or manifest")
+        if baseline is not None and not sample and reported != baseline.keys():
+            raise ValueError("Source manifest does not cover the full publication")
         staged.replace(output)
 
 

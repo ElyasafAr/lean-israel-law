@@ -109,6 +109,10 @@ the same log format.
 
 ## Refresh the corpus
 
+For the existing December edition, use the [offline recovery procedure](tools/RECOVERY.md)
+before considering a new fetch. Preserve the archived registry and source
+bytes, and verify a new proof record separately from the historical log.
+
 Use a separate checkout for a new snapshot. The following commands
 regenerate the index, all proof files, the reports, the website and README.
 The fetcher downloads several hundred MB and reuses an existing Wikisource

@@ -182,3 +182,67 @@ on either side. The seven unpaired later title misses are flagged for
 review even though the total stayed constant. Keep those links unpaired
 until independently reviewed. No list of reported items was supplied.
 No overlap estimate or new legal finding follows from this replay.
+
+## Full catalog comparison
+
+The [recovered edition](RECOVERY.md) supports a full replay, independent
+of the earlier sample. A second input set applied the public Hebrew
+Wikisource source-namespace revisions observed through December 14, 2026
+at 23:59:59 UTC. It changed 136 existing pages, including one move, and
+added 13. The 153 additional revision texts, including four pre-day pins,
+were checked against their MediaWiki hashes and lengths. The registry,
+normalization, toolchain and December 1 redirect map stayed fixed.
+This is a controlled source comparison. It cannot reproduce a live site
+whose redirects changed. Only A supplied the historical Lean inputs.
+
+The [revision pairs](fixtures/comparison-revisions.tsv) contain public
+identifiers only. Start each later input set from a separate copy of the
+recovered directory. For each row, verify the dump revision or the absence
+of that page ID for a new page. Retrieve the chosen UTC end-of-day revision
+by ID with the [MediaWiki query](SECTION_VERSIONS.md#pinned-examples),
+including the size and SHA-1 in `rvprop`. Verify the page ID and content,
+use the pinned page title and timestamp, then write the text and updated
+manifest in numeric page order. Page 1726890 moved to a new title before
+both later cutoffs. Keep the original redirects and registry in all runs.
+Use the trace commands above with `--source` and `--registry` in place of
+`--sample`. The same comparison starting from the December 13 endpoint
+isolates the 73 pages edited on December 14 UTC.
+
+| Unit | A · Dec 1 | B · later | C · Dec 1 experimental | D · later experimental |
+|---|---:|---:|---:|---:|
+| Instruments | 6,239 | 6,252 | 6,239 | 6,252 |
+| Marked links | 258,834 | 259,006 | 258,834 | 259,006 |
+| Internal positions / unmatched | 88,795 / 87 | 88,830 / 80 | 88,814 / 85 | 88,849 / 78 |
+| Without numbered sections, within positions | 12 | 12 | 12 | 12 |
+| Title checks / unmatched | 96,457 / 4,610 | 96,519 / 4,612 | 96,459 / 4,610 | 96,521 / 4,612 |
+| Cross-law checks / unmatched | 57,708 / 121 | 57,739 / 111 | 57,708 / 121 | 57,739 / 111 |
+| Subdivision checks / unmatched | 47,740 / 203 | 47,738 / 202 | 47,739 / 203 | 47,737 / 202 |
+| Ambiguous rows | 811 | 807 | 811 | 807 |
+| Unsupported structural links | 42,090 | 42,152 | 42,077 | 42,139 |
+
+A → B aligned 258,431 parent links. Of these, 68 had changed targets or
+displayed text, 22 of which previously had a flag. Across aligned links,
+14 went from flagged to matched without losing checked coverage and
+two became newly flagged. A further 403 earlier and 575 later anchors
+could not be paired. One new flag followed a target ending in
+`#` on [line 6](https://he.wikisource.org/w/index.php?oldid=3107916).
+Another citation kept its wording while a preceding definition disappeared
+between [lines 55 and 62](https://he.wikisource.org/w/index.php?oldid=2991769)
+and the [later line 51](https://he.wikisource.org/w/index.php?oldid=3108217).
+
+A → C and B → D each changed 23 parent links. In addition to the three
+[Government Law cases](CASE_STUDIES.md), 13 explicit schedule ranges
+produced two endpoint checks each. The seven links below now inherit an
+unresolved qualifier. They lost five internal checks, two cross checks
+and three subdivision checks. Keep the candidate rules opt-in.
+
+| Pinned earlier source | Line | Link ordinals | Evidence needed |
+|---|---:|---|---|
+| [Notaries regulations](https://he.wikisource.org/w/index.php?oldid=2934691) | 8 | 2, 3 | Inspect the forward marker and the final named law. |
+| [Foreign worker deposit](https://he.wikisource.org/w/index.php?oldid=3080324) | 52 | 2 | Check the local subregulation wording next to the numeric anchor. |
+| [Flight regulations](https://he.wikisource.org/w/index.php?oldid=3103395) | 2690 | 18, 19 | Check whether the parenthetical aside ends the preceding list. |
+| [Subregulation list](https://he.wikisource.org/w/index.php?oldid=2972087) | 376 | 2, 3 | Check the formatted qualifier and references 14(2) and 16(9). |
+
+The comparison exited 1 as intended because coverage and flags require
+review. No upstream item list was supplied. The observed edits cannot
+be assigned to the reported 117.

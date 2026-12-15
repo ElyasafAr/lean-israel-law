@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added offline verification for recovered Wikisource and Knesset inputs. The occurrence audit now skips the empty source page and rejects missing published titles.
+- נוספה בדיקה מקומית של קובצי ויקיטקסט והכנסת ששוחזרו. בדיקת המופעים מדלגת על דף המקור הריק ומוודאת שלא חסרות כותרות מהמהדורה שפורסמה.
+
 - Findings now link individual CSV records to pinned source revisions where available. The bilingual evidence view and MCP share finding IDs. Human decisions expire when their evidence changes.
 - הממצאים מקשרים לשורות המקור ולגרסאות שנבדקו כשיש תיעוד. באתר וב־MCP משמשים אותם מזהים. שינוי בגרסת המקור מחייב בדיקה חדשה.
 

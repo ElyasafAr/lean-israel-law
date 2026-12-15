@@ -42,9 +42,10 @@ between the two input modes.
   flanking text, source digest, rule and decoder fingerprint. Its checks
   run in Python. A sample trace cannot replace the full publication.
 * For the baseline, the pinned CSV commit identifies the inspected
-  checkout. Historical registry bytes and the exact code revision of the
-  original data run are unknown. Use the recorded file hashes and the
-  [audit inventory](fixtures/finding-baseline.json) to reproduce comparisons.
+  checkout. The original [audit inventory](fixtures/finding-baseline.json)
+  preserves what the publication recorded. The [recovery report](RECOVERY.md)
+  separately identifies the saved source bytes and shows how to verify them.
+  A local file date cannot establish a registry effective date.
 
 ## Browser payload
 

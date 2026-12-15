@@ -129,6 +129,44 @@ class OfflineReport(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "publication"):
                         write_report(root / "out", source=root, check_root=root)
 
+    def test_empty_dump_page_is_skipped_but_a_published_page_cannot_disappear(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "docs/data/search").mkdir(parents=True)
+            (root / "results").mkdir()
+            (root / "pages").mkdir()
+            (root / "results/duplicates.csv").write_text("instrument,context,section,times\n")
+            laws = [["Example"]]
+            (root / "docs/data/laws.json").write_text(json.dumps(laws))
+            (root / "docs/data/search/manifest.json").write_text(
+                json.dumps({"catalog": signature(laws), "revisions": [17]}))
+            pages = [dict(pageid=n, revid=rev, title="מקור:" + name, timestamp="2026-01-01")
+                     for n, rev, name in [(3, 17, "Example"), (4, 18, "Blank")]]
+            (root / "manifest.json").write_text(json.dumps(pages))
+            (root / "pages/3.txt").write_text("@ 1. First")
+            (root / "pages/4.txt").write_text("")
+            out = root / "report.jsonl"
+            write_report(out, source=root, check_root=root)
+            original = out.read_bytes()
+            self.assertEqual(json.loads(original)["source"]["pageid"], 3)
+            (root / "pages/3.txt").write_text("  \n")
+            with self.assertRaisesRegex(ValueError, "Published source page is empty"):
+                write_report(out, source=root, check_root=root)
+            self.assertEqual(original, out.read_bytes())
+            (root / "manifest.json").write_text(json.dumps(pages[1:]))
+            with self.assertRaisesRegex(ValueError, "Empty sample or manifest"):
+                write_report(out, source=root, check_root=root)
+            self.assertEqual(original, out.read_bytes())
+            (root / "manifest.json").write_text(json.dumps(pages))
+            (root / "pages/3.txt").write_text("@ 1. First")
+            laws.append(["Another published title"])
+            (root / "docs/data/laws.json").write_text(json.dumps(laws))
+            (root / "docs/data/search/manifest.json").write_text(
+                json.dumps({"catalog": signature(laws), "revisions": [17, 20]}))
+            with self.assertRaisesRegex(ValueError, "does not cover"):
+                write_report(out, source=root, check_root=root)
+            self.assertEqual(original, out.read_bytes())
+
     def test_manifest_and_sample_agree_bad_input_preserves_report(self):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder)

@@ -178,7 +178,7 @@ if __name__ == "__main__":
                 parser.error("Changed since the baseline: " + ", ".join(changed))
             print("Published counts, exports, proof record and catalog match the baseline.")
             if report["checkout_decoder_sha256"] != baseline["checkout_decoder_sha256"]:
-                print("Decoder changed. Replaying the corpus requires the pinned raw inputs.")
+                print("Decoder source changed. Check the regenerated inputs separately with tools/verify_recovery.py.")
         else:
             print(json.dumps(report, indent=2, ensure_ascii=False))
     except (KeyError, ValueError, OSError, csv.Error) as exc:
