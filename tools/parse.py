@@ -51,7 +51,7 @@ def parse_section_head(rest):
     return "", m.group(1).strip()
 
 
-def parse_page(pageid, title, text, *, observe_revision=None):
+def parse_page(pageid, title, text, *, observe_revision=None, trace=False):
     """Preserve raw section spans only for the opt-in, revision-bound audit."""
     original = text
     # The CSV source_line must refer to the original Wikisource revision.
@@ -77,6 +77,7 @@ def parse_page(pageid, title, text, *, observe_revision=None):
     site = "front"
     heading_path = []   # [(level, text)]
 
+    ordinals = {}
     for lineno, raw in enumerate(text.split("\n"), 1):
         line = raw.rstrip()
         if not line:
@@ -111,6 +112,8 @@ def parse_page(pageid, title, text, *, observe_revision=None):
                    "path": [h[1] for h in heading_path]}
             inst["sections"].append(cur)
             site = f"{ctx}:{label}"
+            if trace:
+                ordinals[site] = ordinals.get(site, 0) + 1
             stack = []
             body = stitle
         else:
@@ -134,7 +137,7 @@ def parse_page(pageid, title, text, *, observe_revision=None):
                     # unnumbered continuation line: keep the path of its parent
                     pass
         prev_end = None
-        for m in LINK.finditer(body):
+        for ordinal, m in enumerate(LINK.finditer(body), 1):
             inst["links"].append({
                 "site": site,
                 "target": m.group(1) if m.group(2) is not None else None,
@@ -144,6 +147,13 @@ def parse_page(pageid, title, text, *, observe_revision=None):
                 "after": body[m.end():m.end() + 160],
                 "line": lineno,
             })
+            if trace:
+                # Exclude adjacent destinations from the flanks used to align edits.
+                inst["links"][-1].update(
+                    ordinal=ordinal, heading_path=[h[1] for h in heading_path],
+                    section_occurrence=ordinals.get(site) if cur else None,
+                    before=LINK.sub("[]", body[:m.start()])[-80:],
+                    following=LINK.sub("[]", body[m.end():])[:80])
             prev_end = m.end()
     if observe_revision is not None:
         from section_versions import observe

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a per-link, four-run comparison with optional schedule and alias rules. The published decoder settings remain unchanged.
+- נוספה השוואה של קישורים בין גרסאות מקור ובין שיטות פענוח. ברירת המחדל נשמרה.
+
 - The local section audit retains parallel versions, numbering annotations and unresolved commencement conditions.
 - בבדיקת הסעיפים נשמרים נוסחים מקבילים, הערות מספור ותנאי תחילה שטרם הוכרעו.
 
