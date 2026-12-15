@@ -40,6 +40,9 @@ export type Snapshot = {
     label: [string, string]; method: [string, string]; reason: [string, string]; unit: [string, string];
   }>;
   finding_page_size: number;
+  areas: [he: string, en: string][];
+  areas_source: string;
+  areas_retrieved: string;
 };
 
 export type Law = {
@@ -58,6 +61,8 @@ export type Law = {
     context: string, label: string, subdivisions: string[], excerpts?: [field: string, text: string][],
   ][];
   registry_status: [status: string, csvLine: number] | null;
+  areas: number[];
+  areas_from: string | null;
   has_findings: boolean;
 };
 

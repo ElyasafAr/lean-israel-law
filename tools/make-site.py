@@ -14,6 +14,7 @@ from proof_inputs import record_matches, shards
 from refs import check_alignment
 from validation import progress
 from model_index import models, search_models
+import law_areas
 import search_index
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -160,6 +161,8 @@ def write_site(out, counts, special, verified, laws):
     (out / "data/CalculatorChecks.lean").write_text(proofs, encoding="utf-8")
     (out / "data/results.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (out / "data/laws.json").write_text(json.dumps(laws, ensure_ascii=False), encoding="utf-8")
+    (out / "data/areas.json").write_text(
+        json.dumps(law_areas.build(laws), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     k = counts["kernel_proved"]
     he = {"same name as a corpus instrument, different year": "אותו שם כמו דבר חקיקה במאגר, שנה אחרת",

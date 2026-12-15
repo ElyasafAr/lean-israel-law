@@ -123,6 +123,13 @@ files so a query only needs the relevant ones. A UI-only rebuild checks and
 reuses the committed index. A full build requires matching source pages
 and their revision manifest in `source/wikisource/`.
 
+**Area of law.** A word can mean different things in different fields. Choose
+an area to keep only its texts, for example [שכר in employment law](https://matanpaul.github.io/lean-israel-law/laws.html?q=שכר&area=תעסוקה).
+The list counts the current results in each area. Laws carry the subject tags
+of the Knesset legislation database. [A short script](tools/law_areas.py) gives
+each regulation the areas of the law it cites as its source of authority, and
+the site names that law. The filter never changes the order of results.
+
 ## Review a law
 
 In the [review center](https://matanpaul.github.io/lean-israel-law/review.html#new-law),

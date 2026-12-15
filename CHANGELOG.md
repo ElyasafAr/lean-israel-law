@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Search results can be narrowed by area of law, on the site and through MCP. Laws use the Knesset's tags. Regulations take the areas of the law they cite as their source of authority.
+- אפשר לסנן את תוצאות החיפוש לפי תחום משפט, באתר וב־MCP. החוקים מסווגים לפי מאגר הכנסת, והתקנות לפי החוק שמכוחו הותקנו.
+
 - Added offline verification for recovered Wikisource and Knesset inputs. The occurrence audit now skips the empty source page and rejects missing published titles.
 - נוספה בדיקה מקומית של קובצי ויקיטקסט והכנסת ששוחזרו. בדיקת המופעים מדלגת על דף המקור הריק ומוודאת שלא חסרות כותרות מהמהדורה שפורסמה.
 

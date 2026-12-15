@@ -139,6 +139,21 @@ Review the changed rows against the source revisions in
 decoding and a change to Lean can each affect the results. Explain which
 changed and include a small regression example.
 
+## Areas of law
+
+`tools/law_areas.json` is a snapshot of the Knesset's subject tags. To refresh it:
+
+```sh
+python3 tools/fetch.py --knesset
+python3 tools/law_areas.py --refresh
+python3 tools/make-site.py --ui-only
+```
+
+The refresh stops if the Knesset adds an area that has no English name yet.
+Regulations get their areas from the law cited in their preamble, so the
+[tests](tools/test_law_areas.py) list titles with the enabling law each should
+find. Add a title there when you correct a wrong match.
+
 ## Hebrew search tests
 
 A full search build regenerates `docs/data/search/spelling.json` from

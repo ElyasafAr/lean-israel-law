@@ -11,6 +11,10 @@ session-free initialization. [MCP transport specification](https://modelcontextp
 | `get_findings` | CSV rows and version-specific evidence, with optional filters for report kind and citing instrument. |
 | `project_stats` | Corpus and report totals, snapshot provenance and the status of the recorded reference proof run. |
 
+Pass `area` to `search_laws` to keep one area of law, for example `תעסוקה` or
+`Employment`. Results and `get_law` list each text's areas. `areas_from` names
+the enabling law when a regulation takes its areas from one.
+
 `search_laws` uses the same [corpus-derived spelling index](../tools/hebrew_spelling.py)
 as the website. Exact titles rank first, followed by spelling variants,
 partial titles and citation excerpts. Pass `exact_spelling: true` to turn

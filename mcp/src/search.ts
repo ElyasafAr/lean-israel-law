@@ -3,7 +3,7 @@ import spellingData from "../../docs/data/search/spelling.json";
 
 const { spellingPattern } = createSpellingSearch(spellingData);
 
-type Title = [id: string, title: string, displayTitle: string];
+type Title = [id: string, title: string, displayTitle: string, areas: number[]];
 type Excerpt = [titleOffset: number, site: string, field: string, text: string];
 
 export function normalizeSearch(text: string): string {
@@ -33,7 +33,8 @@ function* matchingLines(index: string, query: string, pattern: string | null) {
   }
 }
 
-export function findMatches(titles: string, excerpts: string, query: string, offset: number, limit: number, exactSpelling = false) {
+export function findMatches(titles: string, excerpts: string, query: string, offset: number, limit: number, exactSpelling = false,
+  area: number | null = null) {
   const exact: number[] = [];
   const alternate: number[] = [];
   const partial: number[] = [];
@@ -60,15 +61,18 @@ export function findMatches(titles: string, excerpts: string, query: string, off
     }
   }
 
-  const order = [...exact, ...alternate, ...partial, ...excerptMatches.keys()];
+  const entry = (start: number): Title => JSON.parse(titles.slice(start, titles.indexOf("\t", start)));
+  const found = [...exact, ...alternate, ...partial, ...excerptMatches.keys()];
+  // An area narrows the matches and keeps their order.
+  const order = area === null ? found : found.filter(start => entry(start)[3].includes(area));
   const items = order.slice(offset, offset + limit).map(start => {
-    const [id, title, display_title]: Title = JSON.parse(titles.slice(start, titles.indexOf("\t", start)));
+    const [id, title, display_title, areas] = entry(start);
     const excerptStart = excerptMatches.get(start);
-    if (excerptStart === undefined) return { id, title, display_title, matched_on: "title" };
+    if (excerptStart === undefined) return { id, title, display_title, areas, matched_on: "title" };
     const [, site, field, text]: Excerpt = JSON.parse(
       excerpts.slice(excerptStart, excerpts.indexOf("\t", excerptStart)),
     );
-    return { id, title, display_title, matched_on: "citation_excerpt", excerpt: { site, field, text } };
+    return { id, title, display_title, areas, matched_on: "citation_excerpt", excerpt: { site, field, text } };
   });
   return { items, total: order.length };
 }

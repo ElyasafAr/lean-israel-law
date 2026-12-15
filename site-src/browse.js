@@ -8,7 +8,7 @@
   const params = new URLSearchParams(location.search);
   const pageSize = 25;
   let page = Number(params.get("page")) || 1;
-  let data, rows, columns, spelling;
+  let data, rows, columns, spelling, areas;
   let exactSpelling = params.get("exact") === "1";
   const spellingOptions = el("div", null, "spelling-options");
   spellingOptions.hidden = true;
@@ -199,6 +199,66 @@
         aliases: names.map(name => ({ name, key: normalize(name) }))
       });
     }
+  }
+
+  // Areas narrow the results and never change their order. The counts cover
+  // the current search, so an ambiguous word shows where it is used.
+  const areaSelect = $("#area");
+  let area = (laws && params.get("area")) || "";
+  const areasByLaw = new Map();
+  function indexAreas() {
+    if (!areas || areas.laws.length !== data.length) {
+      areaSelect.closest("label").hidden = true;
+      area = "";
+      return;
+    }
+    data.forEach((row, i) => areasByLaw.set(row, {tags: areas.laws[i], via: data[areas.via[i]]}));
+    if (area !== "none" && !areas.areas.some(names => names[0] === area)) area = "";
+  }
+
+  function filterArea(found) {
+    if (!areasByLaw.size) return found;
+    const counts = areas.areas.map(() => 0);
+    let none = 0;
+    for (const row of found) {
+      const {tags} = areasByLaw.get(row);
+      for (const tag of tags) counts[tag]++;
+      if (!tags.length) none++;
+    }
+    const options = [new Option(tr("כל תחומי המשפט", "All areas of law"), "")];
+    const add = (name, value, count) => {
+      if (count || value === area) options.push(new Option(name + " (" + fmt(count) + ")", value));
+    };
+    const order = areas.areas.map((names, i) => [tr(...names), names[0], counts[i]]);
+    if (document.documentElement.lang !== "he") order.sort((a, b) => a[0].localeCompare(b[0], "en"));
+    for (const entry of order) add(...entry);
+    add(tr("ללא תחום", "No area recorded"), "none", none);
+    areaSelect.replaceChildren(...options);
+    areaSelect.value = area;
+    if (!area) return found;
+    const chosen = areas.areas.findIndex(names => names[0] === area);
+    return found.filter(row => {
+      const {tags} = areasByLaw.get(row);
+      return area === "none" ? !tags.length : tags.includes(chosen);
+    });
+  }
+
+  function areaLinks(row) {
+    const {tags, via} = areasByLaw.get(row);
+    const box = el("div", null, "law-areas");
+    box.append(el("strong", tr("תחומי משפט", "Areas of law")));
+    const list = el("span", null, "sources");
+    for (const tag of tags) {
+      const names = areas.areas[tag];
+      list.append(link("?" + new URLSearchParams({area: names[0]}), tr(...names)));
+    }
+    box.append(tags.length ? list : el("small", tr("לא נרשם תחום", "No area recorded")));
+    if (via) {
+      const note = el("small", tr("לפי ", "From "));
+      note.append(el("bdi", via[0]));
+      box.append(note);
+    }
+    return box;
   }
 
   // Shards are generated from the catalog snapshot by tools/search_index.py.
@@ -465,6 +525,7 @@
       const refs = el("div");
       refs.append(el("strong",tr("מקורות","Sources")), sources(row));
       if (primary && matchedText.has(row)) refs.append(evidenceText(matchedText.get(row)));
+      if (areasByLaw.size) refs.append(areaLinks(row));
       const review = el("div");
       review.append(el("strong",tr("מצב הבדיקה","Review status")), lawStatus(row,topics.length));
       panel.append(refs,review);
@@ -941,7 +1002,7 @@
     if (laws) $("#sort").options[0].textContent = query ? tr("לפי התאמה", "Best match") :
       tr("הכי הרבה הפניות", "Most references");
     const tests = terms.map(term => searchTest(term));
-    const filtered = laws ? searchLaws(query, terms, tests) : !terms.length ? rows : rows.filter(row => {
+    const filtered = laws ? filterArea(searchLaws(query, terms, tests)) : !terms.length ? rows : rows.filter(row => {
       const index = normalize(row.join(" ") + " " + row.map(label).join(" "));
       return tests.every(test => test(index));
     });
@@ -965,12 +1026,12 @@
         laws ? tr("תוצאות", "results") : tr(...reports[$("#type").value].unit));
     }
     line.append(count);
-    if (q.value || $("#filter")?.value) {
+    if (q.value || $("#filter")?.value || area) {
       const clear = el("button", tr("ניקוי סינון", "Clear filters"), "link");
       clear.onclick = () => {
         q.value = "";
         exactSpelling = false;
-        if (laws) $("#filter").value = "";
+        if (laws) $("#filter").value = areaSelect.value = area = "";
         reset();
         q.focus();
       };
@@ -1017,6 +1078,7 @@
       if (input.selectedIndex < 0) input.selectedIndex = 0;
     }
     input.addEventListener("change", () => {
+      if (input === areaSelect) area = input.value;
       if (!laws) { q.value = ""; exactSpelling = false; }
       reset();
     });
@@ -1034,11 +1096,18 @@
     import("./hebrew-spelling.js" + version), readSearchFile("spelling")
   ]).then(([module, index]) => module.createSpellingSearch(index))
     .catch(() => ({spellings: word => [word], spellingPattern: () => null}));
-  Promise.all([records, spellingIndex])
-    .then(([payload, index]) => {
+  // Without the areas file the search works as before and hides the filter.
+  const areaIndex = laws && fetch("data/areas.json" + version)
+    .then(response => response.ok ? response.json() : null).catch(() => null);
+  Promise.all([records, spellingIndex, areaIndex])
+    .then(([payload, index, tags]) => {
       data = payload;
       spelling = index;
-      if (laws) indexLaws();
+      areas = tags;
+      if (laws) {
+        indexLaws();
+        indexAreas();
+      }
       refresh();
     })
     .catch(error => {
