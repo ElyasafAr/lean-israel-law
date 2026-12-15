@@ -64,7 +64,7 @@ function proofRef(snapshot: Snapshot, [claim, path, line]: Proof) {
 
 function reportRow(snapshot: Snapshot, [kind, law_id, line, fields, proof]: Finding) {
   return {
-    kind, law_id, fields,
+    kind, law_id, fields, interpretation: snapshot.finding_categories[kind],
     source: { path: `results/${kind}.csv`, line, url: revisionUrl(snapshot, `results/${kind}.csv`, line) },
     lean_proof: proof ? proofRef(snapshot, proof) : null,
   };
@@ -198,6 +198,7 @@ function createServer(data: SnapshotData) {
       lean_checks_total: internal_refs_checked + external_refs_checked,
       snapshot_commit_date: snapshot.commit_date,
       report_row_counts: snapshot.finding_counts,
+      report_categories: snapshot.finding_categories, registry_as_of: null,
       upstream_reports_proofs_verified: snapshot.upstream_reports_proofs_verified,
       counts_source_url: revisionUrl(snapshot, "results/counts.json"),
       proof_log_url: revisionUrl(snapshot, "results/build-log.txt"),

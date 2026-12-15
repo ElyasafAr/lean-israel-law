@@ -167,6 +167,8 @@ try {
   const kindEdge = await call("get_findings", { offset: count - 1, limit: 2 });
   assert.deepEqual(kindEdge.findings.map(finding => finding.kind), ["external-faults", "internal-faults"]);
   const coverage = await call("get_findings", { kind: "registry-in-force-without-text", limit: 1 });
+  assert.equal(coverage.findings[0].interpretation.method[1], "Registry ID match");
+  assert.equal(findings.findings[0].interpretation.unit[1], "citations");
   assert.equal(coverage.findings[0].law_id, null);
   assert.equal(coverage.findings[0].lean_proof, null);
   console.log("PASS get_findings law and kind filters, proof links, and CSV and kind pagination");

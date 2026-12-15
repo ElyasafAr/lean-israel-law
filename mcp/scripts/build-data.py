@@ -265,7 +265,11 @@ def build(directory):
             })
     for id, entries in per_law.items():
         write(f"law-findings/{id}.json", entries)
+    categories = {item["csv"][:-4]: {**item, "unit": item.get("csv_unit", item["unit"])}
+                  for item in read_json("tools/finding_categories.json").values()}
+    require(set(categories) == set(KINDS), "Missing or unexpected report descriptions")
     write("snapshot.json", {
+        "finding_categories": categories,
         "commit": commit, "commit_date": commit_date, "counts": counts,
         "upstream_reports_proofs_verified": proof_record_matches,
         "finding_counts": kind_counts, "finding_page_size": PAGE_SIZE,

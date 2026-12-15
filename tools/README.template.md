@@ -198,18 +198,20 @@ rates, the interpretation and the facts of each case.
 
 The latest Wikisource revision in this snapshot is **{{dump_date}}**.
 The collection contains **{{instruments}} instruments** and **{{sections}} numbered
-sections**. It includes text for {{knesset_registry.in_force_with_text_here}} of the
-{{knesset_registry.by_status.תקף}} laws the registry marked in force.
+section occurrences**. Extracted identifiers match {{knesset_registry.in_force_with_text_here}} of the
+{{knesset_registry.by_status.תקף}} active registry IDs. A missing ID match leaves page and text
+availability open. The registry retrieval date is unknown. The latest page
+revision does not establish when a provision took effect.
 
 | What was checked | What was flagged | Method |
 | --- | --- | --- |
 | {{kernel_proved.internal_refs_checked}} internal section lookups | [{{kernel_proved.internal_faults}} unmatched sections](results/internal-faults.csv) and [{{kernel_proved.internal_refs_in_instruments_without_numbered_sections}} in texts without numbered sections](results/internal-unchecked.csv) | Lean |
 | {{kernel_proved.external_refs_checked}} title lookups | [{{kernel_proved.external_faults}} unresolved citations](results/external-faults.csv) | Lean |
-| {{executable.cross_section_refs}} section references to other instruments | [{{executable.cross_section_faults}} missing sections](results/cross-faults.csv) | Python |
-| {{executable.subdivision_refs_checked}} subdivision references | [{{executable.subdivision_faults}} missing labels](results/subdivision-faults.csv) | Python |
+| {{executable.cross_section_refs}} section references to other instruments | [{{executable.cross_section_faults}} unmatched section references](results/cross-faults.csv) | Python |
+| {{executable.subdivision_refs_checked}} subdivision references | [{{executable.subdivision_faults}} unmatched labels](results/subdivision-faults.csv) | Python |
 | Repeated section numbers | [{{executable.duplicate_sections_same_heading}} under the same body heading](results/duplicates.csv) | Python |
 | Citations to laws the registry marked repealed, expired or obsolete | [{{executable.refs_to_laws_not_in_force}} citations across {{executable.pairs_citing_law_not_in_force}} pairs](results/not-in-force-refs.csv) | Python |
-| Registry coverage | [{{knesset_registry.in_force_without_text_here}} laws marked in force without text here](results/registry-in-force-without-text.csv) | Python |
+| Registry coverage | [{{knesset_registry.in_force_without_text_here}} active laws with no matching ID here](results/registry-in-force-without-text.csv) | Python |
 
 [Lean](IlLaw/Basic.lean) checks each proposed position against the title
 index or the instrument’s sections. An internal citation must match both
@@ -219,10 +221,30 @@ satisfy a citation to section 7 of the first schedule. The
 lookups across {{refs_checked}} checks.
 {{proof_status}} [Build log](results/build-log.txt) · [Full counts](results/counts.json)
 
+### What each CSV row represents
+
+| Report | Export units | Method |
+| --- | --- | --- |
+{{report_guide}}
+
+The site groups unresolved titles by cited name and possible reason.
+A registry name match in this report counts a citation, while registry
+coverage counts distinct IDs. The repeat export also includes
+{{executable.duplicate_sections_numbering_restarts}} groups under different body headings and
+{{executable.duplicate_sections_schedules}} in schedules and annexes. Parallel versions can share a
+number. The subdivision check tests only the first label at any depth
+and pools occurrences within the selected context.
+
+Run `python3 tools/finding_audit.py --check` to compare the exports, site,
+search index and past proof record with the [audit baseline](tools/fixtures/finding-baseline.json).
+The [report labels](tools/finding_categories.json) are shared with the site and MCP.
+Legacy CSV names and classification strings remain stable for existing clients.
+
 **Which section did the author mean?** The [decoder](tools/refs.py) sets
 aside [{{executable.ambiguous_section_refs}} ambiguous references](https://matanpaul.github.io/lean-israel-law/findings.html?type=ambiguous)
 where the main text and the citing schedule or annex both contain the
-number. These are excluded from the Lean totals. The
+number. These rows are excluded from section checks. The decoder classified
+{{reference_classes.ambiguous}} links as ambiguous before range expansion. The
 [review file](results/ambiguous-sections.csv) gives the heading, source
 line and citation for each one.
 

@@ -27,6 +27,15 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+CATEGORIES = read_json(ROOT / "tools/finding_categories.json")
+
+
+def report_guide():
+    return "\n".join(
+        f'| [{c["label"][1]}](results/{c["csv"]}) | {c.get("csv_unit", c["unit"])[1]} | {c["method"][1]} |'
+        for c in CATEGORIES.values())
+
+
 def rows(name):
     with (RES / name).open(encoding="utf-8", newline="") as f:
         r = list(csv.reader(f))
@@ -142,6 +151,10 @@ def write_site(out, counts, special, verified, laws):
     rules, proofs = rule_data()
     data = findings(counts, verified)
     shutil.copytree(SRC, out, ignore=shutil.ignore_patterns("layout.html"))
+    catalog = json.dumps(CATEGORIES, ensure_ascii=False, separators=(",", ":"))
+    browse = out / "browse.js"
+    browse.write_text(f"window.FINDING_CATEGORIES = {catalog};\n" + browse.read_text(encoding="utf-8"),
+                      encoding="utf-8")
     (out / ".nojekyll").touch()
     (out / "data").mkdir()
     (out / "data/CalculatorChecks.lean").write_text(proofs, encoding="utf-8")
@@ -151,17 +164,19 @@ def write_site(out, counts, special, verified, laws):
     k = counts["kernel_proved"]
     he = {"same name as a corpus instrument, different year": "אותו שם כמו דבר חקיקה במאגר, שנה אחרת",
           "short name, not resolved": "שם מקוצר שלא פוענח",
-          "full citation, instrument not in the corpus": "ציטוט מלא, דבר החקיקה אינו במאגר",
+          "full citation, instrument not in the corpus": "ציטוט מלא ללא התאמה במאגר",
           "name fits more than one corpus instrument": "השם מתאים ליותר מדבר חקיקה אחד",
-          "in the Knesset registry, no text in the corpus": "מופיע במאגר הכנסת, ללא נוסח במאגר זה"}
+          "in the Knesset registry, no text in the corpus": "התאמת שם במאגר הכנסת בלבד"}
+    en = {"full citation, instrument not in the corpus": "Full citation without a title match",
+          "in the Knesset registry, no text in the corpus": "Registry name match only"}
     ext_rows = "\n  ".join(
-        f'<tr class="sub"><td data-en="{c}">{he.get(c, c)}</td><td class="n">{n:,}</td></tr>'
+        f'<tr class="sub"><td data-en="{en.get(c, c)}">{he.get(c, c)}</td><td class="n">{n:,}</td></tr>'
         for c, n in k["external_fault_classes"].items())
     registry = counts["knesset_registry"]
     coverage = 100 * registry["in_force_with_text_here"] / registry["by_status"]["תקף"]
     assets = hashlib.sha256()
     for name in ("style.css", "app.js", "browse.js", "hebrew-spelling.js", "rules.css", "rules.js", "review.js", "review.css"):
-        assets.update((SRC / name).read_bytes())
+        assets.update((out / name).read_bytes())
     reviews = read_json(ROOT / "blocks/reviews.json")
     for contribution in reviews["accepted"]:
         if contribution.get("automated") and (contribution["resolved"] or not contribution["ai"]):
@@ -186,7 +201,7 @@ def write_site(out, counts, special, verified, laws):
         "external_classes": ext_rows,
         "badge": (
             '<a class="verification" href="https://github.com/matanpaul/lean-israel-law/blob/main/results/build-log.txt">'
-            f'<span class="badge" data-en="All {special["shards"]} proof files passed">כל {special["shards"]} קובצי ההוכחות עברו את הבדיקה</span>'
+            f'<span class="badge" data-en="Recorded run passed all {special["shards"]} proof files">בריצה המתועדת עברו כל {special["shards"]} קובצי ההוכחות</span>'
             '<svg class="small" aria-hidden="true"><use href="#out"/></svg></a>'
             if verified else
             '<span class="badge warn" data-en="Proof run unconfirmed">ריצת ההוכחות טרם אומתה</span>'
@@ -225,6 +240,7 @@ def main():
         "proof_status": ("The recorded run matches the reference proof inputs in this checkout."
                          if verified else "**No matching proof record. Treat the reference results as unverified.**"),
         "refs_checked": f'{k["internal_refs_checked"] + k["external_refs_checked"]:,}',
+        "report_guide": report_guide(),
         "dump_date": counts["latest_revision"],
     }
     template = (ROOT / "tools/README.template.md").read_text(encoding="utf-8")
