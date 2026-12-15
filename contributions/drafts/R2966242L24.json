@@ -1,0 +1,107 @@
+{
+  "source": "R2966242L24:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "הוצגו השיק או המחאת הדואר לפרעון תוך שני חדשים לאחר מסירתם לעובד ולא שולמו, לא תישמע טענת המעסיק, שהיה אפשר להשיג תשלום במועד קודם או מאוחר",
+  "effect": "Where payment of wages by cheque or postal order rested on an agreement basis under §2(א), and the cheque or postal order given to the worker was presented for payment before two months had passed from delivery and was not paid, the employer's argument that payment could have been obtained at an earlier or a later time is not heard.",
+  "limits": "Narrow reading of §2(ב), first clause only. Barred argument: the employer's 'payment could have been obtained earlier or later' defence. The text does not say what it is raised against. The nearest referent is the §2(א) proviso that the worker must be able to collect on the instrument on the §§9 to 14 payment dates, which this clause directly follows; a late-wage claim under §§1 and 17 is another possible target. Neither is modeled and no downstream result is claimed. External judgments: agreementBasis is true only if cheque or postal-order payment rests on a collective agreement, a work contract or the worker's agreement 'in another way' (§2(א)). It deliberately excludes the §2(א) proviso on collection at the §§9 to 14 dates, because that is the point the barred argument plausibly concerns and including it would make the rule circular. The agreement basis is imported from §2(א); it is not in the quoted words. This draft reads 'השיק' as the instrument §2(א) permits, so an instrument outside any agreement basis is left to other rules (a competing reading would apply the bar anyway and is not adopted; a false result does not deny the bar). Assumes an employment relationship under the law and that the payment is שכר עבודה as defined in §1; the wage context comes from §2(א) and the heading, not from the quote. Pensions (קצבה) are outside §2: §16(ד) extends only §§14, 17א and 18 to them. Special routing of wages of prison-work-service workers under §6(ב) is not modeled. delivered means the instrument was handed to the worker as wage payment. presented means it was presented for payment to the drawee, the Postal Bank or through a bank for collection; the mechanism and who presented it are left open, and the text does not require the worker. monthsToPresentation counts whole elapsed months from the delivery date to the presentation date: add whole months to the delivery date, clamp to the last day of a shorter month (31 December plus two months is the end of February), and take the largest count whose date is not after the presentation date. 0 means presentation before the date one month after delivery; 1 means on or after that date but before the date two months after delivery. Only values below 2 are claimed. A value of 2 or more is not claimed; this deliberately leaves open whether 'תוך שני חדשים' includes the exact corresponding date two months later and how the delivery day is counted, so false at 2 is an unclaimed boundary and does not show late presentation. When delivered or presented is false the months count has no real meaning and the examples use a placeholder 0 to isolate the other condition. paid is true if the instrument was honoured when presented or at any later time, and false only if it was dishonoured and never paid; a later payment is therefore not claimed, and whether the bar survives it is left open. requires restates the presentation and deadline conjuncts of when. It is a consistency check and not an independent safeguard; no necessary condition beyond the conjuncts of when was found. Omitted: the second clause (the cash-use prohibitions in §§2 and 4 of the Reduction of Cash Use Law remain, and this draft does not test them); the §2(א) proviso itself; wage-delay compensation and its reduction (§§17, 18); cases presented after two months; amendments and present applicability. A failed test leaves other grounds open.",
+  "facts": {
+    "agreementBasis": "Bool",
+    "delivered": "Bool",
+    "presented": "Bool",
+    "monthsToPresentation": "Nat",
+    "paid": "Bool"
+  },
+  "when": "agreementBasis and delivered and presented and monthsToPresentation < 2 and not paid",
+  "requires": "presented and monthsToPresentation <= 1",
+  "examples": [
+    {
+      "input": {
+        "agreementBasis": true,
+        "delivered": true,
+        "presented": true,
+        "monthsToPresentation": 0,
+        "paid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementBasis": true,
+        "delivered": true,
+        "presented": true,
+        "monthsToPresentation": 1,
+        "paid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementBasis": true,
+        "delivered": true,
+        "presented": true,
+        "monthsToPresentation": 2,
+        "paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementBasis": true,
+        "delivered": true,
+        "presented": true,
+        "monthsToPresentation": 3,
+        "paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementBasis": true,
+        "delivered": true,
+        "presented": true,
+        "monthsToPresentation": 0,
+        "paid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementBasis": true,
+        "delivered": true,
+        "presented": false,
+        "monthsToPresentation": 0,
+        "paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementBasis": false,
+        "delivered": true,
+        "presented": true,
+        "monthsToPresentation": 0,
+        "paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementBasis": true,
+        "delivered": false,
+        "presented": true,
+        "monthsToPresentation": 0,
+        "paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementBasis": true,
+        "delivered": true,
+        "presented": true,
+        "monthsToPresentation": 1,
+        "paid": true
+      },
+      "supports": false
+    }
+  ]
+}
