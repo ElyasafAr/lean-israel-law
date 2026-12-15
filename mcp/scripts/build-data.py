@@ -17,12 +17,14 @@ ROOT = WORKER.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from finding_evidence import compact_item, published
 from proof_inputs import INPUTS, fingerprint, record_matches
+from definitions import validate as validate_definitions
 from search_index import signature
 
 SPELLING_INDEX = "docs/data/search/spelling.json"
 SEARCH_MANIFEST = "docs/data/search/manifest.json"
+DEFINITIONS = "docs/data/definitions"
 DATA_PATHS = (*INPUTS, "Gen", "docs/data/laws.json", "docs/data/results.json", "results",
-              SPELLING_INDEX, SEARCH_MANIFEST)
+              SPELLING_INDEX, SEARCH_MANIFEST, DEFINITIONS)
 PAGE_SIZE = 100
 KINDS = (
     "external-faults",
@@ -260,6 +262,13 @@ def build(directory):
     }
     require(kind_counts == expected_counts and status_references == extra["refs_to_laws_not_in_force"],
             "CSV findings disagree with results/counts.json")
+
+    defined = validate_definitions(rows, revisions, ROOT / DEFINITIONS)
+    for name in defined["hashes"]:
+        write(f"definitions/{name}", read_json(f"{DEFINITIONS}/{name}"))
+    # Definition rows use the catalog position. Tools use Wikisource page IDs.
+    write("definitions/laws.json", [[law["id"], law["title"], law["display_title"], law["revision"]]
+                                    for law in laws.values()])
 
     title_offset = 0
     # UTF-16LE lets the Worker search using V8 strings without decoding UTF-8

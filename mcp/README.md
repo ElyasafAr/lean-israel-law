@@ -9,6 +9,7 @@ session-free initialization. [MCP transport specification](https://modelcontextp
 | `search_laws` | Hebrew title and citation excerpt matches with Wikisource page IDs. Try `חוק הביטוח הלאומי`. |
 | `get_law` | Pinned Wikisource revision, instrument metadata, numbered section labels, subdivisions and available citation excerpts. |
 | `get_findings` | CSV rows and version-specific evidence, with optional filters for report kind and citing instrument. |
+| `compare_definitions` | Every extracted definition of a Hebrew term, with references, relation labels, explicit contradictions, instrument type, rank and date. |
 | `project_stats` | Corpus and report totals, snapshot provenance and the status of the recorded reference proof run. |
 
 `search_laws` uses the same [corpus-derived spelling index](../tools/hebrew_spelling.py)
@@ -26,6 +27,13 @@ and English labels, method, limitations and CSV units in that order within
 each language pair. Title rows count individual citations. The legacy
 coverage filename denotes an unmatched registry ID. Page availability and
 the registry date remain unknown.
+
+`compare_definitions` uses the same data and comparison code as the
+[Definitions page](https://matanpaul.github.io/lean-israel-law/definitions.html).
+Pass a `definition_id` as `compare_to` to compare every other definition with
+it, or `contradictions_only: true` to list explicit contradictions. Pages work
+as above. The result compares texts and is not a legal conclusion. See the
+[rules and limits](../tools/DEFINITIONS.md).
 
 ## Follow one finding
 
