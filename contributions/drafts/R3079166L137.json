@@ -1,0 +1,107 @@
+{
+  "source": "R3079166L137:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "מי שאינו ממלא אחר דרישת מפקח עבודה לפי [[סעיף 15ב]], דינו - מאסר שישה חודשים, ונוסף על כך קנס כאמור [[בסעיף 61(ג) לחוק העונשין]] לכל יום שבו נמשכת העבירה אחרי היום שקבע המפקח למילוי הדרישה.",
+  "effect": "For someone who has not complied with a labour inspector's demand under section 15B, each later day on which the offence continues is a day for which the additional daily fine in the penalty of section 15C(b) is prescribed on conviction, but not the day the inspector set for compliance or any earlier day (on a literal reading of 'after').",
+  "limits": "Models only which days can count toward the additional daily fine in 15C(b). It is a penalty imposed on conviction, not an automatically running debt; conviction and the court's decision are not modeled. Not modeled: the six-month imprisonment; the amount of the daily fine and any conditions on how daily fines are counted, which come from Penal Law section 61(c) (not read here); and 15C(a) obstruction, which carries no daily fine in the text. Reads 'after' (אחרי) literally as strictly after the day the inspector set, so that day is excluded. The text does not discuss the day itself and no case law was checked. demandUnder15b folds in the conditions of section 15B: the inspector was appointed by the Minister from the ministry's employees, the demand was made to carry out this law and is addressed to a person within 15B(b)(1), information and documents relate to carrying out this law, and an identity document is covered only if the person is legally required to hold it (15B(b)(2)). Only 15B(b)(1)-(2) use the verb 'demand' (לדרוש). Whether entry and inspection (15B(b)(3)) or questioning and seizure (15B(c), which needs a suspicion) can be a demand for 15C(b) is left open and taken from demandUnder15b. deadlineSet true means the inspector set a compliance day and the demand reached this person with it. Section 15B says nothing about setting or notifying a day. If none was set, the text gives no starting day, so the question is left open and this rule alone does not support the fine. deadlineDay 0 is the first day of the numbering, not 'no deadline'. Days are whole days on one common numbering; whether the day of late compliance still counts is left to failureContinues. The proved necessary condition is only the strict-after-deadline restriction; the Bool facts carry the unmodeled definitional questions. Section 15C carries a 5762 (2002) amendment mark. The staged text has no commencement or transitional rule for it (section 20 covers only 1987), so whether it applies to given conduct, or today, is not established. Mental element, defences, manager liability (section 15), procedure and limitation are not modeled. False means only that this rule alone does not establish the daily fine.",
+  "facts": {
+    "demandUnder15b": "Bool",
+    "deadlineSet": "Bool",
+    "failureContinues": "Bool",
+    "deadlineDay": "Nat",
+    "countedDay": "Nat"
+  },
+  "when": "demandUnder15b and deadlineSet and failureContinues and countedDay > deadlineDay",
+  "requires": "countedDay > deadlineDay",
+  "examples": [
+    {
+      "input": {
+        "demandUnder15b": true,
+        "deadlineSet": true,
+        "failureContinues": true,
+        "deadlineDay": 10,
+        "countedDay": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandUnder15b": true,
+        "deadlineSet": true,
+        "failureContinues": true,
+        "deadlineDay": 10,
+        "countedDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnder15b": true,
+        "deadlineSet": true,
+        "failureContinues": true,
+        "deadlineDay": 10,
+        "countedDay": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnder15b": true,
+        "deadlineSet": true,
+        "failureContinues": false,
+        "deadlineDay": 10,
+        "countedDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnder15b": false,
+        "deadlineSet": true,
+        "failureContinues": true,
+        "deadlineDay": 10,
+        "countedDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnder15b": true,
+        "deadlineSet": true,
+        "failureContinues": true,
+        "deadlineDay": 10,
+        "countedDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandUnder15b": true,
+        "deadlineSet": true,
+        "failureContinues": true,
+        "deadlineDay": 0,
+        "countedDay": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandUnder15b": true,
+        "deadlineSet": true,
+        "failureContinues": true,
+        "deadlineDay": 0,
+        "countedDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnder15b": true,
+        "deadlineSet": false,
+        "failureContinues": true,
+        "deadlineDay": 0,
+        "countedDay": 5
+      },
+      "supports": false
+    }
+  ]
+}
