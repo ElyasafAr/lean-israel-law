@@ -1,0 +1,127 @@
+{
+  "source": "R3008074L122:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "נקבע בהסכם קיבוצי כי שכרם של העובדים יופחת זמנית או לתקופה מסוימת בלבד שנקבעה בו, לעומת השכר שהיו זכאים לו אילולא כן, יראו לענין חישוב הפיצויים של עובד שההסכם חל עליו, כאילו שכרו לא הופחת; לענין זה, \"הסכם קיבוצי\" - לרבות הסדר קיבוצי.",
+  "effect": "A wage cut that a collective agreement or arrangement itself provides, as temporary or for a fixed period, is treated as if the wage had not been reduced when calculating severance for an employee the agreement covers.",
+  "limits": "Models only the deeming effect on the wage base. It does not decide entitlement to severance, the rate (§12), wage components and method (§13 regulations) or the minimum-wage floor (§13ב). Fact meanings: cutSetInCollectiveAgreement and cutSetInCollectiveArrangement are true only if that instrument itself provides that the employees' wages will be reduced. An agreement merely existing or covering the employee, or a cut agreed individually or imposed unilaterally, does not make them true (example 3: the agreement may cover the employee and pay is lower, but no instrument sets the cut). The text says 'העובדים' (plural), so a deal for one named individual is not modelled. agreementApplies means the instrument that sets the cut covers this employee. temporary means the instrument provides that the cut is temporary. fixedPeriod means it limits the cut to a fixed period. Either suffices and both may be true. baseWage is the wage the employee would have been entitled to without the cut (the text's 'השכר שהיו זכאים לו אילולא כן'), which can differ from the literal pre-cut wage if a raise fell due during the cut. reducedWage is the actual reduced wage. Both use the same unit and period, such as monthly pay. A real reduction is required (reducedWage < baseWage): equal or higher pay leaves nothing to disregard (examples 6, 8 and 9). Unresolved reading: 'זמנית או לתקופה מסוימת בלבד שנקבעה בו' is modelled as two alternatives. The feminine 'שנקבעה' grammatically attaches to 'תקופה', and the main clause already requires the agreement itself to provide the cut, which favours this reading but does not settle it. If the period must be fixed in the agreement in every case, example 1 (temporary, no fixed period) must become false. Definitions: §13א only adds 'לרבות הסדר קיבוצי'. The Collective Agreements Law §1 (a registered agreement between an employer or employers' organisation and a workers' organisation) is a possible but unconfirmed source for 'הסכם קיבוצי'. No staged text defines 'הסדר קיבוצי'. Whether an extension order makes an agreement one that 'חל עליו' the employee is unresolved. Does not address whether the agreement must be in force at dismissal or what follows a cut that later becomes permanent. A false result leaves other grounds open.",
+  "facts": {
+    "cutSetInCollectiveAgreement": "Bool",
+    "cutSetInCollectiveArrangement": "Bool",
+    "temporary": "Bool",
+    "fixedPeriod": "Bool",
+    "agreementApplies": "Bool",
+    "baseWage": "Nat",
+    "reducedWage": "Nat"
+  },
+  "when": "(cutSetInCollectiveAgreement or cutSetInCollectiveArrangement) and (temporary or fixedPeriod) and agreementApplies and reducedWage < baseWage",
+  "requires": "agreementApplies and baseWage > 0",
+  "examples": [
+    {
+      "input": {
+        "cutSetInCollectiveAgreement": true,
+        "cutSetInCollectiveArrangement": false,
+        "temporary": true,
+        "fixedPeriod": false,
+        "agreementApplies": true,
+        "baseWage": 10000,
+        "reducedWage": 8000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cutSetInCollectiveAgreement": false,
+        "cutSetInCollectiveArrangement": true,
+        "temporary": false,
+        "fixedPeriod": true,
+        "agreementApplies": true,
+        "baseWage": 10000,
+        "reducedWage": 9000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cutSetInCollectiveAgreement": false,
+        "cutSetInCollectiveArrangement": false,
+        "temporary": true,
+        "fixedPeriod": true,
+        "agreementApplies": true,
+        "baseWage": 10000,
+        "reducedWage": 8000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cutSetInCollectiveAgreement": true,
+        "cutSetInCollectiveArrangement": false,
+        "temporary": false,
+        "fixedPeriod": false,
+        "agreementApplies": true,
+        "baseWage": 10000,
+        "reducedWage": 8000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cutSetInCollectiveAgreement": true,
+        "cutSetInCollectiveArrangement": false,
+        "temporary": true,
+        "fixedPeriod": true,
+        "agreementApplies": false,
+        "baseWage": 10000,
+        "reducedWage": 8000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cutSetInCollectiveAgreement": true,
+        "cutSetInCollectiveArrangement": false,
+        "temporary": true,
+        "fixedPeriod": true,
+        "agreementApplies": true,
+        "baseWage": 10000,
+        "reducedWage": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cutSetInCollectiveAgreement": true,
+        "cutSetInCollectiveArrangement": false,
+        "temporary": true,
+        "fixedPeriod": true,
+        "agreementApplies": true,
+        "baseWage": 10000,
+        "reducedWage": 9999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cutSetInCollectiveAgreement": true,
+        "cutSetInCollectiveArrangement": false,
+        "temporary": true,
+        "fixedPeriod": true,
+        "agreementApplies": true,
+        "baseWage": 10000,
+        "reducedWage": 10001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cutSetInCollectiveAgreement": true,
+        "cutSetInCollectiveArrangement": false,
+        "temporary": true,
+        "fixedPeriod": true,
+        "agreementApplies": true,
+        "baseWage": 10000,
+        "reducedWage": 10500
+      },
+      "supports": false
+    }
+  ]
+}
