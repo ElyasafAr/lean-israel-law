@@ -1,14 +1,17 @@
 """Index Hebrew words from the same Wikisource source pages as the catalog.
 
+Use --families after editing hebrew_families.txt. It needs only committed files.
+
 Run after fetch.py --wikisource. JS loads only the relevant buckets on demand.
 The catalog position is the posting ID. A manifest binds the index to its rows.
 """
+import argparse
 from collections import Counter
 import hashlib
 import json
 from pathlib import Path
 import re
-from hebrew_spelling import SpellingIndex, PREFIXES
+from hebrew_spelling import SpellingIndex, PREFIXES, reviewed_spellings
 from parse import COMMENT, LINK, SECTION, HEADING, parse_section_head
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,6 +53,19 @@ def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
+def families(out):
+    """Reviewed spellings found in this index.
+
+    Keep them out of the manifest. Finding IDs include its digest, so a new
+    spelling there would expire human decisions about unrelated findings.
+    """
+    observed = {word for path in out.glob('[0-9a-f][0-9a-f].json')
+                for word in json.loads(path.read_text(encoding='utf-8'))}
+    learned = json.loads((out / 'spelling.json').read_text(encoding='utf-8'))
+    candidates = set(learned['words'].split())
+    return reviewed_spellings(observed | candidates, candidates)
+
+
 def build(laws, out, source=ROOT / 'source/wikisource', reports=ROOT / 'results'):
     manifest = json.loads((source / 'manifest.json').read_text(encoding='utf-8'))
     pages = {page['title'].split(':', 1)[1]: page for page in manifest}
@@ -87,6 +103,7 @@ def build(laws, out, source=ROOT / 'source/wikisource', reports=ROOT / 'results'
           latest=max(p['timestamp'] for p in manifest)[:10],
           source='https://he.wikisource.org/wiki/ויקיטקסט:ספר_החוקים_הפתוח',
           license='https://creativecommons.org/licenses/by-sa/4.0/'))
+    write(out / 'families.json', families(out))
     print('Indexed', len(laws), 'texts and', sum(map(len, shards.values())), 'word forms')
 
 
@@ -100,10 +117,21 @@ def validate(laws, out):
     for key, expected in metadata['hashes'].items():
         if hashlib.sha256((out / (key + '.json')).read_bytes()).hexdigest() != expected:
             raise ValueError(f'Stale search bucket {key}')
+    # JSON has no tuples, so compare the serialized form.
+    expected = json.loads(json.dumps(families(out)))
+    if json.loads((out / 'families.json').read_text(encoding='utf-8')) != expected:
+        raise ValueError('Run python3 tools/search_index.py --families')
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--families', action='store_true',
+                        help='Refresh reviewed spellings without the source pages')
+    args = parser.parse_args()
     data = ROOT / 'docs/data'
     laws = json.loads((data / 'laws.json').read_text(encoding='utf-8'))
-    build(laws, data / 'search')
+    if args.families:
+        write(data / 'search/families.json', families(data / 'search'))
+    else:
+        build(laws, data / 'search')
     validate(laws, data / 'search')

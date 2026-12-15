@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Search now matches equivalent Hebrew endings and more full and defective spellings, such as משכנתה/משכנתא, נזיקין/נזיקים and מסוים/מסויים. Lookalikes such as הפרטה and הפרתה stay separate.
+- החיפוש מזהה סיומות חלופיות וצורות נוספות של כתיב מלא וחסר, למשל משכנתה/משכנתא, נזיקין/נזיקים ומסוים/מסויים. מילים דומות כמו הפרטה והפרתה נשארות נפרדות.
+
 - Added offline verification for recovered Wikisource and Knesset inputs. The occurrence audit now skips the empty source page and rejects missing published titles.
 - נוספה בדיקה מקומית של קובצי ויקיטקסט והכנסת ששוחזרו. בדיקת המופעים מדלגת על דף המקור הריק ומוודאת שלא חסרות כותרות מהמהדורה שפורסמה.
 

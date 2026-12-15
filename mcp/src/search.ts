@@ -1,7 +1,8 @@
 import { createSpellingSearch } from "../../site-src/hebrew-spelling.js";
 import spellingData from "../../docs/data/search/spelling.json";
+import reviewedSpellings from "../../docs/data/search/families.json";
 
-const { spellingPattern } = createSpellingSearch(spellingData);
+const { spellingPattern } = createSpellingSearch(spellingData, reviewedSpellings);
 
 type Title = [id: string, title: string, displayTitle: string];
 type Excerpt = [titleOffset: number, site: string, field: string, text: string];

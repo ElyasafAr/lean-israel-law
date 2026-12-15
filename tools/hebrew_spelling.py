@@ -4,10 +4,70 @@ A redirect supplies direct evidence. In running text require repeated uses in
 matching contexts. Shared consonants alone are insufficient evidence.
 """
 from collections import Counter, defaultdict
+from itertools import product
+from pathlib import Path
 import re
 
 WORD = re.compile(r"[א-ת]+")
 PREFIXES = "ובכלמשה"
+FAMILIES = Path(__file__).with_name("hebrew_families.txt")
+ENDINGS = (("תה", "טה", "תא", "טא"), ("ה", "א"), ("ים", "ין"))
+
+
+def ending_forms(word):
+    """Interchangeable final spellings, such as -תה, -טה and -תא.
+
+    Corpus words such as הפרטה and הפרתה also differ this way, so this alone
+    never links two observed words. Search uses it only for an unseen word.
+    """
+    if len(word) < 5:
+        return
+    for group in ENDINGS:
+        for ending in group:
+            if word.endswith(ending):
+                for other in group:
+                    if other != ending:
+                        yield word[:-len(ending)] + other
+                return
+
+
+def parse_families(text):
+    """Expand the reviewed stems and endings into sets of equivalent words."""
+    families = []
+    for number, raw in enumerate(text.splitlines(), 1):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        stems, colon, endings = line.partition(":")
+        if not colon or not stems.strip() or not endings.split():
+            raise ValueError(f"Bad spelling family on line {number}: {raw}")
+        for group in endings.split():
+            words = {stem.strip() + ("" if ending == "-" else ending)
+                     for stem, ending in product(stems.split("="), group.split("/"))}
+            if len(words) < 2 or not all(WORD.fullmatch(word) for word in words):
+                raise ValueError(f"Bad spelling family on line {number}: {raw}")
+            families.append(words)
+    return families
+
+
+def attested_families(observed, text=None):
+    """Keep forms found in the snapshot, alone or after one attached prefix."""
+    if text is None:
+        text = FAMILIES.read_text(encoding="utf-8")
+    kept = set()
+    for family in parse_families(text):
+        words = tuple(sorted(word for word in family if word in observed or
+                             any(p + word in observed for p in PREFIXES)))
+        if len(words) > 1:
+            kept.add(words)
+    return sorted(kept)
+
+
+def reviewed_spellings(observed, candidates, text=None):
+    """Families, and rare real words which an ending guess must not correct."""
+    protected = {word for word in observed if word not in candidates and
+                 any(other in candidates for other in ending_forms(word))}
+    return dict(families=attested_families(observed, text), protected=" ".join(sorted(protected)))
 
 
 def shorter_forms(word):
