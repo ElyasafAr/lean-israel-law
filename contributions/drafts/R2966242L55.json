@@ -1,0 +1,147 @@
+{
+  "source": "R2966242L55:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "שכר עבודה המשתלם על בסיס של חודש ישולם עם תום החודש בעדו הוא משתלם. בשכר עבודה המשתלם על בסיס תקופה ארוכה מחודש, רואים כאילו היה החלק היחסי לכל חודש משתלם על בסיס של חודש.",
+  "effect": "The §9 payment time for a month's wage (or the deemed monthly share of a longer-period wage) was missed: once the day after the month's last day has fully passed, less than the whole wage for that month had been paid.",
+  "limits": "Timing rule only. External judgments: whether the wage is payable on a monthly or a longer-than-month basis (set at most one basis flag); how a longer-period wage is prorated (monthWage is that month's share, in whole shekels); what counts as wage (§1); whether disputed, withheld or deducted amounts (§§8, 18, 25) are owed or paid; whether payment by cheque, in kind or through a third party (§§2, 3, 6) counts as paid. monthWage must be only the amount due at the §9 date. Leave out raise differences and increments payable on a §14 date (§14(א): retroactive differences are paid at the nearest pay date; §14(ב): a collective or written union agreement may defer an increase for a future period by up to six months) and wages on other bases (§§10, 11). It counts the §1 variable components (overtime, productivity pay) only if the user judges them already due on the §9 date; whether a component that can be computed only after month end is due then is unresolved (§24(ג) lets the payslip follow as late as the קובע day). Assumption: no later date applies to the amount counted in monthWage. §9 itself has no carve-out for an agreed later date (§10 does), and §14(ב) expressly allows agreed deferral of wage increases only; whether any other agreed later date is valid is unresolved. §34 preserves a worker's rights under other law, agreement, contract or custom, for example an earlier agreed date, which this rule does not test. daysAfterMonthEnd counts calendar days from the last day of the month the wage is for (0 = that last day, 1 = the next day). Rest days and holidays are not modeled and §9 states no shift for them, so a human should judge a check that falls on one. paidByNextDay is the amount paid up to the end of day 1. On day 0 or 1 it is only what has been paid so far, and the rule stays silent. The one-day cushion is deliberate: whether with the end of the month (עם תום החודש) means the last day or the first day of the next month is unresolved, so a miss is claimed only after both have passed. Checks on day 0 or 1 therefore leave the question open and do not show timely payment. The longer-period examples apply the second sentence: each month's share falls due at the end of its own month, which rejects the competing reading that the whole wage is due only at the end of the longer period; that reading of the text is not checked against case law. Day 9 is an example only that the 9-day period for late-wage status (שכר מולן, §1) is not read into the payment date. requires restates the deadline and the unpaid balance as a guard against loosening the rule; it is not an independent legal test. Omitted: the §10 proviso that applies §9 to hourly, daily, weekly or piece-rate workers employed the whole month who received contractual advances (leave monthlyBasis false); §10 dates for other bases; §11 contract-work wages; §12 workers who left; §13 special dates; §14 raise differences and deferrals; late-wage status and compensation (§§1, 17, 17א, 18); penalties (§25ב); amendments and current applicability. A failed test leaves other grounds open.",
+  "facts": {
+    "monthlyBasis": "Bool",
+    "longerPeriodBasis": "Bool",
+    "monthWage": "Nat",
+    "paidByNextDay": "Nat",
+    "daysAfterMonthEnd": "Nat"
+  },
+  "when": "(monthlyBasis or longerPeriodBasis) and daysAfterMonthEnd > 1 and paidByNextDay < monthWage",
+  "requires": "daysAfterMonthEnd > 1 and paidByNextDay < monthWage",
+  "examples": [
+    {
+      "input": {
+        "monthlyBasis": true,
+        "longerPeriodBasis": false,
+        "monthWage": 10000,
+        "paidByNextDay": 0,
+        "daysAfterMonthEnd": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyBasis": true,
+        "longerPeriodBasis": false,
+        "monthWage": 10000,
+        "paidByNextDay": 0,
+        "daysAfterMonthEnd": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyBasis": true,
+        "longerPeriodBasis": false,
+        "monthWage": 10000,
+        "paidByNextDay": 0,
+        "daysAfterMonthEnd": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyBasis": true,
+        "longerPeriodBasis": false,
+        "monthWage": 10000,
+        "paidByNextDay": 0,
+        "daysAfterMonthEnd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyBasis": true,
+        "longerPeriodBasis": false,
+        "monthWage": 10000,
+        "paidByNextDay": 10000,
+        "daysAfterMonthEnd": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyBasis": true,
+        "longerPeriodBasis": false,
+        "monthWage": 10000,
+        "paidByNextDay": 9999,
+        "daysAfterMonthEnd": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyBasis": false,
+        "longerPeriodBasis": false,
+        "monthWage": 6000,
+        "paidByNextDay": 0,
+        "daysAfterMonthEnd": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyBasis": false,
+        "longerPeriodBasis": true,
+        "monthWage": 4000,
+        "paidByNextDay": 0,
+        "daysAfterMonthEnd": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyBasis": true,
+        "longerPeriodBasis": false,
+        "monthWage": 10000,
+        "paidByNextDay": 0,
+        "daysAfterMonthEnd": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyBasis": true,
+        "longerPeriodBasis": false,
+        "monthWage": 0,
+        "paidByNextDay": 0,
+        "daysAfterMonthEnd": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyBasis": false,
+        "longerPeriodBasis": true,
+        "monthWage": 4000,
+        "paidByNextDay": 3999,
+        "daysAfterMonthEnd": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthlyBasis": false,
+        "longerPeriodBasis": true,
+        "monthWage": 4000,
+        "paidByNextDay": 4000,
+        "daysAfterMonthEnd": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlyBasis": false,
+        "longerPeriodBasis": true,
+        "monthWage": 4000,
+        "paidByNextDay": 0,
+        "daysAfterMonthEnd": 1
+      },
+      "supports": false
+    }
+  ]
+}
