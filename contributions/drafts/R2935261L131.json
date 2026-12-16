@@ -1,0 +1,61 @@
+{
+  "source": "R2935261L131:d23830bd53925d55f72e9c8158d9cab88def50e02193206f28fa84af91730663",
+  "quote": "ריבית בשל איחור בפרעון, ובלבד שלא יעלה שיעורה על ארבע נקודות אחוז מעל הריבית שנקבעה בחוזה שבין הנושה לבין החייב באין איחור בפרעון",
+  "effect": "The individual guarantor owes late-payment interest at this rate for this day.",
+  "limits": "Rates are annual, in basis points; for a variable original rate use the rate in force on that day. daysSinceNotice counts days from the day the guarantor received the §26 notice of non-performance; liability starts after the end of 15 days, modeled as more than 15. A rate above the cap is not supported by this rule; whether the guarantor then owes interest up to the cap is not modeled. 'Individual guarantor' (§19) is an input. Other additions under §25(a)(1),(3),(4) are not modeled.",
+  "facts": {
+    "individualGuarantor": "Bool",
+    "lateRateBp": "Nat",
+    "originalRateBp": "Nat",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "individualGuarantor and lateRateBp <= originalRateBp + 400 and daysSinceNotice > 15",
+  "requires": "daysSinceNotice > 15",
+  "examples": [
+    {
+      "input": {
+        "individualGuarantor": true,
+        "lateRateBp": 1000,
+        "originalRateBp": 600,
+        "daysSinceNotice": 16
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "lateRateBp": 1001,
+        "originalRateBp": 600,
+        "daysSinceNotice": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "lateRateBp": 1000,
+        "originalRateBp": 600,
+        "daysSinceNotice": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "lateRateBp": 800,
+        "originalRateBp": 600,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "individualGuarantor": false,
+        "lateRateBp": 800,
+        "originalRateBp": 600,
+        "daysSinceNotice": 30
+      },
+      "supports": false
+    }
+  ]
+}
