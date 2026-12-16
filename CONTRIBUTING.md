@@ -107,6 +107,15 @@ and rebuild the site. The fast checks flag a stale record until the new
 one is committed. A successful local run of `tools/build-all.sh` produces
 the same log format.
 
+For a toolchain upgrade, run `lake update` before replaying the proofs.
+Use a checkout with Git's original line endings because the fingerprint
+includes file bytes. Check `python3 tools/finding_audit.py` against the
+[baseline](tools/fixtures/finding-baseline.json). If only the proof record
+changed, refresh its input and log hashes and the matching input hash in
+the [recovery pins](tools/fixtures/recovered-sources.json). Keep the
+original publication hashes intact. Run `python3 tools/finding_audit.py --check`
+and commit the regenerated evidence pages with the proof log.
+
 ## Refresh the corpus
 
 For the existing December edition, use the [offline recovery procedure](tools/RECOVERY.md)

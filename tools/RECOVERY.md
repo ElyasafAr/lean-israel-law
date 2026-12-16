@@ -5,9 +5,16 @@ and [recovered inputs](fixtures/recovered-sources.json) have separate
 inventories. A clean replay at [5a08721](https://github.com/matanpaul/lean-israel-law/tree/5a0872124567154e2c2f1d3f641f1d875a905b41)
 regenerated 6,239 instruments, 130,628 numbered section occurrences and
 258,834 marked links. The index and 64 reference shards were byte-identical
-to the publication. The [reference workflow](https://github.com/matanpaul/lean-israel-law/actions/runs/49465726230)
-checks those same files. Compare its proof-input hash with the regenerated
-files using the commands below. The repository retains the historical log.
+to the publication. The [original proof log](https://github.com/matanpaul/lean-israel-law/blob/cb7112ee6cb369fef24ffc7ab5467bc3281cd791/results/build-log.txt)
+and [historical replay](https://github.com/matanpaul/lean-israel-law/actions/runs/49465726230)
+used the original toolchain.
+
+The Lean 4.37.0 replay uses the same index and shards. The toolchain and
+Lake manifest also enter the proof digest, so compare a fresh run with the
+[current proof log](../results/build-log.txt). The audit and recovery
+fixtures retain the original hashes under `publication_proof_record` and
+`publication_proof_inputs_sha256`. The checks below use `proof_record` and
+`proof_inputs_sha256` for the current checkout.
 
 ## Which edition was recovered?
 
