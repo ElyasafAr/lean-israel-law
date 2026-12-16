@@ -1,0 +1,117 @@
+{
+  "source": "R3099043L421:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "לא יחייב מנפיק אמצעי התשלום את המשלם בסכום החיוב, כולו או חלקו, לפני שחלפו 30 ימים לפחות מהמועד שבו הופקד בידיו מסמך המעיד על פעולת התשלום שבוצעה בשל אותה הוראת תשלום",
+  "effect": "The issuer of the payment instrument may not charge the payer any part of the amount during the first 30 days after it received the payment-action document.",
+  "limits": "Models only the 30-day wait in the first clause of subsection (a). It omits the second clause, where a payer who notifies the issuer of cancellation within 30 days under section 14A(c) may not be charged any amount for that transaction. A false result therefore does not allow a charge. Assumes the deal is a vacation-unit purchase under section 14A and that the payer gave a payment order through the payee. Assumes the document is one of the kinds in section 29(a)(1) or (2) of the Payment Services Law, and that those definitions are met. Counts full days after the deposit day. The text does not say how to count the deposit day. If no document was deposited, this rule alone does not decide the case. Another reading may bar charging until deposit. Does not decide whether the charger is the issuer, or whether a charge is lawful on other grounds.",
+  "facts": {
+    "vacationUnitPurchaseUnder14A": "Bool",
+    "paymentOrderGivenViaPayee": "Bool",
+    "chargerIsInstrumentIssuer": "Bool",
+    "documentDepositedWithIssuer": "Bool",
+    "fullDaysSinceDeposit": "Nat",
+    "amountToChargeAgorot": "Nat"
+  },
+  "when": "vacationUnitPurchaseUnder14A and paymentOrderGivenViaPayee and chargerIsInstrumentIssuer and documentDepositedWithIssuer and fullDaysSinceDeposit < 30 and amountToChargeAgorot > 0",
+  "requires": "fullDaysSinceDeposit <= 29",
+  "examples": [
+    {
+      "input": {
+        "vacationUnitPurchaseUnder14A": true,
+        "paymentOrderGivenViaPayee": true,
+        "chargerIsInstrumentIssuer": true,
+        "documentDepositedWithIssuer": true,
+        "fullDaysSinceDeposit": 10,
+        "amountToChargeAgorot": 500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vacationUnitPurchaseUnder14A": true,
+        "paymentOrderGivenViaPayee": true,
+        "chargerIsInstrumentIssuer": true,
+        "documentDepositedWithIssuer": true,
+        "fullDaysSinceDeposit": 29,
+        "amountToChargeAgorot": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vacationUnitPurchaseUnder14A": true,
+        "paymentOrderGivenViaPayee": true,
+        "chargerIsInstrumentIssuer": true,
+        "documentDepositedWithIssuer": true,
+        "fullDaysSinceDeposit": 30,
+        "amountToChargeAgorot": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacationUnitPurchaseUnder14A": true,
+        "paymentOrderGivenViaPayee": true,
+        "chargerIsInstrumentIssuer": true,
+        "documentDepositedWithIssuer": true,
+        "fullDaysSinceDeposit": 0,
+        "amountToChargeAgorot": 250000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vacationUnitPurchaseUnder14A": false,
+        "paymentOrderGivenViaPayee": true,
+        "chargerIsInstrumentIssuer": true,
+        "documentDepositedWithIssuer": true,
+        "fullDaysSinceDeposit": 10,
+        "amountToChargeAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacationUnitPurchaseUnder14A": true,
+        "paymentOrderGivenViaPayee": false,
+        "chargerIsInstrumentIssuer": true,
+        "documentDepositedWithIssuer": true,
+        "fullDaysSinceDeposit": 10,
+        "amountToChargeAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacationUnitPurchaseUnder14A": true,
+        "paymentOrderGivenViaPayee": true,
+        "chargerIsInstrumentIssuer": false,
+        "documentDepositedWithIssuer": true,
+        "fullDaysSinceDeposit": 10,
+        "amountToChargeAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacationUnitPurchaseUnder14A": true,
+        "paymentOrderGivenViaPayee": true,
+        "chargerIsInstrumentIssuer": true,
+        "documentDepositedWithIssuer": false,
+        "fullDaysSinceDeposit": 0,
+        "amountToChargeAgorot": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vacationUnitPurchaseUnder14A": true,
+        "paymentOrderGivenViaPayee": true,
+        "chargerIsInstrumentIssuer": true,
+        "documentDepositedWithIssuer": true,
+        "fullDaysSinceDeposit": 10,
+        "amountToChargeAgorot": 0
+      },
+      "supports": false
+    }
+  ]
+}
