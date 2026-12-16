@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -185,6 +186,7 @@ def write_site(out, counts, special, verified, laws):
     review_data = json.dumps(reviews, ensure_ascii=False).replace("<", "\\u003c")
     assets.update(review_data.encode("utf-8"))
     defined = read_json(SITE / "data/definitions/manifest.json")
+    toolchain = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
     special.update({
         "brief_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
             ("brief.css", "bills.js", "claims.js", "pension-links.js", "pension-model.js"))).hexdigest()[:10],
@@ -198,6 +200,7 @@ def write_site(out, counts, special, verified, laws):
         "definition_missed": f'{defined["skipped"].get("marked line without a recognized pattern", 0):,}',
         "title_groups": f'{data["external"]["total"]:,}',
         "review_data": review_data,
+        "lean_version": escape(toolchain.removeprefix("leanprover/lean4:v")),
         "validation": progress(laws),
         "pension_catalog": json.dumps(read_json(SRC / "api/v1/pensions.json"),
                                       separators=(",", ":")).replace("<", "\\u003c"),
