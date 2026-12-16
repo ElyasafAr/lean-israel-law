@@ -1,0 +1,47 @@
+{
+  "source": "R2966242L127:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": ": (א) יראו כשכר מולן גם סכום שמעסיק חייב לקופת גמל, בין שהסכום מגיע ממנו במישרין ובין שהמעסיק חייב לנכותו משכר העובד, ובלבד שהסכום אשר חייב המעסיק לנכות לא שולם לקופה תוך 21 ימים מהיום שבו רואים כמולן את השכר שממנו היה עליו לנכות, או שהסכום שהמעסיק נתחייב לשלמו שלא בדרך ניכוי לא שולם תוך 21 ימים מהיום שבו היו רואים כמולן את השכר שלגביו קיימת החבות; והוא בין שהשכר הולן ובין שלא הולן.",
+  "effect": "The unpaid provident fund amount is treated as withheld wages.",
+  "limits": "Covers the deeming rule in §19a(a). The compensation in (b) and the determination of the wage withholding date are not modeled.",
+  "facts": {
+    "employerOwesProvidentFundAmount": "Bool",
+    "paidToFund": "Bool",
+    "daysSinceWageWithholdingDate": "Nat"
+  },
+  "when": "employerOwesProvidentFundAmount and not paidToFund and daysSinceWageWithholdingDate > 21",
+  "requires": "employerOwesProvidentFundAmount and not paidToFund",
+  "examples": [
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": false,
+        "daysSinceWageWithholdingDate": 22
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": false,
+        "daysSinceWageWithholdingDate": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": true,
+        "daysSinceWageWithholdingDate": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": false,
+        "paidToFund": false,
+        "daysSinceWageWithholdingDate": 22
+      },
+      "supports": false
+    }
+  ]
+}
