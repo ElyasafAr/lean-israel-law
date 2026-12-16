@@ -1,0 +1,79 @@
+{
+  "source": "R3084928L90:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "עובדת שהפילה רשאית להיעדר מעבודתה שבוע לאחר ההפלה, ואם אישר רופא כי מצב בריאותה מחמת ההפלה מחייב שתיעדר זמן רב יותר - הזמן שקבע הרופא, אך לא יותר מששה שבועות",
+  "effect": "The employee may be absent for this many days after the miscarriage.",
+  "limits": "Covers §7(א), modeling a week as 7 days and six weeks as 42 days. Pay is treated like sickness absence (§7(ב)) and is not modeled. Longer or other absences on different grounds, including childbirth and parental leave provisions, are separate.",
+  "facts": {
+    "miscarriage": "Bool",
+    "dayOfAbsence": "Nat",
+    "doctorCertifiedLonger": "Bool",
+    "doctorDays": "Nat"
+  },
+  "when": "miscarriage and dayOfAbsence > 0 and (dayOfAbsence <= 7 or (doctorCertifiedLonger and dayOfAbsence <= doctorDays and dayOfAbsence <= 42))",
+  "requires": "miscarriage and dayOfAbsence <= 42",
+  "examples": [
+    {
+      "input": {
+        "miscarriage": true,
+        "dayOfAbsence": 7,
+        "doctorCertifiedLonger": false,
+        "doctorDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "miscarriage": true,
+        "dayOfAbsence": 8,
+        "doctorCertifiedLonger": false,
+        "doctorDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "miscarriage": true,
+        "dayOfAbsence": 8,
+        "doctorCertifiedLonger": true,
+        "doctorDays": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "miscarriage": true,
+        "dayOfAbsence": 15,
+        "doctorCertifiedLonger": true,
+        "doctorDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "miscarriage": true,
+        "dayOfAbsence": 43,
+        "doctorCertifiedLonger": true,
+        "doctorDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "miscarriage": false,
+        "dayOfAbsence": 7,
+        "doctorCertifiedLonger": false,
+        "doctorDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "miscarriage": true,
+        "dayOfAbsence": 0,
+        "doctorCertifiedLonger": false,
+        "doctorDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
