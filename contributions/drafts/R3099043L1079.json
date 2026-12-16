@@ -1,0 +1,70 @@
+{
+  "source": "R3099043L1079:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "על דרישת תשלום ועל התראה מינהלית ניתן לערער לבית משפט השלום שבו יושב נשיא בית משפט השלום; ערעור כאמור יוגש בתוך 45 ימים",
+  "effect": "The appeal is filed within the period set in §22כ(א).",
+  "limits": "Days are whole days counted from delivery of the payment demand, or of the Commissioner's decision on a request to cancel an administrative warning. Recess, holiday and extension rules are not modeled. The court must be the magistrates' court where its president sits. Filing does not suspend payment (§22כ(ב)). A failed test does not decide whether an extension is available.",
+  "facts": {
+    "paymentDemand": "Bool",
+    "warningDecision": "Bool",
+    "filedInCompetentCourt": "Bool",
+    "daysSinceDelivery": "Nat"
+  },
+  "when": "(paymentDemand or warningDecision) and filedInCompetentCourt and daysSinceDelivery <= 45",
+  "requires": "daysSinceDelivery <= 45 and filedInCompetentCourt",
+  "examples": [
+    {
+      "input": {
+        "paymentDemand": true,
+        "warningDecision": false,
+        "filedInCompetentCourt": true,
+        "daysSinceDelivery": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentDemand": true,
+        "warningDecision": false,
+        "filedInCompetentCourt": true,
+        "daysSinceDelivery": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemand": false,
+        "warningDecision": true,
+        "filedInCompetentCourt": true,
+        "daysSinceDelivery": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentDemand": false,
+        "warningDecision": false,
+        "filedInCompetentCourt": true,
+        "daysSinceDelivery": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemand": true,
+        "warningDecision": false,
+        "filedInCompetentCourt": false,
+        "daysSinceDelivery": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemand": true,
+        "warningDecision": false,
+        "filedInCompetentCourt": true,
+        "daysSinceDelivery": 0
+      },
+      "supports": true
+    }
+  ]
+}
