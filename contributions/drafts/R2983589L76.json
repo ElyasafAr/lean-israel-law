@@ -1,0 +1,88 @@
+{
+  "source": "R2983589L76:f78412133dc3e912eec24ff21012fcc4fd43a75e4cf501b47cb081c9b3effb0c",
+  "quote": "מפעיל טיסה או מארגן שהציע לנוסע כרטיס טיסה חלופי כאמור בסעיף קטן (א)(2), והנוסע קיבל הצעה זו, רשאי להפחית במחצית את סכום הפיצוי הכספי",
+  "effect": "The operator or organiser may reduce the monetary compensation by half.",
+  "limits": "Covers §6(ב). Delay is the difference in minutes between actual and original landing at the final destination; distance is in kilometres. Each delay threshold applies only to its own distance band, which is this draft's reading of the three paragraphs. Entitlement to compensation at all, including the exceptions in §6(ג)-(ה), and the amounts in the first schedule are separate.",
+  "facts": {
+    "alternativeOffered": "Bool",
+    "alternativeAccepted": "Bool",
+    "distanceKm": "Nat",
+    "landingDelayMinutes": "Nat"
+  },
+  "when": "alternativeOffered and alternativeAccepted and ((distanceKm <= 2000 and landingDelayMinutes <= 120) or (distanceKm > 2000 and distanceKm <= 4500 and landingDelayMinutes <= 180) or (distanceKm > 4500 and landingDelayMinutes <= 240))",
+  "requires": "alternativeAccepted and landingDelayMinutes <= 240",
+  "examples": [
+    {
+      "input": {
+        "alternativeOffered": true,
+        "alternativeAccepted": true,
+        "distanceKm": 2000,
+        "landingDelayMinutes": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "alternativeOffered": true,
+        "alternativeAccepted": true,
+        "distanceKm": 2000,
+        "landingDelayMinutes": 121
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alternativeOffered": true,
+        "alternativeAccepted": true,
+        "distanceKm": 2001,
+        "landingDelayMinutes": 180
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "alternativeOffered": true,
+        "alternativeAccepted": true,
+        "distanceKm": 4500,
+        "landingDelayMinutes": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alternativeOffered": true,
+        "alternativeAccepted": true,
+        "distanceKm": 4501,
+        "landingDelayMinutes": 240
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "alternativeOffered": true,
+        "alternativeAccepted": true,
+        "distanceKm": 4501,
+        "landingDelayMinutes": 241
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alternativeOffered": true,
+        "alternativeAccepted": false,
+        "distanceKm": 2000,
+        "landingDelayMinutes": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alternativeOffered": true,
+        "alternativeAccepted": true,
+        "distanceKm": 1000,
+        "landingDelayMinutes": 150
+      },
+      "supports": false
+    }
+  ]
+}
