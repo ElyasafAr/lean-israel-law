@@ -1,0 +1,106 @@
+{
+  "source": "R3081331L234:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "חייב המבטח לשלם לו את ערך הפדיון שנקבע לכך בפוליסה תוך 30 ימים מהיום שנמסרה לו הדרישה",
+  "effect": "The insured validly demanded surrender of the policy and the insurer has not paid the surrender value by the §46(c) deadline, so the insurer is late.",
+  "limits": "premiumMonthsPaid counts months of premiums paid; §46(a) needs two years (24 months). surrenderDemanded means a written surrender demand was delivered to the insurer. beneficiaryConsentMissing means an irrevocable beneficiary other than the insured exists and has not consented in writing (§46(e)). nominatedDays is the longer period the insured named in the demand (0 if none). The law caps it at 90, so a larger number is read as 90. daysSinceDemand counts whole days since delivery. Does not model conversion to paid-up insurance (§46(b)), partial demands (§46(d)), the surrender value, linkage differences or interest.",
+  "facts": {
+    "premiumMonthsPaid": "Nat",
+    "surrenderDemanded": "Bool",
+    "beneficiaryConsentMissing": "Bool",
+    "nominatedDays": "Nat",
+    "daysSinceDemand": "Nat",
+    "valuePaid": "Bool"
+  },
+  "when": "premiumMonthsPaid >= 24 and surrenderDemanded and not beneficiaryConsentMissing and not valuePaid and ((nominatedDays <= 30 and daysSinceDemand > 30) or (nominatedDays > 30 and nominatedDays <= 90 and daysSinceDemand > nominatedDays) or (nominatedDays > 90 and daysSinceDemand > 90))",
+  "requires": "daysSinceDemand > 30",
+  "examples": [
+    {
+      "input": {
+        "premiumMonthsPaid": 36,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": false,
+        "nominatedDays": 0,
+        "daysSinceDemand": 31,
+        "valuePaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "premiumMonthsPaid": 36,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": false,
+        "nominatedDays": 0,
+        "daysSinceDemand": 30,
+        "valuePaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumMonthsPaid": 23,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": false,
+        "nominatedDays": 0,
+        "daysSinceDemand": 60,
+        "valuePaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumMonthsPaid": 36,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": false,
+        "nominatedDays": 60,
+        "daysSinceDemand": 45,
+        "valuePaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumMonthsPaid": 36,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": false,
+        "nominatedDays": 60,
+        "daysSinceDemand": 61,
+        "valuePaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "premiumMonthsPaid": 36,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": false,
+        "nominatedDays": 120,
+        "daysSinceDemand": 91,
+        "valuePaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "premiumMonthsPaid": 36,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": true,
+        "nominatedDays": 0,
+        "daysSinceDemand": 60,
+        "valuePaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumMonthsPaid": 36,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": false,
+        "nominatedDays": 0,
+        "daysSinceDemand": 60,
+        "valuePaid": true
+      },
+      "supports": false
+    }
+  ]
+}
