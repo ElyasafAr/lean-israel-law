@@ -1,0 +1,61 @@
+{
+  "source": "R3079892L400:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": ": (א) נפטר לקוח שנטל הלוואה לדיור מתאגיד בנקאי, ידחה התאגיד הבנקאי, לבקשת מי שחייב לפרוע את ההלוואה (בסעיף זה - החייב), את מועדי פירעון ההלוואה לתקופה שביקש החייב, שלא תעלה על 12 חודשים ממועד הפטירה, ובלבד שהציג לפני התאגיד הבנקאי תעודת פטירה.",
+  "effect": "The banking corporation must defer the housing loan repayment dates.",
+  "limits": "Covers §9h2(a). Charges and repayment of deferred instalments are not modeled.",
+  "facts": {
+    "borrowerDied": "Bool",
+    "requestByPersonLiableToRepay": "Bool",
+    "deathCertificatePresented": "Bool",
+    "monthsDeferredFromDeath": "Nat"
+  },
+  "when": "borrowerDied and requestByPersonLiableToRepay and deathCertificatePresented and monthsDeferredFromDeath <= 12",
+  "requires": "borrowerDied and deathCertificatePresented",
+  "examples": [
+    {
+      "input": {
+        "borrowerDied": true,
+        "requestByPersonLiableToRepay": true,
+        "deathCertificatePresented": true,
+        "monthsDeferredFromDeath": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "borrowerDied": true,
+        "requestByPersonLiableToRepay": true,
+        "deathCertificatePresented": true,
+        "monthsDeferredFromDeath": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "borrowerDied": true,
+        "requestByPersonLiableToRepay": false,
+        "deathCertificatePresented": true,
+        "monthsDeferredFromDeath": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "borrowerDied": true,
+        "requestByPersonLiableToRepay": true,
+        "deathCertificatePresented": false,
+        "monthsDeferredFromDeath": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "borrowerDied": false,
+        "requestByPersonLiableToRepay": true,
+        "deathCertificatePresented": true,
+        "monthsDeferredFromDeath": 12
+      },
+      "supports": false
+    }
+  ]
+}
