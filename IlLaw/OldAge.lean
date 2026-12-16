@@ -152,10 +152,10 @@ theorem nobodyLoses (r : Reading) (a : Age80) (p : Params) (h : 187 * p.basic �
   apply Nat.add_le_add
   · -- pension and age-80 supplement together
     cases hf : f.age80
-    · simp only [pensionBase, Bool.false_eq_true, if_false, Nat.add_zero]
+    · simp only [pensionBase, Bool.false_eq_true, ite_false, Nat.add_zero]
       apply Nat.mul_le_mul_right
       omega
-    · simp only [if_true]
+    · simp only [ite_true]
       -- the multiplier on the supplement never exceeds the multiplier on the pension
       have hm : seniority f * (if r.deferralOnAge80 then deferral f else 100) ≤ seniority f * deferral f := by
         apply Nat.mul_le_mul_left
