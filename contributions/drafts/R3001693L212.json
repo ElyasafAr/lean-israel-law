@@ -1,0 +1,77 @@
+{
+  "source": "R3001693L212:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "מצא בית דין אזורי לעבודה כי מעסיק הפר את הוראות [[סעיפים 33ט]] [[או 33י]], רשאי הוא לחייב את המפר בתשלום פיצויים שאינם תלויים בנזק",
+  "effect": "The regional labour court may award exemplary damages of this amount for this breach.",
+  "limits": "Covers only the ceiling on exemplary damages in §33יא(ב)(1). The two ceilings are supplied as inputs because they are indexed yearly from the nominal 50,000 and 200,000 shekels (§33יא(ב)(5)). Whether there was a breach and whether its gravity or circumstances justify the higher ceiling are for the court. The court is not obliged to award anything. Does not model injunctions, damages under §33יא(א)(2), the class-action restriction in §33יא(ב)(2), or other remedies. A failed test leaves other remedies open.",
+  "facts": {
+    "breachFound": "Bool",
+    "gravityJustifiesMore": "Bool",
+    "amount": "Nat",
+    "baseCap": "Nat",
+    "higherCap": "Nat"
+  },
+  "when": "breachFound and (amount <= baseCap or (gravityJustifiesMore and amount <= higherCap))",
+  "requires": "breachFound and (amount <= baseCap or amount <= higherCap)",
+  "examples": [
+    {
+      "input": {
+        "breachFound": true,
+        "gravityJustifiesMore": false,
+        "amount": 50000,
+        "baseCap": 50000,
+        "higherCap": 200000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breachFound": true,
+        "gravityJustifiesMore": false,
+        "amount": 50001,
+        "baseCap": 50000,
+        "higherCap": 200000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breachFound": true,
+        "gravityJustifiesMore": true,
+        "amount": 50001,
+        "baseCap": 50000,
+        "higherCap": 200000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breachFound": true,
+        "gravityJustifiesMore": true,
+        "amount": 200000,
+        "baseCap": 50000,
+        "higherCap": 200000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breachFound": true,
+        "gravityJustifiesMore": true,
+        "amount": 200001,
+        "baseCap": 50000,
+        "higherCap": 200000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breachFound": false,
+        "gravityJustifiesMore": false,
+        "amount": 50000,
+        "baseCap": 50000,
+        "higherCap": 200000
+      },
+      "supports": false
+    }
+  ]
+}
