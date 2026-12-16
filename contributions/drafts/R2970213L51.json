@@ -1,0 +1,61 @@
+{
+  "source": "R2970213L51:21628acf9f7bd8b56678476d319d4c5d19a67cc254d45bf542cadcd246795eb2",
+  "quote": "שניתן היה לגלותה בעת העמדת הדירה לרשות הקונה, אם הודיע עליה הקונה או קונה המשנה למוכר בתוך שנה ממועד העמדת הדירה לרשות הקונה;\n:: (2) שלא ניתן היה לגלותה בבדיקה סבירה בעת העמדת הדירה לרשותו אם הודיע עליה למוכר תוך זמן סביר לאחר שגילה אותה.",
+  "effect": "The buyer or sub-buyer is entitled to rely on the non-conformity.",
+  "limits": "Covers §4א(א). Fundamental non-conformity (§4א(ב)) and later subsections are not modeled. Discoverability and reasonable time are supplied as facts.",
+  "facts": {
+    "nonConformity": "Bool",
+    "discoverableAtDelivery": "Bool",
+    "monthsFromDeliveryToNotice": "Nat",
+    "noticeWithinReasonableTimeOfDiscovery": "Bool"
+  },
+  "when": "nonConformity and ((discoverableAtDelivery and monthsFromDeliveryToNotice <= 12) or (not discoverableAtDelivery and noticeWithinReasonableTimeOfDiscovery))",
+  "requires": "nonConformity",
+  "examples": [
+    {
+      "input": {
+        "nonConformity": true,
+        "discoverableAtDelivery": true,
+        "monthsFromDeliveryToNotice": 12,
+        "noticeWithinReasonableTimeOfDiscovery": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonConformity": true,
+        "discoverableAtDelivery": true,
+        "monthsFromDeliveryToNotice": 13,
+        "noticeWithinReasonableTimeOfDiscovery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonConformity": true,
+        "discoverableAtDelivery": false,
+        "monthsFromDeliveryToNotice": 12,
+        "noticeWithinReasonableTimeOfDiscovery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonConformity": true,
+        "discoverableAtDelivery": false,
+        "monthsFromDeliveryToNotice": 20,
+        "noticeWithinReasonableTimeOfDiscovery": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonConformity": false,
+        "discoverableAtDelivery": true,
+        "monthsFromDeliveryToNotice": 12,
+        "noticeWithinReasonableTimeOfDiscovery": false
+      },
+      "supports": false
+    }
+  ]
+}
