@@ -125,6 +125,11 @@ class DraftTests(unittest.TestCase):
             queue.confirm_claim(self.sources, self.key)
         reserve.assert_not_called()
 
+    def test_annotation_after_a_complete_sentence_is_not_a_repeal(self):
+        # The first schedule to the Consumer Protection Law adds a note on the next line.
+        entry = "@ 1. (תיקון: תשס״ה) : שירותי מלונאות בישראל.\n: ((פורסמו תקנות.))"
+        self.assertEqual(queue.candidates({self.key: dict(text=entry)}, set(), {}), [self.key])
+
     def test_skip_consolidations_and_repealed_items(self):
         for label in ("@ 2. : ((הנוסח שולב))", "@ 29. (תיקון: תשכ״ד) : (((בוטל).))"):
             with self.subTest(label=label), self.assertRaises(ValueError):
