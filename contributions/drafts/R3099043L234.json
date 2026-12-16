@@ -1,0 +1,61 @@
+{
+  "source": "R3099043L234:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "עוסק המאפשר לצרכן לשלם בכרטיס חיוב, לא יתנה את אפשרות התשלום באמצעות כרטיס חיוב בסכום רכישה מזערי",
+  "effect": "A dealer that lets consumers pay by charge card makes that payment conditional on a minimum purchase, which §12A forbids.",
+  "limits": "acceptsCards means the dealer lets consumers pay by charge card. chargeCard means the payment method is a charge card as defined in §11B of the Banking (Licensing) Law; extendedByOrder means the Minister extended §12A to that other payment method under §12A(b). minimumAgorot is the minimum purchase the dealer requires to allow the method, in agorot (0 means none). Commencement date of this 2025 amendment was not verified. Does not model sanctions or other payment-method conditions such as surcharges.",
+  "facts": {
+    "acceptsCards": "Bool",
+    "chargeCard": "Bool",
+    "extendedByOrder": "Bool",
+    "minimumAgorot": "Nat"
+  },
+  "when": "acceptsCards and (chargeCard or extendedByOrder) and minimumAgorot > 0",
+  "requires": "minimumAgorot > 0",
+  "examples": [
+    {
+      "input": {
+        "acceptsCards": true,
+        "chargeCard": true,
+        "extendedByOrder": false,
+        "minimumAgorot": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acceptsCards": true,
+        "chargeCard": true,
+        "extendedByOrder": false,
+        "minimumAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptsCards": false,
+        "chargeCard": true,
+        "extendedByOrder": false,
+        "minimumAgorot": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptsCards": true,
+        "chargeCard": false,
+        "extendedByOrder": false,
+        "minimumAgorot": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptsCards": true,
+        "chargeCard": false,
+        "extendedByOrder": true,
+        "minimumAgorot": 1
+      },
+      "supports": true
+    }
+  ]
+}
