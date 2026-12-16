@@ -1,0 +1,79 @@
+{
+  "source": "R3085755L228:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
+  "quote": "חוזה שכירות למגורים שתקופת השכירות לפיו אינה עולה על שלושה חודשים, ואין לצדדים ברירה להאריכה;\n:: (3) חוזה שכירות למגורים שתקופת השכירות לפיו עולה על עשר שנים, ואין למשכיר ברירה לבטל את החוזה במועד מוקדם יותר",
+  "effect": "The provisions of this sub-chapter do not apply to the residential lease.",
+  "limits": "Covers only the term-length exclusions in §25טו(א)(2)-(3). The other excluded dwellings, rent ceiling and ministerial exclusions are not modeled.",
+  "facts": {
+    "residentialLease": "Bool",
+    "termMonths": "Nat",
+    "partiesHaveExtensionOption": "Bool",
+    "landlordHasEarlierCancelOption": "Bool"
+  },
+  "when": "residentialLease and ((termMonths <= 3 and not partiesHaveExtensionOption) or (termMonths > 120 and not landlordHasEarlierCancelOption))",
+  "requires": "residentialLease",
+  "examples": [
+    {
+      "input": {
+        "residentialLease": true,
+        "termMonths": 3,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termMonths": 3,
+        "partiesHaveExtensionOption": true,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termMonths": 4,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termMonths": 121,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termMonths": 120,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termMonths": 121,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": false,
+        "termMonths": 3,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": false
+    }
+  ]
+}
