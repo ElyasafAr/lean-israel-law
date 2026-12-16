@@ -1,0 +1,106 @@
+{
+  "source": "R3099043L140:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "רשאי הצרכן להחזירם לעוסק בתוך שבעה ימים מיום שסורב, והעוסק יהיה חייב להשיב לו את מלוא התמורה שקיבל באופן שבו שילם הצרכן",
+  "effect": "The consumer may return the goods (not for a defect) and the dealer must refund the full price in the way the consumer paid.",
+  "limits": "Covers §4C(b) and the presumption in §4C(c). excludedGoods covers §4C(d)(1)-(5) (food or perishables, opened recordable media, custom-made goods, goods that may not be returned by law, goods set by the Minister). requestMatchesPolicy means the request fits the posted return policy; with no posted notice the policy is presumed to allow returns. Whether that presumption can be rebutted, and what 'with the necessary changes' keeps from the policy's conditions, are left open. daysSinceRefusal counts calendar days after the day of refusal; 'within seven days' is modeled as at most 7. Opening the packaging alone is not worsening unless the Minister decided otherwise for those goods (input). Assumes a dealer with a place of business where §4C(a) requires the notice; a notice that misses the format set by regulation is not separately modeled. Other rights (defect, cancellation of distance sales) are outside this rule.",
+  "facts": {
+    "excludedGoods": "Bool",
+    "noticeDisplayed": "Bool",
+    "requestMatchesPolicy": "Bool",
+    "dealerDidNotComply": "Bool",
+    "conditionWorsened": "Bool",
+    "daysSinceRefusal": "Nat"
+  },
+  "when": "not excludedGoods and (not noticeDisplayed or requestMatchesPolicy) and dealerDidNotComply and not conditionWorsened and daysSinceRefusal <= 7",
+  "requires": "daysSinceRefusal <= 7",
+  "examples": [
+    {
+      "input": {
+        "excludedGoods": false,
+        "noticeDisplayed": true,
+        "requestMatchesPolicy": true,
+        "dealerDidNotComply": true,
+        "conditionWorsened": false,
+        "daysSinceRefusal": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedGoods": false,
+        "noticeDisplayed": true,
+        "requestMatchesPolicy": true,
+        "dealerDidNotComply": true,
+        "conditionWorsened": false,
+        "daysSinceRefusal": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedGoods": false,
+        "noticeDisplayed": true,
+        "requestMatchesPolicy": true,
+        "dealerDidNotComply": true,
+        "conditionWorsened": false,
+        "daysSinceRefusal": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedGoods": false,
+        "noticeDisplayed": true,
+        "requestMatchesPolicy": false,
+        "dealerDidNotComply": true,
+        "conditionWorsened": false,
+        "daysSinceRefusal": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedGoods": false,
+        "noticeDisplayed": false,
+        "requestMatchesPolicy": false,
+        "dealerDidNotComply": true,
+        "conditionWorsened": false,
+        "daysSinceRefusal": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedGoods": false,
+        "noticeDisplayed": true,
+        "requestMatchesPolicy": true,
+        "dealerDidNotComply": true,
+        "conditionWorsened": true,
+        "daysSinceRefusal": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedGoods": true,
+        "noticeDisplayed": true,
+        "requestMatchesPolicy": true,
+        "dealerDidNotComply": true,
+        "conditionWorsened": false,
+        "daysSinceRefusal": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedGoods": false,
+        "noticeDisplayed": true,
+        "requestMatchesPolicy": true,
+        "dealerDidNotComply": false,
+        "conditionWorsened": false,
+        "daysSinceRefusal": 2
+      },
+      "supports": false
+    }
+  ]
+}
