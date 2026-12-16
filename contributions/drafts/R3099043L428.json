@@ -1,0 +1,151 @@
+{
+  "source": "R3099043L428:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "בנכס - מיום עשיית העסקה ועד ארבעה עשר ימים מיום קבלת הנכס או מיום קבלת המסמך המכיל את הפרטים האמורים בסעיף קטן (ב), לפי המאוחר מביניהם;",
+  "effect": "The consumer may cancel this distance sale of an asset on this day.",
+  "limits": "Covers only §14ג(ג)(1). The service limb in §14ג(ג)(2) is not modeled. distanceSale means the definition in §14ג(ו): a sale made after distance marketing, with no joint presence of the parties. Whether a channel is distance marketing is an input. assetNotService means the transaction is for a נכס. excluded is true when §14ג(ד) removes subsection (ג), or when regulations under §14ג(ה) remove this part. Hospitality services in §14ג(ד)(2) are outside this asset rule. Day counts use the transaction day as day 0. The end day is the later receipt day plus 14, and that day is included. Whether the Interpretation Law omits the receipt day is unresolved. A missing asset or a missing document is not modeled; both receipt days are inputs. The form of cancellation, refunds, the disclosure duties in subsections (א) and (ב), the longer period in §14ג1, and the tourism choice in §14ג2 are outside this rule. A false result leaves other grounds open.",
+  "facts": {
+    "distanceSale": "Bool",
+    "assetNotService": "Bool",
+    "excluded": "Bool",
+    "onOrAfterTransaction": "Bool",
+    "cancelDay": "Nat",
+    "assetDay": "Nat",
+    "documentDay": "Nat"
+  },
+  "when": "distanceSale and assetNotService and not excluded and onOrAfterTransaction and ((assetDay >= documentDay and cancelDay <= assetDay + 14) or (documentDay >= assetDay and cancelDay <= documentDay + 14))",
+  "requires": "not excluded and (cancelDay <= assetDay + 14 or cancelDay <= documentDay + 14)",
+  "examples": [
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": true,
+        "excluded": false,
+        "onOrAfterTransaction": true,
+        "cancelDay": 17,
+        "assetDay": 3,
+        "documentDay": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": true,
+        "excluded": false,
+        "onOrAfterTransaction": true,
+        "cancelDay": 18,
+        "assetDay": 3,
+        "documentDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": true,
+        "excluded": false,
+        "onOrAfterTransaction": true,
+        "cancelDay": 14,
+        "assetDay": 0,
+        "documentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": true,
+        "excluded": false,
+        "onOrAfterTransaction": true,
+        "cancelDay": 15,
+        "assetDay": 0,
+        "documentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": true,
+        "excluded": false,
+        "onOrAfterTransaction": true,
+        "cancelDay": 24,
+        "assetDay": 2,
+        "documentDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": true,
+        "excluded": false,
+        "onOrAfterTransaction": true,
+        "cancelDay": 25,
+        "assetDay": 2,
+        "documentDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": true,
+        "excluded": false,
+        "onOrAfterTransaction": true,
+        "cancelDay": 0,
+        "assetDay": 5,
+        "documentDay": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": true,
+        "excluded": false,
+        "onOrAfterTransaction": false,
+        "cancelDay": 0,
+        "assetDay": 5,
+        "documentDay": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "distanceSale": false,
+        "assetNotService": true,
+        "excluded": false,
+        "onOrAfterTransaction": true,
+        "cancelDay": 17,
+        "assetDay": 3,
+        "documentDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": false,
+        "excluded": false,
+        "onOrAfterTransaction": true,
+        "cancelDay": 17,
+        "assetDay": 3,
+        "documentDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "distanceSale": true,
+        "assetNotService": true,
+        "excluded": true,
+        "onOrAfterTransaction": true,
+        "cancelDay": 17,
+        "assetDay": 3,
+        "documentDay": 1
+      },
+      "supports": false
+    }
+  ]
+}
