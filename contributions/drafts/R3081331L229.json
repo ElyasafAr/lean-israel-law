@@ -1,0 +1,115 @@
+{
+  "source": "R3081331L229:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "והמוטב רשאי, לא יאוחר מ־30 ימים מקבלת הודעת המבטח, לאמץ, בהודעה בכתב למבטח, את החוזה על זכויותיו וחיוביו",
+  "effect": "The contract stays in force, or is revived, with the irrevocable beneficiary in place of the insured.",
+  "limits": "Covers adoption under §45(ב) of a life insurance contract that the insured cancelled under §45. Days are counted from receipt of the insurer's notice; counting and holiday rules are not modeled. If no insurer notice has arrived, this rule does not say when the period ends. Cancellation by other routes (§45(ג)) is excluded. Excludes reinsurance, marine and aviation insurance (§72(a)). A failed test leaves other grounds open.",
+  "facts": {
+    "lifeInsurance": "Bool",
+    "cancelledByInsured": "Bool",
+    "irrevocableBeneficiary": "Bool",
+    "insurerNoticeReceived": "Bool",
+    "writtenAdoption": "Bool",
+    "daysSinceNotice": "Nat",
+    "excludedClass": "Bool"
+  },
+  "when": "lifeInsurance and cancelledByInsured and irrevocableBeneficiary and insurerNoticeReceived and writtenAdoption and daysSinceNotice <= 30 and not excludedClass",
+  "requires": "irrevocableBeneficiary and writtenAdoption and daysSinceNotice <= 30",
+  "examples": [
+    {
+      "input": {
+        "lifeInsurance": true,
+        "cancelledByInsured": true,
+        "irrevocableBeneficiary": true,
+        "insurerNoticeReceived": true,
+        "writtenAdoption": true,
+        "daysSinceNotice": 30,
+        "excludedClass": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lifeInsurance": true,
+        "cancelledByInsured": true,
+        "irrevocableBeneficiary": true,
+        "insurerNoticeReceived": true,
+        "writtenAdoption": true,
+        "daysSinceNotice": 31,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lifeInsurance": true,
+        "cancelledByInsured": true,
+        "irrevocableBeneficiary": true,
+        "insurerNoticeReceived": true,
+        "writtenAdoption": false,
+        "daysSinceNotice": 30,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lifeInsurance": true,
+        "cancelledByInsured": true,
+        "irrevocableBeneficiary": false,
+        "insurerNoticeReceived": true,
+        "writtenAdoption": true,
+        "daysSinceNotice": 30,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lifeInsurance": true,
+        "cancelledByInsured": false,
+        "irrevocableBeneficiary": true,
+        "insurerNoticeReceived": true,
+        "writtenAdoption": true,
+        "daysSinceNotice": 30,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lifeInsurance": true,
+        "cancelledByInsured": true,
+        "irrevocableBeneficiary": true,
+        "insurerNoticeReceived": false,
+        "writtenAdoption": true,
+        "daysSinceNotice": 30,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lifeInsurance": false,
+        "cancelledByInsured": true,
+        "irrevocableBeneficiary": true,
+        "insurerNoticeReceived": true,
+        "writtenAdoption": true,
+        "daysSinceNotice": 30,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lifeInsurance": true,
+        "cancelledByInsured": true,
+        "irrevocableBeneficiary": true,
+        "insurerNoticeReceived": true,
+        "writtenAdoption": true,
+        "daysSinceNotice": 30,
+        "excludedClass": true
+      },
+      "supports": false
+    }
+  ]
+}
