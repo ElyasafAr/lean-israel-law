@@ -1,0 +1,77 @@
+{
+  "source": "R3084928L223:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "לא יינתן ההיתר לגבי התקופה שקדמה ליום מתן ההחלטה בבקשה להיתר, ואולם רשאי הוא לתת את ההיתר למועד הקודם ליום מתן ההחלטה, אם התקיים האמור באחת מהפסקאות (1) עד (5)",
+  "effect": "The permit may take effect from this day.",
+  "limits": "Days are whole days on one fictional calendar. exceptionProved stands for one of the five grounds in §9ב, and earliestDayForException for the earliest date that ground allows, both supplied by the reader. Ground (1) has no stated earliest date. Whether it is unjust to start only at the decision is for the minister. The permit decision itself is not modeled.",
+  "facts": {
+    "pregnantEmployeePermit": "Bool",
+    "permitDay": "Nat",
+    "decisionDay": "Nat",
+    "exceptionProved": "Bool",
+    "earliestDayForException": "Nat"
+  },
+  "when": "pregnantEmployeePermit and (permitDay >= decisionDay or (exceptionProved and permitDay >= earliestDayForException))",
+  "requires": "permitDay >= decisionDay or exceptionProved",
+  "examples": [
+    {
+      "input": {
+        "pregnantEmployeePermit": true,
+        "permitDay": 100,
+        "decisionDay": 100,
+        "exceptionProved": false,
+        "earliestDayForException": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pregnantEmployeePermit": true,
+        "permitDay": 99,
+        "decisionDay": 100,
+        "exceptionProved": false,
+        "earliestDayForException": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pregnantEmployeePermit": true,
+        "permitDay": 99,
+        "decisionDay": 100,
+        "exceptionProved": true,
+        "earliestDayForException": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pregnantEmployeePermit": true,
+        "permitDay": 60,
+        "decisionDay": 100,
+        "exceptionProved": true,
+        "earliestDayForException": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pregnantEmployeePermit": true,
+        "permitDay": 59,
+        "decisionDay": 100,
+        "exceptionProved": true,
+        "earliestDayForException": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pregnantEmployeePermit": false,
+        "permitDay": 100,
+        "decisionDay": 100,
+        "exceptionProved": false,
+        "earliestDayForException": 60
+      },
+      "supports": false
+    }
+  ]
+}
