@@ -2,19 +2,21 @@
   "source": "R2934136L278:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": ": (א) חויב המשלם בשל פעולת תשלום שנעשתה תוך כדי שימוש לרעה, ישיב לו נותן שירותי התשלום למשלם את סכום החיוב, למעט הסכום שבו חייב המשלם לפי [[סעיף 24(ג)]], בערכו ביום החיוב; הסכום כאמור יושב למשלם בהקדם האפשרי אך לא יאוחר משמונה ימי עסקים מיום הודעת המשלם על השימוש לרעה.",
   "effect": "The refund of the misuse charge is on time.",
-  "limits": "Covers the timing in §27(a). The amount and the payer's liability under §24(c) are not modeled.",
+  "limits": "Covers the timing in §27(a). The refund must be made as soon as possible (בהקדם האפשרי), a separate input `refundedAsSoonAsPossible`, and no later than eight business days from the payer's notice. Two refunds on the same business day can differ: one made at the first opportunity passes; one deliberately held back although it could have been made earlier fails promptness even within eight days. The amount and the payer's liability under §24(c) are not modeled.",
   "facts": {
     "chargedByMisuse": "Bool",
     "refunded": "Bool",
+    "refundedAsSoonAsPossible": "Bool",
     "businessDaysFromPayerNotice": "Nat"
   },
-  "when": "chargedByMisuse and refunded and businessDaysFromPayerNotice <= 8",
+  "when": "chargedByMisuse and refunded and refundedAsSoonAsPossible and businessDaysFromPayerNotice <= 8",
   "requires": "chargedByMisuse and refunded",
   "examples": [
     {
       "input": {
         "chargedByMisuse": true,
         "refunded": true,
+        "refundedAsSoonAsPossible": true,
         "businessDaysFromPayerNotice": 8
       },
       "supports": true
@@ -23,6 +25,7 @@
       "input": {
         "chargedByMisuse": true,
         "refunded": true,
+        "refundedAsSoonAsPossible": true,
         "businessDaysFromPayerNotice": 9
       },
       "supports": false
@@ -30,7 +33,35 @@
     {
       "input": {
         "chargedByMisuse": true,
+        "refunded": true,
+        "refundedAsSoonAsPossible": false,
+        "businessDaysFromPayerNotice": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedByMisuse": true,
+        "refunded": true,
+        "refundedAsSoonAsPossible": true,
+        "businessDaysFromPayerNotice": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargedByMisuse": true,
+        "refunded": true,
+        "refundedAsSoonAsPossible": false,
+        "businessDaysFromPayerNotice": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedByMisuse": true,
         "refunded": false,
+        "refundedAsSoonAsPossible": true,
         "businessDaysFromPayerNotice": 8
       },
       "supports": false
@@ -39,6 +70,7 @@
       "input": {
         "chargedByMisuse": false,
         "refunded": true,
+        "refundedAsSoonAsPossible": true,
         "businessDaysFromPayerNotice": 8
       },
       "supports": false
