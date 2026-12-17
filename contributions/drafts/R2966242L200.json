@@ -1,57 +1,66 @@
 {
   "source": "R2966242L200:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
   "quote": "יעבירו המעסיק למי שלו מיועד הסכום בתוך 30 ימים מהיום שבו רואים כמולן את השכר שממנו נוכה",
-  "effect": "The employer deducted an amount from wages under §25 and has not passed it on within 30 days, so the employer breaches §25A(a).",
-  "limits": "deducted means the amount was deducted under §25. daysSinceDeemedPaid counts days from the day the wage is deemed paid. transferred means the amount reached the person it was meant for. otherMethodByEnactment means an enactment sets another way, which displaces the 30-day rule. Does not model the later subsections, delayed-wage compensation, criminal liability or which deductions are allowed.",
+  "effect": "The employer deducted an amount from wages under §25 and has not passed it on within 30 days from the day that wage is deemed overdue, so the employer breaches §25A(a).",
+  "limits": "deducted means the amount was deducted under §25. daysSinceDeterminingDay counts days from the day the wage the amount came from is deemed overdue (מולן): the 'determining day' in §1, the 9th day after the wage due date (21st for workers in prison-service labor). It does not run from the day the wage was actually paid; a wage paid late does not move the start. transferred means the amount reached the person it was meant for. otherMethodByEnactment means an enactment sets another way, which displaces the 30-day rule. Does not model the later subsections, delayed-wage compensation, criminal liability or which deductions are allowed.",
   "facts": {
     "deducted": "Bool",
-    "daysSinceDeemedPaid": "Nat",
+    "daysSinceDeterminingDay": "Nat",
     "transferred": "Bool",
     "otherMethodByEnactment": "Bool"
   },
-  "when": "deducted and not transferred and not otherMethodByEnactment and daysSinceDeemedPaid > 30",
-  "requires": "daysSinceDeemedPaid > 30",
+  "when": "deducted and not transferred and not otherMethodByEnactment and daysSinceDeterminingDay > 30",
+  "requires": "daysSinceDeterminingDay > 30",
   "examples": [
     {
       "input": {
         "deducted": true,
-        "daysSinceDeemedPaid": 31,
         "transferred": false,
-        "otherMethodByEnactment": false
+        "otherMethodByEnactment": false,
+        "daysSinceDeterminingDay": 31
       },
       "supports": true
     },
     {
       "input": {
         "deducted": true,
-        "daysSinceDeemedPaid": 30,
         "transferred": false,
-        "otherMethodByEnactment": false
+        "otherMethodByEnactment": false,
+        "daysSinceDeterminingDay": 30
       },
       "supports": false
     },
     {
       "input": {
         "deducted": true,
-        "daysSinceDeemedPaid": 45,
         "transferred": true,
-        "otherMethodByEnactment": false
+        "otherMethodByEnactment": false,
+        "daysSinceDeterminingDay": 45
       },
       "supports": false
     },
     {
       "input": {
         "deducted": true,
-        "daysSinceDeemedPaid": 45,
         "transferred": false,
-        "otherMethodByEnactment": true
+        "otherMethodByEnactment": true,
+        "daysSinceDeterminingDay": 45
       },
       "supports": false
     },
     {
       "input": {
         "deducted": false,
-        "daysSinceDeemedPaid": 45,
+        "transferred": false,
+        "otherMethodByEnactment": false,
+        "daysSinceDeterminingDay": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deducted": true,
+        "daysSinceDeterminingDay": 26,
         "transferred": false,
         "otherMethodByEnactment": false
       },
