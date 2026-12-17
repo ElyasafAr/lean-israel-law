@@ -2,18 +2,20 @@
   "source": "R2974734L65:ec7a2997f0fa50b36eadfb99ce23b8f7afbe94938aeb94641abe28d9a192998b",
   "quote": "מי שהתקשר בחוזה עקב טעות שהיא תוצאת הטעיה שהטעהו הצד השני או אחר מטעמו, רשאי לבטל את החוזה; לענין זה, \"הטעיה\" - לרבות אי-גילוין של עובדות אשר לפי דין, לפי נוהג או לפי הנסיבות היה על הצד השני לגלותן.",
   "effect": "The mistaken party may rescind the contract.",
-  "limits": "Covers §15. Notice of rescission and restitution are not modeled. Whether disclosure was required by law, custom or circumstances is an input.",
+  "limits": "Covers §15. Both branches are tied to the mistake that induced the contract (טעות שהיא תוצאת הטעיה): `mistakeResultOfMisleadingConduct` is true only when the mistake resulted from the misleading statement or from the required-disclosure omission. An unrelated omission that had nothing to do with the mistake leaves the rule unsupported, while a causative omission supports it. Notice of rescission and restitution are not modeled. Whether disclosure was required by law, custom or circumstances is an input.",
   "facts": {
     "contractedDueToMistake": "Bool",
+    "mistakeResultOfMisleadingConduct": "Bool",
     "otherSideOrAgentMisled": "Bool",
     "otherSideFailedRequiredDisclosure": "Bool"
   },
-  "when": "contractedDueToMistake and (otherSideOrAgentMisled or otherSideFailedRequiredDisclosure)",
+  "when": "contractedDueToMistake and mistakeResultOfMisleadingConduct and (otherSideOrAgentMisled or otherSideFailedRequiredDisclosure)",
   "requires": "contractedDueToMistake",
   "examples": [
     {
       "input": {
         "contractedDueToMistake": true,
+        "mistakeResultOfMisleadingConduct": true,
         "otherSideOrAgentMisled": true,
         "otherSideFailedRequiredDisclosure": false
       },
@@ -22,6 +24,7 @@
     {
       "input": {
         "contractedDueToMistake": true,
+        "mistakeResultOfMisleadingConduct": true,
         "otherSideOrAgentMisled": false,
         "otherSideFailedRequiredDisclosure": false
       },
@@ -30,6 +33,7 @@
     {
       "input": {
         "contractedDueToMistake": true,
+        "mistakeResultOfMisleadingConduct": true,
         "otherSideOrAgentMisled": false,
         "otherSideFailedRequiredDisclosure": true
       },
@@ -37,7 +41,26 @@
     },
     {
       "input": {
+        "contractedDueToMistake": true,
+        "mistakeResultOfMisleadingConduct": false,
+        "otherSideOrAgentMisled": false,
+        "otherSideFailedRequiredDisclosure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractedDueToMistake": true,
+        "mistakeResultOfMisleadingConduct": false,
+        "otherSideOrAgentMisled": true,
+        "otherSideFailedRequiredDisclosure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
         "contractedDueToMistake": false,
+        "mistakeResultOfMisleadingConduct": true,
         "otherSideOrAgentMisled": true,
         "otherSideFailedRequiredDisclosure": false
       },
