@@ -1,16 +1,17 @@
 {
   "source": "R3081331L58:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "כל עוד לא קרה מקרה הביטוח רשאי המבוטח, בהודעה בכתב למבטח, לקבוע מוטב זולתו",
-  "effect": "The insured's notice validly appoints another beneficiary.",
-  "limits": "Covers replacing a beneficiary under §11(ג), including the §44א exception: an irrevocable appointment of an institutional lender under a housing loan may be replaced by another institutional lender under a new housing loan in the same policy. That replacement takes effect only when the first loan is repaid, which is not modeled. Identification of the beneficiary (§11(ב)), partial appointment (§11(ד)), assignment, pledge and attachment (§13) are separate. Excludes reinsurance, marine and aviation insurance (§72(a)). A failed test leaves other grounds open.",
+  "effect": "The insured's written notice takes effect as a replacement of the beneficiary.",
+  "limits": "Covers replacing a beneficiary under §11(ג), including the §44א exception: an irrevocable appointment of an institutional lender under a housing loan may be replaced by another institutional lender under a new housing loan in the same policy. The replacement takes effect only when the first loan is repaid, so `firstLoanRepaid` must hold for an irrevocable appointment; the same notice given while the first loan is outstanding does not take effect. Identification of the beneficiary (§11(ב)), partial appointment (§11(ד)), assignment, pledge and attachment (§13) are separate. Excludes reinsurance, marine and aviation insurance (§72(a)). A failed test leaves other grounds open.",
   "facts": {
     "eventOccurred": "Bool",
     "writtenNoticeToInsurer": "Bool",
     "irrevocable": "Bool",
     "housingLenderReplacement": "Bool",
+    "firstLoanRepaid": "Bool",
     "excludedClass": "Bool"
   },
-  "when": "not eventOccurred and writtenNoticeToInsurer and (not irrevocable or housingLenderReplacement) and not excludedClass",
+  "when": "not eventOccurred and writtenNoticeToInsurer and not excludedClass and (not irrevocable or (housingLenderReplacement and firstLoanRepaid))",
   "requires": "not eventOccurred and writtenNoticeToInsurer",
   "examples": [
     {
@@ -19,6 +20,7 @@
         "writtenNoticeToInsurer": true,
         "irrevocable": false,
         "housingLenderReplacement": false,
+        "firstLoanRepaid": false,
         "excludedClass": false
       },
       "supports": true
@@ -29,6 +31,7 @@
         "writtenNoticeToInsurer": true,
         "irrevocable": false,
         "housingLenderReplacement": false,
+        "firstLoanRepaid": false,
         "excludedClass": false
       },
       "supports": false
@@ -39,6 +42,7 @@
         "writtenNoticeToInsurer": false,
         "irrevocable": false,
         "housingLenderReplacement": false,
+        "firstLoanRepaid": false,
         "excludedClass": false
       },
       "supports": false
@@ -49,6 +53,7 @@
         "writtenNoticeToInsurer": true,
         "irrevocable": true,
         "housingLenderReplacement": false,
+        "firstLoanRepaid": false,
         "excludedClass": false
       },
       "supports": false
@@ -59,9 +64,32 @@
         "writtenNoticeToInsurer": true,
         "irrevocable": true,
         "housingLenderReplacement": true,
+        "firstLoanRepaid": false,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventOccurred": false,
+        "writtenNoticeToInsurer": true,
+        "irrevocable": true,
+        "housingLenderReplacement": true,
+        "firstLoanRepaid": true,
         "excludedClass": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "eventOccurred": false,
+        "writtenNoticeToInsurer": true,
+        "irrevocable": true,
+        "housingLenderReplacement": false,
+        "firstLoanRepaid": true,
+        "excludedClass": false
+      },
+      "supports": false
     },
     {
       "input": {
@@ -69,6 +97,7 @@
         "writtenNoticeToInsurer": true,
         "irrevocable": true,
         "housingLenderReplacement": true,
+        "firstLoanRepaid": true,
         "excludedClass": false
       },
       "supports": false
@@ -79,6 +108,7 @@
         "writtenNoticeToInsurer": true,
         "irrevocable": false,
         "housingLenderReplacement": false,
+        "firstLoanRepaid": false,
         "excludedClass": true
       },
       "supports": false
