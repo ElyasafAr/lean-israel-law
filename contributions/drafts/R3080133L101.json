@@ -1,0 +1,137 @@
+{
+  "source": "R3080133L101:8851506d60944febb24b17367cd0f06ca09f8ed2bd952a62459da5cbb80ecab5",
+  "quote": "לא יכרות מלווה חוזה הלוואה שבו שיעור העלות הממשית של האשראי הידוע במועד כריתת החוזה עולה על שיעור העלות המרבית של האשראי הידוע באותו מועד",
+  "effect": "The loan contract's actual credit cost exceeds the maximum credit cost, so §5(a) bars the lender from making the contract and from accepting payment under it.",
+  "limits": "Rates are annual, in basis points, as known when the contract was made. loanContract means a loan under §1 between a lender and a borrower. excludedBy15 means §15 takes the loan out of §5: a loan over the indexed amount in §15(b)(1), a loan under an interest-rate order under the Interest Law (§15(b)(2)), a loan through a licensed credit-brokerage platform (§15(d)), a loan with no consideration beyond the amount or only exchange-rate or CPI linkage (§15(e)), or exempt non-interest credit (§15(f)). nonBusinessIndividual means an individual lender who did not lend in the course of business (§15(a)); then §5(c)(1) and (2) do not apply. deemedC1orC2 means no written contract or missing §3(b) details (§5(c)(1)-(2)); deemedC3 means a non-§4A linkage or interest base (§5(c)(3)). When a deemed branch applies, deemedCostBp is the cost computed with a fixed rate equal to the highest rate the lender charged; otherwise statedCostBp is used. Does not model §5(b), remedies, or the Schedule value of the maximum cost.",
+  "facts": {
+    "loanContract": "Bool",
+    "excludedBy15": "Bool",
+    "nonBusinessIndividual": "Bool",
+    "deemedC1orC2": "Bool",
+    "deemedC3": "Bool",
+    "statedCostBp": "Nat",
+    "deemedCostBp": "Nat",
+    "maxCostBp": "Nat"
+  },
+  "when": "loanContract and not excludedBy15 and ((not ((deemedC1orC2 and not nonBusinessIndividual) or deemedC3) and statedCostBp > maxCostBp) or (((deemedC1orC2 and not nonBusinessIndividual) or deemedC3) and deemedCostBp > maxCostBp))",
+  "requires": "statedCostBp > maxCostBp or deemedCostBp > maxCostBp",
+  "examples": [
+    {
+      "input": {
+        "loanContract": true,
+        "excludedBy15": false,
+        "nonBusinessIndividual": false,
+        "deemedC1orC2": false,
+        "deemedC3": false,
+        "statedCostBp": 1500,
+        "deemedCostBp": 0,
+        "maxCostBp": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "loanContract": true,
+        "excludedBy15": false,
+        "nonBusinessIndividual": false,
+        "deemedC1orC2": false,
+        "deemedC3": false,
+        "statedCostBp": 1501,
+        "deemedCostBp": 0,
+        "maxCostBp": 1500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "loanContract": false,
+        "excludedBy15": false,
+        "nonBusinessIndividual": false,
+        "deemedC1orC2": false,
+        "deemedC3": false,
+        "statedCostBp": 3000,
+        "deemedCostBp": 0,
+        "maxCostBp": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "loanContract": true,
+        "excludedBy15": true,
+        "nonBusinessIndividual": false,
+        "deemedC1orC2": false,
+        "deemedC3": false,
+        "statedCostBp": 3000,
+        "deemedCostBp": 0,
+        "maxCostBp": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "loanContract": true,
+        "excludedBy15": false,
+        "nonBusinessIndividual": false,
+        "deemedC1orC2": true,
+        "deemedC3": false,
+        "statedCostBp": 1200,
+        "deemedCostBp": 1600,
+        "maxCostBp": 1500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "loanContract": true,
+        "excludedBy15": false,
+        "nonBusinessIndividual": false,
+        "deemedC1orC2": true,
+        "deemedC3": false,
+        "statedCostBp": 1200,
+        "deemedCostBp": 1500,
+        "maxCostBp": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "loanContract": true,
+        "excludedBy15": false,
+        "nonBusinessIndividual": true,
+        "deemedC1orC2": true,
+        "deemedC3": false,
+        "statedCostBp": 1200,
+        "deemedCostBp": 1600,
+        "maxCostBp": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "loanContract": true,
+        "excludedBy15": false,
+        "nonBusinessIndividual": true,
+        "deemedC1orC2": false,
+        "deemedC3": true,
+        "statedCostBp": 1200,
+        "deemedCostBp": 1600,
+        "maxCostBp": 1500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "loanContract": true,
+        "excludedBy15": false,
+        "nonBusinessIndividual": false,
+        "deemedC1orC2": false,
+        "deemedC3": false,
+        "statedCostBp": 1200,
+        "deemedCostBp": 1600,
+        "maxCostBp": 1500
+      },
+      "supports": false
+    }
+  ]
+}
