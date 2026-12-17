@@ -1,0 +1,262 @@
+{
+  "source": "R3081331L95:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "תוך 30 ימים מהיום שנמסרה למבטח הודעה על שינוי מהותי או מהיום שנודע לו עליו בדרך אחרת, לפי המוקדם יותר, וכל עוד לא קרה מקרה הביטוח, רשאי המבטח לבטל את החוזה בהודעה בכתב למבוטח",
+  "effect": "A material change occurred, no more than 30 days have passed since the earlier of the insurer's receipt of notice of it or its learning of it otherwise, and the insured event has not occurred, so under §18(a) the insurer may cancel the contract by written notice to the insured.",
+  "limits": "materialChange means a material change as defined in §17(b). noticeDelivered and daysSinceNoticeDelivered describe a notice of the change delivered to the insurer; learnedOtherwise and daysSinceLearnedOtherwise describe the insurer learning of it in another way. The 30 days run from the earlier of the two, so every event that happened must be no more than 30 days back; the start day is not counted (Interpretation Law §10(a)). The conclusion is that the period is still running; extra days under Interpretation Law §10(c), where day 30 is a rest day, are not modeled. §19 denies the remedy if the change ceased before the event or did not affect it or the insurer's liability (changeCeasedOrNoEffect, §19(1)), resulted from a measure taken with the insurer's consent (measureWithInsurerConsent, §19(2)), or resulted from a measure to prevent serious harm to body or property of which the insured notified the insurer in writing immediately (emergencyMeasureNotified, §19(3)). lifeInsurance: §§17-19 do not apply to life insurance (§49), nor to fixed-benefit accident, illness or disability insurance to which §54(a) applies Chapter B. contractRestrictsCancellation means a term in the insured's favor limiting this right (§39(b)). outsideLawScope means the law or this rule does not reach the contract: it is reinsurance, marine or aviation insurance (§72(a)) or a transaction excluded by order under §72(b); the Motor Vehicle Insurance Ordinance or another law has a special provision on the matter (§73, §40); or the contract was made before 1 January 1982 and not renewed since (§75(b)). §21 applies §18 to omitted risk-reducing measures and is not modeled. Refund (§18(b)), deemed consent (§18(b)) and reduced benefits (§18(c)) are separate.",
+  "facts": {
+    "materialChange": "Bool",
+    "noticeDelivered": "Bool",
+    "daysSinceNoticeDelivered": "Nat",
+    "learnedOtherwise": "Bool",
+    "daysSinceLearnedOtherwise": "Nat",
+    "eventOccurred": "Bool",
+    "changeCeasedOrNoEffect": "Bool",
+    "measureWithInsurerConsent": "Bool",
+    "emergencyMeasureNotified": "Bool",
+    "lifeInsurance": "Bool",
+    "contractRestrictsCancellation": "Bool",
+    "outsideLawScope": "Bool"
+  },
+  "when": "materialChange and (noticeDelivered or learnedOtherwise) and (not noticeDelivered or daysSinceNoticeDelivered <= 30) and (not learnedOtherwise or daysSinceLearnedOtherwise <= 30) and not eventOccurred and not changeCeasedOrNoEffect and not measureWithInsurerConsent and not emergencyMeasureNotified and not lifeInsurance and not contractRestrictsCancellation and not outsideLawScope",
+  "requires": "materialChange and not eventOccurred",
+  "examples": [
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 31,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 10,
+        "learnedOtherwise": true,
+        "daysSinceLearnedOtherwise": 40,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 10,
+        "learnedOtherwise": true,
+        "daysSinceLearnedOtherwise": 20,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": false,
+        "daysSinceNoticeDelivered": 0,
+        "learnedOtherwise": true,
+        "daysSinceLearnedOtherwise": 30,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": false,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": true,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": false,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": true,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": true,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": true,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": true,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": true,
+        "outsideLawScope": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialChange": true,
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 30,
+        "learnedOtherwise": false,
+        "daysSinceLearnedOtherwise": 0,
+        "eventOccurred": false,
+        "changeCeasedOrNoEffect": false,
+        "measureWithInsurerConsent": false,
+        "emergencyMeasureNotified": false,
+        "lifeInsurance": false,
+        "contractRestrictsCancellation": false,
+        "outsideLawScope": true
+      },
+      "supports": false
+    }
+  ]
+}
