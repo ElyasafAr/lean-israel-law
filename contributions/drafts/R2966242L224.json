@@ -1,0 +1,133 @@
+{
+  "source": "R2966242L224:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "רשאי הוא לפסוק לעובד פיצויים שאינם תלויים בנזק (להלן - פיצויים לדוגמה), בשל כל תלוש שכר שלגביו פעל המעסיק כאמור",
+  "effect": "The Labour Court may award the employee exemplary damages of awardPerPayslip for this payslip.",
+  "limits": "Models §26א(ב)(1)-(4). The employer must have knowingly failed to deliver a payslip by the §24(ג) date or knowingly delivered one missing wage details (§24(ב)). Knowledge is presumed when the violation occurred in at least two months within 24 months, unless the employer proves otherwise. The award per payslip may not exceed the cap unless special reasons are recorded. The cap is 5,000 shekels indexed each 1 January to the CPI from July 2009; the current indexed cap is a given input (currentCap). No award is made in a class action. The court's discretion and other remedies are not modeled. Amendments in the heading were not checked. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "noPayslipByDeadline": "Bool",
+    "missingDetails": "Bool",
+    "knowingProven": "Bool",
+    "violationMonthsIn24": "Nat",
+    "employerRebutted": "Bool",
+    "awardPerPayslip": "Nat",
+    "currentCap": "Nat",
+    "specialReasonsRecorded": "Bool",
+    "classAction": "Bool"
+  },
+  "when": "(noPayslipByDeadline or missingDetails) and (knowingProven or (violationMonthsIn24 >= 2 and not employerRebutted)) and (awardPerPayslip <= currentCap or specialReasonsRecorded) and not classAction",
+  "requires": "not classAction and (noPayslipByDeadline or missingDetails)",
+  "examples": [
+    {
+      "input": {
+        "noPayslipByDeadline": true,
+        "missingDetails": false,
+        "knowingProven": true,
+        "violationMonthsIn24": 1,
+        "employerRebutted": false,
+        "awardPerPayslip": 5000,
+        "currentCap": 6000,
+        "specialReasonsRecorded": false,
+        "classAction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noPayslipByDeadline": false,
+        "missingDetails": true,
+        "knowingProven": false,
+        "violationMonthsIn24": 2,
+        "employerRebutted": false,
+        "awardPerPayslip": 3000,
+        "currentCap": 6000,
+        "specialReasonsRecorded": false,
+        "classAction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noPayslipByDeadline": true,
+        "missingDetails": false,
+        "knowingProven": false,
+        "violationMonthsIn24": 2,
+        "employerRebutted": true,
+        "awardPerPayslip": 3000,
+        "currentCap": 6000,
+        "specialReasonsRecorded": false,
+        "classAction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noPayslipByDeadline": true,
+        "missingDetails": false,
+        "knowingProven": false,
+        "violationMonthsIn24": 1,
+        "employerRebutted": false,
+        "awardPerPayslip": 3000,
+        "currentCap": 6000,
+        "specialReasonsRecorded": false,
+        "classAction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noPayslipByDeadline": true,
+        "missingDetails": false,
+        "knowingProven": true,
+        "violationMonthsIn24": 1,
+        "employerRebutted": false,
+        "awardPerPayslip": 6001,
+        "currentCap": 6000,
+        "specialReasonsRecorded": false,
+        "classAction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noPayslipByDeadline": true,
+        "missingDetails": false,
+        "knowingProven": true,
+        "violationMonthsIn24": 1,
+        "employerRebutted": false,
+        "awardPerPayslip": 9000,
+        "currentCap": 6000,
+        "specialReasonsRecorded": true,
+        "classAction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noPayslipByDeadline": true,
+        "missingDetails": false,
+        "knowingProven": true,
+        "violationMonthsIn24": 3,
+        "employerRebutted": false,
+        "awardPerPayslip": 1000,
+        "currentCap": 6000,
+        "specialReasonsRecorded": false,
+        "classAction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noPayslipByDeadline": false,
+        "missingDetails": false,
+        "knowingProven": true,
+        "violationMonthsIn24": 3,
+        "employerRebutted": false,
+        "awardPerPayslip": 1000,
+        "currentCap": 6000,
+        "specialReasonsRecorded": false,
+        "classAction": false
+      },
+      "supports": false
+    }
+  ]
+}
