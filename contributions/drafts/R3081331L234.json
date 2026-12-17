@@ -2,16 +2,17 @@
   "source": "R3081331L234:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "חייב המבטח לשלם לו את ערך הפדיון שנקבע לכך בפוליסה תוך 30 ימים מהיום שנמסרה לו הדרישה",
   "effect": "The insured validly demanded surrender of the policy and the insurer has not paid the surrender value by the §46(c) deadline, so the insurer is late.",
-  "limits": "premiumMonthsPaid counts months of premiums paid; §46(a) needs two years (24 months). surrenderDemanded means a written surrender demand was delivered to the insurer. beneficiaryConsentMissing means an irrevocable beneficiary other than the insured exists and has not consented in writing (§46(e)). nominatedDays is the longer period the insured named in the demand (0 if none). The law caps it at 90; the text does not say what happens to a longer nomination, so nominatedDays above 90 is left unresolved (not supported). daysSinceDemand counts whole days since delivery. Does not model conversion to paid-up insurance (§46(b)), partial demands (§46(d)), the surrender value, linkage differences or interest.",
+  "limits": "premiumMonthsPaid counts months of premiums paid; §46(a) needs two years (24 months). surrenderDemanded means a written surrender demand was delivered to the insurer. beneficiaryConsentMissing means an irrevocable beneficiary other than the insured exists and has not consented in writing (§46(e)). nominatedDays is the longer period the insured named in the demand (0 if none). The law caps it at 90; the text does not say what happens to a longer nomination, so nominatedDays above 90 is left unresolved (not supported). daysSinceDemand counts whole days after the delivery day (Interpretation Law §10(a)); payment is late from the day after the ordinary last day (day 31, or nominatedDays + 1). Interpretation Law §10(c): rest, holiday and statutory day-off days count in a period unless they are its last days, so when the ordinary last day of the payment period (30 days or the nominated period up to 90) falls on such a day the period runs on to the next day that is not one. lastDayShiftedByRestDay is true in that case; then day 31 (or nominatedDays + 1) may still be timely, so the draft models only the ordinary unadjusted period and leaves a shifted last day unresolved (not supported), because the counted day may then still be inside the extended period. Does not model conversion to paid-up insurance (§46(b)), partial demands (§46(d)), the surrender value, linkage differences or interest.",
   "facts": {
     "premiumMonthsPaid": "Nat",
     "surrenderDemanded": "Bool",
     "beneficiaryConsentMissing": "Bool",
     "nominatedDays": "Nat",
     "daysSinceDemand": "Nat",
+    "lastDayShiftedByRestDay": "Bool",
     "valuePaid": "Bool"
   },
-  "when": "premiumMonthsPaid >= 24 and surrenderDemanded and not beneficiaryConsentMissing and not valuePaid and nominatedDays <= 90 and ((nominatedDays <= 30 and daysSinceDemand > 30) or (nominatedDays > 30 and daysSinceDemand > nominatedDays))",
+  "when": "premiumMonthsPaid >= 24 and surrenderDemanded and not beneficiaryConsentMissing and not valuePaid and not lastDayShiftedByRestDay and nominatedDays <= 90 and ((nominatedDays <= 30 and daysSinceDemand > 30) or (nominatedDays > 30 and daysSinceDemand > nominatedDays))",
   "requires": "daysSinceDemand > 30",
   "examples": [
     {
@@ -21,6 +22,7 @@
         "beneficiaryConsentMissing": false,
         "nominatedDays": 0,
         "daysSinceDemand": 31,
+        "lastDayShiftedByRestDay": false,
         "valuePaid": false
       },
       "supports": true
@@ -31,7 +33,20 @@
         "surrenderDemanded": true,
         "beneficiaryConsentMissing": false,
         "nominatedDays": 0,
+        "daysSinceDemand": 31,
+        "lastDayShiftedByRestDay": true,
+        "valuePaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumMonthsPaid": 36,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": false,
+        "nominatedDays": 0,
         "daysSinceDemand": 30,
+        "lastDayShiftedByRestDay": false,
         "valuePaid": false
       },
       "supports": false
@@ -43,6 +58,7 @@
         "beneficiaryConsentMissing": false,
         "nominatedDays": 0,
         "daysSinceDemand": 60,
+        "lastDayShiftedByRestDay": false,
         "valuePaid": false
       },
       "supports": false
@@ -54,6 +70,7 @@
         "beneficiaryConsentMissing": false,
         "nominatedDays": 60,
         "daysSinceDemand": 45,
+        "lastDayShiftedByRestDay": false,
         "valuePaid": false
       },
       "supports": false
@@ -65,6 +82,7 @@
         "beneficiaryConsentMissing": false,
         "nominatedDays": 60,
         "daysSinceDemand": 61,
+        "lastDayShiftedByRestDay": false,
         "valuePaid": false
       },
       "supports": true
@@ -76,6 +94,7 @@
         "beneficiaryConsentMissing": true,
         "nominatedDays": 0,
         "daysSinceDemand": 60,
+        "lastDayShiftedByRestDay": false,
         "valuePaid": false
       },
       "supports": false
@@ -87,6 +106,7 @@
         "beneficiaryConsentMissing": false,
         "nominatedDays": 0,
         "daysSinceDemand": 60,
+        "lastDayShiftedByRestDay": false,
         "valuePaid": true
       },
       "supports": false
@@ -98,7 +118,8 @@
         "beneficiaryConsentMissing": false,
         "valuePaid": false,
         "nominatedDays": 90,
-        "daysSinceDemand": 90
+        "daysSinceDemand": 90,
+        "lastDayShiftedByRestDay": false
       },
       "supports": false
     },
@@ -109,7 +130,8 @@
         "beneficiaryConsentMissing": false,
         "valuePaid": false,
         "nominatedDays": 90,
-        "daysSinceDemand": 91
+        "daysSinceDemand": 91,
+        "lastDayShiftedByRestDay": false
       },
       "supports": true
     },
@@ -119,8 +141,21 @@
         "surrenderDemanded": true,
         "beneficiaryConsentMissing": false,
         "valuePaid": false,
+        "nominatedDays": 90,
+        "daysSinceDemand": 91,
+        "lastDayShiftedByRestDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumMonthsPaid": 36,
+        "surrenderDemanded": true,
+        "beneficiaryConsentMissing": false,
+        "valuePaid": false,
         "nominatedDays": 120,
-        "daysSinceDemand": 121
+        "daysSinceDemand": 121,
+        "lastDayShiftedByRestDay": false
       },
       "supports": false
     }
