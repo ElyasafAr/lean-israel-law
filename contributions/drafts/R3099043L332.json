@@ -1,0 +1,106 @@
+{
+  "source": "R3099043L332:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "לא יתקשר עוסק עם צרכן, לתקופה העולה על שנה",
+  "effect": "The dealer may not enter this fixed-term continuing transaction for medical services for this term.",
+  "limits": "medicalContinuing means a continuing transaction for medical services as defined in §13E(a): treatment under the Patient's Rights Law, including medical support such as ambulance, medical advice, doctor visits, emergency-button centers or medical equipment, but not treatment given by a health fund, a care home (מעון) or in a medical institution. fixedTerm means it is a fixed-term transaction under §13A. consumerTransaction means the parties are a dealer and a consumer under §1. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. The term is given as whole calendar months termMonths plus extra days termExtraDays; more than one year means more than 12 months, or 12 months and at least one day. Leap years and exact dates are not modeled. Extensions after the end date under §13E(f) (up to half a year each) are a separate rule and are not counted here. The contract form and disclosure duties in (b)-(c) are not modeled. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
+  "facts": {
+    "consumerTransaction": "Bool",
+    "excludedBySec39": "Bool",
+    "medicalContinuing": "Bool",
+    "fixedTerm": "Bool",
+    "termMonths": "Nat",
+    "termExtraDays": "Nat"
+  },
+  "when": "consumerTransaction and not excludedBySec39 and medicalContinuing and fixedTerm and (termMonths > 12 or (termMonths == 12 and termExtraDays > 0))",
+  "requires": "termMonths >= 12",
+  "examples": [
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "medicalContinuing": true,
+        "fixedTerm": true,
+        "termMonths": 24,
+        "termExtraDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "medicalContinuing": true,
+        "fixedTerm": true,
+        "termMonths": 12,
+        "termExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "medicalContinuing": true,
+        "fixedTerm": true,
+        "termMonths": 12,
+        "termExtraDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "medicalContinuing": true,
+        "fixedTerm": true,
+        "termMonths": 11,
+        "termExtraDays": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "medicalContinuing": true,
+        "fixedTerm": false,
+        "termMonths": 24,
+        "termExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "medicalContinuing": false,
+        "fixedTerm": true,
+        "termMonths": 24,
+        "termExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": true,
+        "medicalContinuing": true,
+        "fixedTerm": true,
+        "termMonths": 24,
+        "termExtraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": false,
+        "excludedBySec39": false,
+        "medicalContinuing": true,
+        "fixedTerm": true,
+        "termMonths": 24,
+        "termExtraDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
