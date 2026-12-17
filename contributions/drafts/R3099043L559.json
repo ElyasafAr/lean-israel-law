@@ -1,0 +1,175 @@
+{
+  "source": "R3099043L559:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "בין שלושה לארבעה חודשים לפני מועד כניסת השינוי לתוקף",
+  "effect": "A trader running an indefinite-term benefits program without accrued rights sought to reduce the benefits or end the program, and the last day for notice (three months before the change or end date) has passed without notice sent, through a channel the consumer chose, three to four months before that date, so it did not comply with §16א(b)(1) and (e).",
+  "limits": "programIndefinite means the benefits program (customer club as defined in §16א(a)) runs for an indefinite period. programAccruesRights means the program includes accumulation of rights; then §16א(c) requires 8-9 months instead, so this rule does not apply. reductionOrTermination means the trader seeks a change, meaning a reduction in benefits, their value, how they can be used or the period to use them, or seeks to end the program. properNoticeInWindow means a notice of the change details or end date was sent no earlier than four months and no later than three months before the change takes effect or the program ends, by mail, e-mail, text message or other online means that the consumer chose (§16א(e)); counting calendar months is an input. daysPastLastNoticeDay is the number of days from the last day of that window (three months before the effective or end date, not counted) to the tested day; 0 means the window has not yet closed, so the trader can still comply. lastDayShiftedByRestDay means that last day falls on a rest day or holiday, so Interpretation Law §10(c) (contributions/sources/2934042.txt) may extend it to the next day that is not one, and the tested day falls no later than that next day; how §10(c) applies to this backward-counted window is left unresolved and the rule then gives no answer. otherTraderInsolvencyOrClosure means the change concerns benefits of another trader and is due to that trader's insolvency order, ceasing to exist or closure (§16א(g)(1)). specialSale means the matter is a §8 special sale that is not a program benefit (§16א(g)(2)). exemptedByRegulation means regulations under §16א(f) exempt the circumstances, program or trader; whether any exist is an input. The duty in §16א(b)(2) to let the consumer use benefits until the effective date is not modeled.",
+  "facts": {
+    "programIndefinite": "Bool",
+    "programAccruesRights": "Bool",
+    "reductionOrTermination": "Bool",
+    "properNoticeInWindow": "Bool",
+    "daysPastLastNoticeDay": "Nat",
+    "lastDayShiftedByRestDay": "Bool",
+    "otherTraderInsolvencyOrClosure": "Bool",
+    "specialSale": "Bool",
+    "exemptedByRegulation": "Bool"
+  },
+  "when": "programIndefinite and not programAccruesRights and reductionOrTermination and not properNoticeInWindow and daysPastLastNoticeDay > 0 and not lastDayShiftedByRestDay and not otherTraderInsolvencyOrClosure and not specialSale and not exemptedByRegulation",
+  "requires": "programIndefinite and not programAccruesRights and not properNoticeInWindow and daysPastLastNoticeDay > 0",
+  "examples": [
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": false,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 1,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": false,
+        "exemptedByRegulation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": false,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 0,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": false,
+        "exemptedByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": false,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 1,
+        "lastDayShiftedByRestDay": true,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": false,
+        "exemptedByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": false,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 30,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": false,
+        "exemptedByRegulation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": false,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": true,
+        "daysPastLastNoticeDay": 1,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": false,
+        "exemptedByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": true,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 1,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": false,
+        "exemptedByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "programIndefinite": false,
+        "programAccruesRights": false,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 1,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": false,
+        "exemptedByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": false,
+        "reductionOrTermination": false,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 1,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": false,
+        "exemptedByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": false,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 1,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": true,
+        "specialSale": false,
+        "exemptedByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": false,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 1,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": true,
+        "exemptedByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "programIndefinite": true,
+        "programAccruesRights": false,
+        "reductionOrTermination": true,
+        "properNoticeInWindow": false,
+        "daysPastLastNoticeDay": 1,
+        "lastDayShiftedByRestDay": false,
+        "otherTraderInsolvencyOrClosure": false,
+        "specialSale": false,
+        "exemptedByRegulation": true
+      },
+      "supports": false
+    }
+  ]
+}
