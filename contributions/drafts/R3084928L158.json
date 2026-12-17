@@ -2,19 +2,23 @@
   "source": "R3084928L158:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
   "quote": ": (א) עובד או עובדת הזכאים לדמי לידה לפי [[חוק הביטוח הלאומי [נוסח משולב], התשנ\"ה-1995]] (בסעיף זה - דמי לידה), או עובדת הזכאית לגמלת שמירת הריון לפי [[החוק האמור]] (בסעיף זה - גמלת שמירת הריון), והם ומעסיקם או המעסיק בלבד, נהגו לשלם תשלומים לקופת גמל, ימשיך המעסיק לשלם תשלומים כאמור",
   "effect": "The employer must continue the provident fund payments for the paid period.",
-  "limits": "Covers §7a(a). Rates and salary basis are not modeled.",
+  "limits": "Covers §7a(a) with the employer scope in §7a(b). The employee must have worked for the employer at least six months immediately before the pregnancy began (`workedSixMonthsImmediatelyBeforePregnancy`), so a new hire does not pass. On the birth-allowance route there must also be an employment relationship throughout the pregnancy (`employmentThroughoutPregnancy`); the pregnancy bed-rest benefit route does not need it. The two routes are tested separately. Rates and salary basis are not modeled.",
   "facts": {
+    "workedSixMonthsImmediatelyBeforePregnancy": "Bool",
+    "employmentThroughoutPregnancy": "Bool",
     "entitledToBirthAllowance": "Bool",
     "entitledToPregnancyBedRestBenefit": "Bool",
     "fundPaymentsWereCustomary": "Bool",
     "employeeSharePaid": "Bool",
     "employeeShareApplies": "Bool"
   },
-  "when": "(entitledToBirthAllowance or entitledToPregnancyBedRestBenefit) and fundPaymentsWereCustomary and (employeeSharePaid or not employeeShareApplies)",
-  "requires": "fundPaymentsWereCustomary",
+  "when": "workedSixMonthsImmediatelyBeforePregnancy and fundPaymentsWereCustomary and (employeeSharePaid or not employeeShareApplies) and ((entitledToBirthAllowance and employmentThroughoutPregnancy) or entitledToPregnancyBedRestBenefit)",
+  "requires": "workedSixMonthsImmediatelyBeforePregnancy and fundPaymentsWereCustomary",
   "examples": [
     {
       "input": {
+        "workedSixMonthsImmediatelyBeforePregnancy": true,
+        "employmentThroughoutPregnancy": true,
         "entitledToBirthAllowance": true,
         "entitledToPregnancyBedRestBenefit": false,
         "fundPaymentsWereCustomary": true,
@@ -25,27 +29,9 @@
     },
     {
       "input": {
+        "workedSixMonthsImmediatelyBeforePregnancy": false,
+        "employmentThroughoutPregnancy": true,
         "entitledToBirthAllowance": true,
-        "entitledToPregnancyBedRestBenefit": false,
-        "fundPaymentsWereCustomary": true,
-        "employeeSharePaid": false,
-        "employeeShareApplies": true
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "entitledToBirthAllowance": true,
-        "entitledToPregnancyBedRestBenefit": false,
-        "fundPaymentsWereCustomary": true,
-        "employeeSharePaid": false,
-        "employeeShareApplies": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "entitledToBirthAllowance": false,
         "entitledToPregnancyBedRestBenefit": false,
         "fundPaymentsWereCustomary": true,
         "employeeSharePaid": true,
@@ -55,6 +41,20 @@
     },
     {
       "input": {
+        "workedSixMonthsImmediatelyBeforePregnancy": true,
+        "employmentThroughoutPregnancy": false,
+        "entitledToBirthAllowance": true,
+        "entitledToPregnancyBedRestBenefit": false,
+        "fundPaymentsWereCustomary": true,
+        "employeeSharePaid": true,
+        "employeeShareApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workedSixMonthsImmediatelyBeforePregnancy": true,
+        "employmentThroughoutPregnancy": false,
         "entitledToBirthAllowance": false,
         "entitledToPregnancyBedRestBenefit": true,
         "fundPaymentsWereCustomary": true,
@@ -65,6 +65,56 @@
     },
     {
       "input": {
+        "workedSixMonthsImmediatelyBeforePregnancy": false,
+        "employmentThroughoutPregnancy": false,
+        "entitledToBirthAllowance": false,
+        "entitledToPregnancyBedRestBenefit": true,
+        "fundPaymentsWereCustomary": true,
+        "employeeSharePaid": true,
+        "employeeShareApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workedSixMonthsImmediatelyBeforePregnancy": true,
+        "employmentThroughoutPregnancy": true,
+        "entitledToBirthAllowance": true,
+        "entitledToPregnancyBedRestBenefit": false,
+        "fundPaymentsWereCustomary": true,
+        "employeeSharePaid": false,
+        "employeeShareApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workedSixMonthsImmediatelyBeforePregnancy": true,
+        "employmentThroughoutPregnancy": true,
+        "entitledToBirthAllowance": true,
+        "entitledToPregnancyBedRestBenefit": false,
+        "fundPaymentsWereCustomary": true,
+        "employeeSharePaid": false,
+        "employeeShareApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "workedSixMonthsImmediatelyBeforePregnancy": true,
+        "employmentThroughoutPregnancy": true,
+        "entitledToBirthAllowance": false,
+        "entitledToPregnancyBedRestBenefit": false,
+        "fundPaymentsWereCustomary": true,
+        "employeeSharePaid": true,
+        "employeeShareApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "workedSixMonthsImmediatelyBeforePregnancy": true,
+        "employmentThroughoutPregnancy": true,
         "entitledToBirthAllowance": true,
         "entitledToPregnancyBedRestBenefit": false,
         "fundPaymentsWereCustomary": false,
