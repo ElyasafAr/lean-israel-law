@@ -1,0 +1,137 @@
+{
+  "source": "R3099043L383:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "במכר - מיום עשיית ההסכם עד ארבעה-עשר ימים מיום מסירת הנכס או מיום קבלת הפרטים שנקבעו בתקנות לפי סעיף קטן (ד), לפי המאוחר מביניהם;",
+  "effect": "The consumer may cancel this door-to-door sale on this day.",
+  "limits": "Covers only §14(a)(1), sales. The service limb in (a)(2) is not modeled. doorToDoorSale means a transaction in רוכלות as defined in §8 (an unsolicited offer at the consumer's home, work, studies, military service or any place that is not the dealer's business, or a dealer-initiated approach after which the dealer came there to make the deal), including transactions added by order under §14(e). isSale means a sale (מכר, including hire and hire-purchase under §1) of an asset. perishable means the goods are perishable, which §14(c) excludes. consumerTransaction means the buyer is a consumer under §1. onOrAfterAgreement means the cancellation is on or after the day the agreement was made. Day numbers are on one calendar; the end day is the later of deliveryDay and detailsDay plus 14, inclusive. Whether the start day is excluded under the Interpretation Law is unresolved. detailsDay is the day the consumer received the details required by regulations under §14(d). A missing delivery or missing details is not modeled; both days are inputs. The longer period in §14C1(b), refunds in §14(b) and damage claims in (b1) are outside this rule. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
+  "facts": {
+    "consumerTransaction": "Bool",
+    "doorToDoorSale": "Bool",
+    "isSale": "Bool",
+    "perishable": "Bool",
+    "onOrAfterAgreement": "Bool",
+    "cancelDay": "Nat",
+    "deliveryDay": "Nat",
+    "detailsDay": "Nat"
+  },
+  "when": "consumerTransaction and doorToDoorSale and isSale and not perishable and onOrAfterAgreement and ((deliveryDay >= detailsDay and cancelDay <= deliveryDay + 14) or (detailsDay >= deliveryDay and cancelDay <= detailsDay + 14))",
+  "requires": "not perishable and (cancelDay <= deliveryDay + 14 or cancelDay <= detailsDay + 14)",
+  "examples": [
+    {
+      "input": {
+        "consumerTransaction": true,
+        "doorToDoorSale": true,
+        "isSale": true,
+        "perishable": false,
+        "onOrAfterAgreement": true,
+        "cancelDay": 17,
+        "deliveryDay": 3,
+        "detailsDay": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "doorToDoorSale": true,
+        "isSale": true,
+        "perishable": false,
+        "onOrAfterAgreement": true,
+        "cancelDay": 18,
+        "deliveryDay": 3,
+        "detailsDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "doorToDoorSale": true,
+        "isSale": true,
+        "perishable": false,
+        "onOrAfterAgreement": true,
+        "cancelDay": 24,
+        "deliveryDay": 2,
+        "detailsDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "doorToDoorSale": true,
+        "isSale": true,
+        "perishable": false,
+        "onOrAfterAgreement": true,
+        "cancelDay": 25,
+        "deliveryDay": 2,
+        "detailsDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "doorToDoorSale": true,
+        "isSale": true,
+        "perishable": true,
+        "onOrAfterAgreement": true,
+        "cancelDay": 17,
+        "deliveryDay": 3,
+        "detailsDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "doorToDoorSale": false,
+        "isSale": true,
+        "perishable": false,
+        "onOrAfterAgreement": true,
+        "cancelDay": 17,
+        "deliveryDay": 3,
+        "detailsDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "doorToDoorSale": true,
+        "isSale": false,
+        "perishable": false,
+        "onOrAfterAgreement": true,
+        "cancelDay": 17,
+        "deliveryDay": 3,
+        "detailsDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "doorToDoorSale": true,
+        "isSale": true,
+        "perishable": false,
+        "onOrAfterAgreement": false,
+        "cancelDay": 17,
+        "deliveryDay": 3,
+        "detailsDay": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": false,
+        "doorToDoorSale": true,
+        "isSale": true,
+        "perishable": false,
+        "onOrAfterAgreement": true,
+        "cancelDay": 17,
+        "deliveryDay": 3,
+        "detailsDay": 1
+      },
+      "supports": false
+    }
+  ]
+}
