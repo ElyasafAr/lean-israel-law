@@ -1,0 +1,187 @@
+{
+  "source": "R3081331L147:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "מבטח בביטוחים אישיים, שלא שילם את תגמולי הביטוח שלא היו שנויים במחלוקת בתום לב, במועדים שבהם היה עליו לשלמם לפי [[סעיף 27]], יחייבו בית המשפט",
+  "effect": "In personal or nursing-care insurance the insurer did not pay benefits not disputed in good faith by the §27 deadline, so under §28A the court must order it to pay special interest on them, in addition to the §28 interest.",
+  "limits": "personalInsurance means one of the classes listed in §28A: life, personal accident, illness and hospitalization, insurance required by the Motor Vehicle Insurance Ordinance, motor (property), and home and contents insurance, but not liability insurance. nursingInsurance means nursing-care insurance, for which the court must also order special interest (at least ten times the linked interest unless it sets a lower rate for special reasons). For other insurance the court only may order it, so this rule is false. courtRuling means a court is deciding the claim for these benefits. claimDelivered, undisputedInGoodFaith and daysFromClaimToPaymentOrNow are as in §27: days from delivery of the §23(a) claim (not counted) to payment, or to the tested day if unpaid; only that §27 deadline is modeled, not the deadline of 30 days from having the needed information. lastDayShiftedByRestDay means the ordinary last day of the period falls on a rest day or holiday, so under Interpretation Law §10(c) (contributions/sources/2934042.txt) the period runs on to the next day that is not one, and the tested act or day falls no later than that next day; how §10(c) interacts with this period is left unresolved and the rule then gives no answer. The rate (up to twenty times the linked interest), the base (benefits plus §28 linkage) and the period of the special interest are not modeled. excludedClass covers §72(a) (reinsurance; marine and aviation insurance) and any order under §72(b). specialProvisionElsewhere covers §73 (and §40 for Chapter A): a special provision in the Motor Vehicle Insurance Ordinance or another law displaces this rule; whether one exists is an input. madeOrRenewedFrom1982 reflects §75(b): earlier contracts not renewed since stay under the previous law.",
+  "facts": {
+    "personalInsurance": "Bool",
+    "nursingInsurance": "Bool",
+    "courtRuling": "Bool",
+    "claimDelivered": "Bool",
+    "undisputedInGoodFaith": "Bool",
+    "daysFromClaimToPaymentOrNow": "Nat",
+    "lastDayShiftedByRestDay": "Bool",
+    "excludedClass": "Bool",
+    "specialProvisionElsewhere": "Bool",
+    "madeOrRenewedFrom1982": "Bool"
+  },
+  "when": "(personalInsurance or nursingInsurance) and courtRuling and claimDelivered and undisputedInGoodFaith and daysFromClaimToPaymentOrNow > 30 and not lastDayShiftedByRestDay and not excludedClass and not specialProvisionElsewhere and madeOrRenewedFrom1982",
+  "requires": "undisputedInGoodFaith and daysFromClaimToPaymentOrNow > 30",
+  "examples": [
+    {
+      "input": {
+        "personalInsurance": true,
+        "nursingInsurance": false,
+        "courtRuling": true,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personalInsurance": true,
+        "nursingInsurance": false,
+        "courtRuling": true,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 30,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalInsurance": true,
+        "nursingInsurance": false,
+        "courtRuling": true,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": true,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalInsurance": false,
+        "nursingInsurance": false,
+        "courtRuling": true,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalInsurance": false,
+        "nursingInsurance": true,
+        "courtRuling": true,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personalInsurance": true,
+        "nursingInsurance": false,
+        "courtRuling": true,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": false,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalInsurance": true,
+        "nursingInsurance": false,
+        "courtRuling": false,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalInsurance": true,
+        "nursingInsurance": false,
+        "courtRuling": true,
+        "claimDelivered": false,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalInsurance": true,
+        "nursingInsurance": false,
+        "courtRuling": true,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": true,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalInsurance": true,
+        "nursingInsurance": false,
+        "courtRuling": true,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": true,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personalInsurance": true,
+        "nursingInsurance": false,
+        "courtRuling": true,
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": false
+      },
+      "supports": false
+    }
+  ]
+}
