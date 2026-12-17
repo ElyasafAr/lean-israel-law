@@ -1,0 +1,61 @@
+{
+  "source": "R2934136L582:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "הוא ניתן לטעינה חוזרת רק בהוראת תשלום נוספת מאת המשלם והסכום הצבור בו אינו עולה על 1,000 שקלים חדשים",
+  "effect": "A limited-network instrument that is not reloadable, or reloadable only by a further payer order with stored value up to 1,000 NIS, gets the later commencement date (18 months after the general one).",
+  "limits": "Commencement only. Extension orders under (ד) are not checked. Stored value in whole shekels.",
+  "facts": {
+    "limitedNetwork": "Bool",
+    "reloadable": "Bool",
+    "onlyByNewOrder": "Bool",
+    "storedValue": "Nat"
+  },
+  "when": "limitedNetwork and (not reloadable or (onlyByNewOrder and storedValue <= 1000))",
+  "requires": "limitedNetwork",
+  "examples": [
+    {
+      "input": {
+        "limitedNetwork": true,
+        "reloadable": false,
+        "onlyByNewOrder": false,
+        "storedValue": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "limitedNetwork": true,
+        "reloadable": true,
+        "onlyByNewOrder": true,
+        "storedValue": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "limitedNetwork": true,
+        "reloadable": true,
+        "onlyByNewOrder": true,
+        "storedValue": 1001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "limitedNetwork": true,
+        "reloadable": true,
+        "onlyByNewOrder": false,
+        "storedValue": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "limitedNetwork": false,
+        "reloadable": false,
+        "onlyByNewOrder": false,
+        "storedValue": 100
+      },
+      "supports": false
+    }
+  ]
+}
