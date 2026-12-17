@@ -1,17 +1,20 @@
 {
   "source": "R3023928L207:bcad1da8c003db951db111f3355f04fcde931d343dc3dcb45f4fdee77ae99e23",
   "quote": "הנציבות רשאית לדרוש מגוף מבוקר המנוי [[בסעיף 9(1) עד (6) לחוק מבקר המדינה, התשי\"ח-1958 [נוסח משולב]]], וכן מגוף מבוקר אחר המנוי [[בסעיף 9 לחוק האמור]] שהחליט עליו השר באישור ועדת העבודה הרווחה והבריאות של הכנסת, לפי בקשת הנציבות (בסעיף זה - גוף מבוקר), כל ידיעה, מסמך או דין וחשבון (בסעיף זה - מידע), בתחומי פעולתה של הנציבות, אשר נמצאים ברשותו ובתחום סמכותו של אותו גוף והדרושים לנציבות לצורך ביצוע תפקידיה; גוף מבוקר ימסור לנציבות את המידע על פי דרישתה.",
-  "effect": "The commission may demand the information and the body must hand it over.",
-  "limits": "Covers §18י(א), with the ministerial withholding in §18י(ב) supplied as one fact.",
+  "effect": "The audited body must hand the information over to the commission on its demand.",
+  "limits": "Covers the duty in §18י(א) after an actual demand: `commissionDemandedInformation` must hold, so with no request the duty does not arise. The commission's power to make a demand, before any request, is separate and not modeled. Ministerial withholding in §18י(ב) is one fact; §18י(ג) (disclosure prohibited by law) and §18י(ד) (the body's right to refuse on a ground in section 8 of the Freedom of Information Law) are separate facts.",
   "facts": {
     "auditedBodyCovered": "Bool",
     "withinCommissionField": "Bool",
     "heldByAndWithinAuthorityOfBody": "Bool",
     "neededForCommissionTasks": "Bool",
-    "ministerOrderedWithholding": "Bool"
+    "commissionDemandedInformation": "Bool",
+    "ministerOrderedWithholding": "Bool",
+    "disclosureProhibitedByLaw": "Bool",
+    "bodyRejectedOnSection8Ground": "Bool"
   },
-  "when": "auditedBodyCovered and withinCommissionField and heldByAndWithinAuthorityOfBody and neededForCommissionTasks and not ministerOrderedWithholding",
-  "requires": "neededForCommissionTasks",
+  "when": "auditedBodyCovered and withinCommissionField and heldByAndWithinAuthorityOfBody and neededForCommissionTasks and commissionDemandedInformation and not ministerOrderedWithholding and not disclosureProhibitedByLaw and not bodyRejectedOnSection8Ground",
+  "requires": "commissionDemandedInformation and neededForCommissionTasks",
   "examples": [
     {
       "input": {
@@ -19,7 +22,10 @@
         "withinCommissionField": true,
         "heldByAndWithinAuthorityOfBody": true,
         "neededForCommissionTasks": true,
-        "ministerOrderedWithholding": false
+        "commissionDemandedInformation": true,
+        "ministerOrderedWithholding": false,
+        "disclosureProhibitedByLaw": false,
+        "bodyRejectedOnSection8Ground": false
       },
       "supports": true
     },
@@ -29,7 +35,49 @@
         "withinCommissionField": true,
         "heldByAndWithinAuthorityOfBody": true,
         "neededForCommissionTasks": true,
-        "ministerOrderedWithholding": true
+        "commissionDemandedInformation": false,
+        "ministerOrderedWithholding": false,
+        "disclosureProhibitedByLaw": false,
+        "bodyRejectedOnSection8Ground": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "auditedBodyCovered": true,
+        "withinCommissionField": true,
+        "heldByAndWithinAuthorityOfBody": true,
+        "neededForCommissionTasks": true,
+        "commissionDemandedInformation": true,
+        "ministerOrderedWithholding": true,
+        "disclosureProhibitedByLaw": false,
+        "bodyRejectedOnSection8Ground": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "auditedBodyCovered": true,
+        "withinCommissionField": true,
+        "heldByAndWithinAuthorityOfBody": true,
+        "neededForCommissionTasks": true,
+        "commissionDemandedInformation": true,
+        "ministerOrderedWithholding": false,
+        "disclosureProhibitedByLaw": true,
+        "bodyRejectedOnSection8Ground": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "auditedBodyCovered": true,
+        "withinCommissionField": true,
+        "heldByAndWithinAuthorityOfBody": true,
+        "neededForCommissionTasks": true,
+        "commissionDemandedInformation": true,
+        "ministerOrderedWithholding": false,
+        "disclosureProhibitedByLaw": false,
+        "bodyRejectedOnSection8Ground": true
       },
       "supports": false
     },
@@ -39,7 +87,10 @@
         "withinCommissionField": true,
         "heldByAndWithinAuthorityOfBody": true,
         "neededForCommissionTasks": false,
-        "ministerOrderedWithholding": false
+        "commissionDemandedInformation": true,
+        "ministerOrderedWithholding": false,
+        "disclosureProhibitedByLaw": false,
+        "bodyRejectedOnSection8Ground": false
       },
       "supports": false
     },
@@ -49,7 +100,10 @@
         "withinCommissionField": true,
         "heldByAndWithinAuthorityOfBody": true,
         "neededForCommissionTasks": true,
-        "ministerOrderedWithholding": false
+        "commissionDemandedInformation": true,
+        "ministerOrderedWithholding": false,
+        "disclosureProhibitedByLaw": false,
+        "bodyRejectedOnSection8Ground": false
       },
       "supports": false
     },
@@ -59,7 +113,10 @@
         "withinCommissionField": false,
         "heldByAndWithinAuthorityOfBody": true,
         "neededForCommissionTasks": true,
-        "ministerOrderedWithholding": false
+        "commissionDemandedInformation": true,
+        "ministerOrderedWithholding": false,
+        "disclosureProhibitedByLaw": false,
+        "bodyRejectedOnSection8Ground": false
       },
       "supports": false
     },
@@ -69,7 +126,10 @@
         "withinCommissionField": true,
         "heldByAndWithinAuthorityOfBody": false,
         "neededForCommissionTasks": true,
-        "ministerOrderedWithholding": false
+        "commissionDemandedInformation": true,
+        "ministerOrderedWithholding": false,
+        "disclosureProhibitedByLaw": false,
+        "bodyRejectedOnSection8Ground": false
       },
       "supports": false
     }
