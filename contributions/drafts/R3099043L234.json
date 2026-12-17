@@ -1,61 +1,79 @@
 {
   "source": "R3099043L234:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "עוסק המאפשר לצרכן לשלם בכרטיס חיוב, לא יתנה את אפשרות התשלום באמצעות כרטיס חיוב בסכום רכישה מזערי",
-  "effect": "A dealer that lets consumers pay by charge card makes that payment conditional on a minimum purchase, which §12A forbids.",
-  "limits": "acceptsCards means the dealer lets consumers pay by charge card. chargeCard means the payment method is a charge card as defined in §11B of the Banking (Licensing) Law; extendedByOrder means the Minister extended §12A to that other payment method under §12A(b). minimumAgorot is the minimum purchase the dealer requires to allow the method, in agorot (0 means none). Commencement date of this 2025 amendment was not verified. Does not model sanctions or other payment-method conditions such as surcharges.",
+  "effect": "A dealer that lets consumers pay with a covered payment method (a charge card, or another method the Minister brought under §12A by order) makes paying with that same method conditional on a minimum purchase, which §12A forbids.",
+  "limits": "All facts describe one payment method. acceptsMethod means the dealer lets consumers pay with it. chargeCard means it is a charge card as defined in §11B of the Banking (Licensing) Law; extendedByOrder means the Minister applied §12A to it under §12A(b). minimumOnMethodAgorot is the minimum purchase the dealer requires to pay with this same method, in agorot (0 means none). A minimum on some other, uncovered method is tested with that method's facts and is not supported. Commencement date of this 2025 amendment was not verified. Does not model sanctions or other conditions such as surcharges.",
   "facts": {
-    "acceptsCards": "Bool",
+    "acceptsMethod": "Bool",
     "chargeCard": "Bool",
     "extendedByOrder": "Bool",
-    "minimumAgorot": "Nat"
+    "minimumOnMethodAgorot": "Nat"
   },
-  "when": "acceptsCards and (chargeCard or extendedByOrder) and minimumAgorot > 0",
-  "requires": "minimumAgorot > 0",
+  "when": "acceptsMethod and (chargeCard or extendedByOrder) and minimumOnMethodAgorot > 0",
+  "requires": "minimumOnMethodAgorot > 0",
   "examples": [
     {
       "input": {
-        "acceptsCards": true,
+        "acceptsMethod": true,
         "chargeCard": true,
         "extendedByOrder": false,
-        "minimumAgorot": 3000
+        "minimumOnMethodAgorot": 3000
       },
       "supports": true
     },
     {
       "input": {
-        "acceptsCards": true,
+        "acceptsMethod": true,
         "chargeCard": true,
         "extendedByOrder": false,
-        "minimumAgorot": 0
+        "minimumOnMethodAgorot": 0
       },
       "supports": false
     },
     {
       "input": {
-        "acceptsCards": false,
+        "acceptsMethod": false,
         "chargeCard": true,
         "extendedByOrder": false,
-        "minimumAgorot": 3000
+        "minimumOnMethodAgorot": 3000
       },
       "supports": false
     },
     {
       "input": {
-        "acceptsCards": true,
+        "acceptsMethod": true,
         "chargeCard": false,
         "extendedByOrder": false,
-        "minimumAgorot": 3000
+        "minimumOnMethodAgorot": 3000
       },
       "supports": false
     },
     {
       "input": {
-        "acceptsCards": true,
+        "acceptsMethod": true,
         "chargeCard": false,
         "extendedByOrder": true,
-        "minimumAgorot": 1
+        "minimumOnMethodAgorot": 1
       },
       "supports": true
+    },
+    {
+      "input": {
+        "acceptsMethod": true,
+        "chargeCard": true,
+        "extendedByOrder": false,
+        "minimumOnMethodAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptsMethod": true,
+        "chargeCard": false,
+        "extendedByOrder": false,
+        "minimumOnMethodAgorot": 5000
+      },
+      "supports": false
     }
   ]
 }
