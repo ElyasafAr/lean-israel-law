@@ -1,0 +1,117 @@
+{
+  "source": "R2983589L99:f78412133dc3e912eec24ff21012fcc4fd43a75e4cf501b47cb081c9b3effb0c",
+  "quote": "נוסע שהונפק לו כרטיס טיסה לטיסה שהמריאה באיחור של חמש שעות ופחות משמונה שעות מהמועד הנקוב בכרטיס הטיסה זכאי להשבת תמורה או לכרטיס טיסה חלופי, לפי בחירתו",
+  "effect": "The flight took off at least five but less than eight hours late and the passenger meets §2, so the passenger may choose a refund or a replacement ticket under §7(b), unless the delay was due to a protected strike or lockout, which leaves only a refund.",
+  "limits": "Models §7(b) only, the choice between refund and replacement ticket. ticketIssued means a flight ticket as defined in §1 for a flight from or to Israel (domestic flights under §18 are left out). delayMinutes is the takeoff delay against the ticket time; 480 minutes or more makes it a \"cancelled flight\" under §1, governed by §6, so it is not supported here. checkedInOnTime means the passenger checked in on time under §2(a). excluded2b means §2(b) applies (moved to another flight and arrived on time, or a free or non-public fare outside a loyalty programme). foreignSameBenefit means the passenger already got a benefit of the same type under foreign law (§20). protectedStrike means the delay came from a protected strike or lockout; then only a refund is open, so the choice is not supported. Food, communications, lodging and transfers under §7(a) and the rest of §7(b) are not modeled.",
+  "facts": {
+    "ticketIssued": "Bool",
+    "delayMinutes": "Nat",
+    "checkedInOnTime": "Bool",
+    "excluded2b": "Bool",
+    "foreignSameBenefit": "Bool",
+    "protectedStrike": "Bool"
+  },
+  "when": "ticketIssued and delayMinutes >= 300 and delayMinutes < 480 and checkedInOnTime and not excluded2b and not foreignSameBenefit and not protectedStrike",
+  "requires": "delayMinutes >= 300 and delayMinutes < 480",
+  "examples": [
+    {
+      "input": {
+        "ticketIssued": true,
+        "delayMinutes": 300,
+        "checkedInOnTime": true,
+        "excluded2b": false,
+        "foreignSameBenefit": false,
+        "protectedStrike": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "delayMinutes": 479,
+        "checkedInOnTime": true,
+        "excluded2b": false,
+        "foreignSameBenefit": false,
+        "protectedStrike": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "delayMinutes": 299,
+        "checkedInOnTime": true,
+        "excluded2b": false,
+        "foreignSameBenefit": false,
+        "protectedStrike": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "delayMinutes": 480,
+        "checkedInOnTime": true,
+        "excluded2b": false,
+        "foreignSameBenefit": false,
+        "protectedStrike": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "delayMinutes": 300,
+        "checkedInOnTime": false,
+        "excluded2b": false,
+        "foreignSameBenefit": false,
+        "protectedStrike": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "delayMinutes": 300,
+        "checkedInOnTime": true,
+        "excluded2b": true,
+        "foreignSameBenefit": false,
+        "protectedStrike": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "delayMinutes": 300,
+        "checkedInOnTime": true,
+        "excluded2b": false,
+        "foreignSameBenefit": true,
+        "protectedStrike": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "delayMinutes": 300,
+        "checkedInOnTime": true,
+        "excluded2b": false,
+        "foreignSameBenefit": false,
+        "protectedStrike": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": false,
+        "delayMinutes": 300,
+        "checkedInOnTime": true,
+        "excluded2b": false,
+        "foreignSameBenefit": false,
+        "protectedStrike": false
+      },
+      "supports": false
+    }
+  ]
+}
