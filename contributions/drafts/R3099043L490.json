@@ -1,0 +1,127 @@
+{
+  "source": "R3099043L490:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "זולת דמי ביטול בשיעור שלא יעלה על 5% ממחיר הנכס נושא החוזה או העסקה, או 100 שקלים חדשים, לפי הנמוך מביניהם",
+  "effect": "The cancellation fee the dealer charged on this cancellation exceeds what §14E(b)(1) allows.",
+  "limits": "cancelledUnderListed means the consumer cancelled under §14A(c), §14C(c) or §14C1(c). dealerGrounds is true when the cancellation was due to a defect, a mismatch with the disclosed details, non-supply on the contract date or another breach by the dealer; then §14E(a) applies (no fee at all) and this rule is not used. choseOperatorPolicy is true when, for overseas tourism services, the consumer chose the foreign provider's cancellation policy under §14C2, which displaces §14E. consumerTransaction means a consumer under §1. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. feeAgorot is the cancellation fee charged, in agorot, including shipping, packing and other expenses the dealer attributes to the transaction or its cancellation (§14E(d)). priceAgorot is the price of the asset or transaction in agorot; for services the text says the price of the asset, so using the service price is an assumption. Installation charges under (b2) and proportional payment for services already given under (b1) are not counted in feeAgorot. The cap is the lower of 5% of the price and 100 new shekels (10000 agorot). The 14-day refund deadline and damage claims in (c) are not modeled. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
+  "facts": {
+    "consumerTransaction": "Bool",
+    "excludedBySec39": "Bool",
+    "cancelledUnderListed": "Bool",
+    "dealerGrounds": "Bool",
+    "choseOperatorPolicy": "Bool",
+    "priceAgorot": "Nat",
+    "feeAgorot": "Nat"
+  },
+  "when": "consumerTransaction and not excludedBySec39 and cancelledUnderListed and not dealerGrounds and not choseOperatorPolicy and (feeAgorot * 20 > priceAgorot or feeAgorot > 10000)",
+  "requires": "feeAgorot > 0",
+  "examples": [
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "cancelledUnderListed": true,
+        "dealerGrounds": false,
+        "choseOperatorPolicy": false,
+        "priceAgorot": 100000,
+        "feeAgorot": 5001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "cancelledUnderListed": true,
+        "dealerGrounds": false,
+        "choseOperatorPolicy": false,
+        "priceAgorot": 100000,
+        "feeAgorot": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "cancelledUnderListed": true,
+        "dealerGrounds": false,
+        "choseOperatorPolicy": false,
+        "priceAgorot": 1000000,
+        "feeAgorot": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "cancelledUnderListed": true,
+        "dealerGrounds": false,
+        "choseOperatorPolicy": false,
+        "priceAgorot": 1000000,
+        "feeAgorot": 10001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "cancelledUnderListed": true,
+        "dealerGrounds": false,
+        "choseOperatorPolicy": false,
+        "priceAgorot": 100000,
+        "feeAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "cancelledUnderListed": true,
+        "dealerGrounds": true,
+        "choseOperatorPolicy": false,
+        "priceAgorot": 100000,
+        "feeAgorot": 5001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "cancelledUnderListed": true,
+        "dealerGrounds": false,
+        "choseOperatorPolicy": true,
+        "priceAgorot": 100000,
+        "feeAgorot": 5001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "cancelledUnderListed": false,
+        "dealerGrounds": false,
+        "choseOperatorPolicy": false,
+        "priceAgorot": 100000,
+        "feeAgorot": 5001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": true,
+        "cancelledUnderListed": true,
+        "dealerGrounds": false,
+        "choseOperatorPolicy": false,
+        "priceAgorot": 100000,
+        "feeAgorot": 5001
+      },
+      "supports": false
+    }
+  ]
+}
