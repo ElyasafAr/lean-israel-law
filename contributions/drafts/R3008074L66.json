@@ -2,19 +2,21 @@
   "source": "R3008074L66:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
   "quote": "התפטרה עובדת עקב שהייתה במקלט לנשים מוכות, אשר אושרה על ידי מחלקה לשירותים חברתיים או משרד העבודה והרווחה, רואים את ההתפטרות לענין חוק זה כפיטורים, ובלבד שסמוך לפני התפטרותה שהתה במקלט כאמור תקופה של שישים ימים לפחות",
   "effect": "The resignation is treated as dismissal for the Severance Pay Law.",
-  "limits": "Covers §7א. Approval of the stay and the definition of a shelter are supplied as facts. Other severance conditions are not modeled.",
+  "limits": "Covers §7א. The stay must be approved by a social-services department or the Ministry of Labour and Welfare (`stayApprovedByAuthority`), and the 60 days must be a stay shortly before the resignation (סמוך לפני התפטרותה): `stayImmediatelyBeforeResignation` is false when the 60-day stay ended long before the resignation, so a remote 60-day stay does not pass. The definition of a shelter is supplied as a fact. Other severance conditions are not modeled.",
   "facts": {
     "resignedDueToShelterStay": "Bool",
-    "stayApproved": "Bool",
+    "stayApprovedByAuthority": "Bool",
+    "stayImmediatelyBeforeResignation": "Bool",
     "daysInShelterBeforeResignation": "Nat"
   },
-  "when": "resignedDueToShelterStay and stayApproved and daysInShelterBeforeResignation >= 60",
+  "when": "resignedDueToShelterStay and stayApprovedByAuthority and stayImmediatelyBeforeResignation and daysInShelterBeforeResignation >= 60",
   "requires": "daysInShelterBeforeResignation >= 60",
   "examples": [
     {
       "input": {
         "resignedDueToShelterStay": true,
-        "stayApproved": true,
+        "stayApprovedByAuthority": true,
+        "stayImmediatelyBeforeResignation": true,
         "daysInShelterBeforeResignation": 60
       },
       "supports": true
@@ -22,7 +24,8 @@
     {
       "input": {
         "resignedDueToShelterStay": true,
-        "stayApproved": true,
+        "stayApprovedByAuthority": true,
+        "stayImmediatelyBeforeResignation": true,
         "daysInShelterBeforeResignation": 59
       },
       "supports": false
@@ -30,7 +33,17 @@
     {
       "input": {
         "resignedDueToShelterStay": true,
-        "stayApproved": false,
+        "stayApprovedByAuthority": false,
+        "stayImmediatelyBeforeResignation": true,
+        "daysInShelterBeforeResignation": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignedDueToShelterStay": true,
+        "stayApprovedByAuthority": true,
+        "stayImmediatelyBeforeResignation": false,
         "daysInShelterBeforeResignation": 60
       },
       "supports": false
@@ -38,7 +51,8 @@
     {
       "input": {
         "resignedDueToShelterStay": false,
-        "stayApproved": true,
+        "stayApprovedByAuthority": true,
+        "stayImmediatelyBeforeResignation": true,
         "daysInShelterBeforeResignation": 60
       },
       "supports": false
