@@ -1,0 +1,115 @@
+{
+  "source": "R3081331L153:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "המבטח חייב בתגמולי הביטוח גם אם קרה מקרה הביטוח תוך תקופת הביטוח יותר מפעם אחת",
+  "effect": "The insured event recurred in the insurance period and this payment keeps the insurer's total within the sum insured, so the insurer must pay it.",
+  "limits": "Amounts in agorot. eventInPeriod means this occurrence of the insured event happened in the insurance period. otherwiseLiable means the insurer is liable for this occurrence apart from §30 (cover, exclusions and other defenses are inputs). priorPaid is what the insurer already paid for earlier occurrences in the period; claim is this payment; sumInsured is the sum insured within the meaning of §56, already indexed. excludedBy72 means reinsurance, or marine or aviation insurance, where §72 removes the Law. §30 is not on the §39 no-contracting-out lists, so agreedOtherwise covers a contract that sets a different rule. Does not model reinstatement of the sum insured or premium adjustments.",
+  "facts": {
+    "eventInPeriod": "Bool",
+    "otherwiseLiable": "Bool",
+    "priorPaid": "Nat",
+    "claim": "Nat",
+    "sumInsured": "Nat",
+    "excludedBy72": "Bool",
+    "agreedOtherwise": "Bool"
+  },
+  "when": "eventInPeriod and otherwiseLiable and claim > 0 and priorPaid + claim <= sumInsured and not excludedBy72 and not agreedOtherwise",
+  "requires": "priorPaid + claim <= sumInsured",
+  "examples": [
+    {
+      "input": {
+        "eventInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 0,
+        "claim": 300000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400001,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": false,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "otherwiseLiable": false,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": true,
+        "agreedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 0,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false
+      },
+      "supports": false
+    }
+  ]
+}
