@@ -1,0 +1,106 @@
+{
+  "source": "R3099043L244:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "והצרכן יהיה רשאי להודיע על ביטול הסכמתו",
+  "effect": "The trader offered to extend a fixed-term transaction after the notice period, the consumer agreed, and the consumer gives notice within the first 30 days of the extension period, so under §13א(c)(2) the consumer may cancel the consent to the extension.",
+  "limits": "fixedTermTransaction means a fixed-term transaction as defined in §13א(a), which excludes real-estate transactions under the Land Law. isConsumer means the customer is a consumer under §1. offerAfterNoticePeriod means the trader's offer to extend was made after the notice period, that is, later than 30 days before the end date of the transaction or commitment; an offer made during the notice period gives no such right. consumerAgreed means the consumer told the trader that the consumer agrees to the extension; §13א(e) puts the burden of proving consent on the trader. extensionDay is the day of the extension period on which the consumer gives the notice, where 1 is its first day. A notice given before the extension period starts is not covered and is left open. serviceByExcludedFinancialBody means the service is provided by a banking corporation, an insurer or insurance agent, a regulated financial service provider or a payment company, to which §39 says the Law does not apply. The §13א(d) schedule-three and linked-deal automatic continuations, the price freeze in the same sentence and the consequences of cancelling consent are not modeled.",
+  "facts": {
+    "fixedTermTransaction": "Bool",
+    "isConsumer": "Bool",
+    "offerAfterNoticePeriod": "Bool",
+    "consumerAgreed": "Bool",
+    "serviceByExcludedFinancialBody": "Bool",
+    "extensionDay": "Nat"
+  },
+  "when": "fixedTermTransaction and isConsumer and offerAfterNoticePeriod and consumerAgreed and extensionDay >= 1 and extensionDay <= 30 and not serviceByExcludedFinancialBody",
+  "requires": "offerAfterNoticePeriod and extensionDay <= 30",
+  "examples": [
+    {
+      "input": {
+        "fixedTermTransaction": true,
+        "isConsumer": true,
+        "offerAfterNoticePeriod": true,
+        "consumerAgreed": true,
+        "extensionDay": 30,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedTermTransaction": true,
+        "isConsumer": true,
+        "offerAfterNoticePeriod": true,
+        "consumerAgreed": true,
+        "extensionDay": 31,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTermTransaction": true,
+        "isConsumer": true,
+        "offerAfterNoticePeriod": true,
+        "consumerAgreed": true,
+        "extensionDay": 1,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedTermTransaction": true,
+        "isConsumer": true,
+        "offerAfterNoticePeriod": true,
+        "consumerAgreed": true,
+        "extensionDay": 0,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTermTransaction": true,
+        "isConsumer": true,
+        "offerAfterNoticePeriod": false,
+        "consumerAgreed": true,
+        "extensionDay": 30,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTermTransaction": true,
+        "isConsumer": true,
+        "offerAfterNoticePeriod": true,
+        "consumerAgreed": false,
+        "extensionDay": 30,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTermTransaction": false,
+        "isConsumer": true,
+        "offerAfterNoticePeriod": true,
+        "consumerAgreed": true,
+        "extensionDay": 30,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTermTransaction": true,
+        "isConsumer": true,
+        "offerAfterNoticePeriod": true,
+        "consumerAgreed": true,
+        "extensionDay": 30,
+        "serviceByExcludedFinancialBody": true
+      },
+      "supports": false
+    }
+  ]
+}
