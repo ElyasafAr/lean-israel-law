@@ -1,0 +1,163 @@
+{
+  "source": "R3084928L284:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "ובלבד שחלפה שנה לפחות מתום תקופת לידה והורות קודמת",
+  "effect": "The worker is a foster parent, fostering has not stopped, the section 9ג(c) spouse rules do not exclude the worker, and either neither the worker nor the spouse who is a parent in the same foster family had an earlier birth-and-parenthood period or section 7(d) absence, or at least a year has passed since the later of them ended, so the provisions listed in section 9ג(b) apply to this foster parent under section 9ו(b).",
+  "limits": "fosterParent means the worker (female or male) is a parent in a foster family under the Foster Care for Children Law 2016 who receives into the home a child aged ten or under for fostering for more than six months (section 9ו(a)). fosteringStopped means the fostering ended on or before the tested day (section 9ג(b)). otherSpouseChosen means both spouses are foster parents who are employees and chose the other spouse (section 9ג(c)(1)); the balance proviso there is not modeled. selfEmployedSpouseAbsent means the spouse is self-employed and is absent from work in that period because of the fostering or to care for the child (section 9ג(c)(2)). hadPriorPeriod means the worker, or the spouse who is a parent in the same foster family, had an earlier birth-and-parenthood period or an absence under section 7(d). daysSincePriorEnd counts days from the end of the later of those to the tested day, the end day itself not counted (Interpretation Law section 10(a)). yearLengthDays is the number of days in the year that starts on the day after that end (365 or 366), supplied by the caller. The year is read as passed only once its last day is over, so daysSincePriorEnd must exceed yearLengthDays. The text does not say at which moment the year is measured (receipt of the child or the earlier notice under 9ו(b)(4)); the caller chooses the tested day. lastDayShiftedByRestDay means the ordinary last day of the year falls on a rest day or holiday, so under Interpretation Law section 10(c) the period may run on to the next day that is not one; whether section 10(c) applies to this kind of waiting period is unresolved, and in that case the rule does not conclude. Not modeled: the adaptations themselves (the period starts on the day the child is received; it is four weeks if the child is three or older, 9ו(b)(2)), pension contributions (9ו(b)(3)), and protection from the notice of intended fostering (9ו(b)(4)).",
+  "facts": {
+    "fosterParent": "Bool",
+    "fosteringStopped": "Bool",
+    "otherSpouseChosen": "Bool",
+    "selfEmployedSpouseAbsent": "Bool",
+    "hadPriorPeriod": "Bool",
+    "daysSincePriorEnd": "Nat",
+    "yearLengthDays": "Nat",
+    "lastDayShiftedByRestDay": "Bool"
+  },
+  "when": "fosterParent and not fosteringStopped and not otherSpouseChosen and not selfEmployedSpouseAbsent and (not hadPriorPeriod or (daysSincePriorEnd > yearLengthDays and not lastDayShiftedByRestDay))",
+  "requires": "fosterParent and not fosteringStopped",
+  "examples": [
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": false,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 366,
+        "yearLengthDays": 365,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": false,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 365,
+        "yearLengthDays": 365,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": false,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 366,
+        "yearLengthDays": 365,
+        "lastDayShiftedByRestDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": false,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 366,
+        "yearLengthDays": 366,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": false,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 367,
+        "yearLengthDays": 366,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": false,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 100,
+        "yearLengthDays": 365,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": false,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": false,
+        "daysSincePriorEnd": 0,
+        "yearLengthDays": 365,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": true,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 366,
+        "yearLengthDays": 365,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": false,
+        "otherSpouseChosen": true,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 366,
+        "yearLengthDays": 365,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterParent": true,
+        "fosteringStopped": false,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": true,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 366,
+        "yearLengthDays": 365,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fosterParent": false,
+        "fosteringStopped": false,
+        "otherSpouseChosen": false,
+        "selfEmployedSpouseAbsent": false,
+        "hadPriorPeriod": true,
+        "daysSincePriorEnd": 366,
+        "yearLengthDays": 365,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    }
+  ]
+}
