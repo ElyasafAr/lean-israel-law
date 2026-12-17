@@ -1,0 +1,77 @@
+{
+  "source": "R3099043L274:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "לא פירט העוסק את מרכיבי התשלום הקבוע ואת סכומם, לא יהיה רשאי לגבות תשלום קבוע",
+  "effect": "The dealer may not collect the fixed payment billed in this invoice or payment notice.",
+  "limits": "continuingTransaction means a continuing transaction under §13C(a), here expressly including gas supply between a gas consumer and a gas supplier. consumerTransaction means the parties are a dealer and a consumer under §1. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. fixedPaymentBilled means the invoice or payment notice sent to the consumer bills a fixed payment: a payment separate from, or ancillary to, the usage-based payment, whatever it is called. itemizedComponentsAndAmounts means that same invoice or notice lists the components of the fixed payment and their amounts. Whether a partial itemization suffices, and whether the bar covers only the period of that notice, are unresolved. Refunds of amounts already collected, the six-month and annual statements in (a)-(b2) and regulations under (c) are not modeled. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
+  "facts": {
+    "consumerTransaction": "Bool",
+    "excludedBySec39": "Bool",
+    "continuingTransaction": "Bool",
+    "fixedPaymentBilled": "Bool",
+    "itemizedComponentsAndAmounts": "Bool"
+  },
+  "when": "consumerTransaction and not excludedBySec39 and continuingTransaction and fixedPaymentBilled and not itemizedComponentsAndAmounts",
+  "requires": "not itemizedComponentsAndAmounts",
+  "examples": [
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "fixedPaymentBilled": true,
+        "itemizedComponentsAndAmounts": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "fixedPaymentBilled": true,
+        "itemizedComponentsAndAmounts": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "fixedPaymentBilled": false,
+        "itemizedComponentsAndAmounts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": false,
+        "fixedPaymentBilled": true,
+        "itemizedComponentsAndAmounts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": false,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "fixedPaymentBilled": true,
+        "itemizedComponentsAndAmounts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": true,
+        "continuingTransaction": true,
+        "fixedPaymentBilled": true,
+        "itemizedComponentsAndAmounts": false
+      },
+      "supports": false
+    }
+  ]
+}
