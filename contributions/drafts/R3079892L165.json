@@ -1,0 +1,183 @@
+{
+  "source": "R3079892L165:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": "משך ההמתנה לקבלת מענה אנושי מקצועי בסוגי השירותים המפורטים בסעיף קטן (א) לא יעלה על שש דקות מתחילת השיחה, והלקוח לא יופנה לשירות השארת הודעה, אלא אם כן בחר בכך.",
+  "effect": "Supports that the banking corporation breached §5א3(c) in this call: the customer, calling the bank's telephone service with automatic call routing about a covered type of service, either waited more than six minutes from the start of the call without a professional human answer, or was referred to a leave-a-message service without having chosen it.",
+  "limits": "True means only that this call does not meet §5א3(c). Sanctions are not modeled (financial sanction under §11א(a)(1א); §10(1) excludes §5א3 from the criminal offence). False means this passage alone does not show a breach. Binding: all facts concern one call by this customer to this banking corporation's telephone service. hasAutomaticRoutingPhoneService is true if the bank provides telephone service that includes an automatic call-routing system ((a)). callerIsCustomer applies the definition of a customer in §1 (a person receiving a service from a banking corporation). serviceTypeCovered is true if the call is about one of the types listed in (a): handling a fault, an account inquiry or ending the engagement. Other topics are outside the six-minute rule (example 6). secondsWaitedWithoutHumanAnswer counts seconds from the start of the call ('מתחילת השיחה') while the customer stayed on the line without a professional human answer. Time spent on an optional language or region choice ((a)) or on choosing a service type ((b)) is counted, because (c) runs from the start of the call. The limit 'לא יעלה על שש דקות' is 360 seconds; 360 is within the limit (example 2) and 361 is over (example 3). A call the customer ends before six minutes is not a breach of the wait limit. Message service: referredToMessageService and customerChoseMessageService model the second clause; a referral the customer chose is allowed (example 5). Whether the answer was 'professional' (מקצועי) is an external judgment folded into the wait count. Exceptions: (e) excludes a general system failure that prevents compliance and occurred at least across a region, including a particular locality, provided that the bank tells the caller in a recorded message the affected area and the estimated repair time. Both regionalSystemFailure and failureAnnouncementGiven must be true (examples 7 and 8). supervisorDeviationCoversCall is true if Supervisor directives under (d)(1), allowing deviation from the wait time for a share of calls or a time period, cover this call. Such a deviation is set as a share of all calls, so whether it covers a single call is an external judgment, and it is not modeled further. (f) keeps stricter wait rules in other law; they are not modeled. isBankingCorporation means a banking corporation as defined in §1 (a banking corporation under the Banking (Licensing) Law, including an auxiliary corporation, a holder of a systemic payment services provider licence and a corporation it controls), and not a type of auxiliary corporation that the Governor declared under §9 not to be a banking corporation for this law. exemptedUnderSection19b is true if an exemption under §19ב (by the Minister of Finance for types of banking corporations or customers) covers this case; its content is an external judgment. §17 makes the law apply despite any waiver or contrary agreement, so a contractual waiver by the customer is not a guard and does not change the result. §18 keeps other law; other routes are not modeled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "isBankingCorporation": "Bool",
+    "hasAutomaticRoutingPhoneService": "Bool",
+    "callerIsCustomer": "Bool",
+    "serviceTypeCovered": "Bool",
+    "secondsWaitedWithoutHumanAnswer": "Nat",
+    "referredToMessageService": "Bool",
+    "customerChoseMessageService": "Bool",
+    "regionalSystemFailure": "Bool",
+    "failureAnnouncementGiven": "Bool",
+    "supervisorDeviationCoversCall": "Bool",
+    "exemptedUnderSection19b": "Bool"
+  },
+  "when": "isBankingCorporation and hasAutomaticRoutingPhoneService and callerIsCustomer and serviceTypeCovered and (secondsWaitedWithoutHumanAnswer > 360 or (referredToMessageService and not customerChoseMessageService)) and not (regionalSystemFailure and failureAnnouncementGiven) and not supervisorDeviationCoversCall and not exemptedUnderSection19b",
+  "requires": "serviceTypeCovered and (secondsWaitedWithoutHumanAnswer > 360 or referredToMessageService)",
+  "examples": [
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": true,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": true,
+        "secondsWaitedWithoutHumanAnswer": 420,
+        "referredToMessageService": false,
+        "customerChoseMessageService": false,
+        "regionalSystemFailure": false,
+        "failureAnnouncementGiven": false,
+        "supervisorDeviationCoversCall": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": true,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": true,
+        "secondsWaitedWithoutHumanAnswer": 360,
+        "referredToMessageService": false,
+        "customerChoseMessageService": false,
+        "regionalSystemFailure": false,
+        "failureAnnouncementGiven": false,
+        "supervisorDeviationCoversCall": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": true,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": true,
+        "secondsWaitedWithoutHumanAnswer": 361,
+        "referredToMessageService": false,
+        "customerChoseMessageService": false,
+        "regionalSystemFailure": false,
+        "failureAnnouncementGiven": false,
+        "supervisorDeviationCoversCall": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": true,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": true,
+        "secondsWaitedWithoutHumanAnswer": 120,
+        "referredToMessageService": true,
+        "customerChoseMessageService": false,
+        "regionalSystemFailure": false,
+        "failureAnnouncementGiven": false,
+        "supervisorDeviationCoversCall": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": true,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": true,
+        "secondsWaitedWithoutHumanAnswer": 120,
+        "referredToMessageService": true,
+        "customerChoseMessageService": true,
+        "regionalSystemFailure": false,
+        "failureAnnouncementGiven": false,
+        "supervisorDeviationCoversCall": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": true,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": false,
+        "secondsWaitedWithoutHumanAnswer": 420,
+        "referredToMessageService": false,
+        "customerChoseMessageService": false,
+        "regionalSystemFailure": false,
+        "failureAnnouncementGiven": false,
+        "supervisorDeviationCoversCall": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": true,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": true,
+        "secondsWaitedWithoutHumanAnswer": 420,
+        "referredToMessageService": false,
+        "customerChoseMessageService": false,
+        "regionalSystemFailure": true,
+        "failureAnnouncementGiven": true,
+        "supervisorDeviationCoversCall": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": true,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": true,
+        "secondsWaitedWithoutHumanAnswer": 420,
+        "referredToMessageService": false,
+        "customerChoseMessageService": false,
+        "regionalSystemFailure": true,
+        "failureAnnouncementGiven": false,
+        "supervisorDeviationCoversCall": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": true,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": true,
+        "secondsWaitedWithoutHumanAnswer": 420,
+        "referredToMessageService": false,
+        "customerChoseMessageService": false,
+        "regionalSystemFailure": false,
+        "failureAnnouncementGiven": false,
+        "supervisorDeviationCoversCall": true,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "hasAutomaticRoutingPhoneService": false,
+        "callerIsCustomer": true,
+        "serviceTypeCovered": true,
+        "secondsWaitedWithoutHumanAnswer": 420,
+        "referredToMessageService": false,
+        "customerChoseMessageService": false,
+        "regionalSystemFailure": false,
+        "failureAnnouncementGiven": false,
+        "supervisorDeviationCoversCall": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    }
+  ]
+}
