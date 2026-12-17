@@ -2,7 +2,7 @@
   "source": "R3001693L69:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
   "quote": "רשאי כל צד לבטלו במתן הודעה מוקדמת על כך לצד השני במועד הקבוע לכך בהסכם",
   "effect": "A party gave the required advance notice to cancel a collective agreement of indefinite term, and the cancellation date respects the one-year minimum for an agreement made for an indefinite term, so the cancellation takes effect on that date.",
-  "limits": "indefiniteTerm means the collective agreement is for an indefinite term, either from the start or because §13 extended a fixed-term agreement. originallyIndefinite means it was made for an indefinite term from the start; then it stays in force at least one year, checked as monthsInForceAtCancel >= 12. agreementSetsNotice means the agreement fixes the notice time, and noticeDays >= agreedNoticeDays checks it. Otherwise noticeTwoMonths means notice was given at least two months before the cancellation day. Months are counted outside this rule. Does not model extension orders, the effect on individual contracts, or the notice form. lastDayShiftedByRestDay means the ordinary last day of the statutory two-month notice period or of the one-year minimum falls on a rest day or holiday, so under Interpretation Law §10(c) the period runs on to the next day that is not one. Only the ordinary unadjusted statutory periods are modeled; when the last day is shifted, whether the cancellation date is late enough is left unresolved (not supported). A notice time fixed in the agreement is a contractual period and is not adjusted here.",
+  "limits": "indefiniteTerm means the collective agreement is for an indefinite term, either from the start or because §13 extended a fixed-term agreement. originallyIndefinite means it was made for an indefinite term from the start; then it stays in force at least one year, checked as monthsInForceAtCancel >= 12. agreementSetsNotice means the agreement fixes the notice time, and noticeDays >= agreedNoticeDays checks it. An agreed notice time of zero days is not advance notice; whether it counts as a provision on notice or leaves the two-month default is left unresolved (not supported). Otherwise noticeTwoMonths means notice was given at least two months before the cancellation day. Months are counted outside this rule. Does not model extension orders, the effect on individual contracts, or the notice form. lastDayShiftedByRestDay means the ordinary last day of the statutory two-month notice period or of the one-year minimum falls on a rest day or holiday, so under Interpretation Law §10(c) the period runs on to the next day that is not one. Only the ordinary unadjusted statutory periods are modeled; when the last day is shifted, whether the cancellation date is late enough is left unresolved (not supported). A notice time fixed in the agreement is a contractual period and is not adjusted here.",
   "facts": {
     "indefiniteTerm": "Bool",
     "originallyIndefinite": "Bool",
@@ -13,7 +13,7 @@
     "noticeTwoMonths": "Bool",
     "lastDayShiftedByRestDay": "Bool"
   },
-  "when": "indefiniteTerm and ((agreementSetsNotice and noticeDays >= agreedNoticeDays) or (not agreementSetsNotice and noticeTwoMonths and not lastDayShiftedByRestDay)) and (not originallyIndefinite or (monthsInForceAtCancel >= 12 and not lastDayShiftedByRestDay))",
+  "when": "indefiniteTerm and ((agreementSetsNotice and agreedNoticeDays > 0 and noticeDays >= agreedNoticeDays) or (not agreementSetsNotice and noticeTwoMonths and not lastDayShiftedByRestDay)) and (not originallyIndefinite or (monthsInForceAtCancel >= 12 and not lastDayShiftedByRestDay))",
   "requires": "indefiniteTerm and (noticeDays >= agreedNoticeDays or noticeTwoMonths)",
   "examples": [
     {
@@ -130,6 +130,19 @@
         "agreedNoticeDays": 0,
         "noticeTwoMonths": true,
         "lastDayShiftedByRestDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indefiniteTerm": true,
+        "originallyIndefinite": true,
+        "monthsInForceAtCancel": 12,
+        "agreementSetsNotice": true,
+        "noticeDays": 0,
+        "agreedNoticeDays": 0,
+        "noticeTwoMonths": false,
+        "lastDayShiftedByRestDay": false
       },
       "supports": false
     }
