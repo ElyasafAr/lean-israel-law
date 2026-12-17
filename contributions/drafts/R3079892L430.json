@@ -1,0 +1,115 @@
+{
+  "source": "R3079892L430:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": "הוסכם עם לקוח כי תיגבה ממנו עמלה בסכום או בשיעור הנמוך מהסכום או השיעור שנקבעו בתעריפון שפרסם התאגיד הבנקאי, לא יגבה התאגיד בנקאי מהלקוח עמלה בסכום או בשיעור העולה על הסכום או השיעור שהוסכם כאמור.",
+  "effect": "Supports that the banking corporation is prohibited from collecting this fee from the customer, because it agreed with the customer on a fee lower than the one in its published tariff and the fee collected exceeds the agreed amount.",
+  "limits": "True means only that §9י2 prohibits collecting this fee in the amount collected. Remedies are not modeled (financial sanction under §11א(b)(3ב); §15 damages). False means this passage alone does not prohibit it. The section adds to §9י1 ('בלי לגרוע'), which separately bars fees above the published tariff; a fee above the tariff without a lower agreement is for §9י1 and is false here (example 5). Binding: all facts concern one fee for one service charged to this customer, the agreement with this customer on that fee and the bank's published tariff for that service at the time of collection. Amounts are in agorot. For a fee set as a rate (שיעור), the facts hold the amounts that the agreed rate, the tariff rate and the collected charge give for this charge; comparing rates directly is not modeled. feeAgreedWithCustomer is true if the bank agreed with this customer on a specific fee amount or rate for this service. agreementCoversThisCharge is true if that agreement applies to this charge (for example, its period has not ended and it covers this service and account); whether a time-limited benefit has ended is an external judgment (compare the notice duty in §5א1א). The rule applies only if the agreed fee is lower than the tariff fee ('הנמוך'); agreedFeeAgorot equal to tariffFeeAgorot is outside it (example 6). Collecting exactly the agreed fee is allowed (example 2); one agora more is prohibited (example 3). 'לקוח' here is the general definition in §1 (a person receiving a service from a banking corporation). The narrower customer definition in §9ט(ו) is limited to §9ט and §9י, and §9י4(ב) disapplies only §9ט and §9י for a new bank, so neither is a guard here. isBankingCorporation means a banking corporation as defined in §1 (a banking corporation under the Banking (Licensing) Law, including an auxiliary corporation, a holder of a systemic payment services provider licence and a corporation it controls), and not a type of auxiliary corporation that the Governor declared under §9 not to be a banking corporation for this law. exemptedUnderSection19b is true if an exemption under §19ב (by the Minister of Finance for types of banking corporations or customers) covers this case; its content is an external judgment. §17 makes the law apply despite any waiver or contrary agreement, so a contractual waiver by the customer is not a guard and does not change the result. §18 keeps other law; other routes are not modeled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "isBankingCorporation": "Bool",
+    "feeAgreedWithCustomer": "Bool",
+    "agreementCoversThisCharge": "Bool",
+    "agreedFeeAgorot": "Nat",
+    "tariffFeeAgorot": "Nat",
+    "chargedFeeAgorot": "Nat",
+    "exemptedUnderSection19b": "Bool"
+  },
+  "when": "isBankingCorporation and feeAgreedWithCustomer and agreementCoversThisCharge and agreedFeeAgorot < tariffFeeAgorot and chargedFeeAgorot > agreedFeeAgorot and not exemptedUnderSection19b",
+  "requires": "chargedFeeAgorot > agreedFeeAgorot",
+  "examples": [
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "feeAgreedWithCustomer": true,
+        "agreementCoversThisCharge": true,
+        "agreedFeeAgorot": 500,
+        "tariffFeeAgorot": 800,
+        "chargedFeeAgorot": 800,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "feeAgreedWithCustomer": true,
+        "agreementCoversThisCharge": true,
+        "agreedFeeAgorot": 500,
+        "tariffFeeAgorot": 800,
+        "chargedFeeAgorot": 500,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "feeAgreedWithCustomer": true,
+        "agreementCoversThisCharge": true,
+        "agreedFeeAgorot": 500,
+        "tariffFeeAgorot": 800,
+        "chargedFeeAgorot": 501,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "feeAgreedWithCustomer": true,
+        "agreementCoversThisCharge": false,
+        "agreedFeeAgorot": 500,
+        "tariffFeeAgorot": 800,
+        "chargedFeeAgorot": 800,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "feeAgreedWithCustomer": false,
+        "agreementCoversThisCharge": true,
+        "agreedFeeAgorot": 0,
+        "tariffFeeAgorot": 800,
+        "chargedFeeAgorot": 900,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "feeAgreedWithCustomer": true,
+        "agreementCoversThisCharge": true,
+        "agreedFeeAgorot": 800,
+        "tariffFeeAgorot": 800,
+        "chargedFeeAgorot": 900,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "feeAgreedWithCustomer": true,
+        "agreementCoversThisCharge": true,
+        "agreedFeeAgorot": 500,
+        "tariffFeeAgorot": 800,
+        "chargedFeeAgorot": 800,
+        "exemptedUnderSection19b": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": false,
+        "feeAgreedWithCustomer": true,
+        "agreementCoversThisCharge": true,
+        "agreedFeeAgorot": 500,
+        "tariffFeeAgorot": 800,
+        "chargedFeeAgorot": 800,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    }
+  ]
+}
