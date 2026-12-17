@@ -2,19 +2,21 @@
   "source": "R2934136L301:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "נעשה שימוש לרעה באמצעי תשלום והוראת התשלום ניתנה באמצעות המוטב, נותן שירותי התשלום למשלם ונותן שירותי התשלום למוטב לא יהיו רשאים לחייב את המוטב בשל כל סכום שהושב למשלם לפי [[סעיף 27]] או בשל הוצאות אחרות שנגרמו להם בשל כך, בהתקיים אחד מאלה:",
   "effect": "The payment service providers may not charge the payee for the sum returned to the payer or related expenses.",
-  "limits": "Covers §32(א)(1)-(3). Other circumstances set by regulation under paragraph (4) are not modeled.",
+  "limits": "Covers §32(א)(1)-(3) with the carve-out in §32(ג): the section does not apply if the misuse was committed by the payee itself (`misuseCommittedByPayee`). `misuseViaPayee` describes the route, that the payment instruction was given through the payee, and the actor is a separate fact: with identical inputs, a third-party actor supports the prohibition and the payee as actor does not. Other circumstances set by regulation under paragraph (4) are not modeled.",
   "facts": {
     "misuseViaPayee": "Bool",
+    "misuseCommittedByPayee": "Bool",
     "enhancedAuthenticationUsed": "Bool",
     "enhancedAuthenticationNotPossibleForType": "Bool",
     "providersDidNotLetPayeeRequireIt": "Bool"
   },
-  "when": "misuseViaPayee and (enhancedAuthenticationUsed or enhancedAuthenticationNotPossibleForType or providersDidNotLetPayeeRequireIt)",
+  "when": "misuseViaPayee and not misuseCommittedByPayee and (enhancedAuthenticationUsed or enhancedAuthenticationNotPossibleForType or providersDidNotLetPayeeRequireIt)",
   "requires": "misuseViaPayee",
   "examples": [
     {
       "input": {
         "misuseViaPayee": true,
+        "misuseCommittedByPayee": false,
         "enhancedAuthenticationUsed": true,
         "enhancedAuthenticationNotPossibleForType": false,
         "providersDidNotLetPayeeRequireIt": false
@@ -24,6 +26,17 @@
     {
       "input": {
         "misuseViaPayee": true,
+        "misuseCommittedByPayee": true,
+        "enhancedAuthenticationUsed": true,
+        "enhancedAuthenticationNotPossibleForType": false,
+        "providersDidNotLetPayeeRequireIt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "misuseViaPayee": true,
+        "misuseCommittedByPayee": false,
         "enhancedAuthenticationUsed": false,
         "enhancedAuthenticationNotPossibleForType": false,
         "providersDidNotLetPayeeRequireIt": false
@@ -33,6 +46,7 @@
     {
       "input": {
         "misuseViaPayee": true,
+        "misuseCommittedByPayee": false,
         "enhancedAuthenticationUsed": false,
         "enhancedAuthenticationNotPossibleForType": true,
         "providersDidNotLetPayeeRequireIt": false
@@ -42,6 +56,7 @@
     {
       "input": {
         "misuseViaPayee": true,
+        "misuseCommittedByPayee": false,
         "enhancedAuthenticationUsed": false,
         "enhancedAuthenticationNotPossibleForType": false,
         "providersDidNotLetPayeeRequireIt": true
@@ -51,6 +66,7 @@
     {
       "input": {
         "misuseViaPayee": false,
+        "misuseCommittedByPayee": false,
         "enhancedAuthenticationUsed": true,
         "enhancedAuthenticationNotPossibleForType": false,
         "providersDidNotLetPayeeRequireIt": false
