@@ -1,75 +1,125 @@
 {
   "source": "R3081331L310:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "בביטוח מפני אי־פרעון של חוב עוברת זכותו של המבוטח כלפי חייבו למבטח מששילם למבוטח תגמולי ביטוח וכשיעור התגמולים ששילם, ויחולו הוראות [[סעיף 62(ב) ו־(ג)]] בשינויים המחוייבים.",
-  "effect": "For insurance against nonpayment of debt, payment of benefits transfers to the insurer the insured's claim against the debtor, limited to the amount of benefits paid and the amount of the existing claim.",
-  "limits": "The modeled transferred portion must be positive and fit within both amounts. This rule is limited to debt nonpayment insurance; §62(b) and (c) also apply with necessary changes. It does not establish that an underlying claim exists. Amounts are in the same whole monetary units. The portion is a proposed part of the claim, not a separate payment.",
+  "effect": "Under §63, when the insurer pays the insured for nonpayment of this debt, the insured's claim against the debtor passes to the insurer up to the amount paid and the amount of the existing claim.",
+  "limits": "The policy must cover nonpayment of this debt. The recipient, debt and amount refer to the same payment under that policy. A payment to someone else or for another debt does not qualify. The proposed portion must be positive and within both amounts, measured in the same whole monetary units. The underlying claim is assessed externally. §62(ב) and (ג) apply with necessary changes. Under §72(א), excludedInsuranceClass covers reinsurance, marine insurance and aviation insurance. The last example uses a marine policy. Other conditions for applying §63 are assessed externally.",
   "facts": {
     "debtNonpaymentInsurance": "Bool",
-    "benefitsPaid": "Bool",
+    "paidToInsured": "Bool",
+    "paymentForThisDebt": "Bool",
     "existingClaimAmount": "Nat",
     "transferredPortion": "Nat",
-    "benefitsPaidAmount": "Nat"
+    "benefitsPaidAmount": "Nat",
+    "excludedInsuranceClass": "Bool"
   },
-  "when": "debtNonpaymentInsurance and benefitsPaid and transferredPortion > 0 and transferredPortion <= existingClaimAmount and transferredPortion <= benefitsPaidAmount",
-  "requires": "transferredPortion > 0 and transferredPortion <= existingClaimAmount",
+  "when": "debtNonpaymentInsurance and paidToInsured and paymentForThisDebt and transferredPortion > 0 and transferredPortion <= existingClaimAmount and transferredPortion <= benefitsPaidAmount and not excludedInsuranceClass",
+  "requires": "transferredPortion > 0 and transferredPortion <= existingClaimAmount and transferredPortion <= benefitsPaidAmount",
   "examples": [
     {
       "input": {
         "debtNonpaymentInsurance": true,
-        "benefitsPaid": true,
+        "paidToInsured": true,
+        "paymentForThisDebt": true,
         "existingClaimAmount": 100,
         "transferredPortion": 60,
-        "benefitsPaidAmount": 60
+        "benefitsPaidAmount": 60,
+        "excludedInsuranceClass": false
       },
       "supports": true
     },
     {
       "input": {
         "debtNonpaymentInsurance": true,
-        "benefitsPaid": true,
+        "paidToInsured": true,
+        "paymentForThisDebt": true,
         "existingClaimAmount": 100,
         "transferredPortion": 61,
-        "benefitsPaidAmount": 60
+        "benefitsPaidAmount": 60,
+        "excludedInsuranceClass": false
       },
       "supports": false
     },
     {
       "input": {
         "debtNonpaymentInsurance": true,
-        "benefitsPaid": true,
+        "paidToInsured": true,
+        "paymentForThisDebt": true,
         "existingClaimAmount": 50,
         "transferredPortion": 51,
-        "benefitsPaidAmount": 80
+        "benefitsPaidAmount": 80,
+        "excludedInsuranceClass": false
       },
       "supports": false
     },
     {
       "input": {
         "debtNonpaymentInsurance": true,
-        "benefitsPaid": false,
+        "paidToInsured": false,
+        "paymentForThisDebt": false,
         "existingClaimAmount": 100,
         "transferredPortion": 50,
-        "benefitsPaidAmount": 0
+        "benefitsPaidAmount": 0,
+        "excludedInsuranceClass": false
       },
       "supports": false
     },
     {
       "input": {
         "debtNonpaymentInsurance": false,
-        "benefitsPaid": true,
+        "paidToInsured": true,
+        "paymentForThisDebt": true,
         "existingClaimAmount": 100,
         "transferredPortion": 50,
-        "benefitsPaidAmount": 50
+        "benefitsPaidAmount": 50,
+        "excludedInsuranceClass": false
       },
       "supports": false
     },
     {
       "input": {
         "debtNonpaymentInsurance": true,
-        "benefitsPaid": true,
+        "paidToInsured": true,
+        "paymentForThisDebt": true,
         "existingClaimAmount": 100,
         "transferredPortion": 0,
-        "benefitsPaidAmount": 60
+        "benefitsPaidAmount": 60,
+        "excludedInsuranceClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtNonpaymentInsurance": true,
+        "paidToInsured": false,
+        "paymentForThisDebt": true,
+        "existingClaimAmount": 100,
+        "transferredPortion": 60,
+        "benefitsPaidAmount": 60,
+        "excludedInsuranceClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtNonpaymentInsurance": true,
+        "paidToInsured": true,
+        "paymentForThisDebt": false,
+        "existingClaimAmount": 100,
+        "transferredPortion": 60,
+        "benefitsPaidAmount": 60,
+        "excludedInsuranceClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtNonpaymentInsurance": true,
+        "paidToInsured": true,
+        "paymentForThisDebt": true,
+        "existingClaimAmount": 100,
+        "transferredPortion": 60,
+        "benefitsPaidAmount": 60,
+        "excludedInsuranceClass": true
       },
       "supports": false
     }
