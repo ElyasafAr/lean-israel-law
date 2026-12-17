@@ -2,20 +2,20 @@
   "source": "R2970213L87:21628acf9f7bd8b56678476d319d4c5d19a67cc254d45bf542cadcd246795eb2",
   "quote": "על אף האמור בסעיף קטן (א), צדדים לחוזה מכר רשאים להסכים ביניהם כי עד מחצית מכל תשלום תוצמד למדד תשומות הבנייה, ובלבד ש־20% מהמחיר החוזי המשולמים במועד כריתת החוזה או לפני כל תשלום אחר לא יוצמדו.",
   "effect": "The parties may agree to link that part of the payment to the construction input index.",
-  "limits": "Covers §5ג(ב), for contracts from 7 July 2022. The time limit in §5ג(ג) is not modeled.",
+  "limits": "Covers §5ג(ב), for contracts from 7 July 2022. `unlinkedPercentPaidFirst` is the percentage of the contract price that is paid at signing or before any other payment and is not indexed; the quote ties the 20% to that first portion. Two schedules with identical percentages differ: an unlinked 20% as the first instalment gives 20 and passes, while an indexed first instalment followed by an unlinked 30% later gives 0 and fails. The time limit in §5ג(ג) is not modeled.",
   "facts": {
     "contractFrom7July2022": "Bool",
     "linkedPercentOfPayment": "Nat",
-    "unlinkedPercentOfPrice": "Nat"
+    "unlinkedPercentPaidFirst": "Nat"
   },
-  "when": "contractFrom7July2022 and linkedPercentOfPayment <= 50 and unlinkedPercentOfPrice >= 20",
-  "requires": "unlinkedPercentOfPrice >= 20",
+  "when": "contractFrom7July2022 and linkedPercentOfPayment <= 50 and unlinkedPercentPaidFirst >= 20",
+  "requires": "unlinkedPercentPaidFirst >= 20",
   "examples": [
     {
       "input": {
         "contractFrom7July2022": true,
         "linkedPercentOfPayment": 50,
-        "unlinkedPercentOfPrice": 20
+        "unlinkedPercentPaidFirst": 20
       },
       "supports": true
     },
@@ -23,7 +23,7 @@
       "input": {
         "contractFrom7July2022": true,
         "linkedPercentOfPayment": 51,
-        "unlinkedPercentOfPrice": 20
+        "unlinkedPercentPaidFirst": 20
       },
       "supports": false
     },
@@ -31,7 +31,15 @@
       "input": {
         "contractFrom7July2022": true,
         "linkedPercentOfPayment": 50,
-        "unlinkedPercentOfPrice": 19
+        "unlinkedPercentPaidFirst": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractFrom7July2022": true,
+        "linkedPercentOfPayment": 50,
+        "unlinkedPercentPaidFirst": 0
       },
       "supports": false
     },
@@ -39,7 +47,7 @@
       "input": {
         "contractFrom7July2022": false,
         "linkedPercentOfPayment": 50,
-        "unlinkedPercentOfPrice": 20
+        "unlinkedPercentPaidFirst": 20
       },
       "supports": false
     }
