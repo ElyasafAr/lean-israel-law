@@ -2,32 +2,44 @@
   "source": "R2935261L34:d23830bd53925d55f72e9c8158d9cab88def50e02193206f28fa84af91730663",
   "quote": "גרם הנושה לפקיעת ערובה שניתנה להבטחת החיוב הנערב ונגרם על ידי כך לערב נזק, מופטר הערב כדי סכום הנזק.",
   "effect": "The guarantor is discharged up to the amount of the damage.",
-  "limits": "Covers §6(ב). Discharge under §6(א) and the amount computation are not modeled.",
+  "limits": "Covers §6(ב). The security must be one given to secure this guaranteed obligation (`securityGivenForGuaranteedObligation`), and the damage must be caused by its lapse (`guarantorDamageFromLapse`): a case where the creditor let the security lapse but the guarantor's only loss had another cause has no damage from the lapse, so it is unsupported. Discharge under §6(א) and the amount computation are not modeled.",
   "facts": {
+    "securityGivenForGuaranteedObligation": "Bool",
     "creditorCausedSecurityToLapse": "Bool",
-    "guarantorDamage": "Nat"
+    "guarantorDamageFromLapse": "Nat"
   },
-  "when": "creditorCausedSecurityToLapse and guarantorDamage > 0",
+  "when": "securityGivenForGuaranteedObligation and creditorCausedSecurityToLapse and guarantorDamageFromLapse > 0",
   "requires": "creditorCausedSecurityToLapse",
   "examples": [
     {
       "input": {
+        "securityGivenForGuaranteedObligation": true,
         "creditorCausedSecurityToLapse": true,
-        "guarantorDamage": 100
+        "guarantorDamageFromLapse": 100
       },
       "supports": true
     },
     {
       "input": {
+        "securityGivenForGuaranteedObligation": true,
         "creditorCausedSecurityToLapse": true,
-        "guarantorDamage": 0
+        "guarantorDamageFromLapse": 0
       },
       "supports": false
     },
     {
       "input": {
+        "securityGivenForGuaranteedObligation": false,
+        "creditorCausedSecurityToLapse": true,
+        "guarantorDamageFromLapse": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityGivenForGuaranteedObligation": true,
         "creditorCausedSecurityToLapse": false,
-        "guarantorDamage": 100
+        "guarantorDamageFromLapse": 100
       },
       "supports": false
     }
