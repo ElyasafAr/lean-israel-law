@@ -2,20 +2,22 @@
   "source": "R3085776L184:b70514e0e532f39b979304dd29bfc2d337e3a78c0026c0873458d766fb9cb6bc",
   "quote": ": (ג) לא ביקש המפר לטעון את טענותיו לפי הוראות [[סעיף 4ד]], בתוך 30 ימים מיום שנמסרה לו ההודעה על כוונת חיוב, יראו הודעה זו, בתום 30 הימים האמורים, כהודעת חיוב שנמסרה למפר במועד האמור.",
   "effect": "The notice of intended charge is deemed a delivered charge notice.",
-  "limits": "Covers §4e(c). The sanction amount and the decision process are not modeled.",
+  "limits": "Covers §4e(c). The notice is deemed a charge notice at the end of the 30 days (בתום 30 הימים האמורים), so the rule applies from day 31 and only once the window has actually closed without a request (`argueWindowClosed`, after any adjusted last day). On day 30, or day 31 with an adjusted deadline still open, `violatorAskedToArgue` false can still mean no request yet, and the rule does not apply. The sanction amount and the decision process are not modeled.",
   "facts": {
     "intentNoticeDelivered": "Bool",
     "violatorAskedToArgue": "Bool",
-    "daysSinceIntentNoticeDelivered": "Nat"
+    "daysSinceIntentNoticeDelivered": "Nat",
+    "argueWindowClosed": "Bool"
   },
-  "when": "intentNoticeDelivered and not violatorAskedToArgue and daysSinceIntentNoticeDelivered >= 30",
+  "when": "intentNoticeDelivered and not violatorAskedToArgue and daysSinceIntentNoticeDelivered > 30 and argueWindowClosed",
   "requires": "intentNoticeDelivered and not violatorAskedToArgue",
   "examples": [
     {
       "input": {
         "intentNoticeDelivered": true,
         "violatorAskedToArgue": false,
-        "daysSinceIntentNoticeDelivered": 30
+        "daysSinceIntentNoticeDelivered": 31,
+        "argueWindowClosed": true
       },
       "supports": true
     },
@@ -23,7 +25,26 @@
       "input": {
         "intentNoticeDelivered": true,
         "violatorAskedToArgue": false,
-        "daysSinceIntentNoticeDelivered": 29
+        "daysSinceIntentNoticeDelivered": 30,
+        "argueWindowClosed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intentNoticeDelivered": true,
+        "violatorAskedToArgue": false,
+        "daysSinceIntentNoticeDelivered": 30,
+        "argueWindowClosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intentNoticeDelivered": true,
+        "violatorAskedToArgue": false,
+        "daysSinceIntentNoticeDelivered": 31,
+        "argueWindowClosed": false
       },
       "supports": false
     },
@@ -31,7 +52,8 @@
       "input": {
         "intentNoticeDelivered": true,
         "violatorAskedToArgue": true,
-        "daysSinceIntentNoticeDelivered": 30
+        "daysSinceIntentNoticeDelivered": 31,
+        "argueWindowClosed": true
       },
       "supports": false
     },
@@ -39,7 +61,8 @@
       "input": {
         "intentNoticeDelivered": false,
         "violatorAskedToArgue": false,
-        "daysSinceIntentNoticeDelivered": 30
+        "daysSinceIntentNoticeDelivered": 31,
+        "argueWindowClosed": true
       },
       "supports": false
     }
