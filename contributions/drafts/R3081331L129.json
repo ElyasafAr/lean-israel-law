@@ -2,15 +2,18 @@
   "source": "R3081331L129:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "הופרה חובה לפי [[סעיף 22]] או לפי [[סעיף 23(ב)]], או שנעשה דבר כאמור [[בסעיף 24(ב)]], או שהמבוטח או המוטב מסרו למבטח עובדות כוזבות, או שהעלימו ממנו עובדות בנוגע למקרה הביטוח או בנוגע לחבות המבטח, והדבר נעשה בכוונת מרמה - פטור המבטח מחבותו.",
   "effect": "The insurer is exempt from liability.",
-  "limits": "Covers §25. Whether fraudulent intent exists is supplied as a fact.",
+  "limits": "Covers §25. Whether fraudulent intent exists is supplied as a fact. For the false-statement and concealment branches the actor must be the insured or beneficiary (`actorIsInsuredOrBeneficiary`), the recipient the insurer (`directedToInsurer`) and the subject the insured event or the insurer's liability (`concernsEventOrLiability`); an unrelated statement by a stranger does not qualify. The §22, §23(ב) and §24(ב) branches are supplied as facts.",
   "facts": {
     "breachedSection22Or23B": "Bool",
     "actUnderSection24B": "Bool",
     "gaveFalseFacts": "Bool",
     "concealedFacts": "Bool",
+    "actorIsInsuredOrBeneficiary": "Bool",
+    "directedToInsurer": "Bool",
+    "concernsEventOrLiability": "Bool",
     "fraudulentIntent": "Bool"
   },
-  "when": "(breachedSection22Or23B or actUnderSection24B or gaveFalseFacts or concealedFacts) and fraudulentIntent",
+  "when": "(breachedSection22Or23B or actUnderSection24B or ((gaveFalseFacts or concealedFacts) and actorIsInsuredOrBeneficiary and directedToInsurer and concernsEventOrLiability)) and fraudulentIntent",
   "requires": "fraudulentIntent",
   "examples": [
     {
@@ -19,6 +22,9 @@
         "actUnderSection24B": false,
         "gaveFalseFacts": true,
         "concealedFacts": false,
+        "actorIsInsuredOrBeneficiary": true,
+        "directedToInsurer": true,
+        "concernsEventOrLiability": true,
         "fraudulentIntent": true
       },
       "supports": true
@@ -29,6 +35,9 @@
         "actUnderSection24B": false,
         "gaveFalseFacts": true,
         "concealedFacts": false,
+        "actorIsInsuredOrBeneficiary": true,
+        "directedToInsurer": true,
+        "concernsEventOrLiability": true,
         "fraudulentIntent": false
       },
       "supports": false
@@ -39,6 +48,9 @@
         "actUnderSection24B": false,
         "gaveFalseFacts": false,
         "concealedFacts": false,
+        "actorIsInsuredOrBeneficiary": true,
+        "directedToInsurer": true,
+        "concernsEventOrLiability": true,
         "fraudulentIntent": true
       },
       "supports": false
@@ -49,9 +61,64 @@
         "actUnderSection24B": false,
         "gaveFalseFacts": false,
         "concealedFacts": true,
+        "actorIsInsuredOrBeneficiary": true,
+        "directedToInsurer": true,
+        "concernsEventOrLiability": true,
         "fraudulentIntent": true
       },
       "supports": true
+    },
+    {
+      "input": {
+        "breachedSection22Or23B": false,
+        "actUnderSection24B": false,
+        "gaveFalseFacts": true,
+        "concealedFacts": false,
+        "actorIsInsuredOrBeneficiary": false,
+        "directedToInsurer": true,
+        "concernsEventOrLiability": true,
+        "fraudulentIntent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breachedSection22Or23B": false,
+        "actUnderSection24B": false,
+        "gaveFalseFacts": true,
+        "concealedFacts": false,
+        "actorIsInsuredOrBeneficiary": true,
+        "directedToInsurer": false,
+        "concernsEventOrLiability": true,
+        "fraudulentIntent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breachedSection22Or23B": false,
+        "actUnderSection24B": false,
+        "gaveFalseFacts": true,
+        "concealedFacts": false,
+        "actorIsInsuredOrBeneficiary": true,
+        "directedToInsurer": true,
+        "concernsEventOrLiability": false,
+        "fraudulentIntent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breachedSection22Or23B": false,
+        "actUnderSection24B": false,
+        "gaveFalseFacts": false,
+        "concealedFacts": true,
+        "actorIsInsuredOrBeneficiary": false,
+        "directedToInsurer": true,
+        "concernsEventOrLiability": true,
+        "fraudulentIntent": true
+      },
+      "supports": false
     },
     {
       "input": {
@@ -59,6 +126,9 @@
         "actUnderSection24B": false,
         "gaveFalseFacts": false,
         "concealedFacts": false,
+        "actorIsInsuredOrBeneficiary": true,
+        "directedToInsurer": true,
+        "concernsEventOrLiability": true,
         "fraudulentIntent": true
       },
       "supports": true
@@ -69,6 +139,9 @@
         "actUnderSection24B": true,
         "gaveFalseFacts": false,
         "concealedFacts": false,
+        "actorIsInsuredOrBeneficiary": true,
+        "directedToInsurer": true,
+        "concernsEventOrLiability": true,
         "fraudulentIntent": true
       },
       "supports": true
