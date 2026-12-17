@@ -1,15 +1,17 @@
 {
   "source": "R3099043L825:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "מפקח לא יעשה שימוש בסמכויות הנתונות לו לפי חוק זה, אלא בעת מילוי תפקידו, לאחר שהזדהה, ובהתקיים שניים אלה:\n: (1) הוא עונד באופן גלוי תג המזהה אותו ואת תפקידו;\n: (2) יש בידו תעודת מפקח, שאותה יציג על פי דרישה.",
-  "effect": "The inspector may use their powers.",
-  "limits": "Covers §20b. Presenting the certificate on demand is modeled through holding it.",
+  "effect": "The inspector satisfies the identification requirements of §20ב for using their powers.",
+  "limits": "Covers §20b. The request and the response are separate: `certificateRequested` is whether the inspector was asked to present the certificate and `presentedCertificateOnRequest` whether they did. Holding the certificate with no request satisfies the requirement; holding it but refusing to present it on a request does not. The conclusion is only that the §20ב identification requirements are met, not that the inspector may use every power.",
   "facts": {
     "whilePerformingDuty": "Bool",
     "identifiedThemself": "Bool",
     "wearsVisibleTag": "Bool",
-    "holdsInspectorCertificate": "Bool"
+    "holdsInspectorCertificate": "Bool",
+    "certificateRequested": "Bool",
+    "presentedCertificateOnRequest": "Bool"
   },
-  "when": "whilePerformingDuty and identifiedThemself and wearsVisibleTag and holdsInspectorCertificate",
+  "when": "whilePerformingDuty and identifiedThemself and wearsVisibleTag and holdsInspectorCertificate and (not certificateRequested or presentedCertificateOnRequest)",
   "requires": "whilePerformingDuty",
   "examples": [
     {
@@ -17,16 +19,42 @@
         "whilePerformingDuty": true,
         "identifiedThemself": true,
         "wearsVisibleTag": true,
-        "holdsInspectorCertificate": true
+        "holdsInspectorCertificate": true,
+        "certificateRequested": false,
+        "presentedCertificateOnRequest": false
       },
       "supports": true
     },
     {
       "input": {
         "whilePerformingDuty": true,
+        "identifiedThemself": true,
+        "wearsVisibleTag": true,
+        "holdsInspectorCertificate": true,
+        "certificateRequested": true,
+        "presentedCertificateOnRequest": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "whilePerformingDuty": true,
+        "identifiedThemself": true,
+        "wearsVisibleTag": true,
+        "holdsInspectorCertificate": true,
+        "certificateRequested": true,
+        "presentedCertificateOnRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "whilePerformingDuty": true,
         "identifiedThemself": false,
         "wearsVisibleTag": true,
-        "holdsInspectorCertificate": true
+        "holdsInspectorCertificate": true,
+        "certificateRequested": false,
+        "presentedCertificateOnRequest": false
       },
       "supports": false
     },
@@ -35,7 +63,9 @@
         "whilePerformingDuty": true,
         "identifiedThemself": true,
         "wearsVisibleTag": false,
-        "holdsInspectorCertificate": true
+        "holdsInspectorCertificate": true,
+        "certificateRequested": false,
+        "presentedCertificateOnRequest": false
       },
       "supports": false
     },
@@ -44,7 +74,9 @@
         "whilePerformingDuty": true,
         "identifiedThemself": true,
         "wearsVisibleTag": true,
-        "holdsInspectorCertificate": false
+        "holdsInspectorCertificate": false,
+        "certificateRequested": false,
+        "presentedCertificateOnRequest": false
       },
       "supports": false
     },
@@ -53,7 +85,9 @@
         "whilePerformingDuty": false,
         "identifiedThemself": true,
         "wearsVisibleTag": true,
-        "holdsInspectorCertificate": true
+        "holdsInspectorCertificate": true,
+        "certificateRequested": false,
+        "presentedCertificateOnRequest": false
       },
       "supports": false
     }
