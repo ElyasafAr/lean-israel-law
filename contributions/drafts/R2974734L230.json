@@ -2,18 +2,22 @@
   "source": "R2974734L230:ec7a2997f0fa50b36eadfb99ce23b8f7afbe94938aeb94641abe28d9a192998b",
   "quote": ": (ב) חייב שנתן לנושה לקיום החיוב יותר מכפי חלקו בנטל החיוב, זכאי לחזור על החייב השני ולהיפרע ממנו לפי חלקיהם.",
   "effect": "The debtor may recover from the other debtor.",
-  "limits": "Covers §56(b). The share of each debtor is an input. The defences in (d) are not modeled.",
+  "limits": "Covers §56(b) with two exclusions. Under §56(ד) there is no recourse against the other debtor if that debtor's obligation was cancelled for a defect in capacity or representation (`otherObligationCancelledForDefect`). Under §57 recourse is limited, to the extent a defence was known to the paying debtor and not raised (`knownDefenceNotRaised`). A payment above the debtor's share with either exclusion is the negative case. The share of each debtor is an input.",
   "facts": {
     "jointDebtors": "Bool",
+    "otherObligationCancelledForDefect": "Bool",
+    "knownDefenceNotRaised": "Bool",
     "paidToCreditor": "Nat",
     "ownShare": "Nat"
   },
-  "when": "jointDebtors and paidToCreditor > ownShare",
+  "when": "jointDebtors and not otherObligationCancelledForDefect and not knownDefenceNotRaised and paidToCreditor > ownShare",
   "requires": "jointDebtors",
   "examples": [
     {
       "input": {
         "jointDebtors": true,
+        "otherObligationCancelledForDefect": false,
+        "knownDefenceNotRaised": false,
         "paidToCreditor": 60,
         "ownShare": 50
       },
@@ -22,6 +26,8 @@
     {
       "input": {
         "jointDebtors": true,
+        "otherObligationCancelledForDefect": false,
+        "knownDefenceNotRaised": false,
         "paidToCreditor": 50,
         "ownShare": 50
       },
@@ -30,6 +36,8 @@
     {
       "input": {
         "jointDebtors": true,
+        "otherObligationCancelledForDefect": false,
+        "knownDefenceNotRaised": false,
         "paidToCreditor": 20,
         "ownShare": 50
       },
@@ -37,7 +45,29 @@
     },
     {
       "input": {
+        "jointDebtors": true,
+        "otherObligationCancelledForDefect": true,
+        "knownDefenceNotRaised": false,
+        "paidToCreditor": 60,
+        "ownShare": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jointDebtors": true,
+        "otherObligationCancelledForDefect": false,
+        "knownDefenceNotRaised": true,
+        "paidToCreditor": 60,
+        "ownShare": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
         "jointDebtors": false,
+        "otherObligationCancelledForDefect": false,
+        "knownDefenceNotRaised": false,
         "paidToCreditor": 60,
         "ownShare": 50
       },
