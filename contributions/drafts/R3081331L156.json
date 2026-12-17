@@ -1,0 +1,296 @@
+{
+  "source": "R3081331L156:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "ולעניין ביטוח חיים, ביטוח מפני מחלות ואשפוז וביטוח סיעודי - חמש שנים לאחר שקרה מקרה הביטוח",
+  "effect": "The action for insurance benefits was filed after the §31 limitation period (three years, or five for life, illness and hospitalization or nursing-care insurance in contracts made or renewed from 25.11.2020), so the claim is time-barred under §31 if the insurer pleads limitation.",
+  "limits": "from2020 means the contract was made or renewed on or after 25.11.2020, so the second version of §31 applies; earlier contracts have three years for every class. longPeriodClass means life insurance (death of the insured or another), illness and hospitalization insurance, or nursing-care insurance. yearsElapsed and extraDays measure the time from the start of the period to the filing of the action: whole years, then remaining days. The period starts when the insured event occurred, or, where the cause of action is disability from illness or accident, on the day the insured became entitled to claim under the contract terms; the start day is not counted (Interpretation Law §10(a)). Filing on the anniversary is in time. lastDayShiftedByRestDay means the ordinary last day of the period falls on a rest day or holiday, so under Interpretation Law §10(c) (contributions/sources/2934042.txt) the period runs on to the next day that is not one, and the tested act or day falls no later than that next day; how §10(c) interacts with this period is left unresolved and the rule then gives no answer. liabilityInsurance and thirdPartyClaimAlive: under §70 a liability insurance claim does not prescribe while the third party's claim against the insured has not. contractLongerPeriod means a term giving a longer period (§39(b) allows only terms in the insured's or beneficiary's favor). suspendedByOtherLaw covers suspension or extension under the Prescription Law or other law (for example, minority or admission); notice to the insurer does not stop the period (§31A). excludedClass covers §72(a) (reinsurance; marine and aviation insurance) and any order under §72(b). specialProvisionElsewhere covers §73 (and §40 for Chapter A): a special provision in the Motor Vehicle Insurance Ordinance or another law displaces this rule; whether one exists is an input. madeOrRenewedFrom1982 reflects §75(b): earlier contracts not renewed since stay under the previous law.",
+  "facts": {
+    "from2020": "Bool",
+    "longPeriodClass": "Bool",
+    "yearsElapsed": "Nat",
+    "extraDays": "Nat",
+    "lastDayShiftedByRestDay": "Bool",
+    "liabilityInsurance": "Bool",
+    "thirdPartyClaimAlive": "Bool",
+    "contractLongerPeriod": "Bool",
+    "suspendedByOtherLaw": "Bool",
+    "excludedClass": "Bool",
+    "specialProvisionElsewhere": "Bool",
+    "madeOrRenewedFrom1982": "Bool"
+  },
+  "when": "(((from2020 and longPeriodClass) and (yearsElapsed > 5 or (yearsElapsed == 5 and extraDays >= 1))) or (not (from2020 and longPeriodClass) and (yearsElapsed > 3 or (yearsElapsed == 3 and extraDays >= 1)))) and not lastDayShiftedByRestDay and not (liabilityInsurance and thirdPartyClaimAlive) and not contractLongerPeriod and not suspendedByOtherLaw and not excludedClass and not specialProvisionElsewhere and madeOrRenewedFrom1982",
+  "requires": "yearsElapsed >= 3",
+  "examples": [
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 0,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": true,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": true,
+        "longPeriodClass": true,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": true,
+        "longPeriodClass": true,
+        "yearsElapsed": 5,
+        "extraDays": 0,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": true,
+        "longPeriodClass": true,
+        "yearsElapsed": 5,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from2020": true,
+        "longPeriodClass": true,
+        "yearsElapsed": 5,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": true,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": true,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from2020": true,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": true,
+        "thirdPartyClaimAlive": true,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": true,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": true,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": true,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": true,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": true,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from2020": false,
+        "longPeriodClass": false,
+        "yearsElapsed": 3,
+        "extraDays": 1,
+        "lastDayShiftedByRestDay": false,
+        "liabilityInsurance": false,
+        "thirdPartyClaimAlive": false,
+        "contractLongerPeriod": false,
+        "suspendedByOtherLaw": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": false
+      },
+      "supports": false
+    }
+  ]
+}
