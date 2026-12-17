@@ -2,7 +2,7 @@
   "source": "R3085755L96:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": "השוכר חייב לאפשר למשכיר, בכל עת סבירה, לבדוק את המושכר ולבצע בו תיקונים",
   "effect": "The landlord gave reasonable advance notice of an inspection or repair at a reasonable time and will keep disturbance to a minimum, so the tenant must let the landlord inspect or repair the leased property then.",
-  "limits": "tenancyOngoing means the lease period is running and the tenant holds the property. forInspectionOrRepair means the landlord seeks access to inspect the property or carry out repairs in it. atReasonableTime means the requested time is a reasonable one. noticeHoursAhead counts hours from when the tenant received the landlord's notice to the requested time; reasonableNoticeHours is the reasonable advance time, an input. minimizesDisturbance means the landlord will reduce disturbance to the tenant as far as possible. validContraryTerm means the lease provides otherwise on this point or a contrary intention follows from it (§2(c)); this section is not listed in §25יד, so this is possible in residential leases too. otherLawGoverns means another law has special provisions on the matter (§2(c)). §27 applies §17 to loans with necessary changes; that is not modeled. Remedies for refusal are not modeled.",
+  "limits": "tenancyOngoing means the lease period is running and the tenant holds the property. forInspectionOrRepair means the landlord seeks access to inspect the property or carry out repairs in it. atReasonableTime means the requested time is a reasonable one. noticeHoursAhead counts hours from when the tenant received the landlord's notice to the requested time; reasonableNoticeHours is the reasonable advance time, an input, and must be positive: notice given at the door (noticeHoursAhead = 0, reasonableNoticeHours = 0) is not advance notice and is left unsupported (simultaneous-notice control). Notice of less than one hour cannot be expressed and is left unsupported. minimizesDisturbance means the landlord will reduce disturbance to the tenant as far as possible. validContraryTerm means the lease provides otherwise on this point or a contrary intention follows from it (§2(c)); this section is not listed in §25יד, so this is possible in residential leases too. otherLawGoverns means another law has special provisions on the matter (§2(c)). §27 applies §17 to loans with necessary changes; that is not modeled. Remedies for refusal are not modeled.",
   "facts": {
     "tenancyOngoing": "Bool",
     "forInspectionOrRepair": "Bool",
@@ -13,8 +13,8 @@
     "validContraryTerm": "Bool",
     "otherLawGoverns": "Bool"
   },
-  "when": "tenancyOngoing and forInspectionOrRepair and atReasonableTime and noticeHoursAhead >= reasonableNoticeHours and minimizesDisturbance and not validContraryTerm and not otherLawGoverns",
-  "requires": "forInspectionOrRepair and atReasonableTime and minimizesDisturbance",
+  "when": "tenancyOngoing and forInspectionOrRepair and atReasonableTime and reasonableNoticeHours > 0 and noticeHoursAhead >= reasonableNoticeHours and minimizesDisturbance and not validContraryTerm and not otherLawGoverns",
+  "requires": "forInspectionOrRepair and atReasonableTime and minimizesDisturbance and noticeHoursAhead > 0",
   "examples": [
     {
       "input": {
@@ -119,6 +119,32 @@
         "otherLawGoverns": false
       },
       "supports": false
+    },
+    {
+      "input": {
+        "tenancyOngoing": true,
+        "forInspectionOrRepair": true,
+        "atReasonableTime": true,
+        "noticeHoursAhead": 0,
+        "reasonableNoticeHours": 0,
+        "minimizesDisturbance": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenancyOngoing": true,
+        "forInspectionOrRepair": true,
+        "atReasonableTime": true,
+        "noticeHoursAhead": 1,
+        "reasonableNoticeHours": 1,
+        "minimizesDisturbance": true,
+        "validContraryTerm": false,
+        "otherLawGoverns": false
+      },
+      "supports": true
     }
   ]
 }
