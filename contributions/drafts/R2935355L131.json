@@ -2,24 +2,24 @@
   "source": "R2935355L131:e145fe8bc8178851e6718f598badfea19dbb3ff6a52a2297fab681db05068ca7",
   "quote": "למוכר תהא זכות עכבון על הממכר כדי תשלום הסכומים המגיעים לו מן הקונה עקב עיסקת המכר; וכן תהא זכות עכבון לקונה כדי תשלום הסכומים המגיעים לו מן המוכר, אם קיבל את הממכר ועליו להחזירו למוכר",
   "effect": "This party has a lien over the item sold for the sums owed to it.",
-  "limits": "Covers §31(א) for the seller or the buyer. Assumes the seller still holds the item, which a lien requires but the section does not spell out. The buyer's lien requires that the buyer received the item and must return it. The right to withhold transport (§31(ב)), the amount, and special provisions in other law are not modeled.",
+  "limits": "Covers §31(א) for the seller or the buyer. The seller's lien secures only sums due from the buyer because of this sale transaction (עקב עיסקת המכר): `sumsDueFromBuyerUnderThisSale` is false when the seller holds the item and the only outstanding sum comes from a separate transaction. Assumes the seller still holds the item, which a lien requires but the section does not spell out. The buyer's lien requires that the buyer received the item and must return it. The right to withhold transport (§31(ב)), the amount, and special provisions in other law are not modeled.",
   "facts": {
     "isSeller": "Bool",
     "sellerHoldsItem": "Bool",
-    "sumsDueFromBuyer": "Bool",
+    "sumsDueFromBuyerUnderThisSale": "Bool",
     "isBuyer": "Bool",
     "sumsDueFromSeller": "Bool",
     "buyerReceivedItem": "Bool",
     "buyerMustReturnItem": "Bool"
   },
-  "when": "(isSeller and sellerHoldsItem and sumsDueFromBuyer) or (isBuyer and sumsDueFromSeller and buyerReceivedItem and buyerMustReturnItem)",
-  "requires": "sumsDueFromBuyer or sumsDueFromSeller",
+  "when": "(isSeller and sellerHoldsItem and sumsDueFromBuyerUnderThisSale) or (isBuyer and sumsDueFromSeller and buyerReceivedItem and buyerMustReturnItem)",
+  "requires": "sumsDueFromBuyerUnderThisSale or sumsDueFromSeller",
   "examples": [
     {
       "input": {
         "isSeller": true,
         "sellerHoldsItem": true,
-        "sumsDueFromBuyer": true,
+        "sumsDueFromBuyerUnderThisSale": true,
         "isBuyer": false,
         "sumsDueFromSeller": false,
         "buyerReceivedItem": false,
@@ -31,7 +31,7 @@
       "input": {
         "isSeller": true,
         "sellerHoldsItem": true,
-        "sumsDueFromBuyer": false,
+        "sumsDueFromBuyerUnderThisSale": false,
         "isBuyer": false,
         "sumsDueFromSeller": false,
         "buyerReceivedItem": false,
@@ -43,7 +43,7 @@
       "input": {
         "isSeller": true,
         "sellerHoldsItem": false,
-        "sumsDueFromBuyer": true,
+        "sumsDueFromBuyerUnderThisSale": true,
         "isBuyer": false,
         "sumsDueFromSeller": false,
         "buyerReceivedItem": false,
@@ -55,7 +55,7 @@
       "input": {
         "isSeller": false,
         "sellerHoldsItem": true,
-        "sumsDueFromBuyer": false,
+        "sumsDueFromBuyerUnderThisSale": false,
         "isBuyer": true,
         "sumsDueFromSeller": true,
         "buyerReceivedItem": true,
@@ -67,7 +67,7 @@
       "input": {
         "isSeller": false,
         "sellerHoldsItem": true,
-        "sumsDueFromBuyer": true,
+        "sumsDueFromBuyerUnderThisSale": false,
         "isBuyer": true,
         "sumsDueFromSeller": true,
         "buyerReceivedItem": true,
@@ -79,7 +79,7 @@
       "input": {
         "isSeller": false,
         "sellerHoldsItem": true,
-        "sumsDueFromBuyer": true,
+        "sumsDueFromBuyerUnderThisSale": true,
         "isBuyer": false,
         "sumsDueFromSeller": false,
         "buyerReceivedItem": false,
