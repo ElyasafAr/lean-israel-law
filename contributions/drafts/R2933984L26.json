@@ -2,20 +2,22 @@
   "source": "R2933984L26:8629cc185c71600946a87f7fc6ac6af07e1b913860b213bf52dcde96b2158528",
   "quote": "לפני חתימה על חוזה להשכרת דירה ציבורית (להלן - חוזה שכירות), לאפשר לשוכר לבדוק את הדירה, ואם התגלה בה ליקוי כמשמעותו [[בסעיף 8(ב)(1)]] המחייב תיקון, לתקנו לא יאוחר מ־60 ימים ממועד החתימה על חוזה השכירות או ממועד תחילת השכירות, לפי המוקדם מביניהם;",
   "effect": "The time for the public housing company to repair the defect has passed.",
-  "limits": "Covers §2(א)(1). Days run from the earlier of lease signing and lease start. Other company duties are not modeled.",
+  "limits": "Covers §2(א)(1). Days run from the earlier of lease signing and lease start. The repair period is overdue only once the effective final day has actually passed (`effectiveFinalDayPassed`, after any adjustment of the deadline): day 61 with an adjusted deadline still open does not pass. Other company duties are not modeled.",
   "facts": {
     "defectRequiringRepairFoundOnInspection": "Bool",
     "defectRepaired": "Bool",
-    "daysSinceEarlierOfSigningOrStart": "Nat"
+    "daysSinceEarlierOfSigningOrStart": "Nat",
+    "effectiveFinalDayPassed": "Bool"
   },
-  "when": "defectRequiringRepairFoundOnInspection and not defectRepaired and daysSinceEarlierOfSigningOrStart > 60",
+  "when": "defectRequiringRepairFoundOnInspection and not defectRepaired and daysSinceEarlierOfSigningOrStart > 60 and effectiveFinalDayPassed",
   "requires": "daysSinceEarlierOfSigningOrStart > 60",
   "examples": [
     {
       "input": {
         "defectRequiringRepairFoundOnInspection": true,
         "defectRepaired": false,
-        "daysSinceEarlierOfSigningOrStart": 61
+        "daysSinceEarlierOfSigningOrStart": 61,
+        "effectiveFinalDayPassed": true
       },
       "supports": true
     },
@@ -23,7 +25,17 @@
       "input": {
         "defectRequiringRepairFoundOnInspection": true,
         "defectRepaired": false,
-        "daysSinceEarlierOfSigningOrStart": 60
+        "daysSinceEarlierOfSigningOrStart": 61,
+        "effectiveFinalDayPassed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defectRequiringRepairFoundOnInspection": true,
+        "defectRepaired": false,
+        "daysSinceEarlierOfSigningOrStart": 60,
+        "effectiveFinalDayPassed": true
       },
       "supports": false
     },
@@ -31,7 +43,8 @@
       "input": {
         "defectRequiringRepairFoundOnInspection": true,
         "defectRepaired": true,
-        "daysSinceEarlierOfSigningOrStart": 61
+        "daysSinceEarlierOfSigningOrStart": 61,
+        "effectiveFinalDayPassed": true
       },
       "supports": false
     },
@@ -39,7 +52,8 @@
       "input": {
         "defectRequiringRepairFoundOnInspection": false,
         "defectRepaired": false,
-        "daysSinceEarlierOfSigningOrStart": 61
+        "daysSinceEarlierOfSigningOrStart": 61,
+        "effectiveFinalDayPassed": true
       },
       "supports": false
     }
