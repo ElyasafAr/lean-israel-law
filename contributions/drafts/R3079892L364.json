@@ -2,19 +2,23 @@
   "source": "R3079892L364:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
   "quote": "על אף האמור בכל דין או הסכם, רשאי לקוח, שהגיש בקשה בכתב, במהלך כל תקופה לשינוי מועד פירעון ההלוואה, לשנות את מועד פירעונה החודשי של הלוואה לדיור שקיבל, ל־1, 10 או 15 בחודש, לפי בחירתו.",
   "effect": "The customer may change the monthly repayment date of the housing loan to the chosen day.",
-  "limits": "Covers §9ג. The arrears exception in §9ד is not modeled.",
+  "limits": "Covers §9ג with the arrears exception in §9ד. The request must be made during a change period (`requestInChangePeriod`): four months from the chapter's start, then four months from 1 April every four years from 2005. The same date, such as the 10th, passes inside the window and fails outside it. Under §9ד the bank need not comply if at the request date the customer was in arrears and had neither paid the full arrears nor reached an arrangement (`arrearsUnresolvedAtRequest`). The bank's duty to notify customers (§9ה) is not modeled.",
   "facts": {
     "housingLoan": "Bool",
     "writtenRequest": "Bool",
+    "requestInChangePeriod": "Bool",
+    "arrearsUnresolvedAtRequest": "Bool",
     "chosenDayOfMonth": "Nat"
   },
-  "when": "housingLoan and writtenRequest and (chosenDayOfMonth == 1 or chosenDayOfMonth == 10 or chosenDayOfMonth == 15)",
+  "when": "housingLoan and writtenRequest and requestInChangePeriod and not arrearsUnresolvedAtRequest and (chosenDayOfMonth == 1 or chosenDayOfMonth == 10 or chosenDayOfMonth == 15)",
   "requires": "writtenRequest",
   "examples": [
     {
       "input": {
         "housingLoan": true,
         "writtenRequest": true,
+        "requestInChangePeriod": true,
+        "arrearsUnresolvedAtRequest": false,
         "chosenDayOfMonth": 10
       },
       "supports": true
@@ -23,6 +27,8 @@
       "input": {
         "housingLoan": true,
         "writtenRequest": true,
+        "requestInChangePeriod": true,
+        "arrearsUnresolvedAtRequest": false,
         "chosenDayOfMonth": 1
       },
       "supports": true
@@ -31,6 +37,8 @@
       "input": {
         "housingLoan": true,
         "writtenRequest": true,
+        "requestInChangePeriod": true,
+        "arrearsUnresolvedAtRequest": false,
         "chosenDayOfMonth": 15
       },
       "supports": true
@@ -39,6 +47,8 @@
       "input": {
         "housingLoan": true,
         "writtenRequest": true,
+        "requestInChangePeriod": true,
+        "arrearsUnresolvedAtRequest": false,
         "chosenDayOfMonth": 5
       },
       "supports": false
@@ -46,7 +56,29 @@
     {
       "input": {
         "housingLoan": true,
+        "writtenRequest": true,
+        "requestInChangePeriod": false,
+        "arrearsUnresolvedAtRequest": false,
+        "chosenDayOfMonth": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoan": true,
+        "writtenRequest": true,
+        "requestInChangePeriod": true,
+        "arrearsUnresolvedAtRequest": true,
+        "chosenDayOfMonth": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoan": true,
         "writtenRequest": false,
+        "requestInChangePeriod": true,
+        "arrearsUnresolvedAtRequest": false,
         "chosenDayOfMonth": 10
       },
       "supports": false
@@ -55,6 +87,8 @@
       "input": {
         "housingLoan": false,
         "writtenRequest": true,
+        "requestInChangePeriod": true,
+        "arrearsUnresolvedAtRequest": false,
         "chosenDayOfMonth": 10
       },
       "supports": false
