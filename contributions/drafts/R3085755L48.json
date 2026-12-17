@@ -2,7 +2,7 @@
   "source": "R3085755L48:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": "המשכיר חייב, תוך זמן סביר לאחר שקיבל דרישה לכך מאת השוכר, לתקן במושכר",
   "effect": "A defect the landlord must repair under §7 was not repaired within a reasonable time after the landlord received the tenant's demand, so the landlord is in breach of the §7(a) repair duty.",
-  "limits": "defect means something that substantially interferes with ordinary or agreed use of the leased property or of the landlord's property serving it, present at delivery or arising later. tenantLiable means the tenant is liable for it under the Bailees Law. notOnLandlord means that by agreement or custom the repair is not the landlord's. daysSinceReceipt counts days from when the landlord received the tenant's demand; reasonableDays is the reasonable time, an input. repaired means the landlord repaired it (for movables, a reasonable replacement under §7(b) counts). longLease means a long-term lease under §3 of the Land Law, which §7(e) excludes. residentialPartF means a residential lease covered by Part F; there §25H(b) applies \"notwithstanding §7\" with its own 30-day and 3-day limits, so this rule is not supported. Does not model the tenant's remedies under §9 or replacement demands under §7(c).",
+  "limits": "defect means something that substantially interferes with ordinary or agreed use of the leased property or of the landlord's property serving it, present at delivery or arising later. tenantLiable means the tenant is liable for it under the Bailees Law. notOnLandlord means that by agreement or custom the repair is not the landlord's. daysSinceReceipt counts days from when the landlord received the tenant's demand; reasonableDays is the reasonable time, an input, at least 1 day; a zero reasonable time is not supported (the text gives the landlord some time to repair). repaired means the landlord repaired it (for movables, a reasonable replacement under §7(b) counts). longLease means a long-term lease under §3 of the Land Law, which §7(e) excludes. residentialPartF means a residential lease covered by Part F; there §25H(b) applies \"notwithstanding §7\" with its own 30-day and 3-day limits, so this rule is not supported. Does not model the tenant's remedies under §9 or replacement demands under §7(c).",
   "facts": {
     "defect": "Bool",
     "tenantLiable": "Bool",
@@ -13,7 +13,7 @@
     "longLease": "Bool",
     "residentialPartF": "Bool"
   },
-  "when": "defect and not tenantLiable and not notOnLandlord and daysSinceReceipt > reasonableDays and not repaired and not longLease and not residentialPartF",
+  "when": "defect and not tenantLiable and not notOnLandlord and reasonableDays >= 1 and daysSinceReceipt > reasonableDays and not repaired and not longLease and not residentialPartF",
   "requires": "daysSinceReceipt > reasonableDays and not repaired",
   "examples": [
     {
@@ -119,6 +119,32 @@
         "residentialPartF": false
       },
       "supports": false
+    },
+    {
+      "input": {
+        "defect": true,
+        "tenantLiable": false,
+        "notOnLandlord": false,
+        "daysSinceReceipt": 1,
+        "reasonableDays": 0,
+        "repaired": false,
+        "longLease": false,
+        "residentialPartF": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defect": true,
+        "tenantLiable": false,
+        "notOnLandlord": false,
+        "daysSinceReceipt": 2,
+        "reasonableDays": 1,
+        "repaired": false,
+        "longLease": false,
+        "residentialPartF": false
+      },
+      "supports": true
     }
   ]
 }
