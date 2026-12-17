@@ -1,0 +1,56 @@
+{
+  "source": "R2966242L11:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "\"שכר מולן\" - שכר עבודה שלא שולם עד ליום הקובע",
+  "effect": "The wage is a delayed wage (שכר מולן) under §1.",
+  "limits": "Models the definitions of 'שכר מולן' and 'היום הקובע' (the determining day): the ninth day after the date for paying the wage under §§9, 10, 11, 13, 14 and 16(ב), or the twenty-first day for a worker in prison work under the Penal Law article cited. The due date itself is not modeled; daysAfterDue counts days from it to payment, or to the day examined if the wage is still unpaid. 'עד ליום הקובע' is read as inclusive: payment on the determining day itself is not delayed; payment on the following day is. This reading is not settled by the text alone. An unpaid wage is delayed once the determining day has passed. Only wage paid late is covered; partial payment, pensions (§§16-16א) and the delay compensation in §17 are not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "daysAfterDue": "Nat",
+    "prisonWork": "Bool"
+  },
+  "when": "(not prisonWork and (daysAfterDue > 9)) or (prisonWork and (daysAfterDue > 21))",
+  "requires": "daysAfterDue > 9",
+  "examples": [
+    {
+      "input": {
+        "daysAfterDue": 9,
+        "prisonWork": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysAfterDue": 10,
+        "prisonWork": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysAfterDue": 21,
+        "prisonWork": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysAfterDue": 22,
+        "prisonWork": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysAfterDue": 15,
+        "prisonWork": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysAfterDue": 3,
+        "prisonWork": false
+      },
+      "supports": false
+    }
+  ]
+}
