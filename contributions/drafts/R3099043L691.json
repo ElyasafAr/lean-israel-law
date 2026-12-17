@@ -2,28 +2,22 @@
   "source": "R3099043L691:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "לא יפרסם עוסק ולא ינקוב, במפורש או במשתמע, מחיר של נכס או של שירות המוצע לצרכן, אלא אם כן הוא המחיר הכולל בלבד ורק במטבע ישראלי",
   "effect": "This price statement by the trader is prohibited.",
-  "limits": "Covers §17ד with the exception in §17ה: for seven days after a change in tax or compulsory charge, the trader may leave the change out of the shown price if a prominent notice says so. Other exceptions and special price-display rules are not modeled. A failed test does not establish that the statement is lawful.",
+  "limits": "Covers §17ד only. The seven-day exception for a change in tax or compulsory charge in §17ה applies by its terms to §§17א–17ג and is not modeled here, so it does not excuse a price that is not the total price: a partial price with a prominent notice and a tax change three days earlier still falls under the prohibition. Other exceptions and special price-display rules are not modeled. A failed test does not establish that the statement is lawful.",
   "facts": {
     "trader": "Bool",
     "offeredToConsumer": "Bool",
     "currencyIsIsraeli": "Bool",
-    "totalPriceOnly": "Bool",
-    "omitsOnlyTaxChange": "Bool",
-    "daysSinceTaxChange": "Nat",
-    "prominentNotice": "Bool"
+    "totalPriceOnly": "Bool"
   },
-  "when": "trader and offeredToConsumer and (not currencyIsIsraeli or (not totalPriceOnly and not (omitsOnlyTaxChange and daysSinceTaxChange <= 7 and prominentNotice)))",
-  "requires": "trader and offeredToConsumer and (not currencyIsIsraeli or not totalPriceOnly)",
+  "when": "trader and offeredToConsumer and (not currencyIsIsraeli or not totalPriceOnly)",
+  "requires": "trader and offeredToConsumer",
   "examples": [
     {
       "input": {
         "trader": true,
         "offeredToConsumer": true,
         "currencyIsIsraeli": true,
-        "totalPriceOnly": false,
-        "omitsOnlyTaxChange": false,
-        "daysSinceTaxChange": 0,
-        "prominentNotice": false
+        "totalPriceOnly": false
       },
       "supports": true
     },
@@ -32,10 +26,7 @@
         "trader": true,
         "offeredToConsumer": true,
         "currencyIsIsraeli": true,
-        "totalPriceOnly": true,
-        "omitsOnlyTaxChange": false,
-        "daysSinceTaxChange": 0,
-        "prominentNotice": false
+        "totalPriceOnly": true
       },
       "supports": false
     },
@@ -44,46 +35,7 @@
         "trader": true,
         "offeredToConsumer": true,
         "currencyIsIsraeli": false,
-        "totalPriceOnly": true,
-        "omitsOnlyTaxChange": false,
-        "daysSinceTaxChange": 0,
-        "prominentNotice": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "trader": true,
-        "offeredToConsumer": true,
-        "currencyIsIsraeli": true,
-        "totalPriceOnly": false,
-        "omitsOnlyTaxChange": true,
-        "daysSinceTaxChange": 7,
-        "prominentNotice": true
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "trader": true,
-        "offeredToConsumer": true,
-        "currencyIsIsraeli": true,
-        "totalPriceOnly": false,
-        "omitsOnlyTaxChange": true,
-        "daysSinceTaxChange": 8,
-        "prominentNotice": true
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "trader": true,
-        "offeredToConsumer": true,
-        "currencyIsIsraeli": true,
-        "totalPriceOnly": false,
-        "omitsOnlyTaxChange": true,
-        "daysSinceTaxChange": 3,
-        "prominentNotice": false
+        "totalPriceOnly": true
       },
       "supports": true
     },
@@ -92,10 +44,16 @@
         "trader": true,
         "offeredToConsumer": false,
         "currencyIsIsraeli": true,
-        "totalPriceOnly": false,
-        "omitsOnlyTaxChange": false,
-        "daysSinceTaxChange": 0,
-        "prominentNotice": false
+        "totalPriceOnly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trader": false,
+        "offeredToConsumer": true,
+        "currencyIsIsraeli": true,
+        "totalPriceOnly": false
       },
       "supports": false
     }
