@@ -1,0 +1,172 @@
+{
+  "source": "R3079892L389:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": "לקוח רשאי לדחות מועדי פירעון לפי סעיף זה לתקופה שיבקש, שלא תעלה על שלושה חודשים, לא יותר מפעם אחת ב-12 חודשים רצופים ולא יותר משלוש פעמים במשך תקופת ההלוואה לדיור",
+  "effect": "The customer may defer the monthly repayments of the housing loan for the requested period under the deferral terms included in the loan agreement under §9ח1.",
+  "limits": "housingLoanToBuySingleApartment means a housing loan (§9ב) to buy a single apartment as defined in §9א1(d). deferralTermsIncludedInLoanAgreement means the customer chose to include the deferral provisions in the loan agreement after the §9ח1(a) notice; without them the section gives no right. qualifyingEventAfterAgreement means one of §9ח1(a)(1)(a)-(c) occurred after the agreement: the customer stopped working in the year before the request and has not worked since; illness or injury making the customer unfit to work for more than three consecutive months; or the customer gave birth, six months have not yet passed and she is not working. supportingDocumentPresented means a document proving the event was given to the bank. requestedDeferralMonths is the requested period in whole months. anotherDeferralInSame12ConsecutiveMonths means granting this deferral would place two deferrals under this section within some 12 consecutive months; how the 12 months are measured is left to the input, counted by the calendar under Interpretation Law §10(b) without any rest-day extension. lastDayShiftedByRestDay means the last day of the 12-month window opened by the previous deferral fell on a rest day, holiday or statutory day off and the request is made on a day to which Interpretation Law §10(c) would extend that window; applying §10(c) to this frequency limit is uncertain, so the model does not grant the right in that case. previousDeferralsDuringLoan counts earlier deferrals under this section. meetsBankConditionsConsistentWithSection means the request meets the conditions the bank set, so far as they are consistent with the section; §9ח1(d) bars contracting out except in the customer’s favour, and more favourable contractual terms are not modeled. The model assumes the agreement was made after Amendment 30 (2019) took effect. Costs and the §9ח1(c) protection of other rights are not modeled.",
+  "facts": {
+    "housingLoanToBuySingleApartment": "Bool",
+    "deferralTermsIncludedInLoanAgreement": "Bool",
+    "qualifyingEventAfterAgreement": "Bool",
+    "supportingDocumentPresented": "Bool",
+    "customerRequestedDeferral": "Bool",
+    "requestedDeferralMonths": "Nat",
+    "anotherDeferralInSame12ConsecutiveMonths": "Bool",
+    "lastDayShiftedByRestDay": "Bool",
+    "previousDeferralsDuringLoan": "Nat",
+    "meetsBankConditionsConsistentWithSection": "Bool"
+  },
+  "when": "housingLoanToBuySingleApartment and deferralTermsIncludedInLoanAgreement and qualifyingEventAfterAgreement and supportingDocumentPresented and customerRequestedDeferral and requestedDeferralMonths >= 1 and requestedDeferralMonths <= 3 and not anotherDeferralInSame12ConsecutiveMonths and not lastDayShiftedByRestDay and previousDeferralsDuringLoan < 3 and meetsBankConditionsConsistentWithSection",
+  "requires": "requestedDeferralMonths <= 3 and previousDeferralsDuringLoan <= 2",
+  "examples": [
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": true,
+        "deferralTermsIncludedInLoanAgreement": true,
+        "qualifyingEventAfterAgreement": true,
+        "supportingDocumentPresented": true,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 3,
+        "anotherDeferralInSame12ConsecutiveMonths": false,
+        "lastDayShiftedByRestDay": false,
+        "previousDeferralsDuringLoan": 2,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": true,
+        "deferralTermsIncludedInLoanAgreement": true,
+        "qualifyingEventAfterAgreement": true,
+        "supportingDocumentPresented": true,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 4,
+        "anotherDeferralInSame12ConsecutiveMonths": false,
+        "lastDayShiftedByRestDay": false,
+        "previousDeferralsDuringLoan": 2,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": true,
+        "deferralTermsIncludedInLoanAgreement": true,
+        "qualifyingEventAfterAgreement": true,
+        "supportingDocumentPresented": true,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 1,
+        "anotherDeferralInSame12ConsecutiveMonths": false,
+        "lastDayShiftedByRestDay": false,
+        "previousDeferralsDuringLoan": 0,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": true,
+        "deferralTermsIncludedInLoanAgreement": true,
+        "qualifyingEventAfterAgreement": true,
+        "supportingDocumentPresented": true,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 3,
+        "anotherDeferralInSame12ConsecutiveMonths": false,
+        "lastDayShiftedByRestDay": false,
+        "previousDeferralsDuringLoan": 3,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": true,
+        "deferralTermsIncludedInLoanAgreement": true,
+        "qualifyingEventAfterAgreement": true,
+        "supportingDocumentPresented": true,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 3,
+        "anotherDeferralInSame12ConsecutiveMonths": true,
+        "lastDayShiftedByRestDay": false,
+        "previousDeferralsDuringLoan": 2,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": true,
+        "deferralTermsIncludedInLoanAgreement": false,
+        "qualifyingEventAfterAgreement": true,
+        "supportingDocumentPresented": true,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 3,
+        "anotherDeferralInSame12ConsecutiveMonths": false,
+        "lastDayShiftedByRestDay": false,
+        "previousDeferralsDuringLoan": 2,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": true,
+        "deferralTermsIncludedInLoanAgreement": true,
+        "qualifyingEventAfterAgreement": true,
+        "supportingDocumentPresented": false,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 3,
+        "anotherDeferralInSame12ConsecutiveMonths": false,
+        "lastDayShiftedByRestDay": false,
+        "previousDeferralsDuringLoan": 2,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": true,
+        "deferralTermsIncludedInLoanAgreement": true,
+        "qualifyingEventAfterAgreement": false,
+        "supportingDocumentPresented": true,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 3,
+        "anotherDeferralInSame12ConsecutiveMonths": false,
+        "lastDayShiftedByRestDay": false,
+        "previousDeferralsDuringLoan": 2,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": false,
+        "deferralTermsIncludedInLoanAgreement": true,
+        "qualifyingEventAfterAgreement": true,
+        "supportingDocumentPresented": true,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 3,
+        "anotherDeferralInSame12ConsecutiveMonths": false,
+        "lastDayShiftedByRestDay": false,
+        "previousDeferralsDuringLoan": 2,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanToBuySingleApartment": true,
+        "deferralTermsIncludedInLoanAgreement": true,
+        "qualifyingEventAfterAgreement": true,
+        "supportingDocumentPresented": true,
+        "customerRequestedDeferral": true,
+        "requestedDeferralMonths": 3,
+        "anotherDeferralInSame12ConsecutiveMonths": false,
+        "lastDayShiftedByRestDay": true,
+        "previousDeferralsDuringLoan": 2,
+        "meetsBankConditionsConsistentWithSection": true
+      },
+      "supports": false
+    }
+  ]
+}
