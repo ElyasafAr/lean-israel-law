@@ -1,0 +1,95 @@
+{
+  "source": "R2934136L157:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "נותן שירותי תשלום למשלם לא יחייב את המשלם בשל פעולת תשלום, לפני מועד קבלת הוראת התשלום",
+  "effect": "The payer's payment service provider debited the payer before the payment order was received, or before the agreed future execution date, which §11(a) forbids.",
+  "limits": "Days are numbered on one calendar. receiptDay is the day the order counts as received under §11(b): the actual day if received during a business day; otherwise the next business day; and the provider's cut-off time near the end of the business day pushes later orders to the next business day. That adjustment is computed outside this rule. futureExecution means the order is for future execution on executionDay. debitDay is the day the payer was debited. excludedBy48 means §48 or an exemption order removes the Law (e.g. government or Bank of Israel services, cheques). businessWaiver means the client is a business with yearly turnover above 30 million NIS that validly contracted out (§51(b) does not protect §11). Does not model credit to the payee or value dates.",
+  "facts": {
+    "debitDay": "Nat",
+    "receiptDay": "Nat",
+    "futureExecution": "Bool",
+    "executionDay": "Nat",
+    "excludedBy48": "Bool",
+    "businessWaiver": "Bool"
+  },
+  "when": "not excludedBy48 and not businessWaiver and (debitDay < receiptDay or (futureExecution and debitDay < executionDay))",
+  "requires": "debitDay < receiptDay or debitDay < executionDay",
+  "examples": [
+    {
+      "input": {
+        "debitDay": 9,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debitDay": 15,
+        "receiptDay": 10,
+        "futureExecution": true,
+        "executionDay": 20,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debitDay": 10,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 11,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 9,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "excludedBy48": true,
+        "businessWaiver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 9,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "excludedBy48": false,
+        "businessWaiver": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 20,
+        "receiptDay": 10,
+        "futureExecution": true,
+        "executionDay": 20,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": false
+    }
+  ]
+}
