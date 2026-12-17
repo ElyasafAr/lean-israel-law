@@ -1,0 +1,95 @@
+{
+  "source": "R2934136L283:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "ישיב לו נותן שירותי התשלום למשלם את ההפרש שבין הסכום שהמשלם חויב בו בפועל ובין הסכום שעליו הודיע המשלם כי התחייב בו במסגרת פעולת התשלום",
+  "effect": "The payer gave a payment order through the payee, was charged more than the amount the payer says was agreed, and notified the provider, so the payer's provider must refund the difference within eight business days of the notice.",
+  "limits": "Amounts in agorot. orderViaPayee means the payer gave the payment order through the payee (for example a card payment at a merchant). payerNotified means the payer told the provider the charge was increased without authorization and stated the amount committed to (payerStatedAgorot). chargedAgorot is the amount actually charged. The refund is the difference, valued at the charge date; whether the increase was truly unauthorized is settled later under §28(b), when the provider may re-charge after 15 days' written notice. excludedBy48 means §48 or an exemption order removes the Law. businessWaiver means a business client with yearly turnover above 30 million NIS that validly contracted out (§51(b) does not protect §28). Does not model the 8-business-day count or the provider's good-faith defense in §28(c).",
+  "facts": {
+    "orderViaPayee": "Bool",
+    "payerNotified": "Bool",
+    "chargedAgorot": "Nat",
+    "payerStatedAgorot": "Nat",
+    "excludedBy48": "Bool",
+    "businessWaiver": "Bool"
+  },
+  "when": "orderViaPayee and payerNotified and chargedAgorot > payerStatedAgorot and not excludedBy48 and not businessWaiver",
+  "requires": "chargedAgorot > payerStatedAgorot",
+  "examples": [
+    {
+      "input": {
+        "orderViaPayee": true,
+        "payerNotified": true,
+        "chargedAgorot": 12000,
+        "payerStatedAgorot": 10000,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderViaPayee": true,
+        "payerNotified": true,
+        "chargedAgorot": 10001,
+        "payerStatedAgorot": 10000,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderViaPayee": true,
+        "payerNotified": true,
+        "chargedAgorot": 10000,
+        "payerStatedAgorot": 10000,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderViaPayee": true,
+        "payerNotified": false,
+        "chargedAgorot": 12000,
+        "payerStatedAgorot": 10000,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderViaPayee": false,
+        "payerNotified": true,
+        "chargedAgorot": 12000,
+        "payerStatedAgorot": 10000,
+        "excludedBy48": false,
+        "businessWaiver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderViaPayee": true,
+        "payerNotified": true,
+        "chargedAgorot": 12000,
+        "payerStatedAgorot": 10000,
+        "excludedBy48": true,
+        "businessWaiver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderViaPayee": true,
+        "payerNotified": true,
+        "chargedAgorot": 12000,
+        "payerStatedAgorot": 10000,
+        "excludedBy48": false,
+        "businessWaiver": true
+      },
+      "supports": false
+    }
+  ]
+}
