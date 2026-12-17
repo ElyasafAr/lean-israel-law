@@ -2,7 +2,7 @@
   "source": "R3099043L239:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "יהא העוסק חייב בתשלום ריבית שקלית, מהיום שהוסכם עליו ועד ליום ההספקה או מתן השירות בפועל",
   "effect": "The dealer owes shekel interest on this advance, running from the agreed supply date until actual supply.",
-  "limits": "Covers only the branch of §13(b) with an agreed supply date. The branch with no agreed date (two months from payment) is not modeled, because the text does not say from when interest then runs. consumerTransaction means a §1 transaction between a dealer and a consumer (purchase for mainly personal, household or family use). excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. advancePaid means the consumer paid an advance (מקדמה, §8: payment of all or part of the price before delivery or service, including a bill of exchange). dealerResponsible means the asset was not supplied, or the service not given, for reasons the seller or service provider is responsible for; this is an external judgment. agreedDay is the agreed supply day. endDay is the day of actual supply, or the tested day if supply has still not occurred. Supply on agreedDay + 14 is read as within two weeks; agreedDay + 15 or later is late. The amount of interest, the Adjudication of Interest and Linkage Law rules, the double interest in §13(c) and orders under §13(a) are not modeled. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
+  "limits": "Covers only the branch of §13(b) with an agreed supply date. The branch with no agreed date (two months from payment) is not modeled, because the text does not say from when interest then runs. consumerTransaction means a §1 transaction between a dealer and a consumer (purchase for mainly personal, household or family use). excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. advancePaid means the consumer paid an advance (מקדמה, §8: payment of all or part of the price before delivery or service, including a bill of exchange). dealerResponsible means the asset was not supplied, or the service not given, for reasons the seller or service provider is responsible for; this is an external judgment. agreedDay is the agreed supply day. endDay is the day of actual supply, or the tested day if supply has still not occurred. Supply on agreedDay + 14 is read as within two weeks; agreedDay + 15 or later is late in the ordinary unadjusted period. Interpretation Law §10(c): rest, holiday and statutory day-off days count in a period unless they are its last days, so when the ordinary last day of the two weeks (agreedDay + 14) falls on such a day the period runs on to the next day that is not one. lastDayShiftedByRestDay is true in that case; for example, agreed day 10 with day 24 a rest day: supply on day 25 may still be timely, so the draft models only the ordinary unadjusted period and leaves a shifted last day unresolved (not supported), because the counted day may then still be inside the extended period. The amount of interest, the Adjudication of Interest and Linkage Law rules, the double interest in §13(c) and orders under §13(a) are not modeled. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
   "facts": {
     "consumerTransaction": "Bool",
     "excludedBySec39": "Bool",
@@ -10,9 +10,10 @@
     "dealerResponsible": "Bool",
     "agreedDateSet": "Bool",
     "agreedDay": "Nat",
-    "endDay": "Nat"
+    "endDay": "Nat",
+    "lastDayShiftedByRestDay": "Bool"
   },
-  "when": "consumerTransaction and not excludedBySec39 and advancePaid and dealerResponsible and agreedDateSet and endDay > agreedDay + 14",
+  "when": "consumerTransaction and not excludedBySec39 and advancePaid and dealerResponsible and agreedDateSet and endDay > agreedDay + 14 and not lastDayShiftedByRestDay",
   "requires": "advancePaid and endDay > agreedDay + 14",
   "examples": [
     {
@@ -23,7 +24,8 @@
         "dealerResponsible": true,
         "agreedDateSet": true,
         "agreedDay": 10,
-        "endDay": 25
+        "endDay": 25,
+        "lastDayShiftedByRestDay": false
       },
       "supports": true
     },
@@ -35,7 +37,8 @@
         "dealerResponsible": true,
         "agreedDateSet": true,
         "agreedDay": 10,
-        "endDay": 24
+        "endDay": 25,
+        "lastDayShiftedByRestDay": true
       },
       "supports": false
     },
@@ -47,7 +50,21 @@
         "dealerResponsible": true,
         "agreedDateSet": true,
         "agreedDay": 10,
-        "endDay": 40
+        "endDay": 24,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "advancePaid": true,
+        "dealerResponsible": true,
+        "agreedDateSet": true,
+        "agreedDay": 10,
+        "endDay": 40,
+        "lastDayShiftedByRestDay": false
       },
       "supports": true
     },
@@ -59,7 +76,8 @@
         "dealerResponsible": false,
         "agreedDateSet": true,
         "agreedDay": 10,
-        "endDay": 25
+        "endDay": 25,
+        "lastDayShiftedByRestDay": false
       },
       "supports": false
     },
@@ -71,7 +89,8 @@
         "dealerResponsible": true,
         "agreedDateSet": true,
         "agreedDay": 10,
-        "endDay": 25
+        "endDay": 25,
+        "lastDayShiftedByRestDay": false
       },
       "supports": false
     },
@@ -83,7 +102,8 @@
         "dealerResponsible": true,
         "agreedDateSet": false,
         "agreedDay": 10,
-        "endDay": 25
+        "endDay": 25,
+        "lastDayShiftedByRestDay": false
       },
       "supports": false
     },
@@ -95,7 +115,8 @@
         "dealerResponsible": true,
         "agreedDateSet": true,
         "agreedDay": 10,
-        "endDay": 25
+        "endDay": 25,
+        "lastDayShiftedByRestDay": false
       },
       "supports": false
     },
@@ -107,7 +128,8 @@
         "dealerResponsible": true,
         "agreedDateSet": true,
         "agreedDay": 10,
-        "endDay": 25
+        "endDay": 25,
+        "lastDayShiftedByRestDay": false
       },
       "supports": false
     }
