@@ -2,14 +2,16 @@
   "source": "R3084928L303:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
   "quote": "עובדת שהיא בחודש החמישי להריונה תודיע על כך למעסיקה, ומשעשתה כן, או משנודע על כך למעסיק בדרך אחרת, לא יעסיקנה בשעות נוספות ובמנוחה השבועית מהחודש החמישי להריון ואילך, אף אם היה רשאי או הותר לעשות זאת על פי [[חוק שעות עבודה ומנוחה, תשי\"א-1951]]",
   "effect": "The employer must not employ the worker overtime or during the weekly rest.",
-  "limits": "Covers overtime and weekly rest in §10(א) with the consent exception in §10(ב). Night work and later subsections are not modeled.",
+  "limits": "Covers overtime and weekly rest in §10(א) with the exception in §10(ב). The exception needs all of: the worker's written consent, a certificate from a specialist in obstetrics and gynaecology (`specialistCertificateObGyn`), delivery of it to the employer (`certificateDeliveredToEmployer`), and that the work in question falls within the certificate's terms (`workWithinCertificateTerms`). A certificate approving overtime but excluding weekly rest therefore leaves the prohibition in force for weekly rest. Night work and later subsections are not modeled.",
   "facts": {
     "pregnancyMonth": "Nat",
     "employerKnowsOfPregnancy": "Bool",
     "writtenConsent": "Bool",
-    "specialistApproval": "Bool"
+    "specialistCertificateObGyn": "Bool",
+    "certificateDeliveredToEmployer": "Bool",
+    "workWithinCertificateTerms": "Bool"
   },
-  "when": "pregnancyMonth >= 5 and employerKnowsOfPregnancy and not (writtenConsent and specialistApproval)",
+  "when": "pregnancyMonth >= 5 and employerKnowsOfPregnancy and not (writtenConsent and specialistCertificateObGyn and certificateDeliveredToEmployer and workWithinCertificateTerms)",
   "requires": "pregnancyMonth >= 5",
   "examples": [
     {
@@ -17,7 +19,9 @@
         "pregnancyMonth": 5,
         "employerKnowsOfPregnancy": true,
         "writtenConsent": false,
-        "specialistApproval": false
+        "specialistCertificateObGyn": false,
+        "certificateDeliveredToEmployer": false,
+        "workWithinCertificateTerms": false
       },
       "supports": true
     },
@@ -26,7 +30,9 @@
         "pregnancyMonth": 4,
         "employerKnowsOfPregnancy": true,
         "writtenConsent": false,
-        "specialistApproval": false
+        "specialistCertificateObGyn": false,
+        "certificateDeliveredToEmployer": false,
+        "workWithinCertificateTerms": false
       },
       "supports": false
     },
@@ -35,7 +41,9 @@
         "pregnancyMonth": 5,
         "employerKnowsOfPregnancy": false,
         "writtenConsent": false,
-        "specialistApproval": false
+        "specialistCertificateObGyn": false,
+        "certificateDeliveredToEmployer": false,
+        "workWithinCertificateTerms": false
       },
       "supports": false
     },
@@ -44,7 +52,9 @@
         "pregnancyMonth": 5,
         "employerKnowsOfPregnancy": true,
         "writtenConsent": true,
-        "specialistApproval": false
+        "specialistCertificateObGyn": false,
+        "certificateDeliveredToEmployer": false,
+        "workWithinCertificateTerms": false
       },
       "supports": true
     },
@@ -53,7 +63,9 @@
         "pregnancyMonth": 5,
         "employerKnowsOfPregnancy": true,
         "writtenConsent": false,
-        "specialistApproval": true
+        "specialistCertificateObGyn": true,
+        "certificateDeliveredToEmployer": false,
+        "workWithinCertificateTerms": false
       },
       "supports": true
     },
@@ -62,7 +74,31 @@
         "pregnancyMonth": 5,
         "employerKnowsOfPregnancy": true,
         "writtenConsent": true,
-        "specialistApproval": true
+        "specialistCertificateObGyn": true,
+        "certificateDeliveredToEmployer": false,
+        "workWithinCertificateTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pregnancyMonth": 5,
+        "employerKnowsOfPregnancy": true,
+        "writtenConsent": true,
+        "specialistCertificateObGyn": true,
+        "certificateDeliveredToEmployer": true,
+        "workWithinCertificateTerms": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pregnancyMonth": 5,
+        "employerKnowsOfPregnancy": true,
+        "writtenConsent": true,
+        "specialistCertificateObGyn": true,
+        "certificateDeliveredToEmployer": true,
+        "workWithinCertificateTerms": true
       },
       "supports": false
     }
