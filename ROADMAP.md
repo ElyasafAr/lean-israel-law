@@ -10,11 +10,11 @@ priority is to make findings easier to verify against their sources.
   compares proposed changes in this repository. Review missing applications
   with Live Knesset and agree on how to surface results on upstream PRs.
   Extend coverage to schedules and subsection changes.
-- **Judicial interpretation.** Pick one statutory provision and a ruling
-  that affects how it applies. Explore linking the relevant passage of
-  the judgment to the version of the provision the court considered.
-  Decide how a legal reviewer would document the ruling’s scope and
-  distinguish that interpretation from what Lean verifies.
+- **Judicial interpretation.** [Review the proposal for court rulings](tools/COURT_RULINGS.md)
+  and the [Hebrew legal questions](tools/spikes/supreme-court/legal-review-he.md).
+  Use §4 of the Nation-State Basic Law and HCJ 5555/18 to test when a
+  citation supports an interpretation and when to reopen a Lean rule.
+  Public links and calculator changes await separate decisions.
 
 ## Citation checks
 
