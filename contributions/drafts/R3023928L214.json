@@ -1,0 +1,124 @@
+{
+  "source": "R3023928L214:bcad1da8c003db951db111f3355f04fcde931d343dc3dcb45f4fdee77ae99e23",
+  "quote": "תחילתה של התקופה כאמור תהיה ביום מסירת הצו למעסיק",
+  "effect": "The period set in a §18יא data order, which began on the day the order was delivered to the employer, has ended and the employer has still not performed the actions the order requires, so the employer is not in compliance with the order.",
+  "limits": "validOrder means an order under §18יא(a) or (a1) given to the employer by an authorized commissioner or Commission employee, setting a period of periodDays days for the actions. orderDelivered means it was delivered to the employer as §18יא(c) requires (Criminal Procedure Law §237). daysSinceDelivery counts calendar days after the delivery day (delivery day = 0). §18יא(b) says the period begins on the delivery day, which may count that day as the first day, while Interpretation Law §10(a) does not count the start day; so day periodDays is ambiguous and this draft supports only daysSinceDelivery > periodDays. stillNotPerformed means that on the tested day the employer has not performed all the actions in the order. lastDayShiftedByRestDay means the ordinary last day of the period falls on a rest day or holiday, so under Interpretation Law §10(c) (contributions/sources/2934042.txt) the period may run on to the next day that is not one; whether §10(c) applies to a period set in an administrative order is unresolved, so such cases are not supported. ownEmployees and contractorWorkers count the employer's workers including manpower-contractor workers employed by it; under §21(c) the Law other than §7 does not apply to a person employing fewer than six, and this draft treats that as excluding the order power, although the order may concern duties under other equality laws; that reading is unresolved. Does not model the §15(a3) fine or its daily add-on, extensions, or the validity or content of the order.",
+  "facts": {
+    "validOrder": "Bool",
+    "orderDelivered": "Bool",
+    "periodDays": "Nat",
+    "daysSinceDelivery": "Nat",
+    "stillNotPerformed": "Bool",
+    "lastDayShiftedByRestDay": "Bool",
+    "ownEmployees": "Nat",
+    "contractorWorkers": "Nat"
+  },
+  "when": "validOrder and orderDelivered and ownEmployees + contractorWorkers >= 6 and stillNotPerformed and daysSinceDelivery > periodDays and not lastDayShiftedByRestDay",
+  "requires": "orderDelivered and daysSinceDelivery > periodDays",
+  "examples": [
+    {
+      "input": {
+        "validOrder": true,
+        "orderDelivered": true,
+        "periodDays": 30,
+        "daysSinceDelivery": 31,
+        "stillNotPerformed": true,
+        "lastDayShiftedByRestDay": false,
+        "ownEmployees": 20,
+        "contractorWorkers": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "validOrder": true,
+        "orderDelivered": true,
+        "periodDays": 30,
+        "daysSinceDelivery": 30,
+        "stillNotPerformed": true,
+        "lastDayShiftedByRestDay": false,
+        "ownEmployees": 20,
+        "contractorWorkers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validOrder": true,
+        "orderDelivered": true,
+        "periodDays": 30,
+        "daysSinceDelivery": 31,
+        "stillNotPerformed": true,
+        "lastDayShiftedByRestDay": true,
+        "ownEmployees": 20,
+        "contractorWorkers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validOrder": true,
+        "orderDelivered": true,
+        "periodDays": 30,
+        "daysSinceDelivery": 31,
+        "stillNotPerformed": false,
+        "lastDayShiftedByRestDay": false,
+        "ownEmployees": 20,
+        "contractorWorkers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validOrder": true,
+        "orderDelivered": false,
+        "periodDays": 30,
+        "daysSinceDelivery": 31,
+        "stillNotPerformed": true,
+        "lastDayShiftedByRestDay": false,
+        "ownEmployees": 20,
+        "contractorWorkers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validOrder": false,
+        "orderDelivered": true,
+        "periodDays": 30,
+        "daysSinceDelivery": 31,
+        "stillNotPerformed": true,
+        "lastDayShiftedByRestDay": false,
+        "ownEmployees": 20,
+        "contractorWorkers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validOrder": true,
+        "orderDelivered": true,
+        "periodDays": 30,
+        "daysSinceDelivery": 31,
+        "stillNotPerformed": true,
+        "lastDayShiftedByRestDay": false,
+        "ownEmployees": 5,
+        "contractorWorkers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "validOrder": true,
+        "orderDelivered": true,
+        "periodDays": 30,
+        "daysSinceDelivery": 31,
+        "stillNotPerformed": true,
+        "lastDayShiftedByRestDay": false,
+        "ownEmployees": 4,
+        "contractorWorkers": 2
+      },
+      "supports": true
+    }
+  ]
+}
