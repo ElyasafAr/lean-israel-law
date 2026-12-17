@@ -2,19 +2,21 @@
   "source": "R3081331L176:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "לענין קבלת דמי הביטוח נחשב סוכן הביטוח שתיוֵך בביטוח או שצויין בפוליסה כסוכן הביטוח, כשלוחו של המבטח, זולת אם הודיע המבטח למבוטח בכתב כי אין לשלמם לאותו סוכן.",
   "effect": "The insurance agent is treated as the insurer's agent for receiving premiums.",
-  "limits": "Covers §34 only.",
+  "limits": "Covers §34 for insurance covered by it. §72(א) excludes reinsurance, marine insurance and aviation insurance (`excludedInsuranceClass`): an agent named in an excluded marine policy is the negative case.",
   "facts": {
     "agentBrokeredInsurance": "Bool",
     "agentNamedInPolicy": "Bool",
+    "excludedInsuranceClass": "Bool",
     "insurerNotifiedInWritingNotToPayAgent": "Bool"
   },
-  "when": "(agentBrokeredInsurance or agentNamedInPolicy) and not insurerNotifiedInWritingNotToPayAgent",
+  "when": "(agentBrokeredInsurance or agentNamedInPolicy) and not excludedInsuranceClass and not insurerNotifiedInWritingNotToPayAgent",
   "requires": "not insurerNotifiedInWritingNotToPayAgent",
   "examples": [
     {
       "input": {
         "agentBrokeredInsurance": true,
         "agentNamedInPolicy": false,
+        "excludedInsuranceClass": false,
         "insurerNotifiedInWritingNotToPayAgent": false
       },
       "supports": true
@@ -23,6 +25,7 @@
       "input": {
         "agentBrokeredInsurance": false,
         "agentNamedInPolicy": false,
+        "excludedInsuranceClass": false,
         "insurerNotifiedInWritingNotToPayAgent": false
       },
       "supports": false
@@ -31,6 +34,7 @@
       "input": {
         "agentBrokeredInsurance": false,
         "agentNamedInPolicy": true,
+        "excludedInsuranceClass": false,
         "insurerNotifiedInWritingNotToPayAgent": false
       },
       "supports": true
@@ -39,7 +43,26 @@
       "input": {
         "agentBrokeredInsurance": true,
         "agentNamedInPolicy": false,
+        "excludedInsuranceClass": false,
         "insurerNotifiedInWritingNotToPayAgent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agentBrokeredInsurance": false,
+        "agentNamedInPolicy": true,
+        "excludedInsuranceClass": true,
+        "insurerNotifiedInWritingNotToPayAgent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agentBrokeredInsurance": true,
+        "agentNamedInPolicy": false,
+        "excludedInsuranceClass": true,
+        "insurerNotifiedInWritingNotToPayAgent": false
       },
       "supports": false
     }
