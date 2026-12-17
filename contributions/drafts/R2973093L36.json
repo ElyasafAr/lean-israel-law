@@ -2,92 +2,124 @@
   "source": "R2973093L36:63371cac729f89462ccc4c5160b18991c5cd8593123a94f0f8a7c01f7e7bed45",
   "quote": "בתובענה של עובד בשל הפרת הוראות [[סעיף 2]], תהיה חובת ההוכחה על הנתבע כי פעל שלא בניגוד להורות [[הסעיף האמור]], אם הוכיח העובד את כל אלה:",
   "effect": "The defendant bears the burden of proving it did not act contrary to §2.",
-  "limits": "Covers §3א. Each element the employee must prove is supplied as a fact. Where the position has set conditions or qualifications, meeting them is also required.",
+  "limits": "Covers §3א, element by element. §3א(1): the employer or its supervisor harmed the employee's work matters or dismissed them, separate facts. §3א(2): no conduct-based reason for the harm or dismissal; the conditions or qualifications test applies only to harm to work matters for which conditions or qualifications were set, not to a dismissal, so a dismissed worker whose qualifications are disputed still passes. §3א(3): `adverseActionWithinTwoYearsOfComplaint` compares the date of the harm or dismissal with the second anniversary of the complaint: true on the anniversary, false the day after. Each element the employee must prove is supplied as a fact.",
   "facts": {
     "claimForSection2Breach": "Bool",
-    "employmentHarmedOrDismissed": "Bool",
+    "workMattersHarmed": "Bool",
+    "dismissed": "Bool",
     "noConductReason": "Bool",
-    "positionHasSetConditions": "Bool",
+    "harmedMattersHaveSetConditions": "Bool",
     "employeeMetConditions": "Bool",
-    "monthsSinceComplaint": "Nat"
+    "adverseActionWithinTwoYearsOfComplaint": "Bool"
   },
-  "when": "claimForSection2Breach and employmentHarmedOrDismissed and noConductReason and (not positionHasSetConditions or employeeMetConditions) and monthsSinceComplaint < 24",
-  "requires": "monthsSinceComplaint < 24",
+  "when": "claimForSection2Breach and (workMattersHarmed or dismissed) and noConductReason and (not (workMattersHarmed and harmedMattersHaveSetConditions) or employeeMetConditions) and adverseActionWithinTwoYearsOfComplaint",
+  "requires": "adverseActionWithinTwoYearsOfComplaint",
   "examples": [
     {
       "input": {
         "claimForSection2Breach": true,
-        "employmentHarmedOrDismissed": true,
+        "workMattersHarmed": true,
+        "dismissed": false,
         "noConductReason": true,
-        "positionHasSetConditions": false,
+        "harmedMattersHaveSetConditions": false,
         "employeeMetConditions": false,
-        "monthsSinceComplaint": 6
+        "adverseActionWithinTwoYearsOfComplaint": true
       },
       "supports": true
     },
     {
       "input": {
         "claimForSection2Breach": true,
-        "employmentHarmedOrDismissed": true,
+        "workMattersHarmed": true,
+        "dismissed": false,
         "noConductReason": true,
-        "positionHasSetConditions": false,
+        "harmedMattersHaveSetConditions": false,
         "employeeMetConditions": false,
-        "monthsSinceComplaint": 24
+        "adverseActionWithinTwoYearsOfComplaint": false
       },
       "supports": false
     },
     {
       "input": {
         "claimForSection2Breach": true,
-        "employmentHarmedOrDismissed": false,
+        "workMattersHarmed": false,
+        "dismissed": false,
         "noConductReason": true,
-        "positionHasSetConditions": false,
+        "harmedMattersHaveSetConditions": false,
         "employeeMetConditions": false,
-        "monthsSinceComplaint": 6
+        "adverseActionWithinTwoYearsOfComplaint": true
       },
       "supports": false
     },
     {
       "input": {
         "claimForSection2Breach": true,
-        "employmentHarmedOrDismissed": true,
+        "workMattersHarmed": false,
+        "dismissed": true,
+        "noConductReason": true,
+        "harmedMattersHaveSetConditions": false,
+        "employeeMetConditions": false,
+        "adverseActionWithinTwoYearsOfComplaint": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimForSection2Breach": true,
+        "workMattersHarmed": true,
+        "dismissed": false,
         "noConductReason": false,
-        "positionHasSetConditions": false,
+        "harmedMattersHaveSetConditions": false,
         "employeeMetConditions": false,
-        "monthsSinceComplaint": 6
+        "adverseActionWithinTwoYearsOfComplaint": true
       },
       "supports": false
     },
     {
       "input": {
         "claimForSection2Breach": true,
-        "employmentHarmedOrDismissed": true,
+        "workMattersHarmed": true,
+        "dismissed": false,
         "noConductReason": true,
-        "positionHasSetConditions": true,
+        "harmedMattersHaveSetConditions": true,
         "employeeMetConditions": false,
-        "monthsSinceComplaint": 6
+        "adverseActionWithinTwoYearsOfComplaint": true
       },
       "supports": false
     },
     {
       "input": {
         "claimForSection2Breach": true,
-        "employmentHarmedOrDismissed": true,
+        "workMattersHarmed": true,
+        "dismissed": false,
         "noConductReason": true,
-        "positionHasSetConditions": true,
+        "harmedMattersHaveSetConditions": true,
         "employeeMetConditions": true,
-        "monthsSinceComplaint": 6
+        "adverseActionWithinTwoYearsOfComplaint": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimForSection2Breach": true,
+        "workMattersHarmed": false,
+        "dismissed": true,
+        "noConductReason": true,
+        "harmedMattersHaveSetConditions": true,
+        "employeeMetConditions": false,
+        "adverseActionWithinTwoYearsOfComplaint": true
       },
       "supports": true
     },
     {
       "input": {
         "claimForSection2Breach": false,
-        "employmentHarmedOrDismissed": true,
+        "workMattersHarmed": true,
+        "dismissed": false,
         "noConductReason": true,
-        "positionHasSetConditions": false,
+        "harmedMattersHaveSetConditions": false,
         "employeeMetConditions": false,
-        "monthsSinceComplaint": 6
+        "adverseActionWithinTwoYearsOfComplaint": true
       },
       "supports": false
     }
