@@ -2,7 +2,7 @@
   "source": "R3085776L32:b70514e0e532f39b979304dd29bfc2d337e3a78c0026c0873458d766fb9cb6bc",
   "quote": ": לא יקבל מוכר מקונה, על חשבון מחיר הדירה, סכום העולה על שבעה אחוזים מהמחיר, אלא אם עשה אחת מאלה, והכל על אף האמור בחוזה המכר:",
   "effect": "The seller may not receive that amount from the buyer on account of the price.",
-  "limits": "Covers the §2 opening bar with the five securities as Bool facts; their detailed conditions (approved insurer, first-ranking mortgage, warning note without prior-ranking rights, clean transfer) are folded into each fact. Amounts are whole shekels; the test is the total received on account of the price, compared with 7% of the price as defined in §1; exactly 7% is allowed. \"Seller\" is per §1. §5 excludes contracts made before the law began. On Israel Lands, §2ב ends the duty once the apartment is complete, possession is delivered and the buyer signed the Authority contract; that end is a guard. Applies despite the contract, so contract terms are not a guard. §3 installment limits, §2א replacement and §4(b)(1) penalties are separate.",
+  "limits": "Covers the §2 opening bar with the five securities as Bool facts; their detailed conditions (approved insurer, first-ranking mortgage, warning note without prior-ranking rights, clean transfer) are folded into each fact. Amounts are whole shekels; the test is the total received on account of the price, compared with 7% of the price as defined in §1; exactly 7% is allowed. apartmentPrice must be positive; a zero price is not a real sale price and is not supported. \"Seller\" is per §1. §5 excludes contracts made before the law began. On Israel Lands, §2ב ends the duty once the apartment is complete, possession is delivered and the buyer signed the Authority contract; that end is a guard. Applies despite the contract, so contract terms are not a guard. §3 installment limits, §2א replacement and §4(b)(1) penalties are separate.",
   "facts": {
     "sellerAsDefinedInSection1": "Bool",
     "excludedBySection5": "Bool",
@@ -15,7 +15,7 @@
     "ownershipTransferredCleanPerParagraph5": "Bool",
     "israelLandsDutyEndedUnder2b": "Bool"
   },
-  "when": "sellerAsDefinedInSection1 and not excludedBySection5 and totalReceivedOnAccountOfPrice * 100 > apartmentPrice * 7 and not (guaranteeGivenPerParagraph1 or insurancePerParagraph2 or firstMortgagePerParagraph3 or warningNotePerParagraph4 or ownershipTransferredCleanPerParagraph5) and not israelLandsDutyEndedUnder2b",
+  "when": "sellerAsDefinedInSection1 and not excludedBySection5 and apartmentPrice > 0 and totalReceivedOnAccountOfPrice * 100 > apartmentPrice * 7 and not (guaranteeGivenPerParagraph1 or insurancePerParagraph2 or firstMortgagePerParagraph3 or warningNotePerParagraph4 or ownershipTransferredCleanPerParagraph5) and not israelLandsDutyEndedUnder2b",
   "requires": "totalReceivedOnAccountOfPrice * 100 > apartmentPrice * 7",
   "examples": [
     {
@@ -114,6 +114,21 @@
         "excludedBySection5": false,
         "totalReceivedOnAccountOfPrice": 70001,
         "apartmentPrice": 1000000,
+        "guaranteeGivenPerParagraph1": false,
+        "insurancePerParagraph2": false,
+        "firstMortgagePerParagraph3": false,
+        "warningNotePerParagraph4": false,
+        "ownershipTransferredCleanPerParagraph5": false,
+        "israelLandsDutyEndedUnder2b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerAsDefinedInSection1": true,
+        "excludedBySection5": false,
+        "totalReceivedOnAccountOfPrice": 1,
+        "apartmentPrice": 0,
         "guaranteeGivenPerParagraph1": false,
         "insurancePerParagraph2": false,
         "firstMortgagePerParagraph3": false,
