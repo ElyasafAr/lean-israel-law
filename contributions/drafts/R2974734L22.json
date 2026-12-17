@@ -1,0 +1,115 @@
+{
+  "source": "R2974734L22:ec7a2997f0fa50b36eadfb99ce23b8f7afbe94938aeb94641abe28d9a192998b",
+  "quote": "כשמת המציע או הניצע או כשנעשה אחד מהם פסול-דין או ניתן נגדו צו לקבלת נכסים או צו פירוק, והכל לפני מתן הודעת הקיבול",
+  "effect": "The offer has lapsed, so a later acceptance does not conclude the contract (under §9 it is only a new offer).",
+  "limits": "Covers §4(2) of the Contracts (General Part) Law: the offeror or offeree died, was declared legally incompetent, or a receiving order or liquidation order was issued against them, before notice of acceptance was given. Day numbers order the events; an event on the same day as the acceptance notice is treated as not earlier. Under §6(א), acceptance by conduct counts as giving notice of acceptance for §4(2), so acceptanceDay includes such conduct; acceptanceGiven false means no acceptance was given at all. Whether an offer may validly provide that it survives these events (§24 freedom of content) is not resolved. Guards: §61(א) special provisions in another law; §64 offers or contracts before 29 August 1973 stay under prior law. Does not model §4(1) (rejection or expiry of the acceptance period).",
+  "facts": {
+    "offerMade": "Bool",
+    "lapsingEventOccurred": "Bool",
+    "eventDay": "Nat",
+    "acceptanceGiven": "Bool",
+    "acceptanceDay": "Nat",
+    "noSpecialLaw": "Bool",
+    "contractAfterAug1973": "Bool"
+  },
+  "when": "offerMade and lapsingEventOccurred and (not acceptanceGiven or eventDay < acceptanceDay) and noSpecialLaw and contractAfterAug1973",
+  "requires": "lapsingEventOccurred",
+  "examples": [
+    {
+      "input": {
+        "offerMade": true,
+        "lapsingEventOccurred": true,
+        "eventDay": 5,
+        "acceptanceGiven": true,
+        "acceptanceDay": 6,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "lapsingEventOccurred": true,
+        "eventDay": 5,
+        "acceptanceGiven": true,
+        "acceptanceDay": 5,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "lapsingEventOccurred": true,
+        "eventDay": 5,
+        "acceptanceGiven": true,
+        "acceptanceDay": 4,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "lapsingEventOccurred": true,
+        "eventDay": 5,
+        "acceptanceGiven": false,
+        "acceptanceDay": 6,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "lapsingEventOccurred": false,
+        "eventDay": 5,
+        "acceptanceGiven": true,
+        "acceptanceDay": 6,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerMade": false,
+        "lapsingEventOccurred": true,
+        "eventDay": 5,
+        "acceptanceGiven": true,
+        "acceptanceDay": 6,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "lapsingEventOccurred": true,
+        "eventDay": 5,
+        "acceptanceGiven": true,
+        "acceptanceDay": 6,
+        "noSpecialLaw": false,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "lapsingEventOccurred": true,
+        "eventDay": 5,
+        "acceptanceGiven": true,
+        "acceptanceDay": 6,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": false
+      },
+      "supports": false
+    }
+  ]
+}
