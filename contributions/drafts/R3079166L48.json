@@ -2,14 +2,14 @@
   "source": "R3079166L48:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
   "quote": "סכום שכר המינימום לא יפחת בשום מקרה עקב עדכונו על פי חוק זה.",
   "effect": "Updating the minimum wage under this Law would yield a lower amount than before, but under §5 the update cannot lower it, so the minimum wage after the update is not less than amountBeforeUpdate.",
-  "limits": "updateUnderThisLaw means the change results from an update under this Law, such as the 1 April recalculation at 47.5% of the average wage under the §1 definition or an increase under §4. amountBeforeUpdate is the minimum wage in force just before the update and computedAfterUpdate is the amount the update formula would give, both in agorot per month. A change made by other legislation (for example a later amendment or a temporary order like §21), or lower rates set by regulations under §§16-17 for young workers or workers with disabilities, is not an update under this Law and is not covered. Does not determine the new amount when the formula gives more, or the publication duty under §6.",
+  "limits": "updateUnderThisLaw means the change results from an update under this Law, such as the 1 April recalculation at 47.5% of the average wage under the §1 definition or an increase under §4. amountBeforeUpdate is the minimum wage in force just before the update and computedAfterUpdate is the amount the update formula would give, both in agorot per month. A change made by other legislation (for example a later amendment or a temporary order like §21), or lower rates set by regulations under §§16-17 for young workers or workers with disabilities, is not an update under this Law and is not covered. Does not determine the new amount when the formula gives more, or the publication duty under §6. Control: a lower recalculation outside this Law (updateUnderThisLaw false, computedAfterUpdate below amountBeforeUpdate) meets requires but is not supported.",
   "facts": {
     "updateUnderThisLaw": "Bool",
     "amountBeforeUpdate": "Nat",
     "computedAfterUpdate": "Nat"
   },
   "when": "updateUnderThisLaw and computedAfterUpdate < amountBeforeUpdate",
-  "requires": "updateUnderThisLaw and amountBeforeUpdate > computedAfterUpdate",
+  "requires": "computedAfterUpdate < amountBeforeUpdate",
   "examples": [
     {
       "input": {
@@ -48,6 +48,14 @@
         "updateUnderThisLaw": false,
         "amountBeforeUpdate": 557175,
         "computedAfterUpdate": 550000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "updateUnderThisLaw": false,
+        "amountBeforeUpdate": 557175,
+        "computedAfterUpdate": 400000
       },
       "supports": false
     }
