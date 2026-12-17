@@ -1,0 +1,150 @@
+{
+  "source": "R3084928L164:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "עובד רשאי לממש את הזכות לשעת הורות לבדו או לסירוגין עם בת זוגו",
+  "effect": "On the tested day the male employee may take the parenting hour under §7(c)(3) and §7b(a), alone or alternating with his partner.",
+  "limits": "Models §7b(a)(1)-(5) with the underlying right in §7(c)(3): one hour a day from the end of the birth-and-parenting period until four months after it, for a worker employed full-time as customary at the workplace or at least 174 hours a month, whichever is lower (employeeFullTimeOr174, dayInParentingHourWindow). Paragraph (2): both partners must give their own employers the signed First Schedule declaration no later than 21 days before the end of the birth-and-parenting period; if given later, the employee may exercise the right 21 days after delivery. When the later of the two declarations was given at least 21 days before the period ends, every day of the window is already 21 or more days after it, so both branches reduce to daysSinceLaterDeclaration >= 21 on the tested day. Day 21 itself is treated as allowed; counting conventions are not resolved. declarationsSpecifyDays covers paragraph (3) (number of days and specific weekdays). dayMatchesDeclaration covers paragraph (4): the day follows the declaration, a one-time agreed deviation between the relevant employee and employer, or a permanent change made by a further declaration 21 days ahead (one month ahead if either partner works shifts); that timing is not modeled separately. withinJointQuota covers paragraph (5): total hours taken by both partners do not exceed what the mother could take alone. Not modeled: the alternative shift-work arrangement in §7b(b) for Second Schedule industries, regulations under §7b(c), application to adoptive, intended and foster parents under §9ג-§9ו, and remedies. A false result leaves other grounds, such as a workplace custom or agreement (§23), open.",
+  "facts": {
+    "employeeFullTimeOr174": "Bool",
+    "dayInParentingHourWindow": "Bool",
+    "partnerConsented": "Bool",
+    "bothDeclarationsDelivered": "Bool",
+    "declarationsSpecifyDays": "Bool",
+    "daysSinceLaterDeclaration": "Nat",
+    "dayMatchesDeclaration": "Bool",
+    "withinJointQuota": "Bool"
+  },
+  "when": "employeeFullTimeOr174 and dayInParentingHourWindow and partnerConsented and bothDeclarationsDelivered and declarationsSpecifyDays and daysSinceLaterDeclaration >= 21 and dayMatchesDeclaration and withinJointQuota",
+  "requires": "partnerConsented and daysSinceLaterDeclaration >= 21",
+  "examples": [
+    {
+      "input": {
+        "employeeFullTimeOr174": true,
+        "dayInParentingHourWindow": true,
+        "partnerConsented": true,
+        "bothDeclarationsDelivered": true,
+        "declarationsSpecifyDays": true,
+        "daysSinceLaterDeclaration": 21,
+        "dayMatchesDeclaration": true,
+        "withinJointQuota": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeFullTimeOr174": true,
+        "dayInParentingHourWindow": true,
+        "partnerConsented": true,
+        "bothDeclarationsDelivered": true,
+        "declarationsSpecifyDays": true,
+        "daysSinceLaterDeclaration": 20,
+        "dayMatchesDeclaration": true,
+        "withinJointQuota": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFullTimeOr174": true,
+        "dayInParentingHourWindow": true,
+        "partnerConsented": true,
+        "bothDeclarationsDelivered": true,
+        "declarationsSpecifyDays": true,
+        "daysSinceLaterDeclaration": 60,
+        "dayMatchesDeclaration": true,
+        "withinJointQuota": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeFullTimeOr174": true,
+        "dayInParentingHourWindow": true,
+        "partnerConsented": false,
+        "bothDeclarationsDelivered": true,
+        "declarationsSpecifyDays": true,
+        "daysSinceLaterDeclaration": 21,
+        "dayMatchesDeclaration": true,
+        "withinJointQuota": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFullTimeOr174": true,
+        "dayInParentingHourWindow": true,
+        "partnerConsented": true,
+        "bothDeclarationsDelivered": false,
+        "declarationsSpecifyDays": true,
+        "daysSinceLaterDeclaration": 21,
+        "dayMatchesDeclaration": true,
+        "withinJointQuota": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFullTimeOr174": true,
+        "dayInParentingHourWindow": true,
+        "partnerConsented": true,
+        "bothDeclarationsDelivered": true,
+        "declarationsSpecifyDays": false,
+        "daysSinceLaterDeclaration": 21,
+        "dayMatchesDeclaration": true,
+        "withinJointQuota": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFullTimeOr174": true,
+        "dayInParentingHourWindow": true,
+        "partnerConsented": true,
+        "bothDeclarationsDelivered": true,
+        "declarationsSpecifyDays": true,
+        "daysSinceLaterDeclaration": 21,
+        "dayMatchesDeclaration": false,
+        "withinJointQuota": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFullTimeOr174": true,
+        "dayInParentingHourWindow": true,
+        "partnerConsented": true,
+        "bothDeclarationsDelivered": true,
+        "declarationsSpecifyDays": true,
+        "daysSinceLaterDeclaration": 21,
+        "dayMatchesDeclaration": true,
+        "withinJointQuota": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFullTimeOr174": false,
+        "dayInParentingHourWindow": true,
+        "partnerConsented": true,
+        "bothDeclarationsDelivered": true,
+        "declarationsSpecifyDays": true,
+        "daysSinceLaterDeclaration": 21,
+        "dayMatchesDeclaration": true,
+        "withinJointQuota": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeFullTimeOr174": true,
+        "dayInParentingHourWindow": false,
+        "partnerConsented": true,
+        "bothDeclarationsDelivered": true,
+        "declarationsSpecifyDays": true,
+        "daysSinceLaterDeclaration": 21,
+        "dayMatchesDeclaration": true,
+        "withinJointQuota": true
+      },
+      "supports": false
+    }
+  ]
+}
