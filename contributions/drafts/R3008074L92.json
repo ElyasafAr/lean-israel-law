@@ -2,20 +2,22 @@
   "source": "R3008074L92:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
   "quote": "התפטר עובד עונתי לאחר שעבד לפחות שלוש עונות רצופות באותו מקום עבודה מחמת שלא הובטחה לו עבודה רצופה באותו מקום עבודה - רואים אותו כאילו פוטר.",
   "effect": "The seasonal employee is treated as dismissed.",
-  "limits": "Covers §11(ב). Other severance conditions and resignation grounds are not modeled.",
+  "limits": "Covers §11(ב). The three consecutive seasons must be at the same workplace (`seasonsAtSameWorkplace`): seasons split between workplaces do not count. The resignation must be because continuous work at that workplace was not guaranteed (`resignedBecauseContinuousWorkNotGuaranteed`): a resignation for an unrelated reason does not pass. Other severance conditions and resignation grounds are not modeled.",
   "facts": {
     "seasonalEmployeeResigned": "Bool",
     "consecutiveSeasons": "Nat",
-    "continuousWorkNotGuaranteed": "Bool"
+    "seasonsAtSameWorkplace": "Bool",
+    "resignedBecauseContinuousWorkNotGuaranteed": "Bool"
   },
-  "when": "seasonalEmployeeResigned and consecutiveSeasons >= 3 and continuousWorkNotGuaranteed",
+  "when": "seasonalEmployeeResigned and consecutiveSeasons >= 3 and seasonsAtSameWorkplace and resignedBecauseContinuousWorkNotGuaranteed",
   "requires": "consecutiveSeasons >= 3",
   "examples": [
     {
       "input": {
         "seasonalEmployeeResigned": true,
         "consecutiveSeasons": 3,
-        "continuousWorkNotGuaranteed": true
+        "seasonsAtSameWorkplace": true,
+        "resignedBecauseContinuousWorkNotGuaranteed": true
       },
       "supports": true
     },
@@ -23,7 +25,8 @@
       "input": {
         "seasonalEmployeeResigned": true,
         "consecutiveSeasons": 2,
-        "continuousWorkNotGuaranteed": true
+        "seasonsAtSameWorkplace": true,
+        "resignedBecauseContinuousWorkNotGuaranteed": true
       },
       "supports": false
     },
@@ -31,7 +34,17 @@
       "input": {
         "seasonalEmployeeResigned": true,
         "consecutiveSeasons": 3,
-        "continuousWorkNotGuaranteed": false
+        "seasonsAtSameWorkplace": false,
+        "resignedBecauseContinuousWorkNotGuaranteed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seasonalEmployeeResigned": true,
+        "consecutiveSeasons": 3,
+        "seasonsAtSameWorkplace": true,
+        "resignedBecauseContinuousWorkNotGuaranteed": false
       },
       "supports": false
     },
@@ -39,7 +52,8 @@
       "input": {
         "seasonalEmployeeResigned": false,
         "consecutiveSeasons": 3,
-        "continuousWorkNotGuaranteed": true
+        "seasonsAtSameWorkplace": true,
+        "resignedBecauseContinuousWorkNotGuaranteed": true
       },
       "supports": false
     }
