@@ -2,14 +2,15 @@
   "source": "R3085755L165:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": "מסר המשכיר את הדירה כשהיא אינה ראויה למגורים, יראו במסירה כאמור הפרת חוזה",
   "effect": "The landlord delivered a residential rental that is unfit for habitation, so §25F(b) treats the delivery as a breach of contract.",
-  "limits": "residentialLease means a residential lease covered by Chapter 2A (applicability under §25A is an input, not decided here). delivered means the landlord delivered the flat. firstScheduleDefect means one of the First Schedule conditions holds, which §25F(a) deems unfit. otherwiseUnfit covers a flat found unfit for other reasons; the Law does not say the schedule is exhaustive, and that reading is an input. Does not list the First Schedule items, model remedies under the Remedies Law, the §25H repair duties, or tenant waivers.",
+  "limits": "residentialLease means a 'residential lease' as defined in §25A (a lease granting a right to rent a flat for residence); §25F is in Part F (סימן ו') of Chapter A. excludedBy25T means §25T(a) takes the lease out of that part: a hotel or holiday flat, an institution, sheltered housing, student or worker dormitories, a flat under the Tenant Protection Law, a lease of up to three months with no option to extend, a lease over ten years the landlord cannot end earlier, rent above the indexed monthly cap (20,000 NIS in the pinned text), or a type the Minister excluded. delivered means the landlord delivered the flat. firstScheduleDefect means one of the First Schedule conditions holds, which §25F(a) deems unfit. otherwiseUnfit covers a flat found unfit for other reasons; the Law does not say the schedule is exhaustive, and that reading is an input. Does not list the First Schedule items, model remedies under the Remedies Law, the §25H repair duties, or tenant waivers.",
   "facts": {
     "residentialLease": "Bool",
+    "excludedBy25T": "Bool",
     "delivered": "Bool",
     "firstScheduleDefect": "Bool",
     "otherwiseUnfit": "Bool"
   },
-  "when": "residentialLease and delivered and (firstScheduleDefect or otherwiseUnfit)",
+  "when": "residentialLease and not excludedBy25T and delivered and (firstScheduleDefect or otherwiseUnfit)",
   "requires": "delivered and (firstScheduleDefect or otherwiseUnfit)",
   "examples": [
     {
@@ -17,7 +18,8 @@
         "residentialLease": true,
         "delivered": true,
         "firstScheduleDefect": true,
-        "otherwiseUnfit": false
+        "otherwiseUnfit": false,
+        "excludedBy25T": false
       },
       "supports": true
     },
@@ -26,7 +28,8 @@
         "residentialLease": true,
         "delivered": true,
         "firstScheduleDefect": false,
-        "otherwiseUnfit": true
+        "otherwiseUnfit": true,
+        "excludedBy25T": false
       },
       "supports": true
     },
@@ -35,7 +38,8 @@
         "residentialLease": true,
         "delivered": true,
         "firstScheduleDefect": false,
-        "otherwiseUnfit": false
+        "otherwiseUnfit": false,
+        "excludedBy25T": false
       },
       "supports": false
     },
@@ -44,7 +48,8 @@
         "residentialLease": false,
         "delivered": true,
         "firstScheduleDefect": true,
-        "otherwiseUnfit": false
+        "otherwiseUnfit": false,
+        "excludedBy25T": false
       },
       "supports": false
     },
@@ -52,6 +57,17 @@
       "input": {
         "residentialLease": true,
         "delivered": false,
+        "firstScheduleDefect": true,
+        "otherwiseUnfit": false,
+        "excludedBy25T": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "excludedBy25T": true,
+        "delivered": true,
         "firstScheduleDefect": true,
         "otherwiseUnfit": false
       },
