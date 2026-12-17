@@ -2,14 +2,14 @@
   "source": "R3079892L400:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
   "quote": ": (א) נפטר לקוח שנטל הלוואה לדיור מתאגיד בנקאי, ידחה התאגיד הבנקאי, לבקשת מי שחייב לפרוע את ההלוואה (בסעיף זה - החייב), את מועדי פירעון ההלוואה לתקופה שביקש החייב, שלא תעלה על 12 חודשים ממועד הפטירה, ובלבד שהציג לפני התאגיד הבנקאי תעודת פטירה.",
   "effect": "The banking corporation must defer the housing loan repayment dates.",
-  "limits": "Covers §9h2(a). Charges and repayment of deferred instalments are not modeled.",
+  "limits": "Covers §9h2(a). `deferralEndsWithinYearOfDeath` compares the actual end date of the requested deferral with the first anniversary of the date of death: true on the anniversary, false on the following day. Charges and repayment of deferred instalments are not modeled.",
   "facts": {
     "borrowerDied": "Bool",
     "requestByPersonLiableToRepay": "Bool",
     "deathCertificatePresented": "Bool",
-    "monthsDeferredFromDeath": "Nat"
+    "deferralEndsWithinYearOfDeath": "Bool"
   },
-  "when": "borrowerDied and requestByPersonLiableToRepay and deathCertificatePresented and monthsDeferredFromDeath <= 12",
+  "when": "borrowerDied and requestByPersonLiableToRepay and deathCertificatePresented and deferralEndsWithinYearOfDeath",
   "requires": "borrowerDied and deathCertificatePresented",
   "examples": [
     {
@@ -17,7 +17,7 @@
         "borrowerDied": true,
         "requestByPersonLiableToRepay": true,
         "deathCertificatePresented": true,
-        "monthsDeferredFromDeath": 12
+        "deferralEndsWithinYearOfDeath": true
       },
       "supports": true
     },
@@ -26,7 +26,7 @@
         "borrowerDied": true,
         "requestByPersonLiableToRepay": true,
         "deathCertificatePresented": true,
-        "monthsDeferredFromDeath": 13
+        "deferralEndsWithinYearOfDeath": false
       },
       "supports": false
     },
@@ -35,7 +35,7 @@
         "borrowerDied": true,
         "requestByPersonLiableToRepay": false,
         "deathCertificatePresented": true,
-        "monthsDeferredFromDeath": 12
+        "deferralEndsWithinYearOfDeath": true
       },
       "supports": false
     },
@@ -44,7 +44,7 @@
         "borrowerDied": true,
         "requestByPersonLiableToRepay": true,
         "deathCertificatePresented": false,
-        "monthsDeferredFromDeath": 12
+        "deferralEndsWithinYearOfDeath": true
       },
       "supports": false
     },
@@ -53,7 +53,7 @@
         "borrowerDied": false,
         "requestByPersonLiableToRepay": true,
         "deathCertificatePresented": true,
-        "monthsDeferredFromDeath": 12
+        "deferralEndsWithinYearOfDeath": true
       },
       "supports": false
     }
