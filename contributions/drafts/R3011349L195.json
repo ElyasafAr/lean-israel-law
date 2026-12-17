@@ -1,0 +1,137 @@
+{
+  "source": "R3011349L195:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "תחול על מזמין השירות אחריות אזרחית כלפי עובד של הקבלן המועסק אצלו",
+  "effect": "The service recipient bears civil liability under §25 toward this contractor's worker employed at its premises for the unfulfilled duty, even without the §25(a)(1)-(2) thresholds (four workers, six months), and the §27 defenses are unavailable.",
+  "limits": "Models §28(a) with the §25 elements it leaves in place. serviceRecipient: receives, in its business, profession or public activity, a First Schedule service from a contractor (§2). contractorDutyUnfulfilled: the contractor's duty toward the worker under an enactment in the Third Schedule or an extension-order provision listed in §25(b). The §25(a)(3) notice condition still applies: a written demand by the worker to the contractor plus written notice to the recipient (possibly by a workers' organization; a lawsuit is not such notice), or a written notice by a labour inspector; noticeDelivered is that input. The duty must remain unfulfilled when 30 days from delivery end; the draft requires more than 30 whole days (day 30 false, day 31 true), and the exact end-of-day convention is left open. The three contract conditions of §28(a)(1)-(3) (missing written wage components, minimum wage cost, contractor declaration and recipient undertaking; minimum wage cost below the hourly value set under §28(b); recipient actually paying less than that hourly value) are inputs; the hourly values come from 2023 regulations not in this source. Not modeled: the alternative route in §26(b) (no reporting channel), the period of liability (time the worker served at the recipient), the determining day in §25(c), the limitation rule in §30, criminal liability, and §49 (rights cannot be waived). §46 says the Law creates no employment relationship with the recipient. The State is treated like any recipient (§50). A false result only means this draft does not establish the liability.",
+  "facts": {
+    "serviceRecipient": "Bool",
+    "workerEmployedAtRecipient": "Bool",
+    "contractorDutyUnfulfilled": "Bool",
+    "noticeDelivered": "Bool",
+    "daysSinceNotice": "Nat",
+    "missingWrittenTerms": "Bool",
+    "minimumCostBelowHourValue": "Bool",
+    "paidBelowHourValue": "Bool"
+  },
+  "when": "serviceRecipient and workerEmployedAtRecipient and contractorDutyUnfulfilled and noticeDelivered and daysSinceNotice > 30 and (missingWrittenTerms or minimumCostBelowHourValue or paidBelowHourValue)",
+  "requires": "daysSinceNotice > 30 and (missingWrittenTerms or minimumCostBelowHourValue or paidBelowHourValue)",
+  "examples": [
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "contractorDutyUnfulfilled": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "contractorDutyUnfulfilled": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 30,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "contractorDutyUnfulfilled": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "missingWrittenTerms": false,
+        "minimumCostBelowHourValue": true,
+        "paidBelowHourValue": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "contractorDutyUnfulfilled": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 90,
+        "missingWrittenTerms": false,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "contractorDutyUnfulfilled": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "missingWrittenTerms": false,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "contractorDutyUnfulfilled": true,
+        "noticeDelivered": false,
+        "daysSinceNotice": 31,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "contractorDutyUnfulfilled": false,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": false,
+        "contractorDutyUnfulfilled": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": false,
+        "workerEmployedAtRecipient": true,
+        "contractorDutyUnfulfilled": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    }
+  ]
+}
