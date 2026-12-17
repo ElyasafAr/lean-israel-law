@@ -2,14 +2,14 @@
   "source": "R3079892L427:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
   "quote": "תאגיד בנקאי לא יגבה מלקוחותיו עמלה בסכום או בשיעור העולה על הסכום או השיעור שנקבעו בתעריפון שפרסם של התאגיד הבנקאי",
   "effect": "A banking corporation charged a fee above its published tariff, or not as that tariff sets out, which §9J1 forbids.",
-  "limits": "bankingCorporation means the party is a banking corporation. chargedFee and tariffFee are the fee charged and the tariff amount, in the same unit (agorot, or basis points for a rate fee). followsTariffTerms means the charge otherwise follows the tariff provisions (when and how it is charged). Commencement and later amendments (2023, 2026) were not verified. Does not model §9J2 agreed lower fees, refunds or sanctions.",
+  "limits": "bankingCorporation means the party is a banking corporation. chargedFee and tariffFee are the fee charged and the tariff amount, in the same unit (agorot, or basis points for a rate fee). chargedFee 0 means no fee was collected, so nothing was charged against the tariff. followsTariffTerms means the charge otherwise follows the tariff provisions (when and how it is charged). Commencement and later amendments (2023, 2026) were not verified. Does not model §9J2 agreed lower fees, refunds or sanctions.",
   "facts": {
     "bankingCorporation": "Bool",
     "chargedFee": "Nat",
     "tariffFee": "Nat",
     "followsTariffTerms": "Bool"
   },
-  "when": "bankingCorporation and (chargedFee > tariffFee or not followsTariffTerms)",
+  "when": "bankingCorporation and chargedFee > 0 and (chargedFee > tariffFee or not followsTariffTerms)",
   "requires": "chargedFee > tariffFee or not followsTariffTerms",
   "examples": [
     {
@@ -45,6 +45,15 @@
         "chargedFee": 1200,
         "tariffFee": 1000,
         "followsTariffTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankingCorporation": true,
+        "chargedFee": 0,
+        "tariffFee": 1000,
+        "followsTariffTerms": false
       },
       "supports": false
     }
