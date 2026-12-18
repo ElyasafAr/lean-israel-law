@@ -53,7 +53,7 @@ def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
-def families(out):
+def families(out, *, report=False):
     """Reviewed spellings found in this index.
 
     Keep them out of the manifest. Finding IDs include its digest, so a new
@@ -63,7 +63,14 @@ def families(out):
                 for word in json.loads(path.read_text(encoding='utf-8'))}
     learned = json.loads((out / 'spelling.json').read_text(encoding='utf-8'))
     candidates = set(learned['words'].split())
-    return reviewed_spellings(observed | candidates, candidates)
+    reviewed = reviewed_spellings(observed | candidates, candidates)
+    # Drop only exact duplicates. Partial overlaps must not join unrelated words.
+    pairs = {tuple(sorted(pair)) for pair in learned["pairs"]}
+    duplicates = pairs.intersection(reviewed["families"])
+    if report and duplicates:
+        print(f"Already learned {len(duplicates)} pairs:", " ".join("/".join(pair) for pair in sorted(duplicates)))
+    reviewed["families"] = [group for group in reviewed["families"] if group not in duplicates]
+    return reviewed
 
 
 def build(laws, out, source=ROOT / 'source/wikisource', reports=ROOT / 'results'):
@@ -131,7 +138,7 @@ if __name__ == '__main__':
     data = ROOT / 'docs/data'
     laws = json.loads((data / 'laws.json').read_text(encoding='utf-8'))
     if args.families:
-        write(data / 'search/families.json', families(data / 'search'))
+        write(data / 'search/families.json', families(data / 'search', report=True))
     else:
         build(laws, data / 'search')
     validate(laws, data / 'search')

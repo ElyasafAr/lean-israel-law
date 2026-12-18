@@ -1031,7 +1031,8 @@
     });
   // A missing spelling file must leave literal titles, aliases and reports usable.
   const spellingIndex = Promise.all([
-    import("./hebrew-spelling.js" + version), readSearchFile("spelling"), readSearchFile("families")
+    import("./hebrew-spelling.js" + version), readSearchFile("spelling"),
+    readSearchFile("families").catch(() => undefined)
   ]).then(([module, index, reviewed]) => module.createSpellingSearch(index, reviewed))
     .catch(() => ({spellings: word => [word], spellingPattern: () => null}));
   Promise.all([records, spellingIndex])

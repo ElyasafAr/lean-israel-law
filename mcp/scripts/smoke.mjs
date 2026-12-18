@@ -136,6 +136,12 @@ try {
     const literal = await call("search_laws", {query, exact_spelling: true});
     assert.ok(!literal.laws.some(law => law.title === title));
   }
+  for (const query of ["ייכנס", "פטורין"]) {
+    const expanded = await call("search_laws", { query });
+    const literal = await call("search_laws", { query, exact_spelling: true });
+    assert.deepEqual(expanded.laws, literal.laws);
+    assert.equal(expanded.total, literal.total);
+  }
   const fragment = await call("search_laws", {
     query: "גמלאות זקנה ושאירים מיוחדות לתושבי ישראל",
   });

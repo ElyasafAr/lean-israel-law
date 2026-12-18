@@ -118,9 +118,15 @@ class SpellingTests(unittest.TestCase):
             (ROOT / "tools/hebrew_families.txt").read_text(encoding="utf-8"))]
         for a, b in [("הפרטה", "הפרתה"), ("מיטה", "מיתה"), ("שליטה", "שליטא"),
                      ("חומרה", "חומרא"), ("טובין", "טובים"), ("בנין", "בנים"),
+                     ("יכנס", "ייכנס"), ("יכנסו", "ייכנסו"), ("פטורין", "פיטורין"),
                      ("פטורים", "פיטורים"), ("עצמאות", "עצמות"), ("פירוט", "פירות")]:
             self.assertFalse(any({a, b} <= family for family in linked), (a, b))
 
     def test_committed_families_match_the_reviewed_list_and_postings(self):
         site = ROOT / "docs/data"
         validate(json.loads((site / "laws.json").read_text(encoding="utf-8")), site / "search")
+        learned = json.loads((site / "search/spelling.json").read_text(encoding="utf-8"))
+        extra = json.loads((site / "search/families.json").read_text(encoding="utf-8"))
+        pairs = {tuple(sorted(pair)) for pair in learned["pairs"]}
+        self.assertTrue(pairs.isdisjoint(map(tuple, extra["families"])))
+        self.assertIn(["פיטורים", "פיטורין"], extra["families"])
