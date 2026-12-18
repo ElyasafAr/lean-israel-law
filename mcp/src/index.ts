@@ -144,7 +144,7 @@ function createServer(data: SnapshotData) {
 
   registerReadTool("search_laws", {
     title: "Search legislation / חיפוש חקיקה",
-    description: "Find instruments by Hebrew title or published citation excerpt. Searches normalized substrings with Hebrew spelling variants, ranks exact titles first, and returns Wikisource links. Set area to separate meanings, such as employment and tenancy. The snapshot supplies citation excerpts for search and section labels for browsing.",
+    description: "Inferred areas are search suggestions. Check areas_method for how they were assigned. Find instruments by Hebrew title or published citation excerpt. Searches normalized substrings with Hebrew spelling variants, ranks exact titles first, and returns Wikisource links. Set area to separate meanings, such as employment and tenancy. The snapshot supplies citation excerpts for search and section labels for browsing.",
     inputSchema: searchInput,
   }, async ({ query, exact_spelling = false, area, offset = 0, limit = 10 }) => {
     const needle = normalizeSearch(query);
@@ -159,7 +159,10 @@ function createServer(data: SnapshotData) {
     const { items, total } = findMatches(titles, excerpts, needle, offset, limit, exact_spelling, areaIndex);
     return reply(snapshot, {
       query, exact_spelling, area: area ?? null, ...page(offset, items.length, total),
-      laws: items.map(law => ({ ...law, areas: areaNames(snapshot, law.areas), wikisource_url: wikisource(law.title) })),
+      laws: items.map(law => ({
+        ...law, areas: areaNames(snapshot, law.areas), areas_inferred: law.areas_from !== null,
+        wikisource_url: wikisource(law.title),
+      })),
     });
   });
 
@@ -180,6 +183,7 @@ function createServer(data: SnapshotData) {
       revision: law.revision, pinned_source_url: pinnedSource(law.revision),
       knesset_id: law.knesset_id,
       areas: areaNames(snapshot, law.areas), areas_from: law.areas_from,
+      areas_method: law.areas_method, areas_inferred: law.areas_from !== null,
       areas_source_url: snapshot.areas_source, areas_retrieved: snapshot.areas_retrieved,
       registry_status: status?.[0] ?? null,
       in_force: status ? status[0] === "תקף" : null,

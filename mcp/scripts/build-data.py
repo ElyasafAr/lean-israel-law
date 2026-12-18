@@ -175,6 +175,7 @@ def build(directory):
     # and make-site.py preserve that order, including subpages with shared Knesset IDs.
     areas = read_json(AREAS)
     require(len(areas["laws"]) == len(rows), "Area tags and site law count differ")
+    require(areas["method"].keys() == areas["via"].keys(), "Missing area provenance")
     laws = {}
     expected_faults = {}
     for index, (row, revision, (id, record)) in enumerate(zip(rows, revisions, instruments)):
@@ -192,6 +193,7 @@ def build(directory):
             "proofs": proofs, "sections": sections, "revision": revision,
             "areas": areas["laws"][index],
             "areas_from": rows[areas["via"][str(index)]][0] if str(index) in areas["via"] else None,
+            "areas_method": areas["method"].get(str(index), "knesset" if areas["laws"][index] else None),
         }
         expected_faults[title] = faults
 
@@ -283,7 +285,8 @@ def build(directory):
         for title, law in laws.items():
             id, display_title = law["id"], law["display_title"]
             keys = list(dict.fromkeys([normalize(title), normalize(display_title)]))
-            title_line = compact([id, title, display_title, law["areas"]]) + "\t" + "|".join(keys) + "\n"
+            title_fields = [id, title, display_title, law["areas"], law["areas_from"], law["areas_method"]]
+            title_line = compact(title_fields) + "\t" + "|".join(keys) + "\n"
             titles.write(title_line)
             locations = defaultdict(list)
             for site, field, text in fragments[title]:

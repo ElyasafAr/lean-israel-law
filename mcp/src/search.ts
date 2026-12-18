@@ -1,9 +1,11 @@
 import { createSpellingSearch } from "../../site-src/hebrew-spelling.js";
 import spellingData from "../../docs/data/search/spelling.json";
+import reviewedSpellings from "../../docs/data/search/families.json";
 
-const { spellingPattern } = createSpellingSearch(spellingData);
+const { spellingPattern } = createSpellingSearch(spellingData, reviewedSpellings);
 
-type Title = [id: string, title: string, displayTitle: string, areas: number[]];
+type Title = [id: string, title: string, displayTitle: string, areas: number[],
+  areasFrom: string | null, areasMethod: string | null];
 type Excerpt = [titleOffset: number, site: string, field: string, text: string];
 
 export function normalizeSearch(text: string): string {
@@ -66,13 +68,14 @@ export function findMatches(titles: string, excerpts: string, query: string, off
   // An area narrows the matches and keeps their order.
   const order = area === null ? found : found.filter(start => entry(start)[3].includes(area));
   const items = order.slice(offset, offset + limit).map(start => {
-    const [id, title, display_title, areas] = entry(start);
+    const [id, title, display_title, areas, areas_from, areas_method] = entry(start);
+    const law = { id, title, display_title, areas, areas_from, areas_method };
     const excerptStart = excerptMatches.get(start);
-    if (excerptStart === undefined) return { id, title, display_title, areas, matched_on: "title" };
+    if (excerptStart === undefined) return { ...law, matched_on: "title" };
     const [, site, field, text]: Excerpt = JSON.parse(
       excerpts.slice(excerptStart, excerpts.indexOf("\t", excerptStart)),
     );
-    return { id, title, display_title, areas, matched_on: "citation_excerpt", excerpt: { site, field, text } };
+    return { ...law, matched_on: "citation_excerpt", excerpt: { site, field, text } };
   });
   return { items, total: order.length };
 }

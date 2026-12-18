@@ -23,8 +23,9 @@ We share the resulting corpus in [the title index](IlLaw/Index.lean),
 The MCP server repackages and indexes portions of the same corpus under
 the same licence.
 
-Registry names, identifiers, status and areas of law come from the
+Registry names, identifiers, status and direct subject tags come from the
 [Knesset national legislation database](https://main.knesset.gov.il/apps/legislation/main/laws).
+This project infers additional search tags from Wikisource references and titles.
 The [calculators](https://matanpaul.github.io/lean-israel-law/rules.html)
 link to rate tables from the National Insurance Institute and the Israel
 Tax Authority. The [pension model notes](blocks/old-age-pension.md)

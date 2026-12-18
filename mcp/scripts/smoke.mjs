@@ -128,11 +128,19 @@ try {
     ["חוק שרות התעסוקה", "חוק שירות התעסוקה"],
     ["חוק פקוח על בתי ספר", "חוק פיקוח על בתי ספר"],
     ["חוק מסוי מיקרקעין", "חוק מיסוי מקרקעין (שבח ורכישה)"],
+    ["פקודת הנזיקים", "פקודת הנזיקין"],
+    ["חוק העונשים", "חוק העונשין"],
   ]) {
     const expanded = await call("search_laws", {query, limit: 1});
     assert.equal(expanded.laws[0].title, title);
     const literal = await call("search_laws", {query, exact_spelling: true});
     assert.ok(!literal.laws.some(law => law.title === title));
+  }
+  for (const query of ["ייכנס", "פטורין"]) {
+    const expanded = await call("search_laws", { query });
+    const literal = await call("search_laws", { query, exact_spelling: true });
+    assert.deepEqual(expanded.laws, literal.laws);
+    assert.equal(expanded.total, literal.total);
   }
   const fragment = await call("search_laws", {
     query: "גמלאות זקנה ושאירים מיוחדות לתושבי ישראל",
@@ -147,6 +155,25 @@ try {
   assert.ok(unknownArea.areas.some(area => area.he === "תעסוקה"));
   const [breaks] = (await call("search_laws", { query: "תקנות שעות עבודה בשמירה", limit: 1 })).laws;
   assert.equal((await call("get_law", { id: breaks.id, limit: 1 })).areas_from, "חוק שעות עבודה ומנוחה");
+  for (const [id, method, from] of [
+    ["1700749", "authority_clause", "חוק גמלאות לנושאי-משרה ברשויות השלטון"],
+    ["469572", "title", "חוק הטיס"],
+    ["321005", "ambiguous", "חוק בתי המשפט"],
+    [insurance.id, "knesset", null],
+  ]) {
+    const law = await call("get_law", { id, limit: 1 });
+    const [match] = (await call("search_laws", { query: law.title, limit: 1 })).laws;
+    assert.equal(match.id, id);
+    for (const result of [law, match]) {
+      assert.equal(result.areas_method, method);
+      assert.equal(result.areas_from, from);
+      assert.equal(result.areas_inferred, from !== null);
+    }
+    if (id === "1700749") {
+      assert.deepEqual(law.areas.map(a => a.he), ["פנסיה, ביטוח ושוק ההון", "שירות הציבור"]);
+      assert.equal((await call("search_laws", { query: law.title, area: "Public service" })).laws[0].id, id);
+    }
+  }
   await call("search_laws", { query: "״״" }, true);
   const pastSearchEnd = await call("search_laws", { query, offset: Number.MAX_SAFE_INTEGER });
   assert.equal(pastSearchEnd.total, search.total);

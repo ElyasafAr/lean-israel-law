@@ -114,6 +114,11 @@ For an unfamiliar word of at least four letters, search can also try
 adding or removing one internal י or ו when there is a single plausible
 match in the indexed vocabulary.
 
+A [reviewed list](tools/hebrew_families.txt) adds equivalent endings and
+spellings, such as משכנתה/משכנתא, נזיקין/נזיקים, תפיסה/תפישה and מסוים/מסויים.
+Verified stems match across inflections, such as נסיונם/ניסיונם.
+An unfamiliar ending such as משכנטה also works when one indexed word fits.
+
 The site shows the extra spellings it searches. Choose **Use exact spelling**
 to disable expansion. Some variants may be missed and different words can
 share a spelling. Results keep the original text, and expansion never
@@ -127,9 +132,10 @@ and their revision manifest in `source/wikisource/`.
 **Area of law.** A word can mean different things in different fields. Choose
 an area to keep only its texts, for example [שכר in employment law](https://matanpaul.github.io/lean-israel-law/laws.html?q=שכר&area=תעסוקה).
 The list counts the current results in each area. Laws carry the subject tags
-of the Knesset legislation database. [A short script](tools/law_areas.py) gives
-each regulation the areas of the law it cites as its source of authority, and
-the site names that law. The filter never changes the order of results.
+of the Knesset legislation database. For regulations, the site and MCP
+explain how [the index](tools/law_areas.py) inferred a subject from a reference
+or a title. These suggestions help with search and do not establish legal
+authority. The filter preserves result order.
 
 ## Compare definitions
 

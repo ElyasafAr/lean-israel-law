@@ -1,6 +1,39 @@
 // Search suggestions only. Preserve source spellings, IDs and Lean witnesses.
 // tools/hebrew_spelling.py builds the evidence and vocabulary for each snapshot.
+// Reviewed families come from tools/hebrew_families.txt.
 const prefixes = "ובכלמשה";
+// Similar contexts can join dismissal to exemption, or entering to convening.
+// Veto only these edges, including prefixed forms and guesses for unseen words.
+const distinct = new Map([
+  ["פטורין", "פיטורין"], ["פטורים", "פיטורים"],
+  ["יכנס", "ייכנס"], ["יכנסו", "ייכנסו"],
+]);
+
+/** @param {string} a @param {string} b */
+function differentWords(a, b) {
+  if (a.length > b.length) [a, b] = [b, a];
+  if (b.length !== a.length + 1) return false;
+  for (let i = 0; i <= 3; i++) {
+    if (distinct.get(a.slice(i)) === b.slice(i)) return true;
+    if (a[i] !== b[i] || !prefixes.includes(a[i])) break;
+  }
+  return false;
+}
+
+const endings = [["תה", "טה", "תא", "טא"], ["ה", "א"], ["ים", "ין"]];
+
+/** Same groups as ending_forms in the index builder. @param {string} word */
+function* endingEdits(word) {
+  if (word.length < 5 || word.length > 32) return;
+  for (const group of endings) {
+    const ending = group.find(end => word.endsWith(end));
+    if (!ending) continue;
+    for (const other of group) {
+      if (other !== ending) yield word.slice(0, -ending.length) + other;
+    }
+    return;
+  }
+}
 
 /** @param {string} word */
 function* edits(word) {
@@ -20,20 +53,28 @@ function* edits(word) {
   }
 }
 
-/** @param {{pairs: string[][], words: string, protected: string}} data */
-export function createSpellingSearch(data) {
+/**
+ * @param {{pairs: string[][], words: string, protected: string}} data
+ * @param {{families: string[][], aliases: string[][], protected: string}} reviewed
+ */
+export function createSpellingSearch(data, reviewed = { families: [], aliases: [], protected: "" }) {
   const known = new Set(data.words.split(" "));
-  const rare = new Set(data.protected.split(" "));
+  const rare = new Set([...data.protected.split(" "), ...reviewed.protected.split(" ")]);
   const evidence = new Map();
-  for (const [a, b] of data.pairs) {
-    for (const [word, alternative] of [[a, b], [b, a]]) {
+  for (const family of [...data.pairs, ...reviewed.families]) {
+    for (const word of family) {
       if (!evidence.has(word)) evidence.set(word, new Set());
-      evidence.get(word).add(alternative);
+      for (const other of family) if (other !== word) evidence.get(word).add(other);
     }
   }
 
+  // Spellings the corpus lacks. They lead to its forms, never the reverse.
+  for (const [word, ...forms] of reviewed.aliases) {
+    evidence.set(word, new Set([...evidence.get(word) || [], ...forms]));
+  }
+
   /** @param {string} word */
-  function spellings(word) {
+  function supported(word) {
     // Check both the whole word and stems with attached prepositions or articles.
     const forms = new Set([word]);
     for (let i = 0; i <= 3; i++) {
@@ -44,16 +85,28 @@ export function createSpellingSearch(data) {
       }
       if (stem.length <= 4 || !prefixes.includes(stem[0])) break;
     }
-    // Only guess for an unobserved spelling. Require a single real candidate,
-    // even when a query has several possible insertion or deletion positions.
+    return forms;
+  }
+
+  /** @param {string} word */
+  function candidatesFor(word) {
+    const forms = supported(word);
+    // Only guess for an unobserved spelling. Require a single real word, even
+    // when a query has several possible edits. Spellings of one word agree.
     if (forms.size > 1 || known.has(word) || rare.has(word)) return [...forms];
-    let candidate;
-    for (const other of edits(word)) {
-      if (!known.has(other)) continue;
-      if (candidate && other !== candidate) return [word];
-      candidate = other;
+    for (const guesses of [edits(word), endingEdits(word)]) {
+      const candidates = new Set([...guesses].filter(other => known.has(other)));
+      if (!candidates.size) continue;
+      const [first] = candidates;
+      const family = supported(first);
+      return [...candidates].every(other => family.has(other)) ? [word, ...family] : [word];
     }
-    return candidate ? [word, candidate] : [word];
+    return [word];
+  }
+
+  /** @param {string} word */
+  function spellings(word) {
+    return candidatesFor(word).filter(other => !differentWords(word, other));
   }
 
   /** @param {string} text */

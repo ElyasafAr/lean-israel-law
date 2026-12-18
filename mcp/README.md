@@ -13,8 +13,13 @@ session-free initialization. [MCP transport specification](https://modelcontextp
 | `project_stats` | Corpus and report totals, snapshot provenance and the status of the recorded reference proof run. |
 
 Pass `area` to `search_laws` to keep one area of law, for example `תעסוקה` or
-`Employment`. Results and `get_law` list each text's areas. `areas_from` names
-the enabling law when a regulation takes its areas from one.
+`Employment`. Results and `get_law` list each text's areas. `areas_method` is `knesset`
+for direct tags and null if unclassified. For inferred tags, `areas_inferred`
+is true and `areas_from` names the source of the tags. The method records
+a match in an authority clause (`authority_clause`), a front reference
+(`preamble`), competing laws (`ambiguous`), a similar cited name (`name`),
+a title alone (`title`) or an indirect reference (`indirect`). These are
+search suggestions. They do not establish the legal basis of a regulation.
 
 `search_laws` uses the same [corpus-derived spelling index](../tools/hebrew_spelling.py)
 as the website. Exact titles rank first, followed by spelling variants,

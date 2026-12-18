@@ -2,8 +2,11 @@
 
 ## Unreleased
 
-- Search results can be narrowed by area of law, on the site and through MCP. Laws use the Knesset's tags. Regulations take the areas of the law they cite as their source of authority.
-- אפשר לסנן את תוצאות החיפוש לפי תחום משפט, באתר וב־MCP. החוקים מסווגים לפי מאגר הכנסת, והתקנות לפי החוק שמכוחו הותקנו.
+- Filter search results by area of law on the site and through MCP. Both show the basis for suggested areas when a text has no direct Knesset classification.
+- אפשר לסנן את תוצאות החיפוש לפי תחום משפט באתר וב־MCP. כשאין סיווג ישיר ממאגר הכנסת, מוצג גם הבסיס לסיווג המשוער.
+
+- Search now matches equivalent Hebrew endings and more full and defective spellings, such as משכנתה/משכנתא, נזיקין/נזיקים and מסוים/מסויים. Verified stems match in every inflection, as in נסיונם/ניסיונם. Lookalikes such as הפרטה and הפרתה stay separate.
+- החיפוש מזהה סיומות חלופיות וצורות נוספות של כתיב מלא וחסר, למשל משכנתה/משכנתא, נזיקין/נזיקים ומסוים/מסויים. צורות כתיב שנבדקו מזוהות גם בנטיות המילה, כמו נסיונם/ניסיונם. מילים דומות כמו הפרטה והפרתה נשארות נפרדות.
 
 - Added 821 volunteer tasks from 17 laws covering consumer transactions, contracts, flights, housing, payments, credit and insurance. The picker now keeps schedule items followed by a publication note.
 - נוספו 821 משימות להתנדבות מתוך 17 חוקים בנושאי צרכנות, חוזים, טיסות, דיור, תשלומים, אשראי וביטוח. כעת גם פריטים בתוספת שאחריהם הערת פרסום נשארים בתור.

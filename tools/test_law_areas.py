@@ -40,6 +40,37 @@ class LawAreas(unittest.TestCase):
         }.items():
             self.assertEqual(self.enabling(title), law, title)
 
+    def test_authority_clause_wins_over_editorial_reference(self):
+        # Page 1700749, revision 2931635. The Basic Law appears in a note on line 9.
+        title = next(t for t in self.position if "הפסקת חברות בכנסת לפי הוראות סעיף 42ג" in t)
+        self.assertEqual(self.enabling(title), "חוק גמלאות לנושאי-משרה ברשויות השלטון")
+        self.assertEqual(self.areas(title), {"פנסיה, ביטוח ושוק ההון", "שירות הציבור"})
+        self.assertEqual(self.data["method"][self.position[title]], "authority_clause")
+
+    def test_title_only_is_an_inference(self):
+        # Page 469572, revision 3018457. No law is cited in the opening text.
+        title = "צו הטיס (הגבלות על הטיסה ואכרזת אזור אסור) (אזור הגדה המערבית)"
+        self.assertEqual(self.enabling(title), "חוק הטיס")
+        self.assertEqual(self.data["method"][self.position[title]], "title")
+        self.assertEqual(set(self.data["method"]), set(self.data["via"]))
+
+    def test_only_one_visible_law_in_a_grant_can_break_a_tie(self):
+        titles = {1: "חוק בתי המשפט", 2: "חוק הדוגמה"}
+        grant = '<מבוא> בתוקף סמכותי לפי [[=החוק|לחוק בתי המשפט [נוסח משולב], התשמ"ד-1984]]'
+        for suffix in ("\n----\n(([[חוק הדוגמה]]))", " (([[חוק הדוגמה]]))",
+                       " ובאישור ועדה לפי [[חוק הדוגמה]]"):
+            self.assertEqual(law_areas.clause_match(grant + suffix, titles), 1)
+        self.assertIsNone(law_areas.clause_match(grant + " ולפי [[חוק הדוגמה]]", titles))
+        self.assertIsNone(law_areas.clause_match(grant + "\nולפי [[חוק אחר]]", titles))
+        self.assertIsNone(law_areas.clause_match("(([[חוק הדוגמה]]))", titles))
+        self.assertEqual(self.data["method"][self.position["תקנות בתי המשפט (גישור)"]], "ambiguous")
+
+    def test_stale_clause_evidence_is_rejected(self):
+        revisions = json.loads((law_areas.ROOT / "docs/data/search/manifest.json").read_text(encoding="utf-8"))["revisions"]
+        revisions[revisions.index(2931635)] += 1
+        with self.assertRaisesRegex(ValueError, "Stale area"):
+            law_areas.build(self.laws, revisions=revisions)
+
     def test_general_powers_are_not_subjects(self):
         # These preambles cite only Basic Law: The Government or the 1948 transition laws.
         for title in ("צו סימני המסחר (איסלנד)", "תקנות סימני המסחר"):

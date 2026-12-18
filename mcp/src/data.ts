@@ -63,6 +63,7 @@ export type Law = {
   registry_status: [status: string, csvLine: number] | null;
   areas: number[];
   areas_from: string | null;
+  areas_method: string | null;
   has_findings: boolean;
 };
 

@@ -163,8 +163,6 @@ def write_site(out, counts, special, verified, laws):
     (out / "data/CalculatorChecks.lean").write_text(proofs, encoding="utf-8")
     (out / "data/results.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (out / "data/laws.json").write_text(json.dumps(laws, ensure_ascii=False), encoding="utf-8")
-    (out / "data/areas.json").write_text(
-        json.dumps(law_areas.build(laws), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     k = counts["kernel_proved"]
     he = {"same name as a corpus instrument, different year": "אותו שם כמו דבר חקיקה במאגר, שנה אחרת",
@@ -276,9 +274,13 @@ def main():
             else:
                 search_index.build(laws, index)
             search_index.validate(laws, index)
+            revisions = read_json(index / "manifest.json")["revisions"]
+            (out / "data/areas.json").write_text(
+                json.dumps(law_areas.build(laws, revisions=revisions), ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8")
             # tools/definitions.py writes these from the raw pages. Never reuse them for another catalog.
             shutil.copytree(SITE / "data/definitions", out / "data/definitions")
-            definitions.validate(laws, read_json(index / "manifest.json")["revisions"], out / "data/definitions")
+            definitions.validate(laws, revisions, out / "data/definitions")
             from finding_evidence import write_pages
             write_pages(ROOT, out / "data")
             previous = Path(tmp) / "previous"

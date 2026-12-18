@@ -212,7 +212,9 @@
       area = "";
       return;
     }
-    data.forEach((row, i) => areasByLaw.set(row, {tags: areas.laws[i], via: data[areas.via[i]]}));
+    data.forEach((row, i) => areasByLaw.set(row, {
+      tags: areas.laws[i], via: data[areas.via[i]], method: areas.method?.[i]
+    }));
     if (area !== "none" && !areas.areas.some(names => names[0] === area)) area = "";
   }
 
@@ -244,7 +246,7 @@
   }
 
   function areaLinks(row) {
-    const {tags, via} = areasByLaw.get(row);
+    const {tags, via, method} = areasByLaw.get(row);
     const box = el("div", null, "law-areas");
     box.append(el("strong", tr("תחומי משפט", "Areas of law")));
     const list = el("span", null, "sources");
@@ -254,7 +256,16 @@
     }
     box.append(tags.length ? list : el("small", tr("לא נרשם תחום", "No area recorded")));
     if (via) {
-      const note = el("small", tr("לפי ", "From "));
+      // The Knesset tags the linked law. Applying its tags here is an inference.
+      const reasons = {
+        authority_clause: ["סיווג משוער לפי החוק המוזכר בפסקת ההסמכה ", "Area inferred from the law named in the authority clause, "],
+        preamble: ["סיווג משוער לפי אזכור בפתיח של ", "Area inferred from an opening reference to "],
+        ambiguous: ["מוזכרים כמה חוקים. הסיווג המשוער מבוסס על ", "Several laws are mentioned. Area inferred from "],
+        name: ["סיווג משוער לפי דמיון לשם החוק המוזכר בפתיח ", "Area inferred from a similar name in the opening text, "],
+        title: ["סיווג משוער לפי התאמת הכותרת לשם ", "Area inferred from a title match with "],
+        indirect: ["סיווג משוער לפי הפניה עקיפה אל ", "Area inferred from an indirect reference to "]
+      };
+      const note = el("small", tr(...(reasons[method] || ["סיווג משוער לפי ", "Area inferred from "])));
       note.append(el("bdi", via[0]));
       box.append(note);
     }
@@ -1093,8 +1104,9 @@
     });
   // A missing spelling file must leave literal titles, aliases and reports usable.
   const spellingIndex = Promise.all([
-    import("./hebrew-spelling.js" + version), readSearchFile("spelling")
-  ]).then(([module, index]) => module.createSpellingSearch(index))
+    import("./hebrew-spelling.js" + version), readSearchFile("spelling"),
+    readSearchFile("families").catch(() => undefined)
+  ]).then(([module, index, reviewed]) => module.createSpellingSearch(index, reviewed))
     .catch(() => ({spellings: word => [word], spellingPattern: () => null}));
   // Without the areas file the search works as before and hides the filter.
   const areaIndex = laws && fetch("data/areas.json" + version)
