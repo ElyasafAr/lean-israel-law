@@ -16,6 +16,7 @@ from refs import check_alignment
 from validation import progress
 from model_index import models, search_models
 import definitions
+import law_areas
 import search_index
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -273,9 +274,13 @@ def main():
             else:
                 search_index.build(laws, index)
             search_index.validate(laws, index)
+            revisions = read_json(index / "manifest.json")["revisions"]
+            (out / "data/areas.json").write_text(
+                json.dumps(law_areas.build(laws, revisions=revisions), ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8")
             # tools/definitions.py writes these from the raw pages. Never reuse them for another catalog.
             shutil.copytree(SITE / "data/definitions", out / "data/definitions")
-            definitions.validate(laws, read_json(index / "manifest.json")["revisions"], out / "data/definitions")
+            definitions.validate(laws, revisions, out / "data/definitions")
             from finding_evidence import write_pages
             write_pages(ROOT, out / "data")
             previous = Path(tmp) / "previous"

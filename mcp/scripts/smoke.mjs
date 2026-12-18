@@ -146,12 +146,40 @@ try {
     query: "גמלאות זקנה ושאירים מיוחדות לתושבי ישראל",
   });
   assert.ok(fragment.laws.some(law => law.id === insurance.id && law.matched_on === "citation_excerpt"));
+  const wages = await call("search_laws", { query: "שכר" });
+  const employment = await call("search_laws", { query: "שכר", area: "תעסוקה" });
+  assert.ok(employment.total > 0 && employment.total < wages.total);
+  assert.ok(employment.laws.every(law => law.areas.some(area => area.en === "Employment")));
+  assert.equal((await call("search_laws", { query: "שכר", area: "employment" })).total, employment.total);
+  const unknownArea = await call("search_laws", { query: "שכר", area: "unknown" }, true);
+  assert.ok(unknownArea.areas.some(area => area.he === "תעסוקה"));
+  const [breaks] = (await call("search_laws", { query: "תקנות שעות עבודה בשמירה", limit: 1 })).laws;
+  assert.equal((await call("get_law", { id: breaks.id, limit: 1 })).areas_from, "חוק שעות עבודה ומנוחה");
+  for (const [id, method, from] of [
+    ["1700749", "authority_clause", "חוק גמלאות לנושאי-משרה ברשויות השלטון"],
+    ["469572", "title", "חוק הטיס"],
+    ["321005", "ambiguous", "חוק בתי המשפט"],
+    [insurance.id, "knesset", null],
+  ]) {
+    const law = await call("get_law", { id, limit: 1 });
+    const [match] = (await call("search_laws", { query: law.title, limit: 1 })).laws;
+    assert.equal(match.id, id);
+    for (const result of [law, match]) {
+      assert.equal(result.areas_method, method);
+      assert.equal(result.areas_from, from);
+      assert.equal(result.areas_inferred, from !== null);
+    }
+    if (id === "1700749") {
+      assert.deepEqual(law.areas.map(a => a.he), ["פנסיה, ביטוח ושוק ההון", "שירות הציבור"]);
+      assert.equal((await call("search_laws", { query: law.title, area: "Public service" })).laws[0].id, id);
+    }
+  }
   await call("search_laws", { query: "״״" }, true);
   const pastSearchEnd = await call("search_laws", { query, offset: Number.MAX_SAFE_INTEGER });
   assert.equal(pastSearchEnd.total, search.total);
   assert.equal(pastSearchEnd.next_offset, null);
   assert.deepEqual(pastSearchEnd.laws, []);
-  console.log("PASS search_laws title, Hebrew spelling, niqqud, excerpt and pagination");
+  console.log("PASS search_laws title, Hebrew spelling, area of law, niqqud, excerpt and pagination");
 
   const law = await call("get_law", { id: insurance.id, limit: 1 });
   assert.equal(law.sections[0].label, "1");

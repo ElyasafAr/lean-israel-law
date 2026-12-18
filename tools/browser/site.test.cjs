@@ -1190,3 +1190,70 @@ for (const lang of ["he","en"]) {
     assert.equal(await p.locator("#community li").count(),0);
   });
 }
+
+test("area of law narrows results, keeps their order and explains inherited areas", async t => {
+  const page = await open(t, "he", "laws.html?q=" + encodeURIComponent("שכר"));
+  const total = async () => {
+    await page.waitForFunction(() => {
+      const line = document.querySelector(".result-line");
+      return line && !/מחפשים|Searching/.test(line.textContent);
+    });
+    return Number((await page.textContent(".result-line [role=status]")).match(/(?:מתוך|of) ([\d,]+)/)[1].replace(",", ""));
+  };
+  const all = await total();
+  const label = await page.textContent("#area option[value='תעסוקה']");
+  const count = Number(label.match(/\(([\d,]+)\)/)[1].replace(",", ""));
+  await page.selectOption("#area", "תעסוקה");
+  assert.equal(await total(), count);
+  assert.ok(count > 0 && count < all);
+  assert.equal(new URL(page.url()).searchParams.get("area"), "תעסוקה");
+
+  // The choice survives a reload and a language change.
+  await page.reload();
+  assert.equal(await total(), count);
+  await page.click("#lang");
+  assert.match(await page.locator("#area option:checked").textContent(), /^Employment \(/);
+  await page.click(".result-line button");
+  assert.equal(await page.inputValue("#area"), "");
+  assert.equal(new URL(page.url()).searchParams.get("area"), null);
+
+  await page.fill("#q", "תקנות שעות עבודה בשמירה");
+  await page.locator(".law-toggle").first().click();
+  const areas = page.locator(".law-areas").first();
+  assert.match(await areas.textContent(), /Employment.*inferred from an opening reference to חוק שעות עבודה ומנוחה/);
+  await areas.locator("a").first().click();
+  await page.waitForSelector(".tablebox");
+  assert.equal(await page.inputValue("#area"), "תעסוקה");
+});
+
+test("the catalog explains authority, title and ambiguous area matches in both languages", async t => {
+  const page = await open(t, "he", "laws.html");
+  await page.waitForSelector("td.instrument");
+  const titles = JSON.parse(read("data/laws.json")).map(row => row[0]);
+  const examples = [
+    ["הפסקת חברות בכנסת לפי הוראות סעיף 42ג", /פנסיה.*שירות הציבור.*פסקת ההסמכה.*חוק גמלאות/, /Public service.*inferred.*authority clause/],
+    ["צו הטיס (הגבלות על הטיסה ואכרזת אזור אסור) (אזור הגדה המערבית)", /משוער לפי התאמת הכותרת.*חוק הטיס/, /inferred from a title match with חוק הטיס/],
+    ["תקנות בתי המשפט (גישור)", /מוזכרים כמה חוקים/, /Several laws are mentioned.*inferred/],
+  ];
+  for (const [part, hebrew, english] of examples) {
+    const title = titles.find(s => s.includes(part));
+    assert.ok(title, part);
+    await page.fill("#q", title);
+    await page.locator(".law-toggle").first().click();
+    const note = page.locator(".law-areas").first();
+    assert.match(await note.textContent(), hebrew);
+    await page.click("#lang");
+    if (!await note.isVisible()) await page.locator(".law-toggle").first().click();
+    assert.match(await note.textContent(), english);
+    await page.click("#lang");
+  }
+});
+
+test("search works without the areas file", async t => {
+  const page = await open(t, "he", "index.html");
+  await page.route("**/areas.json*", route => route.fulfill({ status: 404 }));
+  await page.goto(base + "laws.html?area=" + encodeURIComponent("תעסוקה"));
+  await page.waitForSelector(".tablebox");
+  assert.equal(await page.locator("#area").isVisible(), false);
+  assert.match(await page.textContent(".result-line"), /6,239/);
+});

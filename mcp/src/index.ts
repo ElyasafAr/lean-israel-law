@@ -47,6 +47,8 @@ const offsetSchema = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
 const searchInput = z.strictObject({
   query: z.string().trim().min(2).max(200).describe("Search phrase, for example חוק הביטוח הלאומי"),
   exact_spelling: z.boolean().optional().describe("Skip Hebrew spelling expansion. Defaults to false."),
+  area: z.string().trim().min(2).max(100).optional()
+    .describe("Keep only one area of law, in Hebrew or English, for example תעסוקה or Employment. An unknown name returns the full list."),
   offset: offsetSchema,
   limit: z.number().int().min(1).max(25).optional().describe("Default 10 instruments"),
 });
@@ -82,6 +84,10 @@ function reportRow(snapshot: Snapshot, [kind, law_id, line, fields, proof, evide
     evidence: { ...evidence, pinned_source_url: pinnedSource(evidence.revision) },
     lean_proof: proof ? proofRef(snapshot, proof) : null,
   };
+}
+
+function areaNames(snapshot: Snapshot, areas: number[]) {
+  return areas.map(index => ({ he: snapshot.areas[index][0], en: snapshot.areas[index][1] }));
 }
 
 function page(offset: number, length: number, total: number) {
@@ -138,17 +144,25 @@ function createServer(data: SnapshotData) {
 
   registerReadTool("search_laws", {
     title: "Search legislation / חיפוש חקיקה",
-    description: "Find instruments by Hebrew title or published citation excerpt. Searches normalized substrings with Hebrew spelling variants, ranks exact titles first, and returns Wikisource links. The snapshot supplies citation excerpts for search and section labels for browsing.",
+    description: "Inferred areas are search suggestions. Check areas_method for how they were assigned. Find instruments by Hebrew title or published citation excerpt. Searches normalized substrings with Hebrew spelling variants, ranks exact titles first, and returns Wikisource links. Set area to separate meanings, such as employment and tenancy. The snapshot supplies citation excerpts for search and section labels for browsing.",
     inputSchema: searchInput,
-  }, async ({ query, exact_spelling = false, offset = 0, limit = 10 }) => {
+  }, async ({ query, exact_spelling = false, area, offset = 0, limit = 10 }) => {
     const needle = normalizeSearch(query);
     const snapshot = await snapshotData();
     if (needle.length < 2) return reply(snapshot, { error: "Enter at least two searchable characters." }, true);
+    const wanted = area?.toLowerCase();
+    const areaIndex = area ? snapshot.areas.findIndex(names => names.some(name => name.toLowerCase() === wanted)) : null;
+    if (areaIndex === -1) {
+      return reply(snapshot, { error: "Unknown area of law. Use one of these names.", areas: snapshot.areas.map(([he, en]) => ({ he, en })) }, true);
+    }
     const [titles, excerpts] = await Promise.all([data.index("titles.bin"), data.index("excerpts.bin")]);
-    const { items, total } = findMatches(titles, excerpts, needle, offset, limit, exact_spelling);
+    const { items, total } = findMatches(titles, excerpts, needle, offset, limit, exact_spelling, areaIndex);
     return reply(snapshot, {
-      query, exact_spelling, ...page(offset, items.length, total),
-      laws: items.map(law => ({ ...law, wikisource_url: wikisource(law.title) })),
+      query, exact_spelling, area: area ?? null, ...page(offset, items.length, total),
+      laws: items.map(law => ({
+        ...law, areas: areaNames(snapshot, law.areas), areas_inferred: law.areas_from !== null,
+        wikisource_url: wikisource(law.title),
+      })),
     });
   });
 
@@ -168,6 +182,9 @@ function createServer(data: SnapshotData) {
       id, title: law.title, display_title: law.display_title, wikisource_url: wikisource(law.title),
       revision: law.revision, pinned_source_url: pinnedSource(law.revision),
       knesset_id: law.knesset_id,
+      areas: areaNames(snapshot, law.areas), areas_from: law.areas_from,
+      areas_method: law.areas_method, areas_inferred: law.areas_from !== null,
+      areas_source_url: snapshot.areas_source, areas_retrieved: snapshot.areas_retrieved,
       registry_status: status?.[0] ?? null,
       in_force: status ? status[0] === "תקף" : null,
       registry_status_source_url: status ? csvUrl(snapshot, "not-in-force-refs", status[1]) : null,

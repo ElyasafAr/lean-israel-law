@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Filter search results by area of law on the site and through MCP. Both show the basis for suggested areas when a text has no direct Knesset classification.
+- אפשר לסנן את תוצאות החיפוש לפי תחום משפט באתר וב־MCP. כשאין סיווג ישיר ממאגר הכנסת, מוצג גם הבסיס לסיווג המשוער.
+
 - Search now matches equivalent Hebrew endings and more full and defective spellings, such as משכנתה/משכנתא, נזיקין/נזיקים and מסוים/מסויים. Verified stems match in every inflection, as in נסיונם/ניסיונם. Lookalikes such as הפרטה and הפרתה stay separate.
 - החיפוש מזהה סיומות חלופיות וצורות נוספות של כתיב מלא וחסר, למשל משכנתה/משכנתא, נזיקין/נזיקים ומסוים/מסויים. צורות כתיב שנבדקו מזוהות גם בנטיות המילה, כמו נסיונם/ניסיונם. מילים דומות כמו הפרטה והפרתה נשארות נפרדות.
 

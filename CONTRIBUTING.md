@@ -148,6 +148,28 @@ Review the changed rows against the source revisions in
 decoding and a change to Lean can each affect the results. Explain which
 changed and include a small regression example.
 
+## Areas of law
+
+`tools/law_areas.json` is a snapshot of the Knesset's subject tags. To refresh it:
+
+```sh
+python3 tools/fetch.py --knesset
+python3 tools/law_areas.py --refresh
+python3 tools/make-site.py --ui-only
+```
+
+The refresh stops if the Knesset adds an area that has no English name yet.
+Other texts can inherit subject tags as search suggestions. Each inferred
+assignment records its match method. When several statutes compete, the
+builder looks for one visible law name in the opening grant of authority,
+excluding editorial notes and approval clauses. Joint grants stay ambiguous.
+
+After a Wikisource update, run `python3 tools/law_areas.py --refresh-clauses`
+with the source pages and matching search manifest, then rebuild the site.
+`tools/law_area_clauses.json` maps the citing page ID to its revision and the
+selected page ID. This keeps UI-only builds reproducible without raw pages.
+Add a [regression test](tools/test_law_areas.py) for corrected matches.
+
 ## Hebrew search tests
 
 A full search build regenerates `docs/data/search/spelling.json` from
