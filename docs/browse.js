@@ -1032,8 +1032,9 @@ window.FINDING_CATEGORIES = {"internal":{"label":["הפניה פנימית לל�
     });
   // A missing spelling file must leave literal titles, aliases and reports usable.
   const spellingIndex = Promise.all([
-    import("./hebrew-spelling.js" + version), readSearchFile("spelling")
-  ]).then(([module, index]) => module.createSpellingSearch(index))
+    import("./hebrew-spelling.js" + version), readSearchFile("spelling"),
+    readSearchFile("families").catch(() => undefined)
+  ]).then(([module, index, reviewed]) => module.createSpellingSearch(index, reviewed))
     .catch(() => ({spellings: word => [word], spellingPattern: () => null}));
   Promise.all([records, spellingIndex])
     .then(([payload, index]) => {

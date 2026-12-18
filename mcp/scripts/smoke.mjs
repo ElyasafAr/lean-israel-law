@@ -128,11 +128,19 @@ try {
     ["חוק שרות התעסוקה", "חוק שירות התעסוקה"],
     ["חוק פקוח על בתי ספר", "חוק פיקוח על בתי ספר"],
     ["חוק מסוי מיקרקעין", "חוק מיסוי מקרקעין (שבח ורכישה)"],
+    ["פקודת הנזיקים", "פקודת הנזיקין"],
+    ["חוק העונשים", "חוק העונשין"],
   ]) {
     const expanded = await call("search_laws", {query, limit: 1});
     assert.equal(expanded.laws[0].title, title);
     const literal = await call("search_laws", {query, exact_spelling: true});
     assert.ok(!literal.laws.some(law => law.title === title));
+  }
+  for (const query of ["ייכנס", "פטורין"]) {
+    const expanded = await call("search_laws", { query });
+    const literal = await call("search_laws", { query, exact_spelling: true });
+    assert.deepEqual(expanded.laws, literal.laws);
+    assert.equal(expanded.total, literal.total);
   }
   const fragment = await call("search_laws", {
     query: "גמלאות זקנה ושאירים מיוחדות לתושבי ישראל",

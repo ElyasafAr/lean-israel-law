@@ -163,6 +163,23 @@ For an unknown word the [search code](site-src/hebrew-spelling.js) considers
 title and report words or tokens with at least ten occurrences. Rare observed
 words close to these candidates are protected against automatic correction.
 
+[The reviewed list](tools/hebrew_families.txt) covers spellings the learner
+cannot establish, such as final ה/א, plural ים/ין, ט/ת in loanwords and
+common י/ו variants. Only add spellings of the same word. After an edit run
+`python3 tools/search_index.py --families`, which needs only committed files,
+then rebuild the site. The command reports reviewed pairs already covered by
+the learner and leaves them out of the extra file. Keep the stem if other
+inflections still need it. An ending of `*` applies a verified stem, such as
+נסיונ=ניסיונ, to its inflections with the same ending on both sides. Check
+that no inflected short form is another word. A spelling the snapshot lacks
+leads to the forms it has, and is never offered as a variant itself.
+The result is in `families.json`, outside the search manifest, because
+finding IDs include the manifest digest and reviews depend on those IDs.
+
+An unseen word can also match through its ending (תה/טה/תא/טא, ה/א, ים/ין)
+when one indexed word fits. Two observed words are never linked this way.
+הפרטה and הפרתה differ only in that letter.
+
 Test both directions, including prefixes, exact-title ranking and a nearby
 word that must stay distinct. Run the browser and MCP tests when changing
 the shared matcher. Citation decoding and the Lean title index use their

@@ -557,7 +557,9 @@ test("spelling variants retain exact title precedence and distinct Hebrew words"
     ["חוק המסים", "חוק המסים", 0, 1, 10, 0, 0],
     ["חוק המיסים", "חוק המיסים", 0, 1, 1, 0, 0],
     ["חוק צוואה", "חוק צוואה", 0, 1, 1, 0, 0],
-    ["חוק צואה", "חוק צואה", 0, 1, 1, 0, 0]
+    ["חוק צואה", "חוק צואה", 0, 1, 1, 0, 0],
+    ["ייכנס לתוקף", "ייכנס לתוקף", 0, 1, 1, 0, 0],
+    ["יכנס את הדירקטוריון", "יכנס את הדירקטוריון", 0, 1, 1, 0, 0]
   ]}));
   await page.reload();
   await page.waitForSelector("td.instrument");
@@ -571,6 +573,8 @@ test("spelling variants retain exact title precedence and distinct Hebrew words"
   assert.deepEqual(await titles(), ["חוק צוואה"]);
   await page.fill("#q", "חוק צואה");
   assert.deepEqual(await titles(), ["חוק צואה"]);
+  await page.fill("#q", "ייכנס");
+  assert.deepEqual(await titles(), ["ייכנס לתוקף"]);
 });
 
 for (const language of ["he", "en"]) {
@@ -604,9 +608,18 @@ for (const language of ["he", "en"]) {
     assert.equal(new URL(page.url()).searchParams.has("exact"), false);
 
     // The generated vocabulary contains both forms, with no evidence for a merge.
-    for (const word of ["צואה", "פטורים", "פיטורים", "שכר", "שכיר", "שוכר", "קלות", "קולות"]) {
+    for (const word of ["צואה", "פטורים", "הפרטה", "הפרתה", "חומרה", "טובין", "תפקידו", "תפקידיו", "שעורה", "שכר", "שכיר", "שוכר", "קלות", "קולות"]) {
       await page.fill("#q", word);
       assert.ok(await page.isHidden(".spelling-options"), word);
+    }
+    // Grammatical endings, and an unseen ending with a single real reading.
+    for (const [word, forms] of [["פיטורים", ["פיטורין"]], ["נזיקין", ["נזיקים"]],
+      ["מיסי", ["מסי"]], ["נסיונם", ["ניסיונם"]], ["צבורית", ["ציבורית"]],
+      ["חנוכי", ["חינוכי"]], ["תפישה", ["תפיסה"]], ["מסויים", ["מסוים"]], ["משכנטה", ["משכנתה", "משכנתא"]],
+      ["אוניברסיתה", ["אוניברסיטה"]]]) {
+      await page.fill("#q", word);
+      assert.deepEqual((await page.locator(".spelling-options bdi").textContent()).split(", ").sort(),
+        [...forms].sort(), word);
     }
     await page.goto(base + "findings.html?type=external&q=" + encodeURIComponent("המיסים"));
     await page.waitForSelector("td.cited_name");
@@ -616,6 +629,45 @@ for (const language of ["he", "en"]) {
     assert.match(await page.locator("td.cited_name").first().textContent(), /חוק המסים/);
   });
 }
+
+test("spelling search separates convening, entering, dismissal and exemption", async t => {
+  const page = await open(t, "he", "laws.html");
+  await page.waitForSelector("td.instrument");
+  const search = async word => {
+    await page.fill("#q", word);
+    await page.waitForSelector(".body-match");
+    return page.textContent(".result-line [role=status]");
+  };
+  // פקודת השותפויות §65ד contains יכנס את הדירקטוריון (convene the board).
+  // The query for entering must not pick up that occurrence.
+  await search("ייכנס");
+  assert.ok(await page.isHidden(".spelling-options"));
+  const dismissed = await search("פיטורים");
+  assert.equal(await search("פיטורין"), dismissed);
+  assert.equal(await page.textContent(".spelling-options bdi"), "פיטורים");
+  for (const word of ["פטורין", "לפטורין", "שייכנסו", "יכנס"]) {
+    await page.fill("#q", word);
+    assert.ok(await page.isHidden(".spelling-options"), word);
+  }
+  await page.fill("#q", "לפיטורין");
+  assert.equal(await page.textContent(".spelling-options bdi"), "לפיטורים");
+});
+
+test("missing reviewed families leave learned spelling and exact mode working", async t => {
+  const page = await open(t, "he", "index.html");
+  await page.route("**/data/search/families.json*", route => route.fulfill({status: 404}));
+  await page.goto(base + "laws.html?q=" + encodeURIComponent("פקודת המיסים"));
+  await page.waitForSelector(".body-match");
+  assert.match(await page.textContent(".spelling-options"), /המסים/);
+  const total = () => page.textContent(".result-line [role=status]");
+  const learned = await total();
+  await page.locator(".spelling-options button").click();
+  await page.waitForSelector(".body-match");
+  assert.notEqual(await total(), learned);
+  await page.locator(".spelling-options button").click();
+  await page.waitForSelector(".body-match");
+  assert.equal(await total(), learned);
+});
 
 test("an unavailable spelling index leaves the literal catalog usable", async t => {
   const page = await open(t, "he", "laws.html");

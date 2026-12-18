@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Search now matches equivalent Hebrew endings and more full and defective spellings, such as משכנתה/משכנתא, נזיקין/נזיקים and מסוים/מסויים. Verified stems match in every inflection, as in נסיונם/ניסיונם. Lookalikes such as הפרטה and הפרתה stay separate.
+- החיפוש מזהה סיומות חלופיות וצורות נוספות של כתיב מלא וחסר, למשל משכנתה/משכנתא, נזיקין/נזיקים ומסוים/מסויים. צורות כתיב שנבדקו מזוהות גם בנטיות המילה, כמו נסיונם/ניסיונם. מילים דומות כמו הפרטה והפרתה נשארות נפרדות.
+
 - Added 821 volunteer tasks from 17 laws covering consumer transactions, contracts, flights, housing, payments, credit and insurance. The picker now keeps schedule items followed by a publication note.
 - נוספו 821 משימות להתנדבות מתוך 17 חוקים בנושאי צרכנות, חוזים, טיסות, דיור, תשלומים, אשראי וביטוח. כעת גם פריטים בתוספת שאחריהם הערת פרסום נשארים בתור.
 

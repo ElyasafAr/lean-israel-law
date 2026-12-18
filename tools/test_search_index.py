@@ -3,8 +3,9 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from hebrew_spelling import SpellingIndex, aligned_pairs, shorter_forms
-from search_index import bucket, build, occurrences, validate
+from hebrew_spelling import (SpellingIndex, aligned_pairs, attested_families, ending_forms,
+                             parse_families, reviewed_spellings, shorter_forms)
+from search_index import ROOT, bucket, build, occurrences, validate
 
 
 class BodyIndex(unittest.TestCase):
@@ -45,6 +46,12 @@ class BodyIndex(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Stale Hebrew spelling"):
                 validate(laws, out)
             spelling.write_bytes(saved)
+            reviewed = out / 'families.json'
+            saved = reviewed.read_bytes()
+            reviewed.write_text('{}', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, '--families'):
+                validate(laws, out)
+            reviewed.write_bytes(saved)
             path.write_text('{}')
             with self.assertRaises(ValueError):
                 validate(laws, out)
@@ -78,3 +85,48 @@ class SpellingTests(unittest.TestCase):
         data = index.data({"המשקולות"}, {"המשקלות": "המשקולות"}, {"צוואה"})
         self.assertIn("צואה", data["protected"].split())
         self.assertEqual(data["pairs"], [("משקלות", "משקולות")])
+
+    def test_families_expand_stems_and_endings_but_keep_only_attested_forms(self):
+        text = "# note\nגרס=גירס : ה/א ות\nנזיק : ים/ין # plural\n"
+        self.assertEqual(parse_families(text), [{"גרסה", "גרסא", "גירסה", "גירסא"},
+                                                {"גרסות", "גירסות"}, {"נזיקים", "נזיקין"}])
+        self.assertEqual(attested_families({"גרסה", "גירסא", "גרסות", "נזיקין", "בנזיקים"}, text),
+                         ([("גירסא", "גרסה"), ("נזיקים", "נזיקין")],
+                          [["גירסה", "גירסא", "גרסה"], ["גירסות", "גרסות"],
+                           ["גרסא", "גירסא", "גרסה"]]))
+        for bad in ("גרסה", "גרס : ה", "gרס : ה/א", ": ה/א", "נסיון=ניסיון : ים", "=גרס : ה"):
+            with self.assertRaises(ValueError):
+                parse_families(bad)
+
+    def test_inflected_stems_keep_the_ending_on_both_sides(self):
+        families = parse_families("נסיונ=ניסיונ : *")
+        for pair in ({"נסיון", "ניסיון"}, {"נסיונם", "ניסיונם"}, {"נסיונותיו", "ניסיונותיו"}):
+            self.assertIn(pair, families)
+        self.assertTrue(all(len(family) == 2 for family in families))
+        reviewed = parse_families((ROOT / "tools/hebrew_families.txt").read_text(encoding="utf-8"))
+        for a, b in [("תפקידו", "תפקידיו"), ("מבטח", "מבוטח"), ("שכר", "שכיר"), ("שכר", "שוכר"),
+                     ("שעורה", "שיעורה"), ("למוד", "לימוד"), ("יזמות", "יוזמות"), ("תכנות", "תוכנות")]:
+            self.assertFalse(any({a, b} <= family for family in reviewed), (a, b))
+
+    def test_ending_changes_never_link_two_observed_words(self):
+        self.assertEqual(set(ending_forms("משכנטה")), {"משכנתה", "משכנתא", "משכנטא"})
+        self.assertEqual(list(ending_forms("פיטורין")), ["פיטורים"])
+        self.assertEqual(list(ending_forms("מיטה")), [])
+        data = reviewed_spellings({"הפרטה", "הפרתה"}, {"הפרטה"}, "")
+        self.assertEqual(data, {"families": [], "aliases": [], "protected": "הפרתה"})
+        linked = [set(family) for family in parse_families(
+            (ROOT / "tools/hebrew_families.txt").read_text(encoding="utf-8"))]
+        for a, b in [("הפרטה", "הפרתה"), ("מיטה", "מיתה"), ("שליטה", "שליטא"),
+                     ("חומרה", "חומרא"), ("טובין", "טובים"), ("בנין", "בנים"),
+                     ("יכנס", "ייכנס"), ("יכנסו", "ייכנסו"), ("פטורין", "פיטורין"),
+                     ("פטורים", "פיטורים"), ("עצמאות", "עצמות"), ("פירוט", "פירות")]:
+            self.assertFalse(any({a, b} <= family for family in linked), (a, b))
+
+    def test_committed_families_match_the_reviewed_list_and_postings(self):
+        site = ROOT / "docs/data"
+        validate(json.loads((site / "laws.json").read_text(encoding="utf-8")), site / "search")
+        learned = json.loads((site / "search/spelling.json").read_text(encoding="utf-8"))
+        extra = json.loads((site / "search/families.json").read_text(encoding="utf-8"))
+        pairs = {tuple(sorted(pair)) for pair in learned["pairs"]}
+        self.assertTrue(pairs.isdisjoint(map(tuple, extra["families"])))
+        self.assertIn(["פיטורים", "פיטורין"], extra["families"])
