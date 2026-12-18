@@ -2,7 +2,7 @@
   "source": "R3099043L459:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "רשאי הצרכן לבטל את העסקה בתוך ארבעה חודשים מיום עשיית ההסכם, מיום מסירת הנכס או מיום קבלת הפרטים",
   "effect": "This consumer may cancel this door-to-door transaction on this day under the four-month period.",
-  "limits": "Covers only §14C1(b) for door-to-door transactions; distance sales under (c) are not modeled. doorToDoorSale means רוכלות as defined in §8. protectedConsumer means the consumer is a person with a disability (Equal Rights for Persons with Disabilities Law), a senior citizen aged 65 or more, or a new immigrant within five years of the immigrant certificate or eligibility certificate (§14C1(a)). consumerTransaction means a consumer under §1. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. perishable means perishable goods, which §14(c) excludes from §14C1(b). onOrAfterAgreement means the cancellation is on or after the day the agreement was made. The period runs from the latest applicable event among the agreement day, delivery of the asset and receipt of the details required under §14(d). fullMonthsFromLatest and extraDaysFromLatest give the time from that event to the cancellation as whole calendar months plus remaining days; within four months means fewer than four months, or exactly four months and zero days. A cancellation made after the agreement but before the latest applicable event is entered as 0 months and 0 days, since it falls within the period. Which events apply (for services there is no delivery) is an input judgment. The dealer's right in (d) to ask for a certificate is a matter of proof and is not modeled. Refunds under §14(b) are outside this rule. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
+  "limits": "Covers only §14C1(b) for door-to-door transactions; distance sales under (c) are not modeled. doorToDoorSale means רוכלות as defined in §8. protectedConsumer means the consumer is a person with a disability (Equal Rights for Persons with Disabilities Law), a senior citizen aged 65 or more, or a new immigrant within five years of the immigrant certificate or eligibility certificate (§14C1(a)). consumerTransaction means a consumer under §1. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. perishable means perishable goods, which §14(c) excludes from §14C1(b). onOrAfterAgreement means the cancellation is on or after the day the agreement was made. The period runs from the latest applicable event among the agreement day, delivery of the asset and receipt of the details required under §14(d). fullMonthsFromLatest and extraDaysFromLatest give the time from that event to the cancellation as whole calendar months plus remaining days; within four months means fewer than four months, or exactly four months and zero days. extraDaysFromLatest is the remainder after the full months, so it is at most 30; a larger value is not a valid input and is not supported. A cancellation made after the agreement but before the latest applicable event is entered as 0 months and 0 days, since it falls within the period. Which events apply (for services there is no delivery) is an input judgment. The dealer's right in (d) to ask for a certificate is a matter of proof and is not modeled. Refunds under §14(b) are outside this rule. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
   "facts": {
     "consumerTransaction": "Bool",
     "excludedBySec39": "Bool",
@@ -13,7 +13,7 @@
     "fullMonthsFromLatest": "Nat",
     "extraDaysFromLatest": "Nat"
   },
-  "when": "consumerTransaction and not excludedBySec39 and doorToDoorSale and protectedConsumer and not perishable and onOrAfterAgreement and (fullMonthsFromLatest < 4 or (fullMonthsFromLatest == 4 and extraDaysFromLatest == 0))",
+  "when": "consumerTransaction and not excludedBySec39 and doorToDoorSale and protectedConsumer and not perishable and onOrAfterAgreement and ((fullMonthsFromLatest < 4 and extraDaysFromLatest <= 30) or (fullMonthsFromLatest == 4 and extraDaysFromLatest == 0))",
   "requires": "protectedConsumer and fullMonthsFromLatest <= 4",
   "examples": [
     {
@@ -143,6 +143,32 @@
         "onOrAfterAgreement": true,
         "fullMonthsFromLatest": 0,
         "extraDaysFromLatest": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "doorToDoorSale": true,
+        "protectedConsumer": true,
+        "perishable": false,
+        "onOrAfterAgreement": true,
+        "fullMonthsFromLatest": 3,
+        "extraDaysFromLatest": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "doorToDoorSale": true,
+        "protectedConsumer": true,
+        "perishable": false,
+        "onOrAfterAgreement": true,
+        "fullMonthsFromLatest": 3,
+        "extraDaysFromLatest": 30
       },
       "supports": true
     }
