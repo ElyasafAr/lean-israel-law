@@ -2,9 +2,10 @@
   "source": "R3085755L58:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": "לתקן את הפגם או את אי-ההתאמה ולדרוש מהמשכיר החזרת הוצאותיו הסבירות",
   "effect": "The landlord failed to repair after the tenant's demand and the tenant gave advance notice, or the repair was urgent, so the tenant may repair and recover reasonable expenses under §9(a)(1).",
-  "limits": "landlordDuty means the defect or nonconformity is one the landlord must repair under §7. tenantDemanded means the tenant demanded the repair. daysSinceReceipt counts days from when the landlord received the demand, not from when it was sent. daysSinceReceipt and reasonableDays turn the reasonable time into numbers; what is reasonable is an input. noticeGiven means the tenant told the landlord, a reasonable time ahead, that the tenant would repair (§9(b)). urgent means the repair is so urgent that the tenant cannot be asked to wait (§9(c)), which removes both the demand and the notice. landlordRepaired means the landlord has fixed it. Does not model rent reduction under §9(a)(2), §9(d) tenant-side repairs, or the amount of reasonable expenses.",
+  "limits": "landlordDuty means the defect or nonconformity is one the landlord must repair under §7 (the ordinary §7 result, before §10). section10Exception means the §10 exception applies to this defect (as modeled in R3085755L66: unforeseen or unknowable circumstances the landlord could not prevent, with repair impossible or fundamentally different from what was agreed); §10 then bars reimbursement under §9(a)(1), including on the urgent route of §9(c), so it is applied before this rule and blocks it. tenantDemanded means the tenant demanded the repair. daysSinceReceipt counts days from when the landlord received the demand, not from when it was sent. daysSinceReceipt and reasonableDays turn the reasonable time into numbers; what is reasonable is an input and must be at least one day; a zero reasonable time is treated as invalid input and not supported. noticeGiven means the tenant told the landlord, a reasonable time ahead, that the tenant would repair (§9(b)). urgent means the repair is so urgent that the tenant cannot be asked to wait (§9(c)), which removes both the demand and the notice. landlordRepaired means the landlord has fixed it. Does not model rent reduction under §9(a)(2), §9(d) tenant-side repairs, or the amount of reasonable expenses.",
   "facts": {
     "landlordDuty": "Bool",
+    "section10Exception": "Bool",
     "tenantDemanded": "Bool",
     "daysSinceReceipt": "Nat",
     "reasonableDays": "Nat",
@@ -12,87 +13,133 @@
     "urgent": "Bool",
     "landlordRepaired": "Bool"
   },
-  "when": "landlordDuty and not landlordRepaired and ((tenantDemanded and daysSinceReceipt > reasonableDays and noticeGiven) or urgent)",
+  "when": "landlordDuty and not section10Exception and not landlordRepaired and ((tenantDemanded and reasonableDays >= 1 and daysSinceReceipt > reasonableDays and noticeGiven) or urgent)",
   "requires": "not landlordRepaired and (noticeGiven or urgent)",
   "examples": [
     {
       "input": {
         "landlordDuty": true,
+        "section10Exception": false,
         "tenantDemanded": true,
+        "daysSinceReceipt": 20,
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": false,
-        "daysSinceReceipt": 20
+        "landlordRepaired": false
       },
       "supports": true
     },
     {
       "input": {
         "landlordDuty": true,
+        "section10Exception": false,
         "tenantDemanded": true,
+        "daysSinceReceipt": 10,
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": false,
-        "daysSinceReceipt": 10
+        "landlordRepaired": false
       },
       "supports": false
     },
     {
       "input": {
         "landlordDuty": true,
+        "section10Exception": false,
         "tenantDemanded": true,
+        "daysSinceReceipt": 20,
         "reasonableDays": 14,
         "noticeGiven": false,
         "urgent": false,
-        "landlordRepaired": false,
-        "daysSinceReceipt": 20
+        "landlordRepaired": false
       },
       "supports": false
     },
     {
       "input": {
         "landlordDuty": true,
+        "section10Exception": false,
         "tenantDemanded": false,
+        "daysSinceReceipt": 0,
         "reasonableDays": 14,
         "noticeGiven": false,
         "urgent": true,
-        "landlordRepaired": false,
-        "daysSinceReceipt": 0
+        "landlordRepaired": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "section10Exception": true,
+        "tenantDemanded": true,
+        "daysSinceReceipt": 20,
+        "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "section10Exception": true,
+        "tenantDemanded": false,
+        "daysSinceReceipt": 0,
+        "reasonableDays": 14,
+        "noticeGiven": false,
+        "urgent": true,
+        "landlordRepaired": false
+      },
+      "supports": false
     },
     {
       "input": {
         "landlordDuty": false,
+        "section10Exception": false,
         "tenantDemanded": true,
+        "daysSinceReceipt": 20,
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": false,
-        "daysSinceReceipt": 20
+        "landlordRepaired": false
       },
       "supports": false
     },
     {
       "input": {
         "landlordDuty": true,
+        "section10Exception": false,
         "tenantDemanded": true,
+        "daysSinceReceipt": 20,
         "reasonableDays": 14,
         "noticeGiven": true,
         "urgent": false,
-        "landlordRepaired": true,
-        "daysSinceReceipt": 20
+        "landlordRepaired": true
       },
       "supports": false
     },
     {
       "input": {
         "landlordDuty": true,
+        "section10Exception": false,
         "tenantDemanded": true,
         "daysSinceReceipt": 1,
         "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "section10Exception": false,
+        "tenantDemanded": true,
+        "daysSinceReceipt": 1,
+        "reasonableDays": 0,
         "noticeGiven": true,
         "urgent": false,
         "landlordRepaired": false
