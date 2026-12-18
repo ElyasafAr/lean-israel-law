@@ -2,16 +2,17 @@
   "source": "R3085755L126:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": "השוכר אינו רשאי להעביר לאחר את הזכות להחזיק ולהשתמש במושכר וכן את חיוביו האחרים על פי חוזה השכירות או להשכיר את המושכר בשכירות משנה, אלא בהסכמת המשכיר",
   "effect": "The tenant may transfer the lease or sublet: the landlord consented in the required form, or for real estate refused or conditioned consent unreasonably, or a court allowed the deal.",
-  "limits": "realEstate means the lease is of real estate. consentGiven means the landlord consented; for real estate, consentInWritingInAdvance means it was given in advance and in writing (§22(b)), as required there. unreasonableRefusal means the landlord refused, or set conditions, for unreasonable reasons; for real estate §22(a)(1) lets the tenant go ahead without consent. contractExcludesSelfHelp means the lease validly excludes that self-help path; §2(c) makes the chapter a default rule and §25N does not list §22, but whether such a clause is valid is left as an input. courtAllowed means a court permitted the deal under §22(a)(2) (for real estate even against the lease). Does not model the terms the court may set or the effect on the landlord's rights against the transferee.",
+  "limits": "realEstate means the lease is of real estate. consentGiven means the landlord consented; for real estate, consentInWritingInAdvance means it was given in advance and in writing (§22(b)), as required there. unreasonableRefusal means the landlord refused, or set conditions, for unreasonable reasons; for real estate §22(a)(1) lets the tenant go ahead without consent. contractExcludesSelfHelp means the lease validly excludes that self-help path; §2(c) makes the chapter a default rule and §25N does not list §22, but whether such a clause is valid is left as an input. courtAllowed means a court permitted the deal under §22(a)(2) (for real estate even against the lease). Does not model the terms the court may set or the effect on the landlord's rights against the transferee. otherLawGoverns means another law has special provisions on the matter, so §2(c) displaces §22 (for example the Tenant Protection Law for a protected tenancy), as in R3085755L121 and R3085755L262.",
   "facts": {
     "realEstate": "Bool",
     "consentGiven": "Bool",
     "consentInWritingInAdvance": "Bool",
     "unreasonableRefusal": "Bool",
     "contractExcludesSelfHelp": "Bool",
-    "courtAllowed": "Bool"
+    "courtAllowed": "Bool",
+    "otherLawGoverns": "Bool"
   },
-  "when": "(consentGiven and (not realEstate or consentInWritingInAdvance)) or (realEstate and unreasonableRefusal and not contractExcludesSelfHelp) or courtAllowed",
+  "when": "((consentGiven and (not realEstate or consentInWritingInAdvance)) or (realEstate and unreasonableRefusal and not contractExcludesSelfHelp) or courtAllowed) and not otherLawGoverns",
   "requires": "consentGiven or unreasonableRefusal or courtAllowed",
   "examples": [
     {
@@ -21,7 +22,8 @@
         "consentInWritingInAdvance": true,
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
-        "courtAllowed": false
+        "courtAllowed": false,
+        "otherLawGoverns": false
       },
       "supports": true
     },
@@ -32,7 +34,8 @@
         "consentInWritingInAdvance": false,
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
-        "courtAllowed": false
+        "courtAllowed": false,
+        "otherLawGoverns": false
       },
       "supports": true
     },
@@ -43,7 +46,8 @@
         "consentInWritingInAdvance": true,
         "unreasonableRefusal": true,
         "contractExcludesSelfHelp": false,
-        "courtAllowed": false
+        "courtAllowed": false,
+        "otherLawGoverns": false
       },
       "supports": true
     },
@@ -54,7 +58,8 @@
         "consentInWritingInAdvance": true,
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
-        "courtAllowed": true
+        "courtAllowed": true,
+        "otherLawGoverns": false
       },
       "supports": true
     },
@@ -65,7 +70,8 @@
         "consentInWritingInAdvance": true,
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
-        "courtAllowed": true
+        "courtAllowed": true,
+        "otherLawGoverns": false
       },
       "supports": true
     },
@@ -76,7 +82,8 @@
         "consentInWritingInAdvance": false,
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
-        "courtAllowed": false
+        "courtAllowed": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -87,7 +94,8 @@
         "consentInWritingInAdvance": true,
         "unreasonableRefusal": false,
         "contractExcludesSelfHelp": false,
-        "courtAllowed": false
+        "courtAllowed": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -98,7 +106,8 @@
         "consentInWritingInAdvance": true,
         "unreasonableRefusal": true,
         "contractExcludesSelfHelp": true,
-        "courtAllowed": false
+        "courtAllowed": false,
+        "otherLawGoverns": false
       },
       "supports": false
     },
@@ -109,7 +118,20 @@
         "consentInWritingInAdvance": true,
         "unreasonableRefusal": true,
         "contractExcludesSelfHelp": false,
-        "courtAllowed": false
+        "courtAllowed": false,
+        "otherLawGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "realEstate": true,
+        "consentGiven": true,
+        "consentInWritingInAdvance": true,
+        "unreasonableRefusal": false,
+        "contractExcludesSelfHelp": false,
+        "courtAllowed": false,
+        "otherLawGoverns": true
       },
       "supports": false
     }
