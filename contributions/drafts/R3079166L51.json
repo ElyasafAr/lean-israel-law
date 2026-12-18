@@ -1,0 +1,63 @@
+{
+  "source": "R3079166L51:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "השר יפרסם ברשומות הודעה בדבר -\n: (1) שכר המינימום המעודכן ליום 1 באפריל של כל שנה;\n: (2) (((נמחקה);))\n: (3) שכר המינימום המוגדל לפי הוראות [[סעיף 4]] ומועד תחילתו",
+  "effect": "Where the statutory minimum wage is increased under section 4, so that the new monthly figure is above the old one, section 6(3) requires the Minister to publish in Reshumot a notice of the increased minimum wage and the date the increase begins.",
+  "limits": "Models only when the publication duty of section 6, clause (3), arises. It does not model the notice's content beyond what the clause names, any deadline, the legal effect of the notice, or any consequence of not publishing. Source layout: the duty verb (יפרסם, shall publish), the subject (השר, the Minister) and the medium (ברשומות, Reshumot) are in the opening line of section 6, which introduces the list of clauses (1) to (4) and is one sentence with each of them. Clauses (1) and (2) sit between the opening line and clause (3), so the quote runs from the opening line through clause (3) to stay contiguous. Only clause (3) is modeled. Clause (1), the notice of the minimum wage updated to 1 April of each year, appears in the quote only as context. Clause (2) is deleted, clause (4) lapsed (after the quote), and the footnote that follows clause (3) in the staged text, about an earlier published notice, is an annotation and is not modeled. Sufficient condition only: supports=false means this rule alone does not establish the duty, not that no duty exists. Another provision, such as clause (1), may still require a notice. Fact meanings. section4SupplementTookEffect is an external judgment that a supplement of the kind section 4 describes has begun to apply, meaning a cost-of-living supplement, compensation for price rises or another wage supplement, set in a general collective agreement and payable to most employees whose conditions are governed by collective agreements. Section 4 fixes the start of the increase at the day those supplements begin. This rule does not re-test those conditions, and it does not by itself say the minimum rose. minimumBeforeAgorot and minimumAfterAgorot are the statutory monthly minimum wage immediately before and after that increase, in agorot (hundredths of a shekel), on the same basis. The figures decide whether the minimum actually rose. They are fictional and are not the legal minimum, and the dated amount noted in section 1 is not used. Reading of המוגדל (the increased): this draft reads it as strictly higher, so an equal figure is silent. The equal-figure example models a supplement under section 4 whose net effect on the monthly figure is zero. A competing reading would let any section 4 supplement trigger the notice whatever the amount. The lower-figure example is a hypothetical inconsistent-input control. Section 5 says the minimum shall not in any case decrease because of an update under this law, so a lower figure should not arise lawfully. The control only checks that the rule asks for a higher figure and not merely a different one. Section 5 is otherwise not modeled. The daily and hourly minimums that section 1 derives from the monthly one are not modeled, and whether a notice must also state them is unresolved. About the necessary condition: the Lean proof is formal. The requires condition restates the section 4 conjunct of when, so Lean shows only that the rule never fires without a section 4 supplement. That marks the line between this clause and the annual 1 April update of clause (1). Section 6 gives no deadline and no other quantity that could be tested, so no independent necessary condition was found. The real content is the human review of how clause (3) is read, not the proof. Unresolved readings. First, timing: the text does not say whether the notice may come before the start date or must follow it, or whether publication is a condition of the increase taking effect or only announces it. Section 4 fixes the start at the day the supplements begin and does not mention the notice. Second, what counts as an increase made under section 4 as against the annual update to 1 April that clause (1) and the definition of minimum wage in section 1 describe. This draft treats the annual update as a different source, so a rise from it alone is left to clause (1). Third, whether one notice may cover several increases, or an earlier notice already discharges the duty. Fourth, which office holder is the Minister: section 1 defines השר as the Minister of Labor and Welfare, and whether that title or a transfer of powers has changed was not checked. Dates: the heading of section 6 lists amendments in תשנ\"ז, תשס\"ו, תשע\"א, תשע\"ה and תשע\"ח. The staged text does not say what each changed in clause (3) or when it took effect, so the draft assumes the current text applies to the period at issue. A failed test leaves other grounds open.",
+  "facts": {
+    "section4SupplementTookEffect": "Bool",
+    "minimumBeforeAgorot": "Nat",
+    "minimumAfterAgorot": "Nat"
+  },
+  "when": "section4SupplementTookEffect and minimumAfterAgorot > minimumBeforeAgorot",
+  "requires": "section4SupplementTookEffect",
+  "examples": [
+    {
+      "input": {
+        "section4SupplementTookEffect": true,
+        "minimumBeforeAgorot": 600000,
+        "minimumAfterAgorot": 612000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section4SupplementTookEffect": true,
+        "minimumBeforeAgorot": 600000,
+        "minimumAfterAgorot": 600001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section4SupplementTookEffect": true,
+        "minimumBeforeAgorot": 600000,
+        "minimumAfterAgorot": 600000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section4SupplementTookEffect": true,
+        "minimumBeforeAgorot": 600000,
+        "minimumAfterAgorot": 599999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section4SupplementTookEffect": false,
+        "minimumBeforeAgorot": 600000,
+        "minimumAfterAgorot": 612000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section4SupplementTookEffect": false,
+        "minimumBeforeAgorot": 600000,
+        "minimumAfterAgorot": 600000
+      },
+      "supports": false
+    }
+  ]
+}

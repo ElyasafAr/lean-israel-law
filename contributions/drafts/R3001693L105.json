@@ -1,0 +1,167 @@
+{
+  "source": "R3001693L105:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "לא יהיה ארגון עובדים או ארגון מעבידים חייב בפיצויים על הפרת חובותיו לפי הסכם קיבוצי, אלא במידה שהתחייב בהם במפורש בהסכם קיבוצי כללי",
+  "effect": "An employees' organization or an employers' organization is not liable in damages for breach of its own obligations under a collective agreement, except to the extent it expressly undertook that liability in a general collective agreement. Modeled narrowly: the part of the claimed damages above what the organization expressly undertook in a general collective agreement is not recoverable from it under this passage.",
+  "limits": "Sufficient condition for the exemption only. It does not show liability for the covered part: an express undertaking is the exception's limit, and breach, causation and the amount remain for other rules. The effect restates only the quoted words. The opening words of the section, 'על אף כל דין' (notwithstanding any law; the staged text prints 'על אף. כל דין' with a stray full stop, taken as a typographical slip and not checked against the official text), are outside the quote and are not modeled: other law is not an input and no claim is made that the exemption overrides it. Reads 'פיצויים' as civil damages (not severance pay). Protects only an employees' organization or an employers' organization; an individual employer or employee is outside it, and the §19 personal provisions that operate as employment-contract terms are not modeled. 'To the extent' (במידה) is modeled as a whole-number cap in fictional units. expressUndertakingCap is the largest amount the organization expressly undertook to pay as damages in the collective agreement that contains the undertaking, or 0 if there is none; it may be larger or smaller than the claim. undertakingIsInGeneralAgreement says whether that agreement is a general one (§2(2)); the cap counts only when it is true. An express undertaking with no stated cap is entered as a cap at or above the claim. If the organization has undertakings in both kinds of agreement, enter the general agreement's cap with the flag true. Counts an express undertaking only if made in a general collective agreement. The example with undertakingIsInGeneralAgreement false, claimedDamages 800 and expressUndertakingCap 1000 stands for an undertaking found only in a special collective agreement (§2(1)): it is read as not creating liability under the exception, following the literal 'הסכם קיבוצי כללי', so the exemption is supported. A competing reading that counts a special-agreement undertaking too would turn that example to false. The undertaking inputs are assumed to be the sued organization's own express undertaking, in force at the time of the breach and covering the breach claimed. Its validity, term, expiry or cancellation (§§11-14), registration (§§1, 10) and whether it predates the law (§35) are external judgments, as is whether it is a valid collective agreement under §1. Unresolved: whether an undertaking in a general agreement other than the one whose duty was breached, notably when the breached duty comes from a special agreement, can supply the exception. Also unresolved: whether 'extent' instead means the scope of covered obligations or breaches. Whether a clause is 'express' and whether an agreement is general or special (§§2-4) are external judgments supplied as inputs. Interest, linkage, costs, other remedies such as injunctions, claims in tort, and the effect on third parties are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "partyIsOrganization": "Bool",
+    "claimIsBreachOfOwnAgreementDuty": "Bool",
+    "undertakingIsInGeneralAgreement": "Bool",
+    "claimedDamages": "Nat",
+    "expressUndertakingCap": "Nat"
+  },
+  "when": "partyIsOrganization and claimIsBreachOfOwnAgreementDuty and ((undertakingIsInGeneralAgreement and claimedDamages > expressUndertakingCap) or (not undertakingIsInGeneralAgreement and claimedDamages > 0))",
+  "requires": "claimedDamages > 0 and not (undertakingIsInGeneralAgreement and claimedDamages <= expressUndertakingCap)",
+  "examples": [
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": false,
+        "claimedDamages": 1000,
+        "expressUndertakingCap": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": true,
+        "claimedDamages": 800,
+        "expressUndertakingCap": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": true,
+        "claimedDamages": 500,
+        "expressUndertakingCap": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": true,
+        "claimedDamages": 501,
+        "expressUndertakingCap": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": true,
+        "claimedDamages": 499,
+        "expressUndertakingCap": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": false,
+        "claimedDamages": 800,
+        "expressUndertakingCap": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyIsOrganization": false,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": false,
+        "claimedDamages": 1000,
+        "expressUndertakingCap": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": false,
+        "undertakingIsInGeneralAgreement": false,
+        "claimedDamages": 1000,
+        "expressUndertakingCap": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": false,
+        "claimedDamages": 0,
+        "expressUndertakingCap": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": false,
+        "claimedDamages": 1,
+        "expressUndertakingCap": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": true,
+        "claimedDamages": 300,
+        "expressUndertakingCap": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": true,
+        "claimedDamages": 1,
+        "expressUndertakingCap": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": true,
+        "claimedDamages": 0,
+        "expressUndertakingCap": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsOrganization": false,
+        "claimIsBreachOfOwnAgreementDuty": true,
+        "undertakingIsInGeneralAgreement": true,
+        "claimedDamages": 800,
+        "expressUndertakingCap": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyIsOrganization": true,
+        "claimIsBreachOfOwnAgreementDuty": false,
+        "undertakingIsInGeneralAgreement": true,
+        "claimedDamages": 800,
+        "expressUndertakingCap": 500
+      },
+      "supports": false
+    }
+  ]
+}

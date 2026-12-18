@@ -1,0 +1,163 @@
+{
+  "source": "R3023928L73:bcad1da8c003db951db111f3355f04fcde931d343dc3dcb45f4fdee77ae99e23",
+  "quote": "מעסיק או הזקוק לעובד, לא יפרסם מודעה בדבר הצעת עבודה או שליחה להכשרה מקצועית אלא אם כן הצעת העבודה צויינה בלשון זכר ובלשון נקבה",
+  "effect": "Publishing a notice of a job offer that states the offer in only one of the masculine and feminine forms breaches the wording duty in §8(a), unless §8(b) or §21(b) or (c) takes the case outside §8.",
+  "limits": "Models only the gender-wording duty in the first clause of §8(a): a published notice of a job offer that states the offer in exactly one of the masculine and feminine forms. Modeled applicability gates: §8(b) (the whole of §8 does not apply to a notice to which §2(c) applies) and §21(b) and (c) (the law, except §7, does not apply to an employee not employed for the employer's business or occupation, such as household help, or to a person who employs fewer than six employees, counting a manpower contractor's workers placed with that person). Not modeled: the second clause of §8(a) (a notice that itself discriminates under §2), 'singular or plural', the content of §2(c), civil remedies (§10), limitation (§14), the fine (§15(a)), who is criminally liable (§15(b) limits liability for §8 to the employer or one who needs an employee), officers of a corporation (§16), and the §1 definitions of actual employer and manpower contractor. §9 (burden of proof) covers §2 and §7 claims, not §8. §20א(b) extends other sections to an actual employer but not §8. The Employment Service Law §§42, 42א, listed in the Appendix, is separate equality legislation and is not modeled. External judgments: whether the publisher is an employer or 'one who needs an employee' (הזקוק לעובד, not a job seeker), for example whether a manpower contractor or placement agency acting for an employer qualifies; whether the notice has actually been published (פרסום) and is a notice (מודעה), so a draft or unsent text is outside the rule; whether it concerns a job offer; whether the offer is 'stated' in each form (set both flags true for a slash or dual form such as דרוש/ה); and whether §2(c) applies. Unresolved: (1) A notice stating neither form, such as grammatically gender-neutral wording or a disclaimer addressing both genders, is left open. The text can be read as a breach (not stated in both forms) or as compliant, so the draft returns false, which does not clear the notice. (2) The training-referral limb (שליחה להכשרה מקצועית): the unless-clause names only the job offer (הצעת העבודה), so how the wording duty applies to a notice that only refers people to vocational training is unresolved; this draft requires a job offer. (3) The antecedent of 'שסעיף 2(ג) חל עליה' in §8(b) is ambiguous (notice, offer or referral); section2cApplies is an external judgment that §2(c) covers the role advertised, on any §2 ground and not only sex. (4) §21(c) speaks of a person who 'employs' fewer than six, so this draft counts current employees. On that literal reading a person who needs an employee and has none is outside the rule. Counting the vacancy, or counting at another date, is not modeled. A false result only means this clause alone does not establish a breach; other grounds stay open. Text is the pinned revision only.",
+  "facts": {
+    "publisherIsEmployerOrNeedsEmployee": "Bool",
+    "noticePublished": "Bool",
+    "noticeIsJobOffer": "Bool",
+    "employeeCount": "Nat",
+    "positionForEmployersBusiness": "Bool",
+    "section2cApplies": "Bool",
+    "statedMasculine": "Bool",
+    "statedFeminine": "Bool"
+  },
+  "when": "publisherIsEmployerOrNeedsEmployee and noticePublished and noticeIsJobOffer and employeeCount >= 6 and positionForEmployersBusiness and not section2cApplies and ((statedMasculine and not statedFeminine) or (statedFeminine and not statedMasculine))",
+  "requires": "employeeCount >= 6 and positionForEmployersBusiness and not section2cApplies",
+  "examples": [
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "employeeCount": 6,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": false,
+        "statedMasculine": true,
+        "statedFeminine": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "employeeCount": 12,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": false,
+        "statedMasculine": false,
+        "statedFeminine": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "employeeCount": 6,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": false,
+        "statedMasculine": true,
+        "statedFeminine": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "employeeCount": 6,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": false,
+        "statedMasculine": false,
+        "statedFeminine": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "employeeCount": 5,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": false,
+        "statedMasculine": true,
+        "statedFeminine": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "employeeCount": 0,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": false,
+        "statedMasculine": true,
+        "statedFeminine": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "employeeCount": 6,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": true,
+        "statedMasculine": true,
+        "statedFeminine": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "employeeCount": 6,
+        "positionForEmployersBusiness": false,
+        "section2cApplies": false,
+        "statedMasculine": true,
+        "statedFeminine": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": false,
+        "noticeIsJobOffer": true,
+        "employeeCount": 6,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": false,
+        "statedMasculine": true,
+        "statedFeminine": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": false,
+        "employeeCount": 6,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": false,
+        "statedMasculine": true,
+        "statedFeminine": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsEmployerOrNeedsEmployee": false,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "employeeCount": 6,
+        "positionForEmployersBusiness": true,
+        "section2cApplies": false,
+        "statedMasculine": true,
+        "statedFeminine": false
+      },
+      "supports": false
+    }
+  ]
+}

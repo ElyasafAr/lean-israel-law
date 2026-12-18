@@ -1,0 +1,228 @@
+{
+  "source": "R3079166L119:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "נעברה עבירה לפי חוק זה בידי תאגיד, יואשם בעבירה גם כל אדם אשר בשעת ביצוע העבירה היה מנהל פעיל, שותף - למעט שותף מוגבל - או פקיד באותו תאגיד ואחראי לענין הנדון, אם לא הוכיח שהעבירה נעברה שלא בידיעתו ושנקט כל האמצעים הסבירים להבטחת שמירתו של חוק זה",
+  "effect": "When a corporation commits an offence under the Minimum Wage Law, a person who, at the time of the offence, held a role in that corporation as an active manager, a partner other than a limited partner, or an official (פקיד), and was responsible for the matter, is charged with the offence as well, unless the person proves both that it happened without their knowledge and that they took all reasonable measures to secure compliance with the Law.",
+  "limits": "Models only exposure to being charged alongside the corporation, not conviction, sentence or procedure. Roles are read at the time of the offence (בשעת ביצוע העבירה) and only in the corporation that committed it (באותו תאגיד): a person who joined after the offence or left before it, or whose role is in a parent, subsidiary or sister corporation, is entered false for every role fact, as is someone who is not a partner at all. For an underpayment that continues over several pay periods the text does not say which moment counts, and this is not modeled. Whether a person is an active manager (מנהל פעיל), an official (פקיד) or responsible for the matter (אחראי לענין הנדון), and whether the offender is a corporation, are external judgments taken as inputs. This law defines none of them and does not use the term נושא משרה in this section, so פקיד should not be assumed to mean only a senior office-holder or any employee. Whether a partnership, the State (§13 treats it like any other employer) or another public body is a תאגיד for this section is also external and folded into corporateOffence; the partner limb presupposes that some partnerships can qualify. The limited-partner carve-out is modeled: a limited partner has partnerInCorpAtOffence and limitedPartnerInCorpAtOffence both true and is covered only through another role. A limited partner who is also an active manager or official is treated as holding that role; the text does not settle dual capacity. Assumes 'responsible for the matter' qualifies all three role types, because it follows the whole list and 'in that same corporation'. Open competing reading: it qualifies only the official, so an active manager or a partner who was not responsible could still be charged. Sibling provisions in the staged Youth Work Law §38(א), Women's Work Law §15(א), Advance Notice Law §8(ג) and Wage Protection Law §26(ד) list the same roles and attach 'responsible' only to the last role (an official, or in §26(ד) another post-holder), which supports the competing reading but is not decisive: they are different statutes with their own wording. This draft keeps the broader responsibility requirement because it is the conservative choice for a sufficient condition: whatever holds under it also holds under the competing reading. Examples with an active manager or partner who is not responsible give false only under the draft's reading; the example with an official who is not responsible gives false under both. The defence is read as cumulative because the text joins its two limbs with 'and': proving only one leaves the effect standing. A competing reading where either limb suffices is not adopted. 'Proved' is taken as an input; the text names no decider, no standard of proof, and does not say whether the defence is decided when charging or at trial. The corporate offence is an input. Whether the corporation itself must first be charged or convicted is not stated. Not modeled: the elements of the underlying offences (for example §§6ב(ד), 14, 14א, 15ג), including how the strict-liability label (אחריות קפידה) on §§6ב(ד) and 14 interacts with the 'without knowledge' limb; continuing or obstruction offences; whether the §7ב presumptions, worded for a defendant who is an employer (מעסיק), carry over to a person charged under §15; the penalty; limitation periods; and whether any later amendment applies today. A false result only means this passage alone does not establish the effect.",
+  "facts": {
+    "corporateOffence": "Bool",
+    "activeManagerInCorpAtOffence": "Bool",
+    "partnerInCorpAtOffence": "Bool",
+    "limitedPartnerInCorpAtOffence": "Bool",
+    "officialInCorpAtOffence": "Bool",
+    "responsibleForMatter": "Bool",
+    "provedNoKnowledge": "Bool",
+    "provedAllReasonableSteps": "Bool"
+  },
+  "when": "corporateOffence and (activeManagerInCorpAtOffence or (partnerInCorpAtOffence and not limitedPartnerInCorpAtOffence) or officialInCorpAtOffence) and responsibleForMatter and not (provedNoKnowledge and provedAllReasonableSteps)",
+  "requires": "corporateOffence and (activeManagerInCorpAtOffence or (partnerInCorpAtOffence and not limitedPartnerInCorpAtOffence) or officialInCorpAtOffence) and not (provedNoKnowledge and provedAllReasonableSteps)",
+  "examples": [
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": true,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": false,
+        "partnerInCorpAtOffence": true,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": false,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": true,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": true,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": true,
+        "provedAllReasonableSteps": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": true,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": true,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": true,
+        "provedAllReasonableSteps": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": true,
+        "partnerInCorpAtOffence": true,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": true,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": true,
+        "provedAllReasonableSteps": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": true,
+        "partnerInCorpAtOffence": true,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": true,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffence": false,
+        "activeManagerInCorpAtOffence": true,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": false,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": true,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": false,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffence": false,
+        "activeManagerInCorpAtOffence": false,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": false,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": false,
+        "partnerInCorpAtOffence": true,
+        "limitedPartnerInCorpAtOffence": true,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": true,
+        "partnerInCorpAtOffence": true,
+        "limitedPartnerInCorpAtOffence": true,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": true,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": false,
+        "partnerInCorpAtOffence": true,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": false,
+        "responsibleForMatter": false,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffence": true,
+        "activeManagerInCorpAtOffence": false,
+        "partnerInCorpAtOffence": false,
+        "limitedPartnerInCorpAtOffence": false,
+        "officialInCorpAtOffence": true,
+        "responsibleForMatter": false,
+        "provedNoKnowledge": false,
+        "provedAllReasonableSteps": false
+      },
+      "supports": false
+    }
+  ]
+}

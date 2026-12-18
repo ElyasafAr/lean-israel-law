@@ -1,0 +1,106 @@
+{
+  "source": "R3008074L111:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "שכר חודש אחד לכל שנת עבודה בעובד במשכורת אצל מעסיק, או באותו מקום עבודה",
+  "effect": "For an employee entitled to severance who is a עובד במשכורת (main remuneration paid on a monthly or longer basis, per the §12(א) definition), severance accrues at one month's pay per completed year of work, so the whole-year part equals the number of completed years in months' pay.",
+  "limits": "Tests only the whole-year part of §12(א) for a עובד במשכורת. External inputs: entitledToSeverance (§1 and the provisions that treat a resignation or other event as dismissal; only full entitlement is modeled, not partial or no severance under §16-§17); monthlyPayBasis (the definition in the lines after the quote speaks of main remuneration paid on a monthly or longer basis; the text gives no numeric threshold for main, and does not say how to treat pay calculated per hour or day but paid out monthly, so that is left to the judgment behind this Bool); fullYearsOfWork (completed years with an employer or at the same workplace, assumed to be an ordinary full-year count; §2 by its terms concerns §1, and which interruptions are not counted when fixing the amount is left to regulations under §13; years of a seasonal worker and which employer is liable after a change of employer at a workplace under §1(ב) are not modeled); creditedMonths (the months' pay credited for those years in the figure being tested). §12(א) states the statutory rate and is a floor, not a ceiling: §31(א) preserves higher rights under other law, a collective agreement, a contract and, for §12, custom, so a false result (for example 4 months credited for 3 years) means only that this clause does not establish the figure. §16-§17 (no or partial severance by collective agreement or labour court), §28 (an approved agreement that severance is included in the wage) and §29 (validity of settlements and releases) can also change what is owed and are not modeled. The requires condition is only a consequence of when (this clause supports at most one month's pay per completed year), not independent legal content. A true result at zero completed years means 0 months for the whole-year part and says nothing about any proportional share (the text speaks of a part of a year that follows a year of work). Omitted: the proportional share for a part of a year, including the seasonal-worker wording; the two-weeks-per-year wording for a עובד-בשכר (anyone who is not a עובד במשכורת) and the §12(ב) power to raise that rate (the passage links regulations of 1983 on wage-worker rates, but their text is not in the pinned source and was not read); what counts as a month's pay and how it is calculated (§13, §13א, §13ב); offsets and substitutes for severance (§14, §15). Based on the pinned Wikisource text; §12 has been amended several times and whether it is current was not checked. Provisional pending human legal review.",
+  "facts": {
+    "entitledToSeverance": "Bool",
+    "monthlyPayBasis": "Bool",
+    "fullYearsOfWork": "Nat",
+    "creditedMonths": "Nat"
+  },
+  "when": "entitledToSeverance and monthlyPayBasis and creditedMonths == fullYearsOfWork",
+  "requires": "creditedMonths <= fullYearsOfWork",
+  "examples": [
+    {
+      "input": {
+        "entitledToSeverance": true,
+        "monthlyPayBasis": true,
+        "fullYearsOfWork": 3,
+        "creditedMonths": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToSeverance": true,
+        "monthlyPayBasis": true,
+        "fullYearsOfWork": 1,
+        "creditedMonths": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToSeverance": true,
+        "monthlyPayBasis": true,
+        "fullYearsOfWork": 25,
+        "creditedMonths": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToSeverance": true,
+        "monthlyPayBasis": true,
+        "fullYearsOfWork": 0,
+        "creditedMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToSeverance": true,
+        "monthlyPayBasis": true,
+        "fullYearsOfWork": 3,
+        "creditedMonths": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToSeverance": true,
+        "monthlyPayBasis": true,
+        "fullYearsOfWork": 3,
+        "creditedMonths": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToSeverance": true,
+        "monthlyPayBasis": true,
+        "fullYearsOfWork": 4,
+        "creditedMonths": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToSeverance": true,
+        "monthlyPayBasis": true,
+        "fullYearsOfWork": 0,
+        "creditedMonths": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToSeverance": true,
+        "monthlyPayBasis": false,
+        "fullYearsOfWork": 3,
+        "creditedMonths": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToSeverance": false,
+        "monthlyPayBasis": true,
+        "fullYearsOfWork": 3,
+        "creditedMonths": 3
+      },
+      "supports": false
+    }
+  ]
+}

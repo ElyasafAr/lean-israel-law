@@ -1,0 +1,183 @@
+{
+  "source": "R3001693L66:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "הסכם קיבוצי לתקופה מסויימת שתמה תקופת תקפו, ואחד מבעלי ההסכם לא הודיע לצד השני במועד הנכון ובכתב על גמר תקפו, יוסיף להיות בר־תוקף בתורת הסכם קיבוצי לתקופה בלתי מסויימת; המועד להודעת גמר הוא כקבוע בהסכם, ובאין קביעה בהסכם - שני חדשים לפחות לפני תום תקפו של ההסכם.",
+  "effect": "On the reading explained in limits, a collective agreement for a fixed period whose validity period has ended stays valid as a collective agreement for an indefinite period when no party gave the other party a timely written notice of the end of its validity. A notice is timely if given by the deadline set in the agreement or, if the agreement sets none, at least two months before the end of its validity.",
+  "limits": "Assumed, not entered as inputs: the instrument is a collective agreement made and registered under this law (sections 1 and 10), it was not made before the law began (section 35), and it does not purport to exclude continuation (section 13 lets the agreement set only the notice date). Any deadline set by the agreement is assumed to have the same form as the default, a minimum lead in whole months on or before the last day of validity. Windows, earliest-permitted notice dates and deadlines falling after the end of validity are not modeled, so this rule should not be used for such agreements. External judgments entered as inputs: that the agreement is wholly for a fixed period and that period has run out (an agreement not for a fixed period is outside this section even if its validity ended another way, for example by cancellation under section 14); that a party gave the other party a written notice announcing the end of the agreement's validity, not some other communication such as a request to renegotiate; and when it was given. Encoding: with several notices, enter the written notice, from either party, with the longest lead before the end of validity. Oral notices, and notices not given to the other party, do not count. A written notice given after the last day of validity counts as no written notice. Months are whole months, rounded down. If there is no written notice, noticeLeadMonths is not read, so any value gives the same result (example 5 enters the lead of an oral notice to show this). If the agreement sets no deadline, agreementDeadlineMonths is not read (example 12 shows this). Calendar-month counting, day-based or date-based deadlines and proof of delivery are not modeled. Reading: the clause that one of the parties did not notify is taken to mean that continuation applies only when no party gave timely written notice, so one party's timely written notice prevents continuation. This stricter reading affects only the supports=false examples that contain a timely written notice. The when condition stays sufficient under the literal competing reading, that a failure by only one party suffices even if the other notified in time, because silence by both parties satisfies either reading. The inputs do not say which party notified, so the literal reading itself is not modeled. Open reading: whether the written-form rule for extensions in section 7 affects continuation under this section is left open. Not modeled: agreements partly fixed and partly indefinite (section 12), a written extension or new agreement, the effects once the agreement is indefinite (section 14 cancellation notice; its one-year minimum is stated only for agreements originally made indefinite), personal provisions that survive expiry (section 19), and expansion orders (sections 31 and 33). A false result only means this section alone does not establish continuation. Whether the text applies today is not assessed.",
+  "facts": {
+    "fixedPeriod": "Bool",
+    "periodEnded": "Bool",
+    "writtenNoticeGiven": "Bool",
+    "noticeLeadMonths": "Nat",
+    "agreementSetsDeadline": "Bool",
+    "agreementDeadlineMonths": "Nat"
+  },
+  "when": "fixedPeriod and periodEnded and not (writtenNoticeGiven and ((agreementSetsDeadline and noticeLeadMonths >= agreementDeadlineMonths) or (not agreementSetsDeadline and noticeLeadMonths >= 2)))",
+  "requires": "not (writtenNoticeGiven and agreementSetsDeadline and noticeLeadMonths >= agreementDeadlineMonths) and not (writtenNoticeGiven and not agreementSetsDeadline and noticeLeadMonths >= 2)",
+  "examples": [
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": false,
+        "noticeLeadMonths": 0,
+        "agreementSetsDeadline": false,
+        "agreementDeadlineMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": true,
+        "noticeLeadMonths": 2,
+        "agreementSetsDeadline": false,
+        "agreementDeadlineMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": true,
+        "noticeLeadMonths": 1,
+        "agreementSetsDeadline": false,
+        "agreementDeadlineMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": true,
+        "noticeLeadMonths": 6,
+        "agreementSetsDeadline": false,
+        "agreementDeadlineMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": false,
+        "noticeLeadMonths": 4,
+        "agreementSetsDeadline": false,
+        "agreementDeadlineMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": true,
+        "noticeLeadMonths": 2,
+        "agreementSetsDeadline": true,
+        "agreementDeadlineMonths": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": true,
+        "noticeLeadMonths": 3,
+        "agreementSetsDeadline": true,
+        "agreementDeadlineMonths": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": true,
+        "noticeLeadMonths": 1,
+        "agreementSetsDeadline": true,
+        "agreementDeadlineMonths": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": true,
+        "noticeLeadMonths": 0,
+        "agreementSetsDeadline": true,
+        "agreementDeadlineMonths": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": false,
+        "noticeLeadMonths": 4,
+        "agreementSetsDeadline": true,
+        "agreementDeadlineMonths": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": true,
+        "noticeLeadMonths": 5,
+        "agreementSetsDeadline": true,
+        "agreementDeadlineMonths": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": true,
+        "writtenNoticeGiven": true,
+        "noticeLeadMonths": 2,
+        "agreementSetsDeadline": false,
+        "agreementDeadlineMonths": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedPeriod": true,
+        "periodEnded": false,
+        "writtenNoticeGiven": false,
+        "noticeLeadMonths": 0,
+        "agreementSetsDeadline": false,
+        "agreementDeadlineMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedPeriod": false,
+        "periodEnded": true,
+        "writtenNoticeGiven": false,
+        "noticeLeadMonths": 0,
+        "agreementSetsDeadline": false,
+        "agreementDeadlineMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedPeriod": false,
+        "periodEnded": false,
+        "writtenNoticeGiven": false,
+        "noticeLeadMonths": 0,
+        "agreementSetsDeadline": false,
+        "agreementDeadlineMonths": 0
+      },
+      "supports": false
+    }
+  ]
+}

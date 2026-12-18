@@ -1,0 +1,87 @@
+{
+  "source": "R3081331L290:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "בביטוח כפל אחראים המבטחים כלפי המבוטח יחד ולחוד לגבי סכום הביטוח החופף",
+  "effect": "The insurers are jointly and severally liable to the insured for the overlapping insured sum.",
+  "limits": "Covers §59(ג) for property insured against one risk with more than one insurer for overlapping periods. The amount of the overlap, contribution between insurers (§59(ד)), the notice duty (§59(א)) and over-insurance reduction (§59(ב)) are not modeled. Excludes reinsurance, marine and aviation insurance (§72(a)). A failed test leaves each insurer's own liability open.",
+  "facts": {
+    "propertyInsurance": "Bool",
+    "sameRisk": "Bool",
+    "insurerCount": "Nat",
+    "overlappingPeriods": "Bool",
+    "excludedClass": "Bool"
+  },
+  "when": "propertyInsurance and sameRisk and insurerCount > 1 and overlappingPeriods and not excludedClass",
+  "requires": "insurerCount > 1 and overlappingPeriods",
+  "examples": [
+    {
+      "input": {
+        "propertyInsurance": true,
+        "sameRisk": true,
+        "insurerCount": 2,
+        "overlappingPeriods": true,
+        "excludedClass": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "propertyInsurance": true,
+        "sameRisk": true,
+        "insurerCount": 1,
+        "overlappingPeriods": true,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyInsurance": true,
+        "sameRisk": true,
+        "insurerCount": 2,
+        "overlappingPeriods": false,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyInsurance": true,
+        "sameRisk": false,
+        "insurerCount": 2,
+        "overlappingPeriods": true,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyInsurance": false,
+        "sameRisk": true,
+        "insurerCount": 2,
+        "overlappingPeriods": true,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyInsurance": true,
+        "sameRisk": true,
+        "insurerCount": 2,
+        "overlappingPeriods": true,
+        "excludedClass": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "propertyInsurance": true,
+        "sameRisk": true,
+        "insurerCount": 3,
+        "overlappingPeriods": true,
+        "excludedClass": false
+      },
+      "supports": true
+    }
+  ]
+}

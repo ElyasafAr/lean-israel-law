@@ -1,0 +1,137 @@
+{
+  "source": "R2935343L56:7449713c8270d31669a9075c29f8c8f77189d2b3e56e0ef4c6f190b22dc534b9",
+  "quote": "לא היה שכר העובד משתלם לפי הרכיבים המנויים בסעיף קטן (א) או לפי חלק מהם, יובא בחשבון לענין סעיף קטן (א) שכרו המשתלם לו בעד יום עבודתו הרגילה בצירוף כל תוספת מהתוספות האמורות בסעיף קטן (א) שהשתלמה לו.",
+  "effect": "Where an employee's wage was not payable by the §6(a) components or by part of them (see limits for how to read this) and no §6(c) regulation applies, the wage for the regular working day plus each §6(a)(2)-(5) supplement actually paid is taken into account as the wage basis for sick pay under §6(a). This draft reads that as the whole basis.",
+  "limits": "Models only the fallback in §6(b), not the component list in §6(a). Assumes the employee and the sick pay fall under this law (§1 excludes employees whose sick pay is regulated by a collective agreement; the §8 insurance route is not modelled), that sick pay is owed at all (§§2-4, 10-11), and that the employee relies on the statutory entitlement and not on more favourable agreed terms (§12). OPENING WORDS: the text says the wage was 'not payable by the components or by part of them'. The reader supplies the fact wageOutsideListedComponents as true only after deciding that these words are met, and this draft does not decide the reading. Read literally (neither the whole list nor any part), the fact is false for a wage built from some of the listed components. A looser reading would also reach wages built from only some of them. The examples with a paid listed supplement and the fact true presuppose that a supplement paid to such an employee does not by itself make the wage payable 'by part of them'. The closing words 'together with each of the supplements ... that was paid to him' point that way, since they expect supplements to have been paid, but that is an inference and not settled. On the narrowest reading those inputs would be false, and only the cases with listedSupplementsPaid 0 stay coherent under every reading. 'TAKEN INTO ACCOUNT': the text says the regular-day wage plus the paid supplements 'shall be taken into account' for §6(a). The draft reads this as the whole basis (equality). A competing reading treats it as a minimum to which other wage elements may be added, and the example claiming 400 records that this passage alone does not establish a larger basis. The necessary condition (basis at least the day wage plus the paid supplements) follows arithmetically from the equality and has no independent legal content. It records that paid supplements are counted in full and never left out, which also holds under the minimum reading. FACTS: listedSupplementsPaid is the per-day total of only the supplements in §6(a)(2)-(5): seniority, cost-of-living or price-rise compensation, family, and departmental or professional. The base wage in §6(a)(1) is not a supplement and belongs to the regular-day wage, which is assumed not to contain the supplements (no double counting). Whether a supplement counts only if paid at the time of the illness is not decided. OMITTED: how a monthly, hourly or irregular wage becomes a regular-day wage is not decided. Piece-rate employees (§5(b), modelled separately in the sibling draft R2935343L52) are left open, including whether §6(b) applies to them. Amounts are whole currency units per day, so rounding is omitted. How the basis becomes the sick-pay amount under §5 is omitted. §3(a) separately uses the §6 components as a wage floor for suitable alternative work and is not modelled. §6(c) regulations are an input (noRegulationOverride), not checked. Treating any such regulation as displacing §6(b) is this draft's own inference, because §6(c) speaks of another method or other components without saying which subsection it displaces. §6 carries no amendment marker in the pinned revision, but the current consolidated text was not verified. A false result leaves other grounds open.",
+  "facts": {
+    "wageOutsideListedComponents": "Bool",
+    "noRegulationOverride": "Bool",
+    "dailyRegularWage": "Nat",
+    "listedSupplementsPaid": "Nat",
+    "claimedBasis": "Nat"
+  },
+  "when": "wageOutsideListedComponents and noRegulationOverride and claimedBasis == dailyRegularWage + listedSupplementsPaid",
+  "requires": "claimedBasis >= dailyRegularWage + listedSupplementsPaid",
+  "examples": [
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 300,
+        "listedSupplementsPaid": 50,
+        "claimedBasis": 350
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 300,
+        "listedSupplementsPaid": 0,
+        "claimedBasis": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 300,
+        "listedSupplementsPaid": 50,
+        "claimedBasis": 351
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 300,
+        "listedSupplementsPaid": 50,
+        "claimedBasis": 349
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 300,
+        "listedSupplementsPaid": 50,
+        "claimedBasis": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 300,
+        "listedSupplementsPaid": 50,
+        "claimedBasis": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": false,
+        "dailyRegularWage": 300,
+        "listedSupplementsPaid": 50,
+        "claimedBasis": 350
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": false,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 300,
+        "listedSupplementsPaid": 50,
+        "claimedBasis": 350
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 180,
+        "listedSupplementsPaid": 70,
+        "claimedBasis": 250
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 120,
+        "listedSupplementsPaid": 200,
+        "claimedBasis": 320
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": true,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 180,
+        "listedSupplementsPaid": 70,
+        "claimedBasis": 180
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageOutsideListedComponents": false,
+        "noRegulationOverride": true,
+        "dailyRegularWage": 300,
+        "listedSupplementsPaid": 0,
+        "claimedBasis": 300
+      },
+      "supports": false
+    }
+  ]
+}

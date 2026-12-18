@@ -1,0 +1,137 @@
+{
+  "source": "R2966242L58:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "שכר עבודה המשתלם על בסיס של שעה, יום, שבוע או לפי כמות התוצרת, ישולם, אם לא נקבע מועד אחר בהסכם קיבוצי או בחוזה עבודה, בתום מחצית החודש בו הועסק העובד; אולם לגבי עובד ששכר-עבודתו משתלם על בסיס כאמור, אך הועסק במשך כל החודש האמור, יחול [[סעיף 9]] אם תוך החודש שולמו לו מקדמות בהתאם לקבוע בהסכם קיבוצי או בחוזה עבודה.",
+  "effect": "The wage is on the §10 footing, so §10's default payment date (בתום מחצית החודש בו הועסק העובד, i.e. at the end of half of the month in which the worker was employed; the exact date is unresolved, see limits) applies to it and the §9 month-end rule does not: the wage is payable by the hour, day, week or output quantity, no other date is set in a collective agreement or employment contract, the worker has not stopped being employed (§12), and the §9 proviso does not apply.",
+  "limits": "Classification only: this rule says which payment-date rule governs, not what the date is and not whether the wage was paid on time or is late. The §10 date is not computed. 'בתום מחצית החודש בו הועסק העובד' is unresolved: 'בו' refers to the month, and the phrase may mean the middle of the month of employment, the end of a half-month period of work, or something else. Scope: the rule is for the ordinary current wage for the period. §10 speaks of 'שכר עבודה', which §1 defines to include holiday pay, productivity pay, overtime and other payments, and §14 sets its own date for pay-rise arrears. If a reader doubts that a component or arrears fall under the §10 date, set hourDayWeekOrOutput false, which claims nothing. External judgments: hourDayWeekOrOutput means the wage is payable per hour, day or week or by quantity of output (§10 first part). Whether a salary quoted per hour but paid monthly counts is a reader's call, so leave it false when in doubt. For a particular job lasting more than 14 days that was paid agreed advances during the work, §11 sets its own date (the day the job ends), so set it false. If no such advance was paid, §11 treats the wage as payable by output; whether that counts here is a reader's call, so leave it false when in doubt. otherDateAgreed means a collective agreement or employment contract sets another payment date. Whether an extension order or a custom (§34 preserves rights under custom) counts is unresolved, so set it true when in doubt, which claims nothing. A §13 date does not count: by its text §13 covers only wages for which §§9-12 set no date, so it cannot displace the §10 date. stoppedBeingEmployed means the worker has stopped being employed and the wage falls to be dated under §12, which pays it on the date that would have applied under §§9, 10 or 11 'אילו המשיך לעבוד' (had he continued working). Whether the §10 whole-month proviso is then tested as if he had continued, which would send a leaver who was paid agreed advances to §9, is unresolved. The rule therefore claims nothing for a leaver; set it true when in doubt. employedWholeMonth means the worker was employed throughout the whole month. For a worker who has not stopped being employed, false means a late start or an absence. Whether leave, sick days or rest days count as employment is unresolved, so set it true when in doubt. agreedAdvances counts advances paid during that month in line with a collective agreement or employment contract; the number is only compared with zero. If it is doubtful whether an advance followed such an agreement, count it, which claims nothing. An advance that clearly did not follow one is not counted. The proviso sends a whole-month worker to §9 'if advances (מקדמות, plural) were paid'. Whether one advance is enough is unresolved, so the rule claims §10 only when no agreed advance was paid or the worker was not employed the whole month. One advance in a whole month is left open, and a false result there does not show that §9 applies. requires restates the two displacements named in §10 (another agreed date, the §9 proviso) as a guard against loosening the rule. It is not an independent legal test, and it does not claim that §9 applies at exactly one advance. Omitted: §9 itself, §11 (a particular job), §12 beyond the exclusion above, §13 gap-filling dates, §14 pay-rise arrears, the determining day and late-wage compensation (§§1, 17, 17א, 18), penalties (§25ב), what counts as wage (§1), amendments and current applicability. A failed test leaves other grounds open.",
+  "facts": {
+    "hourDayWeekOrOutput": "Bool",
+    "otherDateAgreed": "Bool",
+    "stoppedBeingEmployed": "Bool",
+    "employedWholeMonth": "Bool",
+    "agreedAdvances": "Nat"
+  },
+  "when": "hourDayWeekOrOutput and not otherDateAgreed and not stoppedBeingEmployed and (agreedAdvances == 0 or not employedWholeMonth)",
+  "requires": "not otherDateAgreed and not (employedWholeMonth and agreedAdvances > 0)",
+  "examples": [
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": false,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": true,
+        "agreedAdvances": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": false,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": false,
+        "agreedAdvances": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": false,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": true,
+        "agreedAdvances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": false,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": true,
+        "agreedAdvances": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": false,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": false,
+        "agreedAdvances": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": true,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": true,
+        "agreedAdvances": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": true,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": false,
+        "agreedAdvances": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": true,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": true,
+        "agreedAdvances": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": false,
+        "otherDateAgreed": false,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": true,
+        "agreedAdvances": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": false,
+        "otherDateAgreed": false,
+        "stoppedBeingEmployed": false,
+        "employedWholeMonth": false,
+        "agreedAdvances": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": false,
+        "stoppedBeingEmployed": true,
+        "employedWholeMonth": false,
+        "agreedAdvances": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hourDayWeekOrOutput": true,
+        "otherDateAgreed": false,
+        "stoppedBeingEmployed": true,
+        "employedWholeMonth": true,
+        "agreedAdvances": 0
+      },
+      "supports": false
+    }
+  ]
+}

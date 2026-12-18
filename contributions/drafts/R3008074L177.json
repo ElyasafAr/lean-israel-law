@@ -1,0 +1,142 @@
+{
+  "source": "R3008074L177:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "סילוקם קודם לכל יתר החובות - רואים פיצויי פיטורים כשכר עבודה שיש לסלקו קודם לכל יתר החובות, אלא שסכום הפיצויים ושכר העבודה ביחד המסולקים כאמור לא יעלה על 150% מהסכום המכסימלי של שכר העבודה שאפשר לסלקו קודם לכל יתר החובות לפי הפקודות האמורות",
+  "effect": "In collecting debts that the said ordinances rank before all other debts, severance pay is treated as wages that rank first. The whole severance claim is supported as priority only while severance plus the wages actually paid first stay within 150% of the maximum priority wages.",
+  "limits": "Models only the 150% ceiling in the first clause of section 27. Omits the opening words that name the 1936 Bankruptcy Ordinance and the Companies Ordinance (they carry link markup and are not quoted), the cooperative-society and Ottoman-law clause, and all other ranking rules. priorityRegimeApplies bundles three judgments made outside the model: that a bankruptcy or winding-up proceeding exists, that it is under the named ordinances, and that wage debts rank first there. maxPriorityWages is an external input. The text says 'the said ordinances' in the plural and may mean different maximums for each; the draft uses one number and its amount was not checked. Reading used: the ceiling counts wages 'paid as aforesaid', and the maximum is the most wages that can rank first, so a wage claim above the maximum counts only up to the maximum (wageClaim is the claim before that cap). A competing reading counts the full wage claim against the ceiling, which would turn the two true examples with a wage claim of 15000 (severance 1 and severance 5000) false. The text counts severance and wages together without naming a subject. Reading them as one employee's amounts is an assumption; if the ceiling is an aggregate across employees, a true result here may overstate the priority. Which wages count as priority wages is not resolved. severanceClaim is an external input: whether it is gross or net of sums paid or deposited under sections 14, 20, 21 and 26, and the effect of sections 15, 28 and 29 (a benefit in place of severance, wages that include severance, settlements and releases), are not modelled. Section 4 gives the entitlement on bankruptcy or winding-up and is not modelled. A zero severance claim is excluded only so the result is not vacuous, not because of the text. 'requires' (severance alone within 150% of the maximum) follows from 'when' and is only a sanity check. Above the ceiling this passage alone does not give full priority; the capped part may still rank, but that part is not computed. A false result means only that this passage alone does not establish the effect. Not checked: whether the 1936 and Companies Ordinance references now operate as the current insolvency and companies law (the wiki links point there), and whether this revision is in force today. The section heading carries no amendment marker in revision 3008074.",
+  "facts": {
+    "priorityRegimeApplies": "Bool",
+    "severanceClaim": "Nat",
+    "wageClaim": "Nat",
+    "maxPriorityWages": "Nat"
+  },
+  "when": "priorityRegimeApplies and severanceClaim > 0 and ((wageClaim <= maxPriorityWages and (severanceClaim + wageClaim) * 2 <= maxPriorityWages * 3) or (wageClaim > maxPriorityWages and severanceClaim * 2 <= maxPriorityWages))",
+  "requires": "severanceClaim * 2 <= maxPriorityWages * 3",
+  "examples": [
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 6000,
+        "wageClaim": 3000,
+        "maxPriorityWages": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 9000,
+        "wageClaim": 6000,
+        "maxPriorityWages": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 9000,
+        "wageClaim": 6001,
+        "maxPriorityWages": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 12000,
+        "wageClaim": 4000,
+        "maxPriorityWages": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 15000,
+        "wageClaim": 0,
+        "maxPriorityWages": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 15001,
+        "wageClaim": 0,
+        "maxPriorityWages": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 5000,
+        "wageClaim": 10000,
+        "maxPriorityWages": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 5001,
+        "wageClaim": 10000,
+        "maxPriorityWages": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 1,
+        "wageClaim": 15000,
+        "maxPriorityWages": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 5000,
+        "wageClaim": 15000,
+        "maxPriorityWages": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 5001,
+        "wageClaim": 15000,
+        "maxPriorityWages": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": false,
+        "severanceClaim": 5000,
+        "wageClaim": 0,
+        "maxPriorityWages": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 0,
+        "wageClaim": 5000,
+        "maxPriorityWages": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorityRegimeApplies": true,
+        "severanceClaim": 1,
+        "wageClaim": 0,
+        "maxPriorityWages": 0
+      },
+      "supports": false
+    }
+  ]
+}

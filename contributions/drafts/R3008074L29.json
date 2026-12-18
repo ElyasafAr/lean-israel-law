@@ -1,0 +1,117 @@
+{
+  "source": "R3008074L29:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "עובד שעבודתו נפסקה מחמת פטירה או פשיטת רגל של מעסיקו, ובתאגיד - פירוקו או מחיקתו, זכאי לפיצויי פיטורים כאילו פוטר",
+  "effect": "An employee whose work stopped by reason of the death or bankruptcy of an individual employer, or by reason of the dissolution or deletion of a corporate employer, is entitled to severance pay as if dismissed. This draft models only that entitlement trigger, not the amount, and for a corporation it models only dissolution and deletion.",
+  "limits": "Models only the entitlement in §4 to severance pay as if dismissed, for an employee whose work stopped by reason of a listed event. It does not decide the amount (§12), and a true result is not a finding that any sum is owed. The text grants the entitlement 'as if dismissed' but does not say whether the §1 conditions (a year of continuous work, or for a seasonal worker two seasons in two consecutive years) also apply to it, or whether §2 continuity, the §15-§17 displacing grounds, §28 (agreed inclusion in wages) or §29 (settlement) apply to it. All of these are left open and none is modeled. The listed events are death or bankruptcy of the employer and, after 'ובתאגיד', dissolution or deletion. This draft reads the corporate pair as replacing, not adding to, death and bankruptcy. Death and bankruptcy (פשיטת רגל) are naturally events of an individual, and §26(א)(2) separately lists 'פטירה, פשיטת רגל או פירוק' for the employer, which is consistent with that reading but does not settle it. The competing reading is that a corporation also qualifies through bankruptcy or insolvency. It is not modeled, so a corporation whose work stopped only because of its bankruptcy or insolvency gives false, which leaves other grounds open. The Act defines none of מעסיק, תאגיד, פירוק, מחיקה or פשיטת רגל (§1(א) defines only 'עונה'), so their meaning comes from other statutes and was not checked. §4 does not say from what or in what way a corporation is deleted, or whether dissolution covers voluntary and court-ordered winding up. Neither is decided. §27 links the 1936 Bankruptcy Ordinance to the Insolvency and Economic Rehabilitation Law, 2018. Whether 'bankruptcy' in §4 now covers insolvency proceedings under that law is unresolved. The amendment list in the pinned header names no insolvency-law amendment, and §4's only amendment tag is תשע\"ד-2, whose content was not checked. Each workStoppedBy fact is an external judgment and is true only when the work stopped by reason of that very event (נפסקה מחמת). It is false if the event occurred but the work had already stopped for another reason, or stopped because of a different unlisted event, for example a company's insolvency followed later by its deletion. Whether work that continues with heirs or a successor 'stopped' at all is not decided here, and the separate employer-change rule of §1(ב) is not modeled. workStoppedByDeath means the employer's own death for an individual. For a corporation it could only be the death of an owner, shareholder or officer, which §4 does not treat as the employer's death, so the rule gives false. employerIsIndividual is true only for a natural-person employer and employerIsCorporation only for a corporate employer. If both are false (a partnership, an association or another type) this rule does not support the effect. Those types were not checked, and the State is treated as any other employer under §30(א). Both true is not a coherent input and gives false. There is no numeric threshold, so there is no equality or boundary example. Each example removes or swaps one element instead. requires restates parts of when (an individual or corporate employer, a listed cause, and no corporate support through death or bankruptcy alone). Lean's proof of it adds no independent legal assurance, and its last part holds only under the replacement reading. Pinned Wikisource text only. Later amendments and current force were not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "employerIsIndividual": "Bool",
+    "employerIsCorporation": "Bool",
+    "workStoppedByDeath": "Bool",
+    "workStoppedByBankruptcy": "Bool",
+    "workStoppedByDissolution": "Bool",
+    "workStoppedByDeletion": "Bool"
+  },
+  "when": "(employerIsIndividual and not employerIsCorporation and (workStoppedByDeath or workStoppedByBankruptcy)) or (employerIsCorporation and not employerIsIndividual and (workStoppedByDissolution or workStoppedByDeletion))",
+  "requires": "(employerIsIndividual or employerIsCorporation) and (workStoppedByDeath or workStoppedByBankruptcy or workStoppedByDissolution or workStoppedByDeletion) and (not employerIsCorporation or workStoppedByDissolution or workStoppedByDeletion)",
+  "examples": [
+    {
+      "input": {
+        "employerIsIndividual": true,
+        "employerIsCorporation": false,
+        "workStoppedByDeath": true,
+        "workStoppedByBankruptcy": false,
+        "workStoppedByDissolution": false,
+        "workStoppedByDeletion": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerIsIndividual": true,
+        "employerIsCorporation": false,
+        "workStoppedByDeath": false,
+        "workStoppedByBankruptcy": true,
+        "workStoppedByDissolution": false,
+        "workStoppedByDeletion": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerIsIndividual": false,
+        "employerIsCorporation": true,
+        "workStoppedByDeath": false,
+        "workStoppedByBankruptcy": false,
+        "workStoppedByDissolution": true,
+        "workStoppedByDeletion": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerIsIndividual": false,
+        "employerIsCorporation": true,
+        "workStoppedByDeath": false,
+        "workStoppedByBankruptcy": false,
+        "workStoppedByDissolution": false,
+        "workStoppedByDeletion": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerIsIndividual": true,
+        "employerIsCorporation": false,
+        "workStoppedByDeath": false,
+        "workStoppedByBankruptcy": false,
+        "workStoppedByDissolution": false,
+        "workStoppedByDeletion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsIndividual": false,
+        "employerIsCorporation": true,
+        "workStoppedByDeath": false,
+        "workStoppedByBankruptcy": false,
+        "workStoppedByDissolution": false,
+        "workStoppedByDeletion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsIndividual": false,
+        "employerIsCorporation": true,
+        "workStoppedByDeath": false,
+        "workStoppedByBankruptcy": true,
+        "workStoppedByDissolution": false,
+        "workStoppedByDeletion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsIndividual": false,
+        "employerIsCorporation": true,
+        "workStoppedByDeath": true,
+        "workStoppedByBankruptcy": false,
+        "workStoppedByDissolution": false,
+        "workStoppedByDeletion": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerIsIndividual": false,
+        "employerIsCorporation": false,
+        "workStoppedByDeath": false,
+        "workStoppedByBankruptcy": true,
+        "workStoppedByDissolution": false,
+        "workStoppedByDeletion": false
+      },
+      "supports": false
+    }
+  ]
+}

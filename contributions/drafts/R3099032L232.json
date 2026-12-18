@@ -1,0 +1,128 @@
+{
+  "source": "R3099032L232:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "שר העבודה רשאי לקבוע בתקנות את תקופת כהונתה של המועצה ותנאים לפקיעתה של חברות במועצה לפני תום תקופת כהונתה המלאה",
+  "effect": "A regulation made by the Minister of Labour that sets a condition under which a member's membership in the Council expires before the end of the full term falls within the regulation-making power in s.40 (a discretionary power: the Minister 'may' make it).",
+  "limits": "Models only the second limb of s.40, the power to set conditions for early expiry of Council membership. The first limb, setting the term of office itself, is not modelled, so a regulation on term length gives a false result here although s.40 may still cover it; the example with setsExpiryCondition false stands for such a regulation or for any other regulation that is not an expiry condition. The model presupposes that a full term has already been fixed, by regulation under the first limb or otherwise; where none has been fixed, whether the early-expiry power can be exercised is left open. 'May' makes this a discretionary power, not a duty to regulate. The quote is the whole sentence of s.40. byLabourMinister and byRegulation rest on its opening words: byLabourMinister means the maker holds the Minister of Labour's powers under this Act, including after any transfer of functions, and byRegulation means made in regulations, not an administrative directive. aboutCouncil (the Council appointed under s.38) and setsExpiryCondition are external judgments. setsExpiryCondition means the regulation sets a condition under which membership lapses (the Hebrew 'פקיעה'), not one on appointment, composition or term length. Whether rules on discretionary removal, resignation or disqualification fall within 'תנאים לפקיעתה' is unresolved and not modelled. 'Member' is taken to mean the worker and employer representatives under s.39(a); whether the chair under s.41 (the Minister or his designee) is a member subject to these conditions is not modelled. Time is modelled in whole months from the start of the full term, a unit the source does not give. expiryMonth is the earliest month at which the condition can end the membership, so a condition that can operate before the end of the full term qualifies even if it could also operate later, and a condition triggered by an event such as absence is entered by the earliest month at which that event could end the membership. This is a modelling device for the words 'לפני תום תקופת כהונתה המלאה' and is not something the Hebrew itself gives. Month 0 is accepted on a literal reading (0 is before the end); a condition operating on appointment may instead be an eligibility rule outside this limb. Strictly before the end is required, so ending exactly at the full term is ordinary expiry, not early expiry. 'Its full term' could refer to the Council or to the membership; the model has a single fullTermMonths input, leaves the choice to whoever supplies it, and no example tests the difference. The requires clause restates the strictly-before limb as a necessary consequence of the rule; it is a consistency check, not a separate legal finding. Not modelled: whether the s.43 duty to consult the Council before making regulations also binds s.40 regulations (s.40 does not mention consultation), approval by a Knesset committee (s.5c requires it for its own regulations and s.40 is silent), publication, the content of any regulation actually made, whether the Council exists, judicial review, and which text version applied on a given date. A false result only means this rule alone does not establish the power; another rule may still apply.",
+  "facts": {
+    "byLabourMinister": "Bool",
+    "byRegulation": "Bool",
+    "aboutCouncil": "Bool",
+    "setsExpiryCondition": "Bool",
+    "fullTermMonths": "Nat",
+    "expiryMonth": "Nat"
+  },
+  "when": "byLabourMinister and byRegulation and aboutCouncil and setsExpiryCondition and expiryMonth < fullTermMonths",
+  "requires": "expiryMonth < fullTermMonths",
+  "examples": [
+    {
+      "input": {
+        "byLabourMinister": true,
+        "byRegulation": true,
+        "aboutCouncil": true,
+        "setsExpiryCondition": true,
+        "fullTermMonths": 48,
+        "expiryMonth": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byLabourMinister": true,
+        "byRegulation": true,
+        "aboutCouncil": true,
+        "setsExpiryCondition": true,
+        "fullTermMonths": 48,
+        "expiryMonth": 47
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byLabourMinister": true,
+        "byRegulation": true,
+        "aboutCouncil": true,
+        "setsExpiryCondition": true,
+        "fullTermMonths": 48,
+        "expiryMonth": 48
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLabourMinister": true,
+        "byRegulation": true,
+        "aboutCouncil": true,
+        "setsExpiryCondition": true,
+        "fullTermMonths": 48,
+        "expiryMonth": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLabourMinister": true,
+        "byRegulation": true,
+        "aboutCouncil": true,
+        "setsExpiryCondition": true,
+        "fullTermMonths": 12,
+        "expiryMonth": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byLabourMinister": true,
+        "byRegulation": true,
+        "aboutCouncil": true,
+        "setsExpiryCondition": true,
+        "fullTermMonths": 0,
+        "expiryMonth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLabourMinister": false,
+        "byRegulation": true,
+        "aboutCouncil": true,
+        "setsExpiryCondition": true,
+        "fullTermMonths": 48,
+        "expiryMonth": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLabourMinister": true,
+        "byRegulation": false,
+        "aboutCouncil": true,
+        "setsExpiryCondition": true,
+        "fullTermMonths": 48,
+        "expiryMonth": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLabourMinister": true,
+        "byRegulation": true,
+        "aboutCouncil": false,
+        "setsExpiryCondition": true,
+        "fullTermMonths": 48,
+        "expiryMonth": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLabourMinister": true,
+        "byRegulation": true,
+        "aboutCouncil": true,
+        "setsExpiryCondition": false,
+        "fullTermMonths": 48,
+        "expiryMonth": 24
+      },
+      "supports": false
+    }
+  ]
+}

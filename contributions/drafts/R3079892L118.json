@@ -1,0 +1,194 @@
+{
+  "source": "R3079892L118:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": "תאגיד בנקאי לא יעמיד הלוואה לפירעון מיידי ולא ינקוט הליך משפטי נגד לקוח בשל אי־עמידה בתנאי הלוואה, ובכלל זה בשל אי־פירעונה, כולה או חלקה (בסעיף זה - פעולה לגבי הלוואה), אלא אם כן מסר ללקוח הודעה על כך בכתב, 21 ימי עסקים לפחות לפני ביצוע הפעולה לגבי הלוואה, באופן שבו הוא נוהג למסור לאותו לקוח הודעות וכן במסירה אישית לכתובת הלקוח הרשומה אצלו",
+  "effect": "Supports that the banking corporation is prohibited from taking this loan action (calling the loan for immediate repayment or starting legal proceedings against the customer because of a failure to meet the loan terms) on the tested day, because it did not deliver a written notice that meets §5א1(a) and (b) at least 21 business days before the action.",
+  "limits": "True means only that §5א1 bars this action on the tested day. It does not decide the validity of an action already taken or any remedy (§15 damages is not modeled). False means this passage alone does not bar it. Binding: all facts concern one loan of this customer at this banking corporation and one action on the tested day. actionIsAccelerationOrLegalProceeding covers both acts named in the text, taken against the borrowing customer; it is false for an action against a guarantor (see below). dueToBreachOfLoanTerms means the action is because of a failure to meet the loan terms, including non-repayment in whole or in part; an action on another ground is outside the rule (example 9). creditIsLoan applies the definition in (a): 'loan' excludes drawings by the customer from a current account or by a payment means within a maximum amount the bank agreed in advance to honour (an approved credit line), so such drawings are outside the rule (example 7). Notice: the notice is adequate only if noticeInWriting, noticeIncludedRequiredDetails (the details in (b): loan balance, interest rate, overdue amount with its calculation and default interest rate where any, and any fee for calling the loan; (c) refers to a notice 'בהתאם להוראות סעיף זה'), deliveredInUsualManner (the way the bank usually delivers notices to this customer) and deliveredPersonallyToRegisteredAddress (personal delivery to the address registered with the bank) are all true. The text requires both delivery methods ('וכן'); one alone is not enough (example 4). Under (c) the customer's failure to actually receive a notice delivered as required does not matter, so no receipt fact is modeled. businessDaysFromDeliveryToAction counts business days from delivery of the notice to the action. It is read as counted from the later of the two required deliveries, since the notice is delivered as required only when both are done; the competing reading, counting from the first, is not followed. 21 business days satisfies 'לפחות' (example 2: day 21, false; example 3: day 20, true). Which days are business days is an external judgment. Exceptions: realRiskToCollection is true if delivering the notice raises a real concern of harm to the bank's ability to collect because of an adverse change in the customer's repayment ability or other conditions that require immediate action (subsection (d)); this is an external judgment. fairCreditSection7Applies is true if section 7 of the Fair Credit Law, 1993 applies to the loan (subsection (e)). Guarantor: §17א applies the law to a guarantor of the customer, but §5א1 applies to guarantors only with adjustments set in Proper Conduct of Banking Business directives. This rule models the borrowing customer only. isBankingCorporation means a banking corporation as defined in §1 (a banking corporation under the Banking (Licensing) Law, including an auxiliary corporation, a holder of a systemic payment services provider licence and a corporation it controls), and not a type of auxiliary corporation that the Governor declared under §9 not to be a banking corporation for this law. exemptedUnderSection19b is true if an exemption under §19ב (by the Minister of Finance for types of banking corporations or customers) covers this case; its content is an external judgment. §17 makes the law apply despite any waiver or contrary agreement, so a contractual waiver by the customer is not a guard and does not change the result. §18 keeps other law; other routes are not modeled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "isBankingCorporation": "Bool",
+    "actionIsAccelerationOrLegalProceeding": "Bool",
+    "dueToBreachOfLoanTerms": "Bool",
+    "creditIsLoan": "Bool",
+    "noticeInWriting": "Bool",
+    "noticeIncludedRequiredDetails": "Bool",
+    "deliveredInUsualManner": "Bool",
+    "deliveredPersonallyToRegisteredAddress": "Bool",
+    "businessDaysFromDeliveryToAction": "Nat",
+    "realRiskToCollection": "Bool",
+    "fairCreditSection7Applies": "Bool",
+    "exemptedUnderSection19b": "Bool"
+  },
+  "when": "isBankingCorporation and actionIsAccelerationOrLegalProceeding and dueToBreachOfLoanTerms and creditIsLoan and not realRiskToCollection and not fairCreditSection7Applies and not exemptedUnderSection19b and not (noticeInWriting and noticeIncludedRequiredDetails and deliveredInUsualManner and deliveredPersonallyToRegisteredAddress and businessDaysFromDeliveryToAction >= 21)",
+  "requires": "not (noticeInWriting and noticeIncludedRequiredDetails and deliveredInUsualManner and deliveredPersonallyToRegisteredAddress and businessDaysFromDeliveryToAction >= 21)",
+  "examples": [
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": true,
+        "creditIsLoan": true,
+        "noticeInWriting": false,
+        "noticeIncludedRequiredDetails": false,
+        "deliveredInUsualManner": false,
+        "deliveredPersonallyToRegisteredAddress": false,
+        "businessDaysFromDeliveryToAction": 0,
+        "realRiskToCollection": false,
+        "fairCreditSection7Applies": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": true,
+        "creditIsLoan": true,
+        "noticeInWriting": true,
+        "noticeIncludedRequiredDetails": true,
+        "deliveredInUsualManner": true,
+        "deliveredPersonallyToRegisteredAddress": true,
+        "businessDaysFromDeliveryToAction": 21,
+        "realRiskToCollection": false,
+        "fairCreditSection7Applies": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": true,
+        "creditIsLoan": true,
+        "noticeInWriting": true,
+        "noticeIncludedRequiredDetails": true,
+        "deliveredInUsualManner": true,
+        "deliveredPersonallyToRegisteredAddress": true,
+        "businessDaysFromDeliveryToAction": 20,
+        "realRiskToCollection": false,
+        "fairCreditSection7Applies": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": true,
+        "creditIsLoan": true,
+        "noticeInWriting": true,
+        "noticeIncludedRequiredDetails": true,
+        "deliveredInUsualManner": true,
+        "deliveredPersonallyToRegisteredAddress": false,
+        "businessDaysFromDeliveryToAction": 30,
+        "realRiskToCollection": false,
+        "fairCreditSection7Applies": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": true,
+        "creditIsLoan": true,
+        "noticeInWriting": true,
+        "noticeIncludedRequiredDetails": false,
+        "deliveredInUsualManner": true,
+        "deliveredPersonallyToRegisteredAddress": true,
+        "businessDaysFromDeliveryToAction": 30,
+        "realRiskToCollection": false,
+        "fairCreditSection7Applies": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": true,
+        "creditIsLoan": true,
+        "noticeInWriting": false,
+        "noticeIncludedRequiredDetails": false,
+        "deliveredInUsualManner": false,
+        "deliveredPersonallyToRegisteredAddress": false,
+        "businessDaysFromDeliveryToAction": 0,
+        "realRiskToCollection": true,
+        "fairCreditSection7Applies": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": true,
+        "creditIsLoan": false,
+        "noticeInWriting": false,
+        "noticeIncludedRequiredDetails": false,
+        "deliveredInUsualManner": false,
+        "deliveredPersonallyToRegisteredAddress": false,
+        "businessDaysFromDeliveryToAction": 0,
+        "realRiskToCollection": false,
+        "fairCreditSection7Applies": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": true,
+        "creditIsLoan": true,
+        "noticeInWriting": false,
+        "noticeIncludedRequiredDetails": false,
+        "deliveredInUsualManner": false,
+        "deliveredPersonallyToRegisteredAddress": false,
+        "businessDaysFromDeliveryToAction": 0,
+        "realRiskToCollection": false,
+        "fairCreditSection7Applies": true,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": false,
+        "creditIsLoan": true,
+        "noticeInWriting": false,
+        "noticeIncludedRequiredDetails": false,
+        "deliveredInUsualManner": false,
+        "deliveredPersonallyToRegisteredAddress": false,
+        "businessDaysFromDeliveryToAction": 0,
+        "realRiskToCollection": false,
+        "fairCreditSection7Applies": false,
+        "exemptedUnderSection19b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBankingCorporation": true,
+        "actionIsAccelerationOrLegalProceeding": true,
+        "dueToBreachOfLoanTerms": true,
+        "creditIsLoan": true,
+        "noticeInWriting": false,
+        "noticeIncludedRequiredDetails": false,
+        "deliveredInUsualManner": false,
+        "deliveredPersonallyToRegisteredAddress": false,
+        "businessDaysFromDeliveryToAction": 0,
+        "realRiskToCollection": false,
+        "fairCreditSection7Applies": false,
+        "exemptedUnderSection19b": true
+      },
+      "supports": false
+    }
+  ]
+}

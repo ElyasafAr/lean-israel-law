@@ -1,0 +1,247 @@
+{
+  "source": "R2966242L28:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "מותר בהסכמת העובד לשלם חלק משכר עבודה באוכל ובמשקאות המיועדים לצריכה במקום העבודה, להוציא משקאות משכרים, או בדיור, אם דרך תשלום זאת נקבעה בהסכם קיבוצי או בחוזה עבודה או שהיא נוהג מקובל בתנאי עבודה, ובלבד שהשווי המיוחס לכל אלה לא יעלה על המקובל בשוק.",
+  "effect": "Section 3 permits paying part of the wages in kind (food or non-intoxicating drink meant for consumption at the workplace, or housing) when the worker consents, the method is set by collective agreement or work contract or is accepted practice, and the value attributed to the in-kind part does not exceed the market-customary value.",
+  "limits": "Narrow reading of §3 only: it models when this one section supports the permission, nothing more. Values are whole shekels for one pay period. External judgments the caller must make: employeeConsents is true only for the worker's own consent to this in-kind arrangement. A collective agreement or work contract alone is not treated as the worker's consent; whether signing a work contract that sets the method already is consent is unresolved. setByCollectiveOrContract and acceptedPractice are separate grounds and either one suffices; whether a practice is 'accepted' in the working conditions is a factual judgment. The in-kind flags describe the WHOLE in-kind part. foodOrDrinkForWorkplace is true if it includes food or drink meant for consumption at the workplace (the phrase is read as covering both food and drink). housing is true if it includes housing, a separate ground that the workplace phrase does not limit. otherInKindItem is true if any item falls outside both, such as take-home groceries or a fuel voucher; the rule then makes no claim for the whole arrangement, even when the other items qualify. intoxicatingDrink is true if any intoxicating drink is part of the in-kind portion; the rule then makes no claim for the whole arrangement either, even when housing is the qualifying item. Both are conservative readings. totalWage is the whole wage due for the period including the in-kind part (§1 'שכר עבודה', before any split between cash and in-kind). marketValue is the market-customary value of the whole in-kind part, and inKindValue is the value attributed to it; both are external factual judgments. Unresolved: 'לכל אלה' is read as one aggregate cap over all in-kind items. If the cap applies to each item separately, this aggregate test is necessary but not sufficient, so a true result here could over-support and the caller must also check every item against its own market value. The examples cannot test this. 'Part' (חלק) is read as strictly less than the whole wage, and an attributed value of zero is read as no in-kind payment at all; the text sets no maximum proportion, so a large in-kind share still passes here (see the example just under the whole wage). The section is read as applying one agreement-or-practice condition and one value cap to both the food-and-drink branch and the housing branch. requires restates the two load-bearing restrictions (consent and the market cap) and adds that the market value is positive, which follows from the other conditions; it is not an independent safeguard. Omitted: the cash-payment rule in §2; the definition of wages in §1; §4(א) (no compelling purchases or limiting use of wages); §4(ב), which separately requires goods and services that the employer supplies where the worker cannot get them elsewhere to be priced fairly without profit, with the workers' committee's agreement, and so may further constrain the attributed value, which is taken here as given; the savings clause in §34, under which §3 does not by itself reduce any right under other law, collective agreement, work contract or practice; minimum-wage and other law that may limit in-kind payment; payment dates; and whether a permitted payment is otherwise lawful. No amendment is marked on §3 in this pinned revision, and present applicability is not checked. A failed test does not mean the payment is forbidden; it only means §3 alone does not establish permission, and other grounds stay open.",
+  "facts": {
+    "employeeConsents": "Bool",
+    "foodOrDrinkForWorkplace": "Bool",
+    "housing": "Bool",
+    "intoxicatingDrink": "Bool",
+    "otherInKindItem": "Bool",
+    "setByCollectiveOrContract": "Bool",
+    "acceptedPractice": "Bool",
+    "totalWage": "Nat",
+    "inKindValue": "Nat",
+    "marketValue": "Nat"
+  },
+  "when": "employeeConsents and (foodOrDrinkForWorkplace or housing) and not otherInKindItem and not intoxicatingDrink and (setByCollectiveOrContract or acceptedPractice) and inKindValue > 0 and inKindValue < totalWage and inKindValue <= marketValue",
+  "requires": "employeeConsents and inKindValue <= marketValue and marketValue > 0",
+  "examples": [
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": false,
+        "totalWage": 7000,
+        "inKindValue": 400,
+        "marketValue": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": false,
+        "totalWage": 7000,
+        "inKindValue": 500,
+        "marketValue": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": false,
+        "totalWage": 7000,
+        "inKindValue": 501,
+        "marketValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": false,
+        "housing": true,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": false,
+        "acceptedPractice": true,
+        "totalWage": 9000,
+        "inKindValue": 2000,
+        "marketValue": 2500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": true,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": true,
+        "totalWage": 9000,
+        "inKindValue": 2400,
+        "marketValue": 2400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeConsents": false,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": true,
+        "totalWage": 7000,
+        "inKindValue": 400,
+        "marketValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": true,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": false,
+        "totalWage": 7000,
+        "inKindValue": 400,
+        "marketValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": false,
+        "acceptedPractice": false,
+        "totalWage": 7000,
+        "inKindValue": 400,
+        "marketValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": false,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": true,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": true,
+        "totalWage": 7000,
+        "inKindValue": 400,
+        "marketValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": false,
+        "totalWage": 7000,
+        "inKindValue": 7000,
+        "marketValue": 7000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": false,
+        "totalWage": 7000,
+        "inKindValue": 6999,
+        "marketValue": 7000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": false,
+        "totalWage": 7000,
+        "inKindValue": 0,
+        "marketValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": false,
+        "housing": true,
+        "intoxicatingDrink": false,
+        "otherInKindItem": true,
+        "setByCollectiveOrContract": false,
+        "acceptedPractice": true,
+        "totalWage": 9000,
+        "inKindValue": 2000,
+        "marketValue": 2500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": false,
+        "housing": true,
+        "intoxicatingDrink": true,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": false,
+        "acceptedPractice": true,
+        "totalWage": 9000,
+        "inKindValue": 2000,
+        "marketValue": 2500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeConsents": true,
+        "foodOrDrinkForWorkplace": true,
+        "housing": false,
+        "intoxicatingDrink": false,
+        "otherInKindItem": false,
+        "setByCollectiveOrContract": true,
+        "acceptedPractice": false,
+        "totalWage": 7000,
+        "inKindValue": 7001,
+        "marketValue": 7001
+      },
+      "supports": false
+    }
+  ]
+}

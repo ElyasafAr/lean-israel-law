@@ -1,0 +1,128 @@
+{
+  "source": "R3099032L155:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "העובדות שהגיעו לידיעתו של חבר ועדת בוררים אגב הבוררות ולא היו ידועות ברבים הן בחזקת סוד ולא יביאן לידיעת אדם זולתו, אלא במידה שהדבר דרוש למילוי תפקידו ולשימוש בסמכויותיו",
+  "effect": "A member of an arbitration committee may not bring a fact that reached him in the course of the arbitration, and was not publicly known, to the knowledge of anyone else except to the extent his role and powers need. The model tests one fact: the prohibition in s.34(א) is breached when the member informed more persons of it than his role and powers needed (an excess recipient). It assumes the duty has no end date and that the facts are deemed secret with no rebuttal other than public knowledge.",
+  "limits": "Sufficient condition for the prohibition in s.34(א) only. A false result means only that this rule alone does not establish it, and other grounds stay open. The offence and penalty in s.34(ב) (a year's imprisonment or a fine of 1000 lira, in the original currency) are not tested, and neither are intent, prosecution, limitation or today's amounts. All inputs are the caller's judgments. isCommitteeMember means the person served as a member of the arbitration committee in this dispute when the fact reached him. A committee has three members, a chair and a workers' and an employers' representative (s.19), appointed under s.17. The chair counts as a member, because s.21 has the chair inform 'ליתר חברי הועדה' (the remaining members of the committee). Two groups are not decided here, and the caller sets isCommitteeMember false for them (the rule stays silent) unless a human reviewer decides otherwise. First, a sole arbitrator under s.18: s.18 applies the chapter to him with the necessary changes, so s.34 probably extends to him, but s.34 itself says only 'חבר ועדת בוררים'. Second, arbitrators who sit under a collective agreement referred to in s.15(2), or under the Annex (item 3: one or more arbitrators as the parties agree, or three, each side appointing one and the two choosing a chair; s.37ה applies the Annex to public-service agreements) and were not appointed under s.17. Example 8 (isCommitteeMember false) stands for both silent cases. The input asks only whether he was a member when the fact reached him, so a former member who discloses after the award still counts as a member; see the timing assumption below. The mediator's parallel duty in s.13, committee staff, witnesses, interpreters and experts are not covered; s.13 is a separate rule. learnedInCourseOfArbitration reflects 'אגב הבוררות' (in the course of the arbitration), a judgment about how the fact was learned, for example at a hearing, from a document or from a witness under s.23. knownToPublic reflects 'ולא היו ידועות ברבים' (and were not publicly known). Both past-tense verbs sit in one relative clause, so the natural reading tests publicity when the fact reached the member, but the text does not say so expressly. As a conservative choice the input is true if the fact was public when it reached him, or became public through someone else before he disclosed it, and the rule then stays silent. It must not be set true because of publicity that the member's own disclosure created (for example a leak he made to the press), or the rule would go silent in the most serious case. The text says the facts are 'בחזקת סוד' (deemed secret) but states no way to rebut that. The model treats the defined facts as protected and allows no rebuttal beyond public knowledge. Timing: the text states no end to the duty. The model assumes it continues after the award and after the member's service ends, so a later disclosure by a former member is covered (s.30 and s.32 show later committee functions but do not settle it). No time input is modelled. The no-rebuttal reading and the continuing duty are assumptions that push toward a true result, not neutral omissions. Disclosure required by a court order or by another statute is not modelled. Whether it overrides s.34(א) is left to the caller's needed count and to human review. partiesConsentedToDisclosure is a conservative guard, not a text rule. Section 34 states no consent exception. The nearest parallel, s.13 (the mediator), has none either. The consent provisions elsewhere in the mediation chapter are not disclosure exceptions of the same kind: s.11(ב) lets the Chief Commissioner publish the mediator's report with the parties' consent, and s.14 lets the parties agree in writing that statements made in mediation be used as evidence in the arbitration. A reader may still import a consent exception. The input is true if any party to the dispute, or the party whose information it is, consented in any form to disclosure of this fact to the recipients counted, so partial consent counts and the rule stays silent. Whether consent lifts the duty at all, and whose consent is needed, is not decided, and a true value neither confirms nor denies it. Example 9 records that silence and is not a textual result. 'במידה' (to the extent) is modelled as a count of recipients. othersInformed counts the distinct persons other than the member whom he made aware of this one fact. othersInformedAsNeeded counts only those of them whom informing was needed for his role and powers. It is a subset of othersInformed and must not exceed it. For any member the clearest needed recipients are fellow committee members, for deliberation and the majority decision under s.29. For the chair they can also include the other members told of meeting dates under s.21, and the Chief Commissioner and the parties who receive the award copy under s.35, which puts that duty on the chair alone ('יושב ראש ועדת הבוררים ימסור'). A non-chair member who tells the Commissioner or a party is not performing a s.35 duty. The larger counts in the examples fit a chair (two fellow members plus the s.35 recipients) and are otherwise abstract. Whether a representative may report to the side that proposed him is not settled by the text, and is left to the caller's count. Both counts are the caller's judgments. How much is told to one recipient is not modelled, so telling a needed recipient more than needed is not captured, and neither is a partly justified disclosure. Example 10 (needed above informed) is an out-of-model control for an inconsistent input, not a reading of the Hebrew. It records only that the rule stays silent there. One fact at a time: apply the rule to each fact separately. The requires condition is only the derived point that at least one other person was informed, because s.34 has no deadline or fixed number to test. The staged source shows no amendment tag on s.34. The interim order cited in the source header, and whether this applies today, were not checked.",
+  "facts": {
+    "isCommitteeMember": "Bool",
+    "learnedInCourseOfArbitration": "Bool",
+    "knownToPublic": "Bool",
+    "partiesConsentedToDisclosure": "Bool",
+    "othersInformed": "Nat",
+    "othersInformedAsNeeded": "Nat"
+  },
+  "when": "isCommitteeMember and learnedInCourseOfArbitration and not knownToPublic and not partiesConsentedToDisclosure and othersInformed > othersInformedAsNeeded",
+  "requires": "othersInformed > 0",
+  "examples": [
+    {
+      "input": {
+        "isCommitteeMember": true,
+        "learnedInCourseOfArbitration": true,
+        "knownToPublic": false,
+        "partiesConsentedToDisclosure": false,
+        "othersInformed": 1,
+        "othersInformedAsNeeded": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommitteeMember": true,
+        "learnedInCourseOfArbitration": true,
+        "knownToPublic": false,
+        "partiesConsentedToDisclosure": false,
+        "othersInformed": 1,
+        "othersInformedAsNeeded": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMember": true,
+        "learnedInCourseOfArbitration": true,
+        "knownToPublic": false,
+        "partiesConsentedToDisclosure": false,
+        "othersInformed": 3,
+        "othersInformedAsNeeded": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommitteeMember": true,
+        "learnedInCourseOfArbitration": true,
+        "knownToPublic": false,
+        "partiesConsentedToDisclosure": false,
+        "othersInformed": 3,
+        "othersInformedAsNeeded": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMember": true,
+        "learnedInCourseOfArbitration": true,
+        "knownToPublic": false,
+        "partiesConsentedToDisclosure": false,
+        "othersInformed": 0,
+        "othersInformedAsNeeded": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMember": true,
+        "learnedInCourseOfArbitration": true,
+        "knownToPublic": true,
+        "partiesConsentedToDisclosure": false,
+        "othersInformed": 1,
+        "othersInformedAsNeeded": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMember": true,
+        "learnedInCourseOfArbitration": false,
+        "knownToPublic": false,
+        "partiesConsentedToDisclosure": false,
+        "othersInformed": 1,
+        "othersInformedAsNeeded": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMember": false,
+        "learnedInCourseOfArbitration": true,
+        "knownToPublic": false,
+        "partiesConsentedToDisclosure": false,
+        "othersInformed": 1,
+        "othersInformedAsNeeded": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMember": true,
+        "learnedInCourseOfArbitration": true,
+        "knownToPublic": false,
+        "partiesConsentedToDisclosure": true,
+        "othersInformed": 1,
+        "othersInformedAsNeeded": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeMember": true,
+        "learnedInCourseOfArbitration": true,
+        "knownToPublic": false,
+        "partiesConsentedToDisclosure": false,
+        "othersInformed": 1,
+        "othersInformedAsNeeded": 2
+      },
+      "supports": false
+    }
+  ]
+}

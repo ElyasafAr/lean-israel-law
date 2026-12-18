@@ -1,0 +1,87 @@
+{
+  "source": "R3099043L512:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "וההפרש לא עלה על 5% מהסכום הנקוב בשובר או 100 שקלים חדשים, לפי הנמוך מביניהם, יהיה הצרכן זכאי לקבל את העודף במזומן",
+  "effect": "The consumer is entitled to receive the remaining balance of this voucher in cash.",
+  "limits": "creditOrGiftVoucher means a credit voucher given under §14G(a) after a cancellation that carried no refund right, or a gift voucher (§14G(d)). consumerTransaction means a consumer under §1. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. voucherAgorot is the amount stated on the voucher and purchaseAgorot the price of the goods or services bought with it, in agorot, in the same redemption. The difference must be positive and at most the lower of 5% of the stated amount and 100 new shekels (10000 agorot); 5% is checked as voucherAgorot * 19 <= purchaseAgorot * 20, which is the difference times 20 not exceeding the stated amount. Whether the rule applies to a voucher already partly used, and what happens to a larger difference, are not addressed and not modeled. The validity period and other conditions in (a)-(b) are not modeled. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
+  "facts": {
+    "consumerTransaction": "Bool",
+    "excludedBySec39": "Bool",
+    "creditOrGiftVoucher": "Bool",
+    "voucherAgorot": "Nat",
+    "purchaseAgorot": "Nat"
+  },
+  "when": "consumerTransaction and not excludedBySec39 and creditOrGiftVoucher and purchaseAgorot < voucherAgorot and voucherAgorot <= purchaseAgorot + 10000 and voucherAgorot * 19 <= purchaseAgorot * 20",
+  "requires": "purchaseAgorot < voucherAgorot",
+  "examples": [
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "creditOrGiftVoucher": true,
+        "voucherAgorot": 20000,
+        "purchaseAgorot": 19000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "creditOrGiftVoucher": true,
+        "voucherAgorot": 20000,
+        "purchaseAgorot": 18999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "creditOrGiftVoucher": true,
+        "voucherAgorot": 400000,
+        "purchaseAgorot": 390000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "creditOrGiftVoucher": true,
+        "voucherAgorot": 400000,
+        "purchaseAgorot": 389999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "creditOrGiftVoucher": true,
+        "voucherAgorot": 20000,
+        "purchaseAgorot": 20000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "creditOrGiftVoucher": false,
+        "voucherAgorot": 20000,
+        "purchaseAgorot": 19000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": false,
+        "excludedBySec39": false,
+        "creditOrGiftVoucher": true,
+        "voucherAgorot": 20000,
+        "purchaseAgorot": 19000
+      },
+      "supports": false
+    }
+  ]
+}

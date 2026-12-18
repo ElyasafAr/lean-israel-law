@@ -1,0 +1,124 @@
+{
+  "source": "R2934136L365:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "מנהל חשבון התשלום למשלם לא יבצע הוראת תשלום מכוח ההרשאה שבוטלה.",
+  "effect": "Supports that the payer's payment account manager must not execute, on the tested business day, a payment order transmitted under an account access authorization that the payer cancelled, because the one business day after the manager received notice of the cancellation has already ended.",
+  "limits": "True means that the prohibition of §39ה(e)(2) binds the account manager for this order on the tested day. §39ה(e) applies 'עם קבלת הודעה ... ולא יאוחר מיום עסקים אחד מהמועד האמור'. It is read as a duty to stop upon receipt that becomes definite no later than one business day after receipt. Only the definite part is modeled. businessDaysSinceManagerReceivedNotice counts business days after the business day of receipt (receipt day is 0). The one business day 'מהמועד האמור' may run to the end of business day 1, so an order on day 1 can still fall inside it; true requires a count of 2 or more (example 1 is day 2, example 2 is day 1). False on day 0 or 1 does not mean execution on that day is lawful; the duty to act upon receipt may already apply, and that is left unresolved. Business day is as set in the payment services contract (§1). Binding: all facts concern one account access authorization (הרשאת גישה לחשבון, §1) that this payer gave this manager, and one payment order transmitted by an advanced initiation service provider under that authorization. authorizationCancelled is true if the payer cancelled it by notice to the manager or to the advanced initiation provider (§39ה(a)), or if the payment services contract with the advanced initiation provider ended under §6(a) or (b), which is deemed a cancellation notice (§39ה(b)). managerReceivedCancellationNotice is true if the manager received a cancellation notice from the payer (§39ה(a)) or from the advanced initiation provider (§39ה(d)); a cancellation that never reached the manager does not start the period (example 4). The count runs from the manager's receipt, not from the payer's sending or from the initiator's receipt. orderUnderCancelledAuthorization means the order is given by force of the cancelled authorization; orders the payer gives the manager directly are outside the rule (example 5). §39ה(f) (manager's own cancellation when a joint-account owner who gave the authorization stops being an owner) leads to the same rule, but is folded into authorizationCancelled and managerReceivedCancellationNotice and not modeled separately. Lapse after 24 months without use (§39ו) is a separate route, not modeled. §51(b) does not allow a business customer to contract out of §§39א to 39ט; governmentCustomerContractedOut is true if a contract with a Government ministry, its auxiliary unit or the Bank of Israel varies this provision under §51(c) (example 7). Scope guards from the whole law: excludedBySection48a is true if the service or operation falls under §48(a) (services given by the Government or the Bank of Israel, services to a payment-system participant within its activity in payment systems, an operation under a bill as defined in the Bills of Exchange Ordinance, a transfer between a payment account and a consideration account managed by the same provider for the same customer, or a transfer between providers for themselves). exemptedUnderSection48b is true if regulations under §48(b) (published: תקנות שירותי תשלום (פטור מהוראות החוק), התשפ\"ב-2022, not read here) exempt this case from the provision; their content is an external judgment. Whether the law reaches a provider that is not an Israeli resident (§47: only when it directs its services to customers in Israel and the customer is an Israeli resident) is assumed, not modeled. ATM services (§47א) are outside the law unless regulations apply it, and are not modeled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "isPayersPaymentAccountManager": "Bool",
+    "authorizationCancelled": "Bool",
+    "managerReceivedCancellationNotice": "Bool",
+    "businessDaysSinceManagerReceivedNotice": "Nat",
+    "orderUnderCancelledAuthorization": "Bool",
+    "governmentCustomerContractedOut": "Bool",
+    "excludedBySection48a": "Bool",
+    "exemptedUnderSection48b": "Bool"
+  },
+  "when": "isPayersPaymentAccountManager and authorizationCancelled and managerReceivedCancellationNotice and businessDaysSinceManagerReceivedNotice >= 2 and orderUnderCancelledAuthorization and not governmentCustomerContractedOut and not excludedBySection48a and not exemptedUnderSection48b",
+  "requires": "managerReceivedCancellationNotice and businessDaysSinceManagerReceivedNotice >= 2",
+  "examples": [
+    {
+      "input": {
+        "isPayersPaymentAccountManager": true,
+        "authorizationCancelled": true,
+        "managerReceivedCancellationNotice": true,
+        "businessDaysSinceManagerReceivedNotice": 2,
+        "orderUnderCancelledAuthorization": true,
+        "governmentCustomerContractedOut": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPayersPaymentAccountManager": true,
+        "authorizationCancelled": true,
+        "managerReceivedCancellationNotice": true,
+        "businessDaysSinceManagerReceivedNotice": 1,
+        "orderUnderCancelledAuthorization": true,
+        "governmentCustomerContractedOut": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPayersPaymentAccountManager": true,
+        "authorizationCancelled": false,
+        "managerReceivedCancellationNotice": true,
+        "businessDaysSinceManagerReceivedNotice": 2,
+        "orderUnderCancelledAuthorization": true,
+        "governmentCustomerContractedOut": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPayersPaymentAccountManager": true,
+        "authorizationCancelled": true,
+        "managerReceivedCancellationNotice": false,
+        "businessDaysSinceManagerReceivedNotice": 0,
+        "orderUnderCancelledAuthorization": true,
+        "governmentCustomerContractedOut": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPayersPaymentAccountManager": true,
+        "authorizationCancelled": true,
+        "managerReceivedCancellationNotice": true,
+        "businessDaysSinceManagerReceivedNotice": 2,
+        "orderUnderCancelledAuthorization": false,
+        "governmentCustomerContractedOut": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPayersPaymentAccountManager": true,
+        "authorizationCancelled": true,
+        "managerReceivedCancellationNotice": true,
+        "businessDaysSinceManagerReceivedNotice": 5,
+        "orderUnderCancelledAuthorization": true,
+        "governmentCustomerContractedOut": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPayersPaymentAccountManager": true,
+        "authorizationCancelled": true,
+        "managerReceivedCancellationNotice": true,
+        "businessDaysSinceManagerReceivedNotice": 2,
+        "orderUnderCancelledAuthorization": true,
+        "governmentCustomerContractedOut": true,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPayersPaymentAccountManager": true,
+        "authorizationCancelled": true,
+        "managerReceivedCancellationNotice": true,
+        "businessDaysSinceManagerReceivedNotice": 2,
+        "orderUnderCancelledAuthorization": true,
+        "governmentCustomerContractedOut": false,
+        "excludedBySection48a": true,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    }
+  ]
+}

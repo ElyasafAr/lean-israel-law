@@ -1,0 +1,97 @@
+{
+  "source": "R3079892L340:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": "התמורה עולה על מלוא חוב ההלוואה ואינה עולה על הסכום שבפסקה (1), ובלבד שסכום עמלת הפירעון המוקדם לא יעלה על ההפרש שבין התמורה למלוא חוב ההלוואה.",
+  "effect": "עמלת פירעון מוקדם חיובית מוצעת עומדת בתנאי הסכומים של חריג סעיף 9א1(ב)(2) למכירה במסגרת מימוש.",
+  "limits": "תחולת סעיף קטן (א) על המימוש נקבעת מראש לפי הגדרות (ד) ו־9ב, לרבות דירה יחידה והלוואה לדיור. כל הסכומים באותה יחידה מדויקת ללא עיגול. מלוא החוב כולל תוספות מוכרות עד התשלום. הסף התקף לאחר הצמדה ושינויים נמסר מבחוץ והדוגמאות בדויות. אין חישוב לפי הכללים שבסעיף קטן (ג) או קביעה כי מותר לגבות בפועל. מעל הסף נבחנת פסקה (1) בנפרד.",
+  "facts": {
+    "coveredSale": "Bool",
+    "proceeds": "Nat",
+    "fullDebt": "Nat",
+    "threshold": "Nat",
+    "fee": "Nat"
+  },
+  "when": "coveredSale and fee > 0 and proceeds > fullDebt and proceeds <= threshold and fullDebt + fee <= proceeds",
+  "requires": "fullDebt + fee <= threshold",
+  "examples": [
+    {
+      "input": {
+        "coveredSale": true,
+        "proceeds": 2000000,
+        "fullDebt": 1999000,
+        "threshold": 2000000,
+        "fee": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredSale": true,
+        "proceeds": 2000000,
+        "fullDebt": 1999000,
+        "threshold": 2000000,
+        "fee": 1001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSale": true,
+        "proceeds": 2000000,
+        "fullDebt": 1999000,
+        "threshold": 2000000,
+        "fee": 999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredSale": true,
+        "proceeds": 2000001,
+        "fullDebt": 1999000,
+        "threshold": 2000000,
+        "fee": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSale": true,
+        "proceeds": 1999000,
+        "fullDebt": 1999000,
+        "threshold": 2000000,
+        "fee": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSale": true,
+        "proceeds": 1998999,
+        "fullDebt": 1999000,
+        "threshold": 2000000,
+        "fee": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSale": false,
+        "proceeds": 2000000,
+        "fullDebt": 1999000,
+        "threshold": 2000000,
+        "fee": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredSale": true,
+        "proceeds": 2000000,
+        "fullDebt": 1999000,
+        "threshold": 2000000,
+        "fee": 0
+      },
+      "supports": false
+    }
+  ]
+}

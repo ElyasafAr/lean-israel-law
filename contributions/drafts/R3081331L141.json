@@ -1,0 +1,61 @@
+{
+  "source": "R3081331L141:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "על תגמולי הביטוח יתווספו הפרשי הצמדה, מיום קרות מקרה הביטוח, וריבית צמודה, מתום 30 ימים מיום מסירת התביעה",
+  "effect": "Linked interest is added to the insurance benefits.",
+  "limits": "Covers the start of linked interest under §28(א), guarded by §28(ד): benefits paid in foreign currency, or in shekels calculated by the value of a foreign currency, do not get §28(א) linked interest, so on day 31 they fail while an ordinary shekel payment passes. (They get interest under another provision, which is not modeled.) Linkage differentials and rates are not modeled.",
+  "facts": {
+    "insuranceBenefitsOwed": "Bool",
+    "paidInForeignCurrency": "Bool",
+    "paidInShekelsLinkedToForeignCurrency": "Bool",
+    "daysSinceClaimDelivered": "Nat"
+  },
+  "when": "insuranceBenefitsOwed and not paidInForeignCurrency and not paidInShekelsLinkedToForeignCurrency and daysSinceClaimDelivered > 30",
+  "requires": "daysSinceClaimDelivered > 30",
+  "examples": [
+    {
+      "input": {
+        "insuranceBenefitsOwed": true,
+        "paidInForeignCurrency": false,
+        "paidInShekelsLinkedToForeignCurrency": false,
+        "daysSinceClaimDelivered": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuranceBenefitsOwed": true,
+        "paidInForeignCurrency": false,
+        "paidInShekelsLinkedToForeignCurrency": false,
+        "daysSinceClaimDelivered": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuranceBenefitsOwed": true,
+        "paidInForeignCurrency": true,
+        "paidInShekelsLinkedToForeignCurrency": false,
+        "daysSinceClaimDelivered": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuranceBenefitsOwed": true,
+        "paidInForeignCurrency": false,
+        "paidInShekelsLinkedToForeignCurrency": true,
+        "daysSinceClaimDelivered": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuranceBenefitsOwed": false,
+        "paidInForeignCurrency": false,
+        "paidInShekelsLinkedToForeignCurrency": false,
+        "daysSinceClaimDelivered": 31
+      },
+      "supports": false
+    }
+  ]
+}

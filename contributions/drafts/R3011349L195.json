@@ -1,0 +1,161 @@
+{
+  "source": "R3011349L195:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "תחול על מזמין השירות אחריות אזרחית כלפי עובד של הקבלן המועסק אצלו",
+  "effect": "The service recipient bears civil liability under §25 toward this contractor's worker employed at its premises for the unfulfilled duty, even without the §25(a)(1)-(2) thresholds (four workers, six months), and the §27 defenses are unavailable.",
+  "limits": "Models §28(a) with the §25 elements it leaves in place. serviceRecipient: receives, in its business, profession or public activity, a First Schedule service from a contractor (§2). The duty is the contractor's duty toward the worker under an enactment in the Third Schedule or an extension-order provision listed in §25(b). The §25(a)(3) notice condition still applies: a written demand by the worker to the contractor plus written notice to the recipient (possibly by a workers' organization; a lawsuit is not such notice), or a written notice by a labour inspector; noticeDelivered is that input. dutyUnfulfilledAtCutoff is true only if the contractor had still not fulfilled that duty when the 30-day period from delivery ended (the effective cutoff in §25(a)(3): 'לא מולאה בידי הקבלן עד תום 30 ימים'); performance within the period defeats liability, and nonperformance merely on the tested day is not enough. daysSinceNotice counts whole days after the delivery day (Interpretation Law §10(a): the delivery day is not counted); the draft requires more than 30 (day 30 false, day 31 true) in the ordinary unadjusted period. Interpretation Law §10(c): rest, holiday and statutory day-off days count in a period unless they are its last days, so when the ordinary last day of the 30 days falls on such a day the period runs on to the next day that is not one. lastDayShiftedByRestDay is true in that case; the draft models only the ordinary unadjusted period and leaves a shifted last day unresolved (not supported), because the counted day may then still be inside the extended period. The three contract conditions of §28(a)(1)-(3) (missing written wage components, minimum wage cost, contractor declaration and recipient undertaking; minimum wage cost below the hourly value set under §28(b); recipient actually paying less than that hourly value) are inputs; the hourly values come from 2023 regulations not in this source. Not modeled: the alternative route in §26(b) (no reporting channel), the period of liability (time the worker served at the recipient), the determining day in §25(c), the limitation rule in §30, criminal liability, and §49 (rights cannot be waived). §46 says the Law creates no employment relationship with the recipient. The State is treated like any recipient (§50). A false result only means this draft does not establish the liability.",
+  "facts": {
+    "serviceRecipient": "Bool",
+    "workerEmployedAtRecipient": "Bool",
+    "dutyUnfulfilledAtCutoff": "Bool",
+    "noticeDelivered": "Bool",
+    "daysSinceNotice": "Nat",
+    "lastDayShiftedByRestDay": "Bool",
+    "missingWrittenTerms": "Bool",
+    "minimumCostBelowHourValue": "Bool",
+    "paidBelowHourValue": "Bool"
+  },
+  "when": "serviceRecipient and workerEmployedAtRecipient and dutyUnfulfilledAtCutoff and noticeDelivered and daysSinceNotice > 30 and not lastDayShiftedByRestDay and (missingWrittenTerms or minimumCostBelowHourValue or paidBelowHourValue)",
+  "requires": "dutyUnfulfilledAtCutoff and daysSinceNotice > 30 and (missingWrittenTerms or minimumCostBelowHourValue or paidBelowHourValue)",
+  "examples": [
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "dutyUnfulfilledAtCutoff": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "lastDayShiftedByRestDay": false,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "dutyUnfulfilledAtCutoff": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "lastDayShiftedByRestDay": true,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "dutyUnfulfilledAtCutoff": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 30,
+        "lastDayShiftedByRestDay": false,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "dutyUnfulfilledAtCutoff": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "lastDayShiftedByRestDay": false,
+        "missingWrittenTerms": false,
+        "minimumCostBelowHourValue": true,
+        "paidBelowHourValue": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "dutyUnfulfilledAtCutoff": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 90,
+        "lastDayShiftedByRestDay": false,
+        "missingWrittenTerms": false,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "dutyUnfulfilledAtCutoff": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "lastDayShiftedByRestDay": false,
+        "missingWrittenTerms": false,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "dutyUnfulfilledAtCutoff": true,
+        "noticeDelivered": false,
+        "daysSinceNotice": 31,
+        "lastDayShiftedByRestDay": false,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": true,
+        "dutyUnfulfilledAtCutoff": false,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "lastDayShiftedByRestDay": false,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": true,
+        "workerEmployedAtRecipient": false,
+        "dutyUnfulfilledAtCutoff": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "lastDayShiftedByRestDay": false,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRecipient": false,
+        "workerEmployedAtRecipient": true,
+        "dutyUnfulfilledAtCutoff": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 31,
+        "lastDayShiftedByRestDay": false,
+        "missingWrittenTerms": true,
+        "minimumCostBelowHourValue": false,
+        "paidBelowHourValue": false
+      },
+      "supports": false
+    }
+  ]
+}

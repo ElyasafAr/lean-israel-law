@@ -1,0 +1,77 @@
+{
+  "source": "R2971162L300:7223fadb89d48f9bcccd8cd05100a07c7900f9e064653aa83bf1ecb44b3ced32",
+  "quote": "משהודיע מתווך במקרקעין על התליית רישיונו מרצון, וכל עוד לא ביטל את הודעתו, לא יחויב בתשלום אגרה שנתית לתקופה שתחילתה בחודש ינואר הראשון שלאחר הודעתו",
+  "effect": "The broker is not charged the annual fee for this period.",
+  "limits": "Whole-day numbers on one fictional calendar. The period is identified by its first day, and the first January after the notice is supplied as an input. Assumes the notice was given in writing and in advance to the registrar (§17א(א)). Fees already paid are not refunded (§17א(ג)), and the pro-rated fee on cancellation (§17א(ד)) is not modeled. A failed test does not by itself establish a charge.",
+  "facts": {
+    "writtenSuspensionNotice": "Bool",
+    "periodStartDay": "Nat",
+    "firstJanuaryDay": "Nat",
+    "noticeCancelled": "Bool",
+    "cancellationDay": "Nat"
+  },
+  "when": "writtenSuspensionNotice and periodStartDay >= firstJanuaryDay and (not noticeCancelled or periodStartDay < cancellationDay)",
+  "requires": "writtenSuspensionNotice and periodStartDay >= firstJanuaryDay",
+  "examples": [
+    {
+      "input": {
+        "writtenSuspensionNotice": true,
+        "periodStartDay": 365,
+        "firstJanuaryDay": 365,
+        "noticeCancelled": false,
+        "cancellationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenSuspensionNotice": true,
+        "periodStartDay": 364,
+        "firstJanuaryDay": 365,
+        "noticeCancelled": false,
+        "cancellationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenSuspensionNotice": false,
+        "periodStartDay": 365,
+        "firstJanuaryDay": 365,
+        "noticeCancelled": false,
+        "cancellationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenSuspensionNotice": true,
+        "periodStartDay": 365,
+        "firstJanuaryDay": 365,
+        "noticeCancelled": true,
+        "cancellationDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "writtenSuspensionNotice": true,
+        "periodStartDay": 365,
+        "firstJanuaryDay": 365,
+        "noticeCancelled": true,
+        "cancellationDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "writtenSuspensionNotice": true,
+        "periodStartDay": 730,
+        "firstJanuaryDay": 365,
+        "noticeCancelled": true,
+        "cancellationDay": 500
+      },
+      "supports": false
+    }
+  ]
+}

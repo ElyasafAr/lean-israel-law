@@ -1,0 +1,139 @@
+{
+  "source": "R2966242L241:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "בבואו לגזור את דינו של מעסיק שהורשע בעבירה לפי [[סעיף 25ב(ב1)]], רשאי בית דין לעבודה או בית משפט להתחשב בכך ששכר העבודה לא שולם במועדו בטעות כנה, או ששכר העבודה לא שולם במועדו עקב חילוקי דעות שיש בהם ממש בדבר עצם החוב ובלבד שהחלק שאינו שנוי במחלוקת שולם",
+  "effect": "A court sentencing an employer convicted under section 25ב(ב1) is permitted, not required, to take into account that the wage was not paid on time because of a substantial dispute over the debt itself, where the undisputed part of the wage was paid. The text requires only that the undisputed part was paid. This draft claims the permission only where the amount paid by the due date covers the undisputed part.",
+  "limits": "Narrow reading of section 26ג(ג), second alternative only. Plain reading: the text says the court may (רשאי) take the circumstance into account when sentencing an employer convicted under 25ב(ב1). It gives no weight and does not say the penalty must be lower or that the court must consider it, so only the permission is modeled, never a reduced penalty. External judgments the caller supplies: sentencingUnderB1 is true only while a court is determining the sentence of an employer convicted under 25ב(ב1); an acquittal, a conviction under another provision or a stage before conviction is false. disputeCausedLateness: the wage was not paid on time because of the dispute (עקב). The text does not say the dispute must be the only cause, and whether a mixed cause (for example a dispute plus a cash-flow problem) is enough is unresolved, so set it true only where the dispute is the reason and false where another reason also contributed; false leaves the mixed case open. disputeOverDebtItself: the employer genuinely contested that part of the unpaid wage was owed at all (for example, that a bonus was due). Set it false where the disagreement is only about the size or calculation of a component the employer accepts is owed (for example, the number of hours or the rate). Whether 'עצם החוב' also covers an amount-only dispute is unresolved (section 18 uses the same words), so false leaves that case open and does not mean the court may not consider it. disputeHasSubstance: the dispute has substance (יש בהם ממש). The text gives no test and does not say whose view decides (section 18 says 'לדעת בית הדין האזורי', this subsection does not), so the caller supplies that judgment. undisputedDue: the part of the wage owed that was not in dispute, in whole shekels (0 if the whole debt was disputed); round it up. paidByDueDate: the total amount of this wage actually paid by the date it was due, in whole shekels; round it down so a shortfall of any size is not hidden. It may exceed undisputedDue (overpayment, or payment on account of the disputed part). The test only asks whether it covers undisputedDue, on the assumption that no part of it was earmarked for another debt. 'Due date' means the payment date for that wage under sections 9-16 (the 'מועדו' of the passage), not the 'היום הקובע' of section 1 (the ninth day after it); a payment made only inside that nine-day period does not count here. Deliberately conservative: the proviso says only that the undisputed part 'שולם' (was paid) and, unlike section 18, does not say 'במועדו' (on time). Whether payment after the due date but before sentencing is enough is unresolved. The draft claims support only when the whole undisputed part was paid by its due date. The facts cannot tell never paid from paid late, so the false examples with paidByDueDate below undisputedDue are not rulings that late payment fails, and a false result leaves that reading open. No fact models the first alternative, so the example with every dispute fact false (an honest mistake or no reason at all, not modeled) does not show that an honest-mistake case may not be considered. Omitted: the first alternative (honest mistake, 'בטעות כנה'); whether the proviso also limits that alternative (unresolved, since in the sentence it follows the second alternative); how the court weighs the dispute; the separate permissions in 26ג(א) and (ב); the elements of 25ב(ב1) and its 90-day prosecution rule; wage-delay compensation and its reduction (sections 17, 18); amendments and present applicability. A failed test leaves other grounds open.",
+  "facts": {
+    "sentencingUnderB1": "Bool",
+    "disputeCausedLateness": "Bool",
+    "disputeOverDebtItself": "Bool",
+    "disputeHasSubstance": "Bool",
+    "undisputedDue": "Nat",
+    "paidByDueDate": "Nat"
+  },
+  "when": "sentencingUnderB1 and disputeCausedLateness and disputeOverDebtItself and disputeHasSubstance and paidByDueDate >= undisputedDue",
+  "requires": "sentencingUnderB1 and paidByDueDate >= undisputedDue",
+  "examples": [
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": true,
+        "disputeOverDebtItself": true,
+        "disputeHasSubstance": true,
+        "undisputedDue": 8000,
+        "paidByDueDate": 8000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": true,
+        "disputeOverDebtItself": true,
+        "disputeHasSubstance": true,
+        "undisputedDue": 8000,
+        "paidByDueDate": 7999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": true,
+        "disputeOverDebtItself": true,
+        "disputeHasSubstance": true,
+        "undisputedDue": 0,
+        "paidByDueDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": true,
+        "disputeOverDebtItself": true,
+        "disputeHasSubstance": true,
+        "undisputedDue": 5000,
+        "paidByDueDate": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": true,
+        "disputeOverDebtItself": true,
+        "disputeHasSubstance": true,
+        "undisputedDue": 8000,
+        "paidByDueDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": true,
+        "disputeOverDebtItself": true,
+        "disputeHasSubstance": true,
+        "undisputedDue": 8000,
+        "paidByDueDate": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentencingUnderB1": false,
+        "disputeCausedLateness": true,
+        "disputeOverDebtItself": true,
+        "disputeHasSubstance": true,
+        "undisputedDue": 8000,
+        "paidByDueDate": 8000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": false,
+        "disputeOverDebtItself": true,
+        "disputeHasSubstance": true,
+        "undisputedDue": 8000,
+        "paidByDueDate": 8000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": true,
+        "disputeOverDebtItself": false,
+        "disputeHasSubstance": true,
+        "undisputedDue": 8000,
+        "paidByDueDate": 8000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": true,
+        "disputeOverDebtItself": true,
+        "disputeHasSubstance": false,
+        "undisputedDue": 8000,
+        "paidByDueDate": 8000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentencingUnderB1": true,
+        "disputeCausedLateness": false,
+        "disputeOverDebtItself": false,
+        "disputeHasSubstance": false,
+        "undisputedDue": 0,
+        "paidByDueDate": 0
+      },
+      "supports": false
+    }
+  ]
+}

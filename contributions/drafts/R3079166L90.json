@@ -1,0 +1,115 @@
+{
+  "source": "R3079166L90:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "בית הדין לעבודה רשאי לחייב מעסיק שהלין שכר מינימום לשלם לעובד פיצויי הלנת שכר מוגדלים, ככל שייראה לו צודק בנסיבות הענין",
+  "effect": "The Labor Court is permitted, not required, to order an employer who delayed minimum wage to pay the worker enlarged wage-delay compensation, but only to the extent the court itself considers just in the circumstances (read here as a cap on the amount; see limits). This draft claims the permission only where a positive enlargement is proposed and it does not exceed the extent the court considers just.",
+  "limits": "False means only that this passage alone does not establish the effect, not that the court may not make the order. Grants a discretionary power (רשאי), not a duty or entitlement: if the court finds no enlargement just (justExtra = 0), no positive amount is supported. laborCourt: the deciding tribunal is the Labor Court (בית הדין לעבודה). delayedMinimumWage: external judgment that the employer delayed minimum wage owed under this law (not pay above the minimum, such as a bonus) to a covered worker. 'עובד' is defined in section 2(א) as aged 18 or over; regulations under section 16 may extend the law to younger workers. Neither is modeled. הלין is not defined here. In the Wage Protection Law, wage unpaid by the 'היום הקובע' is delayed (שכר מולן): generally the ninth day after the due date, the twenty-first for farm-service workers, and for an actual employer the day set in section 6א(ב). None of this is applied. Whether an employer who underpaid and never paid the balance delayed it is left open. enlargement: whole shekels ordered above the ordinary wage-delay compensation; round up. The text says only 'מוגדלים' and not enlarged relative to what; reading it as relative to Wage Protection Law section 17 compensation is an assumption, and that amount is not modeled. Zero counts as not enlarged. justExtra: the largest enlargement, in whole shekels, that the court itself considers just (ככל שייראה לו צודק), supplied by the caller; round down. The draft reads 'ככל' as a cap. A competing threshold-only reading (any amount once the court finds enlargement just) is not modeled, so false above justExtra does not mean the court may not award it. requires is a consequence of when (forum, delay and, since 0 < enlargement <= justExtra, a positive extent the court itself finds just). It adds no legal rule. Omitted: computation of ordinary compensation (Wage Protection Law section 17) and its limitation period (17א); whether section 18 (reduction or cancellation for honest mistake, circumstances beyond the employer's control or a real dispute over the debt) limits an enlarged amount; combining enlarged and ordinary compensation; whether 'מעסיק' includes the actual employer (מעסיק בפועל) under section 6א; who may sue (section 7); exclusive Labor Court jurisdiction (18א); lower rates for protected-workshop and disabled workers (17); the ban on contracting out (12); the factors the court weighs; criminal liability (14, 14א); amendment history (the heading lists תשע\"ד, which the source footer identifies as the law replacing the term מעביד; the earlier wording was not compared) and present applicability. A failed test leaves other grounds open.",
+  "facts": {
+    "laborCourt": "Bool",
+    "delayedMinimumWage": "Bool",
+    "enlargement": "Nat",
+    "justExtra": "Nat"
+  },
+  "when": "laborCourt and delayedMinimumWage and enlargement > 0 and enlargement <= justExtra",
+  "requires": "laborCourt and delayedMinimumWage and justExtra > 0",
+  "examples": [
+    {
+      "input": {
+        "laborCourt": true,
+        "delayedMinimumWage": true,
+        "enlargement": 3000,
+        "justExtra": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "laborCourt": true,
+        "delayedMinimumWage": true,
+        "enlargement": 5000,
+        "justExtra": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "laborCourt": true,
+        "delayedMinimumWage": true,
+        "enlargement": 1,
+        "justExtra": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "laborCourt": true,
+        "delayedMinimumWage": true,
+        "enlargement": 5001,
+        "justExtra": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourt": true,
+        "delayedMinimumWage": true,
+        "enlargement": 2000,
+        "justExtra": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourt": true,
+        "delayedMinimumWage": true,
+        "enlargement": 1,
+        "justExtra": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourt": true,
+        "delayedMinimumWage": true,
+        "enlargement": 0,
+        "justExtra": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourt": true,
+        "delayedMinimumWage": true,
+        "enlargement": 0,
+        "justExtra": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourt": true,
+        "delayedMinimumWage": false,
+        "enlargement": 3000,
+        "justExtra": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourt": false,
+        "delayedMinimumWage": true,
+        "enlargement": 3000,
+        "justExtra": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourt": false,
+        "delayedMinimumWage": false,
+        "enlargement": 0,
+        "justExtra": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3085755L228:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
+  "quote": "חוזה שכירות למגורים שתקופת השכירות לפיו אינה עולה על שלושה חודשים, ואין לצדדים ברירה להאריכה;\n:: (3) חוזה שכירות למגורים שתקופת השכירות לפיו עולה על עשר שנים, ואין למשכיר ברירה לבטל את החוזה במועד מוקדם יותר",
+  "effect": "The provisions of this sub-chapter do not apply to the residential lease.",
+  "limits": "Covers only the term-length exclusions in §25טו(א)(2)-(3). The actual term is compared with both calendar cutoffs: `termNotOverThreeMonths` is false for three months plus one day, and `termOverTenYears` is true for ten years plus one day, with the corresponding extension option or earlier-cancellation option absent. A lease of three months plus one day with no extension option is therefore not excluded by the short-lease test. The other excluded dwellings, rent ceiling and ministerial exclusions are not modeled.",
+  "facts": {
+    "residentialLease": "Bool",
+    "termNotOverThreeMonths": "Bool",
+    "termOverTenYears": "Bool",
+    "partiesHaveExtensionOption": "Bool",
+    "landlordHasEarlierCancelOption": "Bool"
+  },
+  "when": "residentialLease and ((termNotOverThreeMonths and not partiesHaveExtensionOption) or (termOverTenYears and not landlordHasEarlierCancelOption))",
+  "requires": "residentialLease",
+  "examples": [
+    {
+      "input": {
+        "residentialLease": true,
+        "termNotOverThreeMonths": true,
+        "termOverTenYears": false,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termNotOverThreeMonths": true,
+        "termOverTenYears": false,
+        "partiesHaveExtensionOption": true,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termNotOverThreeMonths": false,
+        "termOverTenYears": false,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termNotOverThreeMonths": false,
+        "termOverTenYears": true,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termNotOverThreeMonths": false,
+        "termOverTenYears": true,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": true,
+        "termNotOverThreeMonths": false,
+        "termOverTenYears": false,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLease": false,
+        "termNotOverThreeMonths": true,
+        "termOverTenYears": false,
+        "partiesHaveExtensionOption": false,
+        "landlordHasEarlierCancelOption": false
+      },
+      "supports": false
+    }
+  ]
+}

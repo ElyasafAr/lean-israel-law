@@ -1,0 +1,47 @@
+{
+  "source": "R2934136L378:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "השבת סכום ההפרש תיעשה בהקדם האפשרי אך לא יאוחר מיום עסקים אחד",
+  "effect": "Where an account manager debited beyond the access authorization, not repaying the difference within one business day of discovery or payer notice is late.",
+  "limits": "Count starts at the earlier of discovery and notice. The 'as soon as possible' standard may make earlier delay unlawful too.",
+  "facts": {
+    "excessDebit": "Bool",
+    "businessDaysSinceTrigger": "Nat",
+    "repaid": "Bool"
+  },
+  "when": "excessDebit and businessDaysSinceTrigger > 1 and not repaid",
+  "requires": "excessDebit and not repaid",
+  "examples": [
+    {
+      "input": {
+        "excessDebit": true,
+        "businessDaysSinceTrigger": 2,
+        "repaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excessDebit": true,
+        "businessDaysSinceTrigger": 1,
+        "repaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excessDebit": true,
+        "businessDaysSinceTrigger": 5,
+        "repaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excessDebit": false,
+        "businessDaysSinceTrigger": 5,
+        "repaid": false
+      },
+      "supports": false
+    }
+  ]
+}

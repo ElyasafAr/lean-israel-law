@@ -1,0 +1,106 @@
+{
+  "source": "R2934136L326:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "ובלבד שההודעה כאמור תימסר לנותן שירותי התשלום לא יאוחר משלושה ימי עסקים ממועד החיוב",
+  "effect": "The payer may cancel this charge, and the payer's payment service provider must refund its value on the charge date within one business day of the notice.",
+  "limits": "businessDaysSinceCharge counts business days from the charge date to delivery of the notice; 'no later than three business days' is modeled as at most 3. excludedByMinister covers authorization types or conditions set under §35(b). demandGivenOnOrAfterCommencement reflects §78(b)(1): the law applies only to a payee demand to execute a payment operation under a debit authorization given on or after the commencement day. contractedOutUnderSection51 is true if a valid term departs from §35 under §51(b) (a business customer with annual turnover above NIS 30 million or a higher amount set by order; §35 is not among the protected sections) or §51(c) (Government ministry, auxiliary unit or Bank of Israel). excludedOrExemptedBySection48 is true if the service or operation falls under §48(a) or is exempted by regulations under §48(b); their content is an external judgment. The definition of business day and any other cancellation rights are not modeled.",
+  "facts": {
+    "chargeUnderDebitAuthorization": "Bool",
+    "businessDaysSinceCharge": "Nat",
+    "excludedByMinister": "Bool",
+    "demandGivenOnOrAfterCommencement": "Bool",
+    "contractedOutUnderSection51": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
+  },
+  "when": "chargeUnderDebitAuthorization and businessDaysSinceCharge <= 3 and not excludedByMinister and demandGivenOnOrAfterCommencement and not contractedOutUnderSection51 and not excludedOrExemptedBySection48",
+  "requires": "businessDaysSinceCharge <= 3",
+  "examples": [
+    {
+      "input": {
+        "chargeUnderDebitAuthorization": true,
+        "businessDaysSinceCharge": 3,
+        "excludedByMinister": false,
+        "demandGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargeUnderDebitAuthorization": true,
+        "businessDaysSinceCharge": 4,
+        "excludedByMinister": false,
+        "demandGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeUnderDebitAuthorization": true,
+        "businessDaysSinceCharge": 0,
+        "excludedByMinister": false,
+        "demandGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargeUnderDebitAuthorization": true,
+        "businessDaysSinceCharge": 1,
+        "excludedByMinister": true,
+        "demandGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeUnderDebitAuthorization": false,
+        "businessDaysSinceCharge": 1,
+        "excludedByMinister": false,
+        "demandGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeUnderDebitAuthorization": true,
+        "businessDaysSinceCharge": 3,
+        "excludedByMinister": false,
+        "demandGivenOnOrAfterCommencement": false,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeUnderDebitAuthorization": true,
+        "businessDaysSinceCharge": 3,
+        "excludedByMinister": false,
+        "demandGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeUnderDebitAuthorization": true,
+        "businessDaysSinceCharge": 3,
+        "excludedByMinister": false,
+        "demandGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": true
+      },
+      "supports": false
+    }
+  ]
+}

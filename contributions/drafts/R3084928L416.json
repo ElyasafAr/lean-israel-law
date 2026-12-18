@@ -1,0 +1,107 @@
+{
+  "source": "R3084928L416:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "כל עוד לא הותקנו תקנות לפי [[סעיף 1]], לא תועסק עובדת בעבודות, בתהליכי ייצור או במקומות עבודה במפורט בחלק 1 שבתוספת לפקודת העבדתן של נשים, 1945.",
+  "effect": "While no regulations under section 1 have been made, this transitional provision bars employing a female worker in work, production processes or workplaces listed in Part 1 of the schedule to the Employment of Women Ordinance, 1945.",
+  "limits": "Only subsection (ב). Subsection (א), the National Insurance rule for women under 18, is not modeled. The Ordinance and its Part 1 list are not in the source, and section 25 repeals the Ordinance. Whether the Part 1 list stays frozen as it stood at repeal is not stated, so listedInPartOne is an outside judgment. The note under section 1 lists regulations titled 2001 on prohibited, restricted and dangerous work, with no date of making, publication or entry into force, so this condition may already be spent. Which regulations count as made under section 1 is unresolved: the source files the 1979 ionizing-radiation regulations under section 20, and section 21 requires prior consultation before section 1 regulations, which this model assumes happened. Also unresolved: whether regulations ended this prohibition entirely (the literal reading modeled here) or only for the work they cover, whether made, published or in force is the trigger, and whether the day itself counts. The model uses one day number and treats the day itself as already made. Use regulationsDay 0 when regulationsMade is false. The requires field restates the deadline already in the when condition, so its Lean proof is not independent evidence about the Hebrew. Subsection (ב) has no penalty of its own. Section 14(א)(1) penalizes employing a woman in work prohibited or restricted under section 1, and the source does not say whether that reaches this stop-gap. Penalties, age, consent and other provisions are not modeled. A false result leaves other grounds open.",
+  "facts": {
+    "femaleWorker": "Bool",
+    "listedInPartOne": "Bool",
+    "regulationsMade": "Bool",
+    "regulationsDay": "Nat",
+    "employmentDay": "Nat"
+  },
+  "when": "femaleWorker and listedInPartOne and (not regulationsMade or employmentDay < regulationsDay)",
+  "requires": "not (regulationsMade and employmentDay >= regulationsDay)",
+  "examples": [
+    {
+      "input": {
+        "femaleWorker": true,
+        "listedInPartOne": true,
+        "regulationsMade": false,
+        "regulationsDay": 0,
+        "employmentDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "femaleWorker": true,
+        "listedInPartOne": false,
+        "regulationsMade": false,
+        "regulationsDay": 0,
+        "employmentDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "femaleWorker": false,
+        "listedInPartOne": true,
+        "regulationsMade": false,
+        "regulationsDay": 0,
+        "employmentDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "femaleWorker": true,
+        "listedInPartOne": true,
+        "regulationsMade": true,
+        "regulationsDay": 100,
+        "employmentDay": 99
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "femaleWorker": true,
+        "listedInPartOne": true,
+        "regulationsMade": true,
+        "regulationsDay": 100,
+        "employmentDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "femaleWorker": true,
+        "listedInPartOne": true,
+        "regulationsMade": true,
+        "regulationsDay": 100,
+        "employmentDay": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "femaleWorker": true,
+        "listedInPartOne": true,
+        "regulationsMade": true,
+        "regulationsDay": 10,
+        "employmentDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "femaleWorker": true,
+        "listedInPartOne": true,
+        "regulationsMade": true,
+        "regulationsDay": 1,
+        "employmentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "femaleWorker": true,
+        "listedInPartOne": true,
+        "regulationsMade": true,
+        "regulationsDay": 0,
+        "employmentDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

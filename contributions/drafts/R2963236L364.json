@@ -1,0 +1,216 @@
+{
+  "source": "R2963236L364:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "המתווך להעסקה או המעסיק נער שמלאו לו 15 שנים וטרם מלאו לו 18 שנים בהופעת פרסום, ובכלל זה בקיום ריאיון ומבחני במה לקבלה להעסקה, בלא הסכמת הנער והורהו בניגוד להוראות [[סעיף 4א]], דינו - קנס כאמור [[בסעיף 61(א)(2) לחוק העונשין]].",
+  "effect": "A person who brokers employment for, or employs, a youth aged 15 to 17 in an advertising appearance (הופעת פרסום), including by holding an interview or stage test to accept the youth for it, without the consent of the youth and a parent that §4א requires (modelled here as: at least one of the two gave no consent in any form), meets the conduct elements of the §33ד1 offense, which carries a fine under Penal Law §61(א)(2). This rule does not decide conviction, the fine amount or any defence.",
+  "limits": "Models only whether the conduct elements of §33ד1 are made out. It does not predict conviction and does not model the fine: the amount comes from Penal Law §61(א)(2) (קנס כאמור בסעיף 61(א)(2) לחוק העונשין), which is not in this source. Omitted rules that name §33ד1: §33ה (the fine is doubled when a corporation commits the offense), §33ו (the offense is of אחריות קפידה, strict responsibility, so any defence is an external judgment), §38(א) and (ב) (supervision duty and presumption for office holders of a corporation), §29א(א)(3) (§33ד1 is a פעולה מפירה for which a restraining order can be sought) and §33ז (a continuing offence can add a daily fine). §37 (duty of parents) is not part of this rule: on its face it speaks only of employment contrary to §33 and does not name §33ד1. ageYears is the youth's completed years when the brokering, employment, interview or test took place. The text covers a youth who has turned 15 and not yet 18, so 15 to 17. A younger child is governed by §4 and by the offenses in §33(א)(1) (employment) and §33ד (brokering). An adult is outside this text. Proof of age (§39(א)) is not modeled. actsAsBrokerOrEmployer is an external judgment. §4א(א) says תיווך להעסקה includes any action taken to broker a youth's employment in an advertising appearance, including photographing the youth and presenting him, so holding an interview or test may itself make a person a broker. This rule leaves that to the person using it. §1(ב)(2) treats a person for whom a נער does any work as employer, whether or not an employment relationship exists. §1(ג) is not relied on: 'ילד' in §1(א) means under 16, so it literally includes a 15 year old, but §1(ג) ends with 'כאמור בסעיף 4', which concerns under-15s. advertisingAppearance means the employment brokered or given is a הופעת פרסום (§4א(א): הופעה or photography for advertising, including modeling), whether or not the appearance itself has yet taken place. §4(ג) adds that a הופעה includes a recorded one, rehearsals, study and training. Where advertising ends is a factual judgment. adInterviewOrStageTest means an interview or stage test held to accept the youth for employment in an advertising appearance. It is not relevant to other work. The text says ובכלל זה (including) and lists 'ריאיון ומבחני במה' with 'and'. The rule treats either one as enough, and treats it as enough on its own even if no appearance has yet taken place. minorConsented and parentConsented mean that the youth, and a parent, gave consent in any form before the act, to that specific act. §4א(ב)(1) speaks of consent 'לתיווך להעסקה או להעסקה של הנער, לפי העניין', so a broker needs consent to brokering and an employer needs consent to employment. A consent given to someone else or for another act does not make the fact true. Whether consent to one stage covers another is not decided. The rule reads בלא הסכמת הנער והורהו as met when either consent is missing, because §4א(ב)(1) conditions the act on the consent of both (אלא לאחר קבלת הסכמת הנער והורהו). A competing reading would require both to be missing. Examples with one consent only (parent only, youth only, and parent only on the interview path) test this and would flip under that reading. §4א(א) defines הורה, for §4א only, as including a guardian appointed by law (אפוטרופוס שמונה על פי דין). §1(א) defines הורים more broadly, including anyone in whose possession, supervision or care the youth is. Whether the §4א(א) definition governs the word הורהו in §33ד1, and whether consent from a de facto caretaker counts, is not decided. The text speaks of a single הורה, so whether consent from one of two parents is enough is not decided either. Form of consent: §4א(ב)(2) requires the Second Schedule form with a copy of the parent's identity document. §4א(ג) allows consent by text message or another digital means to continued brokering or employment with the same broker or employer, after a prior form or a §4(ב) permit and within one year. Whether a consent that lacks the required form counts as consent for §33ד1 is unresolved. This rule returns false whenever both consented in any form, so it never says yes in that case and leaves it to other grounds. Assumes the text applies on the date of the act. The staged source marks §33ד1 and §4א as amendments of תשפ\"ג but does not give their commencement date. The requires condition is only a scope guard (age 15 to 17 and an advertising link). It follows from the trigger by dropping conjuncts and comparing bounds, so Lean proving it is no assurance about the legal reading. A failed test leaves other grounds open.",
+  "facts": {
+    "ageYears": "Nat",
+    "actsAsBrokerOrEmployer": "Bool",
+    "advertisingAppearance": "Bool",
+    "adInterviewOrStageTest": "Bool",
+    "minorConsented": "Bool",
+    "parentConsented": "Bool"
+  },
+  "when": "actsAsBrokerOrEmployer and (advertisingAppearance or adInterviewOrStageTest) and ageYears >= 15 and ageYears < 18 and (not minorConsented or not parentConsented)",
+  "requires": "ageYears > 14 and ageYears <= 17 and (advertisingAppearance or adInterviewOrStageTest)",
+  "examples": [
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": false,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": false,
+        "minorConsented": true,
+        "parentConsented": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 15,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": false,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 14,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": false,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": false,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 18,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": false,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": false,
+        "adInterviewOrStageTest": true,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": false,
+        "adInterviewOrStageTest": false,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": false,
+        "minorConsented": false,
+        "parentConsented": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": false,
+        "minorConsented": true,
+        "parentConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": false,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": false,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": false,
+        "adInterviewOrStageTest": true,
+        "minorConsented": true,
+        "parentConsented": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 14,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": false,
+        "adInterviewOrStageTest": true,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 18,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": false,
+        "adInterviewOrStageTest": true,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 15,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": false,
+        "adInterviewOrStageTest": true,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": false,
+        "adInterviewOrStageTest": true,
+        "minorConsented": false,
+        "parentConsented": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": false,
+        "advertisingAppearance": false,
+        "adInterviewOrStageTest": true,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "actsAsBrokerOrEmployer": true,
+        "advertisingAppearance": true,
+        "adInterviewOrStageTest": true,
+        "minorConsented": false,
+        "parentConsented": false
+      },
+      "supports": true
+    }
+  ]
+}

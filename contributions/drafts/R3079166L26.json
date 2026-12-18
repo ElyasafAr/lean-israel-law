@@ -1,0 +1,175 @@
+{
+  "source": "R3079166L26:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "עובד שמלאו לו 18 שנים (להלן - עובד) המועסק במשרה מלאה, כנהוג במקום עבודתו, זכאי לקבל ממעסיקו שכר עבודה שלא יפחת משכר המינימום לחודש, שכר המינימום היומי או שכר המינימום לשעה, הכל לפי הענין.",
+  "effect": "In a month with no absence, where the monthly measure applies and no regulation alters the minimum, an employee who has completed 18 years and works a full position, and whose pay counted under section 3 is below the statutory monthly minimum, has been paid less than section 2(a) entitles the employee to receive.",
+  "limits": "Models only the monthly-measure limb of section 2(a) for a whole month with no absence: an employee who has completed 18 years and works a full position as customary at the workplace is entitled to pay of not less than the monthly minimum, so counted pay strictly below it is a shortfall; pay equal to the minimum meets it. supports=false means this passage alone does not establish a shortfall, not that the pay is lawful. Under 18: section 2(a) defines employee as one who has completed 18 years, so the entitlement stated here is confined to them; whether and at what rate a person under 18 is covered depends on regulations under section 16, which are not in the staged source, so this rule is silent for under-18 workers. Not modeled: the daily and hourly minima (the text picks the measure by the case, הכל לפי הענין); the part-time proportion (section 2(b)); the absence reduction and paid-absence arrangements under law, contract, collective agreement, extension order, other collective arrangement or provident-fund rules (section 2(c)); who owes the shortfall, including the actual employer of a contractor's worker (sections 6a and 14a); presumptions of non-payment (section 7b); and remedies, enhanced compensation, penalties and who may sue (sections 7, 8, 14). Assumes an employment relationship with the payer; the law does not otherwise define employee or employer, so employment status comes from general labor law. External judgments taken as inputs: fullPosition (a full position as customary at the workplace; not defined in the law); measuredMonthly (the monthly minimum, not the daily or hourly one, is the applicable measure); absentInMonth (any absence in the period; true leaves this rule silent because section 2(c) may reduce the minimum or defer to a paid-absence arrangement); regulationAltersMinimum (true if any regulation under sections 16 to 18 extends, withholds, lowers or changes the computation of the minimum for this worker; for example the law applies to protected-workshop workers and to workers with reduced work ability only if regulations so provide (section 17), and section 18(b) and (c) allow other regulations on payment and computation; those regulations are not in the staged source, so treat it as true unless it is known that the law applies to this worker at the full statutory rate); monthlyPay (the amount actually paid for a pay period whose payment date has passed, counting only pay that counts under section 3, so excluded items such as a thirteenth salary, annual grants, expense refunds and shift or seniority supplements are already removed; the payment date itself comes from other law); monthlyMinimum (the statutory monthly minimum in force for that month under sections 1, 4 and 6, in the same unit as monthlyPay, here whole agorot; a mid-month change under section 4 is not modeled). Example amounts are fictional and are not the current legal minimum; the dated amount noted in section 1 is not used. Age means completed years when the pay is measured; the text does not say what happens to an employee who turns 18 during the month. A waiver or a lower contract wage is not an input because section 12 says the right cannot be conditioned or waived; section 12 is not otherwise modeled. Unresolved: what counts as a full position and where customary is judged; how section 3(a), which counts the pay for a regular working day, converts into a monthly figure; and whether the compared pay is the counted components or total pay (monthlyPay is already the counted figure, so that competing reading is outside the model). Assumes the current text applies to the period at issue; the date of the section 2 amendment (תשע\"ד) is not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "age": "Nat",
+    "fullPosition": "Bool",
+    "measuredMonthly": "Bool",
+    "absentInMonth": "Bool",
+    "regulationAltersMinimum": "Bool",
+    "monthlyPay": "Nat",
+    "monthlyMinimum": "Nat"
+  },
+  "when": "age >= 18 and fullPosition and measuredMonthly and not absentInMonth and not regulationAltersMinimum and monthlyPay < monthlyMinimum",
+  "requires": "age >= 18 and monthlyMinimum > 0",
+  "examples": [
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 480000,
+        "monthlyMinimum": 500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 500000,
+        "monthlyMinimum": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 499999,
+        "monthlyMinimum": 500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 500001,
+        "monthlyMinimum": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 900000,
+        "monthlyMinimum": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 0,
+        "monthlyMinimum": 500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "age": 18,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 480000,
+        "monthlyMinimum": 500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "age": 17,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 480000,
+        "monthlyMinimum": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": false,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 260000,
+        "monthlyMinimum": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": false,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 240000,
+        "monthlyMinimum": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": true,
+        "measuredMonthly": false,
+        "absentInMonth": false,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 480000,
+        "monthlyMinimum": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": true,
+        "regulationAltersMinimum": false,
+        "monthlyPay": 450000,
+        "monthlyMinimum": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "age": 30,
+        "fullPosition": true,
+        "measuredMonthly": true,
+        "absentInMonth": false,
+        "regulationAltersMinimum": true,
+        "monthlyPay": 400000,
+        "monthlyMinimum": 500000
+      },
+      "supports": false
+    }
+  ]
+}

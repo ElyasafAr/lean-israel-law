@@ -1,0 +1,203 @@
+{
+  "source": "R3011349L219:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "לא תוקנה ההפרה בידי הקבלן או לא פעל התאגיד בתום לב לביטול החוזה עם הקבלן ולחילוט ערובה שנתן הקבלן, כאמור בהתראה שניתנה לפי סעיף קטן (א), חזקה היא שהמנהל הכללי של התאגיד הפר את חובתו לפעול כאמור בהתראה, אלא אם כן הוכיח כי עשה כל שניתן כדי למלא את חובתו",
+  "effect": "Supports treating the general manager of a corporation that orders a service from a contractor as presumed to have breached his duty to act as the Supervisor's warning required, with the presumption not rebutted, once the period stated in the warning has fully passed, the contractor has not corrected the violation, the corporation has taken no good-faith action to cancel its contract with the contractor and forfeit the contractor's guarantee, and the manager has not proved that he did all that could be done to fulfil his duty.",
+  "limits": "Models only the presumption of breach in subsection (b), as a sufficient condition. Supports means that the presumption arises and is not rebutted. It does not model the fine under Penal Law section 61(a)(1), the other elements of an offence, the court's findings or the outcome of a trial. Interpretive choices. (1) The duty in subsection (a) is alternative (correction by the contractor, or good-faith action to cancel and forfeit), so this rule reads the failure condition in (b) as BOTH alternatives failing. The literal 'or' in (b) might support a presumption when only one alternative failed. The two examples in which only one alternative failed (the contractor corrected but the corporation took no good-faith action, or the contractor did not correct but the corporation acted in good faith, including a pending cancellation) rest on this structural reading from (a) and section 16, not on the literal 'or'; supports=false there only meansthis rule alone does not establish the presumption. (2) The two alternatives are tested differently. Correction is an outcome ('לא תוקנה ההפרה'). The second branch is conduct and good faith ('לא פעל התאגיד בתום לב לביטול החוזה ... ולחילוט ערובה'), not a completed cancellation. So actedInGoodFaithToCancelAndForfeit is true when the corporation acted in good faith toward both cancelling the contract and forfeiting the guarantee as the warning required, even if the cancellation is contested, pending or not yet effective, and false when it took no such step or only a sham or bad-faith one. Good faith is an external judgment. Cancellation without any step toward forfeiture, and a contractor who gave no guarantee, are not addressed by the text; in doubt supply true, so that nothing is supported. (3) Time. warningDays is the number of days in the period stated in the warning; 0 means no period was stated, which is read as not a warning under (a). That is a convention, not a textual result. daysSinceWarning counts whole days from the warning. The text does not say whether sending, receipt or a date stated in the warning starts the period, whether the period is in days, or how days are counted. The rule requires strictly more days than the period, so the last day does not support (the conservative choice). Extensions and service of the warning are not modeled. Imported from subsection (a). The quote is (b) only. The orderer, Third Schedule, section 16 and warning conditions come from (a) through (b)'s words 'כאמור בהתראה שניתנה לפי סעיף קטן (א)' and are not in the quoted text. Each is one external judgment: corporateServiceOrderer (the recipient is a corporation that receives a First Schedule service from a contractor, that is, one who provides service through its employees at another's premises, in its business, profession or public activity, section 2; a government ministry or ministry unit that is not a corporation falls under section 36, a separate rule); schedule3Violation (a provision listed in the Third Schedule was violated by a contractor giving service to the corporation; the Minister may amend the schedule under section 51(b), and orders and dates are unchecked); section16Applied ('וחלו הוראות לפי סעיף 16' does not say whether it means the section 16(a) notice to the orderer, the lapse of its 30 days or a notice of intent to impose a sanction; it may also carry the payment demand to the contractor and the section 25(a) thresholds of at least four workers and six months of regular service, with section 27 excluded); warningToManager (the Supervisor validly sent a subsection (a) warning to the corporation's general manager, demanding correction by the contractor or good-faith cancellation and forfeiture within a stated period; the Supervisor's discretion ('רשאי') and the term 'general manager' are not modeled). Defeating inputs: contractorCorrected (the contractor corrected the violation as the warning required; partial correction and correction after the period are not modeled) and managerProvedAllPossibleToComply (the manager proved that he did all that could be done to fulfil his duty under the warning; the text puts the burden on him and does not define the standard). In doubt about a defeating input supply true; in doubt about an enabling input supply false. Other: sections 31 and 33 (other criminal liability of a service orderer) are separate rules. The section 53 commencement date and whether the Third Schedule item was in force at the time of the violation are unchecked. The requires condition restates part of the trigger and is proved by dropping conjuncts, so it guards the warning, the deadline and the rebuttal exception against later edits and is not independent assurance. A failed test leaves other grounds open.",
+  "facts": {
+    "corporateServiceOrderer": "Bool",
+    "schedule3Violation": "Bool",
+    "section16Applied": "Bool",
+    "warningToManager": "Bool",
+    "warningDays": "Nat",
+    "daysSinceWarning": "Nat",
+    "contractorCorrected": "Bool",
+    "actedInGoodFaithToCancelAndForfeit": "Bool",
+    "managerProvedAllPossibleToComply": "Bool"
+  },
+  "when": "corporateServiceOrderer and schedule3Violation and section16Applied and warningToManager and warningDays > 0 and daysSinceWarning > warningDays and not contractorCorrected and not actedInGoodFaithToCancelAndForfeit and not managerProvedAllPossibleToComply",
+  "requires": "warningToManager and daysSinceWarning > warningDays and not managerProvedAllPossibleToComply",
+  "examples": [
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 14,
+        "daysSinceWarning": 90,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 30,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 10,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 0,
+        "daysSinceWarning": 1,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorCorrected": true,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": true,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorCorrected": true,
+        "actedInGoodFaithToCancelAndForfeit": true,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": false,
+        "warningDays": 30,
+        "daysSinceWarning": 90,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": false,
+        "schedule3Violation": true,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": false,
+        "section16Applied": true,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateServiceOrderer": true,
+        "schedule3Violation": true,
+        "section16Applied": false,
+        "warningToManager": true,
+        "warningDays": 30,
+        "daysSinceWarning": 31,
+        "contractorCorrected": false,
+        "actedInGoodFaithToCancelAndForfeit": false,
+        "managerProvedAllPossibleToComply": false
+      },
+      "supports": false
+    }
+  ]
+}

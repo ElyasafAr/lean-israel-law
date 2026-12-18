@@ -11,7 +11,7 @@ const [snapshot, catalog, manifest, ambiguousPage] = await Promise.all([
   readJSON("../assets/snapshot.json"), readJSON("../../docs/data/laws.json"),
   readJSON("../../docs/data/search/manifest.json"), readJSON("../../docs/data/evidence/ambiguous-0.json"),
 ]);
-const methods = ["get_findings", "get_law", "project_stats", "search_laws"];
+const methods = ["compare_definitions", "get_findings", "get_law", "project_stats", "search_laws"];
 
 function post(body, extraHeaders = {}) {
   return fetch(endpoint, { method: "POST", headers: { ...headers, ...extraHeaders }, body });
@@ -86,12 +86,13 @@ try {
     ["get_law", { id: "../snapshot", offset: -1 }],
     ["get_findings", { kind: "unknown" }],
     ["project_stats", { unexpected: true }],
+    ["compare_definitions", { term: "עובד", compare_to: -1 }],
   ]) {
     const result = await client.callTool({ name, arguments: args });
     assert.equal(result.isError, true);
     assert.match(result.content[0].text, /Input validation error/);
   }
-  console.log("PASS strict argument validation for all four tools");
+  console.log("PASS strict argument validation for all five tools");
 
   async function call(name, args = {}, isError = false) {
     const result = await client.callTool({ name, arguments: args });
@@ -205,6 +206,42 @@ try {
   const same = await call("get_findings", { kind, law_id: ambiguous.law_id, limit: 1 });
   assert.deepEqual(same.findings[0], ambiguous);
   console.log("PASS get_findings filters, pagination, pinned evidence, candidates and website parity");
+
+  const salaried = await call("compare_definitions", { term: "עובד במשכורת" });
+  const definitionIn = (result, title) => result.definitions.find(item => item.instrument.title === title);
+  const severance = definitionIn(salaried, "חוק פיצויי פיטורים");
+  const notice = definitionIn(salaried, "חוק הודעה מוקדמת לפיטורים ולהתפטרות");
+  const sick = definitionIn(salaried, "חוק דמי מחלה");
+  assert.equal(notice.kind, "by_reference");
+  assert.deepEqual(notice.references[0].target, { law_id: severance.instrument.law_id, title: "חוק פיצויי פיטורים", sections: ["12"] });
+  assert.equal(notice.references[0].confirmed_definitions[0].definition_id, severance.definition_id);
+  const citing = (await call("compare_definitions", { term: "מאגר מידע", limit: 25 })).definitions
+    .flatMap(item => item.references ?? []).find(ref => ref.definition === "in_cited_instrument_but_another_section");
+  assert.equal(citing.target_confirmed, false);
+  assert.equal(citing.confirmed_definitions, undefined);
+  assert.ok(citing.possible_definitions.length);
+  assert.equal((await call("compare_definitions", { term: "משכנתה" })).term, "משכנתה");
+  assert.equal((await call("compare_definitions", { term: "עבודת לילה", contradictions_only: true })).matches, 0);
+  assert.deepEqual(severance.instrument.in_force, { date: "1964-01-01", basis: "commencement_stated_in_text" });
+  const compared = await call("compare_definitions", { term: "עובד במשכורת", compare_to: notice.definition_id });
+  assert.equal(compared.definitions[0].definition_id, notice.definition_id);
+  assert.deepEqual(definitionIn(compared, "חוק פיצויי פיטורים").relations, ["selected_definition_refers_to_this"]);
+  assert.deepEqual(definitionIn(compared, "חוק דמי מחלה").relations, ["same_through_reference"]);
+  assert.deepEqual(definitionIn(await call("compare_definitions", { term: "עובד במשכורת", compare_to: severance.definition_id }),
+    "חוק דמי מחלה").relations, ["same_except_spelling_or_punctuation"]);
+  assert.equal((await call("get_law", { id: sick.instrument.law_id, limit: 1 })).pinned_source_url, sick.instrument.source_url);
+  const clashes = await call("compare_definitions", { term: "עובדות", contradictions_only: true });
+  assert.equal(clashes.term, "עובד");
+  const safety = definitionIn(clashes, "פקודת הבטיחות בעבודה").contradictions[0];
+  assert.equal(safety.kind, "included_versus_excluded");
+  assert.equal(safety.higher_rank_law_id, null);
+  assert.equal(safety.with.type.rank, 2);
+  const firstPage = await call("compare_definitions", { term: "עובד", limit: 2 });
+  assert.equal(firstPage.next_offset, 2);
+  assert.ok(firstPage.related_terms.some(item => item.term === "עובד זר"));
+  assert.equal((await call("compare_definitions", { term: "מונחשאינוקיים" })).matches, 0);
+  await call("compare_definitions", { term: "עובד", compare_to: 99999999 }, true);
+  console.log("PASS compare_definitions reference, combination, contradiction, rank and pagination");
 
   const stats = await call("project_stats");
   assert.deepEqual(stats.counts, snapshot.counts);

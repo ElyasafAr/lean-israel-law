@@ -1,0 +1,150 @@
+{
+  "source": "R3008074L157:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "שר העבודה, רשאי, באישור ועדת העבודה של הכנסת, לקבוע בתקנות הוראות בענינים שלהלן במידה ולא נקבע אחרת, בכללים שהותקנו על פי",
+  "effect": "Section 23 gives the Minister of Labor a power, not a duty, to set one of four listed matters about deposit-order funds by regulations (תקנות), with the Knesset Labor Committee's approval and only to the extent the matter is not otherwise determined in the rules made under the cited provision (displayed as section 47 of the Income Tax Ordinance, linked to section 22 of the Financial Services Supervision (Provident Funds) Law, 2005). A true result means this passage supports the Minister's authority to regulate that matter in that regulation. It does not show that the regulation exists or is valid in every other respect.",
+  "limits": "Sufficient condition only: false means this rule alone does not establish the authority, and other grounds stay open (for example the general power in section 33 to make regulations on any matter concerning execution of the law, which states no committee approval and is not modeled). The power is permissive (רשאי). INPUTS. madeByLaborMinister: the maker holds the labor portfolio (renamed ministries and transfers of powers are not modeled). isRegulation: the instrument is regulations (תקנות), not an order (צו, the form section 21 uses for deposit orders), directive or circular. These are two separate judgments the caller supplies. matterItem is the paragraph of section 23 that the regulation's subject falls in, 0 for none: 1 investing the funds deposited under a deposit order; 2 manner and procedure of paying severance to employees for whom funds were deposited; 3 designation of the deposited funds in the provident fund and the fund's approval; 4 increasing the sums to be deposited for late deposit, and the rate of increase. Any other value is outside the list, for example the 42-day deposit deadline of section 25, which has its own extension route. The text says 'the following matters' without 'only'; as this rule is a sufficient condition, reading the list as closed only affects which false results leave other grounds open. matterItem holds one value, so a regulation covering several matters, or a listed matter plus an unlisted one, must be split and judged per matter. Paragraphs 1 to 4 refer to funds deposited under a deposit order; whether regulations made before any such order are covered is left open, and the existence of an order (sections 21 and 22) is not modeled. PARAGRAPH 3. The ending 'תם תקפו או בוטל, או שהקופה התפרקה או נמחקה' (its validity ended or it was cancelled, or the fund dissolved or was struck off) may qualify only the approval and the fund, or the whole paragraph, so that designation of the funds is regulable only in those cases. Supply matterItem = 3 only if the regulation fits the reading you accept. DATES. approvalDay (the Knesset Labor Committee's approval) and regulationDay are whole days on one common count starting at 1; approvalDay 0 means the approval never happened. Time of day, signing versus publication and committee procedure are not modeled. The text says only 'באישור' (with the approval of), not 'after'. This draft assumes prior approval, strictly before the regulation day. Later approval or ratification is a plausible competing reading and stays open for human review. A same-day sequence is treated as not established because the order within a day is unknown: a conservative convention, not a holding. The requires line says only that this rule never supports a regulation with no approval or with approval after it, not that later ratification fails in law. RESIDUAL CLAUSE. limitedToUnsettledPart reads 'במידה ולא נקבע אחרת, בכללים שהותקנו על פי' as a residual limit: the power reaches only the part of the matter those rules have not determined. A regulation overlapping a settled part is not supported as a whole; the caller should supply the unsettled part separately. The source is ambiguous about which rules count: the displayed words say section 47 of the Income Tax Ordinance, while the link target is section 22 of the Financial Services Supervision (Provident Funds) Law, 2005. Paragraph 3 has the same mismatch for the fund's approval (displayed as section 47 of the Income Tax Ordinance, linked to section 13 of that 2005 law). This draft does not decide which instrument is meant, whether later rules count, or whether they are in force. NOT MODELED. The consultation precondition in section 32 (no regulations without first consulting the workers' organization representing the most workers and the representative national employers' organizations that in the Minister's opinion are concerned), so true is not a finding that the regulation was validly made; combine section 32 with this draft when judging validity. Also: collection as tax (section 24), the 42-day deadline (section 25), protected sums (section 26), publication, the genuineness or adequacy of the approval, and defective or curable approvals. The committee is the Labor Committee here but the Labor and Welfare Committee in sections 5(b1)(4) and 7(d); the rename is not modeled. The heading carries no amendment mark, but the mismatched display and link text suggests the wording may predate the 2005 Provident Funds law; whether the current official text differs is unverified.",
+  "facts": {
+    "madeByLaborMinister": "Bool",
+    "isRegulation": "Bool",
+    "matterItem": "Nat",
+    "approvalDay": "Nat",
+    "regulationDay": "Nat",
+    "limitedToUnsettledPart": "Bool"
+  },
+  "when": "madeByLaborMinister and isRegulation and matterItem > 0 and matterItem < 5 and approvalDay > 0 and approvalDay < regulationDay and limitedToUnsettledPart",
+  "requires": "approvalDay > 0 and approvalDay <= regulationDay",
+  "examples": [
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 1,
+        "approvalDay": 10,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 4,
+        "approvalDay": 19,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 2,
+        "approvalDay": 1,
+        "regulationDay": 2,
+        "limitedToUnsettledPart": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 3,
+        "approvalDay": 5,
+        "regulationDay": 6,
+        "limitedToUnsettledPart": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 5,
+        "approvalDay": 10,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 0,
+        "approvalDay": 10,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 1,
+        "approvalDay": 20,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 1,
+        "approvalDay": 25,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 1,
+        "approvalDay": 0,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": true,
+        "matterItem": 1,
+        "approvalDay": 10,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByLaborMinister": false,
+        "isRegulation": true,
+        "matterItem": 1,
+        "approvalDay": 10,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByLaborMinister": true,
+        "isRegulation": false,
+        "matterItem": 1,
+        "approvalDay": 10,
+        "regulationDay": 20,
+        "limitedToUnsettledPart": true
+      },
+      "supports": false
+    }
+  ]
+}

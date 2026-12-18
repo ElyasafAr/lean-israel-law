@@ -1,0 +1,127 @@
+{
+  "source": "R3011349L166:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "מי שאינו ממלא אחר דרישת מפקח עבודה שניתנה מכוח סמכותו לפי [[סעיף 23]], דינו - מאסר שישה חודשים, וכן קנס כאמור [[בסעיף 61(ג) לחוק העונשין]] לכל יום שבו נמשכת העבירה אחרי היום שקבע המפקח למילוי הדרישה.",
+  "effect": "For a person who did not comply with a labor inspector's demand given under the section 23 authority, a tested day is a day for which the per-day fine of section 24(b) is supported when the inspector set a compliance day, the demand was still unmet at the end of the tested day, and the tested day falls after the set day. On the literal reading of \"אחרי היום שקבע\", this passage does not itself support a fine for the set day or earlier days.",
+  "limits": "Models only the per-day fine in §24(ב) (the part after 'וכן'), one day at a time. The fine here is a criminal penalty (דינו ... קנס, for an offence that 'נמשכת') imposed by a court on conviction. It is not the administrative monetary sanction (עיצום כספי) of the same chapter. Not modeled: §24(א) (interference with an inspector, a separate offence); the six months' imprisonment in §24(ב); the amount of the daily fine, which comes from Penal Law §61(ג) (outside this source, not checked); whether the court imposes a fine, any cap or total, mental element, defences, burden and standard of proof, which court tries the offence, and limitation periods. Also not modeled: that the person is the addressee of the demand and that the demand was actually delivered (assumed, with no fact for it); the commencement date (§53(א), six months after publication); orders under §51(ב) that change the Second Schedule, and so who counts as a 'מפקח עבודה'; and whether a later amendment applies today. The facts are external judgments supplied by the reader. demandUnderS23: true only if the reader judges that the demand was made by a labor inspector (as §2 defines the term by reference to §23: authorized or appointed to supervise an enactment listed in the Second Schedule) in exercising the supervisory powers §23 confers for the purposes of the chapter on monetary sanctions. Whether a demand relying on powers that the inspector holds under the underlying enactment itself also counts is left to the reader; this draft enters that border case as false only as a conservative choice, not as a decision. A payment demand under §7 (דרישת תשלום) or an administrative warning under §14(ב) or §15, all issued by the הממונה (the senior labor inspector appointed for the chapter on monetary sanctions), is not a §23 supervisory demand and is entered false here. Whether the demand was lawful or valid is not modeled. deadlineSet: the inspector fixed a day for compliance. The text counts days 'אחרי היום שקבע', so without a set day there is no referent; this rule then does not support a daily fine, and whether a fine could run from some other date is unresolved. deadlineDay and testedDay are consecutive calendar-day numbers in any one numbering; for example, day 0 is the day the demand was delivered, so a set day of 0 is a same-day deadline (the two examples with set day 0 use this). deadlineSet alone says whether a day was set; deadlineDay is meaningless, and entered as 0 only as a placeholder, when deadlineSet is false. Reading adopted: 'אחרי היום שקבע' excludes the set day itself, so the first fine day is the day after it. A competing reading takes the set day as the day from which compliance is required (the start of the obligation) rather than the last day allowed, so that the set day itself would count. Under that reading the equal-day examples (day 10 vs 10, and day 0 vs 0) would flip from false to true; this draft does not adopt it. stillNotComplied: the demand remained unmet at the end of the tested day. This is the conservative reading for a day of same-day or partial compliance: that day is entered false, as in the example with set day 10, tested day 11 and compliance on that day, which means only that this passage alone does not establish a fine for it. Whether the offence still 'נמשכת' on a day when compliance happened partway through, or only in part, is unresolved, and a competing reading could count that day. Whether a later extension of the set day by the inspector moves the first fine day is not modeled. A false result only means this passage alone does not establish a fine for that day. Other grounds remain open.",
+  "facts": {
+    "demandUnderS23": "Bool",
+    "deadlineSet": "Bool",
+    "stillNotComplied": "Bool",
+    "deadlineDay": "Nat",
+    "testedDay": "Nat"
+  },
+  "when": "demandUnderS23 and deadlineSet and stillNotComplied and testedDay > deadlineDay",
+  "requires": "deadlineSet and testedDay >= deadlineDay + 1",
+  "examples": [
+    {
+      "input": {
+        "demandUnderS23": true,
+        "deadlineSet": true,
+        "stillNotComplied": true,
+        "deadlineDay": 10,
+        "testedDay": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandUnderS23": true,
+        "deadlineSet": true,
+        "stillNotComplied": true,
+        "deadlineDay": 10,
+        "testedDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnderS23": true,
+        "deadlineSet": true,
+        "stillNotComplied": true,
+        "deadlineDay": 10,
+        "testedDay": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnderS23": true,
+        "deadlineSet": true,
+        "stillNotComplied": true,
+        "deadlineDay": 10,
+        "testedDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandUnderS23": false,
+        "deadlineSet": true,
+        "stillNotComplied": true,
+        "deadlineDay": 10,
+        "testedDay": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnderS23": true,
+        "deadlineSet": false,
+        "stillNotComplied": true,
+        "deadlineDay": 0,
+        "testedDay": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnderS23": true,
+        "deadlineSet": true,
+        "stillNotComplied": false,
+        "deadlineDay": 10,
+        "testedDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnderS23": true,
+        "deadlineSet": true,
+        "stillNotComplied": false,
+        "deadlineDay": 10,
+        "testedDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnderS23": true,
+        "deadlineSet": true,
+        "stillNotComplied": true,
+        "deadlineDay": 0,
+        "testedDay": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandUnderS23": true,
+        "deadlineSet": true,
+        "stillNotComplied": true,
+        "deadlineDay": 0,
+        "testedDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandUnderS23": false,
+        "deadlineSet": false,
+        "stillNotComplied": false,
+        "deadlineDay": 0,
+        "testedDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

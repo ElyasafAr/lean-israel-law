@@ -73,8 +73,10 @@ task. Review overlapping approaches together rather than counting both.
 
 `python3 tools/contribute.py status` counts staged numbered sections and local
 drafts. The first six laws cover 172 numbered sections. The second wave adds
-557 across 16 employment laws. Only staged sources enter automatic selection.
-All other legislation remains searchable. No separate download is needed.
+557 across 16 employment laws. The [third wave](#third-wave--december-2026) adds
+880 across 17 laws, bringing the total to 1,609 numbered entries in 39 laws.
+Only staged sources enter automatic selection. All other legislation remains
+searchable. No separate download is needed.
 
 ### Second wave · December 2026
 
@@ -100,6 +102,46 @@ still needs a reader to check its scope, applicable dates and related provisions
 | [חוק שכר מינימום](sources/3079166.txt) | 279655 | [3079166](https://he.wikisource.org/w/index.php?oldid=3079166) | 32 | 31 |
 | [חוק עבודת נשים](sources/3084928.txt) | 294914 | [3084928](https://he.wikisource.org/w/index.php?oldid=3084928) | 44 | 40 |
 | [חוק יישוב סכסוכי עבודה](sources/3099032.txt) | 286205 | [3099032](https://he.wikisource.org/w/index.php?oldid=3099032) | 59 | 59 |
+
+### Third wave · December 2026
+
+These 17 laws add 821 tasks before drafts and reservations. The picker skips
+59 repeal, deletion and consolidation notices. The counts include 38 numbered
+items in schedules. Use the packet’s `context`, `path` and source line to
+distinguish repeated numbers. For example, [§2](sources/3099043.txt#L44),
+[part A, item 2](sources/3099043.txt#L1430) and
+[part B, item 2](sources/3099043.txt#L1441) have different scopes.
+
+Try reviewing a question from one of these groups.
+
+- **Purchases, contracts and flights · 365 tasks.** Which facts matter when a
+  [flight departs late](sources/2983589.txt#L99)? Compare the section with
+  [cancellations](sources/2983589.txt#L76).
+- **Housing · 172 tasks.** For [a defect in a rented apartment](sources/3085755.txt#L174),
+  what changes if the tenant caused it through unreasonable use?
+- **Payments, credit and insurance · 284 tasks.** For a [disputed charge](sources/2934136.txt#L278),
+  which dates and exceptions affect the proposed rule?
+
+| Law | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק הגנת הצרכן](sources/3099043.txt) | 273350 | [3099043](https://he.wikisource.org/w/index.php?oldid=3099043) | 193 | 176 |
+| [חוק המכר](sources/2935355.txt) | 6145 | [2935355](https://he.wikisource.org/w/index.php?oldid=2935355) | 39 | 38 |
+| [חוק החוזים האחידים](sources/2934206.txt) | 275151 | [2934206](https://he.wikisource.org/w/index.php?oldid=2934206) | 28 | 24 |
+| [חוק החוזים (חלק כללי)](sources/2974734.txt) | 286207 | [2974734](https://he.wikisource.org/w/index.php?oldid=2974734) | 64 | 64 |
+| [חוק החוזים (תרופות בשל הפרת חוזה)](sources/2935473.txt) | 286208 | [2935473](https://he.wikisource.org/w/index.php?oldid=2935473) | 25 | 25 |
+| [חוק איסור הפליה במוצרים, בשירותים ובכניסה למקומות בידור ולמקומות ציבוריים](sources/2934209.txt) | 279171 | [2934209](https://he.wikisource.org/w/index.php?oldid=2934209) | 14 | 13 |
+| [חוק שירותי תעופה (פיצוי וסיוע בשל ביטול טיסה או שינוי בתנאיה)](sources/2983589.txt) | 323212 | [2983589](https://he.wikisource.org/w/index.php?oldid=2983589) | 26 | 25 |
+| [חוק השכירות והשאילה](sources/3085755.txt) | 320130 | [3085755](https://he.wikisource.org/w/index.php?oldid=3085755) | 52 | 51 |
+| [חוק המכר (דירות)](sources/2970213.txt) | 6144 | [2970213](https://he.wikisource.org/w/index.php?oldid=2970213) | 22 | 22 |
+| [חוק המכר (דירות) (הבטחת השקעות של רוכשי דירות)](sources/3085776.txt) | 277226 | [3085776](https://he.wikisource.org/w/index.php?oldid=3085776) | 36 | 36 |
+| [חוק המתווכים במקרקעין](sources/2971162.txt) | 295938 | [2971162](https://he.wikisource.org/w/index.php?oldid=2971162) | 53 | 52 |
+| [חוק זכויות הדייר בדיור הציבורי](sources/2933984.txt) | 6162 | [2933984](https://he.wikisource.org/w/index.php?oldid=2933984) | 11 | 11 |
+| [חוק שירותי תשלום](sources/2934136.txt) | 359980 | [2934136](https://he.wikisource.org/w/index.php?oldid=2934136) | 93 | 71 |
+| [חוק אשראי הוגן](sources/3080133.txt) | 312591 | [3080133](https://he.wikisource.org/w/index.php?oldid=3080133) | 28 | 28 |
+| [חוק הבנקאות (שירות ללקוח)](sources/3079892.txt) | 295183 | [3079892](https://he.wikisource.org/w/index.php?oldid=3079892) | 83 | 72 |
+| [חוק הערבות](sources/2935261.txt) | 283102 | [2935261](https://he.wikisource.org/w/index.php?oldid=2935261) | 34 | 34 |
+| [חוק חוזה הביטוח](sources/3081331.txt) | 321111 | [3081331](https://he.wikisource.org/w/index.php?oldid=3081331) | 79 | 79 |
+| **Total** | | | **880** | **821** |
 
 ### Adding another wave
 

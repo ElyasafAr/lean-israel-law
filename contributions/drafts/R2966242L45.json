@@ -1,0 +1,70 @@
+{
+  "source": "R2966242L45:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "משכר העבודה החדשי לא יהיה ניתן לעיקול, להעברה או לשעבוד סכום השווה לגימלה בשיעור הנקוב [[בטור ג' בתוספת השניה לחוק הבטחת הכנסה, התשמ\"א-1981]]",
+  "effect": "Attaching, transferring or charging attachAmount from the monthly wage is not barred by §8(א).",
+  "limits": "Models §8(א) and (ב). All amounts are whole shekels. netMonthlyWage is the monthly wage after deductions the employer must make by law. incomeSupportAmount is the Income Support Law Schedule 2 column C benefit for the worker's family composition for the preceding month; it is a given input. The protected amount is that benefit, reduced to 80% of the net monthly wage when the benefit is higher. Attachment for maintenance is outside (א) under (ב). Several attachments are not aggregated here; attachAmount is the total sought. Daily wages (א1), other pay bases (ג), pensions (ה), money held by banks and others (ו), and priority between creditors are not modeled. Amendments in the heading were not checked. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "netMonthlyWage": "Nat",
+    "incomeSupportAmount": "Nat",
+    "attachAmount": "Nat",
+    "forMaintenance": "Bool"
+  },
+  "when": "forMaintenance or (incomeSupportAmount * 5 <= netMonthlyWage * 4 and attachAmount + incomeSupportAmount <= netMonthlyWage) or (incomeSupportAmount * 5 > netMonthlyWage * 4 and attachAmount * 5 <= netMonthlyWage)",
+  "requires": "forMaintenance or attachAmount <= netMonthlyWage",
+  "examples": [
+    {
+      "input": {
+        "netMonthlyWage": 10000,
+        "incomeSupportAmount": 3000,
+        "attachAmount": 7000,
+        "forMaintenance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "netMonthlyWage": 10000,
+        "incomeSupportAmount": 3000,
+        "attachAmount": 7001,
+        "forMaintenance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "netMonthlyWage": 4000,
+        "incomeSupportAmount": 3500,
+        "attachAmount": 800,
+        "forMaintenance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "netMonthlyWage": 4000,
+        "incomeSupportAmount": 3500,
+        "attachAmount": 801,
+        "forMaintenance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "netMonthlyWage": 4000,
+        "incomeSupportAmount": 3500,
+        "attachAmount": 4000,
+        "forMaintenance": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "netMonthlyWage": 5000,
+        "incomeSupportAmount": 4000,
+        "attachAmount": 1000,
+        "forMaintenance": false
+      },
+      "supports": true
+    }
+  ]
+}

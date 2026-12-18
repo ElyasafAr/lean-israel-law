@@ -1,0 +1,151 @@
+{
+  "source": "R3001693L158:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "ראה שר העבודה שהנסיבות האמורות [[בסעיף 25]] אינן קיימות עוד, רשאי הוא לאחר התייעצות במועצה וכן בארגון העובדים המייצג את המספר הגדול ביותר של עובדים במדינה ובארגונים ארציים יציגים של מעבידים שלדעת השר נוגעים בדבר, לבטל את צו ההרחבה והודעה על הביטול ועל תאריכו תפורסם ברשומות, ובלבד שתאריך הביטול לא יקדם לתאריך הפרסום",
+  "effect": "After finding that the §25 circumstances no longer exist, and after consulting the Council, the largest workers' organization and the concerned national employers' organizations, the Minister of Labour may cancel the extension order by a notice published in Reshumot, provided the cancellation date is no earlier than the publication date of that notice.",
+  "limits": "Models only the power in §32 and its date proviso. A true result means this passage supports the power, not that the Minister must cancel, because the text says 'may' (רשאי). Inputs taken as given and not checked: ministerSawCircumstancesGone is the Minister's finding that the §25 circumstances (number of workers and employers covered, weight of the agreement) no longer exist; that trigger clause opens the quoted sentence. councilConsulted refers to the labour-relations council defined in §27(3); §27(3) lets the Council delegate only its power 'under that paragraph' to a committee, so whether consulting a committee would count here is not modelled. largestWorkersOrgConsulted refers to the organization representing the largest number of workers in the country; its identity is assumed, and §§3-4 define a representative workers' organization per agreement, which is a different test. concernedEmployerOrgsConsulted means every national, representative (ארצי ויציג) employers' organization that the Minister regards as concerned was consulted. Whether an employers' organization is national and representative is a further external judgment, because §§3-4 define representativeness only for workers' organizations. When the Minister regards no employers' organization as concerned the right value is unresolved; the examples with this input false assume at least one such organization exists and was not consulted, which is the strict reading. Each consultation input is a yes/no fact meaning the consultation took place before the cancellation; its timing and form are not modelled. orderInForce is an assumed precondition that §32 does not state. It is inferred from 'לבטל את צו ההרחבה' (an order that does not exist cannot be cancelled) and from §33, which separates an order that became void under §31 from one cancelled under §32. It means the order exists, has not become void under §31 and has not already been cancelled. The §31 voiding rule itself is not modelled. Day numbers are whole days on one common calendar and the notice's publication day is assumed to be known. The draft reads 'publication date' as that of the cancellation notice, not of the original extension order. The competing reading is not tested by an example, because no input carries the original order's date and it would need a new fact. Unresolved: whether a notice that is never published leaves the cancellation effective, and whether the Minister's opinion ('שלדעת השר') also limits which workers' organization is consulted. Omits the continued force of personal provisions after cancellation (§33), the court's authority in §33ד, general administrative-law review and any change of ministry names. The temporary §26א provisions change only the §26, §34 and §10 procedures and do not appear to touch §32, and no interaction is modelled. A false result only means this passage alone does not establish the effect; another rule may still apply.",
+  "facts": {
+    "orderInForce": "Bool",
+    "ministerSawCircumstancesGone": "Bool",
+    "councilConsulted": "Bool",
+    "largestWorkersOrgConsulted": "Bool",
+    "concernedEmployerOrgsConsulted": "Bool",
+    "noticeDay": "Nat",
+    "cancellationDay": "Nat"
+  },
+  "when": "orderInForce and ministerSawCircumstancesGone and councilConsulted and largestWorkersOrgConsulted and concernedEmployerOrgsConsulted and cancellationDay >= noticeDay",
+  "requires": "cancellationDay >= noticeDay",
+  "examples": [
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": true,
+        "concernedEmployerOrgsConsulted": true,
+        "noticeDay": 100,
+        "cancellationDay": 110
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": true,
+        "concernedEmployerOrgsConsulted": true,
+        "noticeDay": 100,
+        "cancellationDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": true,
+        "concernedEmployerOrgsConsulted": true,
+        "noticeDay": 100,
+        "cancellationDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": true,
+        "concernedEmployerOrgsConsulted": true,
+        "noticeDay": 100,
+        "cancellationDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": true,
+        "concernedEmployerOrgsConsulted": true,
+        "noticeDay": 100,
+        "cancellationDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": false,
+        "largestWorkersOrgConsulted": true,
+        "concernedEmployerOrgsConsulted": true,
+        "noticeDay": 100,
+        "cancellationDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": false,
+        "concernedEmployerOrgsConsulted": true,
+        "noticeDay": 100,
+        "cancellationDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": true,
+        "concernedEmployerOrgsConsulted": false,
+        "noticeDay": 100,
+        "cancellationDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": false,
+        "concernedEmployerOrgsConsulted": false,
+        "noticeDay": 100,
+        "cancellationDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "ministerSawCircumstancesGone": false,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": true,
+        "concernedEmployerOrgsConsulted": true,
+        "noticeDay": 100,
+        "cancellationDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": false,
+        "ministerSawCircumstancesGone": true,
+        "councilConsulted": true,
+        "largestWorkersOrgConsulted": true,
+        "concernedEmployerOrgsConsulted": true,
+        "noticeDay": 100,
+        "cancellationDay": 110
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "source": "R3104344L240:08d505618ffbbf9cec25c400df9dcc68d536959d8314fa83c2d5c9411a5ce7fb",
+  "quote": "מי שהעסיק בניגוד לחוק זה או שלא בהתאם לתקנות או להיתר שניתנו לפיו, דינו - קנס עד חמישים לירות על כל עובד שהועסק כאמור",
+  "effect": "§26(א) permits a positive fine of at most 50 lira for each employee covered by the Law who was employed contrary to the Law, or not in accordance with its regulations or a permit issued under it, imposed on the person who employed them. This passage supports the fine ceiling only.",
+  "limits": "Fine ceiling only. Assumes the proposed fine is against the person who employed (the employer); officer liability under §27 and fines on anyone else are not covered. Omitted: the alternative or added imprisonment of up to one month (the text allows a fine, imprisonment or both); §26(ב); the separate fixed 1000-lira fine for breaching §9א in §26(ג), and whether it displaces or adds to this one; any administrative or other sanction under other laws. employeesInBreach counts only distinct employees who are both covered by the Law (not within §30(א), with any dispute decided by the labour court under §30(ב)) and employed contrary to the Law, or not in accordance with its regulations or a permit, each person once. It is not the total headcount. lawApplies, contraryToLaw and offPermitOrRegs describe that same group: a group that mixes covered and excluded employees, or employees in breach and employees not in breach, must be split, and only the covered employees in breach are counted. Members of a work group are counted as §28 treats them. offPermitOrRegs means the employment deviates from, that is is not in accordance with, a regulation or a permit issued under the Law, including its §14 conditions and limitations. contraryToLaw is meant for breaches of the Law's employment rules (hours, rest, breaks, night work, overtime or weekly-rest work without a permit). Unresolved: whether record-keeping (§25), pay (§§16-17), hiring-refusal (§9ג, a labour court matter under §9ז) and toilet-break (§20א) breaches, or failing to display a permit (§26(ב)), count as employing contrary to the Law. Also unresolved: whether repeated or continuing breaches, or several days or occasions, multiply the ceiling. fineLira is the nominal figure in lira from the text. It may not equal the amount applied today: Enforcement Law §33(א)(5), a different provision on a service orderer's duty to prevent a §26(א) offence by a contractor, refers to the Penal Law §61(א)(1) fine, which may indicate that current amounts are set through the Penal Law. How old fine amounts are converted, updated or indexed was not verified. A fine of 0 is treated as no fine, so it is not supported; that reading and the resulting employeesInBreach > 0 are modelling choices, not text. The requires condition is only that arithmetic corollary (at least one employee in breach), not an independent legal condition. Up to is read as a ceiling per employee, not a fixed amount and not one flat cap. The examples with 20 or 19 employees and 1000 lira only show that the flat 1000 of §26(ג) is not read into §26(א); they say nothing about §9א breaches. Amendments (תשכ\"ט, תשע\"ד) and current applicability are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "lawApplies": "Bool",
+    "contraryToLaw": "Bool",
+    "offPermitOrRegs": "Bool",
+    "employeesInBreach": "Nat",
+    "fineLira": "Nat"
+  },
+  "when": "lawApplies and (contraryToLaw or offPermitOrRegs) and fineLira > 0 and fineLira <= employeesInBreach * 50",
+  "requires": "employeesInBreach > 0",
+  "examples": [
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 1,
+        "fineLira": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 1,
+        "fineLira": 51
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 3,
+        "fineLira": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 3,
+        "fineLira": 151
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 3,
+        "fineLira": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": false,
+        "offPermitOrRegs": true,
+        "employeesInBreach": 2,
+        "fineLira": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": true,
+        "employeesInBreach": 2,
+        "fineLira": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": false,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 2,
+        "fineLira": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawApplies": false,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 1,
+        "fineLira": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 2,
+        "fineLira": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 0,
+        "fineLira": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 20,
+        "fineLira": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawApplies": true,
+        "contraryToLaw": true,
+        "offPermitOrRegs": false,
+        "employeesInBreach": 19,
+        "fineLira": 1000
+      },
+      "supports": false
+    }
+  ]
+}

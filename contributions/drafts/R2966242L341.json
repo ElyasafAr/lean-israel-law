@@ -1,0 +1,117 @@
+{
+  "source": "R2966242L341:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "ואולם לגבי עובד שטרם מלאו לו 18 שנים יש לציין בתלוש השכר את שכר המינימום כאמור שנקבע לפי [[סעיף 16 לחוק האמור]], בהתאם לגילו של העובד",
+  "effect": "Where the section 24 payslip duty applies, item 9 has not been amended by order, a minimum wage has been set under section 16 of the Minimum Wage Law that covers the employee, and the employee was under 18 throughout the payment period (age tested on its first and last day), the payslip must state the minimum wage as aforesaid in item 9 (כאמור), as set under section 16 according to the employee's age. The youth clause is introduced by ואולם as an exception to the general clause of item 9 (Schedule item 9, through section 24(b)).",
+  "limits": "Sufficient condition only; a false result leaves other grounds open. Models only the youth clause of Schedule item 9, which section 24(b) makes part of the payroll ledger and payslip details (the clause names the payslip; the ledger is not modelled). External judgments taken as inputs: (1) section24Applies: the household-employer exemption of 24(d) does not apply (an individual employing a worker outside his business or profession), or a ministerial order under 24(d) applies section 24 to that employer type; conditions of such an order are not modelled. The State is an employer like any other (section 33). (2) item9Unamended: no order under 24(e)(1) has changed item 9. (3) ageAtPeriodStart and ageAtPeriodEnd: the employee's completed years on the first and last day of the calendar payment period (item 4(1)). The condition ageAtPeriodStart <= ageAtPeriodEnd is a data-sanity guard, not a legal condition; the example with 18 at the start and 17 at the end tests the guard, not a legal scenario. (4) rateSetUnderSection16: regulations under section 16 of the Minimum Wage Law are in force and set a minimum wage covering this employee for the whole period (section 16(a) allows regulations by type of employee or type of employer). In the staged text section 16 is only an enabling provision: the Minister may, with Knesset committee approval, make regulations for employees under 18, including lower rates and different calculation rules; section 2(a) states the entitlement for employees aged 18 and over. The regulations are not in the staged sources and were not read. Not modelled: the general first clause of item 9 (monthly and hourly minimum wage, updated to the payment period), how the figures are computed, the other Schedule items, the written form in 24(a), the delivery deadline in 24(c), and the consequences of omission (25B(a)(2), 26A(b)). No lower age limit is modelled. Assumes the current consolidated text governs the period; the commencement of the youth clause was not checked. Unresolved readings: (a) Age date. 'שטרם מלאו לו 18 שנים' names no date. The rule uses the payment period (the general figures are 'updated to the payment period') and needs the employee under 18 on its last day, which given non-decreasing age also means on its first day; it is sufficient only on this period-based reading. Not modelled: age tested on the first day only (the youth figure for 17 at the start and 18 at the end), the youth figure up to the birthday and the adult figure after it, and age tested when the payslip is delivered (up to the 'היום הקובע' of 24(c)), where the condition could be too wide for an employee who turns 18 after the period but before delivery. A mid-period 18th birthday is left open. (b) Where the section 16 rate differs by age and a birthday falls inside the period (for example 16 to 17), which figure or figures must be shown. (c) What must be shown when no section 16 rate covers the employee (the example with rateSetUnderSection16 false follows the reading that this clause creates no youth-rate duty and leaves the general clause open). (d) Whether both a monthly and an hourly figure are needed where the regulations set only one ('כאמור' carries over the first clause's figures without saying how). (e) Whether the adult figure may also appear ('ואולם' signals an exception but does not forbid it). (f) Whether the youth figures must also be updated to the payment period ('כאמור' may carry this over). The Lean check proves only that the necessary condition follows from the condition and replays the examples; correspondence with the Hebrew rests on human review.",
+  "facts": {
+    "section24Applies": "Bool",
+    "item9Unamended": "Bool",
+    "ageAtPeriodStart": "Nat",
+    "ageAtPeriodEnd": "Nat",
+    "rateSetUnderSection16": "Bool"
+  },
+  "when": "section24Applies and item9Unamended and rateSetUnderSection16 and ageAtPeriodStart <= ageAtPeriodEnd and ageAtPeriodEnd < 18",
+  "requires": "ageAtPeriodStart < 18 and ageAtPeriodEnd < 18",
+  "examples": [
+    {
+      "input": {
+        "section24Applies": true,
+        "item9Unamended": true,
+        "ageAtPeriodStart": 16,
+        "ageAtPeriodEnd": 16,
+        "rateSetUnderSection16": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section24Applies": true,
+        "item9Unamended": true,
+        "ageAtPeriodStart": 17,
+        "ageAtPeriodEnd": 17,
+        "rateSetUnderSection16": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section24Applies": true,
+        "item9Unamended": true,
+        "ageAtPeriodStart": 16,
+        "ageAtPeriodEnd": 17,
+        "rateSetUnderSection16": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section24Applies": true,
+        "item9Unamended": true,
+        "ageAtPeriodStart": 18,
+        "ageAtPeriodEnd": 18,
+        "rateSetUnderSection16": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section24Applies": true,
+        "item9Unamended": true,
+        "ageAtPeriodStart": 17,
+        "ageAtPeriodEnd": 18,
+        "rateSetUnderSection16": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section24Applies": true,
+        "item9Unamended": true,
+        "ageAtPeriodStart": 35,
+        "ageAtPeriodEnd": 35,
+        "rateSetUnderSection16": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section24Applies": true,
+        "item9Unamended": true,
+        "ageAtPeriodStart": 16,
+        "ageAtPeriodEnd": 16,
+        "rateSetUnderSection16": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section24Applies": false,
+        "item9Unamended": true,
+        "ageAtPeriodStart": 16,
+        "ageAtPeriodEnd": 16,
+        "rateSetUnderSection16": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section24Applies": true,
+        "item9Unamended": false,
+        "ageAtPeriodStart": 16,
+        "ageAtPeriodEnd": 16,
+        "rateSetUnderSection16": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section24Applies": true,
+        "item9Unamended": true,
+        "ageAtPeriodStart": 18,
+        "ageAtPeriodEnd": 17,
+        "rateSetUnderSection16": true
+      },
+      "supports": false
+    }
+  ]
+}

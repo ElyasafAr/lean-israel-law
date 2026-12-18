@@ -1,0 +1,115 @@
+{
+  "source": "R3099043L224:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "רשאי הצרכן לשלם לפי הסכום הנמוך",
+  "effect": "The credit difference, interest rate or other addition actually charged is larger than what the trader notified under §9, or the installment price is higher than the cash price, and the trader did not prove a detectable good-faith mistake, so the consumer may pay the lower amount under §10.",
+  "limits": "isConsumer means the buyer is a consumer under §1 in this transaction. notifiedUnder9 means the trader gave the consumer notice of the details under a §9 order. actualExceedsNotified means the actual difference between cash and credit price, the interest rate or the amount of another addition is larger than the notified figure. installmentAboveCash means the installment price (§8) is higher than the cash price; this branch does not depend on a §9 notice. traderProvedGoodFaithMistake and consumerCouldHaveNoticed together form the exception: the trader proved the mismatch came from a good-faith mistake that the consumer could have noticed in the circumstances; both must be proved. serviceByExcludedFinancialBody means the service is provided by a banking corporation, an insurer or insurance agent, a regulated financial service provider or a payment company, to which §39 says the Law does not apply. How the lower amount is computed and §11 cancellation are not modeled.",
+  "facts": {
+    "isConsumer": "Bool",
+    "notifiedUnder9": "Bool",
+    "actualExceedsNotified": "Bool",
+    "installmentAboveCash": "Bool",
+    "traderProvedGoodFaithMistake": "Bool",
+    "consumerCouldHaveNoticed": "Bool",
+    "serviceByExcludedFinancialBody": "Bool"
+  },
+  "when": "isConsumer and not serviceByExcludedFinancialBody and ((notifiedUnder9 and actualExceedsNotified) or installmentAboveCash) and not (traderProvedGoodFaithMistake and consumerCouldHaveNoticed)",
+  "requires": "(actualExceedsNotified or installmentAboveCash) and not (traderProvedGoodFaithMistake and consumerCouldHaveNoticed)",
+  "examples": [
+    {
+      "input": {
+        "isConsumer": true,
+        "notifiedUnder9": true,
+        "actualExceedsNotified": true,
+        "installmentAboveCash": false,
+        "traderProvedGoodFaithMistake": false,
+        "consumerCouldHaveNoticed": false,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isConsumer": true,
+        "notifiedUnder9": true,
+        "actualExceedsNotified": false,
+        "installmentAboveCash": false,
+        "traderProvedGoodFaithMistake": false,
+        "consumerCouldHaveNoticed": false,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isConsumer": true,
+        "notifiedUnder9": false,
+        "actualExceedsNotified": true,
+        "installmentAboveCash": false,
+        "traderProvedGoodFaithMistake": false,
+        "consumerCouldHaveNoticed": false,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isConsumer": true,
+        "notifiedUnder9": false,
+        "actualExceedsNotified": false,
+        "installmentAboveCash": true,
+        "traderProvedGoodFaithMistake": false,
+        "consumerCouldHaveNoticed": false,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isConsumer": true,
+        "notifiedUnder9": true,
+        "actualExceedsNotified": true,
+        "installmentAboveCash": false,
+        "traderProvedGoodFaithMistake": true,
+        "consumerCouldHaveNoticed": true,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isConsumer": true,
+        "notifiedUnder9": true,
+        "actualExceedsNotified": true,
+        "installmentAboveCash": false,
+        "traderProvedGoodFaithMistake": true,
+        "consumerCouldHaveNoticed": false,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isConsumer": false,
+        "notifiedUnder9": true,
+        "actualExceedsNotified": true,
+        "installmentAboveCash": false,
+        "traderProvedGoodFaithMistake": false,
+        "consumerCouldHaveNoticed": false,
+        "serviceByExcludedFinancialBody": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isConsumer": true,
+        "notifiedUnder9": true,
+        "actualExceedsNotified": true,
+        "installmentAboveCash": false,
+        "traderProvedGoodFaithMistake": false,
+        "consumerCouldHaveNoticed": false,
+        "serviceByExcludedFinancialBody": true
+      },
+      "supports": false
+    }
+  ]
+}

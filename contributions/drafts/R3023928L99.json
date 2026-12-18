@@ -1,0 +1,97 @@
+{
+  "source": "R3023928L99:bcad1da8c003db951db111f3355f04fcde931d343dc3dcb45f4fdee77ae99e23",
+  "quote": "המועד לתשלומם - היום השמיני שלאחר מתן פסק הדין",
+  "effect": "The Labour Court held, in an employee's claim under this Law, that wage differences or severance pay are owed, so for the purposes of the Wage Protection Law their payment date is the 8th day after the judgment was given.",
+  "limits": "paymentDayAfterJudgment is the day being tested as the payment date, counted in calendar days after the day the judgment was given (judgment day is day 0 and not counted, Interpretation Law §10(a)). laborCourtHeldOwed means the Labour Court determined in its judgment that the sums are owed to the worker. employeeClaimUnderThisLaw means a claim of a worker under this Law; whether a claim filed by a workers' organization or a rights organization under §12(2)-(3), or by the Commissioner under §18יג(b)(5), counts is unresolved. wageDiffOrSeverance means the sums are wage differences (הפרשי שכר עבודה) or severance pay; general compensation under §10(a)(1) is not modeled. lastDayShiftedByRestDay means the 8th day falls on a rest day or holiday, so under Interpretation Law §10(c) (contributions/sources/2934042.txt) the date may move to the next day that is not one; how §10(c) applies here is left unresolved and the rule then gives no answer. Does not model the determining day (the 9th day after the payment date, wage differences only), a stay of execution or appeal, the special determining day for certain workers in the Wage Protection Law, or what follows from non-payment. The claim presumes the Law applies (§21(b)-(c)).",
+  "facts": {
+    "laborCourtHeldOwed": "Bool",
+    "employeeClaimUnderThisLaw": "Bool",
+    "wageDiffOrSeverance": "Bool",
+    "paymentDayAfterJudgment": "Nat",
+    "lastDayShiftedByRestDay": "Bool"
+  },
+  "when": "laborCourtHeldOwed and employeeClaimUnderThisLaw and wageDiffOrSeverance and paymentDayAfterJudgment == 8 and not lastDayShiftedByRestDay",
+  "requires": "paymentDayAfterJudgment > 0",
+  "examples": [
+    {
+      "input": {
+        "laborCourtHeldOwed": true,
+        "employeeClaimUnderThisLaw": true,
+        "wageDiffOrSeverance": true,
+        "paymentDayAfterJudgment": 8,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "laborCourtHeldOwed": true,
+        "employeeClaimUnderThisLaw": true,
+        "wageDiffOrSeverance": true,
+        "paymentDayAfterJudgment": 7,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourtHeldOwed": true,
+        "employeeClaimUnderThisLaw": true,
+        "wageDiffOrSeverance": true,
+        "paymentDayAfterJudgment": 9,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourtHeldOwed": false,
+        "employeeClaimUnderThisLaw": true,
+        "wageDiffOrSeverance": true,
+        "paymentDayAfterJudgment": 8,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourtHeldOwed": true,
+        "employeeClaimUnderThisLaw": false,
+        "wageDiffOrSeverance": true,
+        "paymentDayAfterJudgment": 8,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourtHeldOwed": true,
+        "employeeClaimUnderThisLaw": true,
+        "wageDiffOrSeverance": false,
+        "paymentDayAfterJudgment": 8,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourtHeldOwed": true,
+        "employeeClaimUnderThisLaw": true,
+        "wageDiffOrSeverance": true,
+        "paymentDayAfterJudgment": 8,
+        "lastDayShiftedByRestDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborCourtHeldOwed": true,
+        "employeeClaimUnderThisLaw": true,
+        "wageDiffOrSeverance": true,
+        "paymentDayAfterJudgment": 9,
+        "lastDayShiftedByRestDay": true
+      },
+      "supports": false
+    }
+  ]
+}

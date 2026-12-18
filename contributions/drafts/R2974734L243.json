@@ -1,0 +1,67 @@
+{
+  "source": "R2974734L243:ec7a2997f0fa50b36eadfb99ce23b8f7afbe94938aeb94641abe28d9a192998b",
+  "quote": "חזקה על הנושים שהם שותפים בחיוב בחלקים שווים; קויים החיוב כלפי אחד מהם, רשאי השני לדרוש ממנו את חלקו",
+  "effect": "The other creditor may demand amountDemanded from the creditor who was paid.",
+  "limits": "Models §59(ב) for two creditors and money amounts in whole shekels. Creditors are presumed to share equally; when the obligation was performed to one, the other may demand their share. The model checks that the demand does not exceed half of the amount received (amountDemanded * 2 <= amountReceived). A different agreed split rebuts the presumption and is a given input. §59(א) (who may demand from the debtor) is not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "twoCreditors": "Bool",
+    "performedToOtherCreditor": "Bool",
+    "amountReceived": "Nat",
+    "amountDemanded": "Nat",
+    "differentSplitAgreed": "Bool"
+  },
+  "when": "twoCreditors and performedToOtherCreditor and not differentSplitAgreed and amountDemanded * 2 <= amountReceived",
+  "requires": "performedToOtherCreditor and not differentSplitAgreed",
+  "examples": [
+    {
+      "input": {
+        "twoCreditors": true,
+        "performedToOtherCreditor": true,
+        "amountReceived": 1000,
+        "amountDemanded": 500,
+        "differentSplitAgreed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "twoCreditors": true,
+        "performedToOtherCreditor": true,
+        "amountReceived": 1000,
+        "amountDemanded": 501,
+        "differentSplitAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoCreditors": true,
+        "performedToOtherCreditor": false,
+        "amountReceived": 1000,
+        "amountDemanded": 500,
+        "differentSplitAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoCreditors": true,
+        "performedToOtherCreditor": true,
+        "amountReceived": 1000,
+        "amountDemanded": 500,
+        "differentSplitAgreed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "twoCreditors": true,
+        "performedToOtherCreditor": true,
+        "amountReceived": 1001,
+        "amountDemanded": 500,
+        "differentSplitAgreed": false
+      },
+      "supports": true
+    }
+  ]
+}

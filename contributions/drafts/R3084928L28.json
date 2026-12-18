@@ -1,0 +1,106 @@
+{
+  "source": "R3084928L28:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "לא יזדקק בית דין אזורי לעבודה לתובענה כאמור סעיף קטן (א), שהוגשה לאחר שחלפו שלושה חדשים מיום היווצר העילה",
+  "effect": "For a claim whose cause is the §2(c) refusal-to-hire prohibition, the three-month bar in §3(b) does not stop the regional labour court from entertaining it when it is filed within three calendar months of the day the cause arose.",
+  "limits": "Tests only the negative time bar in §3(b). The rule that the regional labour court has exclusive jurisdiction over claims whose cause is §2(c) is §3(a). It is not quoted, does not depend on filing time and is assumed as context, so a false result does not remove §3(a) jurisdiction; it only means §3(b) is not shown to be satisfied. The two Bool facts are not elements of §3(b). Together they stand in for 'this is a claim whose cause is §2(c)', imported from §3(a) by cross-reference. refusedWomanForNightWorkDeclaration is true only if all of these hold: she declared on being accepted for work that she does not agree, for family reasons, to work at night; 'night' is as defined in §2(b) (an 11-hour period including 24:00-06:00, or 24:00-05:00 in agriculture); and the employer refused to take her solely because of that declaration. exemptFromSection2c is true if the workplace falls in an exempt category in §2(c)(1)-(9) or in the Minister's regulations. Both are external legal judgments. monthsElapsed counts whole calendar months from the day the cause arose to the filing day. extraDays is the remainder after the largest whole-month count (0-30). Inputs must be normalised: 2 months and 45 days must be entered as 3 months and 15 days, and extraDays above 30 fails closed. Assumes the cause arises on the day of refusal, not on the day the candidate learns of it, and that the cause day is not counted, so filing on the same calendar date three months later (3 months, 0 days) is still in time. A reading that treats the period as already passed on that date would flip that example, and a 90-day count would also differ. §13א(א) separately gives the regional labour court exclusive jurisdiction over civil proceedings for any violation of the law and states no time limit, and §13ב says who may sue (the worker, the representative union, or an advocacy organization with her written consent). How they interact with §3(b) is unresolved and not modelled, so a false result for late filing is not a finding that no claim survives. The text does not say whether §3(b) is a jurisdictional bar or a limitation period. Tolling, extension of time, month-end start dates, transfer from another court, local competence and the single-parent extension in §4a are not modelled. A false result does not decide the merits or other grounds of claim.",
+  "facts": {
+    "refusedWomanForNightWorkDeclaration": "Bool",
+    "exemptFromSection2c": "Bool",
+    "monthsElapsed": "Nat",
+    "extraDays": "Nat"
+  },
+  "when": "refusedWomanForNightWorkDeclaration and not exemptFromSection2c and ((monthsElapsed < 3 and extraDays <= 30) or (monthsElapsed == 3 and extraDays == 0))",
+  "requires": "monthsElapsed < 3 or (monthsElapsed == 3 and extraDays == 0)",
+  "examples": [
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": true,
+        "exemptFromSection2c": false,
+        "monthsElapsed": 1,
+        "extraDays": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": true,
+        "exemptFromSection2c": false,
+        "monthsElapsed": 0,
+        "extraDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": true,
+        "exemptFromSection2c": false,
+        "monthsElapsed": 3,
+        "extraDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": true,
+        "exemptFromSection2c": false,
+        "monthsElapsed": 3,
+        "extraDays": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": true,
+        "exemptFromSection2c": false,
+        "monthsElapsed": 4,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": true,
+        "exemptFromSection2c": true,
+        "monthsElapsed": 1,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": false,
+        "exemptFromSection2c": false,
+        "monthsElapsed": 1,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": true,
+        "exemptFromSection2c": false,
+        "monthsElapsed": 2,
+        "extraDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": true,
+        "exemptFromSection2c": true,
+        "monthsElapsed": 3,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedWomanForNightWorkDeclaration": true,
+        "exemptFromSection2c": false,
+        "monthsElapsed": 2,
+        "extraDays": 45
+      },
+      "supports": false
+    }
+  ]
+}

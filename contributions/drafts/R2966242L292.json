@@ -1,0 +1,70 @@
+{
+  "source": "R2966242L292:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "ותק מצטבר אצל המעסיק או במקום העבודה, לפי הגבוה",
+  "effect": "The payslip shows the employment start date and the accumulated seniority required by item 2 of the Schedule.",
+  "limits": "Models item 2 of the Schedule. Seniority is counted in whole months as a given input for each measure: with the employer and at the workplace. The payslip must show the higher of the two. Equality of the two measures is satisfied by either. How seniority is computed (breaks, part-time) is not stated and not modeled. Other items and remedies are not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "facts": {
+    "startDateShown": "Bool",
+    "employerSeniority": "Nat",
+    "workplaceSeniority": "Nat",
+    "shownSeniority": "Nat"
+  },
+  "when": "startDateShown and ((employerSeniority >= workplaceSeniority and shownSeniority == employerSeniority) or (employerSeniority < workplaceSeniority and shownSeniority == workplaceSeniority))",
+  "requires": "startDateShown and shownSeniority >= employerSeniority and shownSeniority >= workplaceSeniority",
+  "examples": [
+    {
+      "input": {
+        "startDateShown": true,
+        "employerSeniority": 30,
+        "workplaceSeniority": 50,
+        "shownSeniority": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startDateShown": true,
+        "employerSeniority": 30,
+        "workplaceSeniority": 50,
+        "shownSeniority": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startDateShown": true,
+        "employerSeniority": 60,
+        "workplaceSeniority": 50,
+        "shownSeniority": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startDateShown": true,
+        "employerSeniority": 40,
+        "workplaceSeniority": 40,
+        "shownSeniority": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startDateShown": false,
+        "employerSeniority": 30,
+        "workplaceSeniority": 50,
+        "shownSeniority": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startDateShown": true,
+        "employerSeniority": 30,
+        "workplaceSeniority": 50,
+        "shownSeniority": 51
+      },
+      "supports": false
+    }
+  ]
+}

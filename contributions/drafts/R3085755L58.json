@@ -1,0 +1,103 @@
+{
+  "source": "R3085755L58:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
+  "quote": "לתקן את הפגם או את אי-ההתאמה ולדרוש מהמשכיר החזרת הוצאותיו הסבירות",
+  "effect": "The landlord failed to repair after the tenant's demand and the tenant gave advance notice, or the repair was urgent, so the tenant may repair and recover reasonable expenses under §9(a)(1).",
+  "limits": "landlordDuty means the defect or nonconformity is one the landlord must repair under §7. tenantDemanded means the tenant demanded the repair. daysSinceReceipt counts days from when the landlord received the demand, not from when it was sent. daysSinceReceipt and reasonableDays turn the reasonable time into numbers; what is reasonable is an input. noticeGiven means the tenant told the landlord, a reasonable time ahead, that the tenant would repair (§9(b)). urgent means the repair is so urgent that the tenant cannot be asked to wait (§9(c)), which removes both the demand and the notice. landlordRepaired means the landlord has fixed it. Does not model rent reduction under §9(a)(2), §9(d) tenant-side repairs, or the amount of reasonable expenses.",
+  "facts": {
+    "landlordDuty": "Bool",
+    "tenantDemanded": "Bool",
+    "daysSinceReceipt": "Nat",
+    "reasonableDays": "Nat",
+    "noticeGiven": "Bool",
+    "urgent": "Bool",
+    "landlordRepaired": "Bool"
+  },
+  "when": "landlordDuty and not landlordRepaired and ((tenantDemanded and daysSinceReceipt > reasonableDays and noticeGiven) or urgent)",
+  "requires": "not landlordRepaired and (noticeGiven or urgent)",
+  "examples": [
+    {
+      "input": {
+        "landlordDuty": true,
+        "tenantDemanded": true,
+        "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": false,
+        "daysSinceReceipt": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "tenantDemanded": true,
+        "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": false,
+        "daysSinceReceipt": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "tenantDemanded": true,
+        "reasonableDays": 14,
+        "noticeGiven": false,
+        "urgent": false,
+        "landlordRepaired": false,
+        "daysSinceReceipt": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "tenantDemanded": false,
+        "reasonableDays": 14,
+        "noticeGiven": false,
+        "urgent": true,
+        "landlordRepaired": false,
+        "daysSinceReceipt": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landlordDuty": false,
+        "tenantDemanded": true,
+        "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": false,
+        "daysSinceReceipt": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "tenantDemanded": true,
+        "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": true,
+        "daysSinceReceipt": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordDuty": true,
+        "tenantDemanded": true,
+        "daysSinceReceipt": 1,
+        "reasonableDays": 14,
+        "noticeGiven": true,
+        "urgent": false,
+        "landlordRepaired": false
+      },
+      "supports": false
+    }
+  ]
+}

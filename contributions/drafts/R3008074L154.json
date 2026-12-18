@@ -1,0 +1,79 @@
+{
+  "source": "R3008074L154:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "בצו הפקדה שיפורסם ברשומות, יוגדרו סוגי המעסיקים שעליהם הוא חל לפי ענפי כלכלה, גודל מפעלים או אזורים ותחילת תקפו ובלבד שתחילתו לא תקדם לתאריך פרסומו.",
+  "effect": "The commencement of a deposit order published in Reshumot is not earlier than the date of its publication.",
+  "limits": "Models only the proviso that commencement does not precede publication. The same day is allowed, because the text says לא תקדם and not that commencement must be later. Day numbers are supplied indices, not parsed Hebrew dates. Deposit-order status follows §21 and is an input. Publication in Reshumot is an input. The duty to define employer types by economic branch, plant size, or area is not modeled, and whether one of those criteria is enough is unresolved. Consultation with the Minister of Finance, Labour Committee approval, the deposit rate, and an unpublished order are outside this draft. A false result leaves other grounds open.",
+  "facts": {
+    "depositOrder": "Bool",
+    "publishedInReshumot": "Bool",
+    "commencementDay": "Nat",
+    "publicationDay": "Nat"
+  },
+  "when": "depositOrder and publishedInReshumot and commencementDay >= publicationDay",
+  "requires": "commencementDay >= publicationDay",
+  "examples": [
+    {
+      "input": {
+        "depositOrder": true,
+        "publishedInReshumot": true,
+        "commencementDay": 10,
+        "publicationDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrder": true,
+        "publishedInReshumot": true,
+        "commencementDay": 11,
+        "publicationDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrder": true,
+        "publishedInReshumot": true,
+        "commencementDay": 9,
+        "publicationDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrder": false,
+        "publishedInReshumot": true,
+        "commencementDay": 10,
+        "publicationDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrder": true,
+        "publishedInReshumot": false,
+        "commencementDay": 11,
+        "publicationDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrder": true,
+        "publishedInReshumot": true,
+        "commencementDay": 0,
+        "publicationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrder": true,
+        "publishedInReshumot": true,
+        "commencementDay": 0,
+        "publicationDay": 1
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "source": "R3008074L80:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "הסתיימה ההתקשרות בין קבלן ובין מעסיק בפועל או מזמין שירות, לפי העניין, ועבר עובדו של הקבלן להיות מועסק על ידי קבלן אחר שהתקשר עם אותו מעסיק בפועל או אותו מזמין שירות, יהיה העובד שצבר תקופת העסקה המזכה בפיצויי פיטורים זכאי לפיצויי פיטורים מהקבלן שההתקשרות עמו הסתיימה כאילו פוטר, אף אם אותו קבלן הציע לו עבודה חלופית",
+  "effect": "When a contractor's engagement with the actual employer or service orderer has ended and the contractor's employee has moved to a different contractor of that same actual employer or service orderer, an employee who had accrued a qualifying employment period is entitled to severance pay from the outgoing contractor as if dismissed, even if the outgoing contractor offered alternative work.",
+  "limits": "Sufficient condition for the entitlement against the outgoing contractor under s.9a(b) only; a true result means only that s.9a(b) supports the entitlement. Not modelled: the amount (s.12); pension-fund payments in place of severance (s.14); a statutory benefit that replaces severance (s.15); no or partial severance for a dismissal in circumstances that a collective agreement (s.16) or a labour court ruling (s.17) treats as justifying it, and whether ss.16-17 can reduce an 'as if dismissed' entitlement under s.9a(b) is left open; an approved agreement that wages include severance (s.28); the formal requirements for a settlement or release (s.29); and liability of anyone other than the outgoing contractor. Statutory status is an external judgment taken as given. s.9a(a) defines 'קבלן' as a manpower contractor or a service contractor 'לפי העניין', and defines the other terms by reference to the Manpower Contractors Law 1996 (not in this source). contractorArrangement means the outgoing contractor and its counterparty stand in that statutory relationship, including the 'לפי העניין' pairing (manpower contractor with actual employer, service contractor with service orderer); the pairing itself is not modelled. movedToOtherContractor means the employee became employed by a different contractor in the same s.9a(a) sense. Because 'קבלן אחר' is also a 'קבלן', a move to the client itself or to a vendor that is not a statutory contractor is read as false: this passage does not cover it, and whether another rule gives an entitlement is not decided. The second clause ('קבלן אחר שהתקשר עם אותו מעסיק בפועל או אותו מזמין שירות') has no 'לפי העניין', so the text does not say whether the incoming contractor must be of the same type as the outgoing one; that is left to the caller. sameClient means the incoming contractor contracted with the same actual employer or service orderer as the one whose engagement with the outgoing contractor ended. Accrual: accruedQualifyingPeriod is an external judgment taken as given. s.9a(b) says only 'תקופת העסקה המזכה בפיצויי פיטורים' and does not name s.1; the link to s.1 comes through s.9a(c)(1). Under s.1(a) the period is one consecutive year, or for a seasonal worker two seasons in two consecutive years (a season is three consecutive months in a year in which the employee worked at least 60 days), 'with one employer or at one workplace'; s.2 sets continuity rules that bear on accrual. s.9a(b) does not say whether years at the same workplace under earlier contractors count. The s.1(a) 'one workplace' wording and s.2 are possible hooks, but this draft applies neither and leaves the question open. The text also does not say at which date accrual is measured; s.9a(c)(1) reads 'במועד מסוים ההתקשורת', which looks garbled and is read here as the date the engagement ended. A false accruedQualifyingPeriod only means this rule alone does not establish the entitlement: s.9a(c)(1) leaves s.1 open for that employee. s.9a(c)(2) preserves s.12a of the Manpower Contractors Law, whose content is not in this source and is not modelled. Timing and assignment: the text joins the two events with 'הסתיימה ... ועבר' and sets no sequence, deadline or causal link, so engagementEnded and movedToOtherContractor are independent facts. Whether the move must follow or result from the end of the engagement, or how soon, is not decided. The text speaks of 'עובדו של הקבלן' (any employee of the contractor) and does not require that the employee was assigned to the ended engagement; the model assumes assignment, which is narrower than the text, and has no fact that tests it. The text also does not say who ended the engagement or why, whether the move needs the employee's consent, or whether a written assumption of liability by the new contractor (as in s.1(b)) could release the outgoing contractor; none of these is modelled. Encoding: the subsection sets no number, deadline or boundary, so the examples test each element by removing it (near-misses) instead of testing a numeric threshold. The requires condition (engagementEnded and accruedQualifyingPeriod) only restates two of the five elements of when. The text yields no independent necessary condition, so the Lean proof of it is a regression guard against deleting those elements and is not an independent legal check. offeredAlternativeWork is deliberately irrelevant (the 'אף אם' clause). The clause (offeredAlternativeWork or not offeredAlternativeWork) in when only lets the fact be declared; Lean proves nothing about the clause, and the first four examples (offer true and false, with and without accrual) are what show that both values give the same result. The competing reading that an offer of alternative work defeats the entitlement is rejected on the text of 'אף אם'. Source and date: the definition on line 82 reads 'מזמין זירות', which looks like a typo for 'מזמין שירות'; the model relies on subsection (b), which says 'מזמין שירות'. The effective date and any transitional rule of the תשע\"ט amendment are not in the source text and are not modelled, so whether this text applies to a given case today is not established.",
+  "facts": {
+    "contractorArrangement": "Bool",
+    "engagementEnded": "Bool",
+    "movedToOtherContractor": "Bool",
+    "sameClient": "Bool",
+    "accruedQualifyingPeriod": "Bool",
+    "offeredAlternativeWork": "Bool"
+  },
+  "when": "contractorArrangement and engagementEnded and movedToOtherContractor and sameClient and accruedQualifyingPeriod and (offeredAlternativeWork or not offeredAlternativeWork)",
+  "requires": "engagementEnded and accruedQualifyingPeriod",
+  "examples": [
+    {
+      "input": {
+        "contractorArrangement": true,
+        "engagementEnded": true,
+        "movedToOtherContractor": true,
+        "sameClient": true,
+        "accruedQualifyingPeriod": true,
+        "offeredAlternativeWork": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractorArrangement": true,
+        "engagementEnded": true,
+        "movedToOtherContractor": true,
+        "sameClient": true,
+        "accruedQualifyingPeriod": true,
+        "offeredAlternativeWork": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractorArrangement": true,
+        "engagementEnded": true,
+        "movedToOtherContractor": true,
+        "sameClient": true,
+        "accruedQualifyingPeriod": false,
+        "offeredAlternativeWork": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorArrangement": true,
+        "engagementEnded": true,
+        "movedToOtherContractor": true,
+        "sameClient": true,
+        "accruedQualifyingPeriod": false,
+        "offeredAlternativeWork": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorArrangement": true,
+        "engagementEnded": false,
+        "movedToOtherContractor": true,
+        "sameClient": true,
+        "accruedQualifyingPeriod": true,
+        "offeredAlternativeWork": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorArrangement": true,
+        "engagementEnded": true,
+        "movedToOtherContractor": false,
+        "sameClient": true,
+        "accruedQualifyingPeriod": true,
+        "offeredAlternativeWork": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorArrangement": true,
+        "engagementEnded": true,
+        "movedToOtherContractor": true,
+        "sameClient": false,
+        "accruedQualifyingPeriod": true,
+        "offeredAlternativeWork": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorArrangement": false,
+        "engagementEnded": true,
+        "movedToOtherContractor": true,
+        "sameClient": true,
+        "accruedQualifyingPeriod": true,
+        "offeredAlternativeWork": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorArrangement": false,
+        "engagementEnded": false,
+        "movedToOtherContractor": false,
+        "sameClient": false,
+        "accruedQualifyingPeriod": false,
+        "offeredAlternativeWork": false
+      },
+      "supports": false
+    }
+  ]
+}

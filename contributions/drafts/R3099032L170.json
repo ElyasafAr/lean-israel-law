@@ -1,0 +1,163 @@
+{
+  "source": "R3099032L170:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "שביתה או השבתה של עובדים בשירות ציבורי בזמן שחל עליהם הסכם קיבוצי, למעט שביתה שאינה קשורה בשכר עבודה או בתנאים סוציאליים ושהמוסד המנהל המרכזי הארצי של ארגון העובדים המוסמך הכריז או אישר אותה",
+  "effect": "Under paragraph (1) of the definition, a strike or lockout of public-service employees while a collective agreement applies to them is an unprotected strike or lockout. The draft takes the agreement to be one that is in writing and sets wage rates (definition of a collective agreement, source line 172, outside the quote). The exception covers only a strike that is unrelated to wages and to social conditions and that the national central managing institution of the authorized employees' organization declared or approved.",
+  "limits": "Models only paragraph (1) of the definition of an unprotected strike or lockout in section 37א (Chapter Four, public service). Not modeled, so a false result leaves other grounds open: paragraph (2), a strike with no applicable or an expired agreement that was not declared or approved by the competent bodies under the authorized employees' organization's bylaws (a written certificate of the national central managing institution is conclusive evidence of that); paragraph (3), a strike or lockout of which no notice was given under this law; and the consequences in sections 37ב and 37ג. Sections 37ד and 37ה are other Chapter Four provisions on collective agreements, not consequences of unprotected action, and are also not modeled. Conditions that come from definitions in section 37א, not from the quote: \"collective agreement\" (line 172) includes another collective arrangement \"provided they were made in writing and set wage rates\". The draft applies the writing and wage-rates proviso to every agreement or arrangement, although the text could be read as attaching it only to the other arrangement. This is a deliberately narrow choice: a false result on agreementInWriting or wageRatesSet means not established, not that the action is protected. \"Public service\" is one supplied fact over 13 listed services: items (3), (5) and (7) exclude private for-profit institutions on ministerial lists, items (4), (6) and (13) rely on definitions or recognitions in other laws, and item (12) relies on the Communications Law and a ministerial determination. Other external judgments supplied as facts: whether an agreement or arrangement applies to these employees at the time of the action; whether the action relates to wages or social conditions in any way (the text does not address a mixed-purpose strike; set unrelatedToWagesAndSocialConditions true only if it is related to neither); and whether the body that declared or approved the strike is the national central managing institution of the authorized employees' organization. \"Authorized employees' organization\" is defined in section 37א (lines 191-195): while an agreement applies it is the organization that is party to the agreement, and where that organization is part of a more inclusive employees' organization it is the inclusive organization, with an exception for a joining organization under a pre-law agreement. This definition is not modeled, so the user must judge it when setting authorizedOrgNationalBodyDeclaredOrApproved. The law does not define \"national central managing institution\". isStrike includes a deemed strike under the closing clause: (א) an organized full or partial stoppage of work by a group of employees, including a go-slow and any other organized disruption of the normal course of work; or (ב) an organized refusal by a group of employees to work overtime, only if the duty to work overtime is set in a collective agreement, such work is permitted under the Hours of Work and Rest Law, and the refusal is taken as a step in a labor dispute (these three conditions apply only to (ב)). The exception names only a strike, so a lockout is never excused. Model one action at a time: when isStrike and isLockout are both true the model is outside its intended use and a false result means not established, not protected. The heading of section 37א lists amendments תשל\"ב, תשמ\"ב, תשמ\"ח, תש\"ן and תשפ\"ב. The law's provenance line also records a law of תשפ\"ו (חוק התקשורת (שידורים)) and a Supreme Court interim order (בג\"ץ 47996-10-25) that are not in the 37א heading; nobody has checked whether either affects item (13) or this definition. Check the version in force on the date of the action.",
+  "facts": {
+    "publicService": "Bool",
+    "agreementAppliesToEmployees": "Bool",
+    "agreementInWriting": "Bool",
+    "wageRatesSet": "Bool",
+    "isStrike": "Bool",
+    "isLockout": "Bool",
+    "unrelatedToWagesAndSocialConditions": "Bool",
+    "authorizedOrgNationalBodyDeclaredOrApproved": "Bool"
+  },
+  "when": "publicService and agreementAppliesToEmployees and agreementInWriting and wageRatesSet and (isStrike or isLockout) and not (isStrike and unrelatedToWagesAndSocialConditions and authorizedOrgNationalBodyDeclaredOrApproved)",
+  "requires": "isLockout or not (unrelatedToWagesAndSocialConditions and authorizedOrgNationalBodyDeclaredOrApproved)",
+  "examples": [
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": true,
+        "wageRatesSet": true,
+        "isStrike": true,
+        "isLockout": false,
+        "unrelatedToWagesAndSocialConditions": false,
+        "authorizedOrgNationalBodyDeclaredOrApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": true,
+        "wageRatesSet": true,
+        "isStrike": false,
+        "isLockout": true,
+        "unrelatedToWagesAndSocialConditions": false,
+        "authorizedOrgNationalBodyDeclaredOrApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": true,
+        "wageRatesSet": true,
+        "isStrike": true,
+        "isLockout": false,
+        "unrelatedToWagesAndSocialConditions": true,
+        "authorizedOrgNationalBodyDeclaredOrApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": true,
+        "wageRatesSet": true,
+        "isStrike": true,
+        "isLockout": false,
+        "unrelatedToWagesAndSocialConditions": true,
+        "authorizedOrgNationalBodyDeclaredOrApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": true,
+        "wageRatesSet": true,
+        "isStrike": true,
+        "isLockout": false,
+        "unrelatedToWagesAndSocialConditions": false,
+        "authorizedOrgNationalBodyDeclaredOrApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": true,
+        "wageRatesSet": true,
+        "isStrike": false,
+        "isLockout": true,
+        "unrelatedToWagesAndSocialConditions": true,
+        "authorizedOrgNationalBodyDeclaredOrApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": false,
+        "agreementInWriting": true,
+        "wageRatesSet": true,
+        "isStrike": true,
+        "isLockout": false,
+        "unrelatedToWagesAndSocialConditions": false,
+        "authorizedOrgNationalBodyDeclaredOrApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": false,
+        "wageRatesSet": true,
+        "isStrike": true,
+        "isLockout": false,
+        "unrelatedToWagesAndSocialConditions": false,
+        "authorizedOrgNationalBodyDeclaredOrApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": true,
+        "wageRatesSet": false,
+        "isStrike": true,
+        "isLockout": false,
+        "unrelatedToWagesAndSocialConditions": false,
+        "authorizedOrgNationalBodyDeclaredOrApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicService": false,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": true,
+        "wageRatesSet": true,
+        "isStrike": true,
+        "isLockout": false,
+        "unrelatedToWagesAndSocialConditions": false,
+        "authorizedOrgNationalBodyDeclaredOrApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicService": true,
+        "agreementAppliesToEmployees": true,
+        "agreementInWriting": true,
+        "wageRatesSet": true,
+        "isStrike": false,
+        "isLockout": false,
+        "unrelatedToWagesAndSocialConditions": false,
+        "authorizedOrgNationalBodyDeclaredOrApproved": false
+      },
+      "supports": false
+    }
+  ]
+}

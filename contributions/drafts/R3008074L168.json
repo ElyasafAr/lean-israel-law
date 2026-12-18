@@ -1,0 +1,142 @@
+{
+  "source": "R3008074L168:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "סכומים שיש להפקידם בהתאם לצו הפקדה, יופקדו תוך 42 יום לאחר תשלום השכר בעד אותה תקופת עבודה; שר העבודה או מי שיוסמך לכך על ידיו, רשאי להאריך את המועד האמור לתקופה שלא תעלה על שלושה חדשים",
+  "effect": "A deposit required by a deposit order meets the §25 deadline if it is made within 42 days after the wages for that work period were paid, or within a deadline extended by the Minister or an authorised delegate, provided that extended deadline keeps the total window after wage payment within three months (modeled narrowly as at most 89 days).",
+  "limits": "Sufficient condition for timeliness only. A false result does not mean the deposit is late; it means this rule alone does not establish timeliness. Assumes a deposit order under §21 was issued and published, that under §22 its commencement is not before publication and that it covers this employer type and this work period; whether such an order exists and applies is an external fact (depositOrderCovers). Also assumes the whole amount the order requires (at the rate it sets under §21) was deposited into the provident fund the order designates on the day counted by daysAfterWagePayment; partial, misdirected or split deposits are not modeled. daysAfterWagePayment is the number of days from the payment of the wages for that work period until the day the deposit is made. Day 42 is treated as within 42 days (תוך). extendedLimitDays is the last day after wage payment that a granted extension allows, counted from wage payment (a total window, not the number of days added); it is ignored unless extensionGranted is true, and a grant below day 42 never shortens the base 42-day window. Calendar counting rules, wages paid in instalments or late, and deposits made before the wages were paid are not modeled. The extension is assumed to be a valid grant by the Minister or an authorised delegate that covers this employer and period; authority, publication and retroactivity are not modeled. Unresolved reading of להאריך את המועד האמור לתקופה שלא תעלה על שלושה חדשים: the text has no from-payment anchor and does not say whether the three months cap the whole window after wage payment or only the extension, so the extension may add up to three months on top of the 42 days. The narrower total-window cap is adopted here so that a true result holds under either reading; later deposits are left open. For that reason the false results for a deposit on day 100 under a 120-day limit and on day 80 under a 90-day limit reflect the conservative reading and the 89-day approximation: such deposits may well be timely, and are not found late. The 89-day bound in requires comes from this adopted cap; it is necessary only for this rule to support timeliness, not for a deposit to be timely. Three months is approximated by 89 days. This assumes Gregorian calendar months (the shortest three-month span is 89 days and the longest 92; if Hebrew-calendar months were meant, three months could be as short as 87 days and 89 would be too high) with the payment day excluded and the period ending on the corresponding date three months later. That calendar basis and counting convention are not verified against the Interpretation Law here and are left for human review; an extension of 90 to 92 days is not established by this rule even if it fits within three calendar months. Omitted: consequences of late deposit (the arrears increase that §23(4) lets regulations set, collection as tax under §24, earmarking under §26) and deposits under §20 collective agreements or §14 payments in place of severance, which are not §21 deposit orders.",
+  "facts": {
+    "depositOrderCovers": "Bool",
+    "daysAfterWagePayment": "Nat",
+    "extensionGranted": "Bool",
+    "extendedLimitDays": "Nat"
+  },
+  "when": "depositOrderCovers and (daysAfterWagePayment <= 42 or (extensionGranted and extendedLimitDays <= 89 and daysAfterWagePayment <= extendedLimitDays))",
+  "requires": "daysAfterWagePayment <= 89",
+  "examples": [
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 30,
+        "extensionGranted": false,
+        "extendedLimitDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 42,
+        "extensionGranted": false,
+        "extendedLimitDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 43,
+        "extensionGranted": false,
+        "extendedLimitDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 60,
+        "extensionGranted": true,
+        "extendedLimitDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 61,
+        "extensionGranted": true,
+        "extendedLimitDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 40,
+        "extensionGranted": true,
+        "extendedLimitDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 89,
+        "extensionGranted": true,
+        "extendedLimitDays": 89
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 100,
+        "extensionGranted": true,
+        "extendedLimitDays": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 80,
+        "extensionGranted": true,
+        "extendedLimitDays": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderCovers": false,
+        "daysAfterWagePayment": 30,
+        "extensionGranted": false,
+        "extendedLimitDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderCovers": false,
+        "daysAfterWagePayment": 50,
+        "extensionGranted": true,
+        "extendedLimitDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 50,
+        "extensionGranted": false,
+        "extendedLimitDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 30,
+        "extensionGranted": true,
+        "extendedLimitDays": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositOrderCovers": true,
+        "daysAfterWagePayment": 40,
+        "extensionGranted": true,
+        "extendedLimitDays": 30
+      },
+      "supports": true
+    }
+  ]
+}

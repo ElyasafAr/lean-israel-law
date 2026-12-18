@@ -1,0 +1,61 @@
+{
+  "source": "R2934136L288:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": ": (ב) חויב משלם בשל פעולת תשלום במסמך חסר והודיע לנותן שירותי התשלום למשלם, בתוך 30 ימים מיום שמסר לו הודעה על החיוב, כי הוא לא ביצע את פעולת התשלום או כי הסכום לחיוב הוגדל בלא הרשאה, ישיב לו נותן שירותי התשלום למשלם את סכום החיוב בערכו ביום החיוב, או את ההפרש בין הסכום שחויב בו בלא הרשאתו ובין הסכום שעליו הודיע המשלם כי התחייב בו, לפי העניין; הסכום כאמור יושב בתוך שמונה ימי עסקים מיום מסירת הודעת המשלם,",
+  "effect": "The payer's provider must refund the charge or the unauthorized difference within eight business days.",
+  "limits": "Covers §29(b). The definition of an incomplete-document transaction and the conditions applied from §§27(b) and 28(b) are inputs or not modeled.",
+  "facts": {
+    "chargedForIncompleteDocumentTransaction": "Bool",
+    "daysFromChargeNoticeToPayerNotice": "Nat",
+    "payerSaysDidNotPerform": "Bool",
+    "payerSaysAmountRaisedWithoutAuthority": "Bool"
+  },
+  "when": "chargedForIncompleteDocumentTransaction and daysFromChargeNoticeToPayerNotice <= 30 and (payerSaysDidNotPerform or payerSaysAmountRaisedWithoutAuthority)",
+  "requires": "chargedForIncompleteDocumentTransaction and daysFromChargeNoticeToPayerNotice <= 30",
+  "examples": [
+    {
+      "input": {
+        "chargedForIncompleteDocumentTransaction": true,
+        "daysFromChargeNoticeToPayerNotice": 30,
+        "payerSaysDidNotPerform": true,
+        "payerSaysAmountRaisedWithoutAuthority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargedForIncompleteDocumentTransaction": true,
+        "daysFromChargeNoticeToPayerNotice": 31,
+        "payerSaysDidNotPerform": true,
+        "payerSaysAmountRaisedWithoutAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedForIncompleteDocumentTransaction": true,
+        "daysFromChargeNoticeToPayerNotice": 30,
+        "payerSaysDidNotPerform": false,
+        "payerSaysAmountRaisedWithoutAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedForIncompleteDocumentTransaction": true,
+        "daysFromChargeNoticeToPayerNotice": 30,
+        "payerSaysDidNotPerform": false,
+        "payerSaysAmountRaisedWithoutAuthority": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargedForIncompleteDocumentTransaction": false,
+        "daysFromChargeNoticeToPayerNotice": 30,
+        "payerSaysDidNotPerform": true,
+        "payerSaysAmountRaisedWithoutAuthority": false
+      },
+      "supports": false
+    }
+  ]
+}

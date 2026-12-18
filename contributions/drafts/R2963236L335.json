@@ -1,0 +1,183 @@
+{
+  "source": "R2963236L335:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "בניגוד להוראות [[סעיפים 20]], [[21]], [[22]], [[22א]] [[ו-24]], או בניגוד להוראות היתר שניתן לפי [[סעיף 25]], שענינן שעות עבודה ומנוחה",
+  "effect": "Employing a minor for longer in one day than the daily hours cap of section 20 allows is employment contrary to section 20, which section 33א(2) treats as an offence of the employer (six months' imprisonment or a fine).",
+  "limits": "Models only the daily cap of section 20 as the conduct that section 33א(2) covers: 8 hours (480 minutes) under section 20(א); 7 hours (420 minutes) on the day before the weekly rest or before a holiday the minor does not work (section 20(ב)); and up to 9 hours (540 minutes) only for a person aged 16 or 17 (a צעיר, section 1(א)) under section 20(א1), which also needs a workplace where more than 8 hours a day are permitted and a working week of at most 40 hours (2400 minutes). Reads section 20(א1) as lifting only the section 20(א) cap, because it begins 'על אף הוראות סעיף קטן (א)'; the 7-hour cap of section 20(ב) is kept. A human reviewer should confirm this reading. Inputs are supplied as facts and are not judged here. employedByAccused: the accused employs the person within section 1(ב), including attribution to the accused. longDayWorkplace: more than 8 hours a day may be worked at the workplace under section 5(א) of the Hours of Work and Rest Law (חוק שעות עבודה ומנוחה, תשי\"א-1951, staged as source 3104344), which on its face covers a collective agreement approved by the Minister of Labour that fixes a working day longer than 8 hours; this draft does not check whether such an approval exists. dayBeforeRestOrUnworkedHoliday: the day precedes the minor's weekly rest (section 21(ב): at least 36 consecutive hours, including Saturday or, for a non-Jewish minor, the first or sixth day of the week) or precedes a holiday the minor does not work by law, agreement or custom (section 20(ב)); which day counts as 'the day before' where the minor has more than 36 hours off, for example in a five-day week, is left to the facts supplied. workMinutes: working time of that day in whole minutes under section 20(ג), meaning time at the work's disposal, including short agreed breaks and section 22א toilet breaks, and excluding section 22 breaks, except that a section 22 break of half an hour or more counts as working time under section 22(ג) when the minor's presence is essential to the work process or equipment and the employer requires the minor to stay. weekMinutes: total working time (section 20(ג)) of the whole working week that includes that day, so it is at least workMinutes; the text does not define the week and its boundaries are not judged. Not modeled: the weekly 40-hour cap of section 20(א) as a separate route to the offence (a false result does not clear it); sections 21, 22, 22א and 24 and permits under section 25 as routes to the offence; items (1) and (3) of section 33א; whether the employment is lawful at all (sections 2 and 33); proof of age and presence (section 39); adding up hours across several employers and its knowledge exception (section 34), so the minutes must already be those counted against the accused; strict liability and other defences (section 33ו); corporate and officer liability (sections 33ה and 38); the amount of any fine; and amendments after the pinned revision. The Hours of Work and Rest Law itself does not apply to minors (section 44) and is used here only to identify the workplace in section 20(א1). A false result only means this rule alone does not establish the offence.",
+  "facts": {
+    "employedByAccused": "Bool",
+    "ageYears": "Nat",
+    "workMinutes": "Nat",
+    "dayBeforeRestOrUnworkedHoliday": "Bool",
+    "longDayWorkplace": "Bool",
+    "weekMinutes": "Nat"
+  },
+  "when": "employedByAccused and ageYears < 18 and ((dayBeforeRestOrUnworkedHoliday and workMinutes > 420) or (not dayBeforeRestOrUnworkedHoliday and workMinutes > 480 and (not (ageYears >= 16 and longDayWorkplace and weekMinutes <= 2400) or workMinutes > 540)))",
+  "requires": "workMinutes > 420 and (dayBeforeRestOrUnworkedHoliday or workMinutes > 480)",
+  "examples": [
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 17,
+        "workMinutes": 481,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": false,
+        "weekMinutes": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 17,
+        "workMinutes": 480,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": false,
+        "weekMinutes": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 17,
+        "workMinutes": 421,
+        "dayBeforeRestOrUnworkedHoliday": true,
+        "longDayWorkplace": false,
+        "weekMinutes": 1500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 17,
+        "workMinutes": 420,
+        "dayBeforeRestOrUnworkedHoliday": true,
+        "longDayWorkplace": false,
+        "weekMinutes": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 16,
+        "workMinutes": 540,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": true,
+        "weekMinutes": 2400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 16,
+        "workMinutes": 541,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": true,
+        "weekMinutes": 2400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 16,
+        "workMinutes": 500,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": true,
+        "weekMinutes": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 17,
+        "workMinutes": 500,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": true,
+        "weekMinutes": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 17,
+        "workMinutes": 541,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": true,
+        "weekMinutes": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 17,
+        "workMinutes": 500,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": true,
+        "weekMinutes": 2401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 15,
+        "workMinutes": 500,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": true,
+        "weekMinutes": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 17,
+        "workMinutes": 500,
+        "dayBeforeRestOrUnworkedHoliday": true,
+        "longDayWorkplace": true,
+        "weekMinutes": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 16,
+        "workMinutes": 540,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": false,
+        "weekMinutes": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByAccused": false,
+        "ageYears": 17,
+        "workMinutes": 600,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": false,
+        "weekMinutes": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByAccused": true,
+        "ageYears": 18,
+        "workMinutes": 600,
+        "dayBeforeRestOrUnworkedHoliday": false,
+        "longDayWorkplace": false,
+        "weekMinutes": 2000
+      },
+      "supports": false
+    }
+  ]
+}

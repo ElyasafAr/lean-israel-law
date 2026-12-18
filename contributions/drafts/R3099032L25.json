@@ -1,0 +1,151 @@
+{
+  "source": "R3099032L25:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "בסכסוך עבודה שבין מעסיק לעובדיו או לחלק מהם, הצדדים לסכסוך הם המעסיק וארגון העובדים המייצג את רוב העובדים שהסכסוך נוגע להם",
+  "effect": "In a labor dispute between an employer and its employees (or some of them), a workers' organization that represents a majority (more than half) of the workers the dispute concerns is the workers' side party to the dispute, alongside the employer.",
+  "limits": "Majority is read as strictly more than half of the workers the dispute concerns, not of the whole workforce; exactly half is not enough. This law uses המספר הגדול ביותר (largest number, a plurality) in §19, §37א, §39(ב) and §44א(2) but רוב here, which supports rejecting a plurality; the plurality test for an ארגון יציג in the Collective Agreements Law §§3-4 (with a one-third floor in §3) is a different concept and is not imported. Only one organization is modeled, so the examples cannot tell a majority from a plurality. External judgments supplied by the caller and not defined in the law: which workers the dispute concerns (concernedWorkers; §3 also covers a dispute with only some of the employees, so this denominator is contestable), the moment at which workers are counted, and whether an organization represents a worker (membership, collective agreement, mandate). representedAmongConcerned counts only those concerned workers whom the organization represents, not its wider membership; a value above concernedWorkers is an invalid input that the guard treats as not supported, which is an input check and not a rule of the text. laborDispute is true only when §2 is met (a listed subject and not an individual's dispute); a dispute concerning a single worker is probably an individual's dispute, which the caller must decide because no count threshold is encoded. The requires condition (at least one concerned worker and at least one represented) is a non-degeneracy consequence of the when condition, not a separate legal precondition. Assumes each worker is represented by at most one organization. Omits the fallback when no organization qualifies (representation chosen by a majority of the workers), disputes between an employer or employers' organization and a workers' organization (§2) and employer representation (§4). §44א treats the State as any other employer and refers back to §3, so it does not change this test; it only sets who decides on mediation and how the mediator is chosen. Based on pinned revision 3099032: the 2014 amendment marked on §3 appears to be a terminology replacement (מעביד to מעסיק); the scope of the court interim order cited in the source header was not checked. A false result leaves other grounds open.",
+  "facts": {
+    "laborDispute": "Bool",
+    "employerVsEmployees": "Bool",
+    "concernedWorkers": "Nat",
+    "representedAmongConcerned": "Nat"
+  },
+  "when": "laborDispute and employerVsEmployees and representedAmongConcerned <= concernedWorkers and representedAmongConcerned * 2 > concernedWorkers",
+  "requires": "concernedWorkers > 0 and representedAmongConcerned > 0",
+  "examples": [
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 10,
+        "representedAmongConcerned": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 10,
+        "representedAmongConcerned": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 9,
+        "representedAmongConcerned": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 9,
+        "representedAmongConcerned": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 20,
+        "representedAmongConcerned": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 20,
+        "representedAmongConcerned": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 7,
+        "representedAmongConcerned": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": false,
+        "concernedWorkers": 10,
+        "representedAmongConcerned": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborDispute": false,
+        "employerVsEmployees": true,
+        "concernedWorkers": 1,
+        "representedAmongConcerned": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 10,
+        "representedAmongConcerned": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 0,
+        "representedAmongConcerned": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 5,
+        "representedAmongConcerned": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 2,
+        "representedAmongConcerned": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 2,
+        "representedAmongConcerned": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "laborDispute": true,
+        "employerVsEmployees": true,
+        "concernedWorkers": 10,
+        "representedAmongConcerned": 0
+      },
+      "supports": false
+    }
+  ]
+}

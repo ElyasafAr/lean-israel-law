@@ -1,0 +1,97 @@
+{
+  "source": "R3085755L193:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
+  "quote": "ביקש המשכיר מהשוכר ערובה, אחת או יותר, הכרוכה בהוצאה כספית לשוכר, ובכלל זה ערבות בנקאית, ערבות מנותן ערבות אחר או מזומן, לא יעלה גובהן המצטבר של הערובות על הנמוך מבין סכומים אלה:\n:: (1) סכום דמי השכירות שהשוכר התחייב לשלם לפי חוזה השכירות למגורים, בעד שליש מתקופת השכירות;\n:: (2) סכום השווה לפי שלושה מדמי השכירות לחודש שהשוכר התחייב לשלם לפי חוזה השכירות למגורים.",
+  "effect": "סך הערובות שדרש המשכיר ושכרוכות בהוצאה כספית לשוכר חורג מתקרת סעיף 25י(ב) אם הוא עולה על הנמוך מבין דמי השכירות בעד שליש מתקופת השכירות לבין פי שלושה מדמי השכירות לחודש.",
+  "limits": "המודל מניח שמדובר בחוזה שכירות למגורים שעליו חלה הוראת סעיף 25י, בכפוף להחרגות התחולה שבסעיף 25טו ולהסדר מיטיב לפי סעיף 25יד. הוא סופר יחד ערבויות הכרוכות בהוצאה כספית לשוכר, ואינו מחיל תקרה זו על ערובות שאינן כאלה. סכום הערובות ושני סכומי תקרת השכירות חייבים להימדד באותן יחידות כספיות. הסעיף הקטן עוסק בתקרה בלבד ולא במימוש או בהשבה לפי סעיפים קטנים אחרים.",
+  "facts": {
+    "section25iAppliesIncluding25to": "Bool",
+    "financialCostSecurityRequested": "Bool",
+    "aggregateSecurityAmount": "Nat",
+    "rentForThirdOfTerm": "Nat",
+    "threeMonthsRent": "Nat"
+  },
+  "when": "section25iAppliesIncluding25to and financialCostSecurityRequested and (aggregateSecurityAmount > rentForThirdOfTerm or aggregateSecurityAmount > threeMonthsRent)",
+  "requires": "section25iAppliesIncluding25to and financialCostSecurityRequested",
+  "examples": [
+    {
+      "input": {
+        "section25iAppliesIncluding25to": true,
+        "financialCostSecurityRequested": true,
+        "aggregateSecurityAmount": 2500,
+        "rentForThirdOfTerm": 3000,
+        "threeMonthsRent": 9000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section25iAppliesIncluding25to": true,
+        "financialCostSecurityRequested": true,
+        "aggregateSecurityAmount": 3001,
+        "rentForThirdOfTerm": 3000,
+        "threeMonthsRent": 9000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section25iAppliesIncluding25to": true,
+        "financialCostSecurityRequested": true,
+        "aggregateSecurityAmount": 9001,
+        "rentForThirdOfTerm": 12000,
+        "threeMonthsRent": 9000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section25iAppliesIncluding25to": true,
+        "financialCostSecurityRequested": true,
+        "aggregateSecurityAmount": 3000,
+        "rentForThirdOfTerm": 3000,
+        "threeMonthsRent": 9000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section25iAppliesIncluding25to": true,
+        "financialCostSecurityRequested": true,
+        "aggregateSecurityAmount": 9000,
+        "rentForThirdOfTerm": 12000,
+        "threeMonthsRent": 9000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section25iAppliesIncluding25to": true,
+        "financialCostSecurityRequested": true,
+        "aggregateSecurityAmount": 5000,
+        "rentForThirdOfTerm": 5000,
+        "threeMonthsRent": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section25iAppliesIncluding25to": false,
+        "financialCostSecurityRequested": true,
+        "aggregateSecurityAmount": 10000,
+        "rentForThirdOfTerm": 3000,
+        "threeMonthsRent": 9000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section25iAppliesIncluding25to": true,
+        "financialCostSecurityRequested": false,
+        "aggregateSecurityAmount": 10000,
+        "rentForThirdOfTerm": 3000,
+        "threeMonthsRent": 9000
+      },
+      "supports": false
+    }
+  ]
+}

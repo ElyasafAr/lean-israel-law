@@ -377,8 +377,9 @@
       "קראו את הסעיף בפרסום הרשמי והשוו אותו לגרסה המצורפת. נסחו את הכלל באופן עצמאי לפני קריאת קוד Lean 4. לאחר מכן בדקו כל הנחה בקוד מול המקור וחפשו דוגמה נגדית. תעדו את מגבלות ההוכחה ואת מה שנשאר לבדיקת אדם. אם מקור חסר, עצרו ובקשו אותו. אין לסמן את הסעיף כמאושר.",
       "Read the official section and compare the pinned copy. Draft your own reading before opening Lean 4. Then check every assumption against the text and try a counterexample. Explain exactly what the proof leaves open for a human. Request inaccessible sources before continuing. Leave approval to a person."
     ) : null;
-    el("law-guide").href = fileUrl([heading, wiki, ...context, guide,
-      ...(selected?.theorem ? ["Lean 4.23.0 · lake env lean -DwarningAsError=true "+law.model] : []),
+    const download = el("law-guide");
+    download.href = fileUrl([heading, wiki, ...context, guide,
+      ...(selected?.theorem ? [`Lean ${download.dataset.leanVersion} · lake env lean -DwarningAsError=true ${law.model}`] : []),
       instructions || tr(
       "עבדו רק מהמקורות שאצרף. אם חסר מקור רשמי או תאריך תחולה, בקשו אותם. הכינו טבלה לכל סעיף עם ציטוט וקישור, הבדלים מהנוסח במאגר ומה שטרם נבדק. נסחו כלל אחד בכל פעם ב־Lean 4. תעדו תנאים וחריגים והציגו פרשנויות חלופיות בנפרד. כתבו בדיקות גבול והוכיחו טענה מפורשת לפי המדריך. הריצו lake env lean על הקובץ אם אפשר ודווחו מה הורץ ומה נכשל. השאירו שאלות פתוחות לבדיקת אדם.",
       "Use only sources I supply. Ask for missing official text or effective dates. For each section list a quote and link, differences from the corpus and unchecked items. Draft one rule at a time in Lean 4. Map conditions and exceptions to clauses. Keep alternative readings separate. Add boundary tests and prove a stated property following the guide. Run lake env lean on the file if available and report what ran or failed. List open questions for human review."

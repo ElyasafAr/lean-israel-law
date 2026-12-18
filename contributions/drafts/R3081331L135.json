@@ -1,0 +1,127 @@
+{
+  "source": "R3081331L135:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "תגמולי ביטוח שאינם שנויים במחלוקת בתום לב ישולמו תוך 30 ימים מהיום שנמסרה למבטח תביעה לפי [[סעיף 23(א)]]",
+  "effect": "The insurance benefits not disputed in good faith were not paid within 30 days from the day the §23(a) claim was delivered to the insurer, so the insurer missed the §27 deadline for them.",
+  "limits": "claimDelivered means the insurer received both notice of the insured event and a written claim for benefits (§23(a)). undisputedInGoodFaith means the benefits concerned are not disputed in good faith; whether a dispute is in good faith is an input. daysFromClaimToPaymentOrNow counts days from the day the claim was delivered (not counted, Interpretation Law §10(a)) to the day those benefits were paid, or to the tested day if they are still unpaid; payment on day 30 is on time. lastDayShiftedByRestDay means the ordinary last day of the period falls on a rest day or holiday, so under Interpretation Law §10(c) (contributions/sources/2934042.txt) the period runs on to the next day that is not one, and the tested act or day falls no later than that next day; how §10(c) interacts with this period is left unresolved and the rule then gives no answer. The general deadline of 30 days from when the insurer had the information and documents needed (first clause of §27), separate claims for the undisputed part, and interest (§§28, 28A) are not modeled. A term in the insured's favor may shorten the period (§39(b)); it cannot lengthen it. excludedClass covers §72(a) (reinsurance; marine and aviation insurance) and any order under §72(b). specialProvisionElsewhere covers §73 (and §40 for Chapter A): a special provision in the Motor Vehicle Insurance Ordinance or another law displaces this rule; whether one exists is an input. madeOrRenewedFrom1982 reflects §75(b): earlier contracts not renewed since stay under the previous law.",
+  "facts": {
+    "claimDelivered": "Bool",
+    "undisputedInGoodFaith": "Bool",
+    "daysFromClaimToPaymentOrNow": "Nat",
+    "lastDayShiftedByRestDay": "Bool",
+    "excludedClass": "Bool",
+    "specialProvisionElsewhere": "Bool",
+    "madeOrRenewedFrom1982": "Bool"
+  },
+  "when": "claimDelivered and undisputedInGoodFaith and daysFromClaimToPaymentOrNow > 30 and not lastDayShiftedByRestDay and not excludedClass and not specialProvisionElsewhere and madeOrRenewedFrom1982",
+  "requires": "daysFromClaimToPaymentOrNow > 30",
+  "examples": [
+    {
+      "input": {
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 30,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": true,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 45,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimDelivered": true,
+        "undisputedInGoodFaith": false,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimDelivered": false,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": true,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": true,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimDelivered": true,
+        "undisputedInGoodFaith": true,
+        "daysFromClaimToPaymentOrNow": 31,
+        "lastDayShiftedByRestDay": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": false
+      },
+      "supports": false
+    }
+  ]
+}

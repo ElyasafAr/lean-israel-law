@@ -131,8 +131,8 @@ def reserve(key, packet, who):
 
 
 def candidates(queue, existing, taken):
-    # Skip amendment-only entries and repealed provisions. A reviewer still checks substantive effect.
-    notice = re.compile(r"^@[^\n]*?\.\s*(?:\(תיקון[^)]*\)\s*)?:?\s*\(\(")
+    # Only the first period ends the label. A later sentence can precede an editorial note.
+    notice = re.compile(r"^@[^.\n]*\.\s*(?:\(תיקון[^)]*\)\s*)?:?\s*\(\(")
     return [key for key, item in queue.items() if key not in existing and key not in taken
             and not notice.search(item["text"])]
 
