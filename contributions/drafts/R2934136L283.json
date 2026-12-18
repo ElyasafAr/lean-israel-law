@@ -2,16 +2,17 @@
   "source": "R2934136L283:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "ישיב לו נותן שירותי התשלום למשלם את ההפרש שבין הסכום שהמשלם חויב בו בפועל ובין הסכום שעליו הודיע המשלם כי התחייב בו במסגרת פעולת התשלום",
   "effect": "Provisional refund reading: the payer gave a payment order through the payee, was charged more than the amount the payer notified the provider it had committed to, and notified the provider that the charge was increased without authorization, so the payer's provider must refund the difference (valued at the charge date) as soon as possible and no later than eight business days after the notice. The refund is owed on the payer's notice alone, even if the increase is later shown to have been authorized; in that case §28(b) lets the provider re-charge the difference, so this conclusion does not decide whether the increase was in fact unauthorized.",
-  "limits": "Amounts in agorot. orderViaPayee means the payer gave the payment order through the payee (for example a card payment at a merchant). payerNotified means the payer told the provider the charge was increased without authorization and stated the amount committed to (payerStatedAgorot). chargedAgorot is the amount actually charged. The refund is the difference, valued at the charge date. This draft adopts the provisional refund reading stated in the effect: §28(a) is triggered by the payer's notice and stated amount, and whether the increase was truly unauthorized is settled later under §28(b), when the provider may re-charge after 15 days' written notice (or together with the charge if the payer acted fraudulently). So a disputed increase that was in fact authorized still supports the provisional refund; there is no separate unauthorized-increase fact. The competing reading, that refund is owed only if the increase was in fact unauthorized, is not adopted. excludedBy48 means §48 or an exemption order removes the Law. businessWaiver means a business client with yearly turnover above 30 million NIS that validly contracted out (§51(b) does not protect §28). Timing: the refund must be made as soon as possible ('בהקדם האפשרי') and in any case no later than eight business days from the payer's notice; both the promptness duty and the outer limit belong to the effect, but neither is checked here (no fact counts days). Interpretation Law §10(c) (a last day on a rest day or holiday) is not applied: the period is counted in business days and is not modeled. Does not model the provider's good-faith defense in §28(c).",
+  "limits": "Amounts in agorot. orderViaPayee means the payer gave the payment order through the payee (for example a card payment at a merchant). payerNotified means the payer told the provider the charge was increased without authorization and stated the amount committed to (payerStatedAgorot). chargedAgorot is the amount actually charged. payerStatedAgorot must be positive: a stated commitment of zero means no amount was authorized at all, which is not an increased charge under §28(a) and is not supported here. The refund is the difference, valued at the charge date. This draft adopts the provisional refund reading stated in the effect: §28(a) is triggered by the payer's notice and stated amount, and whether the increase was truly unauthorized is settled later under §28(b), when the provider may re-charge after 15 days' written notice (or together with the charge if the payer acted fraudulently). So a disputed increase that was in fact authorized still supports the provisional refund; there is no separate unauthorized-increase fact. The competing reading, that refund is owed only if the increase was in fact unauthorized, is not adopted. excludedBy48 means §48 or an exemption order removes the Law. contractedOutUnderSection51 means a valid contract term departs from §28 under §51(b) (a business client with yearly turnover above 30 million NIS or a higher amount set by order; §28 is not among the protected sections) or §51(c) (a Government ministry, its auxiliary unit or the Bank of Israel). Transition: orderGivenOnOrAfterCommencement reflects §78(b)(1), under which the law applies only to payment orders given on or after the commencement day (14 October 2020, §77(a)); an order given earlier is not covered. The 18-month deferral in §77(b) for closed-loop payment means is assumed past. Timing: the refund must be made as soon as possible ('בהקדם האפשרי') and in any case no later than eight business days from the payer's notice; both the promptness duty and the outer limit belong to the effect, but neither is checked here (no fact counts days). Interpretation Law §10(c) (a last day on a rest day or holiday) is not applied: the period is counted in business days and is not modeled. Does not model the provider's good-faith defense in §28(c).",
   "facts": {
     "orderViaPayee": "Bool",
     "payerNotified": "Bool",
     "chargedAgorot": "Nat",
     "payerStatedAgorot": "Nat",
     "excludedBy48": "Bool",
-    "businessWaiver": "Bool"
+    "orderGivenOnOrAfterCommencement": "Bool",
+    "contractedOutUnderSection51": "Bool"
   },
-  "when": "orderViaPayee and payerNotified and chargedAgorot > payerStatedAgorot and not excludedBy48 and not businessWaiver",
+  "when": "orderViaPayee and payerNotified and payerStatedAgorot > 0 and chargedAgorot > payerStatedAgorot and not excludedBy48 and orderGivenOnOrAfterCommencement and not contractedOutUnderSection51",
   "requires": "chargedAgorot > payerStatedAgorot",
   "examples": [
     {
@@ -21,7 +22,8 @@
         "chargedAgorot": 12000,
         "payerStatedAgorot": 10000,
         "excludedBy48": false,
-        "businessWaiver": false
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false
       },
       "supports": true
     },
@@ -32,7 +34,8 @@
         "chargedAgorot": 10001,
         "payerStatedAgorot": 10000,
         "excludedBy48": false,
-        "businessWaiver": false
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false
       },
       "supports": true
     },
@@ -43,7 +46,8 @@
         "chargedAgorot": 10000,
         "payerStatedAgorot": 10000,
         "excludedBy48": false,
-        "businessWaiver": false
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false
       },
       "supports": false
     },
@@ -54,7 +58,8 @@
         "chargedAgorot": 12000,
         "payerStatedAgorot": 10000,
         "excludedBy48": false,
-        "businessWaiver": false
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false
       },
       "supports": false
     },
@@ -65,7 +70,8 @@
         "chargedAgorot": 12000,
         "payerStatedAgorot": 10000,
         "excludedBy48": false,
-        "businessWaiver": false
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false
       },
       "supports": false
     },
@@ -76,7 +82,8 @@
         "chargedAgorot": 12000,
         "payerStatedAgorot": 10000,
         "excludedBy48": true,
-        "businessWaiver": false
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false
       },
       "supports": false
     },
@@ -87,7 +94,32 @@
         "chargedAgorot": 12000,
         "payerStatedAgorot": 10000,
         "excludedBy48": false,
-        "businessWaiver": true
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderViaPayee": true,
+        "payerNotified": true,
+        "chargedAgorot": 12000,
+        "payerStatedAgorot": 0,
+        "excludedBy48": false,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderViaPayee": true,
+        "payerNotified": true,
+        "chargedAgorot": 12000,
+        "payerStatedAgorot": 10000,
+        "excludedBy48": false,
+        "orderGivenOnOrAfterCommencement": false,
+        "contractedOutUnderSection51": false
       },
       "supports": false
     }
