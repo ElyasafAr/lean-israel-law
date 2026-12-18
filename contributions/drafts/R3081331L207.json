@@ -2,15 +2,18 @@
   "source": "R3081331L207:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "היה מקרה הביטוח מותו של אדם זולת המבוטח, טעון החוזה הסכמה בכתב של אותו אדם",
   "effect": "The insured event is the death of someone other than the insured and the required written consent is missing, so the contract lacks the consent §42 requires.",
-  "limits": "deathOfOther means the insured event is the death of a person other than the insured. groupLifeExempt means §42(b) applies: group life insurance whose membership may change during the term and whose beneficiaries are those people or their heirs. minorOrIncompetent means that person is a minor or legally incompetent, so the consent needed is the representative's under the Legal Capacity and Guardianship Law. Who counts as the representative is an input. Does not decide the legal effect of missing consent on the contract (void, voidable or unenforceable), the timing of consent, or revocation.",
+  "limits": "deathOfOther means the insured event is the death of a person other than the insured. groupLifeExempt means §42(b) applies: group life insurance whose membership may change during the term and whose beneficiaries are those people or their heirs. minorOrIncompetent means that person is a minor or legally incompetent, so the consent needed is the representative's under the Legal Capacity and Guardianship Law. Who counts as the representative is an input. excludedClass covers §72(a) (reinsurance; marine and aviation insurance) and any order under §72(b). specialProvisionElsewhere covers §73: a special provision in the Motor Vehicle Insurance Ordinance or another law displaces this rule; whether one exists is an input. madeOrRenewedFrom1982 reflects §75(b): earlier contracts not renewed since stay under the previous law. These guards follow R3081331L330 and R3081331L156. Does not decide the legal effect of missing consent on the contract (void, voidable or unenforceable), the timing of consent, or revocation.",
   "facts": {
     "deathOfOther": "Bool",
     "groupLifeExempt": "Bool",
     "minorOrIncompetent": "Bool",
     "personWrittenConsent": "Bool",
-    "representativeConsent": "Bool"
+    "representativeConsent": "Bool",
+    "excludedClass": "Bool",
+    "specialProvisionElsewhere": "Bool",
+    "madeOrRenewedFrom1982": "Bool"
   },
-  "when": "deathOfOther and not groupLifeExempt and ((not minorOrIncompetent and not personWrittenConsent) or (minorOrIncompetent and not representativeConsent))",
+  "when": "deathOfOther and not groupLifeExempt and ((not minorOrIncompetent and not personWrittenConsent) or (minorOrIncompetent and not representativeConsent)) and not excludedClass and not specialProvisionElsewhere and madeOrRenewedFrom1982",
   "requires": "deathOfOther and not groupLifeExempt",
   "examples": [
     {
@@ -19,7 +22,10 @@
         "groupLifeExempt": false,
         "minorOrIncompetent": false,
         "personWrittenConsent": false,
-        "representativeConsent": false
+        "representativeConsent": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
       },
       "supports": true
     },
@@ -29,7 +35,10 @@
         "groupLifeExempt": false,
         "minorOrIncompetent": false,
         "personWrittenConsent": true,
-        "representativeConsent": false
+        "representativeConsent": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
       },
       "supports": false
     },
@@ -39,7 +48,10 @@
         "groupLifeExempt": false,
         "minorOrIncompetent": true,
         "personWrittenConsent": true,
-        "representativeConsent": false
+        "representativeConsent": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
       },
       "supports": true
     },
@@ -49,7 +61,10 @@
         "groupLifeExempt": false,
         "minorOrIncompetent": true,
         "personWrittenConsent": false,
-        "representativeConsent": true
+        "representativeConsent": true,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
       },
       "supports": false
     },
@@ -59,7 +74,10 @@
         "groupLifeExempt": true,
         "minorOrIncompetent": false,
         "personWrittenConsent": false,
-        "representativeConsent": false
+        "representativeConsent": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
       },
       "supports": false
     },
@@ -69,7 +87,49 @@
         "groupLifeExempt": false,
         "minorOrIncompetent": false,
         "personWrittenConsent": false,
-        "representativeConsent": false
+        "representativeConsent": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathOfOther": true,
+        "groupLifeExempt": false,
+        "minorOrIncompetent": false,
+        "personWrittenConsent": false,
+        "representativeConsent": false,
+        "excludedClass": true,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathOfOther": true,
+        "groupLifeExempt": false,
+        "minorOrIncompetent": false,
+        "personWrittenConsent": false,
+        "representativeConsent": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": true,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathOfOther": true,
+        "groupLifeExempt": false,
+        "minorOrIncompetent": false,
+        "personWrittenConsent": false,
+        "representativeConsent": false,
+        "excludedClass": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": false
       },
       "supports": false
     }
