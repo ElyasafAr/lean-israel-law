@@ -1,21 +1,27 @@
 {
   "source": "R2934136L218:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "יהיה אחראי כלפי המשלם לביצוע של הוראת התשלום במדויק כל עוד לא קיבל נותן שירותי התשלום למוטב את הכספים המועברים במסגרת פעולת התשלום",
-  "effect": "The payer's payment service provider is responsible to the payer for executing the payment order accurately.",
-  "limits": "Covers §19(a) only. advancedInitiationProvider covers an advanced initiation service provider, whose duty under §19(a1) is narrower and not modeled here. Once the payee's provider receives the funds, §19(b) shifts responsibility toward the payee; that rule and the investigation, correction and compensation duties in §19(d)-(g) are not modeled.",
+  "effect": "For a payment order given on or after the commencement day and within the law's scope, the payer's payment service provider is responsible to the payer for executing the payment order accurately.",
+  "limits": "Covers §19(a) only. advancedInitiationProvider covers an advanced initiation service provider, whose duty under §19(a1) is narrower and not modeled here. Scope guards use the names and definitions of the companion draft R2934136L183 (§17). orderGivenOnOrAfterCommencement reflects §78(b)(1) (line 595), under which the law applies only to payment orders (or payee demands under a debit authorization) given on or after the commencement day (14 October 2020, §77(a), line 583); the 18-month deferral in §77(b) for closed-loop payment means is assumed past. contractedOutUnderSection51 is true if a valid term departs from §19 under §51(b) (a business customer with annual turnover above NIS 30 million or a higher amount set by order; §19 is not among the protected sections) or §51(c) (Government ministry, auxiliary unit or Bank of Israel) (lines 536-539). excludedOrExemptedBySection48 is true if the service or operation falls under §48(a) (services given by the Government or the Bank of Israel, services to a payment-system participant within its activity in payment systems, an operation under a bill as defined in the Bills of Exchange Ordinance, a transfer between a payment account and a consideration account managed by the same provider for the same customer, or a transfer between providers for themselves), or if regulations under §48(b) exempt this case (published: תקנות שירותי תשלום (פטור מהוראות החוק), התשפ\"ב-2022; not read here, their content is an external judgment) (lines 519-528). Example 5 is an order given before commencement; example 6 a business customer above the turnover threshold that validly contracted out of §19; example 7 a payment operation under a cheque (§48(a)(4)); none is supported. Once the payee's provider receives the funds, §19(b) shifts responsibility toward the payee; that rule and the investigation, correction and compensation duties in §19(d)-(g) are not modeled.",
   "facts": {
     "payersProvider": "Bool",
     "advancedInitiationProvider": "Bool",
-    "payeeProviderReceivedFunds": "Bool"
+    "payeeProviderReceivedFunds": "Bool",
+    "orderGivenOnOrAfterCommencement": "Bool",
+    "contractedOutUnderSection51": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "payersProvider and not advancedInitiationProvider and not payeeProviderReceivedFunds",
+  "when": "payersProvider and not advancedInitiationProvider and not payeeProviderReceivedFunds and orderGivenOnOrAfterCommencement and not contractedOutUnderSection51 and not excludedOrExemptedBySection48",
   "requires": "payersProvider",
   "examples": [
     {
       "input": {
         "payersProvider": true,
         "advancedInitiationProvider": false,
-        "payeeProviderReceivedFunds": false
+        "payeeProviderReceivedFunds": false,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -23,7 +29,10 @@
       "input": {
         "payersProvider": true,
         "advancedInitiationProvider": false,
-        "payeeProviderReceivedFunds": true
+        "payeeProviderReceivedFunds": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -31,7 +40,10 @@
       "input": {
         "payersProvider": true,
         "advancedInitiationProvider": true,
-        "payeeProviderReceivedFunds": false
+        "payeeProviderReceivedFunds": false,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -39,7 +51,43 @@
       "input": {
         "payersProvider": false,
         "advancedInitiationProvider": false,
-        "payeeProviderReceivedFunds": false
+        "payeeProviderReceivedFunds": false,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payersProvider": true,
+        "advancedInitiationProvider": false,
+        "payeeProviderReceivedFunds": false,
+        "orderGivenOnOrAfterCommencement": false,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payersProvider": true,
+        "advancedInitiationProvider": false,
+        "payeeProviderReceivedFunds": false,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payersProvider": true,
+        "advancedInitiationProvider": false,
+        "payeeProviderReceivedFunds": false,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }
