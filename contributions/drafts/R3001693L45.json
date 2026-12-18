@@ -1,0 +1,139 @@
+{
+  "source": "R3001693L45:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "כל אדם רשאי לעיין בהסכם קיבוצי שנרשם לפי [[סעיף 10]] או בהסדר שנמסרה עליו הודעה כאמור [[בסעיף 10ב]]",
+  "effect": "Any person is permitted to inspect a collective agreement registered under section 10, or an arrangement of which notice was given as stated in section 10B. This draft treats the permission as established only when the agreement is registered, or when timely notice was given by a public-service employer with at least 100 employees that no exemption order covers. Other readings of the notice limb are left open.",
+  "limits": "External judgments supplied as inputs: whether the instrument is a collective agreement (section 1 defines it as an agreement made and submitted for registration under the law, and section 8 lets a special collective agreement be made by signing an accession deed); whether registration under section 10 was actually completed (section 10A says registered, while section 1 and section 10(a) speak of submission, so submission alone is not treated as registration); whether notice reached the Minister of Labor or a designee in the manner set by regulations; whether the employer is a public-service employer under section 10B(c)(1)-(3); and whether an exemption order under section 10B(b) covers the employer or the arrangement. Assumptions: noticeGiven means notice of a written arrangement of the kind section 10B(a) describes (pay or social terms of all employees or a class, not registrable under section 10), so such an arrangement is not also a registered agreement and no example sets agreementRegistered and noticeGiven together. noticeInTime means the notice came within two months of signing or within a period extended by the Chief Commissioner under section 10(c), and it is meaningful only when noticeGiven is true. employerEmployees is the employer's total headcount at an unspecified date. The notice limb is modeled narrowly on employer scope, timing and exemption: only timely notice by a non-exempt public-service employer with 100 or more employees counts as notice as stated in section 10B. Whether voluntary notice by a smaller or private employer, or late notice, also counts is left open. A false result means this rule alone does not establish the permission. The necessary condition says that support requires registration, or timely notice by a public-service employer with 100 or more employees. Not modeled: whether agreed rules and instruments of amendment, cancellation or extension (section 10(a)) count as an agreement here, the manner, place, time and any fee for inspection, other law that may limit access, and who must provide access or what remedy exists, since the text of section 10A states only a permission (רשאי). The 1975 and 1976 amendment history and the current applicable text were not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "agreementRegistered": "Bool",
+    "noticeGiven": "Bool",
+    "noticeInTime": "Bool",
+    "exemptionOrderCovers": "Bool",
+    "employerPublicService": "Bool",
+    "employerEmployees": "Nat"
+  },
+  "when": "agreementRegistered or (noticeGiven and noticeInTime and employerPublicService and employerEmployees >= 100 and not exemptionOrderCovers)",
+  "requires": "agreementRegistered or (noticeInTime and employerPublicService and employerEmployees >= 100)",
+  "examples": [
+    {
+      "input": {
+        "agreementRegistered": true,
+        "noticeGiven": false,
+        "noticeInTime": false,
+        "exemptionOrderCovers": false,
+        "employerPublicService": false,
+        "employerEmployees": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementRegistered": true,
+        "noticeGiven": false,
+        "noticeInTime": false,
+        "exemptionOrderCovers": false,
+        "employerPublicService": true,
+        "employerEmployees": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementRegistered": true,
+        "noticeGiven": false,
+        "noticeInTime": false,
+        "exemptionOrderCovers": true,
+        "employerPublicService": true,
+        "employerEmployees": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementRegistered": false,
+        "noticeGiven": true,
+        "noticeInTime": true,
+        "exemptionOrderCovers": false,
+        "employerPublicService": true,
+        "employerEmployees": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementRegistered": false,
+        "noticeGiven": true,
+        "noticeInTime": true,
+        "exemptionOrderCovers": false,
+        "employerPublicService": true,
+        "employerEmployees": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementRegistered": false,
+        "noticeGiven": true,
+        "noticeInTime": true,
+        "exemptionOrderCovers": false,
+        "employerPublicService": true,
+        "employerEmployees": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementRegistered": false,
+        "noticeGiven": true,
+        "noticeInTime": true,
+        "exemptionOrderCovers": false,
+        "employerPublicService": false,
+        "employerEmployees": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementRegistered": false,
+        "noticeGiven": true,
+        "noticeInTime": false,
+        "exemptionOrderCovers": false,
+        "employerPublicService": true,
+        "employerEmployees": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementRegistered": false,
+        "noticeGiven": true,
+        "noticeInTime": true,
+        "exemptionOrderCovers": true,
+        "employerPublicService": true,
+        "employerEmployees": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementRegistered": false,
+        "noticeGiven": false,
+        "noticeInTime": false,
+        "exemptionOrderCovers": false,
+        "employerPublicService": true,
+        "employerEmployees": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementRegistered": false,
+        "noticeGiven": false,
+        "noticeInTime": false,
+        "exemptionOrderCovers": false,
+        "employerPublicService": false,
+        "employerEmployees": 0
+      },
+      "supports": false
+    }
+  ]
+}

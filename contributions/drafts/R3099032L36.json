@@ -1,0 +1,175 @@
+{
+  "source": "R3099032L36:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "על אף האמור [[בסעיף 5]] חייב צד לסכסוך למסור הודעה כאמור [[באותו סעיף]] לצד שני ולממונה הראשי על כל שביתה או על כל השבתה, לפי הענין, חמישה עשר יום לפחות לפני תחילתן",
+  "effect": "A party to a labor dispute that gave notice of a strike or lockout, of the kind described in §5 (content, form and delivery as set by regulation), to both the other party and the Chief Commissioner at least 15 days before it begins has met its own §5א advance-notice duty for that stoppage, where no collective-agreement arrangement (§5ב) or regulatory exclusion (§5ג) displaces §5א.",
+  "limits": "Sufficient condition for meeting this duty only; it says nothing about whether the stoppage is otherwise lawful or protected. It models each notifying party's own duty. The text says only \"a party to the dispute\" (חייב צד לסכסוך) and does not say which party must notify of a given stoppage; \"לפי הענין\" (as the case may be) only pairs \"strike\" or \"lockout\" with the stoppage planned. So this draft does not say that one party's notice discharges the duty of the other party, and it does not separate the stopping side from the other side. Whether the notifier is a party is decided under §2 (the four listed subjects, with an individual dispute excluded), §3 (who the parties are) and §4 (an employers' organization may represent the employer, and its authorized person acts as the employer). All of that is folded into partyToDispute, so a notice given through a §4 representative counts as the party's own only if that input is set true. Whether the action is a strike or lockout is an external judgment, because the strike description in §37א is given only for Chapter 4 (public service). noticeMeetsSection5 is read to require notice of this particular strike or lockout, of the matching kind, and not merely an earlier general notice of the dispute under §5. §5 itself sets no form: the Minister sets content, form and delivery by regulation, and those regulations are not in the staged text, so they enter as one external yes or no. That regulation is written for notice to the Chief Commissioner. Whether \"כאמור באותו סעיף\" brings the same requirements to the notice to the other party is a reading, and the single input assumes they apply the same way to both recipients. Each day input counts full days between delivery and the start of the stoppage, with 0 meaning no notice before the start. The text does not say how days are counted (calendar or working days, whether the delivery day or the start day counts). This draft reads \"at least 15\" as 15 or more full calendar days and does not apply general rules on counting periods, which are outside the staged text. It also reads the 15-day mark as applying to each recipient's notice separately, so one early notice does not cure a late one; that is a reading, since the text sets one deadline for both. §5ב lets a different arrangement in a collective agreement replace §5א, and §5ג lets regulations exclude kinds of disputes or branches of work. Both enter as inputs; the content of any agreement or regulation is not modeled and whether one exists today was not checked. Omitted: consequences of missing or late notice (including the unprotected status of a public-service strike without notice under §37א and §37ב), the Chief Commissioner's mediation decision (§6), and any other law on strikes. A false result leaves other grounds open. The staged text shows no later change to §5א, but its present force was not checked. The source's amendment list ends with a High Court interim order (47996-10-25) whose scope was not examined.",
+  "facts": {
+    "partyToDispute": "Bool",
+    "strikeOrLockout": "Bool",
+    "daysNoticeToOtherParty": "Nat",
+    "daysNoticeToCommissioner": "Nat",
+    "noticeMeetsSection5": "Bool",
+    "collectiveAgreementDifferent": "Bool",
+    "exemptByRegulation": "Bool"
+  },
+  "when": "partyToDispute and strikeOrLockout and noticeMeetsSection5 and not collectiveAgreementDifferent and not exemptByRegulation and daysNoticeToOtherParty >= 15 and daysNoticeToCommissioner >= 15",
+  "requires": "daysNoticeToOtherParty >= 15 and daysNoticeToCommissioner >= 15",
+  "examples": [
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 20,
+        "daysNoticeToCommissioner": 20,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 15,
+        "daysNoticeToCommissioner": 15,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 16,
+        "daysNoticeToCommissioner": 16,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 15,
+        "daysNoticeToCommissioner": 14,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 14,
+        "daysNoticeToCommissioner": 15,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 5,
+        "daysNoticeToCommissioner": 30,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 0,
+        "daysNoticeToCommissioner": 20,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 0,
+        "daysNoticeToCommissioner": 0,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 20,
+        "daysNoticeToCommissioner": 20,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": true,
+        "exemptByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 20,
+        "daysNoticeToCommissioner": 20,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyToDispute": false,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 20,
+        "daysNoticeToCommissioner": 20,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": false,
+        "daysNoticeToOtherParty": 20,
+        "daysNoticeToCommissioner": 20,
+        "noticeMeetsSection5": true,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyToDispute": true,
+        "strikeOrLockout": true,
+        "daysNoticeToOtherParty": 20,
+        "daysNoticeToCommissioner": 20,
+        "noticeMeetsSection5": false,
+        "collectiveAgreementDifferent": false,
+        "exemptByRegulation": false
+      },
+      "supports": false
+    }
+  ]
+}

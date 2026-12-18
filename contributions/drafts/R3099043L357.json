@@ -1,0 +1,87 @@
+{
+  "source": "R3099043L357:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "לא יגבה העוסק מהצרכן דמי ביטול כלשהם, אף אם הוחל במתן השירות",
+  "effect": "The dealer charges a cancellation fee that §13F(a) does not allow when the consumer cancels a continuing medical-services transaction.",
+  "limits": "medicalContinuing means a continuing transaction for medical services. daysFromLaterStart counts days from the later of both parties signing or the consumer confirming receipt of the §13E(b)(2) disclosure form; 30 or fewer is read as within the 30 days. feeAgorot is the cancellation fee charged, in agorot. fixedTerm means the transaction is for a fixed term and the cancellation is before its end. contractFeeAgorot is the cancellation fee set in advance in the contract for early cancellation (0 if none). After 30 days in a transaction that is not fixed-term, §13F is silent, so that case is not supported here. Does not model the Minister's maximum fee, §13D or §14I.",
+  "facts": {
+    "medicalContinuing": "Bool",
+    "daysFromLaterStart": "Nat",
+    "feeAgorot": "Nat",
+    "fixedTerm": "Bool",
+    "contractFeeAgorot": "Nat"
+  },
+  "when": "medicalContinuing and feeAgorot > 0 and (daysFromLaterStart <= 30 or (fixedTerm and feeAgorot > contractFeeAgorot))",
+  "requires": "feeAgorot > 0",
+  "examples": [
+    {
+      "input": {
+        "medicalContinuing": true,
+        "daysFromLaterStart": 10,
+        "feeAgorot": 5000,
+        "fixedTerm": true,
+        "contractFeeAgorot": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalContinuing": true,
+        "daysFromLaterStart": 30,
+        "feeAgorot": 100,
+        "fixedTerm": false,
+        "contractFeeAgorot": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalContinuing": true,
+        "daysFromLaterStart": 45,
+        "feeAgorot": 5000,
+        "fixedTerm": true,
+        "contractFeeAgorot": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalContinuing": true,
+        "daysFromLaterStart": 45,
+        "feeAgorot": 5000,
+        "fixedTerm": true,
+        "contractFeeAgorot": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalContinuing": true,
+        "daysFromLaterStart": 45,
+        "feeAgorot": 5000,
+        "fixedTerm": false,
+        "contractFeeAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalContinuing": true,
+        "daysFromLaterStart": 10,
+        "feeAgorot": 0,
+        "fixedTerm": true,
+        "contractFeeAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalContinuing": false,
+        "daysFromLaterStart": 10,
+        "feeAgorot": 5000,
+        "fixedTerm": true,
+        "contractFeeAgorot": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -6,6 +6,7 @@ which sections a proposed bill would change. The site works in Hebrew
 and English. Most source texts are in Hebrew.
 
 [Browse legislation](https://matanpaul.github.io/lean-israel-law/laws.html) ·
+[Compare definitions](https://matanpaul.github.io/lean-israel-law/definitions.html) ·
 [Explore findings](https://matanpaul.github.io/lean-israel-law/findings.html) ·
 [Use the calculators](https://matanpaul.github.io/lean-israel-law/rules.html) ·
 [Review a law](https://matanpaul.github.io/lean-israel-law/review.html#new-law) ·
@@ -129,6 +130,15 @@ The list counts the current results in each area. Laws carry the subject tags
 of the Knesset legislation database. [A short script](tools/law_areas.py) gives
 each regulation the areas of the law it cites as its source of authority, and
 the site names that law. The filter never changes the order of results.
+
+## Compare definitions
+
+Search for a term such as [עובד במשכורת](https://matanpaul.github.io/lean-israel-law/definitions.html#term=עובד+במשכורת)
+to see which laws and regulations define it. Labels show a definition by
+reference, the same text, a different text, or several of these at once.
+Explicit contradictions appear with the type, rank and date of each
+instrument. This is a comparison of texts, not a legal conclusion. See the
+[rules and limits](tools/DEFINITIONS.md).
 
 ## Review a law
 
@@ -339,8 +349,8 @@ reruns the full proof suite when its inputs change.
 ## Use the MCP server
 
 The [read-only MCP server](mcp/README.md) lets MCP clients search Hebrew
-legislation, browse section structure, review citation findings and read
-snapshot totals. The guide covers local use and optional Cloudflare hosting.
+legislation, browse section structure, compare definitions, review citation
+findings and read snapshot totals. The guide covers local use and optional Cloudflare hosting.
 
 ## Help review the models
 

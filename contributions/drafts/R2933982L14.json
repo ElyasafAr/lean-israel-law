@@ -1,0 +1,106 @@
+{
+  "source": "R2933982L14:e81d1f15f0ad49d22acd37259e6b7c2a0fbb51fc8ef6a22b58019f728a5c7d60",
+  "quote": "עובד זכאי לזקוף עד שבעה ימים בשנה של היעדרות, לשם טיפול וליווי של בן זוגו שהוא תורם",
+  "effect": "The requested days of absence for treating and accompanying a donor spouse fit within the employee's seven-day annual allowance under s.1b(a), counting days already charged under s.1b that year. This tests the cap and the qualifying purpose only, not which leave account is used or whether it holds enough days.",
+  "limits": "Sufficient condition for the seven-day cap of s.1b(a) only. A true result is still subject to s.1b(b) and the Minister's rules on proof and notice (s.2), which are not modelled. The quote ends at 'שהוא תורם'. Other parts of s.1b(a) lie outside it and are not modelled: the donor definition in the Organ Transplant Law, 2008 (not in this source), the charging of the days to accrued sick leave or to vacation days due to the employee at his choice, and whether the chosen account holds enough days. Assumes an employee covered by the law (the State counts as employer, s.5). The source does not define spouse (בן זוג). spouseIsDonor presupposes a qualifying spouse who is a donor, and the timing of the donation belongs to that external judgment. The text joins treating and accompanying with 'and' (טיפול וליווי). careAndAccompaniment is one external judgment, and whether care alone or accompaniment alone suffices is left open. The text does not define 'year' (calendar, work or employer year). Whole days only. A request for zero days is treated as no claim (a modelling choice, not text). The test asks whether the whole request fits under the cap. A false result for an over-cap request does not mean no entitlement, because the days that remain (7 minus daysChargedEarlier) may still be supported. daysChargedEarlier counts only days already charged under s.1b in the same year. The 7 days are assumed separate from the 6 days of s.1, because s.1b opens 'without derogating from s.1' and, unlike s.1a(b), says nothing about counting s.1 days. The competing reading, which counts s.1 days toward the 7, is not modelled. The examples assume the separate reading and cannot tell the two apart. The s.3 dependency test applies to s.1 only. No seniority requirement appears in s.1b, unlike s.1a. Under s.4 the law adds to rights under other law or agreement, so the cap does not limit greater rights from those sources. A false result only means this rule alone does not establish the entitlement; s.1, s.1a or other law may still apply. The section was added by the תשע\"ט (5779) amendment. Commencement and transitional terms, and whether the text is in force today, are not checked.",
+  "facts": {
+    "spouseIsDonor": "Bool",
+    "careAndAccompaniment": "Bool",
+    "daysChargedEarlier": "Nat",
+    "daysRequested": "Nat"
+  },
+  "when": "spouseIsDonor and careAndAccompaniment and daysRequested > 0 and daysChargedEarlier + daysRequested <= 7",
+  "requires": "daysChargedEarlier < 7",
+  "examples": [
+    {
+      "input": {
+        "spouseIsDonor": true,
+        "careAndAccompaniment": true,
+        "daysChargedEarlier": 0,
+        "daysRequested": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseIsDonor": true,
+        "careAndAccompaniment": true,
+        "daysChargedEarlier": 0,
+        "daysRequested": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseIsDonor": true,
+        "careAndAccompaniment": true,
+        "daysChargedEarlier": 0,
+        "daysRequested": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseIsDonor": true,
+        "careAndAccompaniment": true,
+        "daysChargedEarlier": 5,
+        "daysRequested": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseIsDonor": true,
+        "careAndAccompaniment": true,
+        "daysChargedEarlier": 6,
+        "daysRequested": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "spouseIsDonor": true,
+        "careAndAccompaniment": true,
+        "daysChargedEarlier": 5,
+        "daysRequested": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseIsDonor": true,
+        "careAndAccompaniment": true,
+        "daysChargedEarlier": 7,
+        "daysRequested": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseIsDonor": false,
+        "careAndAccompaniment": true,
+        "daysChargedEarlier": 0,
+        "daysRequested": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseIsDonor": true,
+        "careAndAccompaniment": false,
+        "daysChargedEarlier": 0,
+        "daysRequested": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "spouseIsDonor": true,
+        "careAndAccompaniment": true,
+        "daysChargedEarlier": 0,
+        "daysRequested": 0
+      },
+      "supports": false
+    }
+  ]
+}

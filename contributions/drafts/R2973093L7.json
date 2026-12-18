@@ -1,0 +1,115 @@
+{
+  "source": "R2973093L7:63371cac729f89462ccc4c5160b18991c5cd8593123a94f0f8a7c01f7e7bed45",
+  "quote": "\"ממונה מטעם המעסיק\" - מי שממונה מטעם המעסיק על ענייני עבודה של עובד מסוים או של כלל העובדים;",
+  "effect": "A person counts as a manager appointed on behalf of the employer (ממונה מטעם המעסיק) under the §1 definition when he is appointed on the employer's behalf over work matters and the appointment covers one or more particular employees, up to all of the employer's employees. This tests only the §1 definition of that actor, not whether any act of his breaches §2(ב).",
+  "limits": "Sufficient condition for one definition only: ממונה מטעם המעסיק in §1, the actor named in §2(ב), §3א(1) and §5א(א). Not modeled: the §2(ב) prohibition, the §3א burden of proof, remedies and penalties, the other two §1 definitions (גוף ציבורי, which relies on the Addendum, and ענייני עבודה, which lists five categories), and whether the law or its amendments apply on a given date (the §1 heading lists תשס\"ח and תשע\"ד amendments; their effective dates were not checked and there is no date input). The definition has no numeric threshold, deadline or exception, so the only boundary is how many employees the appointment covers. The rule is largely definitional. appointedOnBehalfOfEmployer and overWorkMatters restate the elements of the definition and are supplied by the reader. The rule only organizes them and sets the employee-count boundary. For the same reason `requires` carries only what Lean derives from the count arithmetic, that the employer has at least one employee. The two Bool elements are used in `when` but are not separately proved by `requires`. COUNT READING: the text says עובד מסוים או של כלל העובדים and gives no number. The rule reads the pair as spanning one particular employee, several particular employees, and all employees, so any covered count from 1 up to the total supports. This follows the usual drafting convention that the singular can include the plural (I recall this as a rule of the Interpretation Law, 1981; the section was not checked here) and the point that a manager appointed over the work matters of each of 2 employees is appointed over the work matters of a particular employee. A department head over 2 of 10 employees, or 9 of 10, is therefore supported. The narrower alternative, exactly one employee or every employee, adds a word the text does not contain and is not modeled. A reviewer who prefers it should treat the 2-of-10 and 9-of-10 examples as disputed. A covered count of zero is not supported (an appointment over nobody). A count above the total is an impossible input and is not supported. When total is 1 both limbs coincide. 0 of 0 is not supported, and whether an appointment over all employees counts while the employer has none is left open. FACTS: appointedOnBehalfOfEmployer says the person is appointed on behalf of the person who is the employer of the employees concerned, and that the appointment is in force at the time of the alleged act. An appointment by a union or an unrelated body is a clear non-case. The law does not define מעסיק, so whether a manpower contractor, a client company that is a co-employer, a corporate group or the State (§8 treats the State as any other employer) is the employer is left to the reader and is not pre-excluded. Whether de facto authority without a formal appointment counts is unresolved. This rule assumes a formal appointment. overWorkMatters says the appointment covers at least one of the five categories in the ענייני עבודה definition (source lines 11-16: terms of work, promotion, training or professional development, dismissal or severance pay, retirement benefits and payments). That definition says כל אחד מאלה (each of the following), which supports treating one category as enough. The plural ענייני עבודה leaves a stricter reading, needing several categories, as a residual and less likely question. What תנאי עבודה covers (terms of employment only, or physical working conditions too) is left to the reader. A person with no authority over any of the five categories is not shown to be covered. employeesCovered is the number of employees whose work matters the appointment covers. employeesTotal is all of the employer's employees (כלל העובדים). The text does not say whether כלל העובדים means the whole employer or one unit. Any count from 1 to the total supports, so the answer is the same on either reading as long as the covered employees fit within the total supplied. SURROUNDING LAW: the §1 definition does not depend on employer size, but §3(ב) limits the §3(א) civil remedies to public bodies and to private employers with more than 25 employees. The examples use small totals only to show the count arithmetic. A true result shows only that the §1 definition is met. It does not show that an act of his falls within §2(ב), which also needs a qualifying complaint, causation and the §4 gate. A false result leaves other grounds open.",
+  "facts": {
+    "appointedOnBehalfOfEmployer": "Bool",
+    "overWorkMatters": "Bool",
+    "employeesCovered": "Nat",
+    "employeesTotal": "Nat"
+  },
+  "when": "appointedOnBehalfOfEmployer and overWorkMatters and employeesCovered > 0 and employeesCovered <= employeesTotal",
+  "requires": "employeesTotal > 0",
+  "examples": [
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": true,
+        "overWorkMatters": true,
+        "employeesCovered": 1,
+        "employeesTotal": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": true,
+        "overWorkMatters": true,
+        "employeesCovered": 10,
+        "employeesTotal": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": true,
+        "overWorkMatters": true,
+        "employeesCovered": 1,
+        "employeesTotal": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": true,
+        "overWorkMatters": true,
+        "employeesCovered": 2,
+        "employeesTotal": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": true,
+        "overWorkMatters": true,
+        "employeesCovered": 9,
+        "employeesTotal": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": true,
+        "overWorkMatters": true,
+        "employeesCovered": 11,
+        "employeesTotal": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": true,
+        "overWorkMatters": true,
+        "employeesCovered": 0,
+        "employeesTotal": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": false,
+        "overWorkMatters": true,
+        "employeesCovered": 1,
+        "employeesTotal": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": false,
+        "overWorkMatters": true,
+        "employeesCovered": 10,
+        "employeesTotal": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": true,
+        "overWorkMatters": false,
+        "employeesCovered": 10,
+        "employeesTotal": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedOnBehalfOfEmployer": true,
+        "overWorkMatters": true,
+        "employeesCovered": 0,
+        "employeesTotal": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "R3008074L171:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "אינם ניתנים להחזרה, להעברה לשעבוד או לעיקול; הוראה זו לא תחול על סכום ששולם או הופקד כאמור בעד עובד שבינתיים חדל לעבוד בנסיבות שאינן מזכות אותו בפיצויי פיטורים, אלא אם הסכום מיועד גם לביטוח קצבה ולא נקבע בהסכם קיבוצי או בהסכם אחר, שהוא ניתן להחזרה או להעברה;",
+  "effect": "An amount of a kind listed in section 26(a) cannot be returned, transferred, pledged or attached. This provision does not apply to an amount paid or deposited for an employee who in the meantime stopped working in circumstances that give no severance right, unless the amount is intended also for pension insurance and no collective or other agreement provides that it is returnable or transferable.",
+  "limits": "Models only section 26(a)(1), as a sufficient condition. Not modelled: (a)(2) (bankruptcy and liquidation), (b) (interest and indexation), sections 27, 28, 29 and 31 (savings of rights). Whether an amount is a listed kind is an external judgment: payment in place of severance needs a collective agreement or ministerial approval under section 14, and a deposit under section 20 or 21 needs a valid agreement or order. coveredAmount and alsoForPensionInsurance are treated as independent facts, and the draft does not decide whether an amount paid to a pension fund counts as intended also for pension insurance. The leaver exception speaks of an amount paid or deposited (ששולם או הופקד כאמור), while the list in (a) also includes amounts only set aside (שהופרשו) to a pension fund. This draft assumes כאמור reaches every listed kind. A narrower reading would keep set-aside amounts protected even for a leaver. employeeLeftWithoutSeveranceRight is decided outside this rule, under the law's entitlement provisions (for example sections 1, 15, 16 and 17), and is meant to be true only when the employee has no severance entitlement at all. The text says the employee stopped working in the meantime (בינתיים), which points to a stop after the payment or deposit. The draft does not model that timing. Partial severance entitlement under sections 16 and 17 is not resolved here and is left to human review. The unless clause is read conjunctively: for a leaver, the provision applies again only if the amount is intended also for pension insurance AND no collective or other agreement makes it returnable or transferable. Which agreements count as other agreement (הסכם אחר) is not decided. The source has no comma between להעברה and לשעבוד. This draft reads return, transfer, pledge and attachment as four bars but models them as ONE yes/no result. It does not decide whether the leaver exception and the returnability carve-back remove all four bars or only return and transfer. The text does not say whose creditors are blocked. When the leaver exception does not apply, a returnability agreement is treated as irrelevant to this clause. A false result means only that this clause does not establish the protection. Other provisions may still apply.",
+  "facts": {
+    "coveredAmount": "Bool",
+    "employeeLeftWithoutSeveranceRight": "Bool",
+    "alsoForPensionInsurance": "Bool",
+    "agreementAllowsReturnOrTransfer": "Bool"
+  },
+  "when": "coveredAmount and (not employeeLeftWithoutSeveranceRight or (alsoForPensionInsurance and not agreementAllowsReturnOrTransfer))",
+  "requires": "not employeeLeftWithoutSeveranceRight or alsoForPensionInsurance",
+  "examples": [
+    {
+      "input": {
+        "coveredAmount": true,
+        "employeeLeftWithoutSeveranceRight": false,
+        "alsoForPensionInsurance": false,
+        "agreementAllowsReturnOrTransfer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredAmount": false,
+        "employeeLeftWithoutSeveranceRight": false,
+        "alsoForPensionInsurance": false,
+        "agreementAllowsReturnOrTransfer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredAmount": true,
+        "employeeLeftWithoutSeveranceRight": true,
+        "alsoForPensionInsurance": false,
+        "agreementAllowsReturnOrTransfer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredAmount": true,
+        "employeeLeftWithoutSeveranceRight": true,
+        "alsoForPensionInsurance": true,
+        "agreementAllowsReturnOrTransfer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredAmount": true,
+        "employeeLeftWithoutSeveranceRight": true,
+        "alsoForPensionInsurance": true,
+        "agreementAllowsReturnOrTransfer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredAmount": true,
+        "employeeLeftWithoutSeveranceRight": false,
+        "alsoForPensionInsurance": true,
+        "agreementAllowsReturnOrTransfer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredAmount": true,
+        "employeeLeftWithoutSeveranceRight": true,
+        "alsoForPensionInsurance": false,
+        "agreementAllowsReturnOrTransfer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredAmount": false,
+        "employeeLeftWithoutSeveranceRight": true,
+        "alsoForPensionInsurance": true,
+        "agreementAllowsReturnOrTransfer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredAmount": true,
+        "employeeLeftWithoutSeveranceRight": false,
+        "alsoForPensionInsurance": false,
+        "agreementAllowsReturnOrTransfer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredAmount": true,
+        "employeeLeftWithoutSeveranceRight": false,
+        "alsoForPensionInsurance": true,
+        "agreementAllowsReturnOrTransfer": false
+      },
+      "supports": true
+    }
+  ]
+}

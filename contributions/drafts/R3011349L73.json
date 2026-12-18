@@ -1,0 +1,88 @@
+{
+  "source": "R3011349L73:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "הממונה אינו רשאי להטיל עיצום כספי בסכום הנמוך מהסכומים הקבועים",
+  "effect": "The Commissioner imposes a financial sanction in an amount below the amount fixed in chapter B for that breach and violator, and no case set in regulations under section 8(b) allows that reduction, so the Commissioner may not impose the sanction at that amount.",
+  "limits": "Amounts are whole shekels. statutoryAmount is the amount fixed in chapter B for this breach and violator, supplied by the caller: the section 3 tier for the Second Schedule part (or the lower figure for an individual employing not in a business, profession or public activity), plus any section 4 additions for a continuing or repeated breach, as updated under section 9 on the relevant date, or 50% of the individual amount for a general manager under section 14(c); section 16(b) applies the same amounts to a service orderer. imposedAmount is the amount actually imposed; 0 means no sanction is imposed, which the Commissioner may decide under section 7(a) and (b)(2), so 0 never supports the rule. reductionCaseApplies means a case, circumstance or consideration set in the regulations under section 8(b) (published 2012) applies to this breach; lowestAmountUnderRegulations is the lowest amount those regulations allow after the reduction rates for that case. Whether a reduction case applies is an input. An amount above statutoryAmount is outside this rule. The rule binds the Commissioner; section 20 lets the appeals committee reduce only under section 8, which this draft does not model separately. Not modeled: the procedure in sections 5-7, the administrative warning route in section 15, and appeal under sections 18-22.",
+  "facts": {
+    "imposedAmount": "Nat",
+    "statutoryAmount": "Nat",
+    "reductionCaseApplies": "Bool",
+    "lowestAmountUnderRegulations": "Nat"
+  },
+  "when": "imposedAmount > 0 and imposedAmount < statutoryAmount and (not reductionCaseApplies or imposedAmount < lowestAmountUnderRegulations)",
+  "requires": "imposedAmount < statutoryAmount",
+  "examples": [
+    {
+      "input": {
+        "imposedAmount": 5000,
+        "statutoryAmount": 6010,
+        "reductionCaseApplies": false,
+        "lowestAmountUnderRegulations": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "imposedAmount": 6010,
+        "statutoryAmount": 6010,
+        "reductionCaseApplies": false,
+        "lowestAmountUnderRegulations": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposedAmount": 6009,
+        "statutoryAmount": 6010,
+        "reductionCaseApplies": false,
+        "lowestAmountUnderRegulations": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "imposedAmount": 0,
+        "statutoryAmount": 6010,
+        "reductionCaseApplies": false,
+        "lowestAmountUnderRegulations": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposedAmount": 5000,
+        "statutoryAmount": 6010,
+        "reductionCaseApplies": true,
+        "lowestAmountUnderRegulations": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposedAmount": 5000,
+        "statutoryAmount": 6010,
+        "reductionCaseApplies": true,
+        "lowestAmountUnderRegulations": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "imposedAmount": 5000,
+        "statutoryAmount": 6010,
+        "reductionCaseApplies": true,
+        "lowestAmountUnderRegulations": 5001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "imposedAmount": 7000,
+        "statutoryAmount": 6010,
+        "reductionCaseApplies": false,
+        "lowestAmountUnderRegulations": 0
+      },
+      "supports": false
+    }
+  ]
+}

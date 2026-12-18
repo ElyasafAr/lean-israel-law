@@ -1,0 +1,70 @@
+{
+  "source": "R2966242L90:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "לגבי קצבת פרישה שמשלם מעסיק לעובד שפרש מעבודתו, והפרישה מהעבודה היתה שלא על-פי יזמת העובד - עד תום החודש שלאחר החודש שבו נסתיימו ששים ימים מיום הפרישה",
+  "effect": "An employer pays a retirement pension to an employee whose retirement was not at the employee's initiative, and the tested day is no later than the end of the month after the month in which 60 days from retirement ended, so under §16א(א)(2) the pension is not deemed overdue on that day despite §16.",
+  "limits": "retirementPension means periodic payments to the employee after full or partial retirement, not because of disability or illness (§16(א)); disability and survivors' pensions fall under §16א(א)(4)-(5) and are not modeled. paidByEmployer means the employer itself pays the pension to the employee who retired; a pension paid by a provident fund is §16א(א)(3). retiredOnOwnInitiative means the retirement was at the employee's initiative, which is §16א(א)(1) (180 days from the employee's notice) and is not modeled. monthsAfterDay60Month counts calendar months from the month in which the 60th day after the retirement day fell to the month of the tested day (0 when the 60 days have not ended yet or end in the tested month); the retirement day itself is not counted (Interpretation Law §10(א)). Because the conclusion is that the pension is still not overdue, a shift of the 60th day under Interpretation Law §10(ג) can only extend the period and is not modeled. §16א(ב) does not apply to paragraph (2). §16א(ג) (advance payment) and §16ב (later differences) can only extend the period further and are not modeled; §16ג and the compensation for late pension under §16(ג) are not modeled. State as employer: §33.",
+  "facts": {
+    "retirementPension": "Bool",
+    "paidByEmployer": "Bool",
+    "retiredOnOwnInitiative": "Bool",
+    "monthsAfterDay60Month": "Nat"
+  },
+  "when": "retirementPension and paidByEmployer and not retiredOnOwnInitiative and monthsAfterDay60Month <= 1",
+  "requires": "paidByEmployer and not retiredOnOwnInitiative",
+  "examples": [
+    {
+      "input": {
+        "retirementPension": true,
+        "paidByEmployer": true,
+        "retiredOnOwnInitiative": false,
+        "monthsAfterDay60Month": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "retirementPension": true,
+        "paidByEmployer": true,
+        "retiredOnOwnInitiative": false,
+        "monthsAfterDay60Month": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "retirementPension": true,
+        "paidByEmployer": true,
+        "retiredOnOwnInitiative": false,
+        "monthsAfterDay60Month": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retirementPension": true,
+        "paidByEmployer": true,
+        "retiredOnOwnInitiative": true,
+        "monthsAfterDay60Month": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retirementPension": true,
+        "paidByEmployer": false,
+        "retiredOnOwnInitiative": false,
+        "monthsAfterDay60Month": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "retirementPension": false,
+        "paidByEmployer": true,
+        "retiredOnOwnInitiative": false,
+        "monthsAfterDay60Month": 1
+      },
+      "supports": false
+    }
+  ]
+}

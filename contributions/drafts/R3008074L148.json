@@ -1,0 +1,97 @@
+{
+  "source": "R3008074L148:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "מותר שהסכם קיבוצי יקבע את הדרכים והשיטות לתשלום פיצויי פיטורים, לרבות הפקדתם לזכות העובד, כדי להבטיח הצטברותם לזכותו ומשנקבע כך ישולמו הפיצויים בהתאם להסכם",
+  "effect": "A payment method that a collective agreement set to secure accumulation governs how the severance pay is paid.",
+  "limits": "Assumes severance pay is otherwise due and the agreement is a valid collective agreement applying to this employer and employee at the payment day, so an agreement that has expired or no longer binds them is not modelled as applying; the text of section 20 does not say so, but sections 14, 16 and 19 use that wording. A collective arrangement (הסדר קיבוצי) is not treated as a collective agreement, because the extension in section 13א is limited to that section; neither the sector-majority fallback of section 16 nor the ministerial certificate of section 18 is assumed. Reads the purpose clause (to ensure accumulation to the employee's credit) as a limit on the permitted methods; the competing reading that any agreed payment method counts is not adopted. The fact securesAccumulation is true when the agreed method is meant to secure accumulation to the employee's credit, not when accumulation is shown to have happened; what counts as securing it is a judgment made outside this rule. The fact agreementDay is the day the agreed method became binding on this employer and employee. Reads 'once so determined' as requiring the method to be binding no later than the payment day, with the same day accepted; this timing condition is the drafter's reading and not an express date rule, and the Lean necessary check only restates it. Retroactive or later-amended agreements, and whether the due date or the actual payment date counts, are left open. Reads 'shall be paid in accordance with the agreement' as a binding duty to pay by the agreed method; whether it only confirms that the agreed method is permitted is unresolved and left for human review. Does not decide the amount (section 12), whether payments to a fund replace severance (section 14), or whether a section 20 method lets payments to a fund count as severance: section 11(ה) refers to the conditions in sections 14 or 20 for crediting fund payments against severance, while section 26(א) separates sums deposited under section 20 from sums paid in place of severance under section 14. Also does not decide agreements that cut severance (section 16), agreements that wages include severance (section 28), deposit orders (sections 21 to 25), protection of deposited sums (section 26), preserved rights (section 31) or any other right. A failed test leaves other grounds open.",
+  "facts": {
+    "agreementApplies": "Bool",
+    "agreementSetsMethod": "Bool",
+    "securesAccumulation": "Bool",
+    "agreementDay": "Nat",
+    "paymentDay": "Nat"
+  },
+  "when": "agreementApplies and agreementSetsMethod and securesAccumulation and agreementDay <= paymentDay",
+  "requires": "agreementDay <= paymentDay",
+  "examples": [
+    {
+      "input": {
+        "agreementApplies": true,
+        "agreementSetsMethod": true,
+        "securesAccumulation": true,
+        "agreementDay": 100,
+        "paymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementApplies": true,
+        "agreementSetsMethod": true,
+        "securesAccumulation": true,
+        "agreementDay": 199,
+        "paymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementApplies": true,
+        "agreementSetsMethod": true,
+        "securesAccumulation": true,
+        "agreementDay": 200,
+        "paymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementApplies": true,
+        "agreementSetsMethod": true,
+        "securesAccumulation": true,
+        "agreementDay": 201,
+        "paymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementApplies": false,
+        "agreementSetsMethod": true,
+        "securesAccumulation": true,
+        "agreementDay": 100,
+        "paymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementApplies": true,
+        "agreementSetsMethod": false,
+        "securesAccumulation": false,
+        "agreementDay": 100,
+        "paymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementApplies": true,
+        "agreementSetsMethod": true,
+        "securesAccumulation": false,
+        "agreementDay": 100,
+        "paymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementApplies": true,
+        "agreementSetsMethod": false,
+        "securesAccumulation": true,
+        "agreementDay": 100,
+        "paymentDay": 200
+      },
+      "supports": false
+    }
+  ]
+}

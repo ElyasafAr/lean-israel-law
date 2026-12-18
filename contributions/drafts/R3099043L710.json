@@ -1,0 +1,87 @@
+{
+  "source": "R3099043L710:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "יציב במקום עסקו מכשיר שקילה תקין אחד לפחות, ובלבד ששטח המכירה של מקום העסק הוא 300 מ\"ר לפחות",
+  "effect": "The dealer is in breach of the duty to place a working weighing device at this place of business.",
+  "limits": "largeRetailer means a large retailer as defined in the Promotion of Competition in the Food and Pharma Sectors Law, or another dealer type added under (c). sellsByWeightUnweighed means the dealer offers at this place goods sold by weight with no weighing service before payment. salesAreaSqm is the sales area of this place of business in square meters. compliantScalePlaced means at least one working weighing device as defined in (a) (electronic, with a model approval, not for personal or household use) is placed in a visible place accessible to consumers and near those goods. goodsForAbroad is true when the goods are intended for sale outside Israel, which §17G(a)(1) removes from chapter D; the First Schedule part A exemptions under §17G(a)(3) are not modeled. Device types set under (c) are not modeled. Whether partial compliance (a device not near the goods) counts is treated as not placed. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
+  "facts": {
+    "largeRetailer": "Bool",
+    "sellsByWeightUnweighed": "Bool",
+    "salesAreaSqm": "Nat",
+    "compliantScalePlaced": "Bool",
+    "goodsForAbroad": "Bool"
+  },
+  "when": "largeRetailer and sellsByWeightUnweighed and salesAreaSqm >= 300 and not compliantScalePlaced and not goodsForAbroad",
+  "requires": "salesAreaSqm >= 300 and not compliantScalePlaced",
+  "examples": [
+    {
+      "input": {
+        "largeRetailer": true,
+        "sellsByWeightUnweighed": true,
+        "salesAreaSqm": 300,
+        "compliantScalePlaced": false,
+        "goodsForAbroad": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "largeRetailer": true,
+        "sellsByWeightUnweighed": true,
+        "salesAreaSqm": 299,
+        "compliantScalePlaced": false,
+        "goodsForAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "largeRetailer": true,
+        "sellsByWeightUnweighed": true,
+        "salesAreaSqm": 1200,
+        "compliantScalePlaced": false,
+        "goodsForAbroad": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "largeRetailer": true,
+        "sellsByWeightUnweighed": true,
+        "salesAreaSqm": 300,
+        "compliantScalePlaced": true,
+        "goodsForAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "largeRetailer": true,
+        "sellsByWeightUnweighed": false,
+        "salesAreaSqm": 300,
+        "compliantScalePlaced": false,
+        "goodsForAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "largeRetailer": false,
+        "sellsByWeightUnweighed": true,
+        "salesAreaSqm": 300,
+        "compliantScalePlaced": false,
+        "goodsForAbroad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "largeRetailer": true,
+        "sellsByWeightUnweighed": true,
+        "salesAreaSqm": 300,
+        "compliantScalePlaced": false,
+        "goodsForAbroad": true
+      },
+      "supports": false
+    }
+  ]
+}

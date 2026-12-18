@@ -1,0 +1,107 @@
+{
+  "source": "R2983589L103:f78412133dc3e912eec24ff21012fcc4fd43a75e4cf501b47cb081c9b3effb0c",
+  "quote": "נוסע שהונפק לו כרטיס טיסה לטיסה שמועד המראתה הוקדם ביותר מחמש שעות ולא יותר משמונה שעות, וקיבל הודעה על כך ממפעיל הטיסה, מהמארגן או מנותן שירות סוכנות הנסיעות פחות מ־14 ימים לפני מועד הטיסה הנקוב בכרטיס הטיסה, יהיה זכאי להשבת תמורה או לכרטיס טיסה חלופי, לפי בחירתו.",
+  "effect": "The passenger is entitled, at their choice, to a refund or an alternative ticket.",
+  "limits": "Covers §8(א). The advance is measured in minutes, so exactly eight hours (480) passes and eight hours and one minute (481) does not, and exactly five hours (300) fails. The notice must come from a listed source: the flight operator, the organizer or the travel agency service provider (`noticeFromListedSource`); notice from an unrelated person does not count. `eligibleUnderSection2` stands for the passenger meeting the §2 eligibility conditions and not being excluded, for example a free ticket outside a loyalty scheme. Advances of more than eight hours (§8(ב)) and which benefit applies are not modeled.",
+  "facts": {
+    "ticketIssued": "Bool",
+    "eligibleUnderSection2": "Bool",
+    "minutesAdvanced": "Nat",
+    "noticeFromListedSource": "Bool",
+    "daysNoticeBeforeFlight": "Nat"
+  },
+  "when": "ticketIssued and eligibleUnderSection2 and minutesAdvanced > 300 and minutesAdvanced <= 480 and noticeFromListedSource and daysNoticeBeforeFlight < 14",
+  "requires": "minutesAdvanced > 300",
+  "examples": [
+    {
+      "input": {
+        "ticketIssued": true,
+        "eligibleUnderSection2": true,
+        "minutesAdvanced": 360,
+        "noticeFromListedSource": true,
+        "daysNoticeBeforeFlight": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "eligibleUnderSection2": true,
+        "minutesAdvanced": 480,
+        "noticeFromListedSource": true,
+        "daysNoticeBeforeFlight": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "eligibleUnderSection2": true,
+        "minutesAdvanced": 481,
+        "noticeFromListedSource": true,
+        "daysNoticeBeforeFlight": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "eligibleUnderSection2": true,
+        "minutesAdvanced": 300,
+        "noticeFromListedSource": true,
+        "daysNoticeBeforeFlight": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "eligibleUnderSection2": true,
+        "minutesAdvanced": 301,
+        "noticeFromListedSource": true,
+        "daysNoticeBeforeFlight": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "eligibleUnderSection2": true,
+        "minutesAdvanced": 360,
+        "noticeFromListedSource": true,
+        "daysNoticeBeforeFlight": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "eligibleUnderSection2": true,
+        "minutesAdvanced": 360,
+        "noticeFromListedSource": false,
+        "daysNoticeBeforeFlight": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": true,
+        "eligibleUnderSection2": false,
+        "minutesAdvanced": 360,
+        "noticeFromListedSource": true,
+        "daysNoticeBeforeFlight": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ticketIssued": false,
+        "eligibleUnderSection2": true,
+        "minutesAdvanced": 360,
+        "noticeFromListedSource": true,
+        "daysNoticeBeforeFlight": 13
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "source": "R3081331L330:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "לא יהיו זכויותיו של המבוטח כלפי המבטח בשל אותה חבות חלק מנכסיו, אלא יעברו לצד השלישי והוא יהיה רשאי לתבוע את המבטח על פי זכויות אלה",
+  "effect": "An insolvency event listed in §69(b) occurred to the liability-insurance insured, who is liable to a third party for a covered liability, so under §69(a) the insured's rights against the insurer for that liability are not part of the insured's assets but pass to the third party, who may sue the insurer on them.",
+  "limits": "liabilityInsurance means liability insurance (§65). The events are: bankruptcyEvent, the insured was declared bankrupt or reached a composition or arrangement with creditors in bankruptcy proceedings (§69(b)(1)); estateInsolvency, the insured died and an order was made to administer the estate in bankruptcy (§69(b)(2)); corporateEvent, for a corporation, a winding-up order, appointment of a receiver or manager of its business, or a voluntary winding-up resolution (§69(b)(3)); restructuringWindupOnly means the only corporate event is a voluntary winding-up for restructuring or merger, which §69(b)(3) excludes. Mapping these older terms to the Insolvency and Economic Rehabilitation Law, 2018, is left to the input. liableToThirdParty means the insured became liable to the third party, before or after the event; liabilityCovered means that liability is covered by the policy. The insurer's defenses against the insured remain available against the third party (not modeled). Guards are given separately here because §72(a)(2) keeps §69 for marine and aviation insurance: reinsurance and orderExcluded72b exclude it, marine or aviation insurance does not. specialProvisionElsewhere covers §73; madeOrRenewedFrom1982 reflects §75(b). §71 bars contracting out and protects the third party against acts of the insured, insurer, trustee, liquidator or receiver.",
+  "facts": {
+    "liabilityInsurance": "Bool",
+    "bankruptcyEvent": "Bool",
+    "estateInsolvency": "Bool",
+    "corporateEvent": "Bool",
+    "restructuringWindupOnly": "Bool",
+    "liableToThirdParty": "Bool",
+    "liabilityCovered": "Bool",
+    "reinsurance": "Bool",
+    "orderExcluded72b": "Bool",
+    "specialProvisionElsewhere": "Bool",
+    "madeOrRenewedFrom1982": "Bool"
+  },
+  "when": "liabilityInsurance and (bankruptcyEvent or estateInsolvency or (corporateEvent and not restructuringWindupOnly)) and liableToThirdParty and liabilityCovered and not reinsurance and not orderExcluded72b and not specialProvisionElsewhere and madeOrRenewedFrom1982",
+  "requires": "liableToThirdParty and liabilityCovered",
+  "examples": [
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": true,
+        "estateInsolvency": false,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": false,
+        "estateInsolvency": false,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": false,
+        "estateInsolvency": true,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": false,
+        "estateInsolvency": false,
+        "corporateEvent": true,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": false,
+        "estateInsolvency": false,
+        "corporateEvent": true,
+        "restructuringWindupOnly": true,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": true,
+        "estateInsolvency": false,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": false,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": true,
+        "estateInsolvency": false,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": false,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": false,
+        "bankruptcyEvent": true,
+        "estateInsolvency": false,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": true,
+        "estateInsolvency": false,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": true,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": true,
+        "estateInsolvency": false,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": true,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": true,
+        "estateInsolvency": false,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": true,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "bankruptcyEvent": true,
+        "estateInsolvency": false,
+        "corporateEvent": false,
+        "restructuringWindupOnly": false,
+        "liableToThirdParty": true,
+        "liabilityCovered": true,
+        "reinsurance": false,
+        "orderExcluded72b": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": false
+      },
+      "supports": false
+    }
+  ]
+}

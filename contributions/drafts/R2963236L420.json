@@ -1,0 +1,142 @@
+{
+  "source": "R2963236L420:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
+  "quote": "שר העבודה לא יתקין תקנות, להוציא תקנות על פי [[הסעיפים 10]], [[31]] [[ו-32]], אלא לאחר התיעצות עם המועצה לעניני נוער עובד המוקמת על פי [[סעיף 30]].",
+  "effect": "Section 42(ב) does not bar the Minister of Labor from making a regulation under this Law when either (a) the regulation is under section 10, 31 or 32, which the subsection exempts from its consultation rule, or (b) the Minister consulted the Council for Working Youth itself on the regulation and completed that consultation on a day before the day the regulation was made (a coarse day-count proxy for 'after').",
+  "limits": "Models only the consultation precondition in 42(ב), not whether a regulation is valid. The text states no consequence for skipping consultation, so invalidity is a legal judgment left open. basisSection is an external judgment of the section under which the regulation is made; use 42 for the general power in 42(א). The exempt sections are 10, 31 and 32 as numbered in this revision (this revision has no 10א, 31א or 32א). A regulation resting on both an exempt and a non-exempt basis is not modeled. Sections 9, 11 and 33 give the Minister no regulation-making power and appear in the examples only as numeric near-miss controls next to 10 and 32; sections 6 and 7 are real regulation powers that are not exempt. Only instruments that are regulations (תקנות) under this Law are modeled: the notices in 30(ג) and 31(ב) and the curriculum fixed under 27א(ג) are not regulations, and whether the 'הוראות' under 28א(ב) count as regulations caught by 42(ב) is not decided. consultedCouncil is an external judgment that the Minister consulted the Council under section 30 itself, not only a committee (section 30א withholds from committees the power to advise on regulations under section 42) or other advisers, that the Council existed, and that the consultation concerned the regulation being made. Whether a consultation on a general topic or on a materially different draft counts, and the effect of a substantial change to the text after consultation, are not decided and not modeled. Whether a Council not yet established, vacant or without a quorum can be consulted is not decided. What form the Minister's consultation takes and whether he must follow the advice are not stated: section 30(ה) lets the Council set its own proceedings and work only to the extent regulations have not, and says nothing about how the Minister consults. Consultation is read as advice, not approval, and agreement is not modeled. Days are whole days on one fictional calendar. consultationDay is the day the consultation was completed. It is conventionally 0 when consultedCouncil is false; example 6 deliberately uses a dated consultation with a committee or other adviser, which does not count, to show that a date alone is not enough. makingDay is the day the Minister finally made (signed) the regulation. Publication, entry into force and any required Knesset committee approval are not modeled, and whether consultation must precede submission to that committee or only the final signing is unresolved. The words meaning 'only after consultation' are read as consultation first, so a later consultation does not cure an earlier regulation. Day counts cannot show order within one day, so the same-day case (example 3) records 'not established by day counts', not 'barred'. The exemption is read from the natural sense of the words 'other than regulations under sections 10, 31 and 32'. A competing reading that the Council must also be consulted on those regulations is not adopted. Other requirements are omitted, for example (the list is illustrative, not exhaustive): consultation with the Minister of Health (sections 10 and 16(ב)); approval of the Knesset Labor and Welfare Committee (for example 27א(ג) for the duration of studies, 27ז(ב), and rules under 27ו(ב)); and publication. The title 'Minister of Labor' used here, 'Minister of Labor and Welfare' used elsewhere in the Law (for example section 40) and 'Minister of Industry, Trade and Employment' (used in 28א(ב) and 29א) are treated as one office for this model; whether the last is the 'שר העבודה' of 42(ב) is an unresolved assumption. Assumes the pinned text applies on the relevant date. The Lean proof of the required condition follows from the sufficient condition by dropping the consultedCouncil conjunct, so it is not independent legal support; it records only the ordering half. A failed test leaves other grounds open.",
+  "facts": {
+    "basisSection": "Nat",
+    "consultedCouncil": "Bool",
+    "consultationDay": "Nat",
+    "makingDay": "Nat"
+  },
+  "when": "(consultedCouncil and consultationDay < makingDay) or basisSection == 10 or basisSection == 31 or basisSection == 32",
+  "requires": "consultationDay < makingDay or basisSection == 10 or basisSection == 31 or basisSection == 32",
+  "examples": [
+    {
+      "input": {
+        "basisSection": 42,
+        "consultedCouncil": true,
+        "consultationDay": 10,
+        "makingDay": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "basisSection": 6,
+        "consultedCouncil": true,
+        "consultationDay": 3,
+        "makingDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "basisSection": 42,
+        "consultedCouncil": true,
+        "consultationDay": 10,
+        "makingDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basisSection": 42,
+        "consultedCouncil": true,
+        "consultationDay": 12,
+        "makingDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basisSection": 42,
+        "consultedCouncil": false,
+        "consultationDay": 0,
+        "makingDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basisSection": 42,
+        "consultedCouncil": false,
+        "consultationDay": 5,
+        "makingDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basisSection": 10,
+        "consultedCouncil": false,
+        "consultationDay": 0,
+        "makingDay": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "basisSection": 31,
+        "consultedCouncil": false,
+        "consultationDay": 0,
+        "makingDay": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "basisSection": 32,
+        "consultedCouncil": false,
+        "consultationDay": 0,
+        "makingDay": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "basisSection": 9,
+        "consultedCouncil": false,
+        "consultationDay": 0,
+        "makingDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basisSection": 11,
+        "consultedCouncil": false,
+        "consultationDay": 0,
+        "makingDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basisSection": 33,
+        "consultedCouncil": false,
+        "consultationDay": 0,
+        "makingDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basisSection": 7,
+        "consultedCouncil": false,
+        "consultationDay": 0,
+        "makingDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basisSection": 10,
+        "consultedCouncil": true,
+        "consultationDay": 12,
+        "makingDay": 11
+      },
+      "supports": true
+    }
+  ]
+}

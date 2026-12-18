@@ -1,0 +1,106 @@
+{
+  "source": "R3037789L82:ef39e381cec80f2df2a1ce3d2b74a71477671aa6602f456ccd3f1947592f4a27",
+  "quote": "המעסיק חייב לשלם לעובד בעד ימי החופשה דמי חופשה בסכום השווה לשכרו הרגיל",
+  "effect": "The vacation pay paid so far for these annual-leave days is less than the worker's regular wage for them, so the employer has not yet discharged its §10(a) duty and a balance of vacation pay remains owed.",
+  "limits": "regularWageForDays is the amount computed externally under §10(b)-(c) and any regulations under §14(a): for a monthly (or longer-period) worker, the wage he would have received for the same time had he kept working; for a worker paid otherwise, the average daily wage of the preceding quarter (divided by ninety, or the fullest quarter in the preceding twelve months at the worker's choice) times the leave days; wage means pay for regular hours unless an approved collective agreement provides otherwise, excluding special expenses not incurred during the leave. Disputes on the computation go to the regional labour court (§14(b)). Guards: excludedBySection35 (agricultural worker paid wholly in crop share, services or kind; casual worker not for the employer's business or profession); lostUnderSection12 (the worker did regular paid work during the leave and so lost vacation pay); vacationCompensationRegime (a daily worker employed fewer than 75 consecutive days or a work-group member, for whom §§15 and 34 require vacation compensation of at least 4% instead). The due date under §11 is not modeled: the draft states the shortfall, not that the payment is already late. Not modeled: leave entitlement and length (§§3-5), redemption (§13), penalties (§28), and greater rights under §38. State employees are covered (§33). A false result only means this draft does not show a shortfall.",
+  "facts": {
+    "annualLeaveDaysTaken": "Nat",
+    "regularWageForDays": "Nat",
+    "vacationPayPaid": "Nat",
+    "excludedBySection35": "Bool",
+    "lostUnderSection12": "Bool",
+    "vacationCompensationRegime": "Bool"
+  },
+  "when": "annualLeaveDaysTaken > 0 and not excludedBySection35 and not lostUnderSection12 and not vacationCompensationRegime and vacationPayPaid < regularWageForDays",
+  "requires": "vacationPayPaid < regularWageForDays and not lostUnderSection12",
+  "examples": [
+    {
+      "input": {
+        "annualLeaveDaysTaken": 5,
+        "regularWageForDays": 2500,
+        "vacationPayPaid": 2499,
+        "excludedBySection35": false,
+        "lostUnderSection12": false,
+        "vacationCompensationRegime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "annualLeaveDaysTaken": 5,
+        "regularWageForDays": 2500,
+        "vacationPayPaid": 2500,
+        "excludedBySection35": false,
+        "lostUnderSection12": false,
+        "vacationCompensationRegime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualLeaveDaysTaken": 5,
+        "regularWageForDays": 2500,
+        "vacationPayPaid": 0,
+        "excludedBySection35": false,
+        "lostUnderSection12": false,
+        "vacationCompensationRegime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "annualLeaveDaysTaken": 5,
+        "regularWageForDays": 2500,
+        "vacationPayPaid": 2600,
+        "excludedBySection35": false,
+        "lostUnderSection12": false,
+        "vacationCompensationRegime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualLeaveDaysTaken": 0,
+        "regularWageForDays": 2500,
+        "vacationPayPaid": 2499,
+        "excludedBySection35": false,
+        "lostUnderSection12": false,
+        "vacationCompensationRegime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualLeaveDaysTaken": 5,
+        "regularWageForDays": 2500,
+        "vacationPayPaid": 2499,
+        "excludedBySection35": true,
+        "lostUnderSection12": false,
+        "vacationCompensationRegime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualLeaveDaysTaken": 5,
+        "regularWageForDays": 2500,
+        "vacationPayPaid": 2499,
+        "excludedBySection35": false,
+        "lostUnderSection12": true,
+        "vacationCompensationRegime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "annualLeaveDaysTaken": 5,
+        "regularWageForDays": 2500,
+        "vacationPayPaid": 2499,
+        "excludedBySection35": false,
+        "lostUnderSection12": false,
+        "vacationCompensationRegime": true
+      },
+      "supports": false
+    }
+  ]
+}

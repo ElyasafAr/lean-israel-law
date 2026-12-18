@@ -1,0 +1,151 @@
+{
+  "source": "R3084928L377:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "נעברה עבירה לפי חוק זה בידי תאגיד או בידי עובד מעובדיו, חזקה היא כי נושא משרה בתאגיד הפר את חובתו לפי סעיף קטן (א), אלא אם כן הוכיח שעשה כל שניתן כדי למלא את חובתו.",
+  "effect": "When an offence under this law (the Women's Employment Law) was committed by a corporation or by one of its employees, an office holder of that corporation (an active manager, a partner other than a limited partner, or the official responsible for the area of the offence) is presumed to have breached the duty in §15(א) to supervise and to do all that is possible to prevent offences under this law, unless he proved that he did all that was possible to fulfil it. A rebuttable presumption only, not a finding of breach, liability or penalty.",
+  "limits": "Models only the presumption in §15(ב), not the duty or the fine in §15(א) and not liability. The rule is applied once per person. offenceByCorporation and offenceByEmployee are judgments about the one corporation concerned: an offence under this law was committed by the corporation or by one of its employees. activeManager, partner, limitedPartner, responsibleForOffenceArea and provedAllPossible all describe the same one person, the possible office holder. Mixing facts about different people (for example one manager's role with another partner's proof) gives a wrong answer. The text does not say at what time office-holder status is judged. The model assumes it is the time of the offence, so a former or later office holder is not addressed. The text does not say whether a finding or conviction is first needed, who counts as its employee (for example a worker of a manpower contractor) or whether a breach of §15(א) can itself be the triggering offence. The model takes no side. activeManager, partner with limitedPartner, and responsibleForOffenceArea follow the three groups in the §15(א) definition of office holder, which applies 'in this section' and so also to (ב): an active manager, a partner other than a limited partner, and an official responsible on behalf of the corporation for the area in which the offence was committed. responsibleForOffenceArea is true only for the area of the offence, not for an unrelated area. The law has no general definitions section, so 'active manager', 'official', 'responsible' and 'area' are not defined and are taken as external judgments. The limited-partner exception is read as qualifying only the partner category (partner and not limitedPartner), so a limited partner who is also an active manager or the responsible official stays covered (Example 11); a narrower reading would exclude him. limitedPartner matters only when partner is true. Whether a partnership is a corporation for this purpose is not decided. The literal reading is followed: an active manager or partner is within the presumption even if he has no link to the area of the offence (Example 1). A narrower reading that confines (ב) to office holders connected with the offence is not modeled. provedAllPossible is an external judgment that he proved, and did not merely claim, that he did all that was possible. The text sets no standard of proof and does not say who decides. What counts as 'all that was possible' (everything conceivable, or everything reasonably feasible in the circumstances) is not settled by the text. The model leaves it to whoever sets provedAllPossible, and a claim that is not proved leaves it false. When it is true this rule makes no claim and the breach may still be shown by other means (Examples 5 and 6). Example 7 has no qualifying offence, Example 8 has no office-holder category true and Example 10 has only a limited partner. requires restates two conjuncts of when (an offence by the corporation or an employee, and no successful rebuttal), so the implication check is trivial and the real test is the replay of the examples. The passage has no numeric threshold, so each condition is flipped on its own instead of boundary tests. Not modeled: limits on presumptions in criminal proceedings, the fine under §61(א)(3) of the Penal Law, §14 offences, §18 (cooperative societies), §19 (the State) and the dates from which §15, tagged תשס\"ז-8, applies. The staged revision 3084928 was not checked against later amendments. A failed test leaves other grounds open.",
+  "facts": {
+    "offenceByCorporation": "Bool",
+    "offenceByEmployee": "Bool",
+    "activeManager": "Bool",
+    "partner": "Bool",
+    "limitedPartner": "Bool",
+    "responsibleForOffenceArea": "Bool",
+    "provedAllPossible": "Bool"
+  },
+  "when": "(offenceByCorporation or offenceByEmployee) and (activeManager or (partner and not limitedPartner) or responsibleForOffenceArea) and not provedAllPossible",
+  "requires": "(offenceByCorporation or offenceByEmployee) and not provedAllPossible",
+  "examples": [
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": true,
+        "activeManager": false,
+        "partner": true,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": true,
+        "activeManager": false,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": true,
+        "activeManager": true,
+        "partner": true,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": true,
+        "activeManager": false,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": true,
+        "limitedPartner": true,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": true,
+        "limitedPartner": true,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": true
+    }
+  ]
+}

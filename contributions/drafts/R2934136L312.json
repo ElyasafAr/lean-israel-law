@@ -1,0 +1,61 @@
+{
+  "source": "R2934136L312:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": ": (1) הוגשה הבקשה בידי המשלם - יזהה נותן שירותי התשלום את המשלם באמצעות פרט אימות מוגבר;\n: (2) הוגשה הבקשה באמצעות המוטב - יזהה נותן שירותי התשלום את המשלם כאמור בפסקה (1) ויקבל את הסכמתו המפורשת למתן ההרשאה, או יוודא כי המוטב זיהה את המשלם כאמור וקיבל את הסכמתו המפורשת למתן ההרשאה;",
+  "effect": "The identification and consent requirements for a debit authorization request are met.",
+  "limits": "Covers paragraphs (1)-(2) of §33. Response timing and notice are not modeled.",
+  "facts": {
+    "submittedViaPayee": "Bool",
+    "providerIdentifiedPayerWithStrongAuthentication": "Bool",
+    "providerGotExplicitConsent": "Bool",
+    "providerVerifiedPayeeIdentifiedAndGotConsent": "Bool"
+  },
+  "when": "(not submittedViaPayee and providerIdentifiedPayerWithStrongAuthentication) or (submittedViaPayee and ((providerIdentifiedPayerWithStrongAuthentication and providerGotExplicitConsent) or providerVerifiedPayeeIdentifiedAndGotConsent))",
+  "requires": "providerIdentifiedPayerWithStrongAuthentication or providerVerifiedPayeeIdentifiedAndGotConsent",
+  "examples": [
+    {
+      "input": {
+        "submittedViaPayee": true,
+        "providerIdentifiedPayerWithStrongAuthentication": true,
+        "providerGotExplicitConsent": true,
+        "providerVerifiedPayeeIdentifiedAndGotConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedViaPayee": true,
+        "providerIdentifiedPayerWithStrongAuthentication": true,
+        "providerGotExplicitConsent": false,
+        "providerVerifiedPayeeIdentifiedAndGotConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedViaPayee": false,
+        "providerIdentifiedPayerWithStrongAuthentication": true,
+        "providerGotExplicitConsent": false,
+        "providerVerifiedPayeeIdentifiedAndGotConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedViaPayee": true,
+        "providerIdentifiedPayerWithStrongAuthentication": false,
+        "providerGotExplicitConsent": true,
+        "providerVerifiedPayeeIdentifiedAndGotConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedViaPayee": true,
+        "providerIdentifiedPayerWithStrongAuthentication": false,
+        "providerGotExplicitConsent": true,
+        "providerVerifiedPayeeIdentifiedAndGotConsent": true
+      },
+      "supports": true
+    }
+  ]
+}

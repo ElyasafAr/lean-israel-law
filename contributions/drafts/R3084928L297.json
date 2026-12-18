@@ -1,0 +1,301 @@
+{
+  "source": "R3084928L297:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "עובדת או עובד יודיעו למעסיקם על כל אחד מאלה, לפי העניין, סמוך למועד התרחשותו",
+  "effect": "Supports a duty on the employee to tell the employer, close to the time it happens, that a process already notified to the employer has stopped: an adoption (for an international adoption, through the same recognized association that gave the notice), a surrogate mother's pregnancy, or foster care.",
+  "limits": "Only the existence of the duty is modeled, and all facts concern one employee. The quote is the lead-in clause. The three triggers are read from items (1)-(3) of 9ז and from the definitions in 9ד(א), 9ה(א) and 9ו(א). Not modeled: what counts as close to the time (the text gives no number of days), any sanction for late or missing notice, whether the employer learning of the stop another way excuses the notice, and whether a stop after the child was received or after the nine-month periods in 9ד(ב)(5), 9ה(ב)(4) and 9ו(ב)(4) still triggers the duty. 9ג(ב) ends the extended protections when the process or pregnancy is stopped (הופסק), not when notice of the stop is given; that interaction is not modeled. Each notice fact means the employee gave the employer the notice defined in 9ד(א), 9ה(א) or 9ו(א). All elements of those definitions are assumed met, except the over-six-months element of the foster definition, which is tested through fosterPlannedMonths, the planned period stated in the notice (whole months rounded up; six months and one day is 7). The foster child age limit of ten sits in the definitions of an adoptive parent and a foster parent, not in the notice definitions that 9ז cites, so it is not a condition here. The text does not define a stop (הפסקה). The draft reads a normal birth followed by handover, or a completed adoption, as completion and not as a stop, because 9ד-9ו treat receipt of the child as a separate endpoint; this is a reading and not stated in the text. Edge cases are left to the caller: a miscarriage, a withdrawal, a halt after the child was received, a foster placement that never began and one that ended after the child arrived. For an international adoption only a stop through the recognized association that gave the notice is modeled. The required condition only says that the stop belongs to the same process the employee notified (שלגביו, שלגביה); it is weaker than the sufficient condition. Dates, commencement and amendment history were not checked, and the draft does not show the law is in force today. False means this rule alone does not establish the duty; other rules may still apply.",
+  "facts": {
+    "adoptionNotice": "Bool",
+    "adoptionStopped": "Bool",
+    "intercountryAdoption": "Bool",
+    "sameAssociation": "Bool",
+    "surrogateNotice": "Bool",
+    "surrogatePregnancyStopped": "Bool",
+    "fosterNotice": "Bool",
+    "fosterPlannedMonths": "Nat",
+    "fosterStopped": "Bool"
+  },
+  "when": "(adoptionNotice and adoptionStopped and (not intercountryAdoption or sameAssociation)) or (surrogateNotice and surrogatePregnancyStopped) or (fosterNotice and fosterPlannedMonths > 6 and fosterStopped)",
+  "requires": "(adoptionNotice and adoptionStopped) or (surrogateNotice and surrogatePregnancyStopped) or (fosterNotice and fosterStopped)",
+  "examples": [
+    {
+      "input": {
+        "adoptionNotice": true,
+        "adoptionStopped": true,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": true,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": true,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": true,
+        "adoptionStopped": true,
+        "intercountryAdoption": true,
+        "sameAssociation": true,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionNotice": true,
+        "adoptionStopped": true,
+        "intercountryAdoption": true,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": true,
+        "intercountryAdoption": true,
+        "sameAssociation": true,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": true,
+        "surrogatePregnancyStopped": true,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": true,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": true,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": true,
+        "fosterPlannedMonths": 7,
+        "fosterStopped": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": true,
+        "fosterPlannedMonths": 6,
+        "fosterStopped": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": true,
+        "fosterPlannedMonths": 12,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 7,
+        "fosterStopped": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": true,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 7,
+        "fosterStopped": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": true,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": true,
+        "fosterPlannedMonths": 7,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": true,
+        "fosterNotice": true,
+        "fosterPlannedMonths": 7,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": true,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": true,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": false,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": true,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 7,
+        "fosterStopped": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": true,
+        "adoptionStopped": false,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": true,
+        "fosterNotice": false,
+        "fosterPlannedMonths": 0,
+        "fosterStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adoptionNotice": true,
+        "adoptionStopped": true,
+        "intercountryAdoption": false,
+        "sameAssociation": false,
+        "surrogateNotice": false,
+        "surrogatePregnancyStopped": false,
+        "fosterNotice": true,
+        "fosterPlannedMonths": 7,
+        "fosterStopped": false
+      },
+      "supports": true
+    }
+  ]
+}

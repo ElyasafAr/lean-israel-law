@@ -1,0 +1,194 @@
+{
+  "source": "R2934136L183:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "יפסיק נותן שירותי התשלום למשלם את ביצוע הוראת התשלום ואת חיוב המשלם מכוחה החל ממועד מסירת ההודעה על ידי המשלם",
+  "effect": "Supports that the payer's payment service provider that is a party to the guaranteed payment operation must stop executing the payment order and must not charge the payer under it for a charge that falls on or after the time the payer delivered the notice described in §17(a).",
+  "limits": "True means only that the stop duty of §17(a) is triggered for this charge. It is triggered by the payer's notice that the two conditions hold ('והודיע המשלם ... כי מתקיימים התנאים'). The condition facts describe the situation the payer notified; whether they actually held matters under §17(b), which lets the provider charge again after a written notice with reasons given at least 15 days before the charge, if it finds that the conditions were not met. That later re-charge is not modeled, so true is about the initial stop only. §17(d) (no liability for good-faith action on the notice) is not modeled. Binding: all facts concern one underlying transaction (עסקת יסוד) between this payer and this payee for the sale of property or a service, one payment order given because of it, and one charge. guaranteedOperation means the payer gave the order because of that underlying transaction and the order was for a guaranteed payment operation as defined in §1 (the payer's provider undertakes to transfer the funds regardless of actual receipt from the payer); §17 does not cover non-guaranteed operations (example 5); revocation of ordinary orders is §16. providerIsPartyToOperation means the notified provider is the payer's provider that is a party to that guaranteed operation. Condition (1): itemNotSupplied is true if the property or service was not supplied at all; partial supply (§17(c), applying the section to the unsupplied part only where the charge is separable) is out of scope and treated as not modeled. agreedDeliveryDatePassed is the date agreed between payer and payee; if it has not passed, the condition is met only if payeeStoppedSupplyingPermanently (the payee permanently stopped supplying property or services of that kind) is true (examples 6 and 7). Condition (2): payerNotifiedPayeeOfCancellation is the payer's notice to the payee cancelling the underlying transaction; the text requires it 'ככל שהיה ניתן להודיע לו על כך', so it is excused when notifyingPayeeImpossible is true (example 8). Whether notice was possible is an external judgment. chargeOnOrAfterPayerNotice is true if the tested charge would be made at or after the time the payer delivered the notice to the provider; earlier charges are not affected by this section (example 9). Contracting out: contractedOutUnderSection51 is true if a valid term departs from §17 under §51(b) (a business customer with annual turnover above NIS 30 million or a higher amount set by order; §17 is not among the protected sections) or §51(c) (Government ministry, auxiliary unit or Bank of Israel). Transition: orderGivenOnOrAfterCommencement reflects §78(b)(1), under which the law applies only to payment orders given on or after the commencement day (14 October 2020, §77(a)); the 18-month deferral in §77(b) for closed-loop payment means is assumed past. §18 (insolvency of the payee) and §18א (aggravated-violation determinations) are separate routes, not modeled. Scope guard from the whole law: excludedOrExemptedBySection48 is true if the service or operation falls under §48(a) (services given by the Government or the Bank of Israel, services to a payment-system participant within its activity in payment systems, an operation under a bill as defined in the Bills of Exchange Ordinance, a transfer between a payment account and a consideration account managed by the same provider for the same customer, or a transfer between providers for themselves), or if regulations under §48(b) exempt this case (published: תקנות שירותי תשלום (פטור מהוראות החוק), התשפ\"ב-2022; not read here, their content is an external judgment). Whether the law reaches a provider that is not an Israeli resident (§47: only when it directs its services to customers in Israel and the customer is an Israeli resident) is assumed, not modeled. ATM services (§47א) are outside the law unless regulations apply it, and are not modeled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "guaranteedOperation": "Bool",
+    "providerIsPartyToOperation": "Bool",
+    "payerNotifiedProvider": "Bool",
+    "itemNotSupplied": "Bool",
+    "agreedDeliveryDatePassed": "Bool",
+    "payeeStoppedSupplyingPermanently": "Bool",
+    "payerNotifiedPayeeOfCancellation": "Bool",
+    "notifyingPayeeImpossible": "Bool",
+    "chargeOnOrAfterPayerNotice": "Bool",
+    "orderGivenOnOrAfterCommencement": "Bool",
+    "contractedOutUnderSection51": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
+  },
+  "when": "guaranteedOperation and providerIsPartyToOperation and payerNotifiedProvider and itemNotSupplied and (agreedDeliveryDatePassed or payeeStoppedSupplyingPermanently) and (payerNotifiedPayeeOfCancellation or notifyingPayeeImpossible) and chargeOnOrAfterPayerNotice and orderGivenOnOrAfterCommencement and not contractedOutUnderSection51 and not excludedOrExemptedBySection48",
+  "requires": "payerNotifiedProvider and guaranteedOperation and chargeOnOrAfterPayerNotice",
+  "examples": [
+    {
+      "input": {
+        "guaranteedOperation": true,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": true,
+        "itemNotSupplied": true,
+        "agreedDeliveryDatePassed": true,
+        "payeeStoppedSupplyingPermanently": false,
+        "payerNotifiedPayeeOfCancellation": true,
+        "notifyingPayeeImpossible": false,
+        "chargeOnOrAfterPayerNotice": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteedOperation": true,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": false,
+        "itemNotSupplied": true,
+        "agreedDeliveryDatePassed": true,
+        "payeeStoppedSupplyingPermanently": false,
+        "payerNotifiedPayeeOfCancellation": true,
+        "notifyingPayeeImpossible": false,
+        "chargeOnOrAfterPayerNotice": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteedOperation": true,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": true,
+        "itemNotSupplied": false,
+        "agreedDeliveryDatePassed": true,
+        "payeeStoppedSupplyingPermanently": false,
+        "payerNotifiedPayeeOfCancellation": true,
+        "notifyingPayeeImpossible": false,
+        "chargeOnOrAfterPayerNotice": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteedOperation": true,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": true,
+        "itemNotSupplied": true,
+        "agreedDeliveryDatePassed": true,
+        "payeeStoppedSupplyingPermanently": false,
+        "payerNotifiedPayeeOfCancellation": false,
+        "notifyingPayeeImpossible": false,
+        "chargeOnOrAfterPayerNotice": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteedOperation": false,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": true,
+        "itemNotSupplied": true,
+        "agreedDeliveryDatePassed": true,
+        "payeeStoppedSupplyingPermanently": false,
+        "payerNotifiedPayeeOfCancellation": true,
+        "notifyingPayeeImpossible": false,
+        "chargeOnOrAfterPayerNotice": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteedOperation": true,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": true,
+        "itemNotSupplied": true,
+        "agreedDeliveryDatePassed": false,
+        "payeeStoppedSupplyingPermanently": false,
+        "payerNotifiedPayeeOfCancellation": true,
+        "notifyingPayeeImpossible": false,
+        "chargeOnOrAfterPayerNotice": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteedOperation": true,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": true,
+        "itemNotSupplied": true,
+        "agreedDeliveryDatePassed": false,
+        "payeeStoppedSupplyingPermanently": true,
+        "payerNotifiedPayeeOfCancellation": true,
+        "notifyingPayeeImpossible": false,
+        "chargeOnOrAfterPayerNotice": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteedOperation": true,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": true,
+        "itemNotSupplied": true,
+        "agreedDeliveryDatePassed": true,
+        "payeeStoppedSupplyingPermanently": false,
+        "payerNotifiedPayeeOfCancellation": false,
+        "notifyingPayeeImpossible": true,
+        "chargeOnOrAfterPayerNotice": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "guaranteedOperation": true,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": true,
+        "itemNotSupplied": true,
+        "agreedDeliveryDatePassed": true,
+        "payeeStoppedSupplyingPermanently": false,
+        "payerNotifiedPayeeOfCancellation": true,
+        "notifyingPayeeImpossible": false,
+        "chargeOnOrAfterPayerNotice": false,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "guaranteedOperation": true,
+        "providerIsPartyToOperation": true,
+        "payerNotifiedProvider": true,
+        "itemNotSupplied": true,
+        "agreedDeliveryDatePassed": true,
+        "payeeStoppedSupplyingPermanently": false,
+        "payerNotifiedPayeeOfCancellation": true,
+        "notifyingPayeeImpossible": false,
+        "chargeOnOrAfterPayerNotice": true,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R2966242L200:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "יעבירו המעסיק למי שלו מיועד הסכום בתוך 30 ימים מהיום שבו רואים כמולן את השכר שממנו נוכה",
+  "effect": "The employer deducted an amount from wages under §25 and has not passed it on within 30 days from the day that wage is deemed overdue, so the employer breaches §25A(a).",
+  "limits": "deducted means the amount was deducted under §25. daysSinceDeterminingDay counts days from the day the wage the amount came from is deemed overdue (מולן): the 'determining day' in §1, the 9th day after the wage due date (21st for workers in prison-service labor). It does not run from the day the wage was actually paid; a wage paid late does not move the start. The determining day is not counted (Interpretation Law §10(a)); day 30 is still within the period and day 31 is late in the ordinary unadjusted period. Interpretation Law §10(c): rest, holiday and statutory day-off days count in a period unless they are its last days, so when the ordinary last day of the 30-day transfer window falls on such a day the period runs on to the next day that is not one. lastDayShiftedByRestDay is true in that case; with day 30 a rest day, a transfer on day 31 can still be timely, so the draft models only the ordinary unadjusted period and leaves a shifted last day unresolved (not supported), because the counted day may then still be inside the extended period. transferred means the amount reached the person it was meant for. otherMethodByEnactment means an enactment sets another way, which displaces the 30-day rule. Does not model the later subsections, delayed-wage compensation, criminal liability or which deductions are allowed.",
+  "facts": {
+    "deducted": "Bool",
+    "daysSinceDeterminingDay": "Nat",
+    "lastDayShiftedByRestDay": "Bool",
+    "transferred": "Bool",
+    "otherMethodByEnactment": "Bool"
+  },
+  "when": "deducted and not transferred and not otherMethodByEnactment and daysSinceDeterminingDay > 30 and not lastDayShiftedByRestDay",
+  "requires": "daysSinceDeterminingDay > 30",
+  "examples": [
+    {
+      "input": {
+        "deducted": true,
+        "transferred": false,
+        "otherMethodByEnactment": false,
+        "daysSinceDeterminingDay": 31,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deducted": true,
+        "transferred": false,
+        "otherMethodByEnactment": false,
+        "daysSinceDeterminingDay": 31,
+        "lastDayShiftedByRestDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deducted": true,
+        "transferred": false,
+        "otherMethodByEnactment": false,
+        "daysSinceDeterminingDay": 30,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deducted": true,
+        "transferred": true,
+        "otherMethodByEnactment": false,
+        "daysSinceDeterminingDay": 45,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deducted": true,
+        "transferred": false,
+        "otherMethodByEnactment": true,
+        "daysSinceDeterminingDay": 45,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deducted": false,
+        "transferred": false,
+        "otherMethodByEnactment": false,
+        "daysSinceDeterminingDay": 45,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deducted": true,
+        "daysSinceDeterminingDay": 26,
+        "lastDayShiftedByRestDay": false,
+        "transferred": false,
+        "otherMethodByEnactment": false
+      },
+      "supports": false
+    }
+  ]
+}

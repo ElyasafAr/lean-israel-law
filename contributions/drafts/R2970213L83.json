@@ -1,0 +1,55 @@
+{
+  "source": "R2970213L83:21628acf9f7bd8b56678476d319d4c5d19a67cc254d45bf542cadcd246795eb2",
+  "quote": "החובה לשלם ריבית פיגורים תחול מהיום שבו חלף המועד לתשלום שנקבע בחוזה המכר, ובלבד שחלפו שבעה ימים מהיום האמור",
+  "effect": "The duty to pay late-payment interest applies.",
+  "limits": "Covers §5ב(ב). The duty arises only if the delay continued for the qualifying seven days. `stillUnpaidAtEndOfSevenDays` is false when the buyer paid before that period ended, for example on day two: payment was late on the due date but day seven then no longer supports late interest. The maximum rate, the start-date computation and other limits are not modeled.",
+  "facts": {
+    "contractProvidesLateInterest": "Bool",
+    "stillUnpaidAtEndOfSevenDays": "Bool",
+    "daysSinceDue": "Nat"
+  },
+  "when": "contractProvidesLateInterest and stillUnpaidAtEndOfSevenDays and daysSinceDue >= 7",
+  "requires": "daysSinceDue >= 7",
+  "examples": [
+    {
+      "input": {
+        "contractProvidesLateInterest": true,
+        "stillUnpaidAtEndOfSevenDays": true,
+        "daysSinceDue": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractProvidesLateInterest": true,
+        "stillUnpaidAtEndOfSevenDays": true,
+        "daysSinceDue": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractProvidesLateInterest": true,
+        "stillUnpaidAtEndOfSevenDays": false,
+        "daysSinceDue": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractProvidesLateInterest": true,
+        "stillUnpaidAtEndOfSevenDays": false,
+        "daysSinceDue": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractProvidesLateInterest": false,
+        "stillUnpaidAtEndOfSevenDays": true,
+        "daysSinceDue": 7
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "source": "R2935355L121:e145fe8bc8178851e6718f598badfea19dbb3ff6a52a2297fab681db05068ca7",
+  "quote": "זכאי הוא לנכות מן המחיר את הסכום שבו פחת שווי הממכר עקב אי-ההתאמה לעומת שוויו לפי החוזה",
+  "effect": "The seller delivered a nonconforming item, did not fix it within a reasonable time after the buyer's notice, and the buyer chose neither enforcement nor rescission, so the buyer may deduct the claimed amount, which does not exceed the drop in value, from the price.",
+  "limits": "nonconformity means the seller breached §11. buyerKnewAtContract means the buyer knew of the nonconformity when the contract was made, so §12 bars relying on it. mayRelyOnNotice means the buyer's notice met §14, §15 or §16 (timely notice, hidden defect, or seller concealment); that is decided under those sections and is an input here. daysSinceNotice counts days since the buyer notified the seller; reasonableDays is the reasonable time to fix, an input, at least 1 day; a zero reasonable time is not supported (the text gives the seller time to cure). sellerFixed means the seller cured it. seeksEnforcementOrRescission means the buyer wants to enforce or rescind instead. claimedDeduction and valueDrop are in agorot; valueDrop is the drop in value against the contract value. The Sale Law is a default rule (§4(b)): another law or a contrary intent of the parties can displace it; agreementDisplaces covers that. Does not model damages or the amount of the price.",
+  "facts": {
+    "nonconformity": "Bool",
+    "buyerKnewAtContract": "Bool",
+    "mayRelyOnNotice": "Bool",
+    "daysSinceNotice": "Nat",
+    "reasonableDays": "Nat",
+    "sellerFixed": "Bool",
+    "seeksEnforcementOrRescission": "Bool",
+    "claimedDeduction": "Nat",
+    "valueDrop": "Nat",
+    "agreementDisplaces": "Bool"
+  },
+  "when": "nonconformity and not buyerKnewAtContract and mayRelyOnNotice and reasonableDays >= 1 and daysSinceNotice > reasonableDays and not sellerFixed and not seeksEnforcementOrRescission and claimedDeduction > 0 and claimedDeduction <= valueDrop and not agreementDisplaces",
+  "requires": "claimedDeduction <= valueDrop and daysSinceNotice > reasonableDays",
+  "examples": [
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 15,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 20000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": true,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": false,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 14,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": true,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": true,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50001,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": false,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 20,
+        "reasonableDays": 14,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 1,
+        "reasonableDays": 0,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonconformity": true,
+        "buyerKnewAtContract": false,
+        "mayRelyOnNotice": true,
+        "daysSinceNotice": 2,
+        "reasonableDays": 1,
+        "sellerFixed": false,
+        "seeksEnforcementOrRescission": false,
+        "claimedDeduction": 50000,
+        "valueDrop": 50000,
+        "agreementDisplaces": false
+      },
+      "supports": true
+    }
+  ]
+}

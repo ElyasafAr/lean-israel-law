@@ -1,0 +1,70 @@
+{
+  "source": "R3011349L83:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "העיצום הכספי ישולם בתוך 30 ימים מיום מסירת דרישת התשלום כאמור [[בסעיף 7]].",
+  "effect": "The time for paying the monetary sanction has passed.",
+  "limits": "Covers §10. The payment period is overdue only once the applicable payment period has ended (`effectivePaymentPeriodEnded`): day 31 counted from delivery with an adjusted effective last day still open does not pass, while day 31 with an unadjusted period does. Appeals, deferral and interest are not modeled.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "sanctionPaid": "Bool",
+    "daysSinceDemandDelivered": "Nat",
+    "effectivePaymentPeriodEnded": "Bool"
+  },
+  "when": "demandDelivered and not sanctionPaid and daysSinceDemandDelivered > 30 and effectivePaymentPeriodEnded",
+  "requires": "daysSinceDemandDelivered > 30",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": false,
+        "daysSinceDemandDelivered": 31,
+        "effectivePaymentPeriodEnded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": false,
+        "daysSinceDemandDelivered": 31,
+        "effectivePaymentPeriodEnded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": false,
+        "daysSinceDemandDelivered": 30,
+        "effectivePaymentPeriodEnded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": false,
+        "daysSinceDemandDelivered": 30,
+        "effectivePaymentPeriodEnded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": true,
+        "daysSinceDemandDelivered": 31,
+        "effectivePaymentPeriodEnded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "sanctionPaid": false,
+        "daysSinceDemandDelivered": 31,
+        "effectivePaymentPeriodEnded": true
+      },
+      "supports": false
+    }
+  ]
+}

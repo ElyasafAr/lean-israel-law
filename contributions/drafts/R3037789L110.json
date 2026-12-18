@@ -1,0 +1,117 @@
+{
+  "source": "R3037789L110:ef39e381cec80f2df2a1ce3d2b74a71477671aa6602f456ccd3f1947592f4a27",
+  "quote": "תמורת חופשה שמעסיק חייב לשלמה, יראוה כחוב המגיע ממנו לקרן החופשה או למי שיש לשלמה בהתאם לתקנות.",
+  "effect": "Vacation compensation (tmurat chufsha) that an employer is obliged to pay is deemed a debt owed by the employer to the vacation fund or to whoever must be paid under the regulations. Modeled here as outstanding only for the part not yet paid to that creditor (a modeling assumption, see limits).",
+  "limits": "Inputs, not decided here. (1) isVacationCompensation means statutory vacation compensation under §15(a)-(b) for a wage worker with 1 to 74 consecutive days and no written contract for a longer continuous period. Fund agreements for workers over 75 days (§15(ה), which calls those payments דמי חופשה, so §16 may not reach them), worker groups (§34) and the exclusions in §35 are inputs or unresolved. (2) payeeIsAuthorizedFund means the vacation fund of the worker's own sector (§15(b)) that the Minister set up or authorized under §1 and §18 and that has not had its authorization cancelled or been dissolved (§23; §24 lists funds whose authorization was cancelled). After cancellation the money goes as the Minister's order provides, which is not modeled. (3) payeeNamedByRegulation means a person to whom the regulations on another way of paying vacation compensation (§15(b), (d)) direct payment. Those regulations are not in the staged source, and the payee may be the worker or an intermediary. If both payee facts are true the section does not say who the creditor is, and the draft treats the debt as supported for either. (4) amountDue is the amount the employer is already obliged to pay, and amountPaidToCreditor is what has been paid to that creditor and not to anyone else. §15(c) sets payment to a fund at the start of the month after the work month. That date and the 'reasonable time' of §28(a)(2) are not modeled, so 'debt' means the deemed classification and not an overdue payment, and whether an accrued but not yet due amount counts as one the employer is obliged to pay is left to the reader. The unpaid-portion test (amountPaidToCreditor < amountDue) is a modeling assumption and not §16 text, which does not speak of partial payment: I read an employer who has paid in full as no longer obliged. The equality and just-over examples test that assumption, not the statute, and a false result means only that this section alone does not establish an outstanding debt. The example with no payee route is the control for the competing reading that the debt runs straight to the worker. §16 names only the fund or the regulation payee as creditor, and §30(b) separately speaks of 'the worker or the person to whom the compensation is payable', so this draft does not decide whether the worker may claim directly. It also does not decide enforcement, forum (compare §14(b)), offences (§28), interest, limitation (§31) or priority. Wage-like treatment is §17, and the transition when a worker passes 74 consecutive days is §15(c). Neither is modeled. The §16 heading carries the amendment tag תשע\"ד-2, which matches the 5774 law replacing the term מעביד with מעסיק, so a terminology change is the likely amendment. That is likely and not verified, and whether the text applies on a given date or work period was not checked. The requires condition (amountDue > 0) is only a weak sanity check that follows from the unpaid-portion test, not an independent statutory condition. A failed test leaves other grounds open.",
+  "facts": {
+    "isVacationCompensation": "Bool",
+    "payeeIsAuthorizedFund": "Bool",
+    "payeeNamedByRegulation": "Bool",
+    "amountDue": "Nat",
+    "amountPaidToCreditor": "Nat"
+  },
+  "when": "isVacationCompensation and (payeeIsAuthorizedFund or payeeNamedByRegulation) and amountPaidToCreditor < amountDue",
+  "requires": "amountDue > 0",
+  "examples": [
+    {
+      "input": {
+        "isVacationCompensation": true,
+        "payeeIsAuthorizedFund": true,
+        "payeeNamedByRegulation": false,
+        "amountDue": 1200,
+        "amountPaidToCreditor": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVacationCompensation": true,
+        "payeeIsAuthorizedFund": true,
+        "payeeNamedByRegulation": false,
+        "amountDue": 1200,
+        "amountPaidToCreditor": 1199
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVacationCompensation": true,
+        "payeeIsAuthorizedFund": true,
+        "payeeNamedByRegulation": false,
+        "amountDue": 1200,
+        "amountPaidToCreditor": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVacationCompensation": true,
+        "payeeIsAuthorizedFund": true,
+        "payeeNamedByRegulation": false,
+        "amountDue": 1200,
+        "amountPaidToCreditor": 1201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVacationCompensation": false,
+        "payeeIsAuthorizedFund": true,
+        "payeeNamedByRegulation": false,
+        "amountDue": 1200,
+        "amountPaidToCreditor": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVacationCompensation": false,
+        "payeeIsAuthorizedFund": false,
+        "payeeNamedByRegulation": true,
+        "amountDue": 800,
+        "amountPaidToCreditor": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVacationCompensation": true,
+        "payeeIsAuthorizedFund": false,
+        "payeeNamedByRegulation": true,
+        "amountDue": 800,
+        "amountPaidToCreditor": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVacationCompensation": true,
+        "payeeIsAuthorizedFund": false,
+        "payeeNamedByRegulation": true,
+        "amountDue": 800,
+        "amountPaidToCreditor": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVacationCompensation": true,
+        "payeeIsAuthorizedFund": false,
+        "payeeNamedByRegulation": false,
+        "amountDue": 800,
+        "amountPaidToCreditor": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVacationCompensation": true,
+        "payeeIsAuthorizedFund": true,
+        "payeeNamedByRegulation": false,
+        "amountDue": 0,
+        "amountPaidToCreditor": 0
+      },
+      "supports": false
+    }
+  ]
+}

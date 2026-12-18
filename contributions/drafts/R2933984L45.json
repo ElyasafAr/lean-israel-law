@@ -1,0 +1,95 @@
+{
+  "source": "R2933984L45:8629cc185c71600946a87f7fc6ac6af07e1b913860b213bf52dcde96b2158528",
+  "quote": "לא יהיה הדייר הממשיך רשאי להמשיך ולהתגורר בדירה הציבורית עם קרוביו, והוא יפנה את הדירה הציבורית בתוך תשעה חודשים מהמועד שבו נמסרה לו הודעה",
+  "effect": "The continuing tenant may no longer remain in this public apartment.",
+  "limits": "Covers §3(א) after the nine months have passed. A continuing tenant with their own entitlement under the rules is outside it (§3(ב)), though may have to move to another allocated apartment. Who is a continuing tenant, delivery of notice, appeals, extensions and eviction procedure are not modeled.",
+  "facts": {
+    "continuingTenant": "Bool",
+    "entitledPersonDied": "Bool",
+    "movedToNursingHome": "Bool",
+    "hasOwnEntitlement": "Bool",
+    "noticeDelivered": "Bool",
+    "monthsSinceNotice": "Nat"
+  },
+  "when": "continuingTenant and (entitledPersonDied or movedToNursingHome) and not hasOwnEntitlement and noticeDelivered and monthsSinceNotice > 9",
+  "requires": "not hasOwnEntitlement and noticeDelivered",
+  "examples": [
+    {
+      "input": {
+        "continuingTenant": true,
+        "entitledPersonDied": true,
+        "movedToNursingHome": false,
+        "hasOwnEntitlement": false,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "continuingTenant": true,
+        "entitledPersonDied": true,
+        "movedToNursingHome": false,
+        "hasOwnEntitlement": false,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingTenant": true,
+        "entitledPersonDied": false,
+        "movedToNursingHome": true,
+        "hasOwnEntitlement": false,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "continuingTenant": true,
+        "entitledPersonDied": false,
+        "movedToNursingHome": false,
+        "hasOwnEntitlement": false,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingTenant": true,
+        "entitledPersonDied": true,
+        "movedToNursingHome": false,
+        "hasOwnEntitlement": true,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingTenant": true,
+        "entitledPersonDied": true,
+        "movedToNursingHome": false,
+        "hasOwnEntitlement": false,
+        "noticeDelivered": false,
+        "monthsSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingTenant": false,
+        "entitledPersonDied": true,
+        "movedToNursingHome": false,
+        "hasOwnEntitlement": false,
+        "noticeDelivered": true,
+        "monthsSinceNotice": 10
+      },
+      "supports": false
+    }
+  ]
+}

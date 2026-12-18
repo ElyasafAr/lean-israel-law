@@ -1,0 +1,150 @@
+{
+  "source": "R3079166L59:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "העובד דרש בכתב מקבלן כוח האדם את תשלום שכר המינימום, מסר למעסיק בפועל הודעה בכתב ולפיה מסר את הדרישה האמורה, ושכר המינימום לא שולם על ידי קבלן כוח האדם עד תום 21 ימים ממועד מסירת ההודעה",
+  "effect": "The employee of a manpower contractor demanded the minimum wage from the contractor in writing, gave the actual employer written notice of that demand, and the contractor did not pay within 21 days of delivery of the notice, so under §6א(a)(1) the employee's right to the unpaid minimum wage also runs against the actual employer.",
+  "limits": "contractorEmployee means the employee is employed by a manpower contractor and placed with this actual employer (terms as defined in the Employment of Workers by Manpower Contractors Law, via §1). entitledUnderS2 means the employee is owed minimum wage under §2 for the period in question (aged 18 or over, or covered by regulations under §§16-17 at the rate they set); age and part-time computations are inputs. writtenDemandToContractor and writtenNoticeToActualEmployer refer to the same unpaid minimum wage; a demand and notice given by a workers' organization as §6א(a)(1) allows count as given. daysSinceNoticeDelivered counts days from delivery of the notice to the actual employer (not from sending, and not from the demand); under Interpretation Law §10(a) the delivery day is not counted, so the period ends at the end of day 21. contractorPaidByEndOfPeriod means the contractor paid that minimum wage by the end of the period; stillUnpaid means it remains unpaid on the tested day. lastDayShiftedByRestDay: the ordinary last day of the 21-day period falls on a rest day or holiday, so under Interpretation Law §10(c) (sources/2934042.txt) the period may run on to the next day that is not one; whether §10(c) applies here is unresolved and such cases are left unsupported. Branches (a)(2) (labor inspector notice) and (a)(3) (claim against both) are not modeled. Does not model the 'determining day' for wage-delay compensation under §6א(b), §14א criminal liability or §15א limitation.",
+  "facts": {
+    "contractorEmployee": "Bool",
+    "entitledUnderS2": "Bool",
+    "writtenDemandToContractor": "Bool",
+    "writtenNoticeToActualEmployer": "Bool",
+    "daysSinceNoticeDelivered": "Nat",
+    "contractorPaidByEndOfPeriod": "Bool",
+    "stillUnpaid": "Bool",
+    "lastDayShiftedByRestDay": "Bool"
+  },
+  "when": "contractorEmployee and entitledUnderS2 and writtenDemandToContractor and writtenNoticeToActualEmployer and daysSinceNoticeDelivered > 21 and not lastDayShiftedByRestDay and not contractorPaidByEndOfPeriod and stillUnpaid",
+  "requires": "writtenNoticeToActualEmployer and daysSinceNoticeDelivered > 21",
+  "examples": [
+    {
+      "input": {
+        "contractorEmployee": true,
+        "entitledUnderS2": true,
+        "writtenDemandToContractor": true,
+        "writtenNoticeToActualEmployer": true,
+        "daysSinceNoticeDelivered": 22,
+        "contractorPaidByEndOfPeriod": false,
+        "stillUnpaid": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractorEmployee": true,
+        "entitledUnderS2": true,
+        "writtenDemandToContractor": true,
+        "writtenNoticeToActualEmployer": true,
+        "daysSinceNoticeDelivered": 21,
+        "contractorPaidByEndOfPeriod": false,
+        "stillUnpaid": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorEmployee": true,
+        "entitledUnderS2": true,
+        "writtenDemandToContractor": true,
+        "writtenNoticeToActualEmployer": true,
+        "daysSinceNoticeDelivered": 22,
+        "contractorPaidByEndOfPeriod": false,
+        "stillUnpaid": true,
+        "lastDayShiftedByRestDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorEmployee": true,
+        "entitledUnderS2": true,
+        "writtenDemandToContractor": true,
+        "writtenNoticeToActualEmployer": true,
+        "daysSinceNoticeDelivered": 40,
+        "contractorPaidByEndOfPeriod": false,
+        "stillUnpaid": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractorEmployee": true,
+        "entitledUnderS2": true,
+        "writtenDemandToContractor": true,
+        "writtenNoticeToActualEmployer": false,
+        "daysSinceNoticeDelivered": 22,
+        "contractorPaidByEndOfPeriod": false,
+        "stillUnpaid": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorEmployee": true,
+        "entitledUnderS2": true,
+        "writtenDemandToContractor": false,
+        "writtenNoticeToActualEmployer": true,
+        "daysSinceNoticeDelivered": 22,
+        "contractorPaidByEndOfPeriod": false,
+        "stillUnpaid": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorEmployee": true,
+        "entitledUnderS2": true,
+        "writtenDemandToContractor": true,
+        "writtenNoticeToActualEmployer": true,
+        "daysSinceNoticeDelivered": 22,
+        "contractorPaidByEndOfPeriod": true,
+        "stillUnpaid": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorEmployee": true,
+        "entitledUnderS2": true,
+        "writtenDemandToContractor": true,
+        "writtenNoticeToActualEmployer": true,
+        "daysSinceNoticeDelivered": 22,
+        "contractorPaidByEndOfPeriod": false,
+        "stillUnpaid": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorEmployee": true,
+        "entitledUnderS2": false,
+        "writtenDemandToContractor": true,
+        "writtenNoticeToActualEmployer": true,
+        "daysSinceNoticeDelivered": 22,
+        "contractorPaidByEndOfPeriod": false,
+        "stillUnpaid": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractorEmployee": false,
+        "entitledUnderS2": true,
+        "writtenDemandToContractor": true,
+        "writtenNoticeToActualEmployer": true,
+        "daysSinceNoticeDelivered": 22,
+        "contractorPaidByEndOfPeriod": false,
+        "stillUnpaid": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    }
+  ]
+}

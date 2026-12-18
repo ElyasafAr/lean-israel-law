@@ -1,0 +1,88 @@
+{
+  "source": "R2966242L42:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "נפטר עובד לפני ששולם שכר העבודה המגיע לו, ישולם שכר העבודה, על אף האמור בדיני הירושה, לידי מי שהעובד הורה לענין זה; לא הורה - ישולם לבן-זוגו",
+  "effect": "When an employee dies with some wages still unpaid and gave no direction about them, the unpaid wages are to be paid to the employee's spouse, read as notwithstanding the law of succession.",
+  "limits": "Sufficient condition for the spouse tier only. External judgments taken as given: that the employee died; that wages were due and still unpaid at death (whether a final partial period or a payday not yet reached counts as due is not settled); that a valid direction was or was not given; and who counts as a spouse (a common-law partner, a separated spouse or one in divorce proceedings is not settled here). Spouse status is judged at the date of death. The text does not say whether the date of death or the time of payment controls, and the time of payment is a competing reading. Where wages were partly paid before death, the draft applies the section to the unpaid remainder; the text says only that the wages due to him were not yet paid and does not say so expressly. unpaidWageAgorot is the net amount still owed, in agorot (one hundredth of a shekel). Any positive amount, however small, is within the text. The text sets no minimum or maximum, and the amount has no effect beyond being above zero. employeeDirectedPayee means a direction made for payment of the wages owed at death (the text says for this purpose). A routine section 6(a) instruction to pay the employee through a spouse or a bank during employment is not treated as one, and that is an external judgment. The text sets no form for the direction. Unlike section 6(a) it does not say in writing, so whether an oral direction, a will or a direction naming someone who cannot or will not receive payment counts is unresolved. The model reads a valid direction as taking priority over the spouse and does not decide whether the spouse is paid when the directed person cannot be paid. The override notwithstanding the law of succession sits in the clause about the directed payee. Applying it to the spouse tier, and reading it as removing any need for the spouse to be an heir or to hold an estate share, is an inference from the single sentence. No example tests it and the model has no succession-status fact. The requires field restates the no-direction and unpaid-balance conditions as a guard. Because when is a conjunction of the text's own conditions, requires is not an independent legal test, and its Lean proof is only conjunction elimination. Not modeled: the heir tier for an employee with no spouse (in the same sentence, left out here), the scope of work wages under section 1, deductions and set-off of debts or advances under section 25 (including 25(ב)), the payment date under section 12, the savings clause in section 34, severance pay and pensions (sections 16 and 20 apply separately), late-payment compensation, garnishment under section 8, tax, and whether this Wikisource revision is the law in force today. A failed test leaves other grounds open.",
+  "facts": {
+    "employeeDied": "Bool",
+    "unpaidWageAgorot": "Nat",
+    "employeeDirectedPayee": "Bool",
+    "hadSpouseAtDeath": "Bool"
+  },
+  "when": "employeeDied and unpaidWageAgorot > 0 and not employeeDirectedPayee and hadSpouseAtDeath",
+  "requires": "not employeeDirectedPayee and unpaidWageAgorot > 0",
+  "examples": [
+    {
+      "input": {
+        "employeeDied": true,
+        "unpaidWageAgorot": 420000,
+        "employeeDirectedPayee": false,
+        "hadSpouseAtDeath": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "unpaidWageAgorot": 1,
+        "employeeDirectedPayee": false,
+        "hadSpouseAtDeath": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "unpaidWageAgorot": 25000000,
+        "employeeDirectedPayee": false,
+        "hadSpouseAtDeath": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "unpaidWageAgorot": 0,
+        "employeeDirectedPayee": false,
+        "hadSpouseAtDeath": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "unpaidWageAgorot": 420000,
+        "employeeDirectedPayee": true,
+        "hadSpouseAtDeath": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "unpaidWageAgorot": 420000,
+        "employeeDirectedPayee": true,
+        "hadSpouseAtDeath": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "unpaidWageAgorot": 420000,
+        "employeeDirectedPayee": false,
+        "hadSpouseAtDeath": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": false,
+        "unpaidWageAgorot": 420000,
+        "employeeDirectedPayee": false,
+        "hadSpouseAtDeath": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "source": "R3099043L324:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "מצא העוסק כי גבה מהצרכן סכום עודף, ישיבו לצרכן בתוך ארבעה ימי עסקים",
+  "effect": "The trader must return the refund amount within four business days.",
+  "limits": "Covers a continuing transaction charged under a debit authorisation where the trader has found an excess charge. The exception applies when the refund amount is below the indexed threshold and the trader credits it at the next charge with a payment notice sent in time; the threshold and amounts are inputs in agorot and the timing of the notice is a supplied judgment. Interest, the fixed expense payment, the ten-day inquiry and written reply, and longer periods set by the minister are not modeled.",
+  "facts": {
+    "continuingTransaction": "Bool",
+    "debitAuthorisation": "Bool",
+    "excessFound": "Bool",
+    "refundAgorot": "Nat",
+    "thresholdAgorot": "Nat",
+    "creditedAtNextCharge": "Bool",
+    "noticeSentInTime": "Bool"
+  },
+  "when": "continuingTransaction and debitAuthorisation and excessFound and not (refundAgorot < thresholdAgorot and creditedAtNextCharge and noticeSentInTime)",
+  "requires": "continuingTransaction and excessFound",
+  "examples": [
+    {
+      "input": {
+        "continuingTransaction": true,
+        "debitAuthorisation": true,
+        "excessFound": true,
+        "refundAgorot": 10000,
+        "thresholdAgorot": 6090,
+        "creditedAtNextCharge": false,
+        "noticeSentInTime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "continuingTransaction": true,
+        "debitAuthorisation": true,
+        "excessFound": false,
+        "refundAgorot": 10000,
+        "thresholdAgorot": 6090,
+        "creditedAtNextCharge": false,
+        "noticeSentInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingTransaction": false,
+        "debitAuthorisation": true,
+        "excessFound": true,
+        "refundAgorot": 10000,
+        "thresholdAgorot": 6090,
+        "creditedAtNextCharge": false,
+        "noticeSentInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingTransaction": true,
+        "debitAuthorisation": false,
+        "excessFound": true,
+        "refundAgorot": 10000,
+        "thresholdAgorot": 6090,
+        "creditedAtNextCharge": false,
+        "noticeSentInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingTransaction": true,
+        "debitAuthorisation": true,
+        "excessFound": true,
+        "refundAgorot": 6089,
+        "thresholdAgorot": 6090,
+        "creditedAtNextCharge": true,
+        "noticeSentInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingTransaction": true,
+        "debitAuthorisation": true,
+        "excessFound": true,
+        "refundAgorot": 6090,
+        "thresholdAgorot": 6090,
+        "creditedAtNextCharge": true,
+        "noticeSentInTime": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "continuingTransaction": true,
+        "debitAuthorisation": true,
+        "excessFound": true,
+        "refundAgorot": 100,
+        "thresholdAgorot": 6090,
+        "creditedAtNextCharge": true,
+        "noticeSentInTime": false
+      },
+      "supports": true
+    }
+  ]
+}

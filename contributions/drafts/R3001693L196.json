@@ -1,0 +1,183 @@
+{
+  "source": "R3001693L196:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "מעסיק חייב לנהל משא ומתן בענינים המנויים [[בסעיף 1]], עם ארגון עובדים יציג לפי [[סעיף 3]], בהתארגנות ראשונית אצלו; אין באמור בהוראות סעיף זה כדי לחייב מעסיק לחתום על הסכם קיבוצי עם ארגון עובדים בהתארגנות ראשונית.",
+  "effect": "The employer must conduct negotiations on the section 1 matters with a workers' organization that is representative under section 3 in an initial organization at that employer. The duty is to negotiate. The section does not require the employer to sign a collective agreement.",
+  "limits": "Sufficient condition for the duty to negotiate only. The same section says it does not oblige signing, so no duty to sign is modeled. The content, timing, good-faith standard and remedies for refusing to negotiate are omitted. Representativeness follows section 3 (special collective agreement): the union's count of organized covered workers must be the largest and at least one third of all workers covered. members is the number of organized covered workers who are members of the union or whom it represents for the agreement. rivalMembers is the highest such count held by any single other union, counted the same way, not the sum of all rivals. Workers claimed by more than one union are assumed to have been allocated to one union before counting. coveredWorkers is the externally determined number of workers to whom the agreement would apply. At an initial organization no agreement exists yet, so this is a prospective unit. The condition members <= coveredWorkers is an input-consistency guard, not a legal condition: the text does not address impossible counts, and the examples with more members than covered workers are data-sanity cases. The largest-number test is read strictly (members > rivalMembers). The text is open on a shared maximum, and a literal reading might count each of two tied unions as holding the largest number. The strict test is under-inclusive on purpose, so a tie result means only that this rule alone does not establish representativeness. A sole union still needs the one-third floor. Section 4 (general agreements) is not used because this section points only to section 3. The counts, whether the topic is a section 1 matter (hiring or ending work, working conditions, labour relations, rights and duties of the organizations) and whether the organizing is at this employer are external findings or judgments. initialOrganizationAtEmployer is true only where a union that became representative under section 3 is organizing at this employer, which is all that the subsection (b) definition says. The text does not say whether an earlier agreement or another union already at the employer defeats the word initial. That is not modeled, so every true result holds only under the reading that (b) alone defines the term, and may be over-inclusive if it does not. Section 33טז disapplies sections 33ח to 33טו for a person barred by law from organizing. The draft turns that into one Bool, workersBarredFromOrganizing, which should be true only where the workers concerned are barred. A mixed group, and whether barred workers belong in the section 3 counts, are not modeled. That reading is an interpretation, because the text is phrased about the person barred. The State as employer is treated like any employer (section 33טו) and not modeled separately. The amendment years in the heading are not checked against the dates of the facts. A failed test leaves other grounds open.",
+  "facts": {
+    "section1Matter": "Bool",
+    "initialOrganizationAtEmployer": "Bool",
+    "workersBarredFromOrganizing": "Bool",
+    "members": "Nat",
+    "rivalMembers": "Nat",
+    "coveredWorkers": "Nat"
+  },
+  "when": "section1Matter and initialOrganizationAtEmployer and not workersBarredFromOrganizing and members <= coveredWorkers and members > rivalMembers and members * 3 >= coveredWorkers",
+  "requires": "members > 0",
+  "examples": [
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 40,
+        "rivalMembers": 10,
+        "coveredWorkers": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 30,
+        "rivalMembers": 20,
+        "coveredWorkers": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 30,
+        "rivalMembers": 20,
+        "coveredWorkers": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 31,
+        "rivalMembers": 30,
+        "coveredWorkers": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 30,
+        "rivalMembers": 30,
+        "coveredWorkers": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 35,
+        "rivalMembers": 36,
+        "coveredWorkers": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 1,
+        "rivalMembers": 0,
+        "coveredWorkers": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 5,
+        "rivalMembers": 0,
+        "coveredWorkers": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 2,
+        "rivalMembers": 0,
+        "coveredWorkers": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": true,
+        "members": 40,
+        "rivalMembers": 10,
+        "coveredWorkers": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section1Matter": false,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 40,
+        "rivalMembers": 10,
+        "coveredWorkers": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": false,
+        "workersBarredFromOrganizing": false,
+        "members": 40,
+        "rivalMembers": 10,
+        "coveredWorkers": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 60,
+        "rivalMembers": 10,
+        "coveredWorkers": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 0,
+        "rivalMembers": 0,
+        "coveredWorkers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section1Matter": true,
+        "initialOrganizationAtEmployer": true,
+        "workersBarredFromOrganizing": false,
+        "members": 51,
+        "rivalMembers": 0,
+        "coveredWorkers": 50
+      },
+      "supports": false
+    }
+  ]
+}

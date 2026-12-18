@@ -1,0 +1,95 @@
+{
+  "source": "R3008074L128:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "לא יבוא במקום פיצויי פיטורים אלא אם נקבע כך בהסכם הקיבוצי החל על המעסיק והעובד ובמידה שנקבע",
+  "effect": "The employer's fund payments may replace severance pay to the extent claimed, because a collective agreement or the minister's approval allows it to that extent.",
+  "limits": "paidToFund means the employer paid into a provident fund, pension fund or similar. offsetPct is the share of severance pay the employer says those payments replace; payments cannot replace more than the whole severance pay, so a claim above 100 is not supported even if cbaPct or approvedPct is higher. cbaProvides means the collective agreement that applies to the employer and the employee provides for replacement, up to cbaPct. ministerApproved means the Minister of Labor approved replacement, up to approvedPct. The general approval published in 1998 (י\"פ 4394) and its conditions are not encoded; whether it applies is an input. Does not model how severance itself is computed.",
+  "facts": {
+    "paidToFund": "Bool",
+    "offsetPct": "Nat",
+    "cbaProvides": "Bool",
+    "cbaPct": "Nat",
+    "ministerApproved": "Bool",
+    "approvedPct": "Nat"
+  },
+  "when": "paidToFund and offsetPct > 0 and offsetPct <= 100 and ((cbaProvides and offsetPct <= cbaPct) or (ministerApproved and offsetPct <= approvedPct))",
+  "requires": "cbaProvides or ministerApproved",
+  "examples": [
+    {
+      "input": {
+        "paidToFund": true,
+        "offsetPct": 72,
+        "cbaProvides": false,
+        "cbaPct": 0,
+        "ministerApproved": true,
+        "approvedPct": 72
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidToFund": true,
+        "offsetPct": 100,
+        "cbaProvides": false,
+        "cbaPct": 0,
+        "ministerApproved": true,
+        "approvedPct": 72
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidToFund": true,
+        "offsetPct": 100,
+        "cbaProvides": true,
+        "cbaPct": 100,
+        "ministerApproved": false,
+        "approvedPct": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidToFund": true,
+        "offsetPct": 100,
+        "cbaProvides": false,
+        "cbaPct": 100,
+        "ministerApproved": false,
+        "approvedPct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidToFund": false,
+        "offsetPct": 72,
+        "cbaProvides": false,
+        "cbaPct": 0,
+        "ministerApproved": true,
+        "approvedPct": 72
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidToFund": true,
+        "offsetPct": 150,
+        "cbaProvides": false,
+        "cbaPct": 0,
+        "ministerApproved": true,
+        "approvedPct": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidToFund": true,
+        "offsetPct": 101,
+        "cbaProvides": true,
+        "cbaPct": 150,
+        "ministerApproved": false,
+        "approvedPct": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "source": "R3011349L282:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "השר או מי שהוא הסמיך לעניין זה רשאי להורות על ביטולה של תעודת הכרה, הגבלתה או התלייתה לתקופה שיקבע, לאחר שנתן לבודק השכר המוסמך הזדמנות לטעון את טענותיו, בהתקיים אחד מאלה:\n: (1) התעודה ניתנה על יסוד מידע שגוי או כוזב;\n: (2) חדל להתקיים תנאי מהתנאים למתן תעודה לפי [[סעיף 40]];\n: (3) בודק השכר המוסמך גילה חוסר אחריות או רשלנות במילוי תפקידו, או פעל בניגוד עניינים.",
+  "effect": "The Minister of Industry, Trade and Employment, or a person the Minister authorized for this purpose, has the discretionary power (may, not must) to order revocation of a certified wage checker's recognition certificate, or its restriction or suspension for a period to be set, once the checker was first given an opportunity to make their claims and at least one of three grounds exists: (1) the certificate was granted on wrong or false information; (2) one of the conditions for granting a certificate under section 40 ceased to hold; (3) the checker showed irresponsibility or negligence in performing the role, or acted in a conflict of interest.",
+  "limits": "Sufficient condition for the existence of a power only. The word רשאי means the authority may act; it is not told to, and the rule does not choose among revocation, restriction and suspension or say whether the chosen measure is proportionate. The grounds are alternatives (בהתקיים אחד מאלה), so one is enough; paragraph (3) is split into two facts, irresponsibility or negligence and conflict of interest, and either suffices. Actor: השר is the Minister of Industry, Trade and Employment (section 2). The delegate must be authorized לעניין זה (for this matter), so a general delegation may not suffice. ministerOrAuthorizedDelegate is taken as a fact and the form of the authorization is not checked. Certificate: holdsCertificate is an inference, not an express condition of section 43. It is read from the section 2 definition (a certified wage checker is one who received a recognition certificate under chapter 6) and from the fact that the order acts on an existing certificate. It is true for a certificate in any current state, including one already suspended or restricted. Escalating a prior suspension or restriction, acting on a certificate already revoked, and the effect of any earlier order are not modeled. Hearing: hearingOfferedBeforeOrder records only that the opportunity was offered before the order (לאחר שנתן), not that the checker used it. It is false both when no hearing was offered and when the offer came only after the order. The text sets no form, notice period or deadline. The model does not require the hearing to concern the ground relied on, or to be given by the official who makes the order. If a purposive reading requires either, the sufficient condition is too broad; this is the first point for human review. Ground (1): the text does not say whose information it was. Wrong-or-false information is read to include an honest mistake, since it says שגוי או כוזב. על יסוד (on the basis of) may imply reliance or materiality, which is not modeled. Ground (2): grantConditionCeased covers any section 40(א) condition that no longer holds, namely a recognized profession or degree, no conviction or disciplinary offence that makes the person unfit (הורשע includes one whom a court or regional tribunal found to have committed the offence, לרבות), and completed training and exams as set by regulation. The regulations noted at section 40(ב) (2017) were not read; they may set or change the section 40(א)(3) conditions or add procedure for withdrawing a certificate. Whether a training condition, which is a past event, can cease is left to the human reviewer. Unresolved: whether a final-judgment finding of unfitness under section 40(ג), which concerns refusal to grant, counts as a ceased condition, including through the לרבות extension in section 40(א)(2). Ground (3): section 44 says a certified wage checker will not act in a conflict of interest, and that this includes (ובכלל זה) not being an employee of a contractor or service orderer for whom the checker conducts periodic inspections or at whose request they are conducted, or an employee of an affiliate (בעל זיקה) of either, and not being an office holder (נושא משרה) in them. That wording leans toward treating these positions as forms of conflict of interest, yet ground (3) says פעל (acted). The open point is whether merely holding a listed position counts as having acted, not whether the positions are conflicts at all. Section 44 is not modeled, and conflictOfInterest is an external judgment. Period: לתקופה שיקבע (for a period to be set) is not modeled, and it is unclear whether it attaches only to suspension or also to restriction and revocation. Whether a ground is actually established is an external factual and legal judgment. Review of such an order by a court or tribunal and general administrative-law duties are omitted. Sections 18-22 provide an appeal only against the Commissioner's decisions under sections 7 and 15(ג); no provision read here names a route against a section 43 order. Commencement and date rules are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "holdsCertificate": "Bool",
+    "ministerOrAuthorizedDelegate": "Bool",
+    "hearingOfferedBeforeOrder": "Bool",
+    "grantedOnWrongOrFalseInfo": "Bool",
+    "grantConditionCeased": "Bool",
+    "irresponsibleOrNegligent": "Bool",
+    "conflictOfInterest": "Bool"
+  },
+  "when": "holdsCertificate and ministerOrAuthorizedDelegate and hearingOfferedBeforeOrder and (grantedOnWrongOrFalseInfo or grantConditionCeased or irresponsibleOrNegligent or conflictOfInterest)",
+  "requires": "hearingOfferedBeforeOrder and (grantedOnWrongOrFalseInfo or grantConditionCeased or irresponsibleOrNegligent or conflictOfInterest)",
+  "examples": [
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": true,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": true,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": true,
+        "conflictOfInterest": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": true,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": true,
+        "conflictOfInterest": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": true,
+        "grantConditionCeased": true,
+        "irresponsibleOrNegligent": true,
+        "conflictOfInterest": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": false,
+        "grantedOnWrongOrFalseInfo": true,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": false,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": true,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": false,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": true,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": false,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": false,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": true,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": false,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": true,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": false,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": false,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": true,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": false,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": true,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": true,
+        "ministerOrAuthorizedDelegate": false,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": false,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": true,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": false,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": true,
+        "conflictOfInterest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsCertificate": false,
+        "ministerOrAuthorizedDelegate": true,
+        "hearingOfferedBeforeOrder": true,
+        "grantedOnWrongOrFalseInfo": false,
+        "grantConditionCeased": false,
+        "irresponsibleOrNegligent": false,
+        "conflictOfInterest": true
+      },
+      "supports": false
+    }
+  ]
+}

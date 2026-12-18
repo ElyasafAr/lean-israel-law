@@ -1,0 +1,40 @@
+{
+  "source": "R3001693L60:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "תחילתו של הסכם קיבוצי היא מהיום שנקבע לכך בהסכם, ובאין תאריך קבוע - מיום חתימתו",
+  "effect": "On the given day the collective agreement has commenced.",
+  "limits": "Days are whole-day numbers on one fictional calendar. Assumes a collective agreement exists under §§1 and 7. Models one commencement date for the whole agreement, not separate dates per provision. Does not decide whether a date before signing is valid or what it means for past work. Expiry and termination (§§12 to 14) are outside this rule. Whether a vague term counts as a fixed date is a human judgment.",
+  "facts": {
+    "hasFixedDate": "Bool",
+    "fixedDay": "Nat",
+    "signedDay": "Nat",
+    "day": "Nat"
+  },
+  "when": "(hasFixedDate and day >= fixedDay) or (not hasFixedDate and day >= signedDay)",
+  "requires": "hasFixedDate or day >= signedDay",
+  "examples": [
+    {
+      "input": {"hasFixedDate": true, "fixedDay": 100, "signedDay": 80, "day": 100},
+      "supports": true
+    },
+    {
+      "input": {"hasFixedDate": true, "fixedDay": 100, "signedDay": 80, "day": 99},
+      "supports": false
+    },
+    {
+      "input": {"hasFixedDate": true, "fixedDay": 100, "signedDay": 80, "day": 90},
+      "supports": false
+    },
+    {
+      "input": {"hasFixedDate": false, "fixedDay": 100, "signedDay": 80, "day": 80},
+      "supports": true
+    },
+    {
+      "input": {"hasFixedDate": false, "fixedDay": 0, "signedDay": 80, "day": 79},
+      "supports": false
+    },
+    {
+      "input": {"hasFixedDate": true, "fixedDay": 50, "signedDay": 80, "day": 60},
+      "supports": true
+    }
+  ]
+}

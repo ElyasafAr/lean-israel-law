@@ -1,0 +1,247 @@
+{
+  "source": "R2966242L218:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "נעברה עבירה לפי [[סעיף 25ב]] בידי תאגיד או בידי עובד מעובדיו, חזקה היא כי נושא משרה בתאגיד הפר את חובתו האמורה בסעיף קטן (ב), אלא אם כן הוכיח שעשה כל שניתן כדי למנוע את העבירה",
+  "effect": "When an offence under section 25ב was committed by the corporation or by one of its employees, an office-holder of that corporation (an active manager, a partner other than a limited partner, or another position-holder responsible on the corporation's behalf for the area where the offence was committed) is presumed to have breached the duty in subsection (b) to supervise and to do everything possible to prevent such an offence, unless he proved that he did everything possible to prevent the offence. A rebuttable presumption only, not a finding of breach, liability or penalty.",
+  "limits": "Models only the presumption in §26(ג), not the duty or the penalty in (ב) and not liability. The quote is (ג) alone. The role list comes from the definition in subsection (ד), which is not part of the quote and reads: \"נושא משרה - מנהל פעיל בתאגיד, שותף, למעט שותף מוגבל, או בעל תפקיד אחר האחראי מטעם התאגיד על התחום שבו בוצעה העבירה\". activeManager, partner with limitedPartner, and responsibleForOffenceArea follow the three groups of (ד): an active manager in the corporation, a partner other than a limited partner, and another position-holder responsible on the corporation's behalf for the area where the offence was committed. responsibleForOffenceArea is true only for that area, not for an unrelated one. The rule is applied once per person. Every role fact and provedAllPossible describe the same possible office-holder, and every role is a role in the same corporation. Mixing facts about different people gives a wrong answer. offenceByCorporation and offenceByEmployee are judgments that an offence under §25ב was committed by that same corporation or by one of its employees. An offence by another employer, a contractor or a non-employee sets neither fact. The text does not say whether a finding or conviction is first needed, so both are external judgments. The text does not say when office-holder status is judged, who counts as an employee, or whether a breach of the duty in (ב) can itself be the triggering offence. The model takes no side. The law has no general definition of תאגיד (§1 defines only תאגיד בנקאי, for other purposes), so whether a partnership employer is a corporation is not decided. Active manager, position-holder, responsible and area are also undefined and are taken as external judgments. The limited-partner exception is read as qualifying only the partner category (partner and not limitedPartner), so a limited partner who is also an active manager or the responsible position-holder stays covered (Examples 10 and 11). A narrower reading would exclude every limited partner. limitedPartner matters only when partner is true. The literal reading of the area clause is followed. The words האחראי מטעם התאגיד על התחום are read as attaching only to בעל תפקיד אחר, so an active manager or a non-limited partner is covered even without responsibility for the area of the offence (for example Examples 1 and 5). A narrower reading, in which the area-responsibility clause governs all three groups, would make those examples false and is not modeled. provedAllPossible is an external judgment that he proved, and did not merely claim, that he did everything possible to prevent the offence. The text sets no standard of proof, does not say who decides, and does not define everything possible. When it is true this rule makes no claim, and a breach may still be shown by other means (Examples 2, 7, 15, 17). Not modeled: whether the presumption works the same in criminal and civil proceedings, its interaction with the aggravating circumstances in §25ב(ה) and with other proceedings, the fine in (ב), and the amendment history of §26 (תשכ\"ט, תשס\"ה, תשס\"ח). Subsection (א) is repealed. Applicability dates were not checked: §36 gives only the 1958 commencement. The staged revision 2966242 was not compared with later amendments. requires is implied by when. It restates the offence and rebuttal conjuncts and adds the limited-partner exception as a necessary condition (a limited partner who is neither an active manager nor the responsible position-holder is never covered), so the implication proof is a light check and the real test is the replay of the examples. The facts are all Boolean with no numeric threshold, so each condition is flipped on its own in place of boundary cases. A failed test leaves other grounds open.",
+  "facts": {
+    "offenceByCorporation": "Bool",
+    "offenceByEmployee": "Bool",
+    "activeManager": "Bool",
+    "partner": "Bool",
+    "limitedPartner": "Bool",
+    "responsibleForOffenceArea": "Bool",
+    "provedAllPossible": "Bool"
+  },
+  "when": "(offenceByCorporation or offenceByEmployee) and (activeManager or (partner and not limitedPartner) or responsibleForOffenceArea) and not provedAllPossible",
+  "requires": "(offenceByCorporation or offenceByEmployee) and not provedAllPossible and not (limitedPartner and not activeManager and not responsibleForOffenceArea)",
+  "examples": [
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": true,
+        "activeManager": true,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": true,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": true,
+        "activeManager": false,
+        "partner": true,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": true,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": true,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": true,
+        "limitedPartner": true,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": true,
+        "limitedPartner": true,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": true,
+        "limitedPartner": true,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": false,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": true,
+        "activeManager": false,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": true,
+        "activeManager": false,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": false,
+        "activeManager": false,
+        "partner": false,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": true,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": false,
+        "offenceByEmployee": false,
+        "activeManager": true,
+        "partner": true,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceByCorporation": true,
+        "offenceByEmployee": true,
+        "activeManager": true,
+        "partner": true,
+        "limitedPartner": false,
+        "responsibleForOffenceArea": true,
+        "provedAllPossible": false
+      },
+      "supports": true
+    }
+  ]
+}

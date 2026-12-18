@@ -1,0 +1,61 @@
+{
+  "source": "R2934136L177:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": ": (א)(1) המשלם רשאי לבטל הוראת תשלום שניתנה שלא במסגרת פעולת תשלום מובטחת, בהודעה לנותן שירותי התשלום למשלם, כל עוד באפשרות נותן שירותי התשלום להפסיק את ביצוע הוראת התשלום בהתאם למגבלות הטכנולוגיות הסבירות החלות עליו או בהתאם למועד הקבוע בחוזה שירותי התשלום ובלבד שהוא סביר.",
+  "effect": "The payer may cancel the payment order.",
+  "limits": "Covers §16(a)(1). Secured payment transactions and notification through an initiation service are not modeled.",
+  "facts": {
+    "partOfSecuredPaymentTransaction": "Bool",
+    "providerCanStillStopWithinTechnologicalLimits": "Bool",
+    "withinContractDeadline": "Bool",
+    "contractDeadlineReasonable": "Bool"
+  },
+  "when": "not partOfSecuredPaymentTransaction and (providerCanStillStopWithinTechnologicalLimits or (withinContractDeadline and contractDeadlineReasonable))",
+  "requires": "not partOfSecuredPaymentTransaction",
+  "examples": [
+    {
+      "input": {
+        "partOfSecuredPaymentTransaction": false,
+        "providerCanStillStopWithinTechnologicalLimits": true,
+        "withinContractDeadline": false,
+        "contractDeadlineReasonable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfSecuredPaymentTransaction": false,
+        "providerCanStillStopWithinTechnologicalLimits": false,
+        "withinContractDeadline": false,
+        "contractDeadlineReasonable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfSecuredPaymentTransaction": false,
+        "providerCanStillStopWithinTechnologicalLimits": false,
+        "withinContractDeadline": true,
+        "contractDeadlineReasonable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfSecuredPaymentTransaction": false,
+        "providerCanStillStopWithinTechnologicalLimits": false,
+        "withinContractDeadline": true,
+        "contractDeadlineReasonable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfSecuredPaymentTransaction": true,
+        "providerCanStillStopWithinTechnologicalLimits": true,
+        "withinContractDeadline": false,
+        "contractDeadlineReasonable": false
+      },
+      "supports": false
+    }
+  ]
+}

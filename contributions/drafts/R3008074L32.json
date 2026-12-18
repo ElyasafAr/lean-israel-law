@@ -1,0 +1,137 @@
+{
+  "source": "R3008074L32:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "נפטר עובד, ישלם המעסיק לשאיריו פיצויים כאילו פיטר אותו.",
+  "effect": "The employee died after meeting the §1 seniority requirement and is survived by a spouse or a dependent child, and severance was not replaced, so under §5(a) the employer must pay severance to those survivors as if it had dismissed the employee.",
+  "limits": "seasonalWorker means a seasonal worker under §1(a). continuousMonths is the length of continuous work for the same employer or at the same workplace, with the §2 breaks counted as continuous; seasonsInConsecutiveYears is the number of seasons (three consecutive months in a year with at least 60 working days) worked in consecutive years, for a seasonal worker. §1(a) requires one year (or two seasons in two consecutive years) because the resulting entitlement is 'as if dismissed'. employeeDied means the employee died while employed by this employer. spouseOrDependentChild means the employee left a spouse at the time of death (including a reputed spouse living with the employee) or a child who is a dependent for National Insurance Law Part E benefits. Where only other survivors (parents, other children, siblings) exist, §5(b) sends payment through the regional labor court, which is not modeled. The wartime rule in §5(b1) (deaths from 7 October 2023 in the determining period, with heirs replacing absent survivors) is not modeled; the case is still covered here when a spouse or dependent child survives. statutoryPensionFromEmployer means the employee or survivor is entitled under an enactment to a pension from the employer, which replaces severance under §15. replacedUnderS14 means payments to a provident or pension fund fully replace severance under §14 (collective agreement or Minister's approval); partial replacement is not modeled and should be treated with care. wageIncludesSeveranceUnderS28 means an approved agreement under §28 that severance is included in the wage applies and no collective agreement requiring severance applies. Amount (§12) and that the payment is not part of the estate (§5(c)) are not modeled.",
+  "facts": {
+    "employeeDied": "Bool",
+    "seasonalWorker": "Bool",
+    "continuousMonths": "Nat",
+    "seasonsInConsecutiveYears": "Nat",
+    "spouseOrDependentChild": "Bool",
+    "statutoryPensionFromEmployer": "Bool",
+    "replacedUnderS14": "Bool",
+    "wageIncludesSeveranceUnderS28": "Bool"
+  },
+  "when": "employeeDied and ((not seasonalWorker and continuousMonths >= 12) or (seasonalWorker and seasonsInConsecutiveYears >= 2)) and spouseOrDependentChild and not statutoryPensionFromEmployer and not replacedUnderS14 and not wageIncludesSeveranceUnderS28",
+  "requires": "employeeDied and spouseOrDependentChild",
+  "examples": [
+    {
+      "input": {
+        "employeeDied": true,
+        "seasonalWorker": false,
+        "continuousMonths": 12,
+        "seasonsInConsecutiveYears": 0,
+        "spouseOrDependentChild": true,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "seasonalWorker": false,
+        "continuousMonths": 11,
+        "seasonsInConsecutiveYears": 0,
+        "spouseOrDependentChild": true,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "seasonalWorker": true,
+        "continuousMonths": 7,
+        "seasonsInConsecutiveYears": 2,
+        "spouseOrDependentChild": true,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "seasonalWorker": true,
+        "continuousMonths": 12,
+        "seasonsInConsecutiveYears": 1,
+        "spouseOrDependentChild": true,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "seasonalWorker": false,
+        "continuousMonths": 12,
+        "seasonsInConsecutiveYears": 0,
+        "spouseOrDependentChild": false,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": false,
+        "seasonalWorker": false,
+        "continuousMonths": 12,
+        "seasonsInConsecutiveYears": 0,
+        "spouseOrDependentChild": true,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "seasonalWorker": false,
+        "continuousMonths": 12,
+        "seasonsInConsecutiveYears": 0,
+        "spouseOrDependentChild": true,
+        "statutoryPensionFromEmployer": true,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "seasonalWorker": false,
+        "continuousMonths": 12,
+        "seasonsInConsecutiveYears": 0,
+        "spouseOrDependentChild": true,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": true,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeDied": true,
+        "seasonalWorker": false,
+        "continuousMonths": 12,
+        "seasonsInConsecutiveYears": 0,
+        "spouseOrDependentChild": true,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": true
+      },
+      "supports": false
+    }
+  ]
+}

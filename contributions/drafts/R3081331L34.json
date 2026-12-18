@@ -1,0 +1,262 @@
+{
+  "source": "R3081331L34:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "רשאי המבטח, תוך שלושים ימים מהיום שנודע לו על כך וכל עוד לא קרה מקרה הביטוח, לבטל את החוזה בהודעה בכתב למבוטח",
+  "effect": "An answer on a material matter was not full and honest, the insurer learned of it no more than 30 days ago and the insured event has not occurred, so under §7(a) the insurer may cancel the contract by written notice to the insured.",
+  "limits": "answerDutyApplied means the insured had to answer a question on a material matter under §6(a)-(b). answerNotFullHonest means the answer was not full and honest (including fraudulent concealment under §6(c)). daysSinceInsurerLearned counts days from the day the insurer learned of it; that day is not counted (Interpretation Law §10(a)). The conclusion is that the period is still running; if day 30 falls on a rest day or holiday, §10(c) of the Interpretation Law extends it, and those extra days are not modeled (the rule then gives no answer). eventOccurred means the insured event has already occurred. §8 bars the remedy unless the answer was fraudulent (fraudulentAnswer): insurerKnewOrCaused covers §8(1) (insurer knew or should have known the true state when the contract was made, or caused the answer); factCeasedOrIrrelevant covers §8(2) (the fact ceased to exist, or did not affect the event, liability or its scope). §43: in life insurance (Chapter B, also applied by §54(a)) the remedy lapses once three years have passed since the contract was made (threeYearsSinceContract, an input) unless the insured or the life-insured acted fraudulently (lifeFraud). lastDayShiftedByRestDay means the last day of those three years fell on a Sabbath or holiday and the cancellation is made on the next day that is not, so Interpretation Law §10(c) treats it as within the period. outsideLawScope means the law or this rule does not reach the contract: a term in the insured's favor limits this right (§39(b)); it is reinsurance, marine or aviation insurance (§72(a)) or a transaction excluded by order under §72(b); the Motor Vehicle Insurance Ordinance or another law has a special provision on the matter (§73, §40); or the contract was made before 1 January 1982 and not renewed since (§75(b)). Does not model the 15-day effect of the notice (§10(a)), refunds (§7(b)) or reduced benefits (§7(c)).",
+  "facts": {
+    "answerDutyApplied": "Bool",
+    "answerNotFullHonest": "Bool",
+    "daysSinceInsurerLearned": "Nat",
+    "eventOccurred": "Bool",
+    "fraudulentAnswer": "Bool",
+    "insurerKnewOrCaused": "Bool",
+    "factCeasedOrIrrelevant": "Bool",
+    "lifeInsurance": "Bool",
+    "threeYearsSinceContract": "Bool",
+    "lifeFraud": "Bool",
+    "outsideLawScope": "Bool",
+    "lastDayShiftedByRestDay": "Bool"
+  },
+  "when": "answerDutyApplied and answerNotFullHonest and daysSinceInsurerLearned <= 30 and not eventOccurred and (fraudulentAnswer or (not insurerKnewOrCaused and not factCeasedOrIrrelevant)) and not (lifeInsurance and threeYearsSinceContract and not lastDayShiftedByRestDay and not lifeFraud) and not outsideLawScope",
+  "requires": "daysSinceInsurerLearned <= 30 and not eventOccurred",
+  "examples": [
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 31,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": true,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": false,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": true,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": true,
+        "insurerKnewOrCaused": true,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": true,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": true,
+        "threeYearsSinceContract": true,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": true,
+        "threeYearsSinceContract": true,
+        "lifeFraud": true,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": true,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "answerDutyApplied": false,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": false,
+        "threeYearsSinceContract": false,
+        "lifeFraud": false,
+        "outsideLawScope": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "answerDutyApplied": true,
+        "answerNotFullHonest": true,
+        "daysSinceInsurerLearned": 30,
+        "eventOccurred": false,
+        "fraudulentAnswer": false,
+        "insurerKnewOrCaused": false,
+        "factCeasedOrIrrelevant": false,
+        "lifeInsurance": true,
+        "threeYearsSinceContract": true,
+        "lifeFraud": false,
+        "outsideLawScope": false,
+        "lastDayShiftedByRestDay": true
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "source": "R3099032L91:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "כל צד לסכסוך עבודה שהוא ענין לבוררות לפי [[פרק זה]], רשאי למסור הודעה על הסכסוך לממונה; על הודעה לפי סעיף זה חלות הוראות [[סעיף 5]]",
+  "effect": "A party to a labor dispute that is an arbitration matter under Chapter 3 may give a commissioner notice of the dispute, in the content, form and manner that the Minister of Labor prescribes by regulation under §5. This is a permission, not a duty.",
+  "limits": "Sufficient condition for a permission only: 'may' (רשאי) gives a power, not a duty, and no consequence of not giving notice is modeled. The quote has two clauses and the condition uses both: the first grants the power, the second applies §5 to the notice. Every fact below is an external judgment that the caller supplies and Lean does not check. (1) subjectAndPairing: the dispute is on one of the §2(1)-(4) subjects and has arisen between one of the three pairings §2 names (an employer and its employees or part of them; an employer and a workers' organization; an employers' organization and a workers' organization). §15 and §16 both say 'labor dispute' (סכסוך עבודה), which §2 defines for this law. (2) individualDispute: the dispute is an individual dispute (סכסוך היחיד), which §2 excludes. The law does not define that term, so the caller decides. Because §15 and §16 use the §2-defined term, a dispute that really is an arbitration matter under §15 already satisfies (1) and (2). They are kept as explicit inputs so that an arbitration agreement alone cannot support a notice in a commercial or individual dispute. The examples with subjectAndPairing false or individualDispute true test that guard. (3) arbitrationGround: only the arbitration-trigger part of §15 holds, taken apart from the §2 test (unlike arbitrationMatter in draft R3099032L97, which bundles both). That is either §15(1), the parties agreed in writing to submit the dispute to arbitration under this chapter, or §15(2), a collective agreement (including one within §37א) or the Addendum requires arbitration and one of three things is true: no arbitrator or arbitrators, or no method of appointing them, was fixed; a method was fixed but nobody was appointed within a reasonable time; or arbitrators were appointed but did not finish within a reasonable time. The Addendum reaches public-service collective agreements through §37ה, only for a dispute on which the agreement has no other provision, and its items 1 and 3 send a dispute to arbitration only after a 7-day and then a 30-day joint-committee stage. All of this is supplied as one yes or no. 'Reasonable time' is not defined. The end of §15(2) sends any claim contradicting those facts to arbitration as well, so who decides a contested arbitrability question is not modeled. (4) notifierIsParty: the notifier is a party to the dispute. §3 names the parties only for a dispute between an employer and its employees (the employer, and the organization representing most of the affected workers or, if there is none, the elected representation), and §4 lets an employers' organization represent an employer. For the other two §2 pairings these sections give no party rule, so party status is left to the caller. 'Each party' (כל צד) is read as letting one party notify alone. This contrasts with 'the parties' (הצדדים) in §18, and the text does not say the other side must be told. (5) toCommissioner: the addressee is a commissioner (ממונה) appointed under §1. §16 says 'לממונה', where the ל prefix can mean either 'to a' or 'to the', while §5 says 'לממונה הראשי' (to the Chief Commissioner). §1 lists the Chief Commissioner and the commissioners separately, and §17 has the Chief Commissioner act on a copy of a notice delivered to the commissioner, which fits a notice to a commissioner who is not the Chief Commissioner. This draft supports notice to a commissioner and leaves open whether a notice sent only to the Chief Commissioner counts; the cross-reference to §5 might suggest it does. The examples cannot separate the two: toCommissioner=false stands for a Chief-Commissioner-only notice and for a notice to a stranger alike, and a false result there only means this rule alone does not establish support. (6) formMeetsSection5: the notice satisfies whatever content, form and manner of delivery the Minister of Labor prescribes by regulation under §5, which sets none of them itself. Those regulations are not in the staged text and whether they exist today was not checked. Supply true only if the notice meets them. If none can be found, nothing prescribed can be breached and the caller may supply true, but the text does not settle that, and false is the conservative input. This draft deliberately makes form compliance part of the condition because the second clause applies §5 expressly, so a notice outside the prescribed form is not supported by this rule alone; draft R3099032L33 leaves such rules out of its condition. Whether a defective notice is still permitted, or only ineffective, is unresolved. The requires condition restates the scope of the first clause (a party to a labor dispute that is an arbitration matter). The two conditions specific to §16's second half, addressee and form, stay only in the main condition, because §16 has no number, date or deadline to test. Omitted: the 15-day strike or lockout notice (§5א) and §§5ב-5ג, which §16 does not mention; §17 (committee appointment), §18 (single arbitrator) and what follows; whether notice is a precondition to arbitration; the §20 bar on a former mediator; any time limits. A false result leaves other grounds open. Not checked: amendments after the one tagged on §16 in the source, the High Court interim order (47996-10-25) listed in the source header, or whether this applies today.",
+  "facts": {
+    "subjectAndPairing": "Bool",
+    "individualDispute": "Bool",
+    "arbitrationGround": "Bool",
+    "notifierIsParty": "Bool",
+    "toCommissioner": "Bool",
+    "formMeetsSection5": "Bool"
+  },
+  "when": "subjectAndPairing and not individualDispute and arbitrationGround and notifierIsParty and toCommissioner and formMeetsSection5",
+  "requires": "subjectAndPairing and not individualDispute and arbitrationGround and notifierIsParty",
+  "examples": [
+    {
+      "input": {
+        "subjectAndPairing": true,
+        "individualDispute": false,
+        "arbitrationGround": true,
+        "notifierIsParty": true,
+        "toCommissioner": true,
+        "formMeetsSection5": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subjectAndPairing": false,
+        "individualDispute": false,
+        "arbitrationGround": true,
+        "notifierIsParty": true,
+        "toCommissioner": true,
+        "formMeetsSection5": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subjectAndPairing": true,
+        "individualDispute": true,
+        "arbitrationGround": true,
+        "notifierIsParty": true,
+        "toCommissioner": true,
+        "formMeetsSection5": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subjectAndPairing": true,
+        "individualDispute": false,
+        "arbitrationGround": false,
+        "notifierIsParty": true,
+        "toCommissioner": true,
+        "formMeetsSection5": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subjectAndPairing": true,
+        "individualDispute": false,
+        "arbitrationGround": true,
+        "notifierIsParty": false,
+        "toCommissioner": true,
+        "formMeetsSection5": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subjectAndPairing": true,
+        "individualDispute": false,
+        "arbitrationGround": true,
+        "notifierIsParty": true,
+        "toCommissioner": false,
+        "formMeetsSection5": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subjectAndPairing": true,
+        "individualDispute": false,
+        "arbitrationGround": true,
+        "notifierIsParty": true,
+        "toCommissioner": true,
+        "formMeetsSection5": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subjectAndPairing": true,
+        "individualDispute": false,
+        "arbitrationGround": true,
+        "notifierIsParty": false,
+        "toCommissioner": false,
+        "formMeetsSection5": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subjectAndPairing": false,
+        "individualDispute": true,
+        "arbitrationGround": false,
+        "notifierIsParty": false,
+        "toCommissioner": false,
+        "formMeetsSection5": false
+      },
+      "supports": false
+    }
+  ]
+}

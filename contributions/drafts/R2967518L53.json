@@ -1,0 +1,175 @@
+{
+  "source": "R2967518L53:1e289899a29fb4c9d5aa0700d13aee749f9f63166b0d078dd01e3622121b7c38",
+  "quote": "הגיעו לעובד הפרשי שכר שנקבע מועד לתשלומו לפי [[חוק הגנת השכר, התשי\"ח-1958]], מכוח תובענה לפי חוק זה יהיה המועד לתשלומם לענין [[החוק האמור]] - היום השמיני שלאחר מתן פסק הדין, ו\"היום הקובע\" - היום התשיעי שלאחר מועד התשלום האמור",
+  "effect": "For wage differences that an employee is owed by virtue of a claim under this Law, and for which the Wage Protection Law sets a payment date, §8(b) fixes the payment date for the purposes of that law as the 8th day after the judgment is given, and the determining day (hayom hakovea) as the 9th day after that payment date, which is the 17th day after the judgment. The draft tests both numbers as days counted from the judgment: payment day 8 and determining day payment day + 9. For any other pair of days this passage alone gives no support.",
+  "limits": "Models only the date arithmetic of §8(b), for an ordinary employee. Counting: calendar days, with the day of judgment as day 0 and not counted, so 'the 8th day after the judgment' is day 8; not checked against the Interpretation Law. paymentDayAfterJudgment is the day being tested as the payment date under the Wage Protection Law, and determiningDayAfterJudgment is the day being tested as the determining day, both counted in days after the judgment. The 17 is derived: payment day 8 plus 9. The Hebrew 'החוק האמור' in the quote refers to the Wage Protection Law named in the opening clause. All Bool inputs are external judgments. claimUnderThisLaw: the wage differences are owed to the employee by virtue of a claim under this Law. The text says only 'by virtue of a claim under this Law' and does not say that the claim must rest on this Law alone, so a claim pleaded on mixed grounds (this Law plus a contract or a collective agreement) is an unresolved reading left to the reviewer. sumsAreWageDifferences: the sums are differences in wages (הפרשי שכר). §2 of this Law also reaches other remuneration that is not wages (such as a car or phone benefit), and the Wage Protection Law §1 defines wages (שכר עבודה) widely, including 'other payments due to the employee because of and during the work'; whether such remuneration counts as wage differences here is not decided. The compensation without monetary harm that §4(b) of this Law allows is not described as wage differences and is not modeled. paymentDateSetByWageLaw: the Wage Protection Law sets a payment date for those differences, as the opening clause of §8(b) requires. judgmentGiven: a judgment was given in the claim; whether a court-approved settlement or a partial judgment counts is unresolved. penalServiceWorker: the employee belongs to the category named in the Wage Protection Law §1 definition of the determining day (Hebrew: עובד שירות בעבודת משק, Penal Law subchapter ב'1); the scope of that category was not checked. That definition gives the 21st day after the payment date for this category, while §8(b) names only the 9th day and has no exception. Whether §8(b) displaces the 21-day variant, which would give 8 + 21 = 29, is unresolved, so the rule is not claimed for this category and neither 17 nor 29 is supported for it. Other open readings: whether a payment date or determining day that falls on a rest day or holiday moves; whether the count starts when the judgment is given (assumed, from the wording 'מתן פסק הדין') or when it becomes final or is served. Not modeled: §8(c) (no wage-delay compensation from the judgment until the decision on appeal when the Labor Court stayed execution, unless the appellate judgment says otherwise), which does not say that a stay moves the determining day; how a stay interacts with delayed wages under the Wage Protection Law; and the consequences of non-payment by the determining day, which that law defines, not this passage. Commencement and transitional provisions of the amendment marked on §8 (תשע\"ב) were not checked. The quote keeps the wiki markup [[...]] of the pinned source. The necessary condition says only that the payment date falls after the judgment day and the determining day after the payment date; it follows from the condition and is not an independent legal test. A false result means only that this passage alone does not establish the tested days.",
+  "facts": {
+    "claimUnderThisLaw": "Bool",
+    "sumsAreWageDifferences": "Bool",
+    "paymentDateSetByWageLaw": "Bool",
+    "judgmentGiven": "Bool",
+    "penalServiceWorker": "Bool",
+    "paymentDayAfterJudgment": "Nat",
+    "determiningDayAfterJudgment": "Nat"
+  },
+  "when": "claimUnderThisLaw and sumsAreWageDifferences and paymentDateSetByWageLaw and judgmentGiven and not penalServiceWorker and paymentDayAfterJudgment == 8 and determiningDayAfterJudgment == paymentDayAfterJudgment + 9",
+  "requires": "paymentDayAfterJudgment > 0 and determiningDayAfterJudgment > paymentDayAfterJudgment",
+  "examples": [
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 17
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 9,
+        "determiningDayAfterJudgment": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 7,
+        "determiningDayAfterJudgment": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": false,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 17
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": false,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 17
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": false,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 17
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": false,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": false,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 17
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": true,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 17
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderThisLaw": true,
+        "sumsAreWageDifferences": true,
+        "paymentDateSetByWageLaw": true,
+        "judgmentGiven": true,
+        "penalServiceWorker": true,
+        "paymentDayAfterJudgment": 8,
+        "determiningDayAfterJudgment": 29
+      },
+      "supports": false
+    }
+  ]
+}

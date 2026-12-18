@@ -1,0 +1,139 @@
+{
+  "source": "R3011349L309:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "הוראה בחוזה ולפיה עובד של קבלן ויתר מראש על זכותו כלפי מזמין שירות לפי חוק זה או הוראה בחוזה המתנה על זכותו של עובד כאמור כלפי מזמין שירות לפי חוק זה, במפורש או מכללא, אין לה תוקף, בין שצד לחוזה הוא מזמין השירות, הקבלן או גורם אחר, ובין שהוויתור או ההתניה הם כלפי מזמין שירות מסוים או בלתי מסוים",
+  "effect": "Under §49(b), a contract term stating that a contractor's employee waived in advance the employee's right against a service orderer under this law, or a contract term that conditions such a right, expressly or by implication, has no validity. The text applies this whoever the parties to the contract are, and whether the waiver or condition is toward a specific or an unspecified service orderer.",
+  "limits": "Models only the §49(b) effect that the contract term itself has no validity. §49(a) (the right cannot be conditioned or waived, with no 'in advance' wording), §49(c)-(d) (no paying or indemnifying a financial sanction imposed on another, and no insuring against one) and §49(e) (a term in a contract between a service orderer and a contractor that provides for indemnifying the orderer, or paying it, on account of its liability under this law) are not modeled. A false result leaves §49(a), §47-§48 and other law open, for example for a waiver made after the right arose or a declaration outside a contract. The three term facts (isContractTerm, termWaivesInAdvance, termConditionsRight) describe one and the same provision. Example 4 (neither waiver nor condition) also stands for a waiver made after the right arose. External judgments: that the worker is an employee of a contractor in the ordinary sense (employed by someone who supplies work through employees at another's site); that the service is within the First Schedule as pinned (security and guarding, cleaning, and catering if provided to the orderer's employees; §51(a) lets the Minister amend it). coveredService is partly implied by the defined terms (§2: contractor, service, service orderer) and is kept as an explicit scope check, which example 6 tests; that the recipient receives the service in its business, profession or public activity (a household is not a service orderer); that the term concerns a right under this law against the service orderer, existing or prospective, most naturally the civil liability in Chapter C (§25, §26(b) and §28(a)), and not a right against the contractor or under other law; and that the term waives or conditions that right. The text does not say what 'in advance' is measured against (the right arising, a breach or a claim), and does not say whether a term that merely repeats the law's own conditions, such as the §25(a)(3) notice, counts as conditioning: both are unresolved. The phrase 'expressly or by implication' follows the conditioning limb; the draft reads it as covering both limbs, which is a reading. The model does not require that the §25(a) conditions (four workers, six months, notice and 30 days) are already met. The word 'in advance' supports this only for the waiver limb. For the conditioning limb the text has no timing word, and §26(b) and §28(a) show that those conditions are not always prerequisites to the orderer's liability. That reading is unresolved. The identity of the contract parties and whether the orderer is named do not change the result, so they are not inputs. The effect on the rest of the contract, the commencement date (§53(a)) and application to older contracts are not modeled. §50 treats the State like any other orderer, so it is not a separate input.",
+  "facts": {
+    "coveredService": "Bool",
+    "employeeOfContractor": "Bool",
+    "termTargetsOrdererRight": "Bool",
+    "isContractTerm": "Bool",
+    "termWaivesInAdvance": "Bool",
+    "termConditionsRight": "Bool"
+  },
+  "when": "coveredService and employeeOfContractor and termTargetsOrdererRight and isContractTerm and (termWaivesInAdvance or termConditionsRight)",
+  "requires": "termTargetsOrdererRight and isContractTerm",
+  "examples": [
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": true,
+        "termTargetsOrdererRight": true,
+        "isContractTerm": true,
+        "termWaivesInAdvance": true,
+        "termConditionsRight": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": true,
+        "termTargetsOrdererRight": true,
+        "isContractTerm": true,
+        "termWaivesInAdvance": false,
+        "termConditionsRight": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": true,
+        "termTargetsOrdererRight": true,
+        "isContractTerm": true,
+        "termWaivesInAdvance": true,
+        "termConditionsRight": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": true,
+        "termTargetsOrdererRight": true,
+        "isContractTerm": true,
+        "termWaivesInAdvance": false,
+        "termConditionsRight": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": true,
+        "termTargetsOrdererRight": false,
+        "isContractTerm": true,
+        "termWaivesInAdvance": true,
+        "termConditionsRight": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredService": false,
+        "employeeOfContractor": true,
+        "termTargetsOrdererRight": true,
+        "isContractTerm": true,
+        "termWaivesInAdvance": true,
+        "termConditionsRight": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": false,
+        "termTargetsOrdererRight": true,
+        "isContractTerm": true,
+        "termWaivesInAdvance": true,
+        "termConditionsRight": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": true,
+        "termTargetsOrdererRight": true,
+        "isContractTerm": false,
+        "termWaivesInAdvance": true,
+        "termConditionsRight": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": true,
+        "termTargetsOrdererRight": true,
+        "isContractTerm": false,
+        "termWaivesInAdvance": false,
+        "termConditionsRight": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": true,
+        "termTargetsOrdererRight": false,
+        "isContractTerm": true,
+        "termWaivesInAdvance": false,
+        "termConditionsRight": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredService": true,
+        "employeeOfContractor": false,
+        "termTargetsOrdererRight": true,
+        "isContractTerm": true,
+        "termWaivesInAdvance": false,
+        "termConditionsRight": true
+      },
+      "supports": false
+    }
+  ]
+}

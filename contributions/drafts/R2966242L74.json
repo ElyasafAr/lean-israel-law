@@ -1,0 +1,183 @@
+{
+  "source": "R2966242L74:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": "ישולם לעובד במקום העבודה ולכל המאוחר שעתיים לאחר גמר העבודה; אך לעובד במשמרת שניה או במשמרת שלישית, וכן למי שחדל להיות מועסק, מותר לשלם את השכר בשעות שבהן משתלם השכר ליתר העובדים",
+  "effect": "Wages paid to the worker at the workplace no later than two hours (120 minutes) after the work ends meet the place-and-hours rule in the first sentence of §15. A second- or third-shift worker, or a worker who has ceased to be employed, may instead be paid at the hours when the other workers are paid, which lifts the two-hour cap. The text speaks of hours only, so this model still requires payment at the workplace.",
+  "limits": "Covers only the first sentence of §15 (place and hours). A true result does not show that the wage was paid on time under §§9-12 or in a lawful way. Assumes the law applies and the payment is wages under §1. Reads paidAtWorkplace as payment to the worker personally at the workplace. Reads 'גמר העבודה' as the end of the worker's work on the payment day and counts minutes after it, rounding partial minutes up so that 120 means at most two hours, and entering 0 if payment came when or before the work ended. 'גמר העבודה' might instead mean completion of a particular job, as 'ביום גמר ביצוע העבודה' does in §11, and that reading is left open. If the worker did not work on the payment day, or has ceased to be employed, the anchor for 'גמר העבודה' is unresolved, so a reader should leave minutesAfterWorkEnd open or take the last working moment, and a true result then depends on that choice. For a later-shift or departed worker paid with the other workers the number does not change the result. Treats the relief for later-shift workers and for workers who have ceased to be employed as lifting only the two-hour cap. The text speaks of 'שעות' (hours), so this model still requires payment at the workplace; a court might read the relief more widely, and a false result then leaves that reading open. Whether a worker who has left is owed payment at the workplace is unresolved. paidWithOtherWorkers is the reader's judgment that payment fell within the hours at which the other workers are paid. The scope of 'ליתר העובדים' (all the employer's other workers, those at that workplace, or those on the first shift) is unresolved, and the fact is about the hour of day, not the pay date, which §12 sets for a worker who has ceased to be employed. Omitted: the second sentence of §15 (no payment at a place where intoxicating drinks are sold, except to the workers there), §6(א) (payment through a spouse, bank or other agent on the worker's written instruction), §6(ב) (wages of a prison-work-service worker are paid through the Prison Service or the Employment Service), §7 (wages of a worker who has died), §12 (pay date for a worker who has ceased to be employed), §2 (cheques), late-wage compensation (§17) and its reduction (§18), and amendments and current applicability. A false result means only that this passage alone does not establish the effect, and other grounds stay open.",
+  "facts": {
+    "wagesCovered": "Bool",
+    "paidAtWorkplace": "Bool",
+    "minutesAfterWorkEnd": "Nat",
+    "laterShiftWorker": "Bool",
+    "employmentEnded": "Bool",
+    "paidWithOtherWorkers": "Bool"
+  },
+  "when": "wagesCovered and paidAtWorkplace and (minutesAfterWorkEnd <= 120 or ((laterShiftWorker or employmentEnded) and paidWithOtherWorkers))",
+  "requires": "paidAtWorkplace and (minutesAfterWorkEnd <= 120 or laterShiftWorker or employmentEnded)",
+  "examples": [
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 90,
+        "laterShiftWorker": false,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 120,
+        "laterShiftWorker": false,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 121,
+        "laterShiftWorker": false,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 300,
+        "laterShiftWorker": false,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 300,
+        "laterShiftWorker": true,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 300,
+        "laterShiftWorker": true,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 1440,
+        "laterShiftWorker": false,
+        "employmentEnded": true,
+        "paidWithOtherWorkers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 60,
+        "laterShiftWorker": true,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 0,
+        "laterShiftWorker": false,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": false,
+        "minutesAfterWorkEnd": 30,
+        "laterShiftWorker": false,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": false,
+        "minutesAfterWorkEnd": 300,
+        "laterShiftWorker": true,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wagesCovered": false,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 30,
+        "laterShiftWorker": false,
+        "employmentEnded": false,
+        "paidWithOtherWorkers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 1440,
+        "laterShiftWorker": false,
+        "employmentEnded": true,
+        "paidWithOtherWorkers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": false,
+        "minutesAfterWorkEnd": 1440,
+        "laterShiftWorker": false,
+        "employmentEnded": true,
+        "paidWithOtherWorkers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wagesCovered": true,
+        "paidAtWorkplace": true,
+        "minutesAfterWorkEnd": 300,
+        "laterShiftWorker": true,
+        "employmentEnded": true,
+        "paidWithOtherWorkers": true
+      },
+      "supports": true
+    }
+  ]
+}

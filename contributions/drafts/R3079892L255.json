@@ -1,0 +1,147 @@
+{
+  "source": "R3079892L255:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": "סירוב לאפשר התקשרות בין נותן שירותי ניכיון לבין ספק, שאינו מנומק בכתב בתוך חמישה ימי עסקים, ובלבד שלבקשה לאפשר התקשרות כאמור צורפה הסכמתו של הספק להתקשרות",
+  "effect": "The acquirer’s refusal to allow the discount service provider to engage with the supplier was not reasoned in writing within five business days, so it is deemed a refusal on unreasonable grounds, which §7א(c) prohibits.",
+  "limits": "actorIsAcquirer and requesterIsDiscountServiceProvider use the §7א(a) definitions (a discount service provider gives discount services by way of business). supplierConsentAttachedToRequest means the supplier’s consent to the engagement was attached to the request to allow it. The section does not say from which event the five business days run; businessDaysSinceRequest and reasonsBusinessDay count business days from the acquirer’s receipt of the request, which is an assumption. reasonsBusinessDay is the business day on which written reasons were given, used only when writtenReasonsGiven. Both counts are on the same timeline, so reasons given on a later business day than businessDaysSinceRequest are inconsistent input and the rule returns false (reasonsBusinessDay <= businessDaysSinceRequest is required). Business days are counted, so Interpretation Law §10(c) is not applied. providerUnlicensedDespiteLicensingDuty applies §7א(c)(2): such a refusal is deemed reasonable. exemptedUnderSection19B means an exemption order under §19ב. A refusal reasoned in time may still be unreasonable on other grounds; that is not modeled here. Refusing to engage with the provider itself ((c)(1)(b), ten business days), discrimination under (b) and conditioning under (d) are not modeled.",
+  "facts": {
+    "actorIsAcquirer": "Bool",
+    "requesterIsDiscountServiceProvider": "Bool",
+    "acquirerRefusedToAllowEngagementWithSupplier": "Bool",
+    "supplierConsentAttachedToRequest": "Bool",
+    "writtenReasonsGiven": "Bool",
+    "reasonsBusinessDay": "Nat",
+    "businessDaysSinceRequest": "Nat",
+    "providerUnlicensedDespiteLicensingDuty": "Bool",
+    "exemptedUnderSection19B": "Bool"
+  },
+  "when": "actorIsAcquirer and requesterIsDiscountServiceProvider and acquirerRefusedToAllowEngagementWithSupplier and supplierConsentAttachedToRequest and ((not writtenReasonsGiven and businessDaysSinceRequest > 5) or (writtenReasonsGiven and reasonsBusinessDay > 5 and reasonsBusinessDay <= businessDaysSinceRequest)) and not providerUnlicensedDespiteLicensingDuty and not exemptedUnderSection19B",
+  "requires": "supplierConsentAttachedToRequest and businessDaysSinceRequest > 5",
+  "examples": [
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": false,
+        "reasonsBusinessDay": 0,
+        "businessDaysSinceRequest": 6,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": false,
+        "reasonsBusinessDay": 0,
+        "businessDaysSinceRequest": 5,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": true,
+        "reasonsBusinessDay": 5,
+        "businessDaysSinceRequest": 6,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": true,
+        "reasonsBusinessDay": 6,
+        "businessDaysSinceRequest": 6,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": true,
+        "reasonsBusinessDay": 6,
+        "businessDaysSinceRequest": 2,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": false,
+        "writtenReasonsGiven": false,
+        "reasonsBusinessDay": 0,
+        "businessDaysSinceRequest": 6,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": false,
+        "reasonsBusinessDay": 0,
+        "businessDaysSinceRequest": 6,
+        "providerUnlicensedDespiteLicensingDuty": true,
+        "exemptedUnderSection19B": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": false,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": false,
+        "reasonsBusinessDay": 0,
+        "businessDaysSinceRequest": 6,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": false,
+        "reasonsBusinessDay": 0,
+        "businessDaysSinceRequest": 6,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": true
+      },
+      "supports": false
+    }
+  ]
+}

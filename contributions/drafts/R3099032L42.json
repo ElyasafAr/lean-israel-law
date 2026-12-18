@@ -1,0 +1,106 @@
+{
+  "source": "R3099032L42:94acd676ac80d8b863a216fc01b93cfc9092e1d19c43cbfced185fd175853be7",
+  "quote": "שר העבודה רשאי לקבוע בתקנות, באישור ועדת העבודה של הכנסת, סוגי סכסוכים או ענפי עבודה שעליהם לא יחולו הוראות [[סעיף 5א]]",
+  "effect": "The §5א duty to notify the other party and the Chief Commissioner at least 15 days before a strike or lockout does not apply to a dispute of a type, or in a branch of work, that regulations determine, when the Minister of Labor made those regulations with the approval of the Knesset labor committee and they are in force.",
+  "limits": "Models only the exclusion power in §5ג. The section is a power (רשאי, may): it excludes nothing until regulations are actually made, and no regulation is in the staged text or was looked up here. Assumes a labor dispute under §2 (not an individual dispute, סכסוך היחיד) and a party under §3 who would otherwise owe the §5א notice. External judgments supplied as inputs: regulationInForce means regulations purportedly made under §5ג have been published and are in effect when the notice would otherwise be due; it does not decide whether they are valid (publication and timing are general-law questions outside the staged text). committeeApproved means the Knesset committee approved those regulations, and it is the only validity condition modeled. §43 lets the Minister make regulations on the law's execution after consulting the council, and §5ג does not say whether that also applies to these regulations; that consultation is not modeled, so the when condition is sufficient only if no other validity defect exists. The input case regulationInForce true with committeeApproved false is therefore a control for an unapproved regulation, not a claim that such a regulation is valid. §5ג names ועדת העבודה של הכנסת. §37א(3), (5) and (7) use the same short name, and only §37א(12)(ב) names ועדת העבודה והרווחה של הכנסת. The staged §5ג carries only the תשכ\"ט amendment tag and no later change, but this draft does not decide which committee name or successor body approves today, and does not say whether approval must come before or after the regulation, because the text says only באישור. disputeTypeNamed means the dispute falls within a type of disputes (סוגי סכסוכים) that the regulations determine, and workBranchNamed means the work is in a branch of work (ענפי עבודה) that the regulations determine; either may be determined by name or by description. 'Types of disputes' and 'branches of work' are not defined in the staged text, and whether 'types' tracks the four §2 subjects is open. The two inputs assume the regulations list types and branches as separate categories. If a regulation lists a combined category (for example a type of dispute only within one branch), the person setting the inputs must judge whether the dispute falls within that listed category. The text says או (or), so either one is enough and this draft does not require both; that is a reading. It also reads סוגי as classes, so a regulation aimed at one named dispute is not assumed to count. The section sets no number, date or deadline, so there is no boundary case to test. The requires condition restates two conjuncts of when, so the Lean proof of it is trivial (it drops the third conjunct) and checks nothing independent; the examples and human review carry the interpretation. Omitted: the content of any regulation; §5א's own 15-day duty and who must give notice; §5ב (a different arrangement in a collective agreement), which is a separate ground and not a condition of this exclusion; the optional notice under §5. Sibling draft R3099032L36 takes a regulation exemption as its exemptByRegulation input, which a true result here could inform. Unresolved: §37א defines an unprotected public-service strike or lockout as one for which no notice was given in accordance with this law, and how that definition interacts with a §5ג exclusion is not decided here. A false result means only that §5ג alone does not exclude §5א; other grounds stay open and §5א may still apply. The source's amendment list ends with a High Court interim order (47996-10-25) whose scope was not examined, and whether §5א or any regulation is in force today was not checked.",
+  "facts": {
+    "regulationInForce": "Bool",
+    "committeeApproved": "Bool",
+    "disputeTypeNamed": "Bool",
+    "workBranchNamed": "Bool"
+  },
+  "when": "regulationInForce and committeeApproved and (disputeTypeNamed or workBranchNamed)",
+  "requires": "regulationInForce and committeeApproved",
+  "examples": [
+    {
+      "input": {
+        "regulationInForce": true,
+        "committeeApproved": true,
+        "disputeTypeNamed": true,
+        "workBranchNamed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationInForce": true,
+        "committeeApproved": true,
+        "disputeTypeNamed": false,
+        "workBranchNamed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationInForce": true,
+        "committeeApproved": true,
+        "disputeTypeNamed": true,
+        "workBranchNamed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationInForce": true,
+        "committeeApproved": true,
+        "disputeTypeNamed": false,
+        "workBranchNamed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationInForce": true,
+        "committeeApproved": false,
+        "disputeTypeNamed": true,
+        "workBranchNamed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationInForce": false,
+        "committeeApproved": true,
+        "disputeTypeNamed": true,
+        "workBranchNamed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationInForce": false,
+        "committeeApproved": false,
+        "disputeTypeNamed": true,
+        "workBranchNamed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationInForce": false,
+        "committeeApproved": false,
+        "disputeTypeNamed": false,
+        "workBranchNamed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationInForce": true,
+        "committeeApproved": false,
+        "disputeTypeNamed": true,
+        "workBranchNamed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationInForce": false,
+        "committeeApproved": true,
+        "disputeTypeNamed": false,
+        "workBranchNamed": true
+      },
+      "supports": false
+    }
+  ]
+}

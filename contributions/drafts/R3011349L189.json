@@ -1,0 +1,330 @@
+{
+  "source": "R3011349L189:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "תהא זו הגנה טובה למזמין השירות אם הוכיח כי מתקיים אחד מאלה",
+  "effect": "A service orderer sued in a civil action under section 25 has a good defense if it proves one of three grounds and no section 28(a) exclusion applies. Ground (1): the breach was fully corrected from the day the cause of action arose. Ground (2): the orderer relied in good faith on periodic inspections by an accredited wage inspector, on discovering the breach did everything in its power to have the contractor fix it, and, if the breach was not fixed within a reasonable time, cancelled the contract because of the breach without bad faith. Ground (3): the orderer relied in good faith on periodic inspections by an accredited wage inspector, carried out close before the breach date, which showed that the contractor complied. The section 28(a) exclusion applies if the written contract terms are incomplete, the stated minimum wage cost is below the hourly value set under section 28(b), or the orderer actually pays the contractor less than that value per work hour.",
+  "limits": "Models only a sufficient condition for the section 27 defense of a service orderer in a civil action under section 25, together with the section 28(a) exclusion. A failed test leaves other grounds open. Section 27 puts the burden of proof on the orderer for its three grounds, so each ground Bool means the orderer has proved it; the text does not say who proves the section 28(a) facts. External judgments: whether section 25 liability exists (four workers, six months, notice and 30 days, or the section 26(b) and 28(a) routes), good faith, reasonable time, doing everything in its power, and what is close before the breach (the text gives no number). civilActionUnder25 also presupposes a First Schedule service (section 2), a Third Schedule or listed extension-order duty (section 25(a)-(b)), and a person who is a service orderer under section 2; the State counts as any other orderer (section 50). Liability under section 26(b) is assumed to be an ordinary section 25 action in which section 27 stays open, because only section 28(a) expressly disapplies it. breachRemedied means full correction from the day the cause of action arose. Which day that is stays unresolved and is left to the human reviewer: section 30 deems the contractor's breach day to be that day, but only for limitation, and sections 25(a)(3) and 25(c) tie the orderer's liability to notice plus 30 days. reliedOnInspections is one Bool shared by paragraphs (2) and (3) and assumes valid periodic inspections by an accredited wage inspector under chapter 6 (including the section 44 conflict rule and any section 45 regulations). inspectionCloseBeforeBreach and inspectionShowedCompliance are assumed to describe those same inspections the orderer relied on, and to cover the same duty the contractor is alleged to have breached. Paragraph (2) is modeled only for a breach that was discovered: didAllToFixOnDiscovery false covers both no discovery and discovery without doing everything, so a defense on reliance alone with no discovery is not concluded (paragraph (3) covers a clean inspection close before the breach). cancelledForBreachInGoodFaith means the contract was actually cancelled because of this breach and the cancellation was not in bad faith; no cancellation, or cancellation for another reason, is false. The section 54 temporary wording for paragraph (2) (accountant checks) ran for 18 months from commencement, which section 53(a) sets six months after publication in 5772, so it ended long ago and is not modeled. For section 28(a), contractTermsIncomplete is true if the contract and the contractor's offer together omit any one of the four written items in paragraph (1) (wage components, minimum wage cost, the contractor's declaration of additional costs including profit, the orderer's undertaking to pay not less than those); this is the broader reading, since the text could mean only that none was detailed, and it errs toward not concluding the defense. The three amounts are in agorot per work hour. statedMinWageCostAgorot is the minimum wage cost stated in the contract. actualPaidAgorot is what the orderer pays the contractor per work hour of a contractor's worker, not the worker's wage. hourlyValueAgorot is the section 28(b) value for that service type, variable data such as seniority, and period; the regulations were published only in 2023, so earlier periods may have no value. 0 means no value applies, which is outside the model, so the rule then does not conclude. Section 28(a)(3) is introduced as a contract condition but speaks of actual payment; the draft uses actual payment and leaves that reading to the human reviewer. Does not model jurisdiction (section 29), limitation (section 30), remedies or the separate criminal defenses in section 33(b).",
+  "facts": {
+    "civilActionUnder25": "Bool",
+    "contractTermsIncomplete": "Bool",
+    "statedMinWageCostAgorot": "Nat",
+    "hourlyValueAgorot": "Nat",
+    "actualPaidAgorot": "Nat",
+    "breachRemedied": "Bool",
+    "reliedOnInspections": "Bool",
+    "didAllToFixOnDiscovery": "Bool",
+    "fixedInReasonableTime": "Bool",
+    "cancelledForBreachInGoodFaith": "Bool",
+    "inspectionCloseBeforeBreach": "Bool",
+    "inspectionShowedCompliance": "Bool"
+  },
+  "when": "civilActionUnder25 and not contractTermsIncomplete and hourlyValueAgorot > 0 and statedMinWageCostAgorot >= hourlyValueAgorot and actualPaidAgorot >= hourlyValueAgorot and (breachRemedied or (reliedOnInspections and didAllToFixOnDiscovery and (fixedInReasonableTime or cancelledForBreachInGoodFaith)) or (reliedOnInspections and inspectionCloseBeforeBreach and inspectionShowedCompliance))",
+  "requires": "civilActionUnder25 and (breachRemedied or reliedOnInspections)",
+  "examples": [
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": true,
+        "reliedOnInspections": false,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": false,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": true,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": true,
+        "inspectionShowedCompliance": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": true,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": true,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": true,
+        "inspectionShowedCompliance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": true,
+        "didAllToFixOnDiscovery": true,
+        "fixedInReasonableTime": true,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": true,
+        "didAllToFixOnDiscovery": true,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": true,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": true,
+        "didAllToFixOnDiscovery": true,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": true,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": true,
+        "cancelledForBreachInGoodFaith": true,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": false,
+        "didAllToFixOnDiscovery": true,
+        "fixedInReasonableTime": true,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": true,
+        "inspectionShowedCompliance": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": true,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": true,
+        "reliedOnInspections": false,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4000,
+        "breachRemedied": true,
+        "reliedOnInspections": false,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 3999,
+        "breachRemedied": true,
+        "reliedOnInspections": false,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4000,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": true,
+        "reliedOnInspections": false,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 3999,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": true,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": true,
+        "inspectionShowedCompliance": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": false,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": true,
+        "reliedOnInspections": false,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 4000,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": false,
+        "reliedOnInspections": true,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilActionUnder25": true,
+        "contractTermsIncomplete": false,
+        "statedMinWageCostAgorot": 4200,
+        "hourlyValueAgorot": 0,
+        "actualPaidAgorot": 4500,
+        "breachRemedied": true,
+        "reliedOnInspections": false,
+        "didAllToFixOnDiscovery": false,
+        "fixedInReasonableTime": false,
+        "cancelledForBreachInGoodFaith": false,
+        "inspectionCloseBeforeBreach": false,
+        "inspectionShowedCompliance": false
+      },
+      "supports": false
+    }
+  ]
+}

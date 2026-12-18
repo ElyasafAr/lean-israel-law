@@ -1,0 +1,107 @@
+{
+  "source": "R3011349L151:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "הרואה את עצמו נפגע מהחלטת ועדת הערר, רשאי לערער לבית הדין האזורי, בתוך 45 ימים מיום שנמסרה לו ההחלטה",
+  "effect": "An appeal by a person who sees themself harmed by a decision of an appeals committee under §19, filed in a regional labour court no later than 45 days after the decision was delivered to that person, meets the forum and the time limit in §21(א).",
+  "limits": "Sufficient condition for the first half of §21(א) only: the forum and the 45-day time limit. Whether the decision is one of an appeals committee under §19 and §20 and whether the person is covered by this law are external judgments. The text asks whether the person sees themself as harmed. This draft takes that as a fact the reader supplies: seesSelfHarmed false stands for a filer whom a human reviewer judges not to be a person who sees themself harmed by the decision, such as a stranger to the proceeding. daysFromDeliveryToFiling is the number of whole calendar days from the day the decision was delivered to that person (day 0) to the day the appeal was filed. It has no meaning if the decision was not delivered or no appeal was filed, and the examples with those facts false use arbitrary values. Filing before delivery is not modelled. Following the Interpretation Law, §10(א), as staged in sources/2934042.txt and not checked for later amendment, the delivery day is not counted, so day 45 is the last day. A count that treats the delivery day as day one, which would make day 44 the last day, is not used. §10(ג) of that law counts rest, recess and holiday days inside a period but not such days that are the last days of it, so a period that would end on one runs on past it. A filing on day 46 might then still be in time if day 45 was such a day. This rule alone does not establish that, so the day-46 example is false only in that sense. The period can run separately for each party, since it starts on delivery to that person. The 14 days of §18 (extendable by up to 14) govern the appeal to the committee and are not used here. This subsection has no power to extend the 45 days, and any extension under other law is not modelled. If the decision was never delivered, the period has not started. This draft then does not establish a timely appeal, and it does not decide whether an appeal is possible. \"Regional labour court\" has the meaning given in the Labour Court Law through §2. Which regional court has territorial jurisdiction, and whether a filing in the wrong regional court counts, is not stated in §21 and is not modelled: filedInRegionalLabourCourt is true for any regional court. The text is as pinned in this Wikisource revision. Commencement (§53) and any transitional rules are not checked. Not modelled: how delivery is proved, whether interim or procedural committee decisions can be appealed, whether anyone other than the employer or service orderer, such as the Commissioner, may appeal, the second half of (א), under which the regional court reviews the committee's decision as judicial review, the single judge in (ב), leave to appeal in (ג), the three-judge National Labour Court panel in (ד), and §22 (no automatic stay of payment; refund with interest if the sanction is cancelled or reduced). A failed test leaves other grounds open.",
+  "facts": {
+    "decisionOfAppealsCommittee": "Bool",
+    "seesSelfHarmed": "Bool",
+    "decisionDelivered": "Bool",
+    "daysFromDeliveryToFiling": "Nat",
+    "filedInRegionalLabourCourt": "Bool"
+  },
+  "when": "decisionOfAppealsCommittee and seesSelfHarmed and decisionDelivered and filedInRegionalLabourCourt and daysFromDeliveryToFiling <= 45",
+  "requires": "decisionDelivered and daysFromDeliveryToFiling <= 45",
+  "examples": [
+    {
+      "input": {
+        "decisionOfAppealsCommittee": true,
+        "seesSelfHarmed": true,
+        "decisionDelivered": true,
+        "daysFromDeliveryToFiling": 10,
+        "filedInRegionalLabourCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionOfAppealsCommittee": true,
+        "seesSelfHarmed": true,
+        "decisionDelivered": true,
+        "daysFromDeliveryToFiling": 0,
+        "filedInRegionalLabourCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionOfAppealsCommittee": true,
+        "seesSelfHarmed": true,
+        "decisionDelivered": true,
+        "daysFromDeliveryToFiling": 40,
+        "filedInRegionalLabourCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionOfAppealsCommittee": true,
+        "seesSelfHarmed": true,
+        "decisionDelivered": true,
+        "daysFromDeliveryToFiling": 45,
+        "filedInRegionalLabourCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionOfAppealsCommittee": true,
+        "seesSelfHarmed": true,
+        "decisionDelivered": true,
+        "daysFromDeliveryToFiling": 46,
+        "filedInRegionalLabourCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionOfAppealsCommittee": false,
+        "seesSelfHarmed": true,
+        "decisionDelivered": true,
+        "daysFromDeliveryToFiling": 10,
+        "filedInRegionalLabourCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionOfAppealsCommittee": true,
+        "seesSelfHarmed": false,
+        "decisionDelivered": true,
+        "daysFromDeliveryToFiling": 10,
+        "filedInRegionalLabourCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionOfAppealsCommittee": true,
+        "seesSelfHarmed": true,
+        "decisionDelivered": false,
+        "daysFromDeliveryToFiling": 0,
+        "filedInRegionalLabourCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionOfAppealsCommittee": true,
+        "seesSelfHarmed": true,
+        "decisionDelivered": true,
+        "daysFromDeliveryToFiling": 10,
+        "filedInRegionalLabourCourt": false
+      },
+      "supports": false
+    }
+  ]
+}

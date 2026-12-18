@@ -686,8 +686,8 @@ for (const language of ["he", "en"]) {
     assert.match((await draft()).get("title"),/§ 4/);
     const prompt = decodeURIComponent(await page.getAttribute("#law-guide","href"));
     assert.match(prompt,/§ 4/);
-    assert.match(prompt,/Lean 4/);
-    assert.match(prompt,/lake env lean -DwarningAsError=true IlLaw\/NationState.lean/);
+    const pin = read("../lean-toolchain").trim().split(":v")[1];
+    assert.ok(prompt.includes(`Lean ${pin} · lake env lean -DwarningAsError=true IlLaw/NationState.lean`));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.fill("#law-title","חוק לדוגמה");
     assert.equal(await page.locator("#law-links a").count(),2);

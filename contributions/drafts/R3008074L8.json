@@ -1,0 +1,202 @@
+{
+  "source": "R3008074L8:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "מי שעבד שנה אחת ברציפות - ובעובד עונתי שתי עונות בשתי שנים רצופות - אצל מעסיק אחד או במקום עבודה אחד ופוטר, זכאי לקבל ממעסיקו שפיטרו פיצויי פיטורים",
+  "effect": "An employee dismissed after one continuous year with one employer or at one workplace (a seasonal worker: two seasons in two consecutive years) is entitled to severance pay from the dismissing employer, unless the circumstances of the dismissal are ones that the applicable collective agreement (§16), or the labor court where no agreement exists (§17), treats as justifying no severance at all, or a benefit from the employer under an enactment replaces severance (§15). Other displacing rules are not modeled.",
+  "limits": "Dismissal, continuity, the single employer or workplace and seasonalWorker are external judgments supplied as facts. The Act defines only a season (§1(א)). It never defines an עובד עונתי, a term also used in §§11(ב) and 12(א), so seasonalWorker is supplied and is not derived from seasonsWorked. continuousMonths counts completed months of the current continuous period with the employer or at the workplace, with the breaks listed in §2 counted as continuous. For a seasonal worker, earlier seasons may be separated by breaks that §2 does not bridge. A year is modeled as 12 completed months, so days and leap years are not modeled, and a dismissal just short of a year is left to §3. A season is three consecutive months in a year, within which the worker worked at least 60 days. seasonsWorked counts non-overlapping qualifying three-month blocks. Whether year means calendar year or work year is not fixed. seasonsInConsecutiveYears is true only when there is a season in each of two consecutive years, so it implies at least two seasons. The count test in the rule is kept as a guard. The dash can be read as replacing the one-year test for a seasonal worker or as adding a second route for them. The draft takes the narrower reading. A seasonal worker without seasons in two consecutive years is therefore left open even with twelve continuous months, as in the example of twelve months within one year with four seasons and none in a second year. That false means this rule alone does not establish entitlement, not that none exists. noSeveranceJustified is true only when the circumstances of the dismissal justify dismissal without any severance, under the collective agreement that applies to the employer and worker, or if none the one covering most workers in the sector (§16), or by the labor court in a sector with no collective agreement (§17). A partial reduction under §16 or §17 still leaves an entitlement and is not modeled. The Minister's certificate on which agreement applies, which is conclusive (§18), and the exclusion of §17 for police and prison staff (§30(ב)) are not modeled. statutoryBenefitReplaces is true only for a benefit payable by the employer under an enactment that replaces severance (§15). Payments into provident or pension funds (§14) are not modeled. The three modeled exceptions are not exhaustive. A true result can still be displaced by an approved agreement that wages include severance (§28), by a priority-return arrangement after a reduction in work (§19), by collective-agreement methods of paying severance (§20) or by a written settlement (§29). Deemed dismissals and resignations treated as dismissals (§§4-9, 11), amounts (§12) and whether this text version applies on a given date are not modeled. The rule concerns entitlement against the dismissing employer. Where employers changed at one workplace, oneEmployerOrWorkplace should be true on the workplace alternative only after separate review under §1(ב) and §9א of which employer bears the earlier period. A failed test leaves other grounds open.",
+  "facts": {
+    "dismissedByEmployer": "Bool",
+    "oneEmployerOrWorkplace": "Bool",
+    "seasonalWorker": "Bool",
+    "continuousMonths": "Nat",
+    "seasonsWorked": "Nat",
+    "seasonsInConsecutiveYears": "Bool",
+    "noSeveranceJustified": "Bool",
+    "statutoryBenefitReplaces": "Bool"
+  },
+  "when": "dismissedByEmployer and oneEmployerOrWorkplace and not noSeveranceJustified and not statutoryBenefitReplaces and ((not seasonalWorker and continuousMonths >= 12) or (seasonalWorker and seasonsWorked >= 2 and seasonsInConsecutiveYears))",
+  "requires": "dismissedByEmployer and oneEmployerOrWorkplace and not noSeveranceJustified and not statutoryBenefitReplaces and (not seasonalWorker or (seasonsWorked >= 2 and seasonsInConsecutiveYears)) and (continuousMonths >= 12 or seasonsWorked >= 2)",
+  "examples": [
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": false,
+        "continuousMonths": 12,
+        "seasonsWorked": 0,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": false,
+        "continuousMonths": 11,
+        "seasonsWorked": 0,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": false,
+        "continuousMonths": 13,
+        "seasonsWorked": 0,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissedByEmployer": false,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": false,
+        "continuousMonths": 36,
+        "seasonsWorked": 0,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": false,
+        "continuousMonths": 36,
+        "seasonsWorked": 0,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": true,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": false,
+        "continuousMonths": 36,
+        "seasonsWorked": 0,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": false,
+        "seasonalWorker": false,
+        "continuousMonths": 18,
+        "seasonsWorked": 0,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": true,
+        "continuousMonths": 3,
+        "seasonsWorked": 2,
+        "seasonsInConsecutiveYears": true,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": true,
+        "continuousMonths": 3,
+        "seasonsWorked": 1,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": true,
+        "continuousMonths": 3,
+        "seasonsWorked": 2,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": true,
+        "continuousMonths": 12,
+        "seasonsWorked": 4,
+        "seasonsInConsecutiveYears": false,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": false,
+        "continuousMonths": 6,
+        "seasonsWorked": 2,
+        "seasonsInConsecutiveYears": true,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": true,
+        "continuousMonths": 3,
+        "seasonsWorked": 3,
+        "seasonsInConsecutiveYears": true,
+        "noSeveranceJustified": true,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dismissedByEmployer": true,
+        "oneEmployerOrWorkplace": true,
+        "seasonalWorker": true,
+        "continuousMonths": 3,
+        "seasonsWorked": 3,
+        "seasonsInConsecutiveYears": true,
+        "noSeveranceJustified": false,
+        "statutoryBenefitReplaces": false
+      },
+      "supports": true
+    }
+  ]
+}

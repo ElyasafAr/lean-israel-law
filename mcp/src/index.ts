@@ -5,6 +5,7 @@ import {
 import * as z from "zod/v4";
 import { kinds, SnapshotData, type Assets, type Finding, type Proof, type Snapshot } from "./data";
 import { findMatches, normalizeSearch } from "./search";
+import { readDefinitions } from "./definitions";
 
 preloadSchemas();
 
@@ -63,6 +64,14 @@ const findingsInput = z.strictObject({
   limit: z.number().int().min(1).max(30).optional().describe("Default 10 findings"),
 });
 const statsInput = z.strictObject({});
+const definitionsInput = z.strictObject({
+  term: z.string().trim().min(2).max(120).describe("Defined Hebrew term, for example עובד or מעסיק"),
+  compare_to: z.number().int().nonnegative().optional()
+    .describe("definition_id from an earlier result. Every other definition is then compared with it."),
+  contradictions_only: z.boolean().optional().describe("Only definitions with an explicitly incompatible value. Defaults to false."),
+  offset: offsetSchema,
+  limit: z.number().int().min(1).max(25).optional().describe("Default 10 definitions"),
+});
 
 function proofRef(snapshot: Snapshot, [claim, path, line]: Proof) {
   return { claim, path, line, url: revisionUrl(snapshot, path, line), proof_digest: snapshot.proof_digest };
@@ -203,6 +212,17 @@ function createServer(data: SnapshotData) {
       law_id: law_id ?? null, kind: kind ?? null, ...page(offset, result.items.length, result.total),
       findings: result.items.map(row => reportRow(snapshot, row)),
     });
+  });
+
+  registerReadTool("compare_definitions", {
+    title: "Compare definitions / השוואת הגדרות",
+    description: "List every extracted definition of a Hebrew term with its instrument, section, scope and text. Labels show a definition by reference, the same text, a different text, or several of these at once. Explicit contradictions come with the type, rank and date of each instrument. The result compares texts and is not a legal conclusion. An empty result does not prove that the term is undefined.",
+    inputSchema: definitionsInput,
+  }, async ({ term, compare_to, contradictions_only = false, offset = 0, limit = 10 }) => {
+    const snapshot = await snapshotData();
+    const result = await readDefinitions(data, { term, compare_to, contradictions_only, offset, limit });
+    if ("error" in result) return reply(snapshot, result, true);
+    return reply(snapshot, { ...result, ...page(offset, result.definitions.length, result.matches) });
   });
 
   registerReadTool("project_stats", {

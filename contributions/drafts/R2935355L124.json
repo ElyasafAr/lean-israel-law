@@ -1,0 +1,95 @@
+{
+  "source": "R2935355L124:e145fe8bc8178851e6718f598badfea19dbb3ff6a52a2297fab681db05068ca7",
+  "quote": "לא עשה כן, ישלם את מחירה לפי השיעור המוסכם",
+  "effect": "The seller delivered a separable excess quantity and the buyer did not reject it in time, so the buyer must pay for the excess at the agreed rate.",
+  "limits": "excessUnits is the quantity delivered above the agreed amount. separable means the excess can be separated without unreasonable cost or trouble. daysSinceDelivery counts days since the excess was delivered; reasonableDays is the reasonable time to reject, which is an input. rejected means the buyer told the seller the buyer rejects the excess, on day noticeDay after delivery. With no notice, the buyer must pay only once the reasonable time has passed. If the excess cannot be separated, §29 does not apply and the case is not supported here. Does not model the bar on rescission or §28 price reduction.",
+  "facts": {
+    "excessUnits": "Nat",
+    "separable": "Bool",
+    "rejected": "Bool",
+    "noticeDay": "Nat",
+    "daysSinceDelivery": "Nat",
+    "reasonableDays": "Nat"
+  },
+  "when": "excessUnits > 0 and separable and ((not rejected and daysSinceDelivery > reasonableDays) or (rejected and noticeDay > reasonableDays))",
+  "requires": "excessUnits > 0 and separable",
+  "examples": [
+    {
+      "input": {
+        "excessUnits": 10,
+        "separable": true,
+        "rejected": false,
+        "noticeDay": 0,
+        "daysSinceDelivery": 1,
+        "reasonableDays": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excessUnits": 10,
+        "separable": true,
+        "rejected": false,
+        "noticeDay": 0,
+        "daysSinceDelivery": 7,
+        "reasonableDays": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excessUnits": 10,
+        "separable": true,
+        "rejected": false,
+        "noticeDay": 0,
+        "daysSinceDelivery": 8,
+        "reasonableDays": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excessUnits": 10,
+        "separable": true,
+        "rejected": true,
+        "noticeDay": 3,
+        "daysSinceDelivery": 8,
+        "reasonableDays": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excessUnits": 10,
+        "separable": true,
+        "rejected": true,
+        "noticeDay": 10,
+        "daysSinceDelivery": 10,
+        "reasonableDays": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excessUnits": 10,
+        "separable": false,
+        "rejected": false,
+        "noticeDay": 0,
+        "daysSinceDelivery": 8,
+        "reasonableDays": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excessUnits": 0,
+        "separable": true,
+        "rejected": false,
+        "noticeDay": 0,
+        "daysSinceDelivery": 8,
+        "reasonableDays": 7
+      },
+      "supports": false
+    }
+  ]
+}

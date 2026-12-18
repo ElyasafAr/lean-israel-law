@@ -1,0 +1,235 @@
+{
+  "source": "R3011349L134:9a2efb9dc8bdbebc5daa236bfead5ad355e01e4e6c5f30025fd94e2329ac3581",
+  "quote": "מעסיק או מזמין שירות רשאי להגיש ערר על החלטת הממונה שניתנה בעניינו לפי [[סעיף 7]] או לפי [[סעיף 15(ג)]], לפני ועדת ערר כאמור [[בסעיף 19]], בתוך 14 ימים מיום שנמסרה לו; ועדת הערר רשאית, מטעמים מיוחדים שיירשמו, להאריך את התקופה האמורה בתקופה נוספת שלא תעלה על 14 ימים",
+  "effect": "Under §18, an appeal by an employer or service orderer to the §19 appeals committee against the Commissioner's decision under §7 or §15(c) is filed within the statutory time limit when the decision was delivered to the appellant and the appeal comes within 14 days of delivery, or within the extended period: if the committee, before the original period ended, extended it for recorded special reasons by a further period of at most 14 days, filing is in time up to 14 days plus the extension. On a single-extension reading that is 28 days at most after delivery.",
+  "limits": "Models only the time limit in §18 and the committee's extension. The three gating facts come from the opening of the same sentence and are external judgments. decisionUnder7Or15c is true only for a decision of the Commissioner under §7 or §15(c). A deemed payment demand under §7(c) with no actual decision is left to that fact. appellantIsEmployerOrOrderer is true only for the employer or service orderer the decision concerns. 'Employer' follows the chapter definition in §3, which also covers any other person with a duty under a provision listed in the Second Schedule, and 'service orderer' follows §2. A corporation's general manager sanctioned under §14(c) is neither, and whether that person may appeal under §18 is not decided, so such a case is not established. A service orderer reaches §7 only through §16(b), which applies Subchapter A except §14 and does not apply §15, so on that text a §15(c) decision concerns an employer. The two facts are kept independent and the model neither relies on nor rules out the combination of a service orderer with a §15(c) decision. decisionDelivered is true only if the decision was delivered to the appellant itself. daysSinceDelivery is the number of whole days from that delivery (day 0) to the filing of the appeal. Following §10(a) of the Interpretation Law, as staged in sources/2934042.txt and not checked for later amendment, the delivery day is not counted, so day 14 is the last day without an extension. §10(c) of the Interpretation Law counts rest, recess and holiday days inside a period but not when they are its last days, so a period that would end on one runs on past it. A false result for day 15, or for the day after an extended period, therefore means only that this rule alone does not establish timeliness. It is not a finding that the appeal was late. The extension is read as running on from the end of the original period, so the last day is 14 plus extensionDays. A committee that fixes a date instead is not modeled. extensionDays is the further period the committee actually granted, 0 if none. extensionGrantedBeforeExpiry and specialReasonsRecorded matter only when extensionDays is above 0 and are arbitrary otherwise. extensionGrantedBeforeExpiry is true only if the committee granted the extension no later than the last day of the original period. The text says only that the committee may extend 'the said period' and does not say whether it may do so after that period has run. This draft takes the conservative reading and does not support an extension granted later, so that case is left open, and under a competing reading a late-granted extension could still save an appeal. specialReasonsRecorded is true only if the committee recorded reasons that a human reviewer judges to be special. Whether an extension without recorded reasons, or on reasons that are not special, is still valid is unresolved and is not supported here. A grant above 14 days is outside what the text authorizes. It is not supported and not capped at 14, so a filing on day 25 under a 15-day grant is not established, although under a capping reading it would be in time. A grant above 14 days does not affect a filing within the original 14 days. Whether more than one extension is allowed is unresolved. The text says 'a further period', which is read as a single extension. The requires condition of at most 28 days checks this model's own arithmetic of 14 plus at most 14. It is not an independent legal prerequisite. If the decision was never delivered, the period has not begun. This rule then does not establish a timely appeal and does not decide whether an appeal is possible, or whether the appeal is barred. daysSinceDelivery has no meaning in that case and its example uses an arbitrary value. Filing before delivery is not modeled. Assumes the appeal is filed with the §19 committee. The procedure regulations under §19(e) and the Administrative Courts Law provisions applied by §19(f) were not checked for rules on when or how an appeal counts as filed. The merits of the appeal, the committee's powers under §20, the 45-day appeal to the regional labour court under §21, the payment stay under §22 and the 30-day payment period under §10 of this law are not modeled. Reflects the pinned text, which is marked as amended in תשע\"ד, without checking commencement dates. A failed test leaves other grounds open.",
+  "facts": {
+    "appellantIsEmployerOrOrderer": "Bool",
+    "decisionUnder7Or15c": "Bool",
+    "decisionDelivered": "Bool",
+    "daysSinceDelivery": "Nat",
+    "extensionDays": "Nat",
+    "extensionGrantedBeforeExpiry": "Bool",
+    "specialReasonsRecorded": "Bool"
+  },
+  "when": "appellantIsEmployerOrOrderer and decisionUnder7Or15c and decisionDelivered and (daysSinceDelivery <= 14 or (extensionDays <= 14 and extensionGrantedBeforeExpiry and specialReasonsRecorded and daysSinceDelivery <= 14 + extensionDays))",
+  "requires": "daysSinceDelivery <= 28",
+  "examples": [
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 10,
+        "extensionDays": 0,
+        "extensionGrantedBeforeExpiry": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 0,
+        "extensionDays": 0,
+        "extensionGrantedBeforeExpiry": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 14,
+        "extensionDays": 0,
+        "extensionGrantedBeforeExpiry": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 15,
+        "extensionDays": 0,
+        "extensionGrantedBeforeExpiry": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 15,
+        "extensionDays": 1,
+        "extensionGrantedBeforeExpiry": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 16,
+        "extensionDays": 1,
+        "extensionGrantedBeforeExpiry": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 28,
+        "extensionDays": 14,
+        "extensionGrantedBeforeExpiry": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 29,
+        "extensionDays": 14,
+        "extensionGrantedBeforeExpiry": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 14,
+        "extensionDays": 14,
+        "extensionGrantedBeforeExpiry": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 20,
+        "extensionDays": 14,
+        "extensionGrantedBeforeExpiry": true,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 20,
+        "extensionDays": 14,
+        "extensionGrantedBeforeExpiry": false,
+        "specialReasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 20,
+        "extensionDays": 0,
+        "extensionGrantedBeforeExpiry": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 25,
+        "extensionDays": 15,
+        "extensionGrantedBeforeExpiry": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 14,
+        "extensionDays": 15,
+        "extensionGrantedBeforeExpiry": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 15,
+        "extensionDays": 0,
+        "extensionGrantedBeforeExpiry": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": false,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 10,
+        "extensionDays": 0,
+        "extensionGrantedBeforeExpiry": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": false,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": true,
+        "daysSinceDelivery": 10,
+        "extensionDays": 0,
+        "extensionGrantedBeforeExpiry": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsEmployerOrOrderer": true,
+        "decisionUnder7Or15c": true,
+        "decisionDelivered": false,
+        "daysSinceDelivery": 0,
+        "extensionDays": 0,
+        "extensionGrantedBeforeExpiry": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    }
+  ]
+}
