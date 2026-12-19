@@ -74,7 +74,8 @@ task. Review overlapping approaches together rather than counting both.
 `python3 tools/contribute.py status` counts staged numbered sections and local
 drafts. The first six laws cover 172 numbered sections. The second wave adds
 557 across 16 employment laws. The [third wave](#third-wave--december-2026) adds
-880 across 17 laws, bringing the total to 1,609 numbered entries in 39 laws.
+880 across 17 laws. The [fourth wave](#fourth-wave--december-2026) adds 819 across
+eight instruments, bringing the total to 2,428 numbered entries in 47 sources.
 Only staged sources enter automatic selection. All other legislation remains
 searchable. No separate download is needed.
 
@@ -142,6 +143,32 @@ Try reviewing a question from one of these groups.
 | [חוק הערבות](sources/2935261.txt) | 283102 | [2935261](https://he.wikisource.org/w/index.php?oldid=2935261) | 34 | 34 |
 | [חוק חוזה הביטוח](sources/3081331.txt) | 321111 | [3081331](https://he.wikisource.org/w/index.php?oldid=3081331) | 79 | 79 |
 | **Total** | | | **880** | **821** |
+
+### Fourth wave · December 2026
+
+The Insolvency and Economic Rehabilitation Law and its five named implementing
+texts contribute 720 tasks. Two related texts add 79. The court fee regulations
+cite §356(3) of the law in their preamble. The employee insurance regulations
+are issued under the National Insurance Law and deal with insolvency claims.
+Each file is complete, including the court fee rules for other proceedings.
+
+The picker offers 799 tasks before drafts and reservations. It skips 14
+consolidation notes in [§§359–372](sources/3099035.txt#L2512) and six repealed,
+expired or deleted entries. The court fee schedule contributes 49 tasks.
+Tables and other material without a recognized section label remain in the
+source for context. Check the path and line when labels repeat.
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק חדלות פירעון ושיקום כלכלי](sources/3099035.txt) | 348321 | [3099035](https://he.wikisource.org/w/index.php?oldid=3099035) | 412 | 398 |
+| [תקנות חדלות פירעון ושיקום כלכלי](sources/3084725.txt) | 367590 | [3084725](https://he.wikisource.org/w/index.php?oldid=3084725) | 265 | 265 |
+| [תקנות חדלות פירעון ושיקום כלכלי (אגרות)](sources/2981485.txt) | 367312 | [2981485](https://he.wikisource.org/w/index.php?oldid=2981485) | 10 | 9 |
+| [תקנות חדלות פירעון ושיקום כלכלי (כללים לעניין גיבוש רשימת נאמנים)](sources/2930855.txt) | 385126 | [2930855](https://he.wikisource.org/w/index.php?oldid=2930855) | 34 | 34 |
+| [תקנות חדלות פירעון ושיקום כלכלי (הכשרה להתנהלות כלכלית נכונה)](sources/2930773.txt) | 1706583 | [2930773](https://he.wikisource.org/w/index.php?oldid=2930773) | 6 | 6 |
+| [כללי חדלות פירעון ושיקום כלכלי (נהלים לעניין ישיבות גיבוש הסדרי תשלומים שמנהל נציג רשם בהליכי חדלות פירעון)](sources/2934562.txt) | 1714202 | [2934562](https://he.wikisource.org/w/index.php?oldid=2934562) | 8 | 8 |
+| [תקנות בתי המשפט (אגרות)](sources/2996634.txt) | 296166 | [2996634](https://he.wikisource.org/w/index.php?oldid=2996634) | 79 | 74 |
+| [תקנות הביטוח הלאומי (ביטוח זכויות עובדים בהליכי חדלות פירעון)](sources/3085068.txt) | 1755716 | [3085068](https://he.wikisource.org/w/index.php?oldid=3085068) | 5 | 5 |
+| **Total** | | | **819** | **799** |
 
 ### Adding another wave
 

@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 
-from parse import parse_page
+from parse import COMMENT, parse_page
 from rule_drafts import compile_rule, read_draft, template
 from rule_interactions import RULES, interaction_code
 from validation import require
@@ -132,9 +132,10 @@ def reserve(key, packet, who):
 
 def candidates(queue, existing, taken):
     # Only the first period ends the label. A later sentence can precede an editorial note.
+    # Ignore amendment comments for selection only. Keep the original packet for quotes.
     notice = re.compile(r"^@[^.\n]*\.\s*(?:\(תיקון[^)]*\)\s*)?:?\s*\(\(")
     return [key for key, item in queue.items() if key not in existing and key not in taken
-            and not notice.search(item["text"])]
+            and not notice.search(COMMENT.sub("", item["text"]))]
 
 
 def choose(queue, existing, taken, who):
