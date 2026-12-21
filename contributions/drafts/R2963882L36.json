@@ -1,23 +1,35 @@
 {
   "source": "R2963882L36:711734ff0a2be599d5b3e499aa071784f59ec50af02d3e8ca4dc61b952a41e63",
   "quote": "הודעה כאמור תימסר לא יאוחר מ־14 ימים מהיום שבו אדם אחר התקבל לעבודה שלגביה נערכו הליכי המיון",
-  "effect": "An employer that has given a job candidate in screening no written notice of non-acceptance by 14 days after another person was accepted to the position has missed the deadline in §3א(א)(2).",
-  "limits": "Models only the 14-day deadline for the non-acceptance notice in §3א(א)(2), and only when no written notice was given at all. A notice given late, the required content of notices under §3א(ב), the progress notices of §3א(א)(1), how the day count starts when several people are accepted, and remedies are not decided. Whether a person was accepted and whether notice was written are inputs. A false result only means this passage alone does not show a missed deadline.",
+  "effect": "For a covered unsuccessful candidate, the §3א(א)(2) deadline has passed with no written non-acceptance notice.",
+  "limits": "Screening means an interview or test. A different person was accepted for the same position on day zero. candidateUnsuccessful separately requires this candidate to have been unsuccessful, since multiple vacancies can be filled. The employer must have more than 25 workers, the job duration must exceed 30 days, the job must be outside catering and no §3א(ד) exemption may apply. Counts and coverage are supplied facts. effectiveDueDay is the final timely day counted from acceptance, normally 14, with any applicable last-day adjustment supplied externally. Written notice includes electronic or other technological delivery. This covers absence of notice only. Late or defective notices, how to choose between several acceptance dates, progress reports and remedies remain open.",
   "facts": {
     "candidateInScreening": "Bool",
     "anotherPersonAccepted": "Bool",
     "writtenNoticeGiven": "Bool",
-    "daysSinceOtherAccepted": "Nat"
+    "daysSinceOtherAccepted": "Nat",
+    "candidateUnsuccessful": "Bool",
+    "employeeCount": "Nat",
+    "jobDurationDays": "Nat",
+    "cateringJob": "Bool",
+    "ministerialExemption": "Bool",
+    "effectiveDueDay": "Nat"
   },
-  "when": "candidateInScreening and anotherPersonAccepted and not writtenNoticeGiven and daysSinceOtherAccepted > 14",
-  "requires": "daysSinceOtherAccepted >= 15",
+  "when": "candidateInScreening and candidateUnsuccessful and anotherPersonAccepted and not writtenNoticeGiven and employeeCount > 25 and jobDurationDays > 30 and not cateringJob and not ministerialExemption and effectiveDueDay >= 14 and daysSinceOtherAccepted > effectiveDueDay",
+  "requires": "candidateUnsuccessful and employeeCount > 25 and jobDurationDays > 30 and daysSinceOtherAccepted > effectiveDueDay",
   "examples": [
     {
       "input": {
         "candidateInScreening": true,
         "anotherPersonAccepted": true,
         "writtenNoticeGiven": false,
-        "daysSinceOtherAccepted": 15
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
       },
       "supports": true
     },
@@ -26,7 +38,13 @@
         "candidateInScreening": true,
         "anotherPersonAccepted": true,
         "writtenNoticeGiven": false,
-        "daysSinceOtherAccepted": 40
+        "daysSinceOtherAccepted": 40,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
       },
       "supports": true
     },
@@ -35,7 +53,13 @@
         "candidateInScreening": true,
         "anotherPersonAccepted": true,
         "writtenNoticeGiven": false,
-        "daysSinceOtherAccepted": 14
+        "daysSinceOtherAccepted": 14,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
       },
       "supports": false
     },
@@ -44,7 +68,13 @@
         "candidateInScreening": true,
         "anotherPersonAccepted": true,
         "writtenNoticeGiven": true,
-        "daysSinceOtherAccepted": 15
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
       },
       "supports": false
     },
@@ -53,7 +83,13 @@
         "candidateInScreening": true,
         "anotherPersonAccepted": false,
         "writtenNoticeGiven": false,
-        "daysSinceOtherAccepted": 15
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
       },
       "supports": false
     },
@@ -62,7 +98,103 @@
         "candidateInScreening": false,
         "anotherPersonAccepted": true,
         "writtenNoticeGiven": false,
-        "daysSinceOtherAccepted": 15
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": false,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": true,
+        "employeeCount": 25,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 30,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": true,
+        "ministerialExemption": false,
+        "effectiveDueDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": true,
+        "effectiveDueDay": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateInScreening": true,
+        "anotherPersonAccepted": true,
+        "writtenNoticeGiven": false,
+        "daysSinceOtherAccepted": 15,
+        "candidateUnsuccessful": true,
+        "employeeCount": 26,
+        "jobDurationDays": 31,
+        "cateringJob": false,
+        "ministerialExemption": false,
+        "effectiveDueDay": 15
       },
       "supports": false
     }
