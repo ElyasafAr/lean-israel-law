@@ -1,15 +1,16 @@
 {
   "source": "R2934206L24:b44e6913a7dad8997159d5df47d031781724c40ecac287d648e477e0bcd426f4",
   "quote": "בית משפט ובית הדין יבטלו או ישנו, בהתאם להוראות חוק זה, תנאי בחוזה אחיד",
-  "effect": "A term in a standard contract that, given all the terms and circumstances, deprives customers or gives an unfair supplier advantage likely to do so is subject to voiding or change.",
-  "limits": "The unfairness assessment is external. Exclusions from the Act (e.g. §23) are not modeled. Acts only through a court or the Tribunal.",
+  "effect": "The covered standard term meets the §3 unfairness criterion for cancellation or modification by the court or Tribunal.",
+  "limits": "Assess unfairness in the context of all terms and circumstances. excludedBySection23 includes a term setting the monetary price of the transaction in plain and clear language under §23(1), as well as the other exclusions. The final example changes only that scope determination. No remedy is self-executing.",
   "facts": {
     "standardContractTerm": "Bool",
     "deprivesCustomers": "Bool",
     "unfairSupplierAdvantage": "Bool",
-    "likelyToDeprive": "Bool"
+    "likelyToDeprive": "Bool",
+    "excludedBySection23": "Bool"
   },
-  "when": "standardContractTerm and (deprivesCustomers or (unfairSupplierAdvantage and likelyToDeprive))",
+  "when": "standardContractTerm and not excludedBySection23 and (deprivesCustomers or (unfairSupplierAdvantage and likelyToDeprive))",
   "requires": "standardContractTerm",
   "examples": [
     {
@@ -17,7 +18,8 @@
         "standardContractTerm": true,
         "deprivesCustomers": true,
         "unfairSupplierAdvantage": false,
-        "likelyToDeprive": false
+        "likelyToDeprive": false,
+        "excludedBySection23": false
       },
       "supports": true
     },
@@ -26,7 +28,8 @@
         "standardContractTerm": true,
         "deprivesCustomers": false,
         "unfairSupplierAdvantage": true,
-        "likelyToDeprive": true
+        "likelyToDeprive": true,
+        "excludedBySection23": false
       },
       "supports": true
     },
@@ -35,7 +38,8 @@
         "standardContractTerm": true,
         "deprivesCustomers": false,
         "unfairSupplierAdvantage": true,
-        "likelyToDeprive": false
+        "likelyToDeprive": false,
+        "excludedBySection23": false
       },
       "supports": false
     },
@@ -44,7 +48,8 @@
         "standardContractTerm": true,
         "deprivesCustomers": false,
         "unfairSupplierAdvantage": false,
-        "likelyToDeprive": true
+        "likelyToDeprive": true,
+        "excludedBySection23": false
       },
       "supports": false
     },
@@ -53,7 +58,18 @@
         "standardContractTerm": false,
         "deprivesCustomers": true,
         "unfairSupplierAdvantage": true,
-        "likelyToDeprive": true
+        "likelyToDeprive": true,
+        "excludedBySection23": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardContractTerm": true,
+        "deprivesCustomers": true,
+        "unfairSupplierAdvantage": false,
+        "likelyToDeprive": false,
+        "excludedBySection23": true
       },
       "supports": false
     }
