@@ -1,33 +1,45 @@
 {
   "source": "R3081331L199:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "הוראות [[פרק זה]] יחולו על כל סוגי ביטוח זולת אם יש בפרק אחר של חוק זה או בחוק אחר הוראות מיוחדות לענין הנדון.",
-  "effect": "The provisions of Chapter I apply to all insurance types for a matter unless a specific rule in another chapter of this Act or another law governs that matter.",
-  "limits": "This models the default scope stated in section 40. Whether the matter falls under Chapter I and whether another special rule governs it are legal classification questions supplied as inputs. A negative result means this default does not establish Chapter I coverage; it does not establish that the whole Act is inapplicable.",
+  "effect": "Where §§72–75 allow Chapter א׳ to apply, §40 supplies its default rule for a matter without special provisions in another chapter or law.",
+  "limits": "The caller identifies the subject independently of statutory scope. The separate applicability check covers exclusions, orders, other laws and commencement for the matter. In the final example reinsurance fails that check under §72(a)(1) despite a Chapter א׳ subject. The exception for §62 does not extend to the chapter.",
   "facts": {
     "matterWithinChapterA": "Bool",
-    "specialRuleForMatter": "Bool"
+    "specialRuleForMatter": "Bool",
+    "chapterAApplicableUnder72To75": "Bool"
   },
-  "when": "matterWithinChapterA and not specialRuleForMatter",
-  "requires": "matterWithinChapterA",
+  "when": "matterWithinChapterA and not specialRuleForMatter and chapterAApplicableUnder72To75",
+  "requires": "chapterAApplicableUnder72To75",
   "examples": [
     {
       "input": {
         "matterWithinChapterA": true,
-        "specialRuleForMatter": false
+        "specialRuleForMatter": false,
+        "chapterAApplicableUnder72To75": true
       },
       "supports": true
     },
     {
       "input": {
         "matterWithinChapterA": true,
-        "specialRuleForMatter": true
+        "specialRuleForMatter": true,
+        "chapterAApplicableUnder72To75": true
       },
       "supports": false
     },
     {
       "input": {
         "matterWithinChapterA": false,
-        "specialRuleForMatter": false
+        "specialRuleForMatter": false,
+        "chapterAApplicableUnder72To75": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "matterWithinChapterA": true,
+        "specialRuleForMatter": false,
+        "chapterAApplicableUnder72To75": false
       },
       "supports": false
     }
