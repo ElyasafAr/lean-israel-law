@@ -2,14 +2,16 @@
   "source": "R2934136L383:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "לא יגבה תמורה מהמשלם בעד מתן הרשאת גישה לחשבון או ביטולה",
   "effect": "A payer's account manager charging the payer for granting or revoking access, or for giving the advanced initiator access, breaches §39ח.",
-  "limits": "Charges for other services are not judged.",
+  "limits": "The first branch covers charging the payer to grant or revoke account access authorization. The second covers charging the payer for access actually provided to an advanced initiation provider under that authorization. In the last two cases the recipient or authorization differs, so this test leaves the fee unresolved.",
   "facts": {
     "payerAccountManager": "Bool",
     "chargedPayer": "Bool",
     "forGrantOrRevoke": "Bool",
-    "forProvidingAccess": "Bool"
+    "forProvidingAccess": "Bool",
+    "advancedInitiator": "Bool",
+    "underAccountAuthorization": "Bool"
   },
-  "when": "payerAccountManager and chargedPayer and (forGrantOrRevoke or forProvidingAccess)",
+  "when": "payerAccountManager and chargedPayer and (forGrantOrRevoke or (forProvidingAccess and advancedInitiator and underAccountAuthorization))",
   "requires": "chargedPayer",
   "examples": [
     {
@@ -17,7 +19,9 @@
         "payerAccountManager": true,
         "chargedPayer": true,
         "forGrantOrRevoke": true,
-        "forProvidingAccess": false
+        "forProvidingAccess": false,
+        "advancedInitiator": false,
+        "underAccountAuthorization": false
       },
       "supports": true
     },
@@ -26,7 +30,9 @@
         "payerAccountManager": true,
         "chargedPayer": true,
         "forGrantOrRevoke": false,
-        "forProvidingAccess": true
+        "forProvidingAccess": true,
+        "advancedInitiator": true,
+        "underAccountAuthorization": true
       },
       "supports": true
     },
@@ -35,7 +41,9 @@
         "payerAccountManager": true,
         "chargedPayer": true,
         "forGrantOrRevoke": false,
-        "forProvidingAccess": false
+        "forProvidingAccess": false,
+        "advancedInitiator": false,
+        "underAccountAuthorization": false
       },
       "supports": false
     },
@@ -44,7 +52,9 @@
         "payerAccountManager": true,
         "chargedPayer": false,
         "forGrantOrRevoke": true,
-        "forProvidingAccess": true
+        "forProvidingAccess": true,
+        "advancedInitiator": true,
+        "underAccountAuthorization": true
       },
       "supports": false
     },
@@ -53,7 +63,31 @@
         "payerAccountManager": false,
         "chargedPayer": true,
         "forGrantOrRevoke": true,
-        "forProvidingAccess": false
+        "forProvidingAccess": false,
+        "advancedInitiator": false,
+        "underAccountAuthorization": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerAccountManager": true,
+        "chargedPayer": true,
+        "forGrantOrRevoke": false,
+        "forProvidingAccess": true,
+        "advancedInitiator": false,
+        "underAccountAuthorization": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerAccountManager": true,
+        "chargedPayer": true,
+        "forGrantOrRevoke": false,
+        "forProvidingAccess": true,
+        "advancedInitiator": true,
+        "underAccountAuthorization": false
       },
       "supports": false
     }
