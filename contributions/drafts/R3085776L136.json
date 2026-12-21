@@ -1,68 +1,149 @@
 {
   "source": "R3085776L136:b70514e0e532f39b979304dd29bfc2d337e3a78c0026c0873458d766fb9cb6bc",
   "quote": "מצא המפקח על הבנקים או הממונה על שוק ההון כי תאגיד בנקאי או מבטח, לפי העניין, שהוא תאגיד מלווה, הפר את חובותיו לפי [[סעיף 3ב]], או שתאגיד בנקאי או מבטח, לפי העניין, שנתן הלוואה לקונה לרכישת דירה, הפר את חובותיו לפי [[סעיף 3ג]], רשאי הוא, בלי לגרוע מסמכויותיו על פי כל דין, להורות לתאגיד הבנקאי או למבטח לתקן את ההפרה",
-  "effect": "The Supervisor of Banks or the Commissioner of Capital Markets can order the banking corporation or the insurer to correct the violation.",
-  "limits": "The section applies only to banking corporations or insurers. The section does not change other legal powers of the authority.",
+  "effect": "The Supervisor of Banks for a banking corporation, or the Capital Markets Commissioner for an insurer, may order correction of a breach that the corresponding regulator found under §3ח.",
+  "limits": "The test covers one regulator and one institution. The §3ב branch requires a financing corporation in breach of that duty. The §3ג branch requires an institution that lent the buyer money to purchase an apartment and breached its duty in that capacity. regulatorFoundThisBreach requires a finding by the identified regulator about that institution and the very breach under review. An allegation alone is insufficient. The order is discretionary. The manner of correction and other regulatory powers remain open.",
   "facts": {
-    "authorityIsSupervisorOrCommissioner": "Bool",
-    "targetIsBankingCorporationOrInsurer": "Bool",
+    "supervisorOfBanks": "Bool",
+    "bankingCorporation": "Bool",
     "isLendingCorporationAndBreached3b": "Bool",
-    "isApartmentLenderAndBreached3c": "Bool"
+    "isApartmentLenderAndBreached3c": "Bool",
+    "capitalMarketsCommissioner": "Bool",
+    "insurer": "Bool",
+    "regulatorFoundThisBreach": "Bool"
   },
-  "when": "authorityIsSupervisorOrCommissioner and targetIsBankingCorporationOrInsurer and (isLendingCorporationAndBreached3b or isApartmentLenderAndBreached3c)",
-  "requires": "targetIsBankingCorporationOrInsurer",
+  "when": "((supervisorOfBanks and bankingCorporation and not capitalMarketsCommissioner and not insurer) or (capitalMarketsCommissioner and insurer and not supervisorOfBanks and not bankingCorporation)) and regulatorFoundThisBreach and (isLendingCorporationAndBreached3b or isApartmentLenderAndBreached3c)",
+  "requires": "regulatorFoundThisBreach and (bankingCorporation or insurer)",
   "examples": [
     {
       "input": {
-        "authorityIsSupervisorOrCommissioner": true,
-        "targetIsBankingCorporationOrInsurer": true,
+        "supervisorOfBanks": true,
+        "bankingCorporation": true,
         "isLendingCorporationAndBreached3b": true,
-        "isApartmentLenderAndBreached3c": false
+        "isApartmentLenderAndBreached3c": false,
+        "capitalMarketsCommissioner": false,
+        "insurer": false,
+        "regulatorFoundThisBreach": true
       },
       "supports": true
     },
     {
       "input": {
-        "authorityIsSupervisorOrCommissioner": true,
-        "targetIsBankingCorporationOrInsurer": true,
+        "supervisorOfBanks": true,
+        "bankingCorporation": true,
         "isLendingCorporationAndBreached3b": false,
-        "isApartmentLenderAndBreached3c": true
+        "isApartmentLenderAndBreached3c": true,
+        "capitalMarketsCommissioner": false,
+        "insurer": false,
+        "regulatorFoundThisBreach": true
       },
       "supports": true
     },
     {
       "input": {
-        "authorityIsSupervisorOrCommissioner": true,
-        "targetIsBankingCorporationOrInsurer": true,
+        "supervisorOfBanks": true,
+        "bankingCorporation": true,
         "isLendingCorporationAndBreached3b": true,
-        "isApartmentLenderAndBreached3c": true
+        "isApartmentLenderAndBreached3c": true,
+        "capitalMarketsCommissioner": false,
+        "insurer": false,
+        "regulatorFoundThisBreach": true
       },
       "supports": true
     },
     {
       "input": {
-        "authorityIsSupervisorOrCommissioner": false,
-        "targetIsBankingCorporationOrInsurer": true,
+        "supervisorOfBanks": false,
+        "bankingCorporation": true,
         "isLendingCorporationAndBreached3b": true,
-        "isApartmentLenderAndBreached3c": false
+        "isApartmentLenderAndBreached3c": false,
+        "capitalMarketsCommissioner": false,
+        "insurer": false,
+        "regulatorFoundThisBreach": true
       },
       "supports": false
     },
     {
       "input": {
-        "authorityIsSupervisorOrCommissioner": true,
-        "targetIsBankingCorporationOrInsurer": false,
+        "supervisorOfBanks": true,
+        "bankingCorporation": false,
         "isLendingCorporationAndBreached3b": true,
-        "isApartmentLenderAndBreached3c": false
+        "isApartmentLenderAndBreached3c": false,
+        "capitalMarketsCommissioner": false,
+        "insurer": false,
+        "regulatorFoundThisBreach": true
       },
       "supports": false
     },
     {
       "input": {
-        "authorityIsSupervisorOrCommissioner": true,
-        "targetIsBankingCorporationOrInsurer": true,
+        "supervisorOfBanks": true,
+        "bankingCorporation": true,
         "isLendingCorporationAndBreached3b": false,
-        "isApartmentLenderAndBreached3c": false
+        "isApartmentLenderAndBreached3c": false,
+        "capitalMarketsCommissioner": false,
+        "insurer": false,
+        "regulatorFoundThisBreach": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOfBanks": false,
+        "bankingCorporation": false,
+        "isLendingCorporationAndBreached3b": false,
+        "isApartmentLenderAndBreached3c": true,
+        "capitalMarketsCommissioner": true,
+        "insurer": true,
+        "regulatorFoundThisBreach": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervisorOfBanks": true,
+        "bankingCorporation": false,
+        "isLendingCorporationAndBreached3b": false,
+        "isApartmentLenderAndBreached3c": true,
+        "capitalMarketsCommissioner": false,
+        "insurer": true,
+        "regulatorFoundThisBreach": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOfBanks": false,
+        "bankingCorporation": true,
+        "isLendingCorporationAndBreached3b": true,
+        "isApartmentLenderAndBreached3c": false,
+        "capitalMarketsCommissioner": true,
+        "insurer": false,
+        "regulatorFoundThisBreach": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOfBanks": true,
+        "bankingCorporation": true,
+        "isLendingCorporationAndBreached3b": true,
+        "isApartmentLenderAndBreached3c": false,
+        "capitalMarketsCommissioner": false,
+        "insurer": false,
+        "regulatorFoundThisBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorOfBanks": false,
+        "bankingCorporation": false,
+        "isLendingCorporationAndBreached3b": false,
+        "isApartmentLenderAndBreached3c": true,
+        "capitalMarketsCommissioner": true,
+        "insurer": true,
+        "regulatorFoundThisBreach": false
       },
       "supports": false
     }
