@@ -124,29 +124,57 @@ for (const language of ["he", "en"]) {
   test(language + " copy a volunteer task with a manual clipboard fallback", async t => {
     const page = await open(t, language, "");
     const button = page.locator("[data-copy-task]");
+    const group = page.getByRole("group", { name: language === "he" ? "מספר סעיפים" : "Number of sections" });
+    const option = size => group.getByRole("radio", { name: String(size), exact: true });
+    const feedback = page.locator("#contribute .task-feedback");
+    const field = feedback.locator("textarea");
+    const tasks = new Map();
+    assert.ok(await option(1).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       configurable: true, value: { writeText: async value => { window.copiedTask = value; } }
     }));
-    await button.click();
-    const task = await page.evaluate(() => window.copiedTask);
-    assert.ok(task.includes("https://github.com/matanpaul/lean-israel-law"));
-    assert.ok(task.includes("AGENTS.md"));
-    assert.match(task, language === "he" ? /בקשו אישור/ : /Ask before posting/);
-    await page.locator(".task-feedback").getByText(/Copied|הועתקה/).waitFor();
+    for (const size of [1, 5, 10]) {
+      await option(size).check();
+      assert.equal(await feedback.textContent(), "");
+      await button.click();
+      await feedback.getByText(/Copied|הועתקה/).waitFor();
+      const task = await page.evaluate(() => window.copiedTask);
+      tasks.set(size, task);
+      assert.ok(task.includes("https://github.com/matanpaul/lean-israel-law"));
+      assert.ok(task.includes("AGENTS.md"));
+      assert.match(task, language === "he" ? /בקשו אישור/ : /Ask before posting/);
+      if (size === 1) {
+        assert.match(task, language === "he" ? /סעיף אחד/ : /one section/);
+        assert.doesNotMatch(task, /--size/);
+      } else {
+        assert.ok(task.includes("python3 tools/contribute.py start --size " + size));
+        assert.ok(task.includes(language === "he" ? size + " סעיפים קשורים מאותו חוק"
+          : size + " related sections from the same law"));
+        assert.match(task, language === "he" ? /בקשת משיכה אחת/ : /single pull request/);
+      }
+    }
     await checkLayout(page);
     await page.goto(base+"review.html#contribute");
+    assert.ok(await option(1).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       value: { writeText: async () => { throw Error("denied"); } }
     }));
-    await button.click();
-    const field = page.locator("#contribute textarea");
-    assert.equal(await field.inputValue(), task);
-    assert.equal(await field.evaluate(el => el.selectionEnd - el.selectionStart), task.length);
+    await page.setViewportSize({width:320, height:850});
+    for (const [size, task] of tasks) {
+      await option(size).check();
+      assert.equal(await field.count(), 0);
+      await button.click();
+      assert.equal(await field.inputValue(), task);
+      assert.equal(await field.evaluate(el => el.selectionEnd - el.selectionStart), task.length);
+    }
     await checkLayout(page);
     await page.click("#lang");
     assert.equal(await field.count(), 0);
+    assert.ok(await page.getByRole("radio", { name: "10" }).isChecked());
     await button.click();
-    assert.notEqual(await field.inputValue(), task);
+    const switched = await field.inputValue();
+    assert.match(switched, language === "he" ? /10 related sections/ : /10 סעיפים קשורים/);
+    assert.match(switched, /--size 10/);
   });
 
   test(language + " community review keeps answers separate and asks for credit consent", async t => {
@@ -557,7 +585,9 @@ test("spelling variants retain exact title precedence and distinct Hebrew words"
     ["חוק המסים", "חוק המסים", 0, 1, 10, 0, 0],
     ["חוק המיסים", "חוק המיסים", 0, 1, 1, 0, 0],
     ["חוק צוואה", "חוק צוואה", 0, 1, 1, 0, 0],
-    ["חוק צואה", "חוק צואה", 0, 1, 1, 0, 0]
+    ["חוק צואה", "חוק צואה", 0, 1, 1, 0, 0],
+    ["ייכנס לתוקף", "ייכנס לתוקף", 0, 1, 1, 0, 0],
+    ["יכנס את הדירקטוריון", "יכנס את הדירקטוריון", 0, 1, 1, 0, 0]
   ]}));
   await page.reload();
   await page.waitForSelector("td.instrument");
@@ -571,6 +601,8 @@ test("spelling variants retain exact title precedence and distinct Hebrew words"
   assert.deepEqual(await titles(), ["חוק צוואה"]);
   await page.fill("#q", "חוק צואה");
   assert.deepEqual(await titles(), ["חוק צואה"]);
+  await page.fill("#q", "ייכנס");
+  assert.deepEqual(await titles(), ["ייכנס לתוקף"]);
 });
 
 for (const language of ["he", "en"]) {
@@ -604,9 +636,18 @@ for (const language of ["he", "en"]) {
     assert.equal(new URL(page.url()).searchParams.has("exact"), false);
 
     // The generated vocabulary contains both forms, with no evidence for a merge.
-    for (const word of ["צואה", "פטורים", "פיטורים", "שכר", "שכיר", "שוכר", "קלות", "קולות"]) {
+    for (const word of ["צואה", "פטורים", "הפרטה", "הפרתה", "חומרה", "טובין", "תפקידו", "תפקידיו", "שעורה", "שכר", "שכיר", "שוכר", "קלות", "קולות"]) {
       await page.fill("#q", word);
       assert.ok(await page.isHidden(".spelling-options"), word);
+    }
+    // Grammatical endings, and an unseen ending with a single real reading.
+    for (const [word, forms] of [["פיטורים", ["פיטורין"]], ["נזיקין", ["נזיקים"]],
+      ["מיסי", ["מסי"]], ["נסיונם", ["ניסיונם"]], ["צבורית", ["ציבורית"]],
+      ["חנוכי", ["חינוכי"]], ["תפישה", ["תפיסה"]], ["מסויים", ["מסוים"]], ["משכנטה", ["משכנתה", "משכנתא"]],
+      ["אוניברסיתה", ["אוניברסיטה"]]]) {
+      await page.fill("#q", word);
+      assert.deepEqual((await page.locator(".spelling-options bdi").textContent()).split(", ").sort(),
+        [...forms].sort(), word);
     }
     await page.goto(base + "findings.html?type=external&q=" + encodeURIComponent("המיסים"));
     await page.waitForSelector("td.cited_name");
@@ -616,6 +657,45 @@ for (const language of ["he", "en"]) {
     assert.match(await page.locator("td.cited_name").first().textContent(), /חוק המסים/);
   });
 }
+
+test("spelling search separates convening, entering, dismissal and exemption", async t => {
+  const page = await open(t, "he", "laws.html");
+  await page.waitForSelector("td.instrument");
+  const search = async word => {
+    await page.fill("#q", word);
+    await page.waitForSelector(".body-match");
+    return page.textContent(".result-line [role=status]");
+  };
+  // פקודת השותפויות §65ד contains יכנס את הדירקטוריון (convene the board).
+  // The query for entering must not pick up that occurrence.
+  await search("ייכנס");
+  assert.ok(await page.isHidden(".spelling-options"));
+  const dismissed = await search("פיטורים");
+  assert.equal(await search("פיטורין"), dismissed);
+  assert.equal(await page.textContent(".spelling-options bdi"), "פיטורים");
+  for (const word of ["פטורין", "לפטורין", "שייכנסו", "יכנס"]) {
+    await page.fill("#q", word);
+    assert.ok(await page.isHidden(".spelling-options"), word);
+  }
+  await page.fill("#q", "לפיטורין");
+  assert.equal(await page.textContent(".spelling-options bdi"), "לפיטורים");
+});
+
+test("missing reviewed families leave learned spelling and exact mode working", async t => {
+  const page = await open(t, "he", "index.html");
+  await page.route("**/data/search/families.json*", route => route.fulfill({status: 404}));
+  await page.goto(base + "laws.html?q=" + encodeURIComponent("פקודת המיסים"));
+  await page.waitForSelector(".body-match");
+  assert.match(await page.textContent(".spelling-options"), /המסים/);
+  const total = () => page.textContent(".result-line [role=status]");
+  const learned = await total();
+  await page.locator(".spelling-options button").click();
+  await page.waitForSelector(".body-match");
+  assert.notEqual(await total(), learned);
+  await page.locator(".spelling-options button").click();
+  await page.waitForSelector(".body-match");
+  assert.equal(await total(), learned);
+});
 
 test("an unavailable spelling index leaves the literal catalog usable", async t => {
   const page = await open(t, "he", "laws.html");
@@ -1138,3 +1218,70 @@ for (const lang of ["he","en"]) {
     assert.equal(await p.locator("#community li").count(),0);
   });
 }
+
+test("area of law narrows results, keeps their order and explains inherited areas", async t => {
+  const page = await open(t, "he", "laws.html?q=" + encodeURIComponent("שכר"));
+  const total = async () => {
+    await page.waitForFunction(() => {
+      const line = document.querySelector(".result-line");
+      return line && !/מחפשים|Searching/.test(line.textContent);
+    });
+    return Number((await page.textContent(".result-line [role=status]")).match(/(?:מתוך|of) ([\d,]+)/)[1].replace(",", ""));
+  };
+  const all = await total();
+  const label = await page.textContent("#area option[value='תעסוקה']");
+  const count = Number(label.match(/\(([\d,]+)\)/)[1].replace(",", ""));
+  await page.selectOption("#area", "תעסוקה");
+  assert.equal(await total(), count);
+  assert.ok(count > 0 && count < all);
+  assert.equal(new URL(page.url()).searchParams.get("area"), "תעסוקה");
+
+  // The choice survives a reload and a language change.
+  await page.reload();
+  assert.equal(await total(), count);
+  await page.click("#lang");
+  assert.match(await page.locator("#area option:checked").textContent(), /^Employment \(/);
+  await page.click(".result-line button");
+  assert.equal(await page.inputValue("#area"), "");
+  assert.equal(new URL(page.url()).searchParams.get("area"), null);
+
+  await page.fill("#q", "תקנות שעות עבודה בשמירה");
+  await page.locator(".law-toggle").first().click();
+  const areas = page.locator(".law-areas").first();
+  assert.match(await areas.textContent(), /Employment.*inferred from an opening reference to חוק שעות עבודה ומנוחה/);
+  await areas.locator("a").first().click();
+  await page.waitForSelector(".tablebox");
+  assert.equal(await page.inputValue("#area"), "תעסוקה");
+});
+
+test("the catalog explains authority, title and ambiguous area matches in both languages", async t => {
+  const page = await open(t, "he", "laws.html");
+  await page.waitForSelector("td.instrument");
+  const titles = JSON.parse(read("data/laws.json")).map(row => row[0]);
+  const examples = [
+    ["הפסקת חברות בכנסת לפי הוראות סעיף 42ג", /פנסיה.*שירות הציבור.*פסקת ההסמכה.*חוק גמלאות/, /Public service.*inferred.*authority clause/],
+    ["צו הטיס (הגבלות על הטיסה ואכרזת אזור אסור) (אזור הגדה המערבית)", /משוער לפי התאמת הכותרת.*חוק הטיס/, /inferred from a title match with חוק הטיס/],
+    ["תקנות בתי המשפט (גישור)", /מוזכרים כמה חוקים/, /Several laws are mentioned.*inferred/],
+  ];
+  for (const [part, hebrew, english] of examples) {
+    const title = titles.find(s => s.includes(part));
+    assert.ok(title, part);
+    await page.fill("#q", title);
+    await page.locator(".law-toggle").first().click();
+    const note = page.locator(".law-areas").first();
+    assert.match(await note.textContent(), hebrew);
+    await page.click("#lang");
+    if (!await note.isVisible()) await page.locator(".law-toggle").first().click();
+    assert.match(await note.textContent(), english);
+    await page.click("#lang");
+  }
+});
+
+test("search works without the areas file", async t => {
+  const page = await open(t, "he", "index.html");
+  await page.route("**/areas.json*", route => route.fulfill({ status: 404 }));
+  await page.goto(base + "laws.html?area=" + encodeURIComponent("תעסוקה"));
+  await page.waitForSelector(".tablebox");
+  assert.equal(await page.locator("#area").isVisible(), false);
+  assert.match(await page.textContent(".result-line"), /6,239/);
+});

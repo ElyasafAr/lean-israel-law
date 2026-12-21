@@ -1,0 +1,70 @@
+{
+  "source": "R3099043L694:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "במשך שבעה ימים מיום שהוגדל או שהופחת שיעורם של מס, אגרה או כל תשלום חובה אחר החל על המכירה",
+  "effect": "Within seven days of a change in the rate of a tax, fee or other compulsory payment on the sale, a trader who prominently notes at the place of business that prices do not include the changed rate may leave the change out of the displayed price despite §§17א-17ג.",
+  "limits": "rateChanged means the rate of a tax, fee or other compulsory payment applying to the sale was increased or decreased. daysSinceChange counts days after the day the rate changed; under Interpretation Law §10(a) that day is not counted, so day 7 is the last ordinary day and day 0 is the change day itself. omitsOnlyTheChange means the displayed price differs from the total price only by the increase or decrease. noticeProminent means the trader states prominently at the place of business that the price does not include the increased or decreased rate. Whether a last day falling on a rest day extends the period under Interpretation Law §10(c) is not modeled; day 8 is only shown as unsupported by this rule. Exemptions in §17ז and duties outside §§17א-17ג (such as §17ד advertising) are not modeled.",
+  "facts": {
+    "rateChanged": "Bool",
+    "omitsOnlyTheChange": "Bool",
+    "noticeProminent": "Bool",
+    "daysSinceChange": "Nat"
+  },
+  "when": "rateChanged and omitsOnlyTheChange and noticeProminent and daysSinceChange <= 7",
+  "requires": "noticeProminent and daysSinceChange <= 7",
+  "examples": [
+    {
+      "input": {
+        "rateChanged": true,
+        "omitsOnlyTheChange": true,
+        "noticeProminent": true,
+        "daysSinceChange": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rateChanged": true,
+        "omitsOnlyTheChange": true,
+        "noticeProminent": true,
+        "daysSinceChange": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rateChanged": true,
+        "omitsOnlyTheChange": true,
+        "noticeProminent": true,
+        "daysSinceChange": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rateChanged": true,
+        "omitsOnlyTheChange": true,
+        "noticeProminent": false,
+        "daysSinceChange": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rateChanged": true,
+        "omitsOnlyTheChange": false,
+        "noticeProminent": true,
+        "daysSinceChange": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rateChanged": false,
+        "omitsOnlyTheChange": true,
+        "noticeProminent": true,
+        "daysSinceChange": 7
+      },
+      "supports": false
+    }
+  ]
+}

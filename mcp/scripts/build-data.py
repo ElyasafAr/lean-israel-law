@@ -22,9 +22,10 @@ from search_index import signature
 
 SPELLING_INDEX = "docs/data/search/spelling.json"
 SEARCH_MANIFEST = "docs/data/search/manifest.json"
+AREAS = "docs/data/areas.json"
 DEFINITIONS = "docs/data/definitions"
 DATA_PATHS = (*INPUTS, "Gen", "docs/data/laws.json", "docs/data/results.json", "results",
-              SPELLING_INDEX, SEARCH_MANIFEST, DEFINITIONS)
+              SPELLING_INDEX, SEARCH_MANIFEST, DEFINITIONS, AREAS)
 PAGE_SIZE = 100
 KINDS = (
     "external-faults",
@@ -172,9 +173,12 @@ def build(directory):
             "Generated Lean checks disagree with results/counts.json")
     # fetch.py sorts the manifest by numeric page ID. parse.py, refs.py
     # and make-site.py preserve that order, including subpages with shared Knesset IDs.
+    areas = read_json(AREAS)
+    require(len(areas["laws"]) == len(rows), "Area tags and site law count differ")
+    require(areas["method"].keys() == areas["via"].keys(), "Missing area provenance")
     laws = {}
     expected_faults = {}
-    for row, revision, (id, record) in zip(rows, revisions, instruments):
+    for index, (row, revision, (id, record)) in enumerate(zip(rows, revisions, instruments)):
         title, display_title, knesset_id, section_count, check_count, internal, external = row
         lean_title, sections, checks, proofs, faults = record
         require(
@@ -187,6 +191,9 @@ def build(directory):
             "lean_checks": {"total": check_count, "internal_faults_including_unchecked": internal,
                             "external_faults": external},
             "proofs": proofs, "sections": sections, "revision": revision,
+            "areas": areas["laws"][index],
+            "areas_from": rows[areas["via"][str(index)]][0] if str(index) in areas["via"] else None,
+            "areas_method": areas["method"].get(str(index), "knesset" if areas["laws"][index] else None),
         }
         expected_faults[title] = faults
 
@@ -278,7 +285,8 @@ def build(directory):
         for title, law in laws.items():
             id, display_title = law["id"], law["display_title"]
             keys = list(dict.fromkeys([normalize(title), normalize(display_title)]))
-            title_line = compact([id, title, display_title]) + "\t" + "|".join(keys) + "\n"
+            title_fields = [id, title, display_title, law["areas"], law["areas_from"], law["areas_method"]]
+            title_line = compact(title_fields) + "\t" + "|".join(keys) + "\n"
             titles.write(title_line)
             locations = defaultdict(list)
             for site, field, text in fragments[title]:
@@ -303,6 +311,7 @@ def build(directory):
         "csv_commit": metadata.csv_commit or commit, "proof_digest": metadata.proof_digest,
         "commit": commit, "commit_date": commit_date, "counts": counts,
         "upstream_reports_proofs_verified": proof_record_matches,
+        "areas": areas["areas"], "areas_source": areas["source"], "areas_retrieved": areas["retrieved"],
         "finding_counts": kind_counts, "finding_page_size": PAGE_SIZE,
     })
     sizes = [path.stat().st_size for path in directory.rglob("*") if path.is_file()]

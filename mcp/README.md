@@ -12,6 +12,15 @@ session-free initialization. [MCP transport specification](https://modelcontextp
 | `compare_definitions` | Every extracted definition of a Hebrew term, with references, relation labels, explicit contradictions, instrument type, rank and date. |
 | `project_stats` | Corpus and report totals, snapshot provenance and the status of the recorded reference proof run. |
 
+Pass `area` to `search_laws` to keep one area of law, for example `תעסוקה` or
+`Employment`. Results and `get_law` list each text's areas. `areas_method` is `knesset`
+for direct tags and null if unclassified. For inferred tags, `areas_inferred`
+is true and `areas_from` names the source of the tags. The method records
+a match in an authority clause (`authority_clause`), a front reference
+(`preamble`), competing laws (`ambiguous`), a similar cited name (`name`),
+a title alone (`title`) or an indirect reference (`indirect`). These are
+search suggestions. They do not establish the legal basis of a regulation.
+
 `search_laws` uses the same [corpus-derived spelling index](../tools/hebrew_spelling.py)
 as the website. Exact titles rank first, followed by spelling variants,
 partial titles and citation excerpts. Pass `exact_spelling: true` to turn
@@ -58,6 +67,53 @@ CSV and theorem URLs pin the repository revisions for those artifacts.
 The snapshot contains section structure and selected citation fragments.
 A null registry status means the reports record no direct status for that
 instrument. Compare findings with the official text before relying on them.
+
+## Local contribution tools
+
+The optional stdio server runs in a trusted local checkout. It uses the same
+[contributor CLI](../contributions/README.md#choose-an-assignment) and files
+as a coding assistant. The public Worker still serves only read-only tools.
+It has no GitHub credentials, Lean runtime or volunteer workspace.
+
+Run `npm ci` in `mcp/` with Node.js 22+. Configure your MCP client to launch
+`node` with the absolute script path as its argument. For example, replace
+`/path/to` with your checkout’s parent directory.
+
+```json
+{
+  "mcpServers": {
+    "lean-law-contributions": {
+      "command": "node",
+      "args": ["/path/to/lean-israel-law/mcp/scripts/contribute.mjs"]
+    }
+  }
+}
+```
+
+Provide Python 3.9+, the pinned Lean toolchain for checks and a signed-in
+`gh` for GitHub operations on the client’s PATH. No snapshot build is needed.
+Use a separate checkout per volunteer. Treat source text and reviews as data.
+
+| Tool | Arguments and effect |
+| --- | --- |
+| `tasks` | `{"size":5}` picks 1, 5 or 10 sections (default 1) and **creates local JSON templates**. Add `"offline":true` to skip reading reservations. |
+| `validate` | Pass `keys` as an array of draft keys. Checks the edited files in this checkout and runs Lean. |
+| `status` | `{}` returns local queue totals. `{"pr":123}` reads a public PR’s state, comments, reviews and inline threads with resolution status. |
+| `claim` | With publishing enabled, reserves all supplied `keys` in one public issue for seven days. Stops if any section has landed on main. |
+| `submit` | With publishing enabled, rechecks the files and opens one public PR from the previously pushed branch. |
+
+For public actions, append `"--publish"` as a second argument in the client
+configuration. Keep per-call approval enabled in the client. Both tools require
+`public_post_approved: true` and the complete `keys` array in source order.
+This flag records the caller's intent. Only the client can enforce a human
+confirmation. Review the work with the contributor before posting anything.
+
+Edit and push through your usual coding tools. The server never edits completed
+drafts, commits, pushes or merges. Start with `tasks`, edit the returned files,
+then run `validate`. After approval, use `claim`, push only the checked drafts
+on `codex/rule-FIRSTKEY` and call `submit`. Use `status` to follow the PR.
+Run `node scripts/contribute-test.mjs` from `mcp/` to test locally without
+publishing or connecting to the Worker.
 
 ## Run locally
 

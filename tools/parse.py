@@ -34,6 +34,9 @@ NAME = re.compile(r"^<שם>\s*(.+?)\s*$", re.M)
 KNESSET = re.compile(r"<מאגר\s+(\d+)")
 # a section number: digits, optional Hebrew letters, optional digits ("5", "5א", "34כד", "9ד1")
 SEC_LABEL = r"\d+[א-ת]{0,3}\d{0,2}"
+# a number may carry a note mark inside it: "((7))ג1.", "8((א))."
+NOTED_HEAD = re.compile(r"^((?:[^\s.()]|\(\([^()\s]*\)\))+)\s*\.\s*(.*)$")
+NOTE_MARK = re.compile(r"\(\(([^()\s]*)\)\)")
 SCHEDULE = re.compile(r"^(ה?תוספת|ה?תוספות|טופס|נספח)(\s|$|:)")
 
 
@@ -43,10 +46,18 @@ def clean_title(t):
 
 
 def parse_section_head(rest):
-    """`5א. title` -> ("5א", "title"). A head with no number gives ("", title)."""
+    """`5א. title` -> ("5א", "title"). A head with no number gives ("", title).
+
+    A note mark inside the number is dropped: `((7))ג1. title` -> ("7ג1", "title").
+    """
     m = re.match(r"^(" + SEC_LABEL + r"|[א-ת]{1,3})\s*\.\s*(.*)$", rest)
     if m:
         return m.group(1), m.group(2).strip()
+    m = NOTED_HEAD.match(rest)
+    if m and "((" in m.group(1):
+        label = NOTE_MARK.sub(r"\1", m.group(1))
+        if re.fullmatch(SEC_LABEL + r"|[א-ת]{1,3}", label):
+            return label, m.group(2).strip()
     m = re.match(r"^\.?\s*(.*)$", rest)
     return "", m.group(1).strip()
 

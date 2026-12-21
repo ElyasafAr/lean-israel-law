@@ -1,0 +1,133 @@
+{
+  "source": "R2974734L131:ec7a2997f0fa50b36eadfb99ce23b8f7afbe94938aeb94641abe28d9a192998b",
+  "quote": "היה חוזה מותנה בתנאי והתנאי לא נתקיים תוך התקופה שנקבעה לכך",
+  "effect": "The contract is cancelled because its suspensive condition was not fulfilled within the agreed period.",
+  "limits": "Covers the suspensive-condition branch of §29 of the Contracts (General Part) Law where the contract fixes a period, expressed as deadlineDay (day numbers). The no-period branch (reasonable time from formation) and the resolutive-condition branch (the stipulation lapses) are not modeled. invokingPartyPreventedCondition reflects §28(א): a party who prevented fulfilment may not rely on non-fulfilment, unless §28(ג) applies (the party was free under the contract to act, or acted without malice or negligence); in that case set it false. Whether the parties may waive the condition or extend the period after it passes is not resolved. Guards: §61(א) special law; §64 contracts before 29 August 1973.",
+  "facts": {
+    "suspensiveCondition": "Bool",
+    "periodFixedInContract": "Bool",
+    "deadlineDay": "Nat",
+    "currentDay": "Nat",
+    "conditionFulfilled": "Bool",
+    "fulfilledDay": "Nat",
+    "invokingPartyPreventedCondition": "Bool",
+    "noSpecialLaw": "Bool",
+    "contractAfterAug1973": "Bool"
+  },
+  "when": "suspensiveCondition and periodFixedInContract and currentDay > deadlineDay and (not conditionFulfilled or fulfilledDay > deadlineDay) and not invokingPartyPreventedCondition and noSpecialLaw and contractAfterAug1973",
+  "requires": "currentDay > deadlineDay",
+  "examples": [
+    {
+      "input": {
+        "suspensiveCondition": true,
+        "periodFixedInContract": true,
+        "deadlineDay": 60,
+        "currentDay": 61,
+        "conditionFulfilled": false,
+        "fulfilledDay": 0,
+        "invokingPartyPreventedCondition": false,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspensiveCondition": true,
+        "periodFixedInContract": true,
+        "deadlineDay": 60,
+        "currentDay": 60,
+        "conditionFulfilled": false,
+        "fulfilledDay": 0,
+        "invokingPartyPreventedCondition": false,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspensiveCondition": true,
+        "periodFixedInContract": true,
+        "deadlineDay": 60,
+        "currentDay": 61,
+        "conditionFulfilled": true,
+        "fulfilledDay": 60,
+        "invokingPartyPreventedCondition": false,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspensiveCondition": true,
+        "periodFixedInContract": true,
+        "deadlineDay": 60,
+        "currentDay": 61,
+        "conditionFulfilled": true,
+        "fulfilledDay": 61,
+        "invokingPartyPreventedCondition": false,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspensiveCondition": false,
+        "periodFixedInContract": true,
+        "deadlineDay": 60,
+        "currentDay": 61,
+        "conditionFulfilled": false,
+        "fulfilledDay": 0,
+        "invokingPartyPreventedCondition": false,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspensiveCondition": true,
+        "periodFixedInContract": false,
+        "deadlineDay": 60,
+        "currentDay": 61,
+        "conditionFulfilled": false,
+        "fulfilledDay": 0,
+        "invokingPartyPreventedCondition": false,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspensiveCondition": true,
+        "periodFixedInContract": true,
+        "deadlineDay": 60,
+        "currentDay": 61,
+        "conditionFulfilled": false,
+        "fulfilledDay": 0,
+        "invokingPartyPreventedCondition": true,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspensiveCondition": true,
+        "periodFixedInContract": true,
+        "deadlineDay": 60,
+        "currentDay": 61,
+        "conditionFulfilled": false,
+        "fulfilledDay": 0,
+        "invokingPartyPreventedCondition": false,
+        "noSpecialLaw": true,
+        "contractAfterAug1973": false
+      },
+      "supports": false
+    }
+  ]
+}

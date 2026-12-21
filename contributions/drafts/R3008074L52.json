@@ -1,0 +1,167 @@
+{
+  "source": "R3008074L52:54497008625b931b5880872f25f533c87cfad36ead10a82e1fe7ef2695b8bb15",
+  "quote": "התפטרה עובדת, תוך תשעה חדשים מיום שילדה, על מנת לטפל בילדה - יראו לענין חוק זה את התפטרותה כפיטורים",
+  "effect": "The employee resigned within nine months of giving birth in order to care for her child, after meeting the §1 seniority requirement, so under §7(a) her resignation is treated as dismissal for the purposes of the Severance Pay Law, and none of the modeled §14, §15 or §28 replacements applies. Whether she is finally entitled to payment, which may depend on notice duties under §7(d) regulations, is not decided.",
+  "limits": "seasonalWorker means a seasonal worker under §1(a). continuousMonths is the length of continuous work for the same employer or at the same workplace, with the §2 breaks counted as continuous; seasonsInConsecutiveYears is the number of seasons (three consecutive months in a year with at least 60 working days) worked in consecutive years, for a seasonal worker. §1(a) requires one year (or two seasons in two consecutive years) because the resulting entitlement is 'as if dismissed'. gaveBirth and resigned refer to the same employee and employer. completedMonthsSinceBirth is the number of whole months fully elapsed from the birth to the resignation day (Interpretation Law §10(a): the birth day is not counted), so the resignation is within nine months while it is below 9; resigning on a day the ordinary period would have already ended is not supported (whether §10(c) extends it is left open, and the conclusion here needs no expiry). toCareForChild means she resigned in order to care for the child; it is a factual input. otherParentUsedS7 means the other parent already resigned under §7(a) or (b) for this child, which excludes her under §7(c). Notice duties and their consequences under regulations per §7(d) are not modeled and may affect entitlement, so the effect stops at treating the resignation as dismissal. Adoption, surrogacy and foster cases in §7(a)(1)-(3) and fathers under §7(b) are not modeled. statutoryPensionFromEmployer means the employee or survivor is entitled under an enactment to a pension from the employer, which replaces severance under §15. replacedUnderS14 means payments to a provident or pension fund fully replace severance under §14 (collective agreement or Minister's approval); partial replacement is not modeled and should be treated with care. wageIncludesSeveranceUnderS28 means an approved agreement under §28 that severance is included in the wage applies and no collective agreement requiring severance applies.",
+  "facts": {
+    "gaveBirth": "Bool",
+    "resigned": "Bool",
+    "completedMonthsSinceBirth": "Nat",
+    "toCareForChild": "Bool",
+    "otherParentUsedS7": "Bool",
+    "seasonalWorker": "Bool",
+    "continuousMonths": "Nat",
+    "seasonsInConsecutiveYears": "Nat",
+    "statutoryPensionFromEmployer": "Bool",
+    "replacedUnderS14": "Bool",
+    "wageIncludesSeveranceUnderS28": "Bool"
+  },
+  "when": "gaveBirth and resigned and completedMonthsSinceBirth < 9 and toCareForChild and not otherParentUsedS7 and ((not seasonalWorker and continuousMonths >= 12) or (seasonalWorker and seasonsInConsecutiveYears >= 2)) and not statutoryPensionFromEmployer and not replacedUnderS14 and not wageIncludesSeveranceUnderS28",
+  "requires": "resigned and completedMonthsSinceBirth < 9 and toCareForChild",
+  "examples": [
+    {
+      "input": {
+        "gaveBirth": true,
+        "resigned": true,
+        "completedMonthsSinceBirth": 8,
+        "toCareForChild": true,
+        "otherParentUsedS7": false,
+        "seasonalWorker": false,
+        "continuousMonths": 30,
+        "seasonsInConsecutiveYears": 0,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "gaveBirth": true,
+        "resigned": true,
+        "completedMonthsSinceBirth": 9,
+        "toCareForChild": true,
+        "otherParentUsedS7": false,
+        "seasonalWorker": false,
+        "continuousMonths": 30,
+        "seasonsInConsecutiveYears": 0,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveBirth": true,
+        "resigned": true,
+        "completedMonthsSinceBirth": 0,
+        "toCareForChild": true,
+        "otherParentUsedS7": false,
+        "seasonalWorker": false,
+        "continuousMonths": 30,
+        "seasonsInConsecutiveYears": 0,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "gaveBirth": true,
+        "resigned": true,
+        "completedMonthsSinceBirth": 8,
+        "toCareForChild": false,
+        "otherParentUsedS7": false,
+        "seasonalWorker": false,
+        "continuousMonths": 30,
+        "seasonsInConsecutiveYears": 0,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveBirth": true,
+        "resigned": true,
+        "completedMonthsSinceBirth": 8,
+        "toCareForChild": true,
+        "otherParentUsedS7": true,
+        "seasonalWorker": false,
+        "continuousMonths": 30,
+        "seasonsInConsecutiveYears": 0,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveBirth": true,
+        "resigned": true,
+        "completedMonthsSinceBirth": 8,
+        "toCareForChild": true,
+        "otherParentUsedS7": false,
+        "seasonalWorker": false,
+        "continuousMonths": 11,
+        "seasonsInConsecutiveYears": 0,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveBirth": true,
+        "resigned": true,
+        "completedMonthsSinceBirth": 8,
+        "toCareForChild": true,
+        "otherParentUsedS7": false,
+        "seasonalWorker": false,
+        "continuousMonths": 12,
+        "seasonsInConsecutiveYears": 0,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "gaveBirth": false,
+        "resigned": true,
+        "completedMonthsSinceBirth": 8,
+        "toCareForChild": true,
+        "otherParentUsedS7": false,
+        "seasonalWorker": false,
+        "continuousMonths": 30,
+        "seasonsInConsecutiveYears": 0,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": false,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveBirth": true,
+        "resigned": true,
+        "completedMonthsSinceBirth": 8,
+        "toCareForChild": true,
+        "otherParentUsedS7": false,
+        "seasonalWorker": false,
+        "continuousMonths": 30,
+        "seasonsInConsecutiveYears": 0,
+        "statutoryPensionFromEmployer": false,
+        "replacedUnderS14": true,
+        "wageIncludesSeveranceUnderS28": false
+      },
+      "supports": false
+    }
+  ]
+}

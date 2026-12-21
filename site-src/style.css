@@ -163,6 +163,8 @@ table { border-collapse: collapse; width: 100%; text-align: start }
 .page-heading p { max-width: 36rem; font-size: clamp(1rem, 1.35vw, 1.125rem); line-height: 1.55 }
 .browse { padding-block: 2.5rem 4.5rem }
 .tools { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem }
+.laws .tools { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.laws .tools .search { grid-column: 1/-1 }
 .control { display: grid; grid-template-columns: minmax(0,1fr); align-items: center; min-width: 0; position: relative }
 .control::after { content: ""; width: 7px; height: 7px; border: solid var(--body); border-width: 0 1.8px 1.8px 0; transform: translateY(-2px) rotate(45deg); position: absolute; inset-inline-end: 1.2rem; pointer-events: none }
 select { width: 100%; height: 100%; min-height: 50px; background: var(--surface); padding: 0 1rem; padding-inline-end: 2.6rem; border-radius: 11px; border: 1px solid var(--edge); font-weight: 510; cursor: pointer; appearance: none }
@@ -270,6 +272,7 @@ select:hover { border-color: var(--blue) }
 }
 .law-panel a { display: inline-flex; align-items: center; min-height: var(--action-height) }
 .law-status { font-size: .9rem; line-height: 1.7; color: var(--body) }
+.law-areas { margin-top: .6rem }
 @media (min-width: 821px) {
   .law-panel:has(select) > div > :is(strong, label) { min-height: var(--picker-height) }
   .law-panel > div + div {
@@ -491,7 +494,30 @@ select:hover { border-color: var(--blue) }
 #contribute textarea { display:block; margin-top:.55rem; width:100%; padding:.75rem; border:1px solid var(--edge); background:var(--surface); color:var(--ink); border-radius:.5rem; font:inherit; resize:vertical }
 #contribute button { min-height:46px }
 #new-law #contribute { padding-bottom:1.3rem; margin-bottom:1.3rem; border-bottom:1px solid var(--line) }
-#new-law #contribute button { margin-top:.8rem }
+#new-law .task-controls { margin-top:.9rem }
+.task-controls { display:flex; align-items:flex-end; flex-wrap:wrap; gap:.8rem }
+.invite .task-controls { flex-direction:column; align-items:stretch }
+@media (max-width:480px) {
+  .invite-links { justify-content:center }
+  .task-controls { flex-direction:column; align-items:stretch; width:100% }
+}
+.task-size { display:flex; gap:.3rem; min-width:0; padding:0; margin:0; border:0 }
+.task-size legend { padding:0; margin-bottom:.35rem; font-weight:600; font-size:.93rem }
+.invite .task-size legend { text-align:center; width:100% }
+.task-size label { flex:1; position:relative; cursor:pointer }
+.task-size input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.task-size span { display:grid; place-items:center; min-width:46px; min-height:46px; border:1px solid #7d8ca4; border-radius:10px; font-weight:600 }
+.task-size input:hover + span { background:var(--ice) }
+.task-size input:checked + span { color:white; background:var(--blue); border-color:var(--blue); font-weight:750 }
+.invite .task-size span { border-color:#a9c4f6 }
+.invite .task-size input:hover + span { background:#ffffff25 }
+.invite .task-size input:checked + span { background:white; color:var(--link); border-color:white }
+.task-size input:focus-visible + span { outline:3px solid currentColor; outline-offset:2px }
+#new-law .task-size input:focus-visible + span { outline-color:var(--ink) }
+.invite .task-size input:focus-visible + span, .invite :focus-visible { outline-color:white }
+@media (forced-colors:active) {
+  .task-size input:checked + span { border:3px solid Highlight }
+}
 .rv-btn { display:inline-flex; justify-content:center; align-items:center; gap:.65rem; padding:.8rem 1.15rem; border-radius:10px; color:white; background:var(--blue); font-weight:620 }
 .rv-btn:hover { color:white; background:#113ecb }
 .invite .rv-btn { color:var(--link); background:white }

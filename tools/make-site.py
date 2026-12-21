@@ -16,6 +16,7 @@ from refs import check_alignment
 from validation import progress
 from model_index import models, search_models
 import definitions
+import law_areas
 import search_index
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -152,7 +153,7 @@ def render(text, counts, special):
 def write_site(out, counts, special, verified, laws):
     rules, proofs = rule_data()
     data = findings(counts, verified)
-    shutil.copytree(SRC, out, ignore=shutil.ignore_patterns("layout.html"))
+    shutil.copytree(SRC, out, ignore=shutil.ignore_patterns("layout.html", "task-controls.html"))
     catalog = json.dumps(CATEGORIES, ensure_ascii=False, separators=(",", ":"))
     browse = out / "browse.js"
     browse.write_text(f"window.FINDING_CATEGORIES = {catalog};\n" + browse.read_text(encoding="utf-8"),
@@ -200,6 +201,7 @@ def write_site(out, counts, special, verified, laws):
         "definition_missed": f'{defined["skipped"].get("marked line without a recognized pattern", 0):,}',
         "title_groups": f'{data["external"]["total"]:,}',
         "review_data": review_data,
+        "task_controls": (SRC / "task-controls.html").read_text(encoding="utf-8").strip(),
         "lean_version": escape(toolchain.removeprefix("leanprover/lean4:v")),
         "validation": progress(laws),
         "pension_catalog": json.dumps(read_json(SRC / "api/v1/pensions.json"),
@@ -273,9 +275,13 @@ def main():
             else:
                 search_index.build(laws, index)
             search_index.validate(laws, index)
+            revisions = read_json(index / "manifest.json")["revisions"]
+            (out / "data/areas.json").write_text(
+                json.dumps(law_areas.build(laws, revisions=revisions), ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8")
             # tools/definitions.py writes these from the raw pages. Never reuse them for another catalog.
             shutil.copytree(SITE / "data/definitions", out / "data/definitions")
-            definitions.validate(laws, read_json(index / "manifest.json")["revisions"], out / "data/definitions")
+            definitions.validate(laws, revisions, out / "data/definitions")
             from finding_evidence import write_pages
             write_pages(ROOT, out / "data")
             previous = Path(tmp) / "previous"

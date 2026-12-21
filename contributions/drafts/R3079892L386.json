@@ -1,0 +1,49 @@
+{
+  "source": "R3079892L386:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
+  "quote": "מועד פירעון ההלוואה החדש ייכנס לתוקפו במועד הפירעון החל בחודש שאחרי החודש שבו הוגשה הבקשה, ובלבד שעברו לפחות 14 ימים ממועד הגשת הבקשה לשינוי לתאגיד הבנקאי.",
+  "effect": "The new repayment date takes effect on the repayment date in the month after the request month.",
+  "limits": "Covers §9h. The rule models the repayment date in the month immediately after the month of the request (`monthsAfterRequestMonth` equal to 1) with at least 14 days since the request. A later date, such as month two or month twelve, is a date after the change already took effect and is not established by this sentence; no basis for a later fallback is cited, so those cases are unsupported. The request's validity is not modeled.",
+  "facts": {
+    "monthsAfterRequestMonth": "Nat",
+    "daysSinceRequest": "Nat"
+  },
+  "when": "monthsAfterRequestMonth == 1 and daysSinceRequest >= 14",
+  "requires": "daysSinceRequest >= 14",
+  "examples": [
+    {
+      "input": {
+        "monthsAfterRequestMonth": 1,
+        "daysSinceRequest": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsAfterRequestMonth": 1,
+        "daysSinceRequest": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsAfterRequestMonth": 0,
+        "daysSinceRequest": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsAfterRequestMonth": 2,
+        "daysSinceRequest": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsAfterRequestMonth": 12,
+        "daysSinceRequest": 365
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "source": "R3099043L305:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "נערכה העסקה המתמשכת בעל פה, ימסור העוסק לצרכן, לא יאוחר ממועד הספקת הטובין או השירותים, מסמך בכתב הכולל את הפרטים האמורים",
+  "effect": "The dealer is in breach of the duty to deliver the written disclosure document for this oral continuing transaction by the time of supply.",
+  "limits": "continuingTransaction means a continuing transaction under §13C(a) (excluding gas supply). madeOrally means it was made orally, not in a written contract. medicalServices is true for a continuing transaction for medical services, where §13E(d)(1) disapplies §13C(b)-(d). consumerTransaction means the parties are a dealer and a consumer under §1. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. supplied means the goods or services have been supplied by the tested day; supplyDay is the day supply began. documentDelivered means a written document with the §13C(b) details (cancellation right, term and end date for fixed-term transactions, cancellation payments) was delivered; documentDay is its delivery day. A document on supplyDay is on time. The prominence and layout requirements, the option in (d) for distance sales to use the §14C(b) document, and remedies are not modeled. Whether a document lacking some details counts is an external judgment (treat it as not delivered). §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
+  "facts": {
+    "consumerTransaction": "Bool",
+    "excludedBySec39": "Bool",
+    "continuingTransaction": "Bool",
+    "madeOrally": "Bool",
+    "medicalServices": "Bool",
+    "supplied": "Bool",
+    "supplyDay": "Nat",
+    "documentDelivered": "Bool",
+    "documentDay": "Nat"
+  },
+  "when": "consumerTransaction and not excludedBySec39 and continuingTransaction and madeOrally and not medicalServices and supplied and (not documentDelivered or documentDay > supplyDay)",
+  "requires": "supplied and madeOrally",
+  "examples": [
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "madeOrally": true,
+        "medicalServices": false,
+        "supplied": true,
+        "supplyDay": 10,
+        "documentDelivered": false,
+        "documentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "madeOrally": true,
+        "medicalServices": false,
+        "supplied": true,
+        "supplyDay": 10,
+        "documentDelivered": true,
+        "documentDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "madeOrally": true,
+        "medicalServices": false,
+        "supplied": true,
+        "supplyDay": 10,
+        "documentDelivered": true,
+        "documentDay": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "madeOrally": true,
+        "medicalServices": false,
+        "supplied": false,
+        "supplyDay": 10,
+        "documentDelivered": false,
+        "documentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "madeOrally": false,
+        "medicalServices": false,
+        "supplied": true,
+        "supplyDay": 10,
+        "documentDelivered": false,
+        "documentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": true,
+        "madeOrally": true,
+        "medicalServices": true,
+        "supplied": true,
+        "supplyDay": 10,
+        "documentDelivered": false,
+        "documentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": false,
+        "continuingTransaction": false,
+        "madeOrally": true,
+        "medicalServices": false,
+        "supplied": true,
+        "supplyDay": 10,
+        "documentDelivered": false,
+        "documentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": true,
+        "excludedBySec39": true,
+        "continuingTransaction": true,
+        "madeOrally": true,
+        "medicalServices": false,
+        "supplied": true,
+        "supplyDay": 10,
+        "documentDelivered": false,
+        "documentDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "R2966242L127:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
+  "quote": ": (א) יראו כשכר מולן גם סכום שמעסיק חייב לקופת גמל, בין שהסכום מגיע ממנו במישרין ובין שהמעסיק חייב לנכותו משכר העובד, ובלבד שהסכום אשר חייב המעסיק לנכות לא שולם לקופה תוך 21 ימים מהיום שבו רואים כמולן את השכר שממנו היה עליו לנכות, או שהסכום שהמעסיק נתחייב לשלמו שלא בדרך ניכוי לא שולם תוך 21 ימים מהיום שבו היו רואים כמולן את השכר שלגביו קיימת החבות; והוא בין שהשכר הולן ובין שלא הולן.",
+  "effect": "The unpaid provident fund amount is treated as withheld wages.",
+  "limits": "Covers the deeming rule in §19a(a). For an amount the employer must deduct from wages, the 21 days run from the date the wage is deemed withheld (`daysSinceDeductedWageDate`); for an amount owed directly, they run from the hypothetical wage date for the liability (`daysSinceHypotheticalWageDate`). Timely wages with an unpaid direct contribution is covered by the second branch. The period is overdue only once the effective 21-day period has expired (`effectivePeriodExpired`, after any adjusted last day). The compensation in (b) and the determination of the wage withholding date are not modeled.",
+  "facts": {
+    "employerOwesProvidentFundAmount": "Bool",
+    "paidToFund": "Bool",
+    "amountIsDeductedFromWages": "Bool",
+    "daysSinceDeductedWageDate": "Nat",
+    "daysSinceHypotheticalWageDate": "Nat",
+    "effectivePeriodExpired": "Bool"
+  },
+  "when": "employerOwesProvidentFundAmount and not paidToFund and effectivePeriodExpired and ((amountIsDeductedFromWages and daysSinceDeductedWageDate > 21) or (not amountIsDeductedFromWages and daysSinceHypotheticalWageDate > 21))",
+  "requires": "employerOwesProvidentFundAmount and not paidToFund",
+  "examples": [
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": false,
+        "amountIsDeductedFromWages": true,
+        "daysSinceDeductedWageDate": 22,
+        "daysSinceHypotheticalWageDate": 0,
+        "effectivePeriodExpired": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": false,
+        "amountIsDeductedFromWages": true,
+        "daysSinceDeductedWageDate": 21,
+        "daysSinceHypotheticalWageDate": 0,
+        "effectivePeriodExpired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": false,
+        "amountIsDeductedFromWages": true,
+        "daysSinceDeductedWageDate": 22,
+        "daysSinceHypotheticalWageDate": 0,
+        "effectivePeriodExpired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": true,
+        "amountIsDeductedFromWages": true,
+        "daysSinceDeductedWageDate": 22,
+        "daysSinceHypotheticalWageDate": 0,
+        "effectivePeriodExpired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": false,
+        "paidToFund": false,
+        "amountIsDeductedFromWages": true,
+        "daysSinceDeductedWageDate": 22,
+        "daysSinceHypotheticalWageDate": 0,
+        "effectivePeriodExpired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": false,
+        "amountIsDeductedFromWages": false,
+        "daysSinceDeductedWageDate": 0,
+        "daysSinceHypotheticalWageDate": 22,
+        "effectivePeriodExpired": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": false,
+        "amountIsDeductedFromWages": false,
+        "daysSinceDeductedWageDate": 0,
+        "daysSinceHypotheticalWageDate": 21,
+        "effectivePeriodExpired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employerOwesProvidentFundAmount": true,
+        "paidToFund": false,
+        "amountIsDeductedFromWages": false,
+        "daysSinceDeductedWageDate": 30,
+        "daysSinceHypotheticalWageDate": 0,
+        "effectivePeriodExpired": true
+      },
+      "supports": false
+    }
+  ]
+}

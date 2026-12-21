@@ -1,0 +1,117 @@
+{
+  "source": "R3084928L334:101ea682f70836fbc4eaec0acb7d890bd3fc5bc26dab0d85add1dc515d6d4a51",
+  "quote": "יפסוק פיצויים שסכומם לא יפחת מ־150% מהשכר שהיה מגיע להם במהלך התקופה המזכה",
+  "effect": "The regional labor court found that the worker who sued was dismissed contrary to section 9 and recorded no special reasons, yet the compensation awarded is below 150% of the wage the worker would have earned during the qualifying period, so the award falls short of the section 13א(b)(1) minimum.",
+  "limits": "Amounts are whole shekels. regionalLaborCourt means the case is a civil proceeding in the regional labor court, which has exclusive jurisdiction under section 13א(a). claimFiledForDismissedWorker means the claim was filed by the dismissed worker; the subsection speaks of 'the worker who filed a claim', and whether the floor also binds when an organization filed under section 13ב(2) or (3) is not decided and is not modeled (false here). foundDismissedContraryToS9 means the court found the dismissal contrary to section 9, including as applied to adoptive, intended and foster parents by sections 9ג-9ו and including non-renewal of a fixed-term contract counted as dismissal by section 9(ז). specialReasonsRecorded means the court, for special reasons that it recorded, set a different amount, which the subsection allows; whether reasons are special is a judgment. qualifyingPeriodWage is the wage the worker would have been owed for the qualifying period under section 13א(b)(2): from the later of the dismissal day and the day the employer knew or should have known of the ground restricting dismissal, to the earliest of the end of the restriction, the effective date of a section 9 permit, and the day the worker returned to work; the wage is computed under Severance Pay Law section 13ב and regulations under its section 13. The caller computes the period and the wage. awardedCompensation is the compensation the court awarded under this subsection; whether compensation for non-pecuniary damage under 13א(a)(1) or other heads counts toward the floor is not decided and is not modeled. The floor test is awardedCompensation * 2 < qualifyingPeriodWage * 3, that is, below 150%. Not modeled: injunctions and orders to act under 13א(a)(2), the criminal offense in section 14, and the section 9ב rules on retroactive permits beyond their effect on the qualifying period.",
+  "facts": {
+    "regionalLaborCourt": "Bool",
+    "claimFiledForDismissedWorker": "Bool",
+    "foundDismissedContraryToS9": "Bool",
+    "specialReasonsRecorded": "Bool",
+    "qualifyingPeriodWage": "Nat",
+    "awardedCompensation": "Nat"
+  },
+  "when": "regionalLaborCourt and claimFiledForDismissedWorker and foundDismissedContraryToS9 and not specialReasonsRecorded and awardedCompensation * 2 < qualifyingPeriodWage * 3",
+  "requires": "foundDismissedContraryToS9 and not specialReasonsRecorded",
+  "examples": [
+    {
+      "input": {
+        "regionalLaborCourt": true,
+        "claimFiledForDismissedWorker": true,
+        "foundDismissedContraryToS9": true,
+        "specialReasonsRecorded": false,
+        "qualifyingPeriodWage": 10000,
+        "awardedCompensation": 14999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalLaborCourt": true,
+        "claimFiledForDismissedWorker": true,
+        "foundDismissedContraryToS9": true,
+        "specialReasonsRecorded": false,
+        "qualifyingPeriodWage": 10000,
+        "awardedCompensation": 15000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalLaborCourt": true,
+        "claimFiledForDismissedWorker": true,
+        "foundDismissedContraryToS9": true,
+        "specialReasonsRecorded": false,
+        "qualifyingPeriodWage": 10000,
+        "awardedCompensation": 20000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalLaborCourt": true,
+        "claimFiledForDismissedWorker": true,
+        "foundDismissedContraryToS9": true,
+        "specialReasonsRecorded": false,
+        "qualifyingPeriodWage": 10000,
+        "awardedCompensation": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalLaborCourt": true,
+        "claimFiledForDismissedWorker": true,
+        "foundDismissedContraryToS9": true,
+        "specialReasonsRecorded": true,
+        "qualifyingPeriodWage": 10000,
+        "awardedCompensation": 14999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalLaborCourt": true,
+        "claimFiledForDismissedWorker": true,
+        "foundDismissedContraryToS9": false,
+        "specialReasonsRecorded": false,
+        "qualifyingPeriodWage": 10000,
+        "awardedCompensation": 14999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalLaborCourt": true,
+        "claimFiledForDismissedWorker": false,
+        "foundDismissedContraryToS9": true,
+        "specialReasonsRecorded": false,
+        "qualifyingPeriodWage": 10000,
+        "awardedCompensation": 14999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalLaborCourt": false,
+        "claimFiledForDismissedWorker": true,
+        "foundDismissedContraryToS9": true,
+        "specialReasonsRecorded": false,
+        "qualifyingPeriodWage": 10000,
+        "awardedCompensation": 14999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalLaborCourt": true,
+        "claimFiledForDismissedWorker": true,
+        "foundDismissedContraryToS9": true,
+        "specialReasonsRecorded": false,
+        "qualifyingPeriodWage": 0,
+        "awardedCompensation": 0
+      },
+      "supports": false
+    }
+  ]
+}

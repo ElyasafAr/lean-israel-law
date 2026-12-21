@@ -1,0 +1,137 @@
+{
+  "source": "R2935261L131:d23830bd53925d55f72e9c8158d9cab88def50e02193206f28fa84af91730663",
+  "quote": "ריבית בשל איחור בפרעון, ובלבד שלא יעלה שיעורה על ארבע נקודות אחוז מעל הריבית שנקבעה בחוזה שבין הנושה לבין החייב באין איחור בפרעון",
+  "effect": "On this day the debt is still in arrears, the guarantee states a fixed amount and is otherwise enforceable against the guarantor, the §25(b) waiting period has ended, and the rate is within the cap, so the individual guarantor owes late-payment interest for this day.",
+  "limits": "Rates are annual, in basis points; for a variable original rate use the rate in force on that day. daysSinceNotice counts days from the day the guarantor received the §26 notice of non-performance; liability starts after the end of 15 days, modeled as more than 15. A rate above the cap is not supported by this rule; whether the guarantor then owes interest up to the cap is not modeled. 'Individual guarantor' (§19) is an input. guaranteeStatesFixedAmount means the guarantee contract states a fixed amount; without one an individual guarantor is released entirely (§21(b)), so no interest is owed. guaranteeOtherwiseEnforceable means the guarantor is not released or exempt on any other ground, including the §23(a)(1) and §23(a)(5) exemptions for non-disclosure (see the companion §23(a)(1) draft) and form requirements; this is checked before calling this rule, and when it is false no interest is owed under this rule. arrearsOutstanding means the debt is still unpaid and overdue on the day being tested; once it is paid, no late interest accrues for later days. Other additions under §25(a)(1),(3),(4) are not modeled. The 15 days are the ordinary unadjusted period only. lastDayShiftedByRestDay means the ordinary last day of the period falls on a rest day or holiday, so under Interpretation Law §10(c) the period runs on to the next day that is not one; then the §25(b) period ends later and whether interest is owed for a given day is left unresolved (not supported here).",
+  "facts": {
+    "individualGuarantor": "Bool",
+    "guaranteeStatesFixedAmount": "Bool",
+    "guaranteeOtherwiseEnforceable": "Bool",
+    "lateRateBp": "Nat",
+    "originalRateBp": "Nat",
+    "daysSinceNotice": "Nat",
+    "arrearsOutstanding": "Bool",
+    "lastDayShiftedByRestDay": "Bool"
+  },
+  "when": "individualGuarantor and guaranteeStatesFixedAmount and guaranteeOtherwiseEnforceable and arrearsOutstanding and lateRateBp <= originalRateBp + 400 and daysSinceNotice > 15 and not lastDayShiftedByRestDay",
+  "requires": "daysSinceNotice > 15",
+  "examples": [
+    {
+      "input": {
+        "individualGuarantor": true,
+        "guaranteeStatesFixedAmount": true,
+        "guaranteeOtherwiseEnforceable": true,
+        "lateRateBp": 1000,
+        "originalRateBp": 600,
+        "daysSinceNotice": 16,
+        "arrearsOutstanding": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "guaranteeStatesFixedAmount": false,
+        "guaranteeOtherwiseEnforceable": true,
+        "lateRateBp": 1000,
+        "originalRateBp": 600,
+        "daysSinceNotice": 16,
+        "arrearsOutstanding": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "guaranteeStatesFixedAmount": true,
+        "guaranteeOtherwiseEnforceable": true,
+        "lateRateBp": 1001,
+        "originalRateBp": 600,
+        "daysSinceNotice": 16,
+        "arrearsOutstanding": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "guaranteeStatesFixedAmount": true,
+        "guaranteeOtherwiseEnforceable": true,
+        "lateRateBp": 1000,
+        "originalRateBp": 600,
+        "daysSinceNotice": 15,
+        "arrearsOutstanding": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "guaranteeStatesFixedAmount": true,
+        "guaranteeOtherwiseEnforceable": true,
+        "lateRateBp": 800,
+        "originalRateBp": 600,
+        "daysSinceNotice": 30,
+        "arrearsOutstanding": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "individualGuarantor": false,
+        "guaranteeStatesFixedAmount": true,
+        "guaranteeOtherwiseEnforceable": true,
+        "lateRateBp": 800,
+        "originalRateBp": 600,
+        "daysSinceNotice": 30,
+        "arrearsOutstanding": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "guaranteeStatesFixedAmount": true,
+        "guaranteeOtherwiseEnforceable": true,
+        "lateRateBp": 1000,
+        "originalRateBp": 600,
+        "daysSinceNotice": 16,
+        "arrearsOutstanding": false,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "guaranteeStatesFixedAmount": true,
+        "guaranteeOtherwiseEnforceable": true,
+        "lateRateBp": 1000,
+        "originalRateBp": 600,
+        "daysSinceNotice": 16,
+        "arrearsOutstanding": true,
+        "lastDayShiftedByRestDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualGuarantor": true,
+        "guaranteeStatesFixedAmount": true,
+        "guaranteeOtherwiseEnforceable": false,
+        "lateRateBp": 1000,
+        "originalRateBp": 600,
+        "daysSinceNotice": 16,
+        "arrearsOutstanding": true,
+        "lastDayShiftedByRestDay": false
+      },
+      "supports": false
+    }
+  ]
+}

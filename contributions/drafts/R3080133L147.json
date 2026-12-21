@@ -1,0 +1,127 @@
+{
+  "source": "R3080133L147:8851506d60944febb24b17367cd0f06ca09f8ed2bd952a62459da5cbb80ecab5",
+  "quote": "רשאי רשם ההוצאה לפועל, ביוזמתו או על פי בקשה, לסרב לנקוט את ההליכים המבוקשים, ובכלל זה להורות על אי-פתיחת תיק הוצאה לפועל או סגירתו, אם היה לו יסוד להניח כי חוזה ההלוואה או תנאי בו אינם מתאימים לדרישות לפי חוק זה",
+  "effect": "The execution registrar may refuse the proceedings the lender requested on the loan contract, including not opening or closing the execution file, under §10(a)(1).",
+  "limits": "lenderRequested means a lender asked to take proceedings against a borrower in an execution file to enforce a judgment given in the borrower's absence, a bill, or a fixed-sum claim. thisLawAppliesToLoan (as in R3080133L155 and R3080133L161, here for §10): the request concerns a loan contract (חוזה הלוואה) in connection with which the proceedings are sought, and, under this Law and its regulations as in force when the contract was made, the credit is a הלוואה (§1) given by a מלווה (§1) to a לווה (§1), that is an individual or a corporation of a type designated under §15ג for a part of this Law that includes §10; §15ג does not deem it not a loan; no regulation under the definition of הלוואה excludes its type wholly or as to §10; §15(e) and (f) do not exclude it; and for a contract made before this Law came into force, §19(b) (line 281) applies §§7 to 14 to it, which it does only where the contract's cost of credit or late interest exceeds double the maximum under §5 or §6. For a contract made on or after this Law came into force, partial exclusions that omit §10 (§15(a), (b) and (d), item (4) of the First Schedule) do not make it false. For a contract made before that, thisLawAppliesToLoan covers the other tests and the double-rate test of §19(b); the further §19(b) condition that no provision of §15 applies to the contract (שלא חלות לגביו הוראות סעיף 15) is the separate input section15ProvisionApplies. madeBeforeLawCommenced means the loan contract was signed before this Law came into force in 1993 (§19(a)). section15ProvisionApplies means any provision of §15 applies to the contract, including a partial exclusion that omits §10 such as §15(a), (b) or (d) (in its 1993 text or the pinned text); it matters only when madeBeforeLawCommenced is true, so for an ordinary post-commencement loan with a §15(a) exception the expected inputs are madeBeforeLawCommenced false and section15ProvisionApplies true, which still supports the rule (example 9), while a 1992 loan above double the maximum with a §15(b)(1) exception has madeBeforeLawCommenced true, thisLawAppliesToLoan true and section15ProvisionApplies true, and gets no support (example 7; example 8 is the same loan with no §15 provision applying: support). It is false for a contract made before this Law came into force whose rates do not exceed that double (example 6, a 1992 contract at one and a half times the maximum: no support), for a loan with nothing to pay beyond the amount received (§15(e)), and for a bank's loan contract made in 2015, when a bank was not a מלווה. This input replaces the earlier onLoanContract and excludedWholeLaw inputs and keeps both of their tests. groundsNonCompliance means the registrar has grounds to assume the contract or one of its terms does not meet the requirements of this law that apply to it, or, for an institutional lender, of another law applying as described in §16; whether such grounds exist is an input. ownInitiativeNonOpening means the order considered is not opening the file, made on the registrar's own initiative; partiesHeard means the parties were first given an opportunity to argue. The power is discretionary; this rule does not say the registrar must refuse. The pinned wording of §10 is applied; whether the 1993 text of §10 (ראש ההוצאה לפועל) governs a contract made before 25.8.2019 is not decided here (see R3080133L161). Does not model §10(a)(2) refusals by the office manager, §10(c) delay, or appeals under §10(d).",
+  "facts": {
+    "lenderRequested": "Bool",
+    "thisLawAppliesToLoan": "Bool",
+    "madeBeforeLawCommenced": "Bool",
+    "section15ProvisionApplies": "Bool",
+    "groundsNonCompliance": "Bool",
+    "ownInitiativeNonOpening": "Bool",
+    "partiesHeard": "Bool"
+  },
+  "when": "lenderRequested and thisLawAppliesToLoan and not (madeBeforeLawCommenced and section15ProvisionApplies) and groundsNonCompliance and (not ownInitiativeNonOpening or partiesHeard)",
+  "requires": "groundsNonCompliance",
+  "examples": [
+    {
+      "input": {
+        "lenderRequested": true,
+        "thisLawAppliesToLoan": true,
+        "madeBeforeLawCommenced": false,
+        "section15ProvisionApplies": false,
+        "groundsNonCompliance": true,
+        "ownInitiativeNonOpening": false,
+        "partiesHeard": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "thisLawAppliesToLoan": true,
+        "madeBeforeLawCommenced": false,
+        "section15ProvisionApplies": false,
+        "groundsNonCompliance": false,
+        "ownInitiativeNonOpening": false,
+        "partiesHeard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "thisLawAppliesToLoan": true,
+        "madeBeforeLawCommenced": false,
+        "section15ProvisionApplies": false,
+        "groundsNonCompliance": true,
+        "ownInitiativeNonOpening": true,
+        "partiesHeard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "thisLawAppliesToLoan": true,
+        "madeBeforeLawCommenced": false,
+        "section15ProvisionApplies": false,
+        "groundsNonCompliance": true,
+        "ownInitiativeNonOpening": true,
+        "partiesHeard": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lenderRequested": false,
+        "thisLawAppliesToLoan": true,
+        "madeBeforeLawCommenced": false,
+        "section15ProvisionApplies": false,
+        "groundsNonCompliance": true,
+        "ownInitiativeNonOpening": false,
+        "partiesHeard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "thisLawAppliesToLoan": false,
+        "madeBeforeLawCommenced": true,
+        "section15ProvisionApplies": false,
+        "groundsNonCompliance": true,
+        "ownInitiativeNonOpening": false,
+        "partiesHeard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "thisLawAppliesToLoan": true,
+        "madeBeforeLawCommenced": true,
+        "section15ProvisionApplies": true,
+        "groundsNonCompliance": true,
+        "ownInitiativeNonOpening": false,
+        "partiesHeard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "thisLawAppliesToLoan": true,
+        "madeBeforeLawCommenced": true,
+        "section15ProvisionApplies": false,
+        "groundsNonCompliance": true,
+        "ownInitiativeNonOpening": false,
+        "partiesHeard": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "thisLawAppliesToLoan": true,
+        "madeBeforeLawCommenced": false,
+        "section15ProvisionApplies": true,
+        "groundsNonCompliance": true,
+        "ownInitiativeNonOpening": false,
+        "partiesHeard": false
+      },
+      "supports": true
+    }
+  ]
+}

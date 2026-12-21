@@ -1,0 +1,127 @@
+{
+  "source": "R3099043L1313:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "בשיעור שלא יעלה על פי ארבעה מהנזק שנגרם לתובע או מסכום של 14,750 שקלים חדשים על פי הגבוה",
+  "effect": "The plaintiff was awarded a remedy and the court may add an award to the consumer organization; the amount is within the §31(b)(1) cap.",
+  "limits": "Amounts in whole shekels. Uses the 14,750 NIS figure in the pinned text; the amount is indexed under §31(b)(2) and may since have changed. publicHarm means the act caused or could cause harm to the public or part of it. recognizedOrg means the Israel Consumer Council or another organization approved by the Minister of Justice. The award is discretionary; this rule only checks the conditions and the cap. The damages to the plaintiff are an input. plaintiffRemedyAwarded means the court awarded the plaintiff a remedy in this action; the organization award is only 'in addition to' that remedy, so without it the rule is not supported. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39, companion R3099043L1397; same fact as R3099043L490 and R3099043L332); then the law does not apply, including §31(b).",
+  "facts": {
+    "publicHarm": "Bool",
+    "assistedByConsumerOrg": "Bool",
+    "recognizedOrg": "Bool",
+    "excludedBySec39": "Bool",
+    "plaintiffRemedyAwarded": "Bool",
+    "plaintiffDamage": "Nat",
+    "orgAward": "Nat"
+  },
+  "when": "publicHarm and assistedByConsumerOrg and recognizedOrg and not excludedBySec39 and plaintiffRemedyAwarded and (orgAward <= plaintiffDamage * 4 or orgAward <= 14750)",
+  "requires": "orgAward <= plaintiffDamage * 4 + 14750",
+  "examples": [
+    {
+      "input": {
+        "publicHarm": true,
+        "assistedByConsumerOrg": true,
+        "recognizedOrg": true,
+        "excludedBySec39": false,
+        "plaintiffRemedyAwarded": true,
+        "plaintiffDamage": 1000,
+        "orgAward": 14750
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicHarm": true,
+        "assistedByConsumerOrg": true,
+        "recognizedOrg": true,
+        "excludedBySec39": false,
+        "plaintiffRemedyAwarded": true,
+        "plaintiffDamage": 1000,
+        "orgAward": 14751
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicHarm": true,
+        "assistedByConsumerOrg": true,
+        "recognizedOrg": true,
+        "excludedBySec39": false,
+        "plaintiffRemedyAwarded": true,
+        "plaintiffDamage": 5000,
+        "orgAward": 20000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicHarm": true,
+        "assistedByConsumerOrg": true,
+        "recognizedOrg": true,
+        "excludedBySec39": false,
+        "plaintiffRemedyAwarded": true,
+        "plaintiffDamage": 5000,
+        "orgAward": 20001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicHarm": false,
+        "assistedByConsumerOrg": true,
+        "recognizedOrg": true,
+        "excludedBySec39": false,
+        "plaintiffRemedyAwarded": true,
+        "plaintiffDamage": 1000,
+        "orgAward": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicHarm": true,
+        "assistedByConsumerOrg": false,
+        "recognizedOrg": true,
+        "excludedBySec39": false,
+        "plaintiffRemedyAwarded": true,
+        "plaintiffDamage": 1000,
+        "orgAward": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicHarm": true,
+        "assistedByConsumerOrg": true,
+        "recognizedOrg": false,
+        "excludedBySec39": false,
+        "plaintiffRemedyAwarded": true,
+        "plaintiffDamage": 1000,
+        "orgAward": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicHarm": true,
+        "assistedByConsumerOrg": true,
+        "recognizedOrg": true,
+        "excludedBySec39": false,
+        "plaintiffRemedyAwarded": false,
+        "plaintiffDamage": 1000,
+        "orgAward": 14750
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicHarm": true,
+        "assistedByConsumerOrg": true,
+        "recognizedOrg": true,
+        "excludedBySec39": true,
+        "plaintiffRemedyAwarded": true,
+        "plaintiffDamage": 1000,
+        "orgAward": 14750
+      },
+      "supports": false
+    }
+  ]
+}

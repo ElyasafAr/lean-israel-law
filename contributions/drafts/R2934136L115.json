@@ -1,0 +1,183 @@
+{
+  "source": "R2934136L115:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "הודיע נותן שירותי התשלום על סיום החוזה כאמור יהיה מועד הסיום בתום 45 ימים מיום מסירת ההודעה, אלא אם כן מתקיים אחד מאלה:",
+  "effect": "Supports that, under the default rule of §6(b), a payment services contract that the provider terminated by written notice to the customer ends at the end of 45 days from the day the notice was delivered, and that by the tested day that end has passed, so the contract has ended by force of the provider's notice.",
+  "limits": "True means only that §6(b)'s default termination date applies and has arrived on the tested day. It does not say that the termination is lawful: §6(b) opens with 'בלי לגרוע מהוראות כל דין', so another law (for example a banking duty not to refuse an account unreasonably) may restrict the provider's right to terminate; that is not modeled. False means this passage alone does not fix the end date at day 45; another rule may. Day count: daysSinceNoticeDelivered counts whole days elapsed after the day the notice was delivered (delivery day is day 0), and 'בתום 45 ימים מיום מסירת ההודעה' is read as the end of day 45, so the contract has ended on the tested day only when that count is 46 or more (example 1 is day 46, example 2 is day 45, when the contract still runs until the end of that day). Whether the delivery day itself counts as the first of the 45 days is unresolved; under that competing reading the end would come one day earlier, so day 46 is past the ordinary end under both readings. Interpretation Law §10(c): rest, holiday and statutory day-off days count in a period unless they are its last days, so when the ordinary last day of the 45 days falls on such a day the period runs on to the next day that is not one. lastDayShiftedByRestDay is true in that case; for example, if day 45 is a rest day the contract may still run on day 46, so the draft models only the ordinary unadjusted period and leaves a shifted last day unresolved (not supported), because the counted day may then still be inside the extended period. Only delivery (מסירה) starts the period, not sending. noticeInWriting is required because the subsection says 'בהודעה בכתב ללקוח'; an oral notice is outside the rule (example 3). The two exceptions in the text are guards, not modeled outcomes: laterDateStatedPerContract is true if the notice states, in accordance with the contract terms, a later end date (§6(b)(1)); then the end date is that later date, which is not modeled (example 4). exceptionalCircumstancesForImmediateEnd is true if exceptional circumstances justify immediate termination (§6(b)(2)); then the contract may end immediately, which is also not modeled, so this rule (the 45-day default) is false (example 5). Both are external judgments. §6(c) (post-termination contractual obligations) and §6(d) (minister's regulations on charges and credits after termination) are not modeled. Contracting out (§51): validContractualVariation is true if the contract validly departs from §6(b) for this customer: in the customer's favour (§51(a)), with a customer that is a business whose annual turnover exceeds NIS 30 million or a higher amount set by order (§51(b); §6 is not among the sections excluded from that waiver), or with a Government ministry, its auxiliary unit or the Bank of Israel (§51(c)). Under §78(b)(2)(א) §6 applies also to contracts made before the commencement day, so no date guard is needed for the contract. Scope guards from the whole law: excludedBySection48a is true if the service or operation falls under §48(a) (services given by the Government or the Bank of Israel, services to a payment-system participant within its activity in payment systems, an operation under a bill as defined in the Bills of Exchange Ordinance, a transfer between a payment account and a consideration account managed by the same provider for the same customer, or a transfer between providers for themselves). exemptedUnderSection48b is true if regulations under §48(b) (published: תקנות שירותי תשלום (פטור מהוראות החוק), התשפ\"ב-2022, not read here) exempt this case from the provision; their content is an external judgment. Whether the law reaches a provider that is not an Israeli resident (§47: only when it directs its services to customers in Israel and the customer is an Israeli resident) is assumed, not modeled. ATM services (§47א) are outside the law unless regulations apply it, and are not modeled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "isPaymentServicesContract": "Bool",
+    "providerGaveTerminationNotice": "Bool",
+    "noticeInWriting": "Bool",
+    "noticeDeliveredToCustomer": "Bool",
+    "daysSinceNoticeDelivered": "Nat",
+    "lastDayShiftedByRestDay": "Bool",
+    "laterDateStatedPerContract": "Bool",
+    "exceptionalCircumstancesForImmediateEnd": "Bool",
+    "validContractualVariation": "Bool",
+    "excludedBySection48a": "Bool",
+    "exemptedUnderSection48b": "Bool"
+  },
+  "when": "isPaymentServicesContract and providerGaveTerminationNotice and noticeInWriting and noticeDeliveredToCustomer and daysSinceNoticeDelivered >= 46 and not lastDayShiftedByRestDay and not laterDateStatedPerContract and not exceptionalCircumstancesForImmediateEnd and not validContractualVariation and not excludedBySection48a and not exemptedUnderSection48b",
+  "requires": "noticeDeliveredToCustomer and daysSinceNoticeDelivered >= 46",
+  "examples": [
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": true,
+        "noticeDeliveredToCustomer": true,
+        "daysSinceNoticeDelivered": 46,
+        "lastDayShiftedByRestDay": false,
+        "laterDateStatedPerContract": false,
+        "exceptionalCircumstancesForImmediateEnd": false,
+        "validContractualVariation": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": true,
+        "noticeDeliveredToCustomer": true,
+        "daysSinceNoticeDelivered": 46,
+        "lastDayShiftedByRestDay": true,
+        "laterDateStatedPerContract": false,
+        "exceptionalCircumstancesForImmediateEnd": false,
+        "validContractualVariation": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": true,
+        "noticeDeliveredToCustomer": true,
+        "daysSinceNoticeDelivered": 45,
+        "lastDayShiftedByRestDay": false,
+        "laterDateStatedPerContract": false,
+        "exceptionalCircumstancesForImmediateEnd": false,
+        "validContractualVariation": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": false,
+        "noticeDeliveredToCustomer": true,
+        "daysSinceNoticeDelivered": 46,
+        "lastDayShiftedByRestDay": false,
+        "laterDateStatedPerContract": false,
+        "exceptionalCircumstancesForImmediateEnd": false,
+        "validContractualVariation": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": true,
+        "noticeDeliveredToCustomer": true,
+        "daysSinceNoticeDelivered": 46,
+        "lastDayShiftedByRestDay": false,
+        "laterDateStatedPerContract": true,
+        "exceptionalCircumstancesForImmediateEnd": false,
+        "validContractualVariation": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": true,
+        "noticeDeliveredToCustomer": true,
+        "daysSinceNoticeDelivered": 46,
+        "lastDayShiftedByRestDay": false,
+        "laterDateStatedPerContract": false,
+        "exceptionalCircumstancesForImmediateEnd": true,
+        "validContractualVariation": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": true,
+        "noticeDeliveredToCustomer": true,
+        "daysSinceNoticeDelivered": 46,
+        "lastDayShiftedByRestDay": false,
+        "laterDateStatedPerContract": false,
+        "exceptionalCircumstancesForImmediateEnd": false,
+        "validContractualVariation": true,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": true,
+        "noticeDeliveredToCustomer": false,
+        "daysSinceNoticeDelivered": 0,
+        "lastDayShiftedByRestDay": false,
+        "laterDateStatedPerContract": false,
+        "exceptionalCircumstancesForImmediateEnd": false,
+        "validContractualVariation": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": true,
+        "noticeDeliveredToCustomer": true,
+        "daysSinceNoticeDelivered": 46,
+        "lastDayShiftedByRestDay": false,
+        "laterDateStatedPerContract": false,
+        "exceptionalCircumstancesForImmediateEnd": false,
+        "validContractualVariation": false,
+        "excludedBySection48a": true,
+        "exemptedUnderSection48b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentServicesContract": true,
+        "providerGaveTerminationNotice": true,
+        "noticeInWriting": true,
+        "noticeDeliveredToCustomer": true,
+        "daysSinceNoticeDelivered": 90,
+        "lastDayShiftedByRestDay": false,
+        "laterDateStatedPerContract": false,
+        "exceptionalCircumstancesForImmediateEnd": false,
+        "validContractualVariation": false,
+        "excludedBySection48a": false,
+        "exemptedUnderSection48b": false
+      },
+      "supports": true
+    }
+  ]
+}

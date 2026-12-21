@@ -1,0 +1,95 @@
+{
+  "source": "R2971162L250:7223fadb89d48f9bcccd8cd05100a07c7900f9e064653aa83bf1ecb44b3ced32",
+  "quote": ": (א) על החלטת ועדת המשמעת בקובלנה רשאים התובע והנקבל לערער לפני בית משפט מחוזי בתוך 45 ימים מיום מתן ההחלטה המסיימת את הדיון בקובלנה, ואם ניתנה ההחלטה שלא במעמד הצדדים - בתוך 45 ימים מיום המצאתה.",
+  "effect": "An appeal to the district court filed on the tested day is within the §14כג(a) time limit.",
+  "limits": "Covers §14כג(a) for the prosecutor and the respondent. Days are counted after the day of the decision or of service, so day 45 is timely and day 46 is late. For a decision given in the parties' absence the period runs only from service, so a filing before service is not late; the days since the decision itself do not matter then. The complainant's appeal under §14כג(b), the further appeal by leave under (c), and appeals on publication decisions under §14כה(d) are not modeled. Extensions of time under procedural rules are not modeled; a late filing is only not supported by this rule.",
+  "facts": {
+    "appellantIsProsecutorOrRespondent": "Bool",
+    "decisionEndsComplaintProceedings": "Bool",
+    "decisionGivenInPresenceOfParties": "Bool",
+    "daysSinceDecisionGiven": "Nat",
+    "decisionServedOnAppellant": "Bool",
+    "daysSinceDecisionServed": "Nat"
+  },
+  "when": "appellantIsProsecutorOrRespondent and decisionEndsComplaintProceedings and ((decisionGivenInPresenceOfParties and daysSinceDecisionGiven <= 45) or (not decisionGivenInPresenceOfParties and (not decisionServedOnAppellant or daysSinceDecisionServed <= 45)))",
+  "requires": "appellantIsProsecutorOrRespondent and decisionEndsComplaintProceedings",
+  "examples": [
+    {
+      "input": {
+        "appellantIsProsecutorOrRespondent": true,
+        "decisionEndsComplaintProceedings": true,
+        "decisionGivenInPresenceOfParties": true,
+        "daysSinceDecisionGiven": 45,
+        "decisionServedOnAppellant": false,
+        "daysSinceDecisionServed": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsProsecutorOrRespondent": true,
+        "decisionEndsComplaintProceedings": true,
+        "decisionGivenInPresenceOfParties": true,
+        "daysSinceDecisionGiven": 46,
+        "decisionServedOnAppellant": false,
+        "daysSinceDecisionServed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsProsecutorOrRespondent": true,
+        "decisionEndsComplaintProceedings": true,
+        "decisionGivenInPresenceOfParties": false,
+        "daysSinceDecisionGiven": 60,
+        "decisionServedOnAppellant": true,
+        "daysSinceDecisionServed": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsProsecutorOrRespondent": true,
+        "decisionEndsComplaintProceedings": true,
+        "decisionGivenInPresenceOfParties": false,
+        "daysSinceDecisionGiven": 60,
+        "decisionServedOnAppellant": true,
+        "daysSinceDecisionServed": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsProsecutorOrRespondent": true,
+        "decisionEndsComplaintProceedings": true,
+        "decisionGivenInPresenceOfParties": false,
+        "daysSinceDecisionGiven": 45,
+        "decisionServedOnAppellant": false,
+        "daysSinceDecisionServed": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appellantIsProsecutorOrRespondent": false,
+        "decisionEndsComplaintProceedings": true,
+        "decisionGivenInPresenceOfParties": true,
+        "daysSinceDecisionGiven": 45,
+        "decisionServedOnAppellant": false,
+        "daysSinceDecisionServed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appellantIsProsecutorOrRespondent": true,
+        "decisionEndsComplaintProceedings": false,
+        "decisionGivenInPresenceOfParties": true,
+        "daysSinceDecisionGiven": 45,
+        "decisionServedOnAppellant": false,
+        "daysSinceDecisionServed": 0
+      },
+      "supports": false
+    }
+  ]
+}

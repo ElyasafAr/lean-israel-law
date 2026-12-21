@@ -1,0 +1,172 @@
+{
+  "source": "R3099043L1322:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
+  "quote": "ביקש צרכן מעוסק כי יחויב במחיר שהוצג על הטובין, לפי [[סעיף 17ב(ד)]], אף אם מחירם בקופה גבוה יותר – והעוסק לא פעל בהתאם לכך;",
+  "effect": "The court may award the consumer exemplary damages of awardNis, without proof of damage, for the dealer's refusal to charge the price displayed on the goods (§31א(א)(5)).",
+  "limits": "transactionWithConsumer means a transaction was made between this dealer and this consumer, and goodsInTransaction ties the goods to that transaction (§31א(א): \"בקשר לאותה עסקה\"). priceDisplayedPer17b means the price was displayed on the goods under §17ב, so it is the binding price under §17ב(ד). consumerAskedDisplayedPrice, registerPriceHigher and dealerDidNotCharge model the request and the dealer's failure. requestInWriting reflects §31א(ב): no claim may be filed unless the consumer sent or delivered the request in writing, including electronically. awardNis is the amount considered; up to 10,000 NIS under (א), and above that up to 50,000 NIS only if repeatContinuingOrAggravated (a repeat or continuing breach as defined in (ג)(2), or aggravated circumstances under §23א(ב)); those classifications are inputs. The award is discretionary (\"רשאי\"); the factors in (ד)-(ה), other paragraphs of (א), and damages under §31 (preserved by (ו)) are not modeled. exemptUnder17G means §17ז(א) takes the goods out of Chapter D (§17ז(א)(1): intended for sale outside Israel, excluding the Area; or §17ז(א)(3): First Schedule Part A, on its conditions); same fact as R3099043L717, companion R3099043L702; whether the exemption applies is an input; if it applies, the §17ב(ד) duty does not arise and this rule is not supported.",
+  "facts": {
+    "transactionWithConsumer": "Bool",
+    "goodsInTransaction": "Bool",
+    "priceDisplayedPer17b": "Bool",
+    "exemptUnder17G": "Bool",
+    "consumerAskedDisplayedPrice": "Bool",
+    "registerPriceHigher": "Bool",
+    "dealerDidNotCharge": "Bool",
+    "requestInWriting": "Bool",
+    "awardNis": "Nat",
+    "repeatContinuingOrAggravated": "Bool"
+  },
+  "when": "transactionWithConsumer and goodsInTransaction and priceDisplayedPer17b and not exemptUnder17G and consumerAskedDisplayedPrice and registerPriceHigher and dealerDidNotCharge and requestInWriting and awardNis > 0 and (awardNis <= 10000 or (repeatContinuingOrAggravated and awardNis <= 50000))",
+  "requires": "requestInWriting and awardNis <= 50000",
+  "examples": [
+    {
+      "input": {
+        "transactionWithConsumer": true,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": true,
+        "exemptUnder17G": false,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": true,
+        "requestInWriting": true,
+        "awardNis": 10000,
+        "repeatContinuingOrAggravated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transactionWithConsumer": true,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": true,
+        "exemptUnder17G": false,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": true,
+        "requestInWriting": true,
+        "awardNis": 10001,
+        "repeatContinuingOrAggravated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transactionWithConsumer": true,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": true,
+        "exemptUnder17G": false,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": true,
+        "requestInWriting": true,
+        "awardNis": 10001,
+        "repeatContinuingOrAggravated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transactionWithConsumer": true,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": true,
+        "exemptUnder17G": false,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": true,
+        "requestInWriting": true,
+        "awardNis": 50000,
+        "repeatContinuingOrAggravated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transactionWithConsumer": true,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": true,
+        "exemptUnder17G": false,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": true,
+        "requestInWriting": true,
+        "awardNis": 50001,
+        "repeatContinuingOrAggravated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transactionWithConsumer": true,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": true,
+        "exemptUnder17G": false,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": true,
+        "requestInWriting": false,
+        "awardNis": 10000,
+        "repeatContinuingOrAggravated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transactionWithConsumer": true,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": true,
+        "exemptUnder17G": false,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": false,
+        "requestInWriting": true,
+        "awardNis": 10000,
+        "repeatContinuingOrAggravated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transactionWithConsumer": false,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": true,
+        "exemptUnder17G": false,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": true,
+        "requestInWriting": true,
+        "awardNis": 10000,
+        "repeatContinuingOrAggravated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transactionWithConsumer": true,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": false,
+        "exemptUnder17G": false,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": true,
+        "requestInWriting": true,
+        "awardNis": 10000,
+        "repeatContinuingOrAggravated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transactionWithConsumer": true,
+        "goodsInTransaction": true,
+        "priceDisplayedPer17b": true,
+        "exemptUnder17G": true,
+        "consumerAskedDisplayedPrice": true,
+        "registerPriceHigher": true,
+        "dealerDidNotCharge": true,
+        "requestInWriting": true,
+        "awardNis": 10000,
+        "repeatContinuingOrAggravated": false
+      },
+      "supports": false
+    }
+  ]
+}

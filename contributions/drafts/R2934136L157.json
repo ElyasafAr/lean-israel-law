@@ -1,0 +1,127 @@
+{
+  "source": "R2934136L157:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "נותן שירותי תשלום למשלם לא יחייב את המשלם בשל פעולת תשלום, לפני מועד קבלת הוראת התשלום",
+  "effect": "For a payment order given on or after the commencement day, the payer's payment service provider debited the payer before the payment order was received, or before the agreed future execution date, which §11(a) forbids.",
+  "limits": "Days are numbered on one calendar. receiptDay is the day the order counts as received under §11(b): the actual day if received during a business day; otherwise the next business day; and the provider's cut-off time near the end of the business day pushes later orders to the next business day. That adjustment is computed outside this rule. futureExecution means the order is for future execution on executionDay. debitDay is the day the payer was debited. Scope guards use the names and definitions of the companion draft R2934136L183 (§17). orderGivenOnOrAfterCommencement reflects §78(b)(1) (line 595), under which the law applies only to payment orders (or payee demands under a debit authorization) given on or after the commencement day (14 October 2020, §77(a), line 583); the 18-month deferral in §77(b) for closed-loop payment means is assumed past. excludedOrExemptedBySection48 is true if the service or operation falls under §48(a) (services given by the Government or the Bank of Israel, services to a payment-system participant within its activity in payment systems, an operation under a bill as defined in the Bills of Exchange Ordinance, a transfer between a payment account and a consideration account managed by the same provider for the same customer, or a transfer between providers for themselves), or if regulations under §48(b) exempt this case (published: תקנות שירותי תשלום (פטור מהוראות החוק), התשפ\"ב-2022; not read here, their content is an external judgment) (lines 519-528). contractedOutUnderSection51 is true if a valid term departs from §11 under §51(b) (a business customer with annual turnover above NIS 30 million or a higher amount set by order; §11 is not among the protected sections) or §51(c) (Government ministry, auxiliary unit or Bank of Israel) (lines 536-539). Example 8 is an order given before commencement, debited a day before receipt: no support. Example 9 is a future-execution order debited early for a Government-ministry customer that validly departed from §11 under §51(c). Does not model credit to the payee or value dates.",
+  "facts": {
+    "debitDay": "Nat",
+    "receiptDay": "Nat",
+    "futureExecution": "Bool",
+    "executionDay": "Nat",
+    "orderGivenOnOrAfterCommencement": "Bool",
+    "contractedOutUnderSection51": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
+  },
+  "when": "orderGivenOnOrAfterCommencement and not excludedOrExemptedBySection48 and not contractedOutUnderSection51 and (debitDay < receiptDay or (futureExecution and debitDay < executionDay))",
+  "requires": "debitDay < receiptDay or debitDay < executionDay",
+  "examples": [
+    {
+      "input": {
+        "debitDay": 9,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debitDay": 15,
+        "receiptDay": 10,
+        "futureExecution": true,
+        "executionDay": 20,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debitDay": 10,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 11,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 9,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 9,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 20,
+        "receiptDay": 10,
+        "futureExecution": true,
+        "executionDay": 20,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 9,
+        "receiptDay": 10,
+        "futureExecution": false,
+        "executionDay": 0,
+        "orderGivenOnOrAfterCommencement": false,
+        "contractedOutUnderSection51": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debitDay": 15,
+        "receiptDay": 10,
+        "futureExecution": true,
+        "executionDay": 20,
+        "orderGivenOnOrAfterCommencement": true,
+        "contractedOutUnderSection51": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    }
+  ]
+}

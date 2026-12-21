@@ -1,8 +1,61 @@
-# One rule at a time
+# Contribute one section or a batch
 
 [Copy a task for your assistant](https://matanpaul.github.io/lean-israel-law/#contribute)
 or use the [message in the README](../README.md#help-with-one-section).
 [AGENTS.md](../AGENTS.md) is the common entry point for coding assistants.
+
+## Choose an assignment
+
+Run one command in a fresh checkout of the latest main branch.
+
+```sh
+python3 tools/contribute.py start           # One section (also --size 1)
+python3 tools/contribute.py start --size 5
+python3 tools/contribute.py start --size 10
+```
+
+Each batch covers consecutive numbered entries in the same source revision,
+body or schedule, and heading path. Existing files, active reservations and
+skipped notices interrupt a run. If no complete group fits, choose a smaller
+size. The picker never fills gaps with another law. Add `--offline` to skip
+GitHub or `--claim` to open or resume one public reservation with consent.
+Repeating `start --claim` with the same size resumes your active reservation,
+preserves edits and recreates any missing templates. Both `start --claim` and
+`claim` check upstream main first. If even one section has already landed or
+the check cannot finish, the command stops without opening an issue.
+
+Read the passages together. Check shared definitions and exceptions, then
+write a separate JSON file for each section. Keep unresolved interpretations
+visible. Run the printed `check` command with every key in order. You can
+also check an individual file by passing just its key.
+
+### Publish one pull request
+
+After the contributor approves publication, refresh main and confirm that
+none of the drafts have landed. In these commands replace `KEYS` with the
+space-separated keys printed by `start`, in source order.
+
+1. Run `python3 tools/contribute.py claim KEYS` to open or confirm one public
+   reservation covering all keys. Stop on a conflict.
+2. Commit just the draft files on `codex/rule-FIRSTKEY`, substituting the first
+   key. Push this branch to your own GitHub fork (or the project as owner).
+3. For completed work run `python3 tools/contribute.py submit KEYS`. This
+   reruns Lean, checks ownership and compares the pushed branch to current main.
+   The branch must be up to date and add exactly the checked files. The command
+   opens one public PR, with a section-by-section summary and one closing link.
+   It never commits, pushes or merges. For a requested draft PR, use GitHub's
+   draft option instead. Update an existing PR on the same branch.
+
+Reviewers can comment on each file separately. GitHub merges the entire PR
+together. Resolve outstanding feedback or move unfinished files out of the PR
+before merging. A merged draft still needs human interpretation review.
+
+[Local MCP tools](../mcp/README.md#local-contribution-tools) follow the same workflow.
+
+Use `python3 tools/contribute.py status --pr NUMBER` to read the discussion,
+review summaries and inline threads, including their location and resolution
+state. For threads longer than 100 comments, `moreRepliesAt` links to the
+files view for the remaining replies.
 
 ## Draft format
 
@@ -63,7 +116,10 @@ Use `start --offline` without GitHub. No AI service, API key or account is
 needed for local drafting or checking. Lean uses the repository’s pinned toolchain.
 
 A public `[Lean] KEY` issue reserves a task for seven days from creation.
-The earliest open claim wins on collision. Close an abandoned reservation to
+A batch uses one issue with all five or ten keys separated by single spaces
+after `[Lean] `. Update older checkouts before selecting work so they recognize
+these titles. The earliest live issue wins. A later overlapping batch reserves
+none of its keys while the earlier reservation is active. Close an abandoned reservation to
 release it early. Recheck your reservation before publishing. Local drafts are
 never overwritten. Drafts merged at the same path leave the queue automatically.
 These reservations are advisory. Multiple offline volunteers can pick the same
@@ -74,7 +130,8 @@ task. Review overlapping approaches together rather than counting both.
 `python3 tools/contribute.py status` counts staged numbered sections and local
 drafts. The first six laws cover 172 numbered sections. The second wave adds
 557 across 16 employment laws. The [third wave](#third-wave--december-2026) adds
-880 across 17 laws, bringing the total to 1,609 numbered entries in 39 laws.
+880 across 17 laws. The [fourth wave](#fourth-wave--december-2026) adds 819 across
+eight instruments, bringing the total to 2,428 numbered entries in 47 sources.
 Only staged sources enter automatic selection. All other legislation remains
 searchable. No separate download is needed.
 
@@ -142,6 +199,32 @@ Try reviewing a question from one of these groups.
 | [חוק הערבות](sources/2935261.txt) | 283102 | [2935261](https://he.wikisource.org/w/index.php?oldid=2935261) | 34 | 34 |
 | [חוק חוזה הביטוח](sources/3081331.txt) | 321111 | [3081331](https://he.wikisource.org/w/index.php?oldid=3081331) | 79 | 79 |
 | **Total** | | | **880** | **821** |
+
+### Fourth wave · December 2026
+
+The Insolvency and Economic Rehabilitation Law and its five named implementing
+texts contribute 720 tasks. Two related texts add 79. The court fee regulations
+cite §356(3) of the law in their preamble. The employee insurance regulations
+are issued under the National Insurance Law and deal with insolvency claims.
+Each file is complete, including the court fee rules for other proceedings.
+
+The picker offers 799 tasks before drafts and reservations. It skips 14
+consolidation notes in [§§359–372](sources/3099035.txt#L2512) and six repealed,
+expired or deleted entries. The court fee schedule contributes 49 tasks.
+Tables and other material without a recognized section label remain in the
+source for context. Check the path and line when labels repeat.
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק חדלות פירעון ושיקום כלכלי](sources/3099035.txt) | 348321 | [3099035](https://he.wikisource.org/w/index.php?oldid=3099035) | 412 | 398 |
+| [תקנות חדלות פירעון ושיקום כלכלי](sources/3084725.txt) | 367590 | [3084725](https://he.wikisource.org/w/index.php?oldid=3084725) | 265 | 265 |
+| [תקנות חדלות פירעון ושיקום כלכלי (אגרות)](sources/2981485.txt) | 367312 | [2981485](https://he.wikisource.org/w/index.php?oldid=2981485) | 10 | 9 |
+| [תקנות חדלות פירעון ושיקום כלכלי (כללים לעניין גיבוש רשימת נאמנים)](sources/2930855.txt) | 385126 | [2930855](https://he.wikisource.org/w/index.php?oldid=2930855) | 34 | 34 |
+| [תקנות חדלות פירעון ושיקום כלכלי (הכשרה להתנהלות כלכלית נכונה)](sources/2930773.txt) | 1706583 | [2930773](https://he.wikisource.org/w/index.php?oldid=2930773) | 6 | 6 |
+| [כללי חדלות פירעון ושיקום כלכלי (נהלים לעניין ישיבות גיבוש הסדרי תשלומים שמנהל נציג רשם בהליכי חדלות פירעון)](sources/2934562.txt) | 1714202 | [2934562](https://he.wikisource.org/w/index.php?oldid=2934562) | 8 | 8 |
+| [תקנות בתי המשפט (אגרות)](sources/2996634.txt) | 296166 | [2996634](https://he.wikisource.org/w/index.php?oldid=2996634) | 79 | 74 |
+| [תקנות הביטוח הלאומי (ביטוח זכויות עובדים בהליכי חדלות פירעון)](sources/3085068.txt) | 1755716 | [3085068](https://he.wikisource.org/w/index.php?oldid=3085068) | 5 | 5 |
+| **Total** | | | **819** | **799** |
 
 ### Adding another wave
 

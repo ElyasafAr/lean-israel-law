@@ -21,16 +21,19 @@ See [credit preferences](CONTRIBUTING.md#homepage-credit) to opt out.
 
 ## Help with one section
 
-[Copy a task for your AI assistant](https://matanpaul.github.io/lean-israel-law/#contribute)
-and paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
+[Choose 1, 5 or 10 sections and copy the prompt](https://matanpaul.github.io/lean-israel-law/#contribute).
+Paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
 You can also copy this message directly.
 
 ```text
 Help me contribute one section to https://github.com/matanpaul/lean-israel-law. Open a clean checkout, read AGENTS.md and follow the volunteer task. Use only my existing tools and subscription. Show me the draft and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft file.
 ```
 
-The assistant picks one task and prepares the changes. You choose whether
-to share them. You can also [review the wording yourself](https://matanpaul.github.io/lean-israel-law/review.html#help).
+One section is the default. For a larger assignment, replace “one section”
+with “5 related sections in one PR” or “10 related sections in one PR”.
+The [CLI](contributions/README.md#choose-an-assignment) groups consecutive
+sections from the same law. You choose whether to share the drafts.
+You can also [review the wording yourself](https://matanpaul.github.io/lean-israel-law/review.html#help).
 [How drafts are checked](contributions/README.md).
 
 **Independent research.** The collection draws on the volunteer-maintained
@@ -114,6 +117,11 @@ For an unfamiliar word of at least four letters, search can also try
 adding or removing one internal י or ו when there is a single plausible
 match in the indexed vocabulary.
 
+A [reviewed list](tools/hebrew_families.txt) adds equivalent endings and
+spellings, such as משכנתה/משכנתא, נזיקין/נזיקים, תפיסה/תפישה and מסוים/מסויים.
+Verified stems match across inflections, such as נסיונם/ניסיונם.
+An unfamiliar ending such as משכנטה also works when one indexed word fits.
+
 The site shows the extra spellings it searches. Choose **Use exact spelling**
 to disable expansion. Some variants may be missed and different words can
 share a spelling. Results keep the original text, and expansion never
@@ -123,6 +131,14 @@ The [index builder](tools/search_index.py) splits the text index into 256
 files so a query only needs the relevant ones. A UI-only rebuild checks and
 reuses the committed index. A full build requires matching source pages
 and their revision manifest in `source/wikisource/`.
+
+**Area of law.** A word can mean different things in different fields. Choose
+an area to keep only its texts, for example [שכר in employment law](https://matanpaul.github.io/lean-israel-law/laws.html?q=שכר&area=תעסוקה).
+The list counts the current results in each area. Laws carry the subject tags
+of the Knesset legislation database. For regulations, the site and MCP
+explain how [the index](tools/law_areas.py) inferred a subject from a reference
+or a title. These suggestions help with search and do not establish legal
+authority. The filter preserves result order.
 
 ## Compare definitions
 

@@ -1,0 +1,187 @@
+{
+  "source": "R3081331L299:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "חייב המבטח לשפותם, בין אם נמנע הנזק או הוקטן ובין אם לאו",
+  "effect": "The insured or beneficiary spent money or took on obligations, at or after the insured event, in order to prevent or reduce the loss, and the claimed amount is within both the actual outlay and its reasonable level, so the insurer must reimburse it, whether or not the loss was prevented or reduced, even above the sum insured.",
+  "limits": "Amounts in agorot. indemnityCover means property insurance, or accident, illness or disability insurance paid by the loss, where §54(b) applies §61. atOrAfterEvent means the outlay or obligation was made at or after the insured event. forMitigation means the insured or beneficiary made the outlay or took on the obligation to prevent or reduce the loss (§61(b) 'למניעת הנזק או להקטנתו'); an unrelated expense after the event does not qualify (example 6), and success is not required. Interpretation Law §10(c) is not relevant: no period is counted. outlayAgorot is the amount spent or committed; reasonableAgorot is its reasonable level, an input. If the outlay was unreasonable, reimbursement is capped at the reasonable level, so the cap is the lower of the two. The sum insured does not limit this reimbursement. agreedIndemnityRate means the parties agreed the indemnity rate in advance; §61(c) then excludes the section. The pinned text refers to §56(c), while the agreed-rate rule is in §56(d) of the pinned text; the fact follows the agreed-rate meaning. §64 bars contracting out against the insured. excludedBy72 covers §72(a) (reinsurance; marine and aviation insurance) and any order under §72(b). specialProvisionElsewhere covers §73: a special provision in the Motor Vehicle Insurance Ordinance or another law displaces this rule; whether one exists is an input. madeOrRenewedFrom1982 reflects §75(b): earlier contracts not renewed since stay under the previous law. These guards follow R3081331L84. Does not model §61(a) (losses that could have been prevented).",
+  "facts": {
+    "indemnityCover": "Bool",
+    "atOrAfterEvent": "Bool",
+    "forMitigation": "Bool",
+    "outlayAgorot": "Nat",
+    "reasonableAgorot": "Nat",
+    "claimedAgorot": "Nat",
+    "agreedIndemnityRate": "Bool",
+    "excludedBy72": "Bool",
+    "specialProvisionElsewhere": "Bool",
+    "madeOrRenewedFrom1982": "Bool"
+  },
+  "when": "indemnityCover and atOrAfterEvent and forMitigation and not agreedIndemnityRate and not excludedBy72 and not specialProvisionElsewhere and madeOrRenewedFrom1982 and claimedAgorot > 0 and claimedAgorot <= outlayAgorot and claimedAgorot <= reasonableAgorot",
+  "requires": "claimedAgorot <= reasonableAgorot",
+  "examples": [
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": true,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80000,
+        "agreedIndemnityRate": false,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": true,
+        "forMitigation": true,
+        "outlayAgorot": 30000,
+        "reasonableAgorot": 30000,
+        "claimedAgorot": 30000,
+        "agreedIndemnityRate": false,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": true,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80001,
+        "agreedIndemnityRate": false,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": true,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80000,
+        "agreedIndemnityRate": true,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": false,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80000,
+        "agreedIndemnityRate": false,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": true,
+        "forMitigation": false,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80000,
+        "agreedIndemnityRate": false,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indemnityCover": false,
+        "atOrAfterEvent": true,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80000,
+        "agreedIndemnityRate": false,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": true,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80000,
+        "agreedIndemnityRate": false,
+        "excludedBy72": true,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": true,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 0,
+        "agreedIndemnityRate": false,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": true,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80000,
+        "agreedIndemnityRate": false,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": true,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indemnityCover": true,
+        "atOrAfterEvent": true,
+        "forMitigation": true,
+        "outlayAgorot": 100000,
+        "reasonableAgorot": 80000,
+        "claimedAgorot": 80000,
+        "agreedIndemnityRate": false,
+        "excludedBy72": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": false
+      },
+      "supports": false
+    }
+  ]
+}

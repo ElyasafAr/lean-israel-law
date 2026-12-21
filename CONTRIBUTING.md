@@ -2,8 +2,10 @@
 
 ## Let a coding assistant do the setup
 
-[Copy a task](https://matanpaul.github.io/lean-israel-law/#contribute) and
-paste it into your assistant. It will show you one draft and the checks it ran.
+[Choose a task size](https://matanpaul.github.io/lean-israel-law/#contribute),
+copy the prompt and paste it into your assistant. The default is one section.
+Choose **5 or 10** to submit related sections in one PR. Your assistant will show you
+each draft and the checks it ran. See the [CLI commands](contributions/README.md#choose-an-assignment).
 GitHub posts are public. Only share a draft you are comfortable publishing.
 Once you approve sharing, your assistant opens completed submissions that pass
 the Lean check as **ready for review**. If checks are pending or you ask to keep
@@ -148,6 +150,28 @@ Review the changed rows against the source revisions in
 decoding and a change to Lean can each affect the results. Explain which
 changed and include a small regression example.
 
+## Areas of law
+
+`tools/law_areas.json` is a snapshot of the Knesset's subject tags. To refresh it:
+
+```sh
+python3 tools/fetch.py --knesset
+python3 tools/law_areas.py --refresh
+python3 tools/make-site.py --ui-only
+```
+
+The refresh stops if the Knesset adds an area that has no English name yet.
+Other texts can inherit subject tags as search suggestions. Each inferred
+assignment records its match method. When several statutes compete, the
+builder looks for one visible law name in the opening grant of authority,
+excluding editorial notes and approval clauses. Joint grants stay ambiguous.
+
+After a Wikisource update, run `python3 tools/law_areas.py --refresh-clauses`
+with the source pages and matching search manifest, then rebuild the site.
+`tools/law_area_clauses.json` maps the citing page ID to its revision and the
+selected page ID. This keeps UI-only builds reproducible without raw pages.
+Add a [regression test](tools/test_law_areas.py) for corrected matches.
+
 ## Hebrew search tests
 
 A full search build regenerates `docs/data/search/spelling.json` from
@@ -162,6 +186,23 @@ neighboring indexed words. Duplicate passages alone cannot create a match.
 For an unknown word the [search code](site-src/hebrew-spelling.js) considers
 title and report words or tokens with at least ten occurrences. Rare observed
 words close to these candidates are protected against automatic correction.
+
+[The reviewed list](tools/hebrew_families.txt) covers spellings the learner
+cannot establish, such as final ה/א, plural ים/ין, ט/ת in loanwords and
+common י/ו variants. Only add spellings of the same word. After an edit run
+`python3 tools/search_index.py --families`, which needs only committed files,
+then rebuild the site. The command reports reviewed pairs already covered by
+the learner and leaves them out of the extra file. Keep the stem if other
+inflections still need it. An ending of `*` applies a verified stem, such as
+נסיונ=ניסיונ, to its inflections with the same ending on both sides. Check
+that no inflected short form is another word. A spelling the snapshot lacks
+leads to the forms it has, and is never offered as a variant itself.
+The result is in `families.json`, outside the search manifest, because
+finding IDs include the manifest digest and reviews depend on those IDs.
+
+An unseen word can also match through its ending (תה/טה/תא/טא, ה/א, ים/ין)
+when one indexed word fits. Two observed words are never linked this way.
+הפרטה and הפרתה differ only in that letter.
 
 Test both directions, including prefixes, exact-title ranking and a nearby
 word that must stay distinct. Run the browser and MCP tests when changing

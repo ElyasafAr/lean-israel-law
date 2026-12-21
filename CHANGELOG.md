@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Added 799 volunteer tasks from eight complete texts on insolvency, court fees and employee insurance. The picker now skips consolidation notices preceded by HTML comments.
+- נוספו 799 משימות להתנדבות משמונה מקורות מלאים בנושאי חדלות פירעון, אגרות בתי משפט וביטוח זכויות עובדים. כעת מסוננות גם הודעות על שילוב נוסח בחוק אחר שמופיעות אחרי הערות HTML.
+
+- Filter search results by area of law on the site and through MCP. Both show the basis for suggested areas when a text has no direct Knesset classification.
+- אפשר לסנן את תוצאות החיפוש לפי תחום משפט באתר וב־MCP. כשאין סיווג ישיר ממאגר הכנסת, מוצג גם הבסיס לסיווג המשוער.
+
+- Search now matches equivalent Hebrew endings and more full and defective spellings, such as משכנתה/משכנתא, נזיקין/נזיקים and מסוים/מסויים. Verified stems match in every inflection, as in נסיונם/ניסיונם. Lookalikes such as הפרטה and הפרתה stay separate.
+- החיפוש מזהה סיומות חלופיות וצורות נוספות של כתיב מלא וחסר, למשל משכנתה/משכנתא, נזיקין/נזיקים ומסוים/מסויים. צורות כתיב שנבדקו מזוהות גם בנטיות המילה, כמו נסיונם/ניסיונם. מילים דומות כמו הפרטה והפרתה נשארות נפרדות.
+
 - Added 821 volunteer tasks from 17 laws covering consumer transactions, contracts, flights, housing, payments, credit and insurance. The picker now keeps schedule items followed by a publication note.
 - נוספו 821 משימות להתנדבות מתוך 17 חוקים בנושאי צרכנות, חוזים, טיסות, דיור, תשלומים, אשראי וביטוח. כעת גם פריטים בתוספת שאחריהם הערת פרסום נשארים בתור.
 

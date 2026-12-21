@@ -1,0 +1,187 @@
+{
+  "source": "R3081331L153:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "המבטח חייב בתגמולי הביטוח גם אם קרה מקרה הביטוח תוך תקופת הביטוח יותר מפעם אחת",
+  "effect": "The insured event recurred in the insurance period and this payment keeps the insurer's total within the sum insured, so the insurer must pay it.",
+  "limits": "Amounts in agorot. eventInPeriod means this occurrence of the insured event happened in the insurance period. priorOccurrenceInPeriod means the insured event already occurred at least once earlier in the same insurance period, so this is a recurrence; a previous occurrence may have yielded no payment, so priorPaid can be 0 (example 2). Without a prior occurrence this is a first occurrence, outside §30 (example 3). Interpretation Law §10(c) is not relevant: no deadline is computed; whether the event fell within the insurance period is an input. otherwiseLiable means the insurer is liable for this occurrence apart from §30 (cover, exclusions and other defenses are inputs). priorPaid is what the insurer already paid for earlier occurrences in the period; claim is this payment; sumInsured is the sum insured within the meaning of §56, already indexed. excludedBy72 covers §72(a) (reinsurance; marine and aviation insurance) and any order under §72(b). specialProvisionElsewhere covers §73 (and §40 for Chapter A): a special provision in the Motor Vehicle Insurance Ordinance or another law displaces this rule; whether one exists is an input. madeOrRenewedFrom1982 reflects §75(b): earlier contracts not renewed since stay under the previous law. These guards follow R3081331L330 and R3081331L156. §30 is not on the §39 no-contracting-out lists, so agreedOtherwise covers a contract that sets a different rule. Does not model reinstatement of the sum insured or premium adjustments.",
+  "facts": {
+    "eventInPeriod": "Bool",
+    "priorOccurrenceInPeriod": "Bool",
+    "otherwiseLiable": "Bool",
+    "priorPaid": "Nat",
+    "claim": "Nat",
+    "sumInsured": "Nat",
+    "excludedBy72": "Bool",
+    "agreedOtherwise": "Bool",
+    "specialProvisionElsewhere": "Bool",
+    "madeOrRenewedFrom1982": "Bool"
+  },
+  "when": "eventInPeriod and priorOccurrenceInPeriod and otherwiseLiable and claim > 0 and priorPaid + claim <= sumInsured and not excludedBy72 and not specialProvisionElsewhere and madeOrRenewedFrom1982 and not agreedOtherwise",
+  "requires": "priorPaid + claim <= sumInsured",
+  "examples": [
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 0,
+        "claim": 300000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": false,
+        "otherwiseLiable": true,
+        "priorPaid": 0,
+        "claim": 300000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400001,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": false,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": false,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": true,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": true,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 0,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": true,
+        "madeOrRenewedFrom1982": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventInPeriod": true,
+        "priorOccurrenceInPeriod": true,
+        "otherwiseLiable": true,
+        "priorPaid": 600000,
+        "claim": 400000,
+        "sumInsured": 1000000,
+        "excludedBy72": false,
+        "agreedOtherwise": false,
+        "specialProvisionElsewhere": false,
+        "madeOrRenewedFrom1982": false
+      },
+      "supports": false
+    }
+  ]
+}
