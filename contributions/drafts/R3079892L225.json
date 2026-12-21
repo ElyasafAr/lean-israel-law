@@ -1,17 +1,19 @@
 {
   "source": "R3079892L225:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
   "quote": "(ב)(1) בלי לגרוע מהוראות [[סעיף 2(א)(1)]], בנק שאינו בנק בעל היקף פעילות קטן או בנק בעל היקף פעילות זעיר יאפשר ללקוח להפקיד כספים בפיקדון כספי במטבע ישראלי באמצעות חשבון במערכת סגורה באופן פשוט ונוח, ובין השאר באופן מקוון; לעניין זה, יפעל בנק כאמור בהתאם לצו שקבע הנגיד מכוח סמכותו לפי [[סעיף 7 לחוק איסור הלבנת הון, התש\"ס-2000]], בקשר עם חשבון במערכת סגורה.",
-  "effect": "A bank outside the small-activity and very-small-activity categories must enable an individual customer to place a shekel deposit through a closed-system account in a simple and convenient way, including online, while following the applicable Bank of Israel Governor's order.",
-  "limits": "This models only section 5B2(b)(1). The customer must be an individual, and the bank's regulatory category, the account's closed-system status, and the applicable anti-money-laundering order are determined externally. It does not decide eligibility for a particular deposit, any foreign-currency facility under subsection (b)(2), or other exceptions in the section. A false result leaves other rights open.",
+  "effect": "For a covered bank and individual, the tested closed-system shekel deposit service meets the simple, convenient and online access and Governor’s order requirements of §5ב2(b)(1).",
+  "limits": "The caller checks the §5ב2(a) account definition, bank category, elapsed transition under (f), service and applicable anti-money-laundering order. An effective §19ב exemption covering the tested requirements puts the case outside this test. Missing online or convenient service defeats compliance while the duty may still apply. Foreign currency and other exceptions remain open.",
   "facts": {
     "bankOutsideSmallCategories": "Bool",
     "individualCustomer": "Bool",
     "closedSystemShekelDeposit": "Bool",
     "simpleConvenientService": "Bool",
-    "compliesWithApplicableOrder": "Bool"
+    "compliesWithApplicableOrder": "Bool",
+    "onlineAccessAvailable": "Bool",
+    "applicableSection19BetExemption": "Bool"
   },
-  "when": "bankOutsideSmallCategories and individualCustomer and closedSystemShekelDeposit and simpleConvenientService and compliesWithApplicableOrder",
-  "requires": "bankOutsideSmallCategories",
+  "when": "bankOutsideSmallCategories and individualCustomer and closedSystemShekelDeposit and simpleConvenientService and compliesWithApplicableOrder and onlineAccessAvailable and not applicableSection19BetExemption",
+  "requires": "simpleConvenientService and onlineAccessAvailable and compliesWithApplicableOrder",
   "examples": [
     {
       "input": {
@@ -19,7 +21,9 @@
         "individualCustomer": true,
         "closedSystemShekelDeposit": true,
         "simpleConvenientService": true,
-        "compliesWithApplicableOrder": true
+        "compliesWithApplicableOrder": true,
+        "onlineAccessAvailable": true,
+        "applicableSection19BetExemption": false
       },
       "supports": true
     },
@@ -29,7 +33,9 @@
         "individualCustomer": true,
         "closedSystemShekelDeposit": true,
         "simpleConvenientService": true,
-        "compliesWithApplicableOrder": false
+        "compliesWithApplicableOrder": false,
+        "onlineAccessAvailable": true,
+        "applicableSection19BetExemption": false
       },
       "supports": false
     },
@@ -39,7 +45,9 @@
         "individualCustomer": true,
         "closedSystemShekelDeposit": true,
         "simpleConvenientService": true,
-        "compliesWithApplicableOrder": true
+        "compliesWithApplicableOrder": true,
+        "onlineAccessAvailable": true,
+        "applicableSection19BetExemption": false
       },
       "supports": false
     },
@@ -49,7 +57,9 @@
         "individualCustomer": false,
         "closedSystemShekelDeposit": true,
         "simpleConvenientService": true,
-        "compliesWithApplicableOrder": true
+        "compliesWithApplicableOrder": true,
+        "onlineAccessAvailable": true,
+        "applicableSection19BetExemption": false
       },
       "supports": false
     },
@@ -59,7 +69,45 @@
         "individualCustomer": true,
         "closedSystemShekelDeposit": false,
         "simpleConvenientService": true,
-        "compliesWithApplicableOrder": true
+        "compliesWithApplicableOrder": true,
+        "onlineAccessAvailable": true,
+        "applicableSection19BetExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankOutsideSmallCategories": true,
+        "individualCustomer": true,
+        "closedSystemShekelDeposit": true,
+        "simpleConvenientService": false,
+        "compliesWithApplicableOrder": true,
+        "onlineAccessAvailable": true,
+        "applicableSection19BetExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankOutsideSmallCategories": true,
+        "individualCustomer": true,
+        "closedSystemShekelDeposit": true,
+        "simpleConvenientService": true,
+        "compliesWithApplicableOrder": true,
+        "onlineAccessAvailable": false,
+        "applicableSection19BetExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankOutsideSmallCategories": true,
+        "individualCustomer": true,
+        "closedSystemShekelDeposit": true,
+        "simpleConvenientService": true,
+        "compliesWithApplicableOrder": true,
+        "onlineAccessAvailable": true,
+        "applicableSection19BetExemption": true
       },
       "supports": false
     }
