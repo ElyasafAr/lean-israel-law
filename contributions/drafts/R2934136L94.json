@@ -2,15 +2,17 @@
   "source": "R2934136L94:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "חוזה שירותי תשלום שלא התקיימו לגביו התנאים שבסעיף קטן (ג) או (ד) - בטל.",
   "effect": "A payment-services contract missing a condition of §2(ג) or (ד) is void.",
-  "limits": "Application exceptions elsewhere in the Act are not modeled. Whether language is clear and the review opportunity reasonable are external judgments.",
+  "limits": "For an in-scope payment-services contract, test clear writing, express documented consent and reasonable opportunity for review before formation. Only decide the delivery branch once the interval allowed shortly after formation has elapsed. Assess separately whether the concluded contract and the record of consent were provided to the customer within that interval. A late copy fails its on-time test. The caller determines the interval from the circumstances. Missing copies one minute after signing while delivery is still timely leave this branch open.",
   "facts": {
     "paymentContract": "Bool",
     "writtenClear": "Bool",
     "expressDocumentedConsent": "Bool",
     "reviewOpportunity": "Bool",
-    "copiesDelivered": "Bool"
+    "contractCopyOnTime": "Bool",
+    "consentCopyOnTime": "Bool",
+    "deliveryWindowClosed": "Bool"
   },
-  "when": "paymentContract and not (writtenClear and expressDocumentedConsent and reviewOpportunity and copiesDelivered)",
+  "when": "paymentContract and (not (writtenClear and expressDocumentedConsent and reviewOpportunity) or (deliveryWindowClosed and not (contractCopyOnTime and consentCopyOnTime)))",
   "requires": "paymentContract",
   "examples": [
     {
@@ -19,7 +21,9 @@
         "writtenClear": false,
         "expressDocumentedConsent": true,
         "reviewOpportunity": true,
-        "copiesDelivered": true
+        "contractCopyOnTime": true,
+        "consentCopyOnTime": true,
+        "deliveryWindowClosed": true
       },
       "supports": true
     },
@@ -29,7 +33,9 @@
         "writtenClear": true,
         "expressDocumentedConsent": false,
         "reviewOpportunity": true,
-        "copiesDelivered": true
+        "contractCopyOnTime": true,
+        "consentCopyOnTime": true,
+        "deliveryWindowClosed": true
       },
       "supports": true
     },
@@ -39,7 +45,9 @@
         "writtenClear": true,
         "expressDocumentedConsent": true,
         "reviewOpportunity": false,
-        "copiesDelivered": true
+        "contractCopyOnTime": true,
+        "consentCopyOnTime": true,
+        "deliveryWindowClosed": true
       },
       "supports": true
     },
@@ -49,7 +57,9 @@
         "writtenClear": true,
         "expressDocumentedConsent": true,
         "reviewOpportunity": true,
-        "copiesDelivered": false
+        "contractCopyOnTime": false,
+        "consentCopyOnTime": true,
+        "deliveryWindowClosed": true
       },
       "supports": true
     },
@@ -59,7 +69,9 @@
         "writtenClear": true,
         "expressDocumentedConsent": true,
         "reviewOpportunity": true,
-        "copiesDelivered": true
+        "contractCopyOnTime": true,
+        "consentCopyOnTime": true,
+        "deliveryWindowClosed": true
       },
       "supports": false
     },
@@ -69,9 +81,59 @@
         "writtenClear": false,
         "expressDocumentedConsent": false,
         "reviewOpportunity": false,
-        "copiesDelivered": false
+        "contractCopyOnTime": false,
+        "consentCopyOnTime": true,
+        "deliveryWindowClosed": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "paymentContract": true,
+        "writtenClear": true,
+        "expressDocumentedConsent": true,
+        "reviewOpportunity": true,
+        "contractCopyOnTime": false,
+        "consentCopyOnTime": false,
+        "deliveryWindowClosed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentContract": true,
+        "writtenClear": true,
+        "expressDocumentedConsent": true,
+        "reviewOpportunity": true,
+        "contractCopyOnTime": false,
+        "consentCopyOnTime": true,
+        "deliveryWindowClosed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentContract": true,
+        "writtenClear": true,
+        "expressDocumentedConsent": true,
+        "reviewOpportunity": true,
+        "contractCopyOnTime": true,
+        "consentCopyOnTime": false,
+        "deliveryWindowClosed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentContract": true,
+        "writtenClear": true,
+        "expressDocumentedConsent": true,
+        "reviewOpportunity": true,
+        "contractCopyOnTime": false,
+        "consentCopyOnTime": false,
+        "deliveryWindowClosed": true
+      },
+      "supports": true
     }
   ]
 }
