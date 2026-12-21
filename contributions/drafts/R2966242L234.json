@@ -1,18 +1,18 @@
 {
   "source": "R2966242L234:3b39adb6eaa323123cf0146505239356bec48f2d4c4c3a63eccf4900f42b880d",
   "quote": "תהא חובת ההוכחה על המעסיק כי העובד לא עמד לרשות העבודה במשך שעות העבודה השנויות במחלוקת, אם המעסיק לא הציג רישומי נוכחות מתוך פנקס שעות עבודה, ככל שהוא חייב לנהלו",
-  "effect": "The employer bears the burden of proving that the employee was not available for work during the disputed hours.",
-  "limits": "Models §26ב(א)-(ב). The claim must be an employee's claim for wages (including overtime or weekly-rest pay) in which the hours are disputed. 'ככל שהוא חייב לנהלו' is read as limiting the shift to employers obliged to keep a register of hours; whether an employer not so obliged is affected is not modeled. For overtime pay, the shift covers only up to 15 overtime hours a week or 60 a month; the model takes the claimed weekly and monthly counts for the period in question and treats either limit as sufficient, a reading the word 'או' suggests but does not settle. Hours above the cap fall back to the ordinary burden. §26ב(ג) (presumed global wage) is not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "effect": "The employer bears the burden of showing that the employee was unavailable for work for the specified disputed hours in the selected period.",
+  "limits": "Evaluate one whole-hour block in a single selected week or month. For overtime, count all hours for which the shift is sought in that period, without splitting a claim to reuse the cap. Examples 3 and 5 cover a 15-hour week within a 64-hour month and the full monthly claim respectively. A qualifying week says nothing about the entire month. Failure for an oversized block leaves narrower claims open. The caller supplies the applicable period. This checks only the register route in §26ב(a) and (b).",
   "facts": {
     "employeeWageClaim": "Bool",
     "hoursDisputed": "Bool",
     "obligedToKeepRegister": "Bool",
     "presentedRecords": "Bool",
     "isOvertimeClaim": "Bool",
-    "overtimeWeekly": "Nat",
-    "overtimeMonthly": "Nat"
+    "weeklyPeriod": "Bool",
+    "disputedHoursInPeriod": "Nat"
   },
-  "when": "employeeWageClaim and hoursDisputed and obligedToKeepRegister and not presentedRecords and (not isOvertimeClaim or overtimeWeekly <= 15 or overtimeMonthly <= 60)",
+  "when": "employeeWageClaim and hoursDisputed and obligedToKeepRegister and not presentedRecords and disputedHoursInPeriod > 0 and (not isOvertimeClaim or (weeklyPeriod and disputedHoursInPeriod <= 15) or (not weeklyPeriod and disputedHoursInPeriod <= 60))",
   "requires": "not presentedRecords",
   "examples": [
     {
@@ -22,8 +22,8 @@
         "obligedToKeepRegister": true,
         "presentedRecords": false,
         "isOvertimeClaim": false,
-        "overtimeWeekly": 0,
-        "overtimeMonthly": 0
+        "weeklyPeriod": true,
+        "disputedHoursInPeriod": 8
       },
       "supports": true
     },
@@ -34,8 +34,8 @@
         "obligedToKeepRegister": true,
         "presentedRecords": true,
         "isOvertimeClaim": false,
-        "overtimeWeekly": 0,
-        "overtimeMonthly": 0
+        "weeklyPeriod": true,
+        "disputedHoursInPeriod": 8
       },
       "supports": false
     },
@@ -46,8 +46,8 @@
         "obligedToKeepRegister": true,
         "presentedRecords": false,
         "isOvertimeClaim": true,
-        "overtimeWeekly": 15,
-        "overtimeMonthly": 64
+        "weeklyPeriod": true,
+        "disputedHoursInPeriod": 15
       },
       "supports": true
     },
@@ -58,8 +58,8 @@
         "obligedToKeepRegister": true,
         "presentedRecords": false,
         "isOvertimeClaim": true,
-        "overtimeWeekly": 16,
-        "overtimeMonthly": 60
+        "weeklyPeriod": false,
+        "disputedHoursInPeriod": 60
       },
       "supports": true
     },
@@ -70,8 +70,8 @@
         "obligedToKeepRegister": true,
         "presentedRecords": false,
         "isOvertimeClaim": true,
-        "overtimeWeekly": 16,
-        "overtimeMonthly": 64
+        "weeklyPeriod": false,
+        "disputedHoursInPeriod": 64
       },
       "supports": false
     },
@@ -82,8 +82,8 @@
         "obligedToKeepRegister": false,
         "presentedRecords": false,
         "isOvertimeClaim": false,
-        "overtimeWeekly": 0,
-        "overtimeMonthly": 0
+        "weeklyPeriod": true,
+        "disputedHoursInPeriod": 8
       },
       "supports": false
     },
@@ -94,8 +94,44 @@
         "obligedToKeepRegister": true,
         "presentedRecords": false,
         "isOvertimeClaim": false,
-        "overtimeWeekly": 0,
-        "overtimeMonthly": 0
+        "weeklyPeriod": true,
+        "disputedHoursInPeriod": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": true,
+        "obligedToKeepRegister": true,
+        "presentedRecords": false,
+        "isOvertimeClaim": true,
+        "weeklyPeriod": true,
+        "disputedHoursInPeriod": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": true,
+        "obligedToKeepRegister": true,
+        "presentedRecords": false,
+        "isOvertimeClaim": true,
+        "weeklyPeriod": false,
+        "disputedHoursInPeriod": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeWageClaim": true,
+        "hoursDisputed": true,
+        "obligedToKeepRegister": true,
+        "presentedRecords": false,
+        "isOvertimeClaim": false,
+        "weeklyPeriod": true,
+        "disputedHoursInPeriod": 0
       },
       "supports": false
     }
