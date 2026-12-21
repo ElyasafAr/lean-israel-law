@@ -21,8 +21,8 @@ See [credit preferences](CONTRIBUTING.md#homepage-credit) to opt out.
 
 ## Help with one section
 
-[Copy a task for your AI assistant](https://matanpaul.github.io/lean-israel-law/#contribute)
-and paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
+[Choose 1, 5 or 10 sections and copy the prompt](https://matanpaul.github.io/lean-israel-law/#contribute).
+Paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
 You can also copy this message directly.
 
 ```text

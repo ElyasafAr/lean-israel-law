@@ -124,29 +124,57 @@ for (const language of ["he", "en"]) {
   test(language + " copy a volunteer task with a manual clipboard fallback", async t => {
     const page = await open(t, language, "");
     const button = page.locator("[data-copy-task]");
+    const group = page.getByRole("group", { name: language === "he" ? "מספר סעיפים" : "Number of sections" });
+    const option = size => group.getByRole("radio", { name: String(size), exact: true });
+    const feedback = page.locator("#contribute .task-feedback");
+    const field = feedback.locator("textarea");
+    const tasks = new Map();
+    assert.ok(await option(1).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       configurable: true, value: { writeText: async value => { window.copiedTask = value; } }
     }));
-    await button.click();
-    const task = await page.evaluate(() => window.copiedTask);
-    assert.ok(task.includes("https://github.com/matanpaul/lean-israel-law"));
-    assert.ok(task.includes("AGENTS.md"));
-    assert.match(task, language === "he" ? /בקשו אישור/ : /Ask before posting/);
-    await page.locator(".task-feedback").getByText(/Copied|הועתקה/).waitFor();
+    for (const size of [1, 5, 10]) {
+      await option(size).check();
+      assert.equal(await feedback.textContent(), "");
+      await button.click();
+      await feedback.getByText(/Copied|הועתקה/).waitFor();
+      const task = await page.evaluate(() => window.copiedTask);
+      tasks.set(size, task);
+      assert.ok(task.includes("https://github.com/matanpaul/lean-israel-law"));
+      assert.ok(task.includes("AGENTS.md"));
+      assert.match(task, language === "he" ? /בקשו אישור/ : /Ask before posting/);
+      if (size === 1) {
+        assert.match(task, language === "he" ? /סעיף אחד/ : /one section/);
+        assert.doesNotMatch(task, /--size/);
+      } else {
+        assert.ok(task.includes("python3 tools/contribute.py start --size " + size));
+        assert.ok(task.includes(language === "he" ? size + " סעיפים קשורים מאותו חוק"
+          : size + " related sections from the same law"));
+        assert.match(task, language === "he" ? /בקשת משיכה אחת/ : /single pull request/);
+      }
+    }
     await checkLayout(page);
     await page.goto(base+"review.html#contribute");
+    assert.ok(await option(1).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       value: { writeText: async () => { throw Error("denied"); } }
     }));
-    await button.click();
-    const field = page.locator("#contribute textarea");
-    assert.equal(await field.inputValue(), task);
-    assert.equal(await field.evaluate(el => el.selectionEnd - el.selectionStart), task.length);
+    await page.setViewportSize({width:320, height:850});
+    for (const [size, task] of tasks) {
+      await option(size).check();
+      assert.equal(await field.count(), 0);
+      await button.click();
+      assert.equal(await field.inputValue(), task);
+      assert.equal(await field.evaluate(el => el.selectionEnd - el.selectionStart), task.length);
+    }
     await checkLayout(page);
     await page.click("#lang");
     assert.equal(await field.count(), 0);
+    assert.ok(await page.getByRole("radio", { name: "10" }).isChecked());
     await button.click();
-    assert.notEqual(await field.inputValue(), task);
+    const switched = await field.inputValue();
+    assert.match(switched, language === "he" ? /10 related sections/ : /10 סעיפים קשורים/);
+    assert.match(switched, /--size 10/);
   });
 
   test(language + " community review keeps answers separate and asks for credit consent", async t => {

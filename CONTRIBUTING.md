@@ -2,9 +2,9 @@
 
 ## Let a coding assistant do the setup
 
-[Copy a task](https://matanpaul.github.io/lean-israel-law/#contribute) and
-paste it into your assistant. The default is one section. You can ask for
-**5 or 10 related sections in one PR** instead. Your assistant will show you
+[Choose a task size](https://matanpaul.github.io/lean-israel-law/#contribute),
+copy the prompt and paste it into your assistant. The default is one section.
+Choose **5 or 10** to submit related sections in one PR. Your assistant will show you
 each draft and the checks it ran. See the [CLI commands](contributions/README.md#choose-an-assignment).
 GitHub posts are public. Only share a draft you are comfortable publishing.
 Once you approve sharing, your assistant opens completed submissions that pass
