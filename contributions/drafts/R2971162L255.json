@@ -1,14 +1,14 @@
 {
   "source": "R2971162L255:7223fadb89d48f9bcccd8cd05100a07c7900f9e064653aa83bf1ecb44b3ced32",
   "quote": "אין בהגשת ערעור כדי לעכב את ביצוע החלטת ועדת המשמעת שעליה הוגש הערעור, אלא אם כן החליטה ועדת המשמעת אחרת, ואם הוגש ערעור - אם החליט בית המשפט שלערעור אחרת",
-  "effect": "The disciplinary committee's decision remains enforceable despite the appeal.",
-  "limits": "Models §14כד(א). Filing an appeal does not stay execution unless the disciplinary committee decided otherwise or, once an appeal was filed, the appeal court decided otherwise. A stay by either is a given input. Appeals against the stay decision (ב) and their outcome are not modeled. Whether an appeal was filed does not change the default; it is modeled so that the appeal-court stay is only counted after filing. The 2012 (תשע\"ב) amendment that added or changed this section was not checked for transition rules. Fictional inputs only. A failed test leaves other grounds open.",
+  "effect": "The filed appeal leaves execution of the disciplinary decision unstayed under §14כד(a).",
+  "limits": "Check the decision under appeal and the current stay orders of the committee and appellate court. An unfiled appeal is outside this test. The result addresses only the effect of the appeal. Other obstacles to enforcement and appeals under subsection (b) remain separate.",
   "facts": {
     "appealFiled": "Bool",
     "committeeStayed": "Bool",
     "appealCourtStayed": "Bool"
   },
-  "when": "not committeeStayed and not (appealFiled and appealCourtStayed)",
+  "when": "appealFiled and not committeeStayed and not appealCourtStayed",
   "requires": "not committeeStayed",
   "examples": [
     {
@@ -41,7 +41,7 @@
         "committeeStayed": false,
         "appealCourtStayed": false
       },
-      "supports": true
+      "supports": false
     },
     {
       "input": {
@@ -49,7 +49,15 @@
         "committeeStayed": false,
         "appealCourtStayed": true
       },
-      "supports": true
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "committeeStayed": true,
+        "appealCourtStayed": true
+      },
+      "supports": false
     }
   ]
 }
