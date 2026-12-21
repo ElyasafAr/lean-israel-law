@@ -1,15 +1,18 @@
 {
   "source": "R2934136L198:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "ויחזיק בהם בנאמנות לטובת המשלם והמוטב",
-  "effect": "After receiving a copy of the Commissioner's notice of intent, the payee's supervised provider holds the payee's money in trust until a follow-up notice.",
-  "limits": "§18א(ב) only. Court release under (ה) and consequences of a determination under (ג) are not modeled.",
+  "effect": "The supervised provider participating in the payment stops the transfer to the notified payee and holds those payment funds in trust for the payer and payee.",
+  "limits": "A payer instructed this payment for the underlying transaction. The payee’s supervised provider received the Commissioner’s copy of the notice of intent. Test only the amount due to that named payee under this operation. A separate balance with the same provider is outside §18א(b). Follow-up means receipt of an applicable notice under (c) or (d). A court release flag applies to this amount. Outcomes after the stop period are separate.",
   "facts": {
     "supervisedPayeeProvider": "Bool",
     "intentNoticeReceived": "Bool",
     "followUpNoticeReceived": "Bool",
-    "courtRelease": "Bool"
+    "courtRelease": "Bool",
+    "partyToPayment": "Bool",
+    "payeeNamedInNotice": "Bool",
+    "fundsDueUnderThisPayment": "Bool"
   },
-  "when": "supervisedPayeeProvider and intentNoticeReceived and not followUpNoticeReceived and not courtRelease",
+  "when": "supervisedPayeeProvider and intentNoticeReceived and not followUpNoticeReceived and not courtRelease and partyToPayment and payeeNamedInNotice and fundsDueUnderThisPayment",
   "requires": "intentNoticeReceived",
   "examples": [
     {
@@ -17,7 +20,10 @@
         "supervisedPayeeProvider": true,
         "intentNoticeReceived": true,
         "followUpNoticeReceived": false,
-        "courtRelease": false
+        "courtRelease": false,
+        "partyToPayment": true,
+        "payeeNamedInNotice": true,
+        "fundsDueUnderThisPayment": true
       },
       "supports": true
     },
@@ -26,7 +32,10 @@
         "supervisedPayeeProvider": true,
         "intentNoticeReceived": false,
         "followUpNoticeReceived": false,
-        "courtRelease": false
+        "courtRelease": false,
+        "partyToPayment": true,
+        "payeeNamedInNotice": true,
+        "fundsDueUnderThisPayment": true
       },
       "supports": false
     },
@@ -35,7 +44,10 @@
         "supervisedPayeeProvider": true,
         "intentNoticeReceived": true,
         "followUpNoticeReceived": true,
-        "courtRelease": false
+        "courtRelease": false,
+        "partyToPayment": true,
+        "payeeNamedInNotice": true,
+        "fundsDueUnderThisPayment": true
       },
       "supports": false
     },
@@ -44,7 +56,10 @@
         "supervisedPayeeProvider": true,
         "intentNoticeReceived": true,
         "followUpNoticeReceived": false,
-        "courtRelease": true
+        "courtRelease": true,
+        "partyToPayment": true,
+        "payeeNamedInNotice": true,
+        "fundsDueUnderThisPayment": true
       },
       "supports": false
     },
@@ -53,7 +68,46 @@
         "supervisedPayeeProvider": false,
         "intentNoticeReceived": true,
         "followUpNoticeReceived": false,
-        "courtRelease": false
+        "courtRelease": false,
+        "partyToPayment": true,
+        "payeeNamedInNotice": true,
+        "fundsDueUnderThisPayment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisedPayeeProvider": true,
+        "intentNoticeReceived": true,
+        "followUpNoticeReceived": false,
+        "courtRelease": false,
+        "partyToPayment": false,
+        "payeeNamedInNotice": true,
+        "fundsDueUnderThisPayment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisedPayeeProvider": true,
+        "intentNoticeReceived": true,
+        "followUpNoticeReceived": false,
+        "courtRelease": false,
+        "partyToPayment": true,
+        "payeeNamedInNotice": false,
+        "fundsDueUnderThisPayment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisedPayeeProvider": true,
+        "intentNoticeReceived": true,
+        "followUpNoticeReceived": false,
+        "courtRelease": false,
+        "partyToPayment": true,
+        "payeeNamedInNotice": true,
+        "fundsDueUnderThisPayment": false
       },
       "supports": false
     }
