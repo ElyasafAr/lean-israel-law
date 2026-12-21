@@ -1,17 +1,42 @@
 {
   "source": "R3085776L230:b70514e0e532f39b979304dd29bfc2d337e3a78c0026c0873458d766fb9cb6bc",
   "quote": "הוראות חוק זה לא יחולו על דירה שחוזה המכר לגביה נכרת לפני תחילתו של חוק זה.",
-  "effect": "החוק אינו חל על דירה שחוזה המכר שלה נכרת לפני תחילת החוק.",
-  "limits": "זהו רק כלל התחולה הזמני שבסעיף 5, והתאריך/העובדה שחוזה המכר נכרת לפני תחילת החוק מסופקים כנתון חיצוני. המודל אינו קובע את מועד תחילת החוק, את מועד כריתת החוזה או את תחולת תיקונים מאוחרים והוראות מעבר אחרות. חוזה שנכרת ביום התחילה עצמו אינו עומד בתנאי 'לפני'. תוצאה שלילית משמעה רק שסעיף 5 אינו שולל תחולה מטעם זה.",
+  "effect": "סעיף 5 שולל את תחולת החוק על דירה שחוזה המכר לגביה נכרת לפני 2 בפברואר 1975, יום תחילת החוק לפי סעיף 7.",
+  "limits": "הקלט הראשון בוחן את יתר תנאי התחולה בלי להתחשב במועד התחילה. תאריך הכריתה הוא תאריך לועזי תקין שנבדק מראש ונמסר כמספר במבנה YYYYMMDD. 1 בפברואר 1975 קודם לתחילה ואילו 2 בפברואר עצמו אינו קודם לה. תוצאה שלילית משאירה את יתר שאלות התחולה והוראות המעבר פתוחות.",
   "facts": {
-    "apartmentCoveredByAct": "Bool",
-    "saleContractPredatesActStart": "Bool"
+    "otherwiseInScopeApartFromStartDate": "Bool",
+    "validatedSaleDateYYYYMMDD": "Nat"
   },
-  "when": "apartmentCoveredByAct and saleContractPredatesActStart",
-  "requires": "apartmentCoveredByAct",
+  "when": "otherwiseInScopeApartFromStartDate and validatedSaleDateYYYYMMDD >= 10101 and validatedSaleDateYYYYMMDD < 19750202",
+  "requires": "validatedSaleDateYYYYMMDD < 19750202",
   "examples": [
-    {"input": {"apartmentCoveredByAct": true, "saleContractPredatesActStart": true}, "supports": true},
-    {"input": {"apartmentCoveredByAct": true, "saleContractPredatesActStart": false}, "supports": false},
-    {"input": {"apartmentCoveredByAct": false, "saleContractPredatesActStart": true}, "supports": false}
+    {
+      "input": {
+        "otherwiseInScopeApartFromStartDate": true,
+        "validatedSaleDateYYYYMMDD": 19750201
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherwiseInScopeApartFromStartDate": true,
+        "validatedSaleDateYYYYMMDD": 19750202
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherwiseInScopeApartFromStartDate": true,
+        "validatedSaleDateYYYYMMDD": 19750203
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherwiseInScopeApartFromStartDate": false,
+        "validatedSaleDateYYYYMMDD": 19750201
+      },
+      "supports": false
+    }
   ]
 }
