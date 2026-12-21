@@ -2,20 +2,24 @@
   "source": "R2970213L147:21628acf9f7bd8b56678476d319d4c5d19a67cc254d45bf542cadcd246795eb2",
   "quote": "על דירה בבנין שבנייתו נסתיימה לפני תחילתו של חוק זה",
   "effect": "§11(א) does not exclude this apartment from the Sale (Apartments) Law.",
-  "limits": "Models §11(א) with §12. Dates are whole numbers in the form YYYYMMDD. The Law's commencement is 1 January 1975, except §6 which commenced on 1 October 1973. The Law does not apply to an apartment in a building completed before commencement or whose sale contract was made before commencement. For a question under §6, the earlier date is used. The amendment-specific rules in §11(ב)-(ד) (1990, 2011 and 2022 amendments) are not modeled. When construction is 'completed' is a given input. Fictional inputs only. A failed test leaves other grounds open.",
+  "limits": "The caller validates both YYYYMMDD values as Gregorian calendar dates, including month lengths and leap years. Both validation flags must be true. The arithmetic compares building completion and sale contract formation with 1 October 1973 for §6 or 1 January 1975 otherwise. Amendment-specific transitions are separate.",
   "facts": {
     "aboutSection6": "Bool",
     "completionYmd": "Nat",
-    "contractYmd": "Nat"
+    "contractYmd": "Nat",
+    "validCompletionDate": "Bool",
+    "validContractDate": "Bool"
   },
-  "when": "(aboutSection6 and completionYmd >= 19731001 and contractYmd >= 19731001) or (not aboutSection6 and completionYmd >= 19750101 and contractYmd >= 19750101)",
+  "when": "validCompletionDate and validContractDate and ((aboutSection6 and completionYmd >= 19731001 and contractYmd >= 19731001) or (not aboutSection6 and completionYmd >= 19750101 and contractYmd >= 19750101))",
   "requires": "completionYmd >= 19731001 and contractYmd >= 19731001",
   "examples": [
     {
       "input": {
         "aboutSection6": false,
         "completionYmd": 19750101,
-        "contractYmd": 19750101
+        "contractYmd": 19750101,
+        "validCompletionDate": true,
+        "validContractDate": true
       },
       "supports": true
     },
@@ -23,7 +27,9 @@
       "input": {
         "aboutSection6": false,
         "completionYmd": 19741231,
-        "contractYmd": 19760101
+        "contractYmd": 19760101,
+        "validCompletionDate": true,
+        "validContractDate": true
       },
       "supports": false
     },
@@ -31,7 +37,9 @@
       "input": {
         "aboutSection6": false,
         "completionYmd": 19760101,
-        "contractYmd": 19741231
+        "contractYmd": 19741231,
+        "validCompletionDate": true,
+        "validContractDate": true
       },
       "supports": false
     },
@@ -39,7 +47,9 @@
       "input": {
         "aboutSection6": true,
         "completionYmd": 19731001,
-        "contractYmd": 19740101
+        "contractYmd": 19740101,
+        "validCompletionDate": true,
+        "validContractDate": true
       },
       "supports": true
     },
@@ -47,7 +57,9 @@
       "input": {
         "aboutSection6": true,
         "completionYmd": 19730930,
-        "contractYmd": 19740101
+        "contractYmd": 19740101,
+        "validCompletionDate": true,
+        "validContractDate": true
       },
       "supports": false
     },
@@ -55,9 +67,51 @@
       "input": {
         "aboutSection6": false,
         "completionYmd": 19740101,
-        "contractYmd": 19740601
+        "contractYmd": 19740601,
+        "validCompletionDate": true,
+        "validContractDate": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "aboutSection6": false,
+        "completionYmd": 19750231,
+        "contractYmd": 19750301,
+        "validCompletionDate": false,
+        "validContractDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aboutSection6": false,
+        "completionYmd": 19750101,
+        "contractYmd": 19750229,
+        "validCompletionDate": true,
+        "validContractDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aboutSection6": true,
+        "completionYmd": 19731131,
+        "contractYmd": 19740101,
+        "validCompletionDate": false,
+        "validContractDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aboutSection6": true,
+        "completionYmd": 19731001,
+        "contractYmd": 19731001,
+        "validCompletionDate": true,
+        "validContractDate": true
+      },
+      "supports": true
     }
   ]
 }
