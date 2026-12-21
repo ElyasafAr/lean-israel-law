@@ -1,21 +1,25 @@
 {
   "source": "R2935355L104:e145fe8bc8178851e6718f598badfea19dbb3ff6a52a2297fab681db05068ca7",
   "quote": "חובת המוכר למסור את הממכר וחובת הקונה לשלם את מחירו הם חיובים מקבילים שיש לקיימם בד בבד.",
-  "effect": "The obligation of the seller to deliver the sold item and the obligation of the buyer to pay its price are parallel obligations that must be performed simultaneously.",
-  "limits": "Covers §23. Assumes there is no contract provision that alters the parallel nature of the obligations.",
+  "effect": "Under the §23 default, the seller must deliver and the buyer must pay the price simultaneously.",
+  "limits": "For a sale within the scope of the pinned law, §4(b) requires that no other law makes special provision on this point and no contrary intention follows from the agreement. A special payment date or an agreement to pay later leaves the §23 result open. Applicability and contractual intention are external inputs.",
   "facts": {
     "saleContract": "Bool",
     "isSellerObligationToDeliver": "Bool",
-    "isBuyerObligationToPay": "Bool"
+    "isBuyerObligationToPay": "Bool",
+    "specialLawGoverns": "Bool",
+    "contraryAgreement": "Bool"
   },
-  "when": "saleContract and isSellerObligationToDeliver and isBuyerObligationToPay",
-  "requires": "isSellerObligationToDeliver",
+  "when": "saleContract and isSellerObligationToDeliver and isBuyerObligationToPay and not specialLawGoverns and not contraryAgreement",
+  "requires": "isSellerObligationToDeliver and isBuyerObligationToPay",
   "examples": [
     {
       "input": {
         "saleContract": true,
         "isSellerObligationToDeliver": true,
-        "isBuyerObligationToPay": true
+        "isBuyerObligationToPay": true,
+        "specialLawGoverns": false,
+        "contraryAgreement": false
       },
       "supports": true
     },
@@ -23,7 +27,9 @@
       "input": {
         "saleContract": true,
         "isSellerObligationToDeliver": false,
-        "isBuyerObligationToPay": true
+        "isBuyerObligationToPay": true,
+        "specialLawGoverns": false,
+        "contraryAgreement": false
       },
       "supports": false
     },
@@ -31,7 +37,9 @@
       "input": {
         "saleContract": true,
         "isSellerObligationToDeliver": true,
-        "isBuyerObligationToPay": false
+        "isBuyerObligationToPay": false,
+        "specialLawGoverns": false,
+        "contraryAgreement": false
       },
       "supports": false
     },
@@ -39,7 +47,29 @@
       "input": {
         "saleContract": false,
         "isSellerObligationToDeliver": true,
-        "isBuyerObligationToPay": true
+        "isBuyerObligationToPay": true,
+        "specialLawGoverns": false,
+        "contraryAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "saleContract": true,
+        "isSellerObligationToDeliver": true,
+        "isBuyerObligationToPay": true,
+        "specialLawGoverns": true,
+        "contraryAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "saleContract": true,
+        "isSellerObligationToDeliver": true,
+        "isBuyerObligationToPay": true,
+        "specialLawGoverns": false,
+        "contraryAgreement": true
       },
       "supports": false
     }
