@@ -1,40 +1,105 @@
 {
   "source": "R3099043L1084:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "(א) הוטל עיצום כספי לפי [[פרק זה]], יפרסם הממונה באתר האינטרנט של הרשות וכן בדרך נוספת אם החליט כך, את הפרטים שלהלן, באופן שיבטיח שקיפות של הפעלת שיקול הדעת בקבלת ההחלטה להטיל עיצום כספי:",
-  "effect": "When a monetary sanction is imposed under Chapter E, the Commissioner must publish the listed sanction information on the Authority website.",
-  "limits": "Models only the baseline publication duty in section 22, subsection (a). The source also allows an additional publication method if the Commissioner decides, restricts publication of information barred by section 9(a) of the Freedom of Information Law, permits withholding certain information under section 9(b), and limits publication periods under subsection (e). Naming an individual offender is governed separately by subsection (c). This rule does not decide what information may lawfully be published or whether publication occurred. A false result leaves other legal grounds open.",
+  "effect": "The proposed item falls within the Commissioner’s baseline website publication list for a Chapter ה׳1 sanction under §22כא(a), subject to the restrictions in §22כא(c)–(d).",
+  "limits": "chapterApplies identifies Chapter ה׳1. Item 4 concerns a reduction and item 6 names a corporation. The last example concerns an individual’s name without a separate basis. Under (c) naming an individual is discretionary after an opportunity to be heard and a public-warning necessity finding. Under (d) prohibited information must be withheld and other exempt material may be withheld. Disclosure screening, duration and identification safeguards remain open.",
   "facts": {
     "chapterApplies": "Bool",
-    "monetarySanctionImposed": "Bool"
+    "monetarySanctionImposed": "Bool",
+    "itemNumber": "Nat",
+    "sanctionReduced": "Bool",
+    "offenderIsCorporation": "Bool"
   },
-  "when": "chapterApplies and monetarySanctionImposed",
-  "requires": "monetarySanctionImposed",
+  "when": "chapterApplies and monetarySanctionImposed and itemNumber >= 1 and itemNumber <= 6 and (itemNumber != 4 or sanctionReduced) and (itemNumber != 6 or offenderIsCorporation)",
+  "requires": "chapterApplies and monetarySanctionImposed",
   "examples": [
     {
       "input": {
         "chapterApplies": true,
-        "monetarySanctionImposed": true
+        "monetarySanctionImposed": true,
+        "itemNumber": 1,
+        "sanctionReduced": false,
+        "offenderIsCorporation": false
       },
       "supports": true
     },
     {
       "input": {
         "chapterApplies": true,
-        "monetarySanctionImposed": false
+        "monetarySanctionImposed": false,
+        "itemNumber": 1,
+        "sanctionReduced": false,
+        "offenderIsCorporation": false
       },
       "supports": false
     },
     {
       "input": {
         "chapterApplies": false,
-        "monetarySanctionImposed": true
+        "monetarySanctionImposed": true,
+        "itemNumber": 1,
+        "sanctionReduced": false,
+        "offenderIsCorporation": false
       },
       "supports": false
     },
     {
       "input": {
         "chapterApplies": false,
-        "monetarySanctionImposed": false
+        "monetarySanctionImposed": false,
+        "itemNumber": 1,
+        "sanctionReduced": false,
+        "offenderIsCorporation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterApplies": true,
+        "monetarySanctionImposed": true,
+        "itemNumber": 4,
+        "sanctionReduced": true,
+        "offenderIsCorporation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterApplies": true,
+        "monetarySanctionImposed": true,
+        "itemNumber": 4,
+        "sanctionReduced": false,
+        "offenderIsCorporation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterApplies": true,
+        "monetarySanctionImposed": true,
+        "itemNumber": 7,
+        "sanctionReduced": false,
+        "offenderIsCorporation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterApplies": true,
+        "monetarySanctionImposed": true,
+        "itemNumber": 6,
+        "sanctionReduced": false,
+        "offenderIsCorporation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterApplies": true,
+        "monetarySanctionImposed": true,
+        "itemNumber": 6,
+        "sanctionReduced": false,
+        "offenderIsCorporation": false
       },
       "supports": false
     }
