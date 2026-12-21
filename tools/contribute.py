@@ -22,6 +22,9 @@ DRAFTS = ROOT / "contributions/drafts"
 REPO = "matanpaul/lean-israel-law"
 SIZES = (1, 5, 10)
 KEY = r"R[1-9][0-9]*L[1-9][0-9]*"
+# The corpus parser stops at the first period. Keep the full schedule number
+# for volunteer packets without changing corpus references or line-based keys.
+DOTTED_HEAD = re.compile(r"^@\s*(\d+(?:\.\d+)+[א-ת]*)\.?(?=\s|$)")
 
 
 def catalog():
@@ -44,16 +47,33 @@ def packets(rev, text, row):
     lines = text.split("\n")
     boundaries = sorted(item["line"] for item in inst["sections"] + inst["headings"]) + [len(lines)+1]
     digest = hashlib.sha256(text.encode()).hexdigest()
+    # The permit regulations put the parts of schedule 2 at the same heading
+    # level as the schedule itself. Restore their parent in the task packet.
+    headings = iter(inst["headings"])
+    heading = next(headings, None)
+    schedule = None
     result = {}
     for section in inst["sections"]:
         if not section["label"]:
             continue
         start = section["line"]
+        while heading and heading["line"] < start:
+            if "schedule_ctx" in heading:
+                schedule = heading
+            elif schedule and heading["level"] <= schedule["level"] and not (
+                    heading["level"] == schedule["level"] and heading["text"].startswith("חלק ")):
+                schedule = None
+            heading = next(headings, None)
+        context, path = section["ctx"], section["path"]
+        if context == "body" and schedule:
+            context, path = schedule["schedule_ctx"], [schedule["text"], *path]
         end = boundaries[bisect_right(boundaries, start)]
         key = f"R{rev}L{start}"
+        dotted = DOTTED_HEAD.match(lines[start-1])
         result[key] = dict(
-            source=f"{key}:{digest}", title=inst["title"], label=section["label"],
-            context=section["ctx"], path=section["path"], line=start,
+            source=f"{key}:{digest}", title=inst["title"],
+            label=dotted.group(1) if dotted else section["label"],
+            context=context, path=path, line=start,
             url=f"https://he.wikisource.org/w/index.php?oldid={rev}",
             text="\n".join(lines[start-1:end-1]).rstrip())
     require(len(result) == row[3], f"Section count mismatch for {rev}")
@@ -147,11 +167,17 @@ def reserve(keys, queue, who):
 
 
 def candidates(queue, existing, taken):
-    # Only the first period ends the label. A later sentence can precede an editorial note.
-    # Ignore amendment comments for selection only. Keep the original packet for quotes.
-    notice = re.compile(r"^@[^.\n]*\.\s*(?:\(תיקון[^)]*\)\s*)?:?\s*\(\(")
+    # Strip only the leading label and metadata. A later sentence may end in a note.
+    label = re.compile(r"^@[^.\n]*\.")
+    notice = re.compile(r"\s*(?:<עוגן [^>\n]+>\s*)?(?:\(תיקון[^)]*\)\s*)?:?\s*\(\(")
+
+    def is_notice(text):
+        text = COMMENT.sub("", text)
+        head = DOTTED_HEAD.match(text) or label.match(text)
+        return head and notice.match(text, head.end())
+
     return [key for key, item in queue.items() if key not in existing and key not in taken
-            and not notice.search(COMMENT.sub("", item["text"]))]
+            and not is_notice(item["text"])]
 
 
 def batches(queue, available, size):

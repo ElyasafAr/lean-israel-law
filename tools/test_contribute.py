@@ -146,6 +146,23 @@ class DraftTests(unittest.TestCase):
         actual = "@ 1. <!-- amendment --> : הוראה תקפה. ((הערה))"
         self.assertEqual(queue.candidates({self.key: dict(text=actual)}, set(), {}), [self.key])
 
+    def test_permit_schedule_numbers_and_notices(self):
+        packets = {k: v for k, v in self.sources.items() if k.startswith("R3098661L")}
+        available = set(queue.candidates(packets, set(), {}))
+        self.assertEqual(len(available), 936)
+        for line, label, selectable in [(193, "1.01", False), (6896, "10.10א", False),
+                                        (7382, "19.05", False), (1058, "3.2.1.17", True),
+                                        (4689, "4.01", True)]:
+            with self.subTest(line=line):
+                key = f"R3098661L{line}"
+                self.assertEqual(packets[key]["label"], label)
+                self.assertEqual(key in available, selectable)
+        # The second and fifth schedules both have an item 2.01.
+        first, other = "R3098661L376", "R3098661L8065"
+        self.assertTrue({first, other} <= available)
+        self.assertEqual([packets[k]["label"] for k in (first, other)], ["2.01", "2.01"])
+        self.assertEqual([packets[k]["context"] for k in (first, other)], ["sch2", "sch5"])
+        self.assertEqual(packets[first]["path"][0], "תוספת שניה")
 
 
 class BatchTests(unittest.TestCase):
