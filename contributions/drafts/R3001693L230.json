@@ -1,0 +1,151 @@
+{
+  "source": "R3001693L230:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "לא ייזקק בית דין אזורי לעבודה לתביעה אזרחית בשל הפרת הוראות [[סעיפים 33ט]] [[ו־33י]] לאחר שחלפו שלוש שנים מיום שנוצרה העילה.",
+  "effect": "For a covered civil claim under §33ט or §33י filed in a regional labour court, §33יג bars consideration where the filing falls beyond the effective three-year period. This test covers only filings with a calendar-month gap of at least 37.",
+  "limits": "Time is modeled as calendar-month counters (year*12+month) for the month the cause arose and the month the claim was filed. effectivePeriodExpired requires independent confirmation that the last timely day had passed before filing, including any tolling or adjustment under Interpretation Law §10. The month gap is an additional screen. A gap of 36 months remains open. If the cause arose at month end, the first day of month 37 can still be timely after a final-day adjustment. The text bars the court from entertaining the claim once three years have passed and does not say whether the end point is filing or the hearing. Only claims already filed after the period are modeled, which holds under either reading; a claim filed in time but heard later is left open. It is also not decided whether the bar operates of the court's own motion or is a defence the employer must raise. When the cause arose (including continuing or repeated breaches), tolling or extension grounds, and whether the claim really rests on section 33ט or 33י are external judgments. claimUnderSec33tOr33y means any section 33ט claim or any ground in section 33י(א)(1)-(5), including refusal to hire, non-membership, leaving a union and works-committee grounds. Section 33יא(א) gives the regional labor court exclusive jurisdiction over these civil claims, so the court fact mostly restates the addressee, and a claim in another court is a separate jurisdiction issue that section 33יג does not decide. Section 33יא(ב)(2) preserves the worker's right to damages or any other remedy under any law for the same breach; whether section 33יג bars those parallel claims is not modeled. Section 33טז removes sections 33ח-33טו for \"מי שחל עליו איסור להתארגן על פי חוק\"; lawBarsOrganizing is an external judgment about the person whose organizing is at stake. It is read as the worker or job seeker for section 33י; for a section 33ט entry claim it is unclear whether the text means the affected workers, the representative or the union. Any claimant under section 33יב (worker, job seeker or union) is treated alike, and the State as employer is not exempt (section 33טו). The criminal offence in section 33יד, other claims and amendment or transition dates are not modeled. The proof checks the month gap and the supplied expiry fact. It does not compute the adjusted date. A failed test leaves other grounds open.",
+  "facts": {
+    "civilClaim": "Bool",
+    "inRegionalLaborCourt": "Bool",
+    "claimUnderSec33tOr33y": "Bool",
+    "lawBarsOrganizing": "Bool",
+    "causeMonth": "Nat",
+    "filedMonth": "Nat",
+    "effectivePeriodExpired": "Bool"
+  },
+  "when": "civilClaim and inRegionalLaborCourt and claimUnderSec33tOr33y and not lawBarsOrganizing and filedMonth > causeMonth + 36 and effectivePeriodExpired",
+  "requires": "effectivePeriodExpired and filedMonth > causeMonth + 36",
+  "examples": [
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": false,
+        "causeMonth": 10,
+        "filedMonth": 47,
+        "effectivePeriodExpired": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": false,
+        "causeMonth": 10,
+        "filedMonth": 46,
+        "effectivePeriodExpired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": false,
+        "causeMonth": 10,
+        "filedMonth": 45,
+        "effectivePeriodExpired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": false,
+        "causeMonth": 10,
+        "filedMonth": 70,
+        "effectivePeriodExpired": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": false,
+        "causeMonth": 10,
+        "filedMonth": 12,
+        "effectivePeriodExpired": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": false,
+        "causeMonth": 0,
+        "filedMonth": 37,
+        "effectivePeriodExpired": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "civilClaim": false,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": false,
+        "causeMonth": 10,
+        "filedMonth": 70,
+        "effectivePeriodExpired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": false,
+        "lawBarsOrganizing": false,
+        "causeMonth": 10,
+        "filedMonth": 70,
+        "effectivePeriodExpired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": false,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": false,
+        "causeMonth": 10,
+        "filedMonth": 70,
+        "effectivePeriodExpired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": true,
+        "causeMonth": 10,
+        "filedMonth": 70,
+        "effectivePeriodExpired": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "civilClaim": true,
+        "inRegionalLaborCourt": true,
+        "claimUnderSec33tOr33y": true,
+        "lawBarsOrganizing": false,
+        "causeMonth": 10,
+        "filedMonth": 47,
+        "effectivePeriodExpired": false
+      },
+      "supports": false
+    }
+  ]
+}
