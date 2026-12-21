@@ -1,17 +1,17 @@
 {
   "source": "R2963236L199:c10f1b4f6933662dbe4c0336b3010991c66cbb1b2a7ac4dd5c8a498fd8336159",
   "quote": "סבור שר העבודה שרצוי לעשות כן למען האמנות, רשאי הוא להתיר, התרת שעה, העסקתו של נער שמלאו לו 10 שנים עד שעה 24.00, אם לדעתו הובטחו התנאים לשמירת בריאותו, חינוכו והתפתחותו המוסרית של הנער",
-  "effect": "The Minister of Labour may grant a temporary permit to employ this minor until the given end hour for the sake of art.",
-  "limits": "Models only §25(ד). 'נער' is under 18 (§1); the permit requires that the minor is at least 10. endHour counts hours from the start of the working day, so 24 is midnight and 25 is 01:00; minutes are not modeled. The Minister's view that the permit is desirable for art and that health, education and moral development are secured are taken as given inputs. The permit must be temporary (התרת שעה). Other permits in §25 (shift work until 23:00, emergencies, training, agriculture and industry) and the general night-work ban in §24 are not modeled. Amendments listed in the heading, and the Ministry's current name, were not checked. Fictional inputs only. A failed test leaves other grounds open.",
+  "effect": "The Minister of Labour may grant the temporary arts permit under §25(d) for employment of this minor up to the specified endpoint.",
+  "limits": "Use completed years and an exact whole-minute endpoint measured from 00:00 at the start of the calendar date for which work is proposed. Carry the date offset across midnight. A shift from 18:00 to 01:00 ends at minute 1500. Midnight is 1440 and 00:01 the following day is 1441. The minister considers the permit desirable for art and health, education and moral development protected. Other permits are separate.",
   "facts": {
     "forArt": "Bool",
     "conditionsSecured": "Bool",
     "temporaryPermit": "Bool",
     "ageYears": "Nat",
-    "endHour": "Nat"
+    "endMinuteFromMidnight": "Nat"
   },
-  "when": "forArt and conditionsSecured and temporaryPermit and ageYears >= 10 and ageYears < 18 and endHour <= 24",
-  "requires": "ageYears >= 10 and endHour <= 24",
+  "when": "forArt and conditionsSecured and temporaryPermit and ageYears >= 10 and ageYears < 18 and endMinuteFromMidnight <= 1440",
+  "requires": "ageYears >= 10 and endMinuteFromMidnight <= 1440",
   "examples": [
     {
       "input": {
@@ -19,7 +19,7 @@
         "conditionsSecured": true,
         "temporaryPermit": true,
         "ageYears": 10,
-        "endHour": 24
+        "endMinuteFromMidnight": 1440
       },
       "supports": true
     },
@@ -29,7 +29,7 @@
         "conditionsSecured": true,
         "temporaryPermit": true,
         "ageYears": 9,
-        "endHour": 22
+        "endMinuteFromMidnight": 1320
       },
       "supports": false
     },
@@ -39,7 +39,7 @@
         "conditionsSecured": true,
         "temporaryPermit": true,
         "ageYears": 14,
-        "endHour": 25
+        "endMinuteFromMidnight": 1500
       },
       "supports": false
     },
@@ -49,7 +49,7 @@
         "conditionsSecured": false,
         "temporaryPermit": true,
         "ageYears": 14,
-        "endHour": 23
+        "endMinuteFromMidnight": 1380
       },
       "supports": false
     },
@@ -59,7 +59,7 @@
         "conditionsSecured": true,
         "temporaryPermit": true,
         "ageYears": 14,
-        "endHour": 23
+        "endMinuteFromMidnight": 1380
       },
       "supports": false
     },
@@ -69,7 +69,7 @@
         "conditionsSecured": true,
         "temporaryPermit": false,
         "ageYears": 14,
-        "endHour": 23
+        "endMinuteFromMidnight": 1380
       },
       "supports": false
     },
@@ -79,9 +79,29 @@
         "conditionsSecured": true,
         "temporaryPermit": true,
         "ageYears": 18,
-        "endHour": 23
+        "endMinuteFromMidnight": 1380
       },
       "supports": false
+    },
+    {
+      "input": {
+        "forArt": true,
+        "conditionsSecured": true,
+        "temporaryPermit": true,
+        "ageYears": 10,
+        "endMinuteFromMidnight": 1441
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forArt": true,
+        "conditionsSecured": true,
+        "temporaryPermit": true,
+        "ageYears": 10,
+        "endMinuteFromMidnight": 1439
+      },
+      "supports": true
     }
   ]
 }
