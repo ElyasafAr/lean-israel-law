@@ -273,10 +273,14 @@ class BatchTests(unittest.TestCase):
             queue.check_upstream(self.keys)
 
     def test_upstream_check_uses_exact_draft_paths(self):
-        tree = dict(truncated=False, tree=[dict(path=f"examples/{self.keys[0]}.json"),
-                                           dict(path=f"contributions/drafts/{self.keys[0]}0.json")])
+        # A real ten-section batch can contain both L8 and L80.
+        short, longer = "R2933984L8", "R2933984L80"
+        tree = dict(truncated=False, tree=[dict(path=f"examples/{short}.json"),
+                                           dict(path=f"contributions/drafts/{longer}.json")])
         with patch.object(queue, "gh", return_value=json.dumps(tree)):
-            queue.check_upstream(self.keys)
+            queue.check_upstream([short])
+            with self.assertRaisesRegex(ValueError, rf"Already on main: {longer}\."):
+                queue.check_upstream([short, longer])
 
     def test_status_includes_inline_reviews_and_resolution(self):
         url = "https://github.com/test/pull/1"
