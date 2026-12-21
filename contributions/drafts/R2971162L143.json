@@ -1,23 +1,25 @@
 {
   "source": "R2971162L143:7223fadb89d48f9bcccd8cd05100a07c7900f9e064653aa83bf1ecb44b3ced32",
   "quote": "ורשאי השר לשוב ולמנותו לתקופת כהונה אחת נוספת",
-  "effect": "The Minister may re-appoint a disciplinary committee member for one additional term, straight after a first full four-year term.",
-  "limits": "Covers only the first limb of §14ה(א): one additional term after one full four-year term with no gap. Does not model the second limb (re-appointment after a break of at least four consecutive years, for up to two additional consecutive terms). The text does not settle whether those two terms are counted per return or over a lifetime. The text is silent on gaps of 1 to 47 months. A competing reading treats such a gap as no break, so this rule stays narrower. The length of the additional term is not stated in the passage and is not tested. A first term that ended early (§14ו) or a substitute member (§14ב(ה)) is left open. The word \"ורשאי\" gives discretion, not an entitlement. The Hebrew 'השר' is defined elsewhere in the law and is not checked here. Publication of the appointment notice in Reshumot (§14ה(ב)) is not modelled. No transitional rule for this section was found in §20.",
+  "effect": "The proposed immediate reappointment by the Minister after one full four-year term meets the first §14ה(א) term-count condition for a member who remains eligible under §14ג.",
+  "limits": "gapDays counts calendar days between the last day of the first term and the first day of the proposed term that belong to neither term. Zero means consecutive terms without a break. Even a one-day gap falls outside this test. remainsEligibleUnder14g requires a separate check at reappointment that no §14ג disqualification applies. Covers only the first limb of §14ה(א): one additional term after one full four-year term with no gap. Does not model the second limb (re-appointment after a break of at least four consecutive years, for up to two additional consecutive terms). The text does not settle whether those two terms are counted per return or over a lifetime. The text is silent on gaps of 1 to 47 months. A competing reading treats such a gap as no break, so this rule stays narrower. The length of the additional term is not stated in the passage and is not tested. A first term that ended early (§14ו) or a substitute member (§14ב(ה)) is left open. The word \"ורשאי\" gives discretion, not an entitlement. The Hebrew 'השר' is defined elsewhere in the law and is not checked here. Publication of the appointment notice in Reshumot (§14ה(ב)) is not modelled. No transitional rule for this section was found in §20.",
   "facts": {
     "appointedByMinister": "Bool",
     "termsServedInTotal": "Nat",
     "priorTermYears": "Nat",
-    "monthsSincePriorTermEnded": "Nat"
+    "gapDays": "Nat",
+    "remainsEligibleUnder14g": "Bool"
   },
-  "when": "appointedByMinister and termsServedInTotal == 1 and priorTermYears == 4 and monthsSincePriorTermEnded == 0",
-  "requires": "appointedByMinister",
+  "when": "appointedByMinister and termsServedInTotal == 1 and priorTermYears == 4 and gapDays == 0 and remainsEligibleUnder14g",
+  "requires": "appointedByMinister and remainsEligibleUnder14g",
   "examples": [
     {
       "input": {
         "appointedByMinister": true,
         "termsServedInTotal": 1,
         "priorTermYears": 4,
-        "monthsSincePriorTermEnded": 0
+        "gapDays": 0,
+        "remainsEligibleUnder14g": true
       },
       "supports": true
     },
@@ -26,7 +28,8 @@
         "appointedByMinister": true,
         "termsServedInTotal": 2,
         "priorTermYears": 4,
-        "monthsSincePriorTermEnded": 0
+        "gapDays": 0,
+        "remainsEligibleUnder14g": true
       },
       "supports": false
     },
@@ -35,7 +38,8 @@
         "appointedByMinister": true,
         "termsServedInTotal": 0,
         "priorTermYears": 0,
-        "monthsSincePriorTermEnded": 0
+        "gapDays": 0,
+        "remainsEligibleUnder14g": true
       },
       "supports": false
     },
@@ -44,7 +48,8 @@
         "appointedByMinister": true,
         "termsServedInTotal": 1,
         "priorTermYears": 3,
-        "monthsSincePriorTermEnded": 0
+        "gapDays": 0,
+        "remainsEligibleUnder14g": true
       },
       "supports": false
     },
@@ -53,7 +58,8 @@
         "appointedByMinister": true,
         "termsServedInTotal": 1,
         "priorTermYears": 5,
-        "monthsSincePriorTermEnded": 0
+        "gapDays": 0,
+        "remainsEligibleUnder14g": true
       },
       "supports": false
     },
@@ -62,7 +68,8 @@
         "appointedByMinister": true,
         "termsServedInTotal": 1,
         "priorTermYears": 4,
-        "monthsSincePriorTermEnded": 1
+        "gapDays": 30,
+        "remainsEligibleUnder14g": true
       },
       "supports": false
     },
@@ -71,7 +78,8 @@
         "appointedByMinister": true,
         "termsServedInTotal": 1,
         "priorTermYears": 4,
-        "monthsSincePriorTermEnded": 48
+        "gapDays": 1461,
+        "remainsEligibleUnder14g": true
       },
       "supports": false
     },
@@ -80,7 +88,28 @@
         "appointedByMinister": false,
         "termsServedInTotal": 1,
         "priorTermYears": 4,
-        "monthsSincePriorTermEnded": 0
+        "gapDays": 0,
+        "remainsEligibleUnder14g": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByMinister": true,
+        "termsServedInTotal": 1,
+        "priorTermYears": 4,
+        "gapDays": 1,
+        "remainsEligibleUnder14g": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByMinister": true,
+        "termsServedInTotal": 1,
+        "priorTermYears": 4,
+        "gapDays": 0,
+        "remainsEligibleUnder14g": false
       },
       "supports": false
     }
