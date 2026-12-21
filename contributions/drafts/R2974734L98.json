@@ -1,17 +1,20 @@
 {
   "source": "R2974734L98:ec7a2997f0fa50b36eadfb99ce23b8f7afbe94938aeb94641abe28d9a192998b",
   "quote": "חוזה עסקי שלא נקבעו בו הוראות לעניין אופן הפרשנות יפורש בהתאם ללשונו בלבד, אלא אם כן מתקיים אחד מאלה",
-  "effect": "The contract is interpreted according to its language alone.",
-  "limits": "Models §25(א)(1)-(3) and (5)(א) in the version for contracts made or renewed from 7 January 2026 (YYYYMMDD 20260107). A business contract without terms on interpretation is read by its language alone, unless reading by language alone gives an unreasonable result or a contradiction between provisions. Parties not represented by a lawyer in drafting are deemed not to have agreed on interpretation, so the default applies to them; that is not separately modeled. Agreed interpretation rules under (1) are modeled only as an exclusion. Non-business contracts, standard-form contracts, employment contracts and collective agreements (4) follow the parties' intent and are excluded. Whether a contract is 'business' is not defined here and is a given input. The pre-2026 version is not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "effect": "The §25(a)(2) default for interpretation of the business contract by its language alone applies.",
+  "limits": "Supply the formation or renewal date as YYYYMMDD and validate it as a calendar date before setting the date flag. Assess the absence of drafting counsel under §25(a)(5)(a) separately. If that provision applies, stated terms do not displace the default. Otherwise the caller checks whether any effective agreement remains, including §25(a)(5)(b) and (b1). Standard forms, employment and collective agreements are excluded. Other routes to interpretation and classification questions are outside this test.",
   "facts": {
     "madeOrRenewedYmd": "Nat",
     "businessContract": "Bool",
     "standardFormOrEmployment": "Bool",
-    "agreedInterpretationTerms": "Bool",
+    "interpretationTermsStated": "Bool",
     "unreasonableResult": "Bool",
-    "internalContradiction": "Bool"
+    "internalContradiction": "Bool",
+    "validFormationOrRenewalDate": "Bool",
+    "unrepresentedUnder25a5": "Bool",
+    "termsOtherwiseEffective": "Bool"
   },
-  "when": "madeOrRenewedYmd >= 20260107 and businessContract and not standardFormOrEmployment and not agreedInterpretationTerms and not unreasonableResult and not internalContradiction",
+  "when": "validFormationOrRenewalDate and madeOrRenewedYmd >= 20260107 and businessContract and not standardFormOrEmployment and not (interpretationTermsStated and not unrepresentedUnder25a5 and termsOtherwiseEffective) and not unreasonableResult and not internalContradiction",
   "requires": "madeOrRenewedYmd >= 20260107 and businessContract",
   "examples": [
     {
@@ -19,9 +22,12 @@
         "madeOrRenewedYmd": 20260107,
         "businessContract": true,
         "standardFormOrEmployment": false,
-        "agreedInterpretationTerms": false,
+        "interpretationTermsStated": false,
         "unreasonableResult": false,
-        "internalContradiction": false
+        "internalContradiction": false,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": false,
+        "termsOtherwiseEffective": true
       },
       "supports": true
     },
@@ -30,9 +36,12 @@
         "madeOrRenewedYmd": 20260106,
         "businessContract": true,
         "standardFormOrEmployment": false,
-        "agreedInterpretationTerms": false,
+        "interpretationTermsStated": false,
         "unreasonableResult": false,
-        "internalContradiction": false
+        "internalContradiction": false,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": false,
+        "termsOtherwiseEffective": true
       },
       "supports": false
     },
@@ -41,9 +50,12 @@
         "madeOrRenewedYmd": 20260301,
         "businessContract": false,
         "standardFormOrEmployment": false,
-        "agreedInterpretationTerms": false,
+        "interpretationTermsStated": false,
         "unreasonableResult": false,
-        "internalContradiction": false
+        "internalContradiction": false,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": false,
+        "termsOtherwiseEffective": true
       },
       "supports": false
     },
@@ -52,9 +64,12 @@
         "madeOrRenewedYmd": 20260301,
         "businessContract": true,
         "standardFormOrEmployment": true,
-        "agreedInterpretationTerms": false,
+        "interpretationTermsStated": false,
         "unreasonableResult": false,
-        "internalContradiction": false
+        "internalContradiction": false,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": false,
+        "termsOtherwiseEffective": true
       },
       "supports": false
     },
@@ -63,9 +78,12 @@
         "madeOrRenewedYmd": 20260301,
         "businessContract": true,
         "standardFormOrEmployment": false,
-        "agreedInterpretationTerms": true,
+        "interpretationTermsStated": true,
         "unreasonableResult": false,
-        "internalContradiction": false
+        "internalContradiction": false,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": false,
+        "termsOtherwiseEffective": true
       },
       "supports": false
     },
@@ -74,9 +92,12 @@
         "madeOrRenewedYmd": 20260301,
         "businessContract": true,
         "standardFormOrEmployment": false,
-        "agreedInterpretationTerms": false,
+        "interpretationTermsStated": false,
         "unreasonableResult": true,
-        "internalContradiction": false
+        "internalContradiction": false,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": false,
+        "termsOtherwiseEffective": true
       },
       "supports": false
     },
@@ -85,9 +106,68 @@
         "madeOrRenewedYmd": 20260301,
         "businessContract": true,
         "standardFormOrEmployment": false,
-        "agreedInterpretationTerms": false,
+        "interpretationTermsStated": false,
         "unreasonableResult": false,
-        "internalContradiction": true
+        "internalContradiction": true,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": false,
+        "termsOtherwiseEffective": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260231,
+        "businessContract": true,
+        "standardFormOrEmployment": false,
+        "interpretationTermsStated": false,
+        "unreasonableResult": false,
+        "internalContradiction": false,
+        "validFormationOrRenewalDate": false,
+        "unrepresentedUnder25a5": false,
+        "termsOtherwiseEffective": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260301,
+        "businessContract": true,
+        "standardFormOrEmployment": false,
+        "interpretationTermsStated": true,
+        "unreasonableResult": false,
+        "internalContradiction": false,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": true,
+        "termsOtherwiseEffective": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260301,
+        "businessContract": true,
+        "standardFormOrEmployment": false,
+        "interpretationTermsStated": true,
+        "unreasonableResult": false,
+        "internalContradiction": false,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": false,
+        "termsOtherwiseEffective": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeOrRenewedYmd": 20260301,
+        "businessContract": true,
+        "standardFormOrEmployment": false,
+        "interpretationTermsStated": true,
+        "unreasonableResult": false,
+        "internalContradiction": true,
+        "validFormationOrRenewalDate": true,
+        "unrepresentedUnder25a5": true,
+        "termsOtherwiseEffective": true
       },
       "supports": false
     }
