@@ -135,6 +135,16 @@ class DraftTests(unittest.TestCase):
             with self.subTest(label=label), self.assertRaises(ValueError):
                 queue.choose({"R1L2": dict(text=label)}, set(), {}, None)
 
+    def test_amendment_comments_before_consolidation_notices(self):
+        # Insolvency Law §§359–372 use comments on both sides of the colon.
+        packets = {k: v for k, v in self.sources.items() if k.startswith("R3099035L")}
+        skipped = set(packets) - set(queue.candidates(packets, set(), {}))
+        self.assertEqual({packets[k]["label"] for k in skipped}, {str(n) for n in range(359, 373)})
+        self.assertTrue(all("<!--" in packets[k]["text"] and "הנוסח שולב" in packets[k]["text"]
+                            for k in skipped))
+        actual = "@ 1. <!-- amendment --> : הוראה תקפה. ((הערה))"
+        self.assertEqual(queue.candidates({self.key: dict(text=actual)}, set(), {}), [self.key])
+
 
 if __name__ == "__main__":
     unittest.main()

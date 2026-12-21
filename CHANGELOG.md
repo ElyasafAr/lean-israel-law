@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added 799 volunteer tasks from eight complete texts on insolvency, court fees and employee insurance. The picker now skips consolidation notices preceded by HTML comments.
+- נוספו 799 משימות להתנדבות משמונה מקורות מלאים בנושאי חדלות פירעון, אגרות בתי משפט וביטוח זכויות עובדים. כעת מסוננות גם הודעות על שילוב נוסח בחוק אחר שמופיעות אחרי הערות HTML.
+
 - Filter search results by area of law on the site and through MCP. Both show the basis for suggested areas when a text has no direct Knesset classification.
 - אפשר לסנן את תוצאות החיפוש לפי תחום משפט באתר וב־MCP. כשאין סיווג ישיר ממאגר הכנסת, מוצג גם הבסיס לסיווג המשוער.
 
