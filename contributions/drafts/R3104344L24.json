@@ -1,54 +1,69 @@
 {
   "source": "R3104344L24:08d505618ffbbf9cec25c400df9dcc68d536959d8314fa83c2d5c9411a5ce7fb",
   "quote": "יום עבודה לא יעלה על שמונה שעות עבודה",
-  "effect": "A work day of more than eight work hours exceeds the day limit of §2(א), unless the day has been varied under §4.",
-  "limits": "Models only the §2(א) day limit. Whether the excess is permitted (overtime permits under §§10-11 and 14), the stricter seven-hour limit of §2(ב) for night work and the days before weekly rest or a holiday, the weekly limit of §3, and the pay for overtime are not decided. Counting what is 'work hours' under §1 and whether a day was varied under §4 are inputs. A false result only means this passage alone does not show a violation of the limit.",
+  "effect": "Work beyond eight hours exceeds the ordinary §2(א) daily limit where neither §4 nor §5 varies the work day.",
+  "limits": "hoursWorked counts whole hours of work under §1. This test covers only whole-hour cases. variedUnderSection4 means a §4 variation applies to this day. variedUnderSection5 means an approved collective arrangement under §5(a) or (b) varies this day, including an approved nine-hour day under §5(b). A variation affecting only the week does not set either flag. This test leaves the applicable alternative limit, the seven-hour rule in §2(ב), weekly hours, overtime permissions and pay open. A false result gives no assurance of compliance.",
   "facts": {
     "variedUnderSection4": "Bool",
-    "hoursWorked": "Nat"
+    "hoursWorked": "Nat",
+    "variedUnderSection5": "Bool"
   },
-  "when": "not variedUnderSection4 and hoursWorked > 8",
+  "when": "not variedUnderSection4 and not variedUnderSection5 and hoursWorked > 8",
   "requires": "hoursWorked >= 9",
   "examples": [
     {
       "input": {
         "variedUnderSection4": false,
-        "hoursWorked": 9
+        "hoursWorked": 9,
+        "variedUnderSection5": false
       },
       "supports": true
     },
     {
       "input": {
         "variedUnderSection4": false,
-        "hoursWorked": 12
+        "hoursWorked": 12,
+        "variedUnderSection5": false
       },
       "supports": true
     },
     {
       "input": {
         "variedUnderSection4": false,
-        "hoursWorked": 8
+        "hoursWorked": 8,
+        "variedUnderSection5": false
       },
       "supports": false
     },
     {
       "input": {
         "variedUnderSection4": false,
-        "hoursWorked": 0
+        "hoursWorked": 0,
+        "variedUnderSection5": false
       },
       "supports": false
     },
     {
       "input": {
         "variedUnderSection4": true,
-        "hoursWorked": 9
+        "hoursWorked": 9,
+        "variedUnderSection5": false
       },
       "supports": false
     },
     {
       "input": {
         "variedUnderSection4": true,
-        "hoursWorked": 8
+        "hoursWorked": 8,
+        "variedUnderSection5": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "variedUnderSection4": false,
+        "hoursWorked": 9,
+        "variedUnderSection5": true
       },
       "supports": false
     }
