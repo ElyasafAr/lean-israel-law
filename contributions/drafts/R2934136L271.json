@@ -1,0 +1,187 @@
+{
+  "source": "R2934136L271:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
+  "quote": "לא יהיה המשלם אחראי לשימוש לרעה שנעשה באמצעי התשלום לאחר מועד הסיום או ההחזרה כאמור",
+  "effect": "The payer is not liable for this misuse of the payment instrument.",
+  "limits": "The termination branch requires the payer to have ended the contract under §6. A provider-initiated termination at the same time leaves that branch unsupported. terminationTime is the effective end, which can differ from the notice time. Misuse must follow the effective termination or the return of the instrument to the provider. The independent freeze branch tests misuse during a supplied freeze interval, including the first and last instants of the freeze. Times share a single scale. payerFraud means fraudulent intent connected with the misuse under §26. A negative result leaves liability open.",
+  "facts": {
+    "terminatedUnderSection6": "Bool",
+    "terminationTime": "Nat",
+    "returnedToProvider": "Bool",
+    "returnTime": "Nat",
+    "isFrozen": "Bool",
+    "freezeStartTime": "Nat",
+    "freezeEndTime": "Nat",
+    "misuseTime": "Nat",
+    "payerFraud": "Bool",
+    "terminatedByPayer": "Bool"
+  },
+  "when": "(((terminatedUnderSection6 and terminatedByPayer and misuseTime > terminationTime) or (returnedToProvider and misuseTime > returnTime) or (isFrozen and misuseTime >= freezeStartTime and misuseTime <= freezeEndTime)) and not payerFraud)",
+  "requires": "not payerFraud",
+  "examples": [
+    {
+      "input": {
+        "terminatedUnderSection6": true,
+        "terminationTime": 10,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 11,
+        "payerFraud": false,
+        "terminatedByPayer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": true,
+        "terminationTime": 10,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 10,
+        "payerFraud": false,
+        "terminatedByPayer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": true,
+        "terminationTime": 10,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 11,
+        "payerFraud": true,
+        "terminatedByPayer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": true,
+        "returnTime": 20,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 25,
+        "payerFraud": false,
+        "terminatedByPayer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": true,
+        "returnTime": 20,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 15,
+        "payerFraud": false,
+        "terminatedByPayer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": true,
+        "freezeStartTime": 30,
+        "freezeEndTime": 40,
+        "misuseTime": 35,
+        "payerFraud": false,
+        "terminatedByPayer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": true,
+        "freezeStartTime": 30,
+        "freezeEndTime": 40,
+        "misuseTime": 45,
+        "payerFraud": false,
+        "terminatedByPayer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": true,
+        "freezeStartTime": 30,
+        "freezeEndTime": 40,
+        "misuseTime": 25,
+        "payerFraud": false,
+        "terminatedByPayer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": false,
+        "terminationTime": 0,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 50,
+        "payerFraud": false,
+        "terminatedByPayer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": true,
+        "terminationTime": 10,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 11,
+        "payerFraud": false,
+        "terminatedByPayer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": true,
+        "terminationTime": 10,
+        "returnedToProvider": true,
+        "returnTime": 10,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 11,
+        "payerFraud": false,
+        "terminatedByPayer": false
+      },
+      "supports": true
+    }
+  ]
+}
