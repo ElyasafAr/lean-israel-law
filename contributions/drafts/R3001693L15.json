@@ -2,14 +2,14 @@
   "source": "R3001693L15:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
   "quote": "ובלבד שמספר זה אינו פחות משליש כלל העובדים שעליהם יחול ההסכם",
   "effect": "The workers' organization is the representative organization for this special collective agreement.",
-  "limits": "Models §3. The organization must have, as members or as their representative for the agreement, the largest number of organized workers to whom the agreement will apply, and that number must be at least one third of all workers covered. Being the largest is a given input; organizedCount is that organization's number and coveredWorkers the total. Ties and how membership is counted are not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "limits": "For the same proposed special collective agreement, count covered workers once. The organized count includes only those covered workers who are members of this organization or represented by it for the agreement. The caller verifies the largest count for that population and resolves any ties. Empty populations and numerators above the total are excluded. Compare one third by multiplication so no rounding is needed.",
   "facts": {
     "isLargestOrg": "Bool",
     "organizedCount": "Nat",
     "coveredWorkers": "Nat"
   },
-  "when": "isLargestOrg and organizedCount * 3 >= coveredWorkers and organizedCount > 0",
-  "requires": "organizedCount * 3 >= coveredWorkers",
+  "when": "isLargestOrg and coveredWorkers > 0 and organizedCount <= coveredWorkers and organizedCount * 3 >= coveredWorkers",
+  "requires": "coveredWorkers > 0 and organizedCount * 3 >= coveredWorkers",
   "examples": [
     {
       "input": {
@@ -50,6 +50,46 @@
         "coveredWorkers": 0
       },
       "supports": false
+    },
+    {
+      "input": {
+        "isLargestOrg": true,
+        "organizedCount": 1,
+        "coveredWorkers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLargestOrg": true,
+        "organizedCount": 301,
+        "coveredWorkers": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLargestOrg": true,
+        "organizedCount": 1,
+        "coveredWorkers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLargestOrg": true,
+        "organizedCount": 100,
+        "coveredWorkers": 301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLargestOrg": true,
+        "organizedCount": 101,
+        "coveredWorkers": 301
+      },
+      "supports": true
     }
   ]
 }
