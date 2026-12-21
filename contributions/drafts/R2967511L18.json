@@ -2,20 +2,24 @@
   "source": "R2967511L18:5add7b47b8e7cc46a138879fefa9226b4d3a297d317d8109f4f21b59401be1ca",
   "quote": "היעדרותו של העובד לפי [[סעיפים 1]] [[או 1א]], לצורך חישוב דמי מחלה, תימנה החל מהיום הראשון שבו נעדר העובד או בן זוגו בשל מחלת ילדם",
   "effect": "For computing sick pay, the employee's absence is counted from the first day on which either the employee or the spouse was absent because of their child's illness.",
-  "limits": "Models only §1א1. It affects the waiting days under §2(א)(1)-(2) of the Sick Pay Law, 1976 for absence under §§1 or 1א. The proviso requires that the employee's declaration under this Law report the spouse's absence days and attach the spouse's declaration submitted at the spouse's workplace. Whether the parents alternated within one illness episode, and the resulting pay amounts, are not modeled. The 2016 amendment was not checked for commencement. Fictional inputs only. A failed test leaves other grounds open.",
+  "limits": "For alternating absences under §§1 or 1א, compare the employee’s absence with the spouse’s reported absence for the same child and illness episode. The employee lists those days and attaches the declaration submitted at the spouse’s workplace. The caller identifies the episode. This tests the start of the count for §2(a)(1)–(2) of the Sick Pay Law. Amounts and other periods remain open.",
   "facts": {
     "absenceUnderSection1or1a": "Bool",
     "declaredSpouseDays": "Bool",
-    "attachedSpouseDeclaration": "Bool"
+    "attachedSpouseDeclaration": "Bool",
+    "sameChild": "Bool",
+    "sameIllnessEpisode": "Bool"
   },
-  "when": "absenceUnderSection1or1a and declaredSpouseDays and attachedSpouseDeclaration",
+  "when": "absenceUnderSection1or1a and declaredSpouseDays and attachedSpouseDeclaration and sameChild and sameIllnessEpisode",
   "requires": "attachedSpouseDeclaration and declaredSpouseDays",
   "examples": [
     {
       "input": {
         "absenceUnderSection1or1a": true,
         "declaredSpouseDays": true,
-        "attachedSpouseDeclaration": true
+        "attachedSpouseDeclaration": true,
+        "sameChild": true,
+        "sameIllnessEpisode": true
       },
       "supports": true
     },
@@ -23,7 +27,9 @@
       "input": {
         "absenceUnderSection1or1a": true,
         "declaredSpouseDays": true,
-        "attachedSpouseDeclaration": false
+        "attachedSpouseDeclaration": false,
+        "sameChild": true,
+        "sameIllnessEpisode": true
       },
       "supports": false
     },
@@ -31,7 +37,9 @@
       "input": {
         "absenceUnderSection1or1a": true,
         "declaredSpouseDays": false,
-        "attachedSpouseDeclaration": true
+        "attachedSpouseDeclaration": true,
+        "sameChild": true,
+        "sameIllnessEpisode": true
       },
       "supports": false
     },
@@ -39,7 +47,29 @@
       "input": {
         "absenceUnderSection1or1a": false,
         "declaredSpouseDays": true,
-        "attachedSpouseDeclaration": true
+        "attachedSpouseDeclaration": true,
+        "sameChild": true,
+        "sameIllnessEpisode": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "absenceUnderSection1or1a": true,
+        "declaredSpouseDays": true,
+        "attachedSpouseDeclaration": true,
+        "sameChild": false,
+        "sameIllnessEpisode": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "absenceUnderSection1or1a": true,
+        "declaredSpouseDays": true,
+        "attachedSpouseDeclaration": true,
+        "sameChild": true,
+        "sameIllnessEpisode": false
       },
       "supports": false
     }
