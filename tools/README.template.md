@@ -21,16 +21,19 @@ See [credit preferences](CONTRIBUTING.md#homepage-credit) to opt out.
 
 ## Help with one section
 
-[Copy a task for your AI assistant](https://matanpaul.github.io/lean-israel-law/#contribute)
-and paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
+[Choose 1, 5 or 10 sections and copy the prompt](https://matanpaul.github.io/lean-israel-law/#contribute).
+Paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
 You can also copy this message directly.
 
 ```text
 Help me contribute one section to https://github.com/matanpaul/lean-israel-law. Open a clean checkout, read AGENTS.md and follow the volunteer task. Use only my existing tools and subscription. Show me the draft and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft file.
 ```
 
-The assistant picks one task and prepares the changes. You choose whether
-to share them. You can also [review the wording yourself](https://matanpaul.github.io/lean-israel-law/review.html#help).
+One section is the default. For a larger assignment, replace “one section”
+with “5 related sections in one PR” or “10 related sections in one PR”.
+The [CLI](contributions/README.md#choose-an-assignment) groups consecutive
+sections from the same law. You choose whether to share the drafts.
+You can also [review the wording yourself](https://matanpaul.github.io/lean-israel-law/review.html#help).
 [How drafts are checked](contributions/README.md).
 
 **Independent research.** The collection draws on the volunteer-maintained

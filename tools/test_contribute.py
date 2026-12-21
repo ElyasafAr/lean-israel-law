@@ -1,6 +1,7 @@
 import contextlib
 import copy
 import io
+import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import subprocess
@@ -110,19 +111,19 @@ class DraftTests(unittest.TestCase):
                                     issue(3, pull_request={}), issue(4, title="misc"), issue(6)], now)
         self.assertEqual(active[self.key]["number"], 6)
         one = {self.key: self.section}
-        self.assertEqual(queue.choose(one, set(), active, "a"), self.key)
+        self.assertEqual(queue.choose(one, set(), active, "a"), [self.key])
         with self.assertRaises(ValueError):
             queue.choose(one, set(), active, "b")
         with patch.object(queue, "claims", return_value=active), \
                 patch.object(queue, "gh", return_value="https://github.com/test/issues/7"), \
                 contextlib.redirect_stderr(io.StringIO()), self.assertRaisesRegex(ValueError, "not confirmed"):
-            queue.reserve(self.key, self.section, "b")
+            queue.reserve([self.key], one, "b")
 
     def test_claim_stops_before_duplicate(self):
         with patch.object(queue, "gh", return_value="b"), patch.object(queue, "reserve") as reserve, \
                 patch.object(queue, "claims", return_value={self.key: dict(number=1, owner="a")}), \
                 self.assertRaisesRegex(ValueError, "Already taken"):
-            queue.confirm_claim(self.sources, self.key)
+            queue.confirm_claim(self.sources, [self.key])
         reserve.assert_not_called()
 
     def test_annotation_after_a_complete_sentence_is_not_a_repeal(self):
@@ -144,6 +145,183 @@ class DraftTests(unittest.TestCase):
                             for k in skipped))
         actual = "@ 1. <!-- amendment --> : הוראה תקפה. ((הערה))"
         self.assertEqual(queue.candidates({self.key: dict(text=actual)}, set(), {}), [self.key])
+
+
+
+class BatchTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sources = queue.inventory()
+        existing = {p.stem for p in queue.DRAFTS.glob("*.json")}
+        drafted = existing.intersection(queue.candidates(cls.sources, set(), {}))
+        cls.keys = next(queue.batches(cls.sources, drafted, 10))
+        cls.group = {k: cls.sources[k] for k in cls.keys}
+
+    def issue(self, keys, number=12):
+        return dict(number=number, owner="volunteer", title="[Lean] " + " ".join(keys),
+                    state="open", created_at=datetime.now(timezone.utc).isoformat())
+
+    def test_start_exact_sizes_and_no_publication(self):
+        for size in queue.SIZES:
+            out = io.StringIO()
+            with self.subTest(size=size), tempfile.TemporaryDirectory(dir=queue.ROOT) as temp, \
+                    patch.object(queue, "DRAFTS", Path(temp)), contextlib.redirect_stdout(out), \
+                    patch.object(queue, "gh", side_effect=AssertionError):
+                queue.start(self.group, set(), offline=True, claim=False, size=size)
+                keys = [k for k in self.keys if (Path(temp) / f"{k}.json").is_file()]
+                self.assertEqual(len(keys), size)
+                self.assertIn(keys, list(queue.batches(self.group, self.keys, size)))
+                self.assertIn("check " + " ".join(keys), out.getvalue())
+                self.assertIn("claim " + " ".join(keys), out.getvalue())
+                for k in keys:
+                    self.assertEqual(read_draft(Path(temp) / f"{k}.json"), queue.template(self.group[k]))
+
+    def test_no_mixed_revision_context_heading_or_gaps(self):
+        for field, value in [("path", ["new chapter"]), ("context", "sch1"), ("text", "@ 5. : ((בוטל))")]:
+            group = copy.deepcopy(self.group)
+            group[self.keys[4]][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "smaller"):
+                queue.choose(group, set(), {}, None, 10)
+        other = {("R1L1" if k == self.keys[-1] else k): v for k, v in self.group.items()}
+        with self.assertRaises(ValueError):
+            queue.choose(other, set(), {}, None, 10)
+        with self.assertRaises(ValueError):
+            queue.choose(self.group, {self.keys[3]}, {}, None, 10)
+        for keys in [self.keys[::-1], self.keys[:2], self.keys[:4] + [self.keys[6]], self.keys[:1] * 5]:
+            with self.assertRaises(ValueError):
+                queue.validate_batch(self.group, keys)
+
+    def test_one_reservation_resume_collision_and_expiry(self):
+        now = datetime.now(timezone.utc)
+        batch = self.issue(self.keys)
+        single = self.issue([self.keys[4]], 11)
+        taken = queue.live_claims([batch, single], now)
+        self.assertEqual(list(taken), [self.keys[4]])
+        with self.assertRaises(ValueError):
+            queue.choose(self.group, set(), taken, "volunteer", 10)
+        single["created_at"] = (now - timedelta(days=7)).isoformat()
+        taken = queue.live_claims([batch, single], now)
+        self.assertEqual(list(taken), self.keys)
+        self.assertEqual(queue.choose(self.group, set(), taken, "volunteer", 10), self.keys)
+        for size in queue.SIZES:
+            with self.assertRaises(ValueError):
+                queue.choose(self.group, set(), taken, "someone", size)
+        with self.assertRaises(ValueError):
+            queue.choose(self.group, set(), taken, "volunteer", 1)
+        with patch.object(queue, "check_upstream"), \
+                patch.object(queue, "gh", side_effect=["volunteer", "https://github.com/test/issues/12",
+                                                   "volunteer"]) as gh, \
+                patch.object(queue, "claims", side_effect=[{}, taken, taken]), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            queue.confirm_claim(self.group, self.keys)
+            queue.confirm_claim(self.group, self.keys)
+            self.assertEqual(gh.call_count, 3)
+            self.assertIn(batch["title"], gh.call_args_list[1].args)
+        self.assertEqual(queue.live_claims([batch], now + timedelta(days=8)), {})
+
+    def test_retry_resumes_files_and_preserves_edits(self):
+        for size in queue.SIZES:
+            active = {}
+
+            def record(keys, group, who):
+                issue = self.issue(keys)
+                active.update(dict.fromkeys(keys, issue))
+                return issue
+
+            with self.subTest(size=size), tempfile.TemporaryDirectory(dir=queue.ROOT) as temp, \
+                    patch.object(queue, "DRAFTS", Path(temp)), patch.object(queue, "check_upstream"), \
+                    patch.object(queue, "gh", return_value="volunteer"), \
+                    patch.object(queue, "claims", return_value=active), \
+                    patch.object(queue, "reserve", side_effect=record) as reserve, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                queue.start(self.group, set(), offline=False, claim=True, size=size)
+                keys = list(active)
+                self.assertEqual(len(keys), size)
+                edited = Path(temp) / f"{keys[0]}.json"
+                edited.write_text("unfinished edit")
+                for partial in (False, True):
+                    if partial:
+                        (Path(temp) / f"{keys[-1]}.json").unlink()
+                    existing = {p.stem for p in Path(temp).glob("*.json")}
+                    queue.start(self.group, existing, offline=False, claim=True, size=size)
+                    self.assertEqual({p.stem for p in Path(temp).glob("*.json")}, set(keys))
+                    if not partial or size > 1:
+                        self.assertEqual(edited.read_text(), "unfinished edit")
+                reserve.assert_called_once()
+
+    def test_one_landed_draft_blocks_both_public_claim_paths(self):
+        landed = self.keys[2]
+        tree = dict(truncated=False, tree=[dict(path=f"contributions/drafts/{landed}.json")])
+        keys = self.keys[:5]
+        group = {k: self.group[k] for k in keys}
+        for resume in (False, True):
+            active = dict.fromkeys(keys, self.issue(keys)) if resume else {}
+            with self.subTest(resume=resume), patch.object(queue, "claims", return_value=active), \
+                    patch.object(queue, "gh", side_effect=["volunteer", json.dumps(tree)] * 2) as gh, \
+                    patch.object(queue, "reserve") as reserve:
+                with self.assertRaisesRegex(ValueError, landed):
+                    queue.confirm_claim(group, keys)
+                with self.assertRaisesRegex(ValueError, landed):
+                    queue.start(group, set(), offline=False, claim=True, size=5)
+                reserve.assert_not_called()
+                for request in gh.call_args_list[1::2]:
+                    self.assertIn("git/trees/main?recursive=1", request.args[1])
+
+    def test_incomplete_upstream_tree_blocks_publication(self):
+        with patch.object(queue, "gh", return_value='{"truncated": true, "tree": []}'), \
+                self.assertRaisesRegex(ValueError, "incomplete"):
+            queue.check_upstream(self.keys)
+
+    def test_upstream_check_uses_exact_draft_paths(self):
+        tree = dict(truncated=False, tree=[dict(path=f"examples/{self.keys[0]}.json"),
+                                           dict(path=f"contributions/drafts/{self.keys[0]}0.json")])
+        with patch.object(queue, "gh", return_value=json.dumps(tree)):
+            queue.check_upstream(self.keys)
+
+    def test_status_includes_inline_reviews_and_resolution(self):
+        url = "https://github.com/test/pull/1"
+        summary = dict(url=url, comments=[], reviews=[dict(body="Summary")])
+        threads = [dict(isResolved=done, path="draft.json", line=7,
+                        comments=dict(nodes=[dict(body="Inline", url=url + "#discussion")], totalCount=1))
+                   for done in (False, True)]
+        with patch.object(queue, "gh", side_effect=[
+                json.dumps(summary), "\n".join(map(json.dumps, threads))]) as gh:
+            result = queue.pr_status(1)
+        self.assertEqual(result["reviews"], summary["reviews"])
+        self.assertEqual(result["reviewThreads"], threads)
+        self.assertIn("--paginate", gh.call_args.args)
+        self.assertIn("isResolved", " ".join(gh.call_args.args))
+        threads[0]["comments"]["totalCount"] = 101
+        with patch.object(queue, "gh", side_effect=[json.dumps(summary), json.dumps(threads[0])]):
+            self.assertEqual(queue.pr_status(1)["reviewThreads"][0]["moreRepliesAt"], url + "/files")
+
+    def test_submit_one_checked_pr_only(self):
+        keys = self.keys[:5]
+        files = []
+        for k in keys:
+            path = f"contributions/drafts/{k}.json"
+            sha = subprocess.check_output(["git", "hash-object", path], cwd=queue.ROOT, text=True).strip()
+            files.append(dict(filename=path, status="added", sha=sha))
+        taken = dict.fromkeys(keys, self.issue(keys))
+        with patch.object(queue, "claims", return_value=taken), patch.object(queue, "check") as check, \
+                contextlib.redirect_stdout(io.StringIO()):
+            for changes in [files[:-1], files + [files[0]], [{**files[0], "sha": "stale"}] + files[1:],
+                            [{**files[0], "status": "modified"}] + files[1:]]:
+                with patch.object(queue, "gh", side_effect=["volunteer", json.dumps(
+                        dict(status="ahead", files=changes))]) as gh, self.assertRaises(ValueError):
+                    queue.submit(self.group, keys)
+                self.assertEqual(gh.call_count, 2)
+            with patch.object(queue, "gh", side_effect=["volunteer", json.dumps(
+                    dict(status="ahead", files=files)), "https://github.com/test/pull/13"]) as gh:
+                queue.submit(self.group, keys)
+                check.assert_called_with(self.group, keys)
+                self.assertEqual(gh.call_count, 3)
+                args = gh.call_args.args
+                self.assertEqual(args[:2], ("pr", "create"))
+                self.assertIn("volunteer:codex/rule-" + keys[0], args)
+                self.assertIn("Closes #12", args[-1])
+                for k in keys:
+                    self.assertIn(k, args[-1])
 
 
 if __name__ == "__main__":

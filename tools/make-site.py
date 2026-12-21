@@ -153,7 +153,7 @@ def render(text, counts, special):
 def write_site(out, counts, special, verified, laws):
     rules, proofs = rule_data()
     data = findings(counts, verified)
-    shutil.copytree(SRC, out, ignore=shutil.ignore_patterns("layout.html"))
+    shutil.copytree(SRC, out, ignore=shutil.ignore_patterns("layout.html", "task-controls.html"))
     catalog = json.dumps(CATEGORIES, ensure_ascii=False, separators=(",", ":"))
     browse = out / "browse.js"
     browse.write_text(f"window.FINDING_CATEGORIES = {catalog};\n" + browse.read_text(encoding="utf-8"),
@@ -201,6 +201,7 @@ def write_site(out, counts, special, verified, laws):
         "definition_missed": f'{defined["skipped"].get("marked line without a recognized pattern", 0):,}',
         "title_groups": f'{data["external"]["total"]:,}',
         "review_data": review_data,
+        "task_controls": (SRC / "task-controls.html").read_text(encoding="utf-8").strip(),
         "lean_version": escape(toolchain.removeprefix("leanprover/lean4:v")),
         "validation": progress(laws),
         "pension_catalog": json.dumps(read_json(SRC / "api/v1/pensions.json"),

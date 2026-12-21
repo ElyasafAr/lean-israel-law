@@ -39,16 +39,28 @@
     const button = invite.querySelector("[data-copy-task]");
     const status = invite.querySelector(".task-feedback");
     const repo = "https://github.com/matanpaul/lean-israel-law";
-    const task = () => root.lang === "he"
-      ? `עזרו לי לתרום סעיף אחד לפרויקט ${repo}. פתחו עותק נקי, קראו את AGENTS.md ובצעו את משימת ההתנדבות. השתמשו רק בכלים ובמינוי הקיימים שלי. הציגו לי בעברית את הטיוטה ומה נבדק. בקשו אישור לפני כל פרסום ב־GitHub. אם אין גישה, החזירו לי את קובץ הטיוטה.`
-      : `Help me contribute one section to ${repo}. Open a clean checkout, read AGENTS.md and follow the volunteer task. Use only my existing tools and subscription. Show me the draft and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft file.`;
-    document.addEventListener("langchange", () => status.replaceChildren());
+    const sizes = invite.querySelector(".task-size");
+    function task() {
+      const size = sizes.querySelector("input:checked").value;
+      const single = size === "1";
+      if (root.lang === "he") {
+        const scope = single ? "סעיף אחד" : `${size} סעיפים קשורים מאותו חוק`;
+        const batch = single ? "" : ` בשלב בחירת הסעיפים הריצו python3 tools/contribute.py start --size ${size} והכינו טיוטה נפרדת לכל סעיף להגשה יחד בבקשת משיכה אחת.`;
+        return `עזרו לי לתרום ${scope} לפרויקט ${repo}. פתחו עותק נקי, קראו את AGENTS.md ובצעו את משימת ההתנדבות.${batch} השתמשו רק בכלים ובמינוי הקיימים שלי. הציגו לי בעברית את ${single ? "הטיוטה" : "כל הטיוטות"} ומה נבדק. בקשו אישור לפני כל פרסום ב־GitHub. אם אין גישה, החזירו לי את ${single ? "קובץ הטיוטה" : "קובצי הטיוטות"}.`;
+      }
+      const scope = single ? "one section" : `${size} related sections from the same law`;
+      const batch = single ? "" : ` For the selection step, run python3 tools/contribute.py start --size ${size} and prepare one draft per section for a single pull request.`;
+      return `Help me contribute ${scope} to ${repo}. Open a clean checkout, read AGENTS.md and follow the volunteer task.${batch} Use only my existing tools and subscription. Show me ${single ? "the draft" : "each draft"} and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft ${single ? "file" : "files"}.`;
+    }
+    const clearFeedback = () => status.replaceChildren();
+    document.addEventListener("langchange", clearFeedback);
+    sizes.addEventListener("change", clearFeedback);
     button.addEventListener("click", async () => {
       const text = task();
       try {
         await navigator.clipboard.writeText(text);
         if (text === task()) status.textContent = root.lang === "he"
-          ? "המשימה הועתקה. עכשיו הדביקו אותה בשיחה חדשה עם העוזר."
+          ? "ההנחיה הועתקה. עכשיו הדביקו אותה בשיחה חדשה עם העוזר."
           : "Copied. Paste it into a new chat with your coding assistant.";
       } catch {
         if (text !== task()) return;
@@ -56,7 +68,7 @@
         field.readOnly = true;
         field.rows = 5;
         field.value = text;
-        field.setAttribute("aria-label", button.textContent);
+        field.setAttribute("aria-label", button.textContent.trim());
         status.replaceChildren(root.lang === "he" ? "בחרו ״העתקה״ והדביקו את הטקסט בשיחה עם העוזר."
           : "Copy the selected text and paste it into your coding assistant.", field);
         field.focus();
