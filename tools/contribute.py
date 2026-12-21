@@ -172,13 +172,14 @@ def batches(queue, available, size):
 
 
 def choose(queue, existing, taken, who, size=1):
-    options = list(batches(queue, candidates(queue, existing, {}), size))
+    # Local files can be the result of a previous successful start, even if
+    # that run stopped partway through writing the templates.
     if who:
-        for keys in options:
+        for keys in batches(queue, candidates(queue, set(), {}), size):
             issue = taken.get(keys[0])
             if issue and issue["owner"] == who and claim_keys(issue["title"]) == keys:
                 return keys
-    available = [keys for keys in options if not any(k in taken for k in keys)]
+    available = list(batches(queue, candidates(queue, existing, taken), size))
     require(available, "No tasks left in this wave. Ask a maintainer to stage more laws." if size == 1
             else f"No available run of {size} related sections. Try a smaller size or start --size 1.")
     return random.SystemRandom().choice(available)
@@ -201,11 +202,29 @@ def owned_issue(keys, taken, who):
             return issue
 
 
+def check_upstream(keys):
+    # The contents API caps a directory listing at 1,000 files. Check one
+    # complete Git tree so every key is tested against the same main commit.
+    result = json.loads(gh("api", f"repos/{REPO}/git/trees/main?recursive=1"))
+    require(result.get("truncated") is False and result.get("tree"),
+            "Upstream main tree is incomplete. Cannot verify this assignment.")
+    paths = {item["path"] for item in result["tree"]}
+    landed = [key for key in keys if f"contributions/drafts/{key}.json" in paths]
+    require(not landed, f"Already on main: {', '.join(landed)}. Update your checkout and reselect.")
+
+
+def claim_assignment(queue, keys, taken, who):
+    issue = owned_issue(keys, taken, who)
+    check_upstream(keys)
+    if not issue:
+        issue = reserve(keys, queue, who)
+    print(f"Reservation https://github.com/{REPO}/issues/{issue['number']}")
+
+
 def confirm_claim(queue, keys):
     validate_batch(queue, keys)
     who = gh("api", "user", "--jq", ".login")
-    issue = owned_issue(keys, claims(), who) or reserve(keys, queue, who)
-    print(f"Reservation https://github.com/{REPO}/issues/{issue['number']}")
+    claim_assignment(queue, keys, claims(), who)
 
 
 def start(queue, existing, offline, claim, size=1):
@@ -213,8 +232,7 @@ def start(queue, existing, offline, claim, size=1):
     who = gh("api", "user", "--jq", ".login") if claim else None
     keys = choose(queue, existing, taken, who, size)
     if claim:
-        issue = taken.get(keys[0]) or reserve(keys, queue, who)
-        print(f"Reservation https://github.com/{REPO}/issues/{issue['number']}")
+        claim_assignment(queue, keys, taken, who)
     else:
         print("Unreserved local work. Check open issues before publishing.")
     DRAFTS.mkdir(parents=True, exist_ok=True)
@@ -298,6 +316,39 @@ def submit(queue, keys):
              "--title", f"{packet['title']} · §{labels}", "--body", "\n\n".join(body)))
 
 
+def pr_status(number):
+    result = json.loads(gh("pr", "view", str(number), "--repo", REPO, "--json",
+                           "url,state,isDraft,reviewDecision,comments,reviews"))
+    # gh pr view returns review summaries, but inline findings live on threads.
+    owner, name = REPO.split("/")
+    query = """
+    query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
+      repository(owner: $owner, name: $name) {
+        pullRequest(number: $number) {
+          reviewThreads(first: 50, after: $endCursor) {
+            pageInfo { hasNextPage endCursor }
+            nodes {
+              path line originalLine isOutdated isResolved
+              comments(first: 100) {
+                totalCount
+                nodes { author { login } body createdAt url }
+              }
+            }
+          }
+        }
+      }
+    }"""
+    lines = gh("api", "graphql", "--paginate", "-f", f"query={query}",
+               "-f", f"owner={owner}", "-f", f"name={name}", "-F", f"number={number}",
+               "--jq", ".data.repository.pullRequest.reviewThreads.nodes[] | @json")
+    result["reviewThreads"] = [json.loads(line) for line in lines.splitlines()]
+    for thread in result["reviewThreads"]:
+        comments = thread["comments"]
+        if comments["totalCount"] > len(comments["nodes"]):
+            thread["moreRepliesAt"] = result["url"] + "/files"
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
@@ -320,8 +371,7 @@ def main():
         return stage(args.snapshot, args.pages)
     if args.action == "status" and args.pr is not None:
         require(args.pr > 0, "Choose a positive PR number")
-        print(gh("pr", "view", str(args.pr), "--repo", REPO, "--json",
-                 "url,state,isDraft,reviewDecision,comments,reviews"))
+        print(json.dumps(pr_status(args.pr), ensure_ascii=False, indent=2))
         return
     queue = inventory()
     existing = {p.stem for p in DRAFTS.glob("*.json")}

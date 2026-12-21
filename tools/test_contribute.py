@@ -208,7 +208,8 @@ class BatchTests(unittest.TestCase):
                 queue.choose(self.group, set(), taken, "someone", size)
         with self.assertRaises(ValueError):
             queue.choose(self.group, set(), taken, "volunteer", 1)
-        with patch.object(queue, "gh", side_effect=["volunteer", "https://github.com/test/issues/12",
+        with patch.object(queue, "check_upstream"), \
+                patch.object(queue, "gh", side_effect=["volunteer", "https://github.com/test/issues/12",
                                                    "volunteer"]) as gh, \
                 patch.object(queue, "claims", side_effect=[{}, taken, taken]), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -217,6 +218,82 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(gh.call_count, 3)
             self.assertIn(batch["title"], gh.call_args_list[1].args)
         self.assertEqual(queue.live_claims([batch], now + timedelta(days=8)), {})
+
+    def test_retry_resumes_files_and_preserves_edits(self):
+        for size in queue.SIZES:
+            active = {}
+
+            def record(keys, group, who):
+                issue = self.issue(keys)
+                active.update(dict.fromkeys(keys, issue))
+                return issue
+
+            with self.subTest(size=size), tempfile.TemporaryDirectory(dir=queue.ROOT) as temp, \
+                    patch.object(queue, "DRAFTS", Path(temp)), patch.object(queue, "check_upstream"), \
+                    patch.object(queue, "gh", return_value="volunteer"), \
+                    patch.object(queue, "claims", return_value=active), \
+                    patch.object(queue, "reserve", side_effect=record) as reserve, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                queue.start(self.group, set(), offline=False, claim=True, size=size)
+                keys = list(active)
+                self.assertEqual(len(keys), size)
+                edited = Path(temp) / f"{keys[0]}.json"
+                edited.write_text("unfinished edit")
+                for partial in (False, True):
+                    if partial:
+                        (Path(temp) / f"{keys[-1]}.json").unlink()
+                    existing = {p.stem for p in Path(temp).glob("*.json")}
+                    queue.start(self.group, existing, offline=False, claim=True, size=size)
+                    self.assertEqual({p.stem for p in Path(temp).glob("*.json")}, set(keys))
+                    if not partial or size > 1:
+                        self.assertEqual(edited.read_text(), "unfinished edit")
+                reserve.assert_called_once()
+
+    def test_one_landed_draft_blocks_both_public_claim_paths(self):
+        landed = self.keys[2]
+        tree = dict(truncated=False, tree=[dict(path=f"contributions/drafts/{landed}.json")])
+        keys = self.keys[:5]
+        group = {k: self.group[k] for k in keys}
+        for resume in (False, True):
+            active = dict.fromkeys(keys, self.issue(keys)) if resume else {}
+            with self.subTest(resume=resume), patch.object(queue, "claims", return_value=active), \
+                    patch.object(queue, "gh", side_effect=["volunteer", json.dumps(tree)] * 2) as gh, \
+                    patch.object(queue, "reserve") as reserve:
+                with self.assertRaisesRegex(ValueError, landed):
+                    queue.confirm_claim(group, keys)
+                with self.assertRaisesRegex(ValueError, landed):
+                    queue.start(group, set(), offline=False, claim=True, size=5)
+                reserve.assert_not_called()
+                for request in gh.call_args_list[1::2]:
+                    self.assertIn("git/trees/main?recursive=1", request.args[1])
+
+    def test_incomplete_upstream_tree_blocks_publication(self):
+        with patch.object(queue, "gh", return_value='{"truncated": true, "tree": []}'), \
+                self.assertRaisesRegex(ValueError, "incomplete"):
+            queue.check_upstream(self.keys)
+
+    def test_upstream_check_uses_exact_draft_paths(self):
+        tree = dict(truncated=False, tree=[dict(path=f"examples/{self.keys[0]}.json"),
+                                           dict(path=f"contributions/drafts/{self.keys[0]}0.json")])
+        with patch.object(queue, "gh", return_value=json.dumps(tree)):
+            queue.check_upstream(self.keys)
+
+    def test_status_includes_inline_reviews_and_resolution(self):
+        url = "https://github.com/test/pull/1"
+        summary = dict(url=url, comments=[], reviews=[dict(body="Summary")])
+        threads = [dict(isResolved=done, path="draft.json", line=7,
+                        comments=dict(nodes=[dict(body="Inline", url=url + "#discussion")], totalCount=1))
+                   for done in (False, True)]
+        with patch.object(queue, "gh", side_effect=[
+                json.dumps(summary), "\n".join(map(json.dumps, threads))]) as gh:
+            result = queue.pr_status(1)
+        self.assertEqual(result["reviews"], summary["reviews"])
+        self.assertEqual(result["reviewThreads"], threads)
+        self.assertIn("--paginate", gh.call_args.args)
+        self.assertIn("isResolved", " ".join(gh.call_args.args))
+        threads[0]["comments"]["totalCount"] = 101
+        with patch.object(queue, "gh", side_effect=[json.dumps(summary), json.dumps(threads[0])]):
+            self.assertEqual(queue.pr_status(1)["reviewThreads"][0]["moreRepliesAt"], url + "/files")
 
     def test_submit_one_checked_pr_only(self):
         keys = self.keys[:5]

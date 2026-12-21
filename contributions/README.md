@@ -19,6 +19,10 @@ body or schedule, and heading path. Existing files, active reservations and
 skipped notices interrupt a run. If no complete group fits, choose a smaller
 size. The picker never fills gaps with another law. Add `--offline` to skip
 GitHub or `--claim` to open or resume one public reservation with consent.
+Repeating `start --claim` with the same size resumes your active reservation,
+preserves edits and recreates any missing templates. Both `start --claim` and
+`claim` check upstream main first. If even one section has already landed or
+the check cannot finish, the command stops without opening an issue.
 
 Read the passages together. Check shared definitions and exceptions, then
 write a separate JSON file for each section. Keep unresolved interpretations
@@ -47,6 +51,11 @@ together. Resolve outstanding feedback or move unfinished files out of the PR
 before merging. A merged draft still needs human interpretation review.
 
 [Local MCP tools](../mcp/README.md#local-contribution-tools) follow the same workflow.
+
+Use `python3 tools/contribute.py status --pr NUMBER` to read the discussion,
+review summaries and inline threads, including their location and resolution
+state. For threads longer than 100 comments, `moreRepliesAt` links to the
+files view for the remaining replies.
 
 ## Draft format
 
