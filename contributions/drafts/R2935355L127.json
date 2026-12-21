@@ -1,23 +1,29 @@
 {
   "source": "R2935355L127:e145fe8bc8178851e6718f598badfea19dbb3ff6a52a2297fab681db05068ca7",
   "quote": "זכאי המוכר, תוך זמן סביר, לחזור בו מן החוזה כאילו הופר או לקבוע נתונים אלה בעצמו בהתחשב בצרכיו של הקונה",
-  "effect": "If the buyer did not fix the particulars in time, the seller may within a reasonable time withdraw or fix them.",
-  "limits": "Time limits are inputs. Binding effect of the seller's choice under (ב) is not modeled.",
+  "effect": "Within a reasonable time the seller may withdraw as for breach or set the particulars personally, taking the buyer’s needs into account to the extent known to the seller.",
+  "limits": "If the parties set a time, use the agreed deadline. Otherwise require the buyer’s receipt of a demand from the seller and passage of a reasonable time after receipt. The seller’s own reasonable time is a separate input. This test leaves the binding effect of the choice under §30(b) open.",
   "facts": {
     "buyerHasRightToFix": "Bool",
     "buyerFixed": "Bool",
-    "timeExpired": "Bool",
-    "sellerActsInReasonableTime": "Bool"
+    "agreedTimeExpired": "Bool",
+    "sellerActsInReasonableTime": "Bool",
+    "timeAgreed": "Bool",
+    "demandReceived": "Bool",
+    "reasonableTimeAfterDemandPassed": "Bool"
   },
-  "when": "buyerHasRightToFix and not buyerFixed and timeExpired and sellerActsInReasonableTime",
-  "requires": "timeExpired",
+  "when": "buyerHasRightToFix and not buyerFixed and ((timeAgreed and agreedTimeExpired) or (not timeAgreed and demandReceived and reasonableTimeAfterDemandPassed)) and sellerActsInReasonableTime",
+  "requires": "buyerHasRightToFix and not buyerFixed",
   "examples": [
     {
       "input": {
         "buyerHasRightToFix": true,
         "buyerFixed": false,
-        "timeExpired": true,
-        "sellerActsInReasonableTime": true
+        "agreedTimeExpired": true,
+        "sellerActsInReasonableTime": true,
+        "timeAgreed": true,
+        "demandReceived": false,
+        "reasonableTimeAfterDemandPassed": false
       },
       "supports": true
     },
@@ -25,8 +31,11 @@
       "input": {
         "buyerHasRightToFix": true,
         "buyerFixed": true,
-        "timeExpired": true,
-        "sellerActsInReasonableTime": true
+        "agreedTimeExpired": true,
+        "sellerActsInReasonableTime": true,
+        "timeAgreed": true,
+        "demandReceived": false,
+        "reasonableTimeAfterDemandPassed": false
       },
       "supports": false
     },
@@ -34,8 +43,11 @@
       "input": {
         "buyerHasRightToFix": true,
         "buyerFixed": false,
-        "timeExpired": false,
-        "sellerActsInReasonableTime": true
+        "agreedTimeExpired": false,
+        "sellerActsInReasonableTime": true,
+        "timeAgreed": true,
+        "demandReceived": false,
+        "reasonableTimeAfterDemandPassed": false
       },
       "supports": false
     },
@@ -43,8 +55,11 @@
       "input": {
         "buyerHasRightToFix": true,
         "buyerFixed": false,
-        "timeExpired": true,
-        "sellerActsInReasonableTime": false
+        "agreedTimeExpired": true,
+        "sellerActsInReasonableTime": false,
+        "timeAgreed": true,
+        "demandReceived": false,
+        "reasonableTimeAfterDemandPassed": false
       },
       "supports": false
     },
@@ -52,10 +67,49 @@
       "input": {
         "buyerHasRightToFix": false,
         "buyerFixed": false,
-        "timeExpired": true,
-        "sellerActsInReasonableTime": true
+        "agreedTimeExpired": true,
+        "sellerActsInReasonableTime": true,
+        "timeAgreed": true,
+        "demandReceived": false,
+        "reasonableTimeAfterDemandPassed": false
       },
       "supports": false
+    },
+    {
+      "input": {
+        "buyerHasRightToFix": true,
+        "buyerFixed": false,
+        "agreedTimeExpired": false,
+        "sellerActsInReasonableTime": true,
+        "timeAgreed": false,
+        "demandReceived": false,
+        "reasonableTimeAfterDemandPassed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buyerHasRightToFix": true,
+        "buyerFixed": false,
+        "agreedTimeExpired": false,
+        "sellerActsInReasonableTime": true,
+        "timeAgreed": false,
+        "demandReceived": true,
+        "reasonableTimeAfterDemandPassed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buyerHasRightToFix": true,
+        "buyerFixed": false,
+        "agreedTimeExpired": false,
+        "sellerActsInReasonableTime": true,
+        "timeAgreed": false,
+        "demandReceived": true,
+        "reasonableTimeAfterDemandPassed": true
+      },
+      "supports": true
     }
   ]
 }
