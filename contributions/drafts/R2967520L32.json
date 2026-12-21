@@ -2,20 +2,22 @@
   "source": "R2967520L32:ed605c6d6c5297fdd9bf88c73430ae208d3a4af7f2739075aefabd13333d3d7f",
   "quote": "הוראות [[סעיפים 3]] [[ו-4]] יחולו, בשינויים המחויבים לפי הענין, על הודעה מוקדמת להתפטרות",
   "effect": "The monthly-salaried employee's resignation notice is long enough under §5 read with §3, during the first year of work.",
-  "limits": "Models §5 applied to §3(1)-(2) only, for an employee paid monthly (עובד במשכורת, as in §12 of the Severance Pay Law) in the first 12 months. monthsWorked is completed months of work. During the first six months the notice is one day per month worked. From the seventh month to the end of the first year it is 6 days plus two and a half days per month in that period; the model compares twice the notice with 12 + 5 for each such month (written as noticeDays * 2 + 18 >= monthsWorked * 5). After the first year the notice is a month, which is not modeled. Employees paid by the day or hour (§4), how days are counted, waivers and pay in lieu (§7) are not modeled. Fictional inputs only. A failed test leaves other grounds open.",
+  "limits": "The caller checks the actual first-year interval from the start date and supplies completed months. Example 5 models the last point of year one with 12 months credited. Example 9 is one year plus a day with the same 12 completed months. After year one, §3(3) uses a separate one-month rule. This whole-day test covers §5 with §3(1) and (2) only. It uses twice the required notice to preserve half-day increments. Waivers and payment in lieu are separate.",
   "facts": {
     "monthlySalaried": "Bool",
     "monthsWorked": "Nat",
-    "noticeDays": "Nat"
+    "noticeDays": "Nat",
+    "withinFirstYear": "Bool"
   },
-  "when": "monthlySalaried and monthsWorked >= 1 and monthsWorked <= 12 and ((monthsWorked <= 6 and noticeDays >= monthsWorked) or (monthsWorked > 6 and noticeDays * 2 + 18 >= monthsWorked * 5))",
+  "when": "withinFirstYear and monthlySalaried and monthsWorked >= 1 and monthsWorked <= 12 and ((monthsWorked <= 6 and noticeDays >= monthsWorked) or (monthsWorked > 6 and noticeDays * 2 + 18 >= monthsWorked * 5))",
   "requires": "monthsWorked <= 12 and noticeDays >= 1",
   "examples": [
     {
       "input": {
         "monthlySalaried": true,
         "monthsWorked": 3,
-        "noticeDays": 3
+        "noticeDays": 3,
+        "withinFirstYear": true
       },
       "supports": true
     },
@@ -23,7 +25,8 @@
       "input": {
         "monthlySalaried": true,
         "monthsWorked": 3,
-        "noticeDays": 2
+        "noticeDays": 2,
+        "withinFirstYear": true
       },
       "supports": false
     },
@@ -31,7 +34,8 @@
       "input": {
         "monthlySalaried": true,
         "monthsWorked": 7,
-        "noticeDays": 9
+        "noticeDays": 9,
+        "withinFirstYear": true
       },
       "supports": true
     },
@@ -39,7 +43,8 @@
       "input": {
         "monthlySalaried": true,
         "monthsWorked": 7,
-        "noticeDays": 8
+        "noticeDays": 8,
+        "withinFirstYear": true
       },
       "supports": false
     },
@@ -47,7 +52,8 @@
       "input": {
         "monthlySalaried": true,
         "monthsWorked": 12,
-        "noticeDays": 21
+        "noticeDays": 21,
+        "withinFirstYear": true
       },
       "supports": true
     },
@@ -55,7 +61,8 @@
       "input": {
         "monthlySalaried": true,
         "monthsWorked": 12,
-        "noticeDays": 20
+        "noticeDays": 20,
+        "withinFirstYear": true
       },
       "supports": false
     },
@@ -63,7 +70,8 @@
       "input": {
         "monthlySalaried": true,
         "monthsWorked": 13,
-        "noticeDays": 30
+        "noticeDays": 30,
+        "withinFirstYear": false
       },
       "supports": false
     },
@@ -71,7 +79,17 @@
       "input": {
         "monthlySalaried": false,
         "monthsWorked": 3,
-        "noticeDays": 3
+        "noticeDays": 3,
+        "withinFirstYear": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthlySalaried": true,
+        "monthsWorked": 12,
+        "noticeDays": 21,
+        "withinFirstYear": false
       },
       "supports": false
     }
