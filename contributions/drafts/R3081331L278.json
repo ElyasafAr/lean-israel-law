@@ -1,15 +1,18 @@
 {
   "source": "R3081331L278:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "חובת השיפוי של המבטח תהיה כשיעור הנזק שנגרם ובלבד שלא תעלה על הסכום שנתחייב בו בחוזה (להלן - סכום הביטוח)",
-  "effect": "The insurer's indemnity duty equals the damage caused.",
-  "limits": "Covers the first clause of §56(א) as an actual-loss rule where the damage is within the sum insured and no value was agreed. With damage of 50 and a sum insured of 100, the indemnity is 50 when no value was agreed; where the parties agreed an amount under §56(ד) (`agreedValueUnder56d`), the actual-loss branch does not apply and the agreed amount is not modeled. Indexation and larger damage are not modeled.",
+  "effect": "The §56(a) actual-loss calculation uses the covered damage amount within the applicable insurance limit, before any further adjustments.",
+  "limits": "This is a property policy with no agreed-value term under §56(d). sumInsured is the applicable limit after any indexation. Compare the two formation values separately for §60. A loss of 50 within a limit of 100 passes this branch at formation values 100 and 100. With 100 insured on property worth 200 at formation, §60 requires separate analysis. excludedClass covers reinsurance, marine and aviation insurance and any applicable exclusion order. Deductibles and final payment are outside this calculation.",
   "facts": {
     "damageCoveredByPolicy": "Bool",
     "agreedValueUnder56d": "Bool",
     "damageAmount": "Nat",
-    "sumInsured": "Nat"
+    "sumInsured": "Nat",
+    "sumInsuredAtFormation": "Nat",
+    "propertyValueAtFormation": "Nat",
+    "excludedClass": "Bool"
   },
-  "when": "damageCoveredByPolicy and not agreedValueUnder56d and damageAmount <= sumInsured",
+  "when": "damageCoveredByPolicy and not agreedValueUnder56d and damageAmount <= sumInsured and not excludedClass and sumInsuredAtFormation >= propertyValueAtFormation",
   "requires": "damageAmount <= sumInsured",
   "examples": [
     {
@@ -17,7 +20,10 @@
         "damageCoveredByPolicy": true,
         "agreedValueUnder56d": false,
         "damageAmount": 50,
-        "sumInsured": 100
+        "sumInsured": 100,
+        "sumInsuredAtFormation": 100,
+        "propertyValueAtFormation": 100,
+        "excludedClass": false
       },
       "supports": true
     },
@@ -26,7 +32,10 @@
         "damageCoveredByPolicy": true,
         "agreedValueUnder56d": false,
         "damageAmount": 100,
-        "sumInsured": 100
+        "sumInsured": 100,
+        "sumInsuredAtFormation": 100,
+        "propertyValueAtFormation": 100,
+        "excludedClass": false
       },
       "supports": true
     },
@@ -35,7 +44,10 @@
         "damageCoveredByPolicy": true,
         "agreedValueUnder56d": false,
         "damageAmount": 101,
-        "sumInsured": 100
+        "sumInsured": 100,
+        "sumInsuredAtFormation": 100,
+        "propertyValueAtFormation": 100,
+        "excludedClass": false
       },
       "supports": false
     },
@@ -44,7 +56,10 @@
         "damageCoveredByPolicy": true,
         "agreedValueUnder56d": true,
         "damageAmount": 50,
-        "sumInsured": 100
+        "sumInsured": 100,
+        "sumInsuredAtFormation": 100,
+        "propertyValueAtFormation": 100,
+        "excludedClass": false
       },
       "supports": false
     },
@@ -53,7 +68,34 @@
         "damageCoveredByPolicy": false,
         "agreedValueUnder56d": false,
         "damageAmount": 50,
-        "sumInsured": 100
+        "sumInsured": 100,
+        "sumInsuredAtFormation": 100,
+        "propertyValueAtFormation": 100,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "damageCoveredByPolicy": true,
+        "agreedValueUnder56d": false,
+        "damageAmount": 50,
+        "sumInsured": 100,
+        "sumInsuredAtFormation": 100,
+        "propertyValueAtFormation": 200,
+        "excludedClass": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "damageCoveredByPolicy": true,
+        "agreedValueUnder56d": false,
+        "damageAmount": 50,
+        "sumInsured": 100,
+        "sumInsuredAtFormation": 100,
+        "propertyValueAtFormation": 100,
+        "excludedClass": true
       },
       "supports": false
     }
