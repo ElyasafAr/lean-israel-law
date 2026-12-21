@@ -1,0 +1,262 @@
+{
+  "source": "R2967511L21:5add7b47b8e7cc46a138879fefa9226b4d3a297d317d8109f4f21b59401be1ca",
+  "quote": "עובד שהוא הורה של אדם עם מוגבלות, ועבד שנה לפחות אצל אותו מעסיק או באותו מקום עבודה, זכאי לזקוף עד 18 ימים בשנה של היעדרות על חשבון תקופת המחלה הצבורה שלו או על חשבון ימי החופשה המגיעים לו",
+  "effect": "The parent may charge the requested whole days for necessary personal assistance to the chosen leave balance under §1ב(a).",
+  "limits": "Use the remaining balance of accrued sick leave or annual leave chosen by the employee. Count prior charges in the year including §§1 and 1א days for this child. Service is with the same employer or workplace. Use the statutory disability definition. The transient exclusion requires a nonpermanent condition expected to pass within 60 days of onset without recurrence. The spouse flags concern this entitlement or assistance and otherUsedExtra concerns this person. Fractional days, hourly entitlements and guardians are separate.",
+  "facts": {
+    "parentOfDisabled": "Bool",
+    "monthsWorked": "Nat",
+    "daysRequested": "Nat",
+    "spouseEmployeeNotAbsent": "Bool",
+    "spouseSelfEmployedNotAbsent": "Bool",
+    "singleParent": "Bool",
+    "soleCustody": "Bool",
+    "otherUsedExtra": "Bool",
+    "transientDisability": "Bool",
+    "assistanceRequiresAbsence": "Bool",
+    "availableLeaveDays": "Nat",
+    "priorDaysThisYear": "Nat"
+  },
+  "when": "assistanceRequiresAbsence and daysRequested > 0 and daysRequested <= availableLeaveDays and parentOfDisabled and monthsWorked >= 12 and not transientDisability and (priorDaysThisYear + daysRequested <= 18 or (priorDaysThisYear + daysRequested <= 36 and (spouseEmployeeNotAbsent or spouseSelfEmployedNotAbsent or singleParent or soleCustody) and not otherUsedExtra))",
+  "requires": "monthsWorked >= 12 and priorDaysThisYear + daysRequested <= 36",
+  "examples": [
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 12,
+        "daysRequested": 18,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 11,
+        "daysRequested": 5,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysRequested": 19,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysRequested": 36,
+        "spouseEmployeeNotAbsent": true,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysRequested": 37,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": true,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysRequested": 30,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": true,
+        "otherUsedExtra": true,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysRequested": 10,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": true,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": false,
+        "monthsWorked": 24,
+        "daysRequested": 10,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 12,
+        "daysRequested": 18,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 0,
+        "priorDaysThisYear": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 12,
+        "daysRequested": 18,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": false,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 12,
+        "daysRequested": 18,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 12,
+        "daysRequested": 17,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 17,
+        "priorDaysThisYear": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 24,
+        "daysRequested": 36,
+        "spouseEmployeeNotAbsent": true,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "parentOfDisabled": true,
+        "monthsWorked": 12,
+        "daysRequested": 0,
+        "spouseEmployeeNotAbsent": false,
+        "spouseSelfEmployedNotAbsent": false,
+        "singleParent": false,
+        "soleCustody": false,
+        "otherUsedExtra": false,
+        "transientDisability": false,
+        "assistanceRequiresAbsence": true,
+        "availableLeaveDays": 36,
+        "priorDaysThisYear": 0
+      },
+      "supports": false
+    }
+  ]
+}
