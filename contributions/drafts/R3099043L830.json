@@ -1,29 +1,33 @@
 {
   "source": "R3099043L830:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
-  "quote": ": (4) להיכנס למקום העסק בכל עת סבירה, ובלבד שלא ייכנס למקום המשמש למגורים אלא לפי צו של בית משפט",
+  "quote": ": (4) להיכנס למקום העסק בכל עת סבירה, ובלבד שלא ייכנס למקום המשמש למגורים אלא לפי צו של בית משפט; חובת ההזדהות וענידת התג לפי [[סעיף 20ב]] לא תחול לעניין סמכות זו.",
   "effect": "The Commissioner or an inspector may enter the place.",
-  "limits": "Covers the entry power in §21(4) for the Commissioner and for an inspector separately. An inspector may use the power only after identifying themselves under §20ב, visibly wearing the identifying badge and holding the inspector's certificate (`inspectorIdentifiedWithBadgeAndCertificate`); an inspector who has yet to identify themselves does not get permission to enter. The Commissioner case has no such prerequisite here. Other powers are not modeled.",
+  "limits": "For supervision under this law, the Commissioner or an inspector acting on duty must meet the business, reasonable-time and residence conditions in §21(4). Its final sentence waives identification and wearing a badge. Example 2 is an on-duty inspector carrying a certificate without a badge. Example 3 lacks the certificate. The separate §20ב(2) requirement is represented by possession and, if requested, presentation. These inspector conditions apply only to the inspector branch. Entry to residential premises still requires a court order.",
   "facts": {
     "isCommissioner": "Bool",
     "isInspector": "Bool",
-    "inspectorIdentifiedWithBadgeAndCertificate": "Bool",
+    "inspectorHasCertificate": "Bool",
     "isPlaceOfBusiness": "Bool",
     "reasonableTime": "Bool",
     "usedAsResidence": "Bool",
-    "courtOrder": "Bool"
+    "courtOrder": "Bool",
+    "presentationRequested": "Bool",
+    "certificatePresented": "Bool"
   },
-  "when": "isPlaceOfBusiness and reasonableTime and (not usedAsResidence or courtOrder) and (isCommissioner or (isInspector and inspectorIdentifiedWithBadgeAndCertificate))",
+  "when": "isPlaceOfBusiness and reasonableTime and (not usedAsResidence or courtOrder) and (isCommissioner or (isInspector and inspectorHasCertificate and (not presentationRequested or certificatePresented)))",
   "requires": "isPlaceOfBusiness and reasonableTime",
   "examples": [
     {
       "input": {
         "isCommissioner": true,
         "isInspector": false,
-        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "inspectorHasCertificate": false,
         "isPlaceOfBusiness": true,
         "reasonableTime": true,
         "usedAsResidence": false,
-        "courtOrder": false
+        "courtOrder": false,
+        "presentationRequested": false,
+        "certificatePresented": false
       },
       "supports": true
     },
@@ -31,11 +35,13 @@
       "input": {
         "isCommissioner": false,
         "isInspector": true,
-        "inspectorIdentifiedWithBadgeAndCertificate": true,
+        "inspectorHasCertificate": true,
         "isPlaceOfBusiness": true,
         "reasonableTime": true,
         "usedAsResidence": false,
-        "courtOrder": false
+        "courtOrder": false,
+        "presentationRequested": false,
+        "certificatePresented": false
       },
       "supports": true
     },
@@ -43,11 +49,13 @@
       "input": {
         "isCommissioner": false,
         "isInspector": true,
-        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "inspectorHasCertificate": false,
         "isPlaceOfBusiness": true,
         "reasonableTime": true,
         "usedAsResidence": false,
-        "courtOrder": false
+        "courtOrder": false,
+        "presentationRequested": false,
+        "certificatePresented": false
       },
       "supports": false
     },
@@ -55,11 +63,13 @@
       "input": {
         "isCommissioner": false,
         "isInspector": false,
-        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "inspectorHasCertificate": false,
         "isPlaceOfBusiness": true,
         "reasonableTime": true,
         "usedAsResidence": false,
-        "courtOrder": false
+        "courtOrder": false,
+        "presentationRequested": false,
+        "certificatePresented": false
       },
       "supports": false
     },
@@ -67,11 +77,13 @@
       "input": {
         "isCommissioner": true,
         "isInspector": false,
-        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "inspectorHasCertificate": false,
         "isPlaceOfBusiness": true,
         "reasonableTime": true,
         "usedAsResidence": true,
-        "courtOrder": false
+        "courtOrder": false,
+        "presentationRequested": false,
+        "certificatePresented": false
       },
       "supports": false
     },
@@ -79,11 +91,13 @@
       "input": {
         "isCommissioner": true,
         "isInspector": false,
-        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "inspectorHasCertificate": false,
         "isPlaceOfBusiness": true,
         "reasonableTime": true,
         "usedAsResidence": true,
-        "courtOrder": true
+        "courtOrder": true,
+        "presentationRequested": false,
+        "certificatePresented": false
       },
       "supports": true
     },
@@ -91,11 +105,13 @@
       "input": {
         "isCommissioner": true,
         "isInspector": false,
-        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "inspectorHasCertificate": false,
         "isPlaceOfBusiness": true,
         "reasonableTime": false,
         "usedAsResidence": false,
-        "courtOrder": false
+        "courtOrder": false,
+        "presentationRequested": false,
+        "certificatePresented": false
       },
       "supports": false
     },
@@ -103,13 +119,71 @@
       "input": {
         "isCommissioner": true,
         "isInspector": false,
-        "inspectorIdentifiedWithBadgeAndCertificate": false,
+        "inspectorHasCertificate": false,
         "isPlaceOfBusiness": false,
         "reasonableTime": true,
         "usedAsResidence": false,
-        "courtOrder": false
+        "courtOrder": false,
+        "presentationRequested": false,
+        "certificatePresented": false
       },
       "supports": false
+    },
+    {
+      "input": {
+        "isCommissioner": false,
+        "isInspector": true,
+        "inspectorHasCertificate": true,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": false,
+        "courtOrder": false,
+        "presentationRequested": true,
+        "certificatePresented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommissioner": false,
+        "isInspector": true,
+        "inspectorHasCertificate": true,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": false,
+        "courtOrder": false,
+        "presentationRequested": true,
+        "certificatePresented": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommissioner": false,
+        "isInspector": true,
+        "inspectorHasCertificate": true,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": true,
+        "courtOrder": false,
+        "presentationRequested": false,
+        "certificatePresented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommissioner": false,
+        "isInspector": true,
+        "inspectorHasCertificate": true,
+        "isPlaceOfBusiness": true,
+        "reasonableTime": true,
+        "usedAsResidence": true,
+        "courtOrder": true,
+        "presentationRequested": false,
+        "certificatePresented": false
+      },
+      "supports": true
     }
   ]
 }
