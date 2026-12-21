@@ -1,0 +1,79 @@
+{
+  "source": "R2935261L27:d23830bd53925d55f72e9c8158d9cab88def50e02193206f28fa84af91730663",
+  "quote": "הוקטן החיוב הנערב, על פי הסכם בין החייב לבין הנושה או על פי ויתור של הנושה, מופטר הערב במידה שהופטר החייב",
+  "effect": "For a guarantee covering the full obligation, the proposed release matches the debtor's release under §5(a) following an agreed reduction or creditor waiver.",
+  "limits": "All amounts use the same fictional units. fullCoverage requires a valid guarantee of the entire obligation with no narrower cap under §§1(b) and 4. guarantorReleasedUnits is the proposed release being checked. If only 1,000 units were guaranteed, set fullCoverage to false even when both amounts entered are 5,000. Partial coverage, interest, other changes, the existence of a waiver or agreement, and other grounds of release are left open.",
+  "facts": {
+    "obligationReducedByAgreementOrWaiver": "Bool",
+    "debtorReleasedUnits": "Nat",
+    "guarantorReleasedUnits": "Nat",
+    "fullCoverage": "Bool"
+  },
+  "when": "fullCoverage and obligationReducedByAgreementOrWaiver and debtorReleasedUnits > 0 and guarantorReleasedUnits == debtorReleasedUnits",
+  "requires": "fullCoverage and obligationReducedByAgreementOrWaiver and debtorReleasedUnits > 0",
+  "examples": [
+    {
+      "input": {
+        "obligationReducedByAgreementOrWaiver": true,
+        "debtorReleasedUnits": 5000,
+        "guarantorReleasedUnits": 5000,
+        "fullCoverage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "obligationReducedByAgreementOrWaiver": true,
+        "debtorReleasedUnits": 5000,
+        "guarantorReleasedUnits": 4999,
+        "fullCoverage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligationReducedByAgreementOrWaiver": true,
+        "debtorReleasedUnits": 5000,
+        "guarantorReleasedUnits": 5001,
+        "fullCoverage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligationReducedByAgreementOrWaiver": true,
+        "debtorReleasedUnits": 0,
+        "guarantorReleasedUnits": 0,
+        "fullCoverage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligationReducedByAgreementOrWaiver": false,
+        "debtorReleasedUnits": 3000,
+        "guarantorReleasedUnits": 3000,
+        "fullCoverage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligationReducedByAgreementOrWaiver": true,
+        "debtorReleasedUnits": 1,
+        "guarantorReleasedUnits": 1,
+        "fullCoverage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "obligationReducedByAgreementOrWaiver": true,
+        "debtorReleasedUnits": 5000,
+        "guarantorReleasedUnits": 5000,
+        "fullCoverage": false
+      },
+      "supports": false
+    }
+  ]
+}
