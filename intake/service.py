@@ -148,10 +148,13 @@ class Service:
         with self.transaction() as db:
             self._expire(db)
             job = self._find(db, account[0], identifier)
-            if (job["pr"] and job["state"] not in FINAL | WORK and not job["attempts"]
-                    and self.now() - job["updated"] >= 45):
-                db.execute("UPDATE jobs SET due=? WHERE id=?", (int(self.now()), identifier))
-        return self._public(job)
+            now = int(self.now())
+            refreshing = (job["pr"] is not None and job["state"] not in FINAL | WORK
+                          and not job["attempts"] and now - job["updated"] >= 45)
+            if refreshing:
+                # Repeated browser polls must not move a pending check to the back of the queue.
+                db.execute("UPDATE jobs SET due=min(due, ?) WHERE id=?", (now, identifier))
+        return dict(self._public(job), refreshing=refreshing)
 
     def tasks(self, size):
         require(type(size) is int and size in contribute.SIZES, "Choose 1, 5 or 10 sections.")

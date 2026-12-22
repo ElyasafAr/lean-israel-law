@@ -66,6 +66,8 @@ formatted draft. Every ID belongs to one account.
 
 Writes return 202 and a `Location` header. Use the same ID throughout.
 Poll every few seconds while work is pending and back off during review.
+When a status read returns `refreshing: true`, a review check is pending.
+Read again in a few seconds to get the latest feedback.
 Times are Unix seconds except reviewer timestamps, which use ISO 8601.
 
 | State | Next step |

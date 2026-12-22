@@ -117,9 +117,17 @@ class TestIntake(unittest.TestCase):
         self.assertEqual(self.status()["state"], "in_review")
         self.assertNotIn("pr", self.status())
         self.backend.review_state = "changes_requested"
-        self.now += 60
-        self.status()
+        self.now += 44
+        self.assertFalse(self.status()["refreshing"])
+        self.now += 1
+        self.assertTrue(self.status()["refreshing"])
+        due = self.now
+        self.now += 2
+        self.assertTrue(self.status()["refreshing"])
+        with self.service.transaction() as db:
+            self.assertEqual(db.execute("SELECT due FROM jobs WHERE id=?", (self.id,)).fetchone()[0], due)
         self.service.work()
+        self.assertFalse(self.status()["refreshing"])
         self.assertEqual(self.status()["feedback"][0]["text"], "Please check day zero.")
         self.assertEqual(self.status()["state"], "changes_requested")
         drafts[key]["limits"] = "Day zero is included in this example."

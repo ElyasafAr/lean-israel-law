@@ -122,6 +122,7 @@ function showState() {
   $("state").parentElement.classList.toggle("good", ["merged", "previewed"].includes(job.state));
   $("detail").textContent = explain(job.notice) || (job.state === "merged" ?
     tr("הטיוטה עדיין כפופה לבדיקת הפרשנות המשפטית.", "Legal interpretation remains subject to review.") : "");
+  if (job.refreshing) $("detail").textContent = tr("בודקים אם יש עדכונים מהצוות…", "Checking for reviewer updates…");
   $("expiry").textContent = job.expires && editable.includes(job.state)
     ? tr("שמור עד ", "Reserved until ") + new Date(job.expires * 1000).toLocaleString(document.documentElement.lang)
     : "";
@@ -168,8 +169,9 @@ function openJob(job, reset) {
     $("title").focus();
   }
   showState();
-  if (checking.includes(job.state) || ["in_review","changes_requested"].includes(job.state)) {
-    timer = setTimeout(poll, checking.includes(job.state) ? 1600 : 30000);
+  const pendingCheck = job.refreshing || checking.includes(job.state);
+  if (pendingCheck || ["in_review","changes_requested"].includes(job.state)) {
+    timer = setTimeout(poll, pendingCheck ? 1600 : 30000);
   }
 }
 async function poll() {
