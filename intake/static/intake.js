@@ -19,6 +19,7 @@ const checking = ["queued", "reserving", "publishing"];
 const editable = ["claimed", "needs_changes", "changes_requested", "in_review"];
 let token = "", preview = false, size = 1, offer, current, historyRows = [], credit = "";
 let timer, dirty = false, pending = false;
+let publicAccess = false, session = false;
 const label = job => tr(...states[job.state]);
 function explain(message) {
   if (document.documentElement.lang !== "he") return message;
@@ -35,6 +36,8 @@ function explain(message) {
     "Lean could not prove that 'when' implies 'requires'. Check limits and counterexamples.":
       "Lean לא הצליח להוכיח שהכלל מחייב את התנאי ההכרחי. בדקו חריגים ומקרי גבול.",
     "Enter a valid personal access key.": "יש להזין קוד גישה אישי תקף.",
+    "Too many requests. Please try again later.": "הגעתם למגבלת הבקשות. נסו שוב מאוחר יותר.",
+    "Please enable cookies and reopen the workspace.": "יש לאפשר עוגיות ולפתוח מחדש את מרחב ההתנדבות.",
     "Finish the current assignment before reserving another.": "יש לסיים את המשימה ששמרתם לפני בחירת משימה חדשה.",
     "Already reserved. Pick another assignment.": "הסעיף כבר שמור. בחרו משימה אחרת.",
     "Service temporarily unavailable. Your work is saved. Retrying automatically.":
@@ -105,7 +108,8 @@ function historyView() {
   }
 }
 async function home() {
-  const data = await request("/submissions");
+  const guest = publicAccess && !token;
+  const data = guest && !session ? {credit:"", submissions:[]} : await request("/submissions");
   clearTimeout(timer);
   current = null;
   dirty = false;
@@ -113,7 +117,9 @@ async function home() {
   historyRows = data.submissions;
   $("offer").hidden = $("login").hidden = $("work").hidden = true;
   $("start").hidden = $("workspace").hidden = false;
-  $("logout").hidden = preview;
+  $("logout").hidden = !token;
+  $("browserInfo").hidden = !guest;
+  $("forget").hidden = !session;
   historyView();
 }
 function showState() {
@@ -226,9 +232,26 @@ $("login").onsubmit = event => {
   action(async () => {
     token = $("key").value.trim();
     $("key").value = "";
-    await home();
+    try { await home(); }
+    catch (e) { token = ""; throw e; }
   });
 };
+$("signin").onclick = () => {
+  $("workspace").hidden = true;
+  $("cancelLogin").hidden = $("login").hidden = false;
+  $("key").focus();
+};
+$("cancelLogin").onclick = () => {
+  $("key").value = "";
+  $("message").hidden = $("login").hidden = true;
+  $("workspace").hidden = false;
+};
+$("forget").onclick = () => action(async () => {
+  if (!window.confirm(tr("הגישה להגשות שלך בדפדפן הזה תאבד. להמשיך?",
+    "You will lose access to your submissions in this browser. Continue?"))) return;
+  await request("/session", "DELETE", {});
+  location.reload();
+});
 $("logout").onclick = () => {
   if (confirmExit()) { dirty = false; token = ""; location.reload(); }
 };
@@ -245,6 +268,13 @@ $("pick").onclick = () => action(async () => {
   $("offer").hidden = false;
 });
 $("claim").onclick = () => action(async () => {
+  if (publicAccess && !token && !session) {
+    await request("/session", "POST", {});
+    // Verify the cookie round trip before publishing a reservation.
+    await request("/submissions");
+    session = true;
+    $("forget").hidden = false;
+  }
   const job = await request("/claim", "POST", {keys:offer.keys, publish:true});
   openJob(job, true);
 });
@@ -285,9 +315,19 @@ window.addEventListener("beforeunload", event => {
   if (dirty) { event.preventDefault(); event.returnValue = ""; }
 });
 action(async () => {
-  preview = (await request("/mode")).preview;
+  const params = new URLSearchParams(location.search);
+  if (params.get("lang") === "en") document.documentElement.lang = "en";
+  const requestedSize = Number(params.get("size"));
+  if ([1,5,10].includes(requestedSize)) {
+    size = requestedSize;
+    for (const button of $("sizes").children) button.setAttribute("aria-pressed", Number(button.value) === size);
+  }
+  const mode = await request("/mode");
+  preview = mode.preview;
+  publicAccess = !!mode.public;
+  session = !!mode.session;
   $("preview").hidden = !preview;
   translate();
-  if (preview) await home();
+  if (preview || publicAccess) await home();
   else $("login").hidden = false;
 });

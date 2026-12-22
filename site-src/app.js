@@ -40,6 +40,16 @@
     const status = invite.querySelector(".task-feedback");
     const repo = "https://github.com/matanpaul/lean-israel-law";
     const sizes = invite.querySelector(".task-size");
+    const workspace = invite.querySelector("[data-workspace]");
+    function updateWorkspace() {
+      const url = new URL(workspace.href);
+      url.searchParams.set("lang", root.lang);
+      url.searchParams.set("size", sizes.querySelector("input:checked").value);
+      workspace.href = url.href;
+    }
+    updateWorkspace();
+    document.addEventListener("langchange", updateWorkspace);
+    sizes.addEventListener("change", updateWorkspace);
     function task() {
       const size = sizes.querySelector("input:checked").value;
       const single = size === "1";

@@ -56,3 +56,29 @@ jobs:
           name: pension-previews
           path: ${{ runner.temp }}/pension-previews
           retention-days: 7
+
+  volunteer:
+    name: Deploy volunteer workspace
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'matanpaul/lean-israel-law'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: volunteer-production
+      url: https://volunteer-production-9d45eae4.up.railway.app/
+    concurrency:
+      group: volunteer-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Package committed inputs and install the pinned Railway CLI
+        run: |
+          echo "BUNDLE=$(bash intake/bundle.sh "$GITHUB_SHA")" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/railway" --no-audit --no-fund @railway/cli@5.91.2
+          echo "$RUNNER_TEMP/railway/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Deploy changed inputs and verify Railway health
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: bash intake/deploy.sh

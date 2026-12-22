@@ -1,4 +1,4 @@
-"""Small durable, single-worker intake queue. All edits are scoped to an invite."""
+"""Small durable, single-worker intake queue. All edits are scoped to one account."""
 from contextlib import contextmanager
 import hashlib
 import json
@@ -60,6 +60,8 @@ class Service:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS accounts(
                     id INTEGER PRIMARY KEY, digest TEXT UNIQUE, credit TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS sessions(
+                    digest TEXT PRIMARY KEY, owner INTEGER UNIQUE NOT NULL, expires INTEGER NOT NULL);
                 CREATE TABLE IF NOT EXISTS jobs(
                     id TEXT PRIMARY KEY, owner INTEGER, state TEXT, due INTEGER, data TEXT);
                 CREATE INDEX IF NOT EXISTS inbox ON jobs(owner, state);
@@ -104,6 +106,7 @@ class Service:
                                 (None if revoke else token_hash(token), account))
             if result.rowcount != 1:
                 raise ValueError("Unknown account number")
+            db.execute("DELETE FROM sessions WHERE owner=?", (account,))
         return token if not revoke else None
 
     def auth(self, token):
@@ -134,8 +137,10 @@ class Service:
         return json.loads(row[0])
 
     def _held(self, db):
-        rows = db.execute("SELECT state, data FROM jobs")
-        return {key for state, data in rows if state not in FINAL for key in json.loads(data)["keys"]}
+        marks = ",".join("?" for _ in FINAL)
+        rows = db.execute(f"SELECT json_extract(data, '$.keys') FROM jobs WHERE state NOT IN ({marks})",
+                          tuple(FINAL))
+        return {key for (keys,) in rows for key in json.loads(keys)}
 
     def _sections(self, keys):
         return [dict(self.queue[key], key=key, draft=template(self.queue[key]),

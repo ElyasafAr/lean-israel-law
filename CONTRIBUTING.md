@@ -2,7 +2,8 @@
 
 ## Use a volunteer workspace
 
-With an invitation, open the address from the maintainer and enter your personal key.
+[Open the workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en) in a browser you control.
+No invitation or GitHub account is required. Use the same browser when you return.
 Pick one, five or ten related sections, confirm a reservation and submit the JSON.
 The workspace runs Lean and shows feedback in **My submissions**. You can correct
 one section at a time. The team handles GitHub and the review. See the

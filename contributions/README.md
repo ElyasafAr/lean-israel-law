@@ -1,7 +1,8 @@
 # Contribute one section or a batch
 
-If you have an invitation to a [volunteer workspace](../intake/README.md), you can
-reserve a task, submit drafts and follow review feedback in a browser or via HTTP.
+[Open the workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en) to reserve a task, submit drafts
+and follow feedback in the same browser. Anyone can start. See the
+[workspace guide](../intake/README.md) for session and API details.
 The instructions below cover the existing local workflow.
 
 [Copy a task for your assistant](https://matanpaul.github.io/lean-israel-law/#contribute)
