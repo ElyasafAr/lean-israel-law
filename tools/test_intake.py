@@ -61,17 +61,100 @@ class TestIntake(unittest.TestCase):
         self.other = self.service.auth(self.service.invite()[1])
         self.app = Application(self.service)
 
-    def request(self, method, path, data=None, *, token=None, origin="", query=""):
+    def request(self, method, path, data=None, *, token=None, origin="", query="", guest=False,
+                cookie="", ip="192.0.2.1", site="same-origin"):
         body = (data if isinstance(data, bytes) else json.dumps(data).encode())
         env = {"PATH_INFO": path, "REQUEST_METHOD": method, "QUERY_STRING": query,
                "HTTP_ORIGIN": origin, "HTTP_HOST": "intake.test", "wsgi.url_scheme": "https",
                "wsgi.input": io.BytesIO(body), "CONTENT_TYPE": "application/json",
                "CONTENT_LENGTH": str(len(body)), "HTTP_AUTHORIZATION": "Bearer " +
                (token if token is not None else self.token)}
+        if guest:
+            del env["HTTP_AUTHORIZATION"]
+        env.update(HTTP_COOKIE=cookie, HTTP_X_REAL_IP=ip, HTTP_SEC_FETCH_SITE=site)
         result = []
         response = self.app(env, lambda status, headers: result.append((int(status[:3]), dict(headers))))
         self.assertEqual(result[0][1]["Cache-Control"], "no-store")
+        self.headers = result[0][1]
         return result[0][0], json.loads(response[0])
+
+    def browser(self, method, path, data=None, *, origin="https://intake.test", **kw):
+        return self.request(method, path, data, origin=origin, guest=True, **kw)
+
+    def start_session(self, **kw):
+        self.assertEqual(self.browser("POST", "/session", {}, **kw), (200, {"session": True}))
+        value = self.headers["Set-Cookie"]
+        for attr in ("__Host-volunteer=", "HttpOnly", "Secure", "Path=/", "SameSite=Strict"):
+            self.assertIn(attr, value)
+        return value.split(";")[0]
+
+    def test_public_browsing_and_private_guest_history(self):
+        self.assertEqual(self.browser("GET", "/tasks")[0], 401)
+        self.assertEqual(self.browser("POST", "/session", {})[0], 401)
+        self.app = Application(self.service, public=True, railway=True)
+        self.assertEqual(self.browser("GET", "/mode")[1], dict(public=True, session=False, preview=False))
+        status, offer = self.browser("GET", "/tasks", query="size=5")
+        self.assertEqual((status, len(offer["keys"])), (200, 5))
+        self.assertNotIn("Set-Cookie", self.headers)
+        body = dict(keys=offer["keys"], publish=True)
+        self.assertEqual(self.browser("POST", "/claim", body)[0], 401)
+        self.assertEqual(self.browser("GET", "/submissions")[0], 401)
+        a, b = self.start_session(), self.start_session()
+        self.assertNotEqual(a, b)
+        self.assertEqual(self.browser("POST", "/session", {}, cookie=a)[0], 200)
+        self.assertNotIn("Set-Cookie", self.headers)
+        self.assertTrue(self.browser("GET", "/mode", cookie=a)[1]["session"])
+        self.assertEqual(self.browser("POST", "/claim", dict(keys=offer["keys"]), cookie=a)[0], 400)
+        status, job = self.browser("POST", "/claim", body, cookie=a)
+        self.assertEqual(status, 202)
+        self.service.work()
+        path = "/submissions/" + job["id"]
+        self.assertEqual(self.browser("GET", path, cookie=b)[0], 404)
+        self.assertEqual(self.browser("GET", "/submissions", cookie=b)[1]["submissions"], [])
+        self.assertEqual(self.request("GET", path, cookie=a)[0], 404)  # bearer takes precedence
+        self.assertEqual(self.request("GET", path, token=a.split("=")[1])[0], 401)
+        self.assertEqual(self.browser("GET", path, cookie="__Host-volunteer=" + self.token)[0], 401)
+        drafts = {s["key"]: valid(s) for s in job["sections"]}
+        first = dict(id=job["id"], drafts=drafts, version=0, publish=True)
+        self.assertEqual(self.browser("POST", "/submit", first, cookie=b)[0], 404)
+        self.assertEqual(self.browser("POST", "/submit", first, cookie=a)[0], 202)
+        self.service.work()
+        self.service.work()
+        self.app = Application(Service(self.path, self.backend, queue=self.queue, now=lambda: self.now),
+                               public=True, railway=True)
+        self.assertEqual(self.browser("GET", path, cookie=a)[1]["state"], "in_review")
+        self.assertEqual(self.browser("PATCH", path, dict(version=1, drafts=drafts, publish=True),
+                                      cookie=b)[0], 404)
+        self.assertEqual(self.browser("DELETE", "/session", {}, cookie=a)[0], 200)
+        self.assertIn("Max-Age=0", self.headers["Set-Cookie"])
+        self.assertEqual(self.browser("GET", path, cookie=a)[0], 401)
+        self.assertEqual(self.browser("GET", "/submissions", cookie=b)[0], 200)
+        self.now += 90 * 86400
+        self.assertEqual(self.browser("GET", "/submissions", cookie=b)[0], 401)
+        self.assertEqual(self.request("GET", "/submissions")[0], 200)
+
+    def test_public_sessions_require_origin_and_limit_abuse_across_restarts(self):
+        self.app = Application(self.service, public=True, railway=True)
+        for origin in ("", "null", "https://somewhere.test", "http://intake.test"):
+            self.assertEqual(self.browser("POST", "/session", {}, origin=origin)[0], 403)
+        self.assertEqual(self.browser("POST", "/session", {}, site="cross-site")[0], 403)
+        first = self.start_session()
+        self.assertEqual(self.browser("POST", "/claim", {}, cookie=first, origin="")[0], 403)
+        self.assertEqual(self.browser("DELETE", "/session", {}, cookie=first, origin="")[0], 403)
+        for n in range(6):
+            self.assertEqual(self.browser("POST", "/claim", {}, cookie=self.start_session())[0], 400)
+        self.app = Application(self.service, public=True, railway=True)
+        self.assertEqual(self.browser("POST", "/claim", {}, cookie=first)[0], 429)
+        self.start_session()
+        self.assertEqual(self.browser("POST", "/session", {})[0], 429)
+        self.start_session(ip="192.0.2.2")
+        self.now += 601
+        self.start_session()
+        for n in range(8):
+            self.start_session(ip=f"2001:db8::{n}")
+        self.assertEqual(self.browser("POST", "/session", {}, ip="2001:db8::f")[0], 429)
+        self.assertNotIn(b"192.0.2.1", self.path.read_bytes())
+        self.assertNotIn(first.split("=")[1].encode(), self.path.read_bytes())
 
     def reserve(self, size=1):
         offer = self.service.tasks(size)

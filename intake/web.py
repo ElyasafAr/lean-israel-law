@@ -9,6 +9,7 @@ from urllib.parse import parse_qs
 import rule_drafts
 from . import ROOT
 from .service import Error, require
+from .visitors import Visitors
 
 STATIC = Path(__file__).with_name("static")
 FILES = {
@@ -41,22 +42,47 @@ def body(env):
 
 
 class Application:
-    def __init__(self, service, preview_key=None):
+    def __init__(self, service, preview_key=None, *, public=False, railway=False):
         self.service = service
         self.preview_key = preview_key
         if preview_key and not service.backend.demo:
             raise ValueError("Preview access cannot publish")
+        if public and (preview_key or service.backend.demo):
+            raise ValueError("Public sessions cannot share a preview account")
+        self.visitors = Visitors(service, railway=railway) if public else None
 
-    def route(self, env):
+    def route(self, env, headers):
         service = self.service
         path, method = env["PATH_INFO"], env["REQUEST_METHOD"]
+        visitors = self.visitors
         if path == "/mode" and method == "GET":
+            if visitors:
+                return 200, {"preview": False, "public": True, "session": bool(visitors.account(env))}
             return 200, {"preview": service.backend.demo}
-        require(not env.get("HTTP_ORIGIN") or env["HTTP_ORIGIN"] ==
-                env["wsgi.url_scheme"] + "://" + env.get("HTTP_HOST", ""), "Use the service origin.", 403)
+        origin = env.get("HTTP_ORIGIN", "")
+        require(not origin or origin == env["wsgi.url_scheme"] + "://" + env.get("HTTP_HOST", ""),
+                "Use the service origin.", 403)
         auth = env.get("HTTP_AUTHORIZATION", "")
-        token = auth[7:] if auth.startswith("Bearer ") else ""
-        account = service.auth(self.preview_key or token)
+        if visitors and not auth:
+            if method != "GET":
+                require(origin and env["wsgi.url_scheme"] == "https"
+                        and env.get("HTTP_SEC_FETCH_SITE", "same-origin") == "same-origin",
+                        "Use the service origin.", 403)
+            if path == "/session" and method in {"POST", "DELETE"}:
+                require(not body(env), "Send an empty object.")
+                visitors.session(env, headers, end=method == "DELETE")
+                return 200, {"session": method == "POST"}
+            if path == "/tasks" and method == "GET":
+                visitors.limit(env, "browse")
+            else:
+                account = visitors.account(env)
+                require(account, "Please enable cookies and reopen the workspace.", 401)
+                if method in {"POST", "PATCH"} and (path in {"/claim", "/submit"}
+                                                    or path.startswith("/submissions/")):
+                    visitors.limit(env, "claim" if path == "/claim" else "submit")
+        else:
+            token = auth[7:] if auth.startswith("Bearer ") else ""
+            account = service.auth(self.preview_key or token)
         if path == "/tasks" and method == "GET":
             params = parse_qs(env.get("QUERY_STRING", ""), keep_blank_values=True)
             value = params.get("size", ["1"])
@@ -81,20 +107,21 @@ class Application:
 
     def __call__(self, env, start_response):
         path = env["PATH_INFO"]
+        headers = []
         mime = "application/json; charset=utf-8"
         if path in FILES and env["REQUEST_METHOD"] == "GET":
             file, mime = FILES[path]
             code, payload = 200, file.read_bytes()
         else:
             try:
-                code, data = self.route(env)
+                code, data = self.route(env, headers)
             except Error as exc:
                 code, data = exc.status, {"error": str(exc)}
             except Exception as exc:
                 logging.warning("Request failed (%s)", type(exc).__name__)
                 code, data = 503, {"error": "Temporarily unavailable. Try again shortly."}
             payload = json.dumps(data, ensure_ascii=False).encode()
-        headers = [
+        headers += [
             ("Content-Type", mime), ("Content-Length", str(len(payload))),
             ("Cache-Control", "no-store"), ("Referrer-Policy", "no-referrer"),
             ("X-Content-Type-Options", "nosniff"),
