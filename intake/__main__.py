@@ -8,6 +8,7 @@ import tempfile
 import threading
 import time
 
+from .auth import credentials
 from .github import GitHub
 from .service import Preview, Service
 from .web import Application, LIMIT
@@ -28,8 +29,9 @@ def run(service, args, preview_key=None):
     with open(str(service.path) + ".lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         threading.Thread(target=worker, name="intake", daemon=True).start()
-        print(f"Volunteer intake at http://127.0.0.1:{args.port}", flush=True)
-        serve(Application(service, preview_key), host="127.0.0.1", port=args.port,
+        host = "127.0.0.1" if preview_key else args.host
+        print(f"Volunteer intake at http://{host}:{args.port}", flush=True)
+        serve(Application(service, preview_key), host=host, port=args.port,
               max_request_body_size=LIMIT, url_scheme="https" if args.https else "http",
               threads=6, expose_tracebacks=False)
 
@@ -44,7 +46,9 @@ def main():
         actions.add_parser(command).add_argument("account", type=int)
     for command in ("serve", "preview"):
         serve = actions.add_parser(command)
-        serve.add_argument("--port", type=int, default=8787)
+        serve.add_argument("--port", type=int, default=os.environ.get("PORT", "8787") if command == "serve" else 8787)
+        if command == "serve":
+            serve.add_argument("--host", default="127.0.0.1")
         serve.add_argument("--https", action="store_true", help="Behind a same-origin TLS proxy")
     args = parser.parse_args()
     if args.command == "preview":
@@ -55,12 +59,15 @@ def main():
     if not args.db:
         parser.error("Set INTAKE_DB or pass --db before the command")
     if args.command == "serve":
-        required = ["INTAKE_REPO", "INTAKE_BOT", "INTAKE_TOKEN_FILE"]
+        required = ["INTAKE_REPO", "INTAKE_BOT"]
         if not all(os.environ.get(k) for k in required):
             parser.error("Set " + ", ".join(required))
-        backend = GitHub(*(os.environ[k] for k in required))
+        repo, bot = (os.environ[k] for k in required)
+        backend = GitHub(repo, bot, credentials(repo, bot))
         backend.snapshot()  # Fail closed on broken access or stale sources.
-        run(Service(args.db, backend), args)
+        service = Service(args.db, backend)
+        service.bind(repo, os.environ.get("INTAKE_FIRST_KEY_SHA256"))
+        run(service, args)
     else:
         service = Service(args.db, Preview(), queue={})
         if args.command == "invite":

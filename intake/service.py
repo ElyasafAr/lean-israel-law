@@ -66,6 +66,19 @@ class Service:
                 CREATE INDEX IF NOT EXISTS work ON jobs(due);
             """)
 
+    def bind(self, repo, initial_digest=None):
+        """Refuse a staging/production mix-up and allow one first invitation on an empty host."""
+        if initial_digest and not re.fullmatch(r"[a-f0-9]{64}", initial_digest):
+            raise ValueError("Initial invitation must be a SHA-256 digest")
+        with self.transaction() as db:
+            db.execute("CREATE TABLE IF NOT EXISTS binding (id INTEGER PRIMARY KEY, repo TEXT NOT NULL)")
+            db.execute("INSERT OR IGNORE INTO binding VALUES (1, ?)", (repo,))
+            if db.execute("SELECT repo FROM binding WHERE id=1").fetchone()[0] != repo:
+                raise ValueError("Database belongs to another repository")
+            if initial_digest:
+                db.execute("INSERT INTO accounts(digest,credit) SELECT ?, '' "
+                           "WHERE NOT EXISTS (SELECT 1 FROM accounts)", (initial_digest,))
+
     @contextmanager
     def transaction(self):
         db = sqlite3.connect(self.path, timeout=5)
