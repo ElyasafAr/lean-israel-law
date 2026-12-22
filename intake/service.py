@@ -1,0 +1,289 @@
+"""Small durable, single-worker intake queue. All edits are scoped to an invite."""
+from contextlib import contextmanager
+import hashlib
+import json
+import logging
+import re
+import secrets
+import sqlite3
+import threading
+import time
+
+import contribute
+from rule_drafts import template
+from .github import Conflict
+from .validation import canonical, check
+
+FINAL = {"closed", "merged", "expired", "conflict", "previewed"}
+WORK = {"reserving", "queued", "publishing"}
+REVIEW = {"in_review", "changes_requested"}
+MAX_DRAFT = 32768
+
+
+class Error(Exception):
+    def __init__(self, status, message):
+        self.status = status
+        super().__init__(message)
+
+
+def require(ok, message, status=400):
+    if not ok:
+        raise Error(status, message)
+
+
+def token_hash(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+class Preview:
+    """Local only. Cannot post reservations, create PRs or simulate approval."""
+    demo = True
+
+    def snapshot(self):
+        return None, {p.stem for p in contribute.DRAFTS.glob("*.json")}, {}
+
+    def reserve(self, job, title):
+        return None, int(time.time()) + 7 * 86400
+
+
+class Service:
+    def __init__(self, path, backend, *, queue=None, validator=check, now=time.time):
+        self.path = path
+        self.backend = backend
+        self.queue = contribute.inventory() if queue is None else queue
+        self.validator = validator
+        self.now = now
+        self.lock = threading.Lock()
+        self.cache = None
+        self.cache_lock = threading.Lock()
+        with self.transaction() as db:
+            db.executescript("""
+                CREATE TABLE IF NOT EXISTS accounts(
+                    id INTEGER PRIMARY KEY, digest TEXT UNIQUE, credit TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS jobs(
+                    id TEXT PRIMARY KEY, owner INTEGER, state TEXT, due INTEGER, data TEXT);
+                CREATE INDEX IF NOT EXISTS inbox ON jobs(owner, state);
+                CREATE INDEX IF NOT EXISTS work ON jobs(due);
+            """)
+
+    @contextmanager
+    def transaction(self):
+        db = sqlite3.connect(self.path, timeout=5)
+        try:
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                yield db
+        finally:
+            db.close()
+
+    def invite(self, credit=""):
+        if credit and not re.fullmatch(r"[a-zA-Z0-9א-ת][a-zA-Z0-9א-ת .'-]{0,59}", credit):
+            raise ValueError("Use a short display name without links or markup")
+        token = secrets.token_urlsafe(32)
+        with self.transaction() as db:
+            cursor = db.execute("INSERT INTO accounts(digest,credit) VALUES(?,?)", (token_hash(token), credit))
+        return cursor.lastrowid, token
+
+    def rotate(self, account, *, revoke=False):
+        token = secrets.token_urlsafe(32)
+        with self.transaction() as db:
+            result = db.execute("UPDATE accounts SET digest=? WHERE id=?",
+                                (None if revoke else token_hash(token), account))
+            if result.rowcount != 1:
+                raise ValueError("Unknown account number")
+        return token if not revoke else None
+
+    def auth(self, token):
+        with self.transaction() as db:
+            account = db.execute("SELECT id, credit FROM accounts WHERE digest=?",
+                                 (token_hash(token),)).fetchone()
+        require(account, "Enter a valid personal access key.", 401)
+        return account
+
+    def _save(self, db, job, delay=0):
+        now = int(self.now())
+        job["updated"] = now
+        due = None if job["state"] in FINAL or job["state"] == "claimed" or (
+            job["state"] == "needs_changes" and not job["pr"]) else now + delay
+        db.execute("INSERT OR REPLACE INTO jobs VALUES(?,?,?,?,?)",
+                   (job["id"], job["owner"], job["state"], due, json.dumps(job)))
+
+    def _expire(self, db):
+        for data, in db.execute("SELECT data FROM jobs WHERE state IN ('claimed','needs_changes')").fetchall():
+            job = json.loads(data)
+            if not job["pr"] and job["expires"] <= self.now():
+                job["state"] = "expired"
+                self._save(db, job)
+
+    def _find(self, db, owner, identifier):
+        row = db.execute("SELECT data FROM jobs WHERE id=? AND owner=?", (identifier, owner)).fetchone()
+        require(row, "Submission not found.", 404)
+        return json.loads(row[0])
+
+    def _held(self, db):
+        rows = db.execute("SELECT state, data FROM jobs")
+        return {key for state, data in rows if state not in FINAL for key in json.loads(data)["keys"]}
+
+    def _sections(self, keys):
+        return [dict(self.queue[key], key=key, draft=template(self.queue[key]),
+                     display=contribute.batch_labels(self.queue, [key])) for key in keys if key in self.queue]
+
+    def _public(self, job, *, full=True):
+        fields = ("id", "title", "state", "keys", "version", "expires", "updated", "credit", "notice")
+        if full:
+            fields += ("drafts", "problems", "feedback")
+        result = {k: job[k] for k in fields}
+        if full:
+            result["sections"] = self._sections(job["keys"])
+        return result
+
+    def listing(self, account):
+        with self.transaction() as db:
+            self._expire(db)
+            rows = db.execute("SELECT data FROM jobs WHERE owner=? ORDER BY rowid DESC", (account[0],))
+            jobs = [self._public(json.loads(data), full=False) for data, in rows]
+        return dict(submissions=jobs, credit=account[1], preview=self.backend.demo)
+
+    def status(self, account, identifier):
+        with self.transaction() as db:
+            self._expire(db)
+            job = self._find(db, account[0], identifier)
+            if (job["pr"] and job["state"] not in FINAL | WORK and not job["attempts"]
+                    and self.now() - job["updated"] >= 45):
+                db.execute("UPDATE jobs SET due=? WHERE id=?", (int(self.now()), identifier))
+        return self._public(job)
+
+    def tasks(self, size):
+        require(type(size) is int and size in contribute.SIZES, "Choose 1, 5 or 10 sections.")
+        with self.cache_lock:
+            if not self.cache or self.now() - self.cache[0] > 30:
+                self.cache = (self.now(), self.backend.snapshot())
+            _, existing, taken = self.cache[1]
+        with self.transaction() as db:
+            self._expire(db)
+            existing = existing | self._held(db)
+        try:
+            keys = contribute.choose(self.queue, existing, taken, None, size)
+        except ValueError as exc:
+            raise Error(409, str(exc)) from exc
+        return dict(keys=keys, sections=self._sections(keys), title=self._title(keys))
+
+    def _title(self, keys):
+        return self.queue[keys[0]]["title"] + " · §" + contribute.batch_labels(self.queue, keys)
+
+    def claim(self, account, data):
+        require(set(data) == {"keys", "publish"} and data["publish"] is True,
+                "Confirm the public reservation of these sections.")
+        keys = data["keys"]
+        require(isinstance(keys, list) and len(keys) in contribute.SIZES
+                and all(isinstance(k, str) and k in self.queue for k in keys)
+                and keys in contribute.batches(self.queue, contribute.candidates(self.queue, set(), {}), len(keys)),
+                "Select one complete assignment in source order.")
+        with self.transaction() as db:
+            self._expire(db)
+            active = [json.loads(row[0]) for row in db.execute(
+                "SELECT data,state FROM jobs WHERE owner=?", (account[0],)) if row[1] not in FINAL]
+            for job in active:
+                if keys == job["keys"]:
+                    return self._public(job)
+            require(len(active) < 5 and all(j["pr"] for j in active),
+                    "Finish the current assignment before reserving another.", 409)
+            require(not self._held(db).intersection(keys), "Already reserved. Pick another assignment.", 409)
+            recent = db.execute("SELECT count(*) FROM jobs WHERE owner=? AND json_extract(data,'$.created')>?",
+                                (account[0], int(self.now()) - 86400)).fetchone()[0]
+            require(recent < 20, "Daily assignment limit reached.", 429)
+            now = int(self.now())
+            job = dict(id=secrets.token_hex(16), keys=keys, owner=account[0], title=self._title(keys),
+                       credit="", version=0, state="reserving", issue=None, head=None, pr=None,
+                       feedback=[], problems={}, drafts={}, created=now, expires=now + 7 * 86400,
+                       attempts=0, notice="")
+            self._save(db, job)
+        return self._public(job)
+
+    def submit(self, account, identifier, data, *, patch=False):
+        require(set(data) <= {"version", "drafts", "publish", "credit"} and data.get("publish") is True,
+                "Confirm publication of the checked drafts.")
+        version, drafts = data.get("version"), data.get("drafts")
+        require(type(version) is int and version >= 0 and isinstance(drafts, dict) and drafts,
+                "Supply the current version and a draft object keyed by section.")
+        require(type(data.get("credit", False)) is bool, "Credit must be true or false.")
+        with self.transaction() as db:
+            self._expire(db)
+            job = self._find(db, account[0], identifier)
+            keys = set(job["keys"])
+            require(drafts.keys() <= keys and (patch or drafts.keys() == keys),
+                    "Submit exactly your assigned keys, or patch only corrected sections.")
+            require(not patch or job["version"], "Submit the full assignment first.", 409)
+            for key, record in drafts.items():
+                require(isinstance(record, dict), f"{key} must be a draft object.")
+                require(len(canonical(record).encode()) <= MAX_DRAFT, f"{key} exceeds 32 KiB.", 413)
+            combined = {**job["drafts"], **drafts}
+            # A repeated request after a lost response must never publish twice.
+            if canonical(combined) == canonical(job["drafts"]) and version in (job["version"], job["version"] - 1):
+                return self._public(job)
+            require(version == job["version"], "This copy is stale. Reload before editing.", 409)
+            require(job["state"] in {"claimed", "needs_changes"} | REVIEW,
+                    "This submission cannot be edited in its current state.", 409)
+            require(job["version"] < 50, "Revision limit reached. Contact a maintainer.", 429)
+            if not job["pr"]:
+                job["credit"] = account[1] if data.get("credit") else ""
+            job.update(drafts=combined, version=version+1, state="queued",
+                       problems={}, notice="", attempts=0)
+            self._save(db, job)
+        return self._public(job)
+
+    def _step(self, job):
+        state = job["state"]
+        if state in WORK and not job["pr"] and job["expires"] <= self.now():
+            job["state"] = "expired"
+        elif state in WORK and any(k not in self.queue for k in job["keys"]):
+            raise Conflict("Source revision changed. Please choose another assignment.")
+        elif state == "reserving":
+            if self.backend.demo and self.backend.snapshot()[1].intersection(job["keys"]):
+                raise Conflict("A section has already landed. Pick another assignment.")
+            number, expires = self.backend.reserve(job, job["title"])
+            job.update(state="claimed", issue=number, expires=expires)
+        elif state == "queued":
+            problems = self.validator(self.queue, job["drafts"])
+            job.update(problems=problems, state="needs_changes" if problems else
+                       "previewed" if self.backend.demo else "publishing")
+        elif state == "publishing":
+            if any(job["drafts"][k]["source"] != self.queue[k]["source"] for k in job["keys"]):
+                raise Conflict("The source text changed during validation. Please check the new version.")
+            number, head = self.backend.publish(job, job["title"])
+            job.update(state="in_review", pr=number, head=head, expires=None)
+        else:
+            status, feedback = self.backend.review(job)
+            if state == "needs_changes" and status in REVIEW:
+                status = state
+            job.update(state=status, feedback=feedback)
+
+    def work(self):
+        """One durable transition. On restart the same step is safe to repeat."""
+        with self.lock:
+            with self.transaction() as db:
+                row = db.execute("SELECT data FROM jobs WHERE due <= ? ORDER BY due, rowid LIMIT 1",
+                                 (int(self.now()),)).fetchone()
+            if not row:
+                return False
+            job = json.loads(row[0])
+            prior = job["state"]
+            try:
+                self._step(job)
+                job.update(attempts=0, notice="")
+                # Check idle submissions hourly. Opening one brings its next check forward.
+                delay = 3600 if job["state"] not in WORK else 0
+            except Conflict as exc:
+                job.update(state="conflict", notice=str(exc))
+                delay = 0
+            except Exception as exc:
+                # Never log headers, tokens, draft contents or provider error bodies.
+                logging.warning("Job %s / %s failed (%s)", job["id"], prior, type(exc).__name__)
+                job["attempts"] += 1
+                job["notice"] = "Service temporarily unavailable. Your work is saved. Retrying automatically."
+                delay = min(900, 10 * 2 ** min(7, job["attempts"] - 1))
+            with self.transaction() as db:
+                current = self._find(db, job["owner"], job["id"])
+                if current["state"] == prior and current["version"] == job["version"]:
+                    self._save(db, job, delay)
+            return True

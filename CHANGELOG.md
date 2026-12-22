@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added an optional bilingual volunteer workspace and API for reservations, Lean checks, submissions, corrections and human feedback. Includes a local preview that cannot publish.
+- נוסף מרחב התנדבות דו־לשוני עם API לבחירת סעיפים, בדיקות Lean, הגשת טיוטות, תיקונים ומשוב אנושי. אפשר להתנסות מקומית בלי לפרסם דבר.
+
 - Added 1,966 volunteer tasks from four complete texts on planning, building permits and land. The picker preserves dotted item numbers and skips notices after Wikisource anchors.
 - נוספו 1,966 משימות להתנדבות מארבעה מקורות מלאים בתחומי התכנון, רישוי הבנייה והמקרקעין. כלי הבחירה שומר כעת על מספרי פריטים עם נקודות ומסנן גם הודעות ביטול, מחיקה ופקיעה שמופיעות אחרי עוגנים של ויקיטקסט.
 

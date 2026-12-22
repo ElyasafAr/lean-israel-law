@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lean Israel Law · התנדבות</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/intake.css">
+  <script defer src="/intake.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="https://matanpaul.github.io/lean-israel-law/" target="_blank" rel="noopener">
+      <img alt="" src="/mark.svg" width="33" height="33"><bdi>Lean Israel Law</bdi>
+    </a>
+    <div class="row"><button type="button" id="lang">English</button>
+      <button type="button" id="logout" data-en="Sign out" hidden>יציאה</button></div>
+  </div></header>
+  <main class="wrap">
+    <p id="preview" hidden data-en="Local preview · Real Lean checks. Nothing is published or sent for review.">תצוגה מקומית · הבדיקה ב־Lean אמיתית. שום דבר לא יפורסם או יישלח לבדיקה אנושית.</p>
+    <div id="message" role="alert" tabindex="-1" hidden></div>
+    <div id="start">
+      <section class="banner">
+        <p class="kicker" data-en="Volunteer workspace">מרחב התנדבות</p>
+        <h1 data-en="Put a law to the test">מעמידים את החוק למבחן</h1>
+        <p data-en="Choose a section, describe one rule and test it with examples. A human reviewer will check the interpretation.">בוחרים סעיף, מנסחים כלל אחד ובודקים אותו בעזרת דוגמאות. צוות הפרויקט יבדוק את הפרשנות.</p>
+      </section>
+      <form class="panel" id="login" hidden>
+        <h2 data-en="Open your workspace">כניסה למרחב האישי</h2>
+        <p data-en="Use the personal key from the project team. Keep it private. You’ll need it to return to your submissions.">נכנסים עם הקוד האישי שקיבלתם מצוות הפרויקט. שמרו אותו לעצמכם כדי לחזור להגשות שלכם.</p>
+        <label for="key" data-en="Personal access key">קוד גישה אישי</label>
+        <div class="row"><input id="key" type="password" required autocomplete="off" dir="ltr">
+        <button class="primary" data-en="Continue">כניסה</button></div>
+      </form>
+      <div class="columns" id="workspace" hidden>
+        <section class="panel">
+          <h2 data-en="Choose an assignment">בחירת משימה</h2>
+          <p data-en="How many consecutive sections would you like to work on?">על כמה סעיפים רצופים תרצו לעבוד?</p>
+          <div class="row sizes" id="sizes">
+            <button value="1" aria-pressed="true" data-en="1 section">סעיף אחד</button>
+            <button value="5" aria-pressed="false" data-en="5 sections">5 סעיפים</button>
+            <button value="10" aria-pressed="false" data-en="10 sections">10 סעיפים</button>
+          </div>
+          <button id="pick" class="primary" data-en="Find a task">איתור משימה</button>
+          <div id="offer" hidden>
+            <h3 dir="auto" id="offerTitle"></h3>
+            <div id="sample"></div>
+            <p id="claimInfo" data-en="Reserving creates a public record of the section IDs. The reservation lasts seven days. Your name and key stay private.">מזהי הסעיפים יפורסמו ברשומה ציבורית. השמירה תקפה לשבעה ימים. השם וקוד הגישה נשארים פרטיים.</p>
+            <button class="primary" id="claim" data-en="Reserve for 7 days">שמירה לשבעה ימים</button>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="bar"><h2 data-en="My submissions">ההגשות שלי</h2><button id="refresh" data-en="Refresh">רענון</button></div>
+          <div id="history"></div>
+        </section>
+      </div>
+    </div>
+
+    <article id="work" hidden>
+      <div class="bar"><button id="back" data-en="All assignments">כל המשימות</button>
+        <button id="update" data-en="Check status">בדיקת מצב</button></div>
+      <h1 id="title" dir="auto" tabindex="-1"></h1>
+      <div class="status" role="status">
+        <strong id="state"></strong><span dir="auto" id="detail"></span>
+        <small id="expiry"></small>
+      </div>
+      <div id="feedback"></div>
+      <details id="submitted" hidden>
+        <summary data-en="View saved draft">צפייה בטיוטה שנשמרה</summary>
+        <pre dir="ltr" id="saved"></pre>
+      </details>
+      <div class="columns">
+        <section class="panel">
+          <div class="bar"><h2 data-en="Source text">נוסח המקור</h2>
+            <a id="source" target="_blank" rel="noopener" data-en="Full text ↗">לנוסח המלא ↖</a></div>
+          <div id="passages"></div>
+        </section>
+        <section class="panel" id="edit">
+          <h2 data-en="Prepare your draft">הכנת הטיוטה</h2>
+          <p data-en="Copy the instructions into your assistant. Read its answer, check the quotes and paste the JSON below. Use fictional examples only.">העתיקו את ההנחיות לעוזר הבינה המלאכותית שלכם. קראו את התשובה, בדקו את הציטוטים והדביקו את ה־JSON למטה. השתמשו בדוגמאות בדויות בלבד.</p>
+          <div class="row"><button id="copy" class="secondary" data-en="Copy task for AI">העתקת המשימה לעוזר</button>
+            <button id="template" data-en="Show template">הצגת תבנית</button></div>
+          <textarea hidden id="brief" rows="7" readonly dir="ltr" aria-label="Instructions"></textarea>
+          <form id="submit">
+            <p id="correction" hidden data-en="You can paste just the corrected sections with their IDs. The others will be kept.">אפשר להדביק רק את הסעיפים שתוקנו עם המזהים שלהם. שאר הסעיפים יישמרו.</p>
+            <label for="drafts" data-en="Drafts · JSON">טיוטות · JSON</label>
+            <textarea dir="ltr" id="drafts" rows="12" spellcheck="false" required></textarea>
+            <label id="creditBox" hidden><input type="checkbox" id="credit"> <span data-en="Credit me publicly as">קרדיט פומבי בשם</span> <bdi id="creditName"></bdi></label>
+            <label id="consentBox"><input type="checkbox" id="consent" required>
+              <span data-en="I agree to publish these drafts and send them for human review once the checks pass.">אני מסכים/ה לפרסום הטיוטות האלה ולהעברתן לבדיקה אנושית לאחר שהבדיקות יעברו.</span>
+            </label>
+            <button class="primary" id="send" data-en="Check and submit">בדיקה והגשה</button>
+          </form>
+        </section>
+      </div>
+    </article>
+    <p id="busy" role="status" hidden data-en="Working…">בתהליך…</p>
+  </main>
+  <footer class="wrap"><span data-en="Lean checks the conditions and examples. Interpretation requires human review.">Lean בודק את התנאים והדוגמאות. הפרשנות דורשת בדיקה אנושית.</span>
+    <a href="https://he.wikisource.org/wiki/ספר_החוקים_הפתוח" target="_blank" rel="noopener" data-en="Wikisource · CC BY-SA 4.0">ויקיטקסט · CC BY-SA 4.0</a>
+  </footer>
+</body></html>

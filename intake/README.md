@@ -1,0 +1,223 @@
+# Volunteer workspace
+
+A bilingual browser app and HTTP API for an invited group. The host runs Lean
+and handles GitHub. Contributors need a workspace URL and a personal key.
+They can also use their own assistant. The service does not call a model.
+
+This is an optional service. Merging the code does not start a server or
+change the public MCP Worker or GitHub Pages site.
+
+## For volunteers
+
+1. Open the URL your maintainer sent you. Enter your workspace key. Keep it
+   private and out of prompts. The browser holds it in memory until reload or sign-out.
+2. Choose 1, 5 or 10 consecutive sections. Inspect the source and confirm the
+   reservation. The section IDs become public. The reservation lasts seven days.
+3. Choose **Copy task for AI** or **Show template**. Inspect the answer against
+   the [draft format](../contributions/README.md#draft-format) and the source.
+   Use fictional examples. Keep personal information out of the draft.
+4. Paste the JSON and confirm publication. If a section fails, correct just
+   that section and resubmit it with its ID. The other sections stay saved.
+5. Return to **My submissions** with the same key for feedback. Reviewers
+   decide whether to include the draft. Lean checks the written implication and
+   examples. It cannot decide whether the model faithfully represents the law.
+
+The service stores submitted text, including rejected versions until replaced.
+Unsubmitted edits stay in the page. Passing drafts and revision history are
+public on GitHub. A display name is optional and can appear in the public
+review description with explicit consent. A contributor's personal key, account
+number and contact details are never part of the submission.
+
+## Try locally
+
+Use macOS or Linux, Python 3.11+ and [elan](https://github.com/leanprover/elan)
+with the repository's pinned toolchain. From the checkout root run
+
+```sh
+python3 -m venv .intake-venv
+.intake-venv/bin/python -m pip install -r intake/requirements.txt
+elan toolchain install "$(cat lean-toolchain)"
+lean --version
+.intake-venv/bin/python -m intake preview
+```
+
+Open [the local workspace](http://127.0.0.1:8787). Preview uses a temporary
+database, a shared local identity and the checkout's task inventory. It runs
+real Lean, ignores external reservations and never calls GitHub. A passing
+submission ends at `previewed`. Stop with Ctrl+C to discard the preview.
+Keep this unauthenticated mode local.
+
+## HTTP contract
+
+Use the same origin as the web app. Send `Authorization: Bearer <workspace key>`
+except in preview. Send UTF-8 JSON with `Content-Type: application/json` for
+writes. The service accepts at most 400 KiB per request and 32 KiB per
+formatted draft. Every ID belongs to one account.
+
+| Method | Path | Effect |
+|---|---|---|
+| GET | `/mode` | Reports whether this is preview mode. |
+| GET | `/tasks?size=5` | Offers one batch with ordered keys, pinned text, source links, paths and templates. No reservation. |
+| POST | `/claim` | Accepts `{"keys":[...],"publish":true}`. Returns the assignment ID and a status location. |
+| GET | `/submissions` | Lists your work and current status. |
+| GET | `/submissions/{id}` | Returns sections, drafts, version, status, validation problems and reviewer feedback. |
+| POST | `/submit` | Accepts `id`, `version`, `publish:true` and the full `drafts` object keyed by section. Optional `credit:true` uses the account display name. |
+| PATCH | `/submissions/{id}` | Accepts the current `version`, `publish:true` and a nonempty subset of complete replacement drafts. All sections are rechecked. |
+
+Writes return 202 and a `Location` header. Use the same ID throughout.
+Poll every few seconds while work is pending and back off during review.
+Times are Unix seconds except reviewer timestamps, which use ISO 8601.
+
+| State | Next step |
+|---|---|
+| `reserving` | Wait while the service confirms there is no competing claim. |
+| `claimed` | Submit all sections before `expires`. |
+| `queued`, `publishing` | Checks or publication are in progress. A temporary outage sets `notice` and retries automatically. |
+| `needs_changes` | Inspect `problems` by section key. Fix and PATCH. |
+| `in_review`, `changes_requested` | Inspect `feedback`. Correct the same submission when needed. |
+| `merged`, `closed` | Review finished with or without inclusion. Interpretation remains provisional. |
+| `expired`, `conflict` | Read the notice and pick again, or ask the maintainer to reconcile an existing submission. |
+| `previewed` | Local proof checks passed. Nothing was published. |
+
+A replay of the same claim or accepted payload returns the existing record.
+A stale edit gets 409. Reload before retrying. Other errors include 400 for
+malformed data, 401 for missing or revoked access, 404 for unknown or other
+people's submissions, 413 for size limits, 429 for quota and 503 for a
+temporary outage. Validation failures after acceptance appear in status.
+
+### Example with curl and jq
+
+The following uses preview. On a hosted service supply the authorization
+header privately, and only confirm each public action after the volunteer agrees.
+
+```sh
+base=http://127.0.0.1:8787
+curl -fsS "$base/tasks?size=1" > offer.json
+jq '.sections' offer.json
+jq '{keys, publish:true}' offer.json | curl -fsS "$base/claim" --json @- > claim.json
+id=$(jq -r '.id' claim.json)
+curl -fsS "$base/submissions/$id" | jq '.state'
+jq '.sections | map({key, value:.draft}) | from_entries' offer.json > drafts.json
+```
+
+Fill in `drafts.json` and wait for `claimed`. Review the exact drafts before
+confirming the next operation.
+
+```sh
+jq --arg id "$id" '{id:$id, version:0, publish:true, drafts:.}' drafts.json |
+  curl -fsS "$base/submit" --json @-
+curl -fsS "$base/submissions/$id" > status.json
+jq '{state, version, problems, feedback}' status.json
+```
+
+For a correction, put only the corrected section objects in `corrections.json`
+and fetch the latest status before sending the version you edited.
+
+```sh
+jq --slurpfile current status.json '{version:$current[0].version, publish:true, drafts:.}' corrections.json |
+  curl -fsS -X PATCH "$base/submissions/$id" --json @-
+```
+
+## Deploy a pilot
+
+Use a single host with persistent local storage. Keep the web process and
+one queue worker together. SQLite saves each transition. A process lock
+prevents two servers from consuming the same database. Do not run replicas
+against a shared file or put this database under the public document root.
+
+1. Install the service from a reviewed checkout using the preview setup.
+   Run as a dedicated OS user with a read-only checkout, the pinned Lean
+   toolchain on PATH, a writable temporary directory and a private state
+   directory. Limit CPU, memory and inbound request rates at the host.
+2. Start with a disposable GitHub repository containing the same source
+   files and tooling on `main`. Configure a dedicated bot account. Give it
+   repository-scoped [Contents write](https://docs.github.com/en/rest/git/trees#create-a-tree),
+   [Issues write](https://docs.github.com/en/rest/issues/issues#create-an-issue)
+   and [Pull requests write](https://docs.github.com/en/rest/pulls/pulls#create-a-pull-request).
+   Protect main with required CI and a human approval. Exclude the bot from
+   bypasses and automatic merge rules. Keep all workflows triggered by bot
+   branches read-only. The service never approves or merges.
+3. Store a short-lived installation token or fine-grained bot token in
+   a file outside the checkout, readable only by the service user. The
+   service rereads it for each call. If using installation tokens, arrange
+   renewal separately. Use the exact GitHub login, including `[bot]` when
+   applicable. Set the environment and issue one key per person.
+
+```sh
+export INTAKE_DB=/var/lib/lean-intake/intake.sqlite
+export INTAKE_REPO=OWNER/REPOSITORY
+export INTAKE_BOT=BOT_LOGIN
+export INTAKE_TOKEN_FILE=/run/secrets/lean-intake-token
+.intake-venv/bin/python -m intake invite
+.intake-venv/bin/python -m intake serve --https --port 8787
+```
+
+4. Run the last command under a process supervisor from the checkout root.
+   Route a dedicated HTTPS hostname to `127.0.0.1:8787`, preserving the
+   original Host. The `--https` flag tells Waitress the external scheme.
+   Terminate TLS at the proxy. Do not log credentials or request bodies.
+   For example, a Caddy site block can use
+
+```caddy
+volunteer.example.org {
+    reverse_proxy 127.0.0.1:8787
+}
+```
+
+5. Send the key privately. Keep the numeric account ID for recovery.
+   Use `invite --credit "Display Name"` for opt-in attribution, `rotate ID`
+   to replace a lost key or `revoke ID` to block future requests. Rotation
+   preserves work. Revocation does not cancel an already approved publication.
+   Add the bot to the homepage credit exclusions or label the bot PRs
+   `no-homepage-credit` if using an ordinary GitHub user as the service account.
+6. Before inviting the public, test a real reservation in the staging repo.
+   Check that a failing example produces no PR. Correct it, request changes
+   from a maintainer account and submit a correction. Verify one branch, one
+   PR, no changes outside the assigned draft files and the final review state.
+   Stop the server, switch to a **fresh database** and the project credentials,
+   repeat the readiness check, then share the workspace URL with the pilot group.
+
+### Operating notes
+
+- Browser keys and publisher credentials are independent. SQLite stores a
+  digest of each workspace key. Protect the drafts, feedback, database and
+  backups as private data. Agree on retention before onboarding volunteers.
+- One unsubmitted assignment and up to five unfinished assignments per
+  account. Limits are 20 claims per rolling day and 50 versions per assignment.
+  A single worker checks only generated expressions in the existing restricted
+  syntax. Each Lean process has a 45-second timeout.
+- Offers use a 30-second cache. Claims and publication read fresh main and
+  [live reservations](../tools/contribute.py). A public issue uses the existing
+  seven-day format so the CLI sees it too. In-progress reviews remain reserved
+  in this service. A competing external claim or a maintainer edit stops
+  publication. Coordinate with the reviewer for those cases.
+- Reviewers can comment on the PR or an individual draft and request changes.
+  Up to 80 recent comments from owners, members and collaborators are shown
+  as text. Opening an assignment schedules a refresh if the last sync was
+  over 45 seconds ago. Idle reviews are checked hourly. Corrected drafts
+  update only the service branch via a non-forced fast-forward.
+- Watch the service log for provider failures. Jobs back off and retry up to
+  every 15 minutes. The service checks for a complete Git tree, matching
+  sources and matching contributor tooling. Redeploy when those pins change.
+  Back up SQLite consistently before upgrading. Restore the database together
+  with its matching repository configuration.
+
+## Verification
+
+From the repository root run the focused suite against a local Lean installation.
+
+```sh
+python3 -m unittest discover -s tools -p 'test_intake*.py' -v
+```
+
+The normal CI discovery step includes these tests. GitHub responses are
+simulated. To exercise the browser, start a fresh preview, install the existing
+[Chrome test dependencies](../tools/browser/package.json) with `npm ci --prefix tools/browser`,
+then run
+
+```sh
+NODE_PATH="$PWD/tools/browser/node_modules" node intake/tests/browser.cjs
+```
+
+The browser test uses loopback only. It checks Hebrew and English, five-section
+selection, a rejected example, correction, status after reload and mobile layout.
