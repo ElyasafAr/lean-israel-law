@@ -142,11 +142,15 @@ against a shared file or put this database under the public document root.
    `Lean, decoder, site and calculators`. Exclude the bot from bypasses
    and automatic merge rules. Keep workflows triggered by bot branches
    read-only. The service never approves or merges.
-3. Store a short-lived installation token or fine-grained bot token in
-   a file outside the checkout, readable only by the service user. The
-   service rereads it for each call. If using installation tokens, arrange
-   renewal separately. Use the exact GitHub login, including `[bot]` when
-   applicable. A GitHub App installed only on this repository is preferred.
+3. For a private GitHub App installed on the target repository use its app
+   ID, installation ID and exact login including `[bot]`. Set
+   `INTAKE_APP_KEY_FILE` to a protected PEM file outside the checkout, or
+   store the multiline PEM as the sealed service variable `INTAKE_APP_PRIVATE_KEY`.
+   The service verifies the installation, requests access to only the named
+   repo and caches its token in memory. It refreshes on the first request
+   within five minutes of expiry and retries a rejected token once on HTTP 401.
+   For an externally managed token, use only `INTAKE_TOKEN_FILE` instead of
+   the app settings. The service rereads this file on each call.
    Avoid using an Actions job's temporary `GITHUB_TOKEN` for hosting.
    [Workflow triggers](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
    differ for that token. Set the environment and issue one key per person.
@@ -154,8 +158,10 @@ against a shared file or put this database under the public document root.
 ```sh
 export INTAKE_DB=/var/lib/lean-intake/intake.sqlite
 export INTAKE_REPO=OWNER/REPOSITORY
-export INTAKE_BOT=BOT_LOGIN
-export INTAKE_TOKEN_FILE=/run/secrets/lean-intake-token
+export INTAKE_BOT='APP_SLUG[bot]'
+export INTAKE_APP_ID=APP_ID
+export INTAKE_INSTALLATION_ID=INSTALLATION_ID
+export INTAKE_APP_KEY_FILE=/run/secrets/lean-intake.pem
 .intake-venv/bin/python -m intake invite
 .intake-venv/bin/python -m intake serve --https --port 8787
 ```
@@ -186,6 +192,50 @@ volunteer.example.org {
    merging closes the reservation. Stop staging. Switch to a **fresh database**,
    set `INTAKE_REPO=matanpaul/lean-israel-law` and configure the project bot.
    Never reuse the test database, keys or token on production.
+
+### Railway deployment
+
+The volunteer service uses a dedicated Railway domain. GitHub Pages continues to
+serve the existing static site. Deploy a single container with a persistent
+volume at `/data`. Keep sleeping disabled so the background queue can run.
+
+1. Set the repository, bot, app and installation IDs as above. Set
+   `INTAKE_APP_PRIVATE_KEY` using the Railway secret control or
+   `railway variable set INTAKE_APP_PRIVATE_KEY --stdin --skip-deploys < /path/to/key.pem`
+   in the linked service, then seal it. Do not expose the value in commands,
+   logs, container layers or Git. Set `INTAKE_DB=/data/intake.sqlite` for
+   production or `/data/staging.sqlite` for a disposable staging repo.
+   The database is bound to its repository on first use. Never transfer
+   staging invitations or jobs into production.
+2. A fresh database optionally accepts `INTAKE_FIRST_KEY_SHA256`, the lowercase
+   SHA-256 hex digest of a randomly generated workspace key (at least 32 random
+   bytes, encoded as URL-safe text, hashed without a trailing newline).
+   Keep the original private. The digest is ignored once any account exists,
+   including a revoked one. Remove the variable after initial setup so a
+   replacement volume will not reactivate the original key.
+3. Deploy the audited commit from the repository root. The script exports
+   a small bundle with a root Dockerfile and prints its temporary path.
+   The image verifies the Linux x86-64 Lean archive and executes a proof
+   before deployment. When changing `lean-toolchain`, update its checksum
+   in `intake/Dockerfile` as well.
+
+```sh
+bundle=$(bash intake/bundle.sh HEAD)
+railway up "$bundle" --path-as-root --project "$PROJECT_ID" --service volunteer --environment production
+```
+
+4. Route the service domain to `PORT` and check `/mode`. The entrypoint
+   requires the volume, drops privileges and runs Waitress on `0.0.0.0`
+   with the external scheme set to HTTPS. Keep preview local. Schedule volume
+   backups before onboarding. Expect brief downtime when swapping a deployment
+   with attached storage. Redeploy this bundle from a reviewed revision when
+   the source inventory or compiler changes. A local upload does not enable
+   automatic deployments from GitHub.
+5. To issue more personal keys, open a private Railway SSH session on the
+   service and run `gosu intake python -m intake invite` from `/app` as
+   root (omit `gosu intake` if already running as intake). Run `rotate ID`
+   or `revoke ID` in place of `invite` to manage access. Never share the
+   publisher's PEM or a GitHub installation token with contributors.
 
 ### Before sending invitations
 

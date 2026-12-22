@@ -7,20 +7,15 @@ import re
 import time
 from urllib.error import HTTPError
 from urllib.parse import urlencode
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import contribute
 from . import ROOT
+from .auth import AppToken, request_json
 from .validation import canonical
 
 
 class Conflict(Exception):
     """The assignment can no longer be published safely."""
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        return None
 
 
 def source_sha(path):
@@ -46,7 +41,8 @@ class GitHub:
     def __init__(self, repo, login, secret):
         if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", repo) or not login:
             raise ValueError("Configure a repository and the service account login")
-        self.repo, self.login, self.secret = repo, login, Path(secret)
+        self.repo, self.login = repo, login
+        self.secret = secret if isinstance(secret, AppToken) else Path(secret)
         self.sources = {str(p.relative_to(ROOT)): source_sha(p) for p in
                         (ROOT / "contributions/sources").glob("*.txt")}
         self.sources.update({f: source_sha(ROOT / f) for f in
@@ -54,21 +50,19 @@ class GitHub:
                               "tools/contribute.py", "lean-toolchain")})
 
     def api(self, path, method="GET", data=None, *, missing=False):
-        token = self.secret.read_text(encoding="utf-8").strip()
+        app = isinstance(self.secret, AppToken)
+        token = self.secret.get() if app else self.secret.read_text(encoding="utf-8").strip()
         if not token:
             raise RuntimeError("Missing publisher credential")
-        headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
-                   "Content-Type": "application/json", "User-Agent": "lean-israel-law-intake"}
-        request = Request("https://api.github.com/repos/" + self.repo + "/" + path,
-                          data=None if data is None else json.dumps(data).encode(),
-                          method=method, headers=headers)
-        try:
-            with build_opener(NoRedirect()).open(request, timeout=20) as response:
-                return json.load(response)
-        except HTTPError as exc:
-            if missing and exc.code == 404:
-                return None
-            raise
+        for attempt in range(2):
+            try:
+                return request_json("repos/" + self.repo + "/" + path, token, method, data)
+            except HTTPError as exc:
+                if missing and exc.code == 404:
+                    return None
+                if not app or attempt or exc.code != 401:
+                    raise
+                token = self.secret.get(rejected=token)
 
     def pages(self, path, **params):
         for i in range(1, 101):
