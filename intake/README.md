@@ -213,7 +213,18 @@ volume at `/data`. Keep sleeping disabled so the background queue can run.
    Keep the original private. The digest is ignored once any account exists,
    including a revoked one. Remove the variable after initial setup so a
    replacement volume will not reactivate the original key.
-3. Deploy the audited commit from the repository root. The script exports
+3. Production deploys automatically on a push to `main` after the CI checks
+   succeed. Keep the GitHub environment `volunteer-production` restricted to
+   the `main` branch. Store a Railway project token scoped to production as
+   its `RAILWAY_TOKEN` secret. Keep the GitHub App private key sealed on
+   Railway. Leave the native repository trigger off so only CI deploys.
+   The job runs serially, skips superseded commits, compares the packaged
+   files to the live release and waits for Railway and the public health
+   endpoint. Ordinary draft merges appear in the live queue without a restart.
+   The image includes only drafts needed by the cross-section proofs.
+
+   For a manual recovery, deploy an audited commit from the repository root.
+   The script exports
    a small bundle with a root Dockerfile and prints its temporary path.
    The image verifies the Linux x86-64 Lean archive and executes a proof
    before deployment. When changing `lean-toolchain`, update its checksum
@@ -228,9 +239,8 @@ railway up "$bundle" --path-as-root --project "$PROJECT_ID" --service volunteer 
    requires the volume, drops privileges and runs Waitress on `0.0.0.0`
    with the external scheme set to HTTPS. Keep preview local. Schedule volume
    backups before onboarding. Expect brief downtime when swapping a deployment
-   with attached storage. Redeploy this bundle from a reviewed revision when
-   the source inventory or compiler changes. A local upload does not enable
-   automatic deployments from GitHub.
+   with attached storage. The next successful main deployment reconciles any
+   manual upload.
 5. To issue more personal keys, open a private Railway SSH session on the
    service and run `gosu intake python -m intake invite` from `/app` as
    root (omit `gosu intake` if already running as intake). Run `rotate ID`
