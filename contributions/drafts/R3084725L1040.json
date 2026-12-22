@@ -1,0 +1,70 @@
+{
+  "source": "R3084725L1040:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": ": זכאי להצביע באסיפת נושים נושה שהגיש תביעת חוב לא יאוחר מ-48 שעות לפני מועד האסיפה; כמו כן רשאי להצביע מי שהנאמן אישר לו להגיש את תביעת החוב שלו לאחר המועד האמור אם מצא כי מוצדק לאפשר את הגשתה לצורך ההצבעה.",
+  "effect": "נושה לא מובטח שהגיש תביעה לפחות 48 שעות מראש או באיחור שהנאמן אישר מטעם מוצדק עומד בתנאי התזמון להצבעה.",
+  "limits": "נבחנת תביעה שהוגשה לפני האסיפה. נדרשת החלטת נאמן המתייחסת להצבעה במסלול האיחור. כוח ההצבעה ובחינת החוב נפרדים.",
+  "facts": {
+    "unsecuredCreditor": "Bool",
+    "claimFiled": "Bool",
+    "hoursBeforeMeeting": "Nat",
+    "justifiedLateApproval": "Bool"
+  },
+  "when": "unsecuredCreditor and claimFiled and (hoursBeforeMeeting >= 48 or justifiedLateApproval)",
+  "requires": "claimFiled and (hoursBeforeMeeting >= 48 or justifiedLateApproval)",
+  "examples": [
+    {
+      "input": {
+        "unsecuredCreditor": true,
+        "claimFiled": true,
+        "hoursBeforeMeeting": 48,
+        "justifiedLateApproval": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unsecuredCreditor": true,
+        "claimFiled": true,
+        "hoursBeforeMeeting": 49,
+        "justifiedLateApproval": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unsecuredCreditor": true,
+        "claimFiled": true,
+        "hoursBeforeMeeting": 47,
+        "justifiedLateApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unsecuredCreditor": true,
+        "claimFiled": true,
+        "hoursBeforeMeeting": 47,
+        "justifiedLateApproval": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unsecuredCreditor": true,
+        "claimFiled": false,
+        "hoursBeforeMeeting": 47,
+        "justifiedLateApproval": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unsecuredCreditor": false,
+        "claimFiled": true,
+        "hoursBeforeMeeting": 48,
+        "justifiedLateApproval": false
+      },
+      "supports": false
+    }
+  ]
+}
