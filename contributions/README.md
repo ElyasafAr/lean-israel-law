@@ -1,5 +1,9 @@
 # Contribute one section or a batch
 
+If you have an invitation to a [volunteer workspace](../intake/README.md), you can
+reserve a task, submit drafts and follow review feedback in a browser or via HTTP.
+The instructions below cover the existing local workflow.
+
 [Copy a task for your assistant](https://matanpaul.github.io/lean-israel-law/#contribute)
 or use the [message in the README](../README.md#help-with-one-section).
 [AGENTS.md](../AGENTS.md) is the common entry point for coding assistants.

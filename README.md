@@ -21,6 +21,9 @@ See [credit preferences](CONTRIBUTING.md#homepage-credit) to opt out.
 
 ## Help with one section
 
+Have an invitation? The [volunteer workspace](intake/README.md) lets you pick
+sections, submit drafts and follow feedback without managing a pull request.
+
 [Choose 1, 5 or 10 sections and copy the prompt](https://matanpaul.github.io/lean-israel-law/#contribute).
 Paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
 You can also copy this message directly.
