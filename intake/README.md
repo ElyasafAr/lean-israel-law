@@ -134,14 +134,20 @@ against a shared file or put this database under the public document root.
    repository-scoped [Contents write](https://docs.github.com/en/rest/git/trees#create-a-tree),
    [Issues write](https://docs.github.com/en/rest/issues/issues#create-an-issue)
    and [Pull requests write](https://docs.github.com/en/rest/pulls/pulls#create-a-pull-request).
-   Protect main with required CI and a human approval. Exclude the bot from
-   bypasses and automatic merge rules. Keep all workflows triggered by bot
-   branches read-only. The service never approves or merges.
+   [Protect main](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+   with a pull request, at least one human approval, dismissal of stale
+   approvals on new commits and the required check
+   `Lean, decoder, site and calculators`. Exclude the bot from bypasses
+   and automatic merge rules. Keep workflows triggered by bot branches
+   read-only. The service never approves or merges.
 3. Store a short-lived installation token or fine-grained bot token in
    a file outside the checkout, readable only by the service user. The
    service rereads it for each call. If using installation tokens, arrange
    renewal separately. Use the exact GitHub login, including `[bot]` when
-   applicable. Set the environment and issue one key per person.
+   applicable. A GitHub App installed only on this repository is preferred.
+   Avoid using an Actions job's temporary `GITHUB_TOKEN` for hosting.
+   [Workflow triggers](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+   differ for that token. Set the environment and issue one key per person.
 
 ```sh
 export INTAKE_DB=/var/lib/lean-intake/intake.sqlite
@@ -174,8 +180,28 @@ volunteer.example.org {
    Check that a failing example produces no PR. Correct it, request changes
    from a maintainer account and submit a correction. Verify one branch, one
    PR, no changes outside the assigned draft files and the final review state.
-   Stop the server, switch to a **fresh database** and the project credentials,
-   repeat the readiness check, then share the workspace URL with the pilot group.
+   Confirm the revision's commit is visible to reviewers, CI runs on it and
+   merging closes the reservation. Stop staging. Switch to a **fresh database**,
+   set `INTAKE_REPO=matanpaul/lean-israel-law` and configure the project bot.
+   Never reuse the test database, keys or token on production.
+
+### Before sending invitations
+
+Check the following from outside the host. Substitute the real hostname.
+
+```sh
+base=https://volunteer.example.org
+curl -fsS "$base/mode"                          # {"preview": false}
+curl -sS -o /dev/null -w '%{http_code}\n' "$base/submissions"  # 401
+```
+
+Use a newly issued pilot key to sign in through the browser. Find a task
+and verify that the Hebrew source loads. Stop before reserving it to avoid
+a public write. Sign out, rotate the test key, check that the old key fails
+and revoke the test account. If any check fails, keep invitations paused.
+To take the service offline, stop the supervisor and disable the proxy
+route. Keep the database and its matching checkout for recovery. A restart
+resumes pending publications.
 
 ### Operating notes
 

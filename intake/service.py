@@ -252,6 +252,8 @@ class Service:
                 raise Conflict("The source text changed during validation. Please check the new version.")
             number, head = self.backend.publish(job, job["title"])
             job.update(state="in_review", pr=number, head=head, expires=None)
+            # Keep earlier guidance readable without attributing it to this revision.
+            job["feedback"] = [dict(note, current=False) for note in job["feedback"]]
         else:
             status, feedback = self.backend.review(job)
             if state == "needs_changes" and status in REVIEW:
@@ -272,7 +274,8 @@ class Service:
                 self._step(job)
                 job.update(attempts=0, notice="")
                 # Check idle submissions hourly. Opening one brings its next check forward.
-                delay = 3600 if job["state"] not in WORK else 0
+                refresh = prior == "publishing" and job["state"] == "in_review" and job["feedback"]
+                delay = 0 if job["state"] in WORK or refresh else 3600
             except Conflict as exc:
                 job.update(state="conflict", notice=str(exc))
                 delay = 0

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import time
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -29,6 +30,14 @@ def source_sha(path):
 
 def assigned(job):
     return "[Lean] " + " ".join(job["keys"])
+
+
+def after_write():
+    """GitHub's issue and pull listings can briefly lag a successful write."""
+    yield
+    for delay in (0.5, 1, 2):
+        time.sleep(delay)
+        yield
 
 
 class GitHub:
@@ -104,7 +113,10 @@ class GitHub:
             created = self.api("issues", "POST", dict(title=assigned(job), body=(
                 f"{marker}\n{title}\n\nVolunteer reservation. Expires seven days after opening.")))
             try:
-                issue = inspect()
+                for _ in after_write():
+                    issue = inspect()
+                    if issue:
+                        break
             except Conflict:
                 self.api(f"issues/{created['number']}", "PATCH", {"state": "closed"})
                 raise
@@ -126,11 +138,16 @@ class GitHub:
                 raise Conflict("This assignment is no longer reserved for you.")
         branch = "codex/intake-" + job["id"]
         owner = self.repo.split("/")[0]
-        pulls = list(self.pages("pulls", state="all", head=owner + ":" + branch))
-        pr = pulls[0] if pulls else None
-        if len(pulls) > 1 or (pr and (pr["state"] != "open" or pr["base"]["ref"] != "main"
-                or pr["user"]["login"] != self.login or pr["head"]["repo"]["full_name"] != self.repo)):
-            raise Conflict("The reviewer changed or closed this submission. Contact the maintainer.")
+
+        def find_pull():
+            pulls = list(self.pages("pulls", state="all", head=owner + ":" + branch))
+            pr = pulls[0] if pulls else None
+            if len(pulls) > 1 or (pr and (pr["state"] != "open" or pr["base"]["ref"] != "main"
+                    or pr["user"]["login"] != self.login or pr["head"]["repo"]["full_name"] != self.repo)):
+                raise Conflict("The reviewer changed or closed this submission. Contact the maintainer.")
+            return pr
+
+        pr = find_pull()
         if job["pr"] and (not pr or pr["number"] != job["pr"]):
             raise Conflict("Review no longer matches this assignment.")
         files = [{"path": f"contributions/drafts/{key}.json", "type": "blob", "mode": "100644",
@@ -163,7 +180,14 @@ class GitHub:
                     + "\n".join(f"- [{key}](https://github.com/{self.repo}/blob/{branch}/contributions/drafts/{key}.json)"
                                 for key in job["keys"]))
             pr = self.api("pulls", "POST", dict(title=title[:245], body=body, base="main", head=branch))
-        return pr["number"], head
+        # A successful ref update does not mean the reviewer sees the new commit yet.
+        # If visibility lags beyond this window the durable worker retries the same
+        # revision, recovering the existing commit by its message and parent above.
+        for _ in after_write():
+            visible = find_pull()
+            if visible and visible["number"] == pr["number"] and visible["head"]["sha"] == head:
+                return pr["number"], head
+        raise RuntimeError("Unconfirmed review revision")
 
     def review(self, job):
         n = job["pr"]

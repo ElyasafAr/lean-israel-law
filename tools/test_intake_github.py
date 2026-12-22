@@ -2,6 +2,7 @@
 import copy
 from datetime import datetime, timezone
 import unittest
+from unittest.mock import patch
 
 from intake.github import GitHub, Conflict
 
@@ -16,6 +17,7 @@ class Fixture(GitHub):
         self.replies = {}
         self.cut_off = False
         self.drop = None
+        self.issue_lag = self.pull_lag = 0
 
     def api(self, path, method="GET", data=None, *, missing=False):
         path = path.split("?")[0]
@@ -26,8 +28,18 @@ class Fixture(GitHub):
                 return dict(truncated=self.cut_off, tree=[
                     dict(type="blob", path=p, sha=h) for p, h in self.files.items()])
             if path == "issues":
+                if self.issues and self.issue_lag:
+                    self.issue_lag -= 1
+                    return []
                 return self.issues
             if path == "pulls":
+                if self.pulls:
+                    head = self.pulls[0]["head"]
+                    latest = self.branches["heads/" + head["ref"]]
+                    if self.pull_lag and head["sha"] != latest:
+                        self.pull_lag -= 1
+                    else:
+                        head["sha"] = latest
                 return self.pulls
             if path.startswith("git/commits/"):
                 return self.commits[path.split("/")[-1]]
@@ -58,7 +70,8 @@ class Fixture(GitHub):
             result = {}
         elif path == "pulls":
             result = dict(number=50, state="open", merged_at=None, user={"login":self.login},
-                          base={"ref":data["base"]}, head={"repo":{"full_name":self.repo}})
+                          base={"ref":data["base"]}, head={"repo":{"full_name":self.repo},
+                          "ref":data["head"], "sha":self.branches["heads/" + data["head"]]})
             self.pulls.append(result)
         else:
             raise AssertionError("Unexpected write " + path)
@@ -103,6 +116,27 @@ class TestGitHub(unittest.TestCase):
                 self.assertIn("Closes #42", body["body"])
                 self.assertIn("Anonymous", body["body"])
                 self.assertEqual(body["base"], "main")
+
+    @patch("intake.github.time.sleep")
+    def test_wait_for_github_to_show_the_exact_revision(self, sleep):
+        self.backend.issue_lag = 1
+        self.reserve()
+        sleep.assert_called_once()
+        self.publish()
+        first = self.job["head"]
+        self.job["version"] += 1
+        self.job["drafts"][self.key]["effect"] = "revised"
+        self.backend.pull_lag = 4
+        with self.assertRaisesRegex(RuntimeError, "Unconfirmed review"):
+            self.publish()
+        self.assertEqual(self.backend.pulls[0]["head"]["sha"], first)
+        writes = len(self.backend.writes)
+        self.publish()
+        self.assertNotEqual(self.job["head"], first)
+        self.assertEqual(self.backend.pulls[0]["head"]["sha"], self.job["head"])
+        self.assertEqual(len(self.backend.writes), writes)
+        self.assertEqual(len(self.backend.issues), 1)
+        self.assertEqual(len(self.backend.pulls), 1)
 
     def test_recover_after_lost_responses(self):
         for route in ["issues", "git/refs", "pulls"]:

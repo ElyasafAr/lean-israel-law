@@ -128,6 +128,7 @@ class TestIntake(unittest.TestCase):
         self.service.work()
         self.service.work()
         self.assertEqual(self.backend.published[-1]["pr"], 66)
+        self.assertFalse(self.status()["feedback"][0]["current"])
         self.backend.review_state = "merged"
         self.now += 3610
         self.service.work()
