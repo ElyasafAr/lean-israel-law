@@ -1326,3 +1326,32 @@ for (const language of ["he", "en"]) {
     assert.equal(await rules.count(), 1);
   });
 }
+
+for (const language of ["he", "en"]) {
+  test(language + " consequence audit traces conflicts to evidence and source drafts", async t => {
+    const p = await open(t, language, "consequences.html");
+    await p.waitForSelector("#audit-results:not([hidden])");
+    const report = JSON.parse(read("consequences-data.json"));
+    const rows = p.locator("#audit-list details");
+    assert.equal(await rows.count(), report.summary.results.open);
+    await checkLayout(p);
+    await p.locator("#audit-stories button").first().click();
+    await p.waitForSelector("details[open] blockquote");
+    assert.match(await p.innerText("details[open]"), /effective\d+/);
+    assert.equal(await p.locator("details[open] blockquote").count(), 2);
+    await p.click("#lang");
+    assert.match(await p.innerText("details[open]"), /buyerKnewOfNonConformityAtConclusion/);
+    await checkLayout(p);
+    await p.click("#audit-reset");
+    await p.selectOption("#audit-filter", "cross");
+    assert.equal(await rows.count(), report.summary.cross_revision);
+    await p.selectOption("#audit-filter", "rules");
+    await p.click("#audit-more");
+    assert.equal(await rows.count(), 80);
+    await p.fill("#audit-search","R3104344L122");
+    assert.equal(await rows.count(), 1);
+    await p.click("#audit-list summary");
+    await p.click("#audit-list details button");
+    assert.match(await p.innerText("details[open]"), /employer.employ_overtime/);
+  });
+}

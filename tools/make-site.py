@@ -193,6 +193,8 @@ def write_site(out, counts, special, verified, laws):
             ("brief.css", "bills.js", "claims.js", "pension-links.js", "pension-model.js"))).hexdigest()[:10],
         "impact_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
             ("impact.js", "impact.css", "pension-model.js", "pension-links.js"))).hexdigest()[:10],
+        "consequences_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
+            ("consequences.js", "consequences.css", "consequences-data.json", "consequences-evidence.zip"))).hexdigest()[:10],
         "discovery_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
             ("discovery.js", "discovery.css", "discovery-data.json", "discovery-evidence.zip"))).hexdigest()[:10],
         "definitions_version": hashlib.sha256(b"".join(
@@ -228,13 +230,15 @@ def write_site(out, counts, special, verified, laws):
         page = path.stem
         content = path.read_text(encoding="utf-8")
         special["title"] = {"index": "", "claims": "Claim verification · ", "bills": "Legislative impact · ", "impact": "Pension simulator · ", "findings": "Findings · ", "laws": "Legislation · ", "definitions": "Definitions · ",
-                            "discovery": "Z3 rule discovery · ", "review": "Review · ", "rules": "Calculators · "}[page] + "Lean Israel Law"
+                            "consequences": "Consequences and priorities · ", "discovery": "Z3 rule discovery · ", "review": "Review · ", "rules": "Calculators · "}[page] + "Lean Israel Law"
         special["page_css"] = (f'<link rel="stylesheet" href="{page}.css?v={special["assets"]}">'
                                if page in ("rules", "review") else "")
         if page in ("bills", "claims"):
             special["page_css"] = f'<link rel="stylesheet" href="brief.css?v={special["brief_version"]}">'
         if page == "definitions":
             special["page_css"] = f'<link rel="stylesheet" href="definitions.css?v={special["definitions_version"]}">'
+        if page == "consequences":
+            special["page_css"] = f'<link rel="stylesheet" href="consequences.css?v={special["consequences_version"]}">'
         if page == "discovery":
             special["page_css"] = f'<link rel="stylesheet" href="discovery.css?v={special["discovery_version"]}">'
         if page == "impact":
