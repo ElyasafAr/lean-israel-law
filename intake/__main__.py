@@ -28,10 +28,15 @@ def run(service, args, preview_key=None):
 
     with open(str(service.path) + ".lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        threading.Thread(target=worker, name="intake", daemon=True).start()
         host = "127.0.0.1" if preview_key else args.host
+        public = not preview_key and os.environ.get("INTAKE_PUBLIC") == "1"
+        if public and not args.https:
+            raise ValueError("Public participation requires HTTPS")
+        application = Application(service, preview_key, public=public,
+                                  railway=bool(os.environ.get("RAILWAY_ENVIRONMENT_ID")))
+        threading.Thread(target=worker, name="intake", daemon=True).start()
         print(f"Volunteer intake at http://{host}:{args.port}", flush=True)
-        serve(Application(service, preview_key), host=host, port=args.port,
+        serve(application, host=host, port=args.port,
               max_request_body_size=LIMIT, url_scheme="https" if args.https else "http",
               threads=6, expose_tracebacks=False)
 

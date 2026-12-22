@@ -1,16 +1,14 @@
 # Volunteer workspace
 
-A bilingual browser app and HTTP API for an invited group. The host runs Lean
-and handles GitHub. Contributors need a workspace URL and a personal key.
-They can also use their own assistant. The service does not call a model.
-
-This is an optional service. Merging the code does not start a server or
-change the public MCP Worker or GitHub Pages site.
+[Open the volunteer workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en).
+Anyone can take a section, submit a draft and follow the review in Hebrew or
+English. The service runs Lean and handles GitHub. You can use your own
+assistant. The service does not call a model.
 
 ## For volunteers
 
-1. Open the URL your maintainer sent you. Enter your workspace key. Keep it
-   private and out of prompts. The browser holds it in memory until reload or sign-out.
+1. Open the workspace in a browser you control. No invitation, sign-up or
+   GitHub account is required. Existing personal keys still work.
 2. Choose 1, 5 or 10 consecutive sections. Inspect the source and confirm the
    reservation. The section IDs become public. The reservation lasts seven days.
 3. Choose **Copy task for AI** or **Show template**. Inspect the answer against
@@ -18,9 +16,15 @@ change the public MCP Worker or GitHub Pages site.
    Use fictional examples. Keep personal information out of the draft.
 4. Paste the JSON and confirm publication. If a section fails, correct just
    that section and resubmit it with its ID. The other sections stay saved.
-5. Return to **My submissions** with the same key for feedback. Reviewers
+5. Return to **My submissions** in the same browser for feedback. Reviewers
    decide whether to include the draft. Lean checks the written implication and
    examples. It cannot decide whether the model faithfully represents the law.
+
+Your first reservation starts a private session lasting up to 90 days.
+Anyone using that browser profile can access it. Clearing cookies, closing a
+private window, or choosing **Forget this browser** ends your access. Keep
+a local copy. There is no email recovery. Signing out with an existing personal
+key leaves the key usable on another device.
 
 The service stores submitted text, including rejected versions until replaced.
 Unsubmitted edits stay in the page. Passing drafts and revision history are
@@ -49,14 +53,17 @@ Keep this unauthenticated mode local.
 
 ## HTTP contract
 
-Use the same origin as the web app. Send `Authorization: Bearer <workspace key>`
-except in preview. Send UTF-8 JSON with `Content-Type: application/json` for
+Use the same origin as the web app. Public guests use a secure browser cookie.
+The API also accepts `Authorization: Bearer <workspace key>` for an existing
+account. Bearer credentials take precedence over cookies. Never include
+credentials in a URL or prompt. Send UTF-8 JSON with `Content-Type: application/json` for
 writes. The service accepts at most 400 KiB per request and 32 KiB per
 formatted draft. Every ID belongs to one account.
 
 | Method | Path | Effect |
 |---|---|---|
-| GET | `/mode` | Reports whether this is preview mode. |
+| GET | `/mode` | Reports preview mode. Public deployments also report `public` and whether a guest `session` is active. |
+| POST / DELETE | `/session` | Public deployments accept `{}` with a matching HTTPS Origin. Start or reuse a browser session, or revoke it. Returns 200. |
 | GET | `/tasks?size=5` | Offers one batch with ordered keys, pinned text, source links, paths and templates. No reservation. |
 | POST | `/claim` | Accepts `{"keys":[...],"publish":true}`. Returns the assignment ID and a status location. |
 | GET | `/submissions` | Lists your work and current status. |
@@ -64,7 +71,7 @@ formatted draft. Every ID belongs to one account.
 | POST | `/submit` | Accepts `id`, `version`, `publish:true` and the full `drafts` object keyed by section. Optional `credit:true` uses the account display name. |
 | PATCH | `/submissions/{id}` | Accepts the current `version`, `publish:true` and a nonempty subset of complete replacement drafts. All sections are rechecked. |
 
-Writes return 202 and a `Location` header. Use the same ID throughout.
+Assignment writes return 202 and a `Location` header. Use the same ID throughout.
 Poll every few seconds while work is pending and back off during review.
 When a status read returns `refreshing: true`, a review check is pending.
 Read again in a few seconds to get the latest feedback.
@@ -237,20 +244,34 @@ railway up "$bundle" --path-as-root --project "$PROJECT_ID" --service volunteer 
    or `revoke ID` in place of `invite` to manage access. Never share the
    publisher's PEM or a GitHub installation token with contributors.
 
-### Before sending invitations
+### Opening the workspace to everyone
+
+The default is key-only. On an HTTPS host, set `INTAKE_PUBLIC=1` to allow
+public offers and separate browser sessions. Unset it and redeploy to return
+to key-only access. The app sets a host-only Secure, HttpOnly, SameSite=Strict
+cookie and verifies the Origin on guest writes. Sessions store only a digest
+of the token. The publication confirmation, Lean checks and review still apply.
+
+New sessions, offers, reservations and submissions have separate rolling
+limits per network and across the service in [visitors.py](visitors.py).
+Railway uses the edge's X-Real-IP header. Other deployments use REMOTE_ADDR.
+SQLite stores a keyed network digest, grouping IPv6 addresses by /64.
+Counters expire within 24 hours and are pruned on subsequent requests.
+Shared networks may encounter a 429. Monitor queue sizes and latency.
+
+### Deployment smoke checks
 
 Check the following from outside the host. Substitute the real hostname.
 
 ```sh
 base=https://volunteer.example.org
-curl -fsS "$base/mode"                          # {"preview": false}
+curl -fsS "$base/mode"                          # preview must be false
 curl -sS -o /dev/null -w '%{http_code}\n' "$base/submissions"  # 401
 ```
 
-Use a newly issued pilot key to sign in through the browser. Find a task
-and verify that the Hebrew source loads. Stop before reserving it to avoid
-a public write. Sign out, rotate the test key, check that the old key fails
-and revoke the test account. If any check fails, keep invitations paused.
+In public mode, use a fresh browser with no key. Find a task and verify that
+the Hebrew source loads. Stop before reserving it to avoid a public write.
+Test actual publication and review on a disposable repository.
 To take the service offline, stop the supervisor and disable the proxy
 route. Keep the database and its matching checkout for recovery. A restart
 resumes pending publications.
