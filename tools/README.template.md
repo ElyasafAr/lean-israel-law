@@ -8,6 +8,7 @@ and English. Most source texts are in Hebrew.
 [Browse legislation](https://matanpaul.github.io/lean-israel-law/laws.html) ·
 [Compare definitions](https://matanpaul.github.io/lean-israel-law/definitions.html) ·
 [Explore findings](https://matanpaul.github.io/lean-israel-law/findings.html) ·
+[Rule conflicts and priorities](https://matanpaul.github.io/lean-israel-law/consequences.html) ·
 [Z3 discovery report](https://matanpaul.github.io/lean-israel-law/discovery.html) ·
 [Use the calculators](https://matanpaul.github.io/lean-israel-law/rules.html) ·
 [Review a law](https://matanpaul.github.io/lean-israel-law/review.html#new-law) ·
