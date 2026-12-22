@@ -129,12 +129,21 @@ for (const language of ["he", "en"]) {
     const feedback = page.locator("#contribute .task-feedback");
     const field = feedback.locator("textarea");
     const tasks = new Map();
+    const workspace = page.locator("#contribute [data-workspace]");
+    async function checkLink(lang, size) {
+      assert.ok(await workspace.isVisible());
+      const url = new URL(await workspace.getAttribute("href"));
+      assert.equal(url.origin, "https://volunteer-production-9d45eae4.up.railway.app");
+      assert.equal(url.pathname, "/");
+      assert.deepEqual([...url.searchParams], [["lang", lang], ["size", String(size)]]);
+    }
     assert.ok(await option(1).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       configurable: true, value: { writeText: async value => { window.copiedTask = value; } }
     }));
     for (const size of [1, 5, 10]) {
       await option(size).check();
+      await checkLink(language, size);
       assert.equal(await feedback.textContent(), "");
       await button.click();
       await feedback.getByText(/Copied|הועתקה/).waitFor();
@@ -162,6 +171,7 @@ for (const language of ["he", "en"]) {
     await page.setViewportSize({width:320, height:850});
     for (const [size, task] of tasks) {
       await option(size).check();
+      await checkLink(language, size);
       assert.equal(await field.count(), 0);
       await button.click();
       assert.equal(await field.inputValue(), task);
@@ -171,6 +181,7 @@ for (const language of ["he", "en"]) {
     await page.click("#lang");
     assert.equal(await field.count(), 0);
     assert.ok(await page.getByRole("radio", { name: "10" }).isChecked());
+    await checkLink(language === "he" ? "en" : "he", 10);
     await button.click();
     const switched = await field.inputValue();
     assert.match(switched, language === "he" ? /10 related sections/ : /10 סעיפים קשורים/);
