@@ -37,6 +37,14 @@ class DraftTests(unittest.TestCase):
             with self.subTest(edit=field), self.assertRaises(ValueError):
                 compile_rule(self.key, self.section, {**bad, field: edit})
 
+    def test_example_limit(self):
+        rows = [{"input": {"defaultsApply": True, "assigned": 22, "acting": n},
+                 "supports": n > 11} for n in range(23)]
+        draft = {**self.example, "examples": rows[:22]}
+        self.assertEqual(compile_rule(self.key, self.section, draft).count("example :"), 22)
+        with self.assertRaisesRegex(ValueError, "Supply 2–22 examples"):
+            compile_rule(self.key, self.section, {**draft, "examples": rows})
+
     def test_lines_and_repeated_labels(self):
         data = "<שם> חוק\n@ 1. ראש\n: טקסט\n@ הערה\n: נספח\n== תוספת ==\n@ 1. חוזר\n"
         parsed = queue.packets(42, data, ["חוק", "חוק", 0, 2])
