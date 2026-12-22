@@ -197,7 +197,7 @@ function promptFor(job) {
     "Describe one narrow effect. State assumptions, exclusions and unresolved interpretations in limits.",
     "facts maps short lowerCamelCase identifiers to Bool or Nat. when uses every fact. requires is a separate necessary condition implied by when.",
     "Use and, or, not, parentheses, natural number comparisons (== != < > <= >=), addition and multiplication by a constant on the right.",
-    'Provide 2–20 fictional examples per section, both outcomes, each {"input":{...all facts...},"supports":true or false}. Test boundaries.',
+    'Provide 2–22 fictional examples per section, both outcomes, each {"input":{...all facts...},"supports":true or false}. Test boundaries.',
     "If the supplied text is insufficient, explain what is missing instead of inventing a rule.",
     JSON.stringify({sections:job.sections, drafts:job.drafts, errors:job.problems, feedback:job.feedback})
   ].join("\n");

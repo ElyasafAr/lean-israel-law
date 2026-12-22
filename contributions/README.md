@@ -81,8 +81,8 @@ The revision and line distinguish numbered items even when numbering restarts.
 - Use `and`, `or`, `not`, parentheses and natural-number comparisons
   (`== != < > <= >=`). Addition and multiplication by a constant on the right
   are supported. No function calls, user Lean or arbitrary Python are executed.
-- Each `examples` entry contains a complete `input` object and a boolean
-  `supports`. Include both outcomes. Try equality, just over the boundary,
+- Supply 2–22 examples covering both outcomes. Each `examples` entry contains
+  a complete `input` object and a boolean `supports`. Try equality, just over the boundary,
   an exception and a plausible competing reading.
 
 Run `python3 tools/contribute.py check R2934042L109` or omit the key for all drafts.
@@ -90,6 +90,13 @@ The command emits inspectable Lean under `build/`. Lean checks the implication a
 replays the examples. It cannot establish correspondence with the Hebrew, the
 completeness of a section or whether a law applies today. Every draft is provisional.
 The separate [human review process](../CONTRIBUTING.md) remains unchanged.
+
+## Discover missing examples
+
+The optional [Z3 discovery scan](DISCOVERY.md) searches for boundary changes
+that existing examples miss. Lean replays the proposed cases. The scan also
+checks for inputs that never affect support and explores the linked scenarios
+below. It leaves all drafts unchanged.
 
 ## Testing how sections interact
 

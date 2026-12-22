@@ -1285,3 +1285,33 @@ test("search works without the areas file", async t => {
   assert.equal(await page.locator("#area").isVisible(), false);
   assert.match(await page.textContent(".result-line"), /6,239/);
 });
+
+for (const language of ["he", "en"]) {
+  test(language + " Z3 report connects the original gaps to the added examples", async t => {
+    const p = await open(t, language, "discovery.html");
+    await p.waitForSelector("#dc-report:not([hidden])");
+    await checkLayout(p);
+    const rules = p.locator("#dc-rules details");
+    assert.equal(await rules.count(), 54);
+    assert.equal(await p.locator("#dc-rules .dc-case").count(), 67);
+    assert.equal(await p.locator("#dc-rules mark").count(), 80);
+    assert.equal(await p.locator("#dc-interactions details").count(), 9);
+    assert.deepEqual(await p.locator("#dc-comparison tbody tr:last-child td").allTextContents(), ["80", "0"]);
+    assert.match(await p.getAttribute("a.dc-download", "href"), /^discovery-evidence\.zip/);
+    await p.fill("#dc-query", "R2934042L109");
+    assert.equal(await rules.count(), 1);
+    await p.click("#dc-rules summary");
+    assert.match(await p.innerText("#dc-rules .dc-case"), /acting = 2/);
+    for (const width of [360, 900, 1280]) {
+      await p.setViewportSize({width, height: 820});
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.click("#lang");
+    assert.ok(await p.isVisible("#dc-rules .dc-case"));
+    await p.click("#dc-clear");
+    await p.selectOption("#dc-filter", "inactive");
+    assert.equal(await rules.count(), 2);
+    await p.selectOption("#dc-filter", "equivalent");
+    assert.equal(await rules.count(), 1);
+  });
+}
