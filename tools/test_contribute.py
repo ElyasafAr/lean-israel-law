@@ -146,6 +146,17 @@ class DraftTests(unittest.TestCase):
         actual = "@ 1. <!-- amendment --> : הוראה תקפה. ((הערה))"
         self.assertEqual(queue.candidates({self.key: dict(text=actual)}, set(), {}), [self.key])
 
+    def test_duplicate_numbers_in_one_heading_use_source_lines(self):
+        keys = [f"R3099041L{n}" for n in (4768, 4776, 4781, 4784, 4793)]
+        self.assertEqual(queue.batch_labels(self.sources, keys),
+                         "6, 7, 8, 9 (L4784), 9 (L4793)")
+        for key in keys[-2:]:
+            self.assertEqual(queue.batch_labels(self.sources, [key]), f"9 (L{self.sources[key]['line']})")
+            self.assertEqual(self.sources[key]["label"], "9")
+        # The same number in different schedules does not collide within a heading.
+        for key in ("R3098661L376", "R3098661L8065"):
+            self.assertEqual(queue.batch_labels(self.sources, [key]), "2.01")
+
     def test_permit_schedule_numbers_and_notices(self):
         packets = {k: v for k, v in self.sources.items() if k.startswith("R3098661L")}
         available = set(queue.candidates(packets, set(), {}))
