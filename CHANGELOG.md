@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added 1,966 volunteer tasks from four complete texts on planning, building permits and land. The picker preserves dotted item numbers and skips notices after Wikisource anchors.
+- נוספו 1,966 משימות להתנדבות מארבעה מקורות מלאים בתחומי התכנון, רישוי הבנייה והמקרקעין. כלי הבחירה שומר כעת על מספרי פריטים עם נקודות ומסנן גם הודעות ביטול, מחיקה ופקיעה שמופיעות אחרי עוגנים של ויקיטקסט.
+
 - Added 799 volunteer tasks from eight complete texts on insolvency, court fees and employee insurance. The picker now skips consolidation notices preceded by HTML comments.
 - נוספו 799 משימות להתנדבות משמונה מקורות מלאים בנושאי חדלות פירעון, אגרות בתי משפט וביטוח זכויות עובדים. כעת מסוננות גם הודעות על שילוב נוסח בחוק אחר שמופיעות אחרי הערות HTML.
 

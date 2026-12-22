@@ -131,7 +131,8 @@ task. Review overlapping approaches together rather than counting both.
 drafts. The first six laws cover 172 numbered sections. The second wave adds
 557 across 16 employment laws. The [third wave](#third-wave--december-2026) adds
 880 across 17 laws. The [fourth wave](#fourth-wave--december-2026) adds 819 across
-eight instruments, bringing the total to 2,428 numbered entries in 47 sources.
+eight instruments. The [fifth wave](#fifth-wave--december-2026) adds 2,286 across
+four instruments, bringing the total to 4,714 numbered entries in 51 sources.
 Only staged sources enter automatic selection. All other legislation remains
 searchable. No separate download is needed.
 
@@ -225,6 +226,29 @@ source for context. Check the path and line when labels repeat.
 | [תקנות בתי המשפט (אגרות)](sources/2996634.txt) | 296166 | [2996634](https://he.wikisource.org/w/index.php?oldid=2996634) | 79 | 74 |
 | [תקנות הביטוח הלאומי (ביטוח זכויות עובדים בהליכי חדלות פירעון)](sources/3085068.txt) | 1755716 | [3085068](https://he.wikisource.org/w/index.php?oldid=3085068) | 5 | 5 |
 | **Total** | | | **819** | **799** |
+
+### Fifth wave · December 2026
+
+Four complete texts on planning, building permits and land add 1,966 tasks
+before drafts and reservations. The picker skips 320 repeal, deletion,
+expiry and consolidation notices. To stage the same texts from the matching
+snapshot, run `python3 tools/contribute.py stage 6199 286483 324242 6231`.
+
+The permit regulations use dotted numbers such as
+[3.2.1.17](sources/3098661.txt#L1058). The packet keeps the full number.
+Check the heading path and source line as well. Item 2.01 appears in both
+the [second schedule](sources/3098661.txt#L376) and the
+[fifth schedule](sources/3098661.txt#L8065). The picker keeps the parts of
+the second schedule together under `sch2` even where their headings are at
+the same level as the schedule heading. HTML comments may contain earlier wording.
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק התכנון והבניה](sources/3099041.txt) | 6199 | [3099041](https://he.wikisource.org/w/index.php?oldid=3099041) | 651 | 606 |
+| [תקנות התכנון והבניה (בקשה להיתר, תנאיו ואגרות)](sources/3098661.txt) | 286483 | [3098661](https://he.wikisource.org/w/index.php?oldid=3098661) | 1,205 | 936 |
+| [תקנות התכנון והבנייה (רישוי בנייה)](sources/3024042.txt) | 324242 | [3024042](https://he.wikisource.org/w/index.php?oldid=3024042) | 187 | 185 |
+| [חוק המקרקעין](sources/2962156.txt) | 6231 | [2962156](https://he.wikisource.org/w/index.php?oldid=2962156) | 243 | 239 |
+| **Total** | | | **2,286** | **1,966** |
 
 ### Adding another wave
 

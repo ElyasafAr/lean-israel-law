@@ -1,6 +1,7 @@
 """Local contributor queue. Only claim, start --claim and submit write to GitHub."""
 import argparse
 from bisect import bisect_right
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 import hashlib
 from itertools import groupby
@@ -22,6 +23,9 @@ DRAFTS = ROOT / "contributions/drafts"
 REPO = "matanpaul/lean-israel-law"
 SIZES = (1, 5, 10)
 KEY = r"R[1-9][0-9]*L[1-9][0-9]*"
+# The corpus parser stops at the first period. Keep the full schedule number
+# for volunteer packets without changing corpus references or line-based keys.
+DOTTED_HEAD = re.compile(r"^@\s*(\d+(?:\.\d+)+[א-ת]*)\.?(?=\s|$)")
 
 
 def catalog():
@@ -44,16 +48,33 @@ def packets(rev, text, row):
     lines = text.split("\n")
     boundaries = sorted(item["line"] for item in inst["sections"] + inst["headings"]) + [len(lines)+1]
     digest = hashlib.sha256(text.encode()).hexdigest()
+    # The permit regulations put the parts of schedule 2 at the same heading
+    # level as the schedule itself. Restore their parent in the task packet.
+    headings = iter(inst["headings"])
+    heading = next(headings, None)
+    schedule = None
     result = {}
     for section in inst["sections"]:
         if not section["label"]:
             continue
         start = section["line"]
+        while heading and heading["line"] < start:
+            if "schedule_ctx" in heading:
+                schedule = heading
+            elif schedule and heading["level"] <= schedule["level"] and not (
+                    heading["level"] == schedule["level"] and heading["text"].startswith("חלק ")):
+                schedule = None
+            heading = next(headings, None)
+        context, path = section["ctx"], section["path"]
+        if context == "body" and schedule:
+            context, path = schedule["schedule_ctx"], [schedule["text"], *path]
         end = boundaries[bisect_right(boundaries, start)]
         key = f"R{rev}L{start}"
+        dotted = DOTTED_HEAD.match(lines[start-1])
         result[key] = dict(
-            source=f"{key}:{digest}", title=inst["title"], label=section["label"],
-            context=section["ctx"], path=section["path"], line=start,
+            source=f"{key}:{digest}", title=inst["title"],
+            label=dotted.group(1) if dotted else section["label"],
+            context=context, path=path, line=start,
             url=f"https://he.wikisource.org/w/index.php?oldid={rev}",
             text="\n".join(lines[start-1:end-1]).rstrip())
     require(len(result) == row[3], f"Section count mismatch for {rev}")
@@ -131,9 +152,29 @@ def claims():
     return live_claims([json.loads(line) for line in lines.splitlines()], datetime.now(timezone.utc))
 
 
+def batch_heading(queue, key):
+    item = queue[key]
+    return key.split("L")[0], item["context"], item["path"]
+
+
+def batch_labels(queue, keys):
+    """Keep repeated numbers distinct even when only one of them is claimed."""
+    heading = batch_heading(queue, keys[0])
+    counts = Counter(item["label"] for k, item in queue.items()
+                     if batch_heading(queue, k) == heading)
+    labels = []
+    for key in keys:
+        item = queue[key]
+        label = item["label"]
+        if counts[label] > 1:
+            label += f" (L{item['line']})"
+        labels.append(label)
+    return ", ".join(labels)
+
+
 def reserve(keys, queue, who):
     packet = queue[keys[0]]
-    labels = ", ".join(queue[k]["label"] for k in keys)
+    labels = batch_labels(queue, keys)
     link = gh("issue", "create", "--repo", REPO, "--title", "[Lean] " + " ".join(keys),
               "--body", f"{packet['title']} · §{labels} · {packet['url']}\n\n"
               "AI-assisted draft in progress. Reservation expires seven days after opening.")
@@ -147,11 +188,17 @@ def reserve(keys, queue, who):
 
 
 def candidates(queue, existing, taken):
-    # Only the first period ends the label. A later sentence can precede an editorial note.
-    # Ignore amendment comments for selection only. Keep the original packet for quotes.
-    notice = re.compile(r"^@[^.\n]*\.\s*(?:\(תיקון[^)]*\)\s*)?:?\s*\(\(")
+    # Strip only the leading label and metadata. A later sentence may end in a note.
+    label = re.compile(r"^@[^.\n]*\.")
+    notice = re.compile(r"\s*(?:<עוגן [^>\n]+>\s*)?(?:\(תיקון[^)]*\)\s*)?:?\s*\(\(")
+
+    def is_notice(text):
+        text = COMMENT.sub("", text)
+        head = DOTTED_HEAD.match(text) or label.match(text)
+        return head and notice.match(text, head.end())
+
     return [key for key, item in queue.items() if key not in existing and key not in taken
-            and not notice.search(COMMENT.sub("", item["text"]))]
+            and not is_notice(item["text"])]
 
 
 def batches(queue, available, size):
@@ -160,9 +207,8 @@ def batches(queue, available, size):
     eligible = set(available)
 
     def group(key):
-        item = queue[key]
         if key in eligible:
-            return key.split("L")[0], item["context"], item["path"]
+            return batch_heading(queue, key)
 
     for heading, run in groupby(queue, group):
         if heading is not None:
@@ -301,7 +347,7 @@ def submit(queue, keys):
             and {f["filename"]: f["sha"] for f in files if f["status"] == "added"} == dict(zip(paths, hashes)),
             f"Refresh main and push only the checked new drafts to {head} before submitting")
     packet = queue[keys[0]]
-    labels = ", ".join(queue[k]["label"] for k in keys)
+    labels = batch_labels(queue, keys)
     body = [f"Closes #{issue['number']}", packet["url"],
             "AI-assisted drafts. Lean checked the implications and examples. Human review is open."]
     for key in keys:
