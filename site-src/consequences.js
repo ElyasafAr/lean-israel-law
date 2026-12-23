@@ -7,6 +7,10 @@ const labels = () => ({
   exclusive:tr("לא חלים יחד","Cannot fire together")
 });
 const topics = () => ({
+  "planning_member.cast_vote_on_matter":tr("הצבעה מכרעת ועניין אישי","A tie-breaking vote and a personal interest"),
+  "permit_applicant.pay_permit_fee":tr("אגרת שינוי תוכנית ופטור לרשות מקומית","An amendment fee and a local authority exemption"),
+  "stair_door.allow_reentry_under_32114":tr("חזרה מחדר מדרגות בבניין מגורים","Reentry from a residential stairwell"),
+  "residential_door.selected_general_requirement_applies":tr("חריג לדרישה כללית בדלת מגורים","Exception to a general residential door requirement"),
   "bank.collect_fee":tr("גביית עמלה על שינוי מועד פירעון","Charging a repayment date change fee"),
   "buyer.rely_on_defect":tr("הסתמכות על פגם שהיה ידוע לקונה","Relying on a defect the buyer knew about"),
   "contract.formed_on_original_offer":tr("פקיעת הצעה וקיבול שהתעכב","Lapse of an offer and delayed acceptance"),
@@ -53,6 +57,7 @@ function rule(parent,key) {
 }
 function pair(parent,p) {
   const edge = pairLink(p), binding = data.bindings[p.atom];
+  add(parent,"a",tr("קישור לזוג הזה","Link to this pair"),"link").href = "?pair=" + p.keys.join("-");
   const applied = edge.basis === "express";
   add(parent,"h3",tr("סוגיה משותפת","Shared issue"));
   add(parent,"pre",p.atom + "\n" + p.keys.map((key,i) => key + "  " + modes()[p.modes[i]]).join("\n"));
@@ -74,13 +79,16 @@ function pair(parent,p) {
 }
 function list(keep = new Set()) {
   const needle = input.value.toLowerCase().trim();
-  const rules = filter.value === "rules";
+  const rules = ["rules","newRules"].includes(filter.value);
+  const newKeys = new Set(data.update.rules);
   const items = rules ? Object.keys(data.rules) : data.pairs.filter(p => {
+    if (filter.value === "newPairs") return data.update.pairs.includes(p.id);
     if (filter.value === "cross") return p.keys[0].split("L")[0] !== p.keys[1].split("L")[0];
     return filter.value === "pairs" || filter.value === p.verdict;
   });
   const names = topics();
   const hits = items.filter(item => {
+    if (filter.value === "newRules" && !newKeys.has(item)) return false;
     if (!needle) return true;
     const keys = rules ? [item] : item.keys;
     const parts = rules ? [] : [names[item.atom],pairLink(item).reason];
@@ -146,14 +154,18 @@ function render() {
     add(row,"span",label);
     add(row,"strong",num(n));
   }
+  const u = data.update;
+  el("delta").textContent = tr(
+    "ל־"+u.rules.length+" הטיוטות החדשות מיפינו "+u.effects+" תוצאות. מתוך שישה זוגות מנוגדים חדשים, שלושה לא יכולים לחול יחד, אחד הוכרע לפי קדימות ושניים נותרו פתוחים. כל "+u.previous.comparisons+" התוצאות הקודמות נשמרו.",
+    "We mapped "+u.effects+" consequences for "+u.rules.length+" new drafts. Of six new opposing pairs, three cannot fire together, one is resolved by priority and two remain open. All "+u.previous.comparisons+" earlier verdicts stayed the same.");
   const stories = clear("stories");
   for (const [k,l,title,body] of [
-    ["R2935355L60","R2935355L75",tr("מי ידע על הפגם?","Who knew about the defect?"),
-     tr("הקונה ידע בעת כריתת החוזה. המוכר לא גילה את העובדות והקונה הודיע מיד. טיוטה אחת מאפשרת להסתמך על הפגם והאחרת שוללת זאת.","The buyer knew at signing. The seller failed to disclose the facts and the buyer gave immediate notice. One draft allows reliance on the defect and the other denies it.")],
-    ["R3084928L303","R3104344L122",tr("שעות נוספות בהיריון","Overtime during pregnancy"),
-     tr("בחודש החמישי, כשהמעסיק יודע על ההיריון ואין הסכמה בכתב, ההגבלה גוברת במודל על היתר לשעות נוספות.","In month five, the employer knows about the pregnancy and lacks written consent. The model gives the restriction priority over a general overtime permission.")],
-    ["R3099043L1517","R3099043L599",tr("שיחה חוזרת לבקשת הצרכן","A requested callback"),
-     tr("העוסק יכול להוכיח שהצרכן ביקש שיחה חוזרת. החריג כבר כלול בתנאי האיסור הנוגע למאגר. שני הכללים אינם חלים יחד.","The dealer can prove the customer requested a callback. The registry ban already checks for this exception, so the two rules cannot fire together.")]
+    ["R3099041L793","R3099041L846",tr("מי מכריע בתיקו?","Who breaks the tie?"),
+     tr("ליושב הראש קול נוסף, אך לחבר בעל עניין אישי אסור להצביע. האם הקול הנוסף מקנה גם זכות להשתמש בו כשהיו״ר הוא אותו חבר?","The chair gets an extra vote, but a member with a personal interest cannot vote. If the chair is that member, does the extra vote include permission to cast it?")],
+    ["R3098661L7956","R3098661L7980",tr("האם הרשות חייבת באגרה?","Does the authority owe a fee?"),
+     tr("שינוי תוכנית מצריך דיון חוזר. הסתירה תלויה בשאלה אם חישוב האגרה מחייב בתשלום ואם הפטור לעבודות הרשות עצמה מכסה אותה אגרה.","Amended plans require another hearing. A conflict arises if the rate rule requires payment and the authority’s exemption for its own work covers that same charge.")],
+    ["R3098661L1041","R3098661L3322",tr("דירה אחת בכל קומה","One dwelling per floor"),
+     tr("בחדר מדרגות פנימי המשרת חמש קומות חל הכלל הרגיל בדבר חזרה לבניין. במודל, החריג לבניין מגורים עם דירה אחת בכל קומה מסיר חובה זו.","An internal stair serves five floors. In this example the residential exception for one dwelling per floor removes the general reentry duty. It leaves other requirements open.")]
   ]) {
     const p = data.pairs.find(p => p.keys.includes(k) && p.keys.includes(l));
     const card = add(stories,"article",undefined,"audit-paper");
@@ -161,6 +173,17 @@ function render() {
     add(card,"h3",title);
     add(card,"p",body);
     add(card,"button",tr("בדיקת הזוג ←","Inspect pair →"),"link").onclick = () => focusPair(p);
+  }
+  for (const [id,keys,theorem] of [
+    ["door-links",["R3098661L1081","R3098661L8141"],"panicThreshold"],
+    ["payment-links",["R3099041L3024","R3099041L3027"],"paymentBoundary"]
+  ]) {
+    const links = clear(id);
+    for (const k of keys) {
+      add(links,"a","§" + byId(k).section,"link").href = linkRoot() + "drafts/" + k + ".json";
+      add(links,"span"," · ");
+    }
+    add(links,"bdi","Scenarios.lean · " + theorem);
   }
   el("scope").textContent = tr(
     "מיפינו "+num(s.effects)+" תוצאות ב־"+s.revisions+" גרסאות מקור. מתוך "+num(s.issues)+" סוגיות, "+s.shared_issues+" משותפות לכמה כללים. רק ב־"+s.opposed_issues+" סוגיות נמצאו תוצאות מנוגדות, ב־"+s.opposed_rules+" טיוטות. כל יתר הסוגיות נותרו ללא הכרעת קדימות.",
@@ -177,8 +200,20 @@ try {
   input.oninput = filter.onchange = () => { limit = 30; list(); };
   el("reset").onclick = () => { input.value = ""; filter.value = "open"; filter.onchange(); };
   el("more").onclick = () => { limit += 50; list(expanded()); };
+  for (const [id,value] of [["new-pairs","newPairs"],["new-rules","newRules"]]) {
+    el(id).onclick = () => {
+      input.value = "";
+      filter.value = value;
+      filter.onchange();
+      filter.focus({preventScroll:true});
+      el("explore").scrollIntoView();
+    };
+  }
   render();
   el("results").hidden = false;
+  const target = new URL(location.href).searchParams.get("pair");
+  const selected = data.pairs.find(p => p.keys.join("-") === target);
+  if (selected) focusPair(selected);
   document.addEventListener("langchange",render);
 } catch {
   el("counts").textContent = tr("טעינת הנתונים נכשלה. אפשר להוריד את קובץ הראיות.","The data could not load. Download the evidence archive to inspect the results.");

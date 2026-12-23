@@ -13,6 +13,20 @@ from validation import ROOT, require
 HERE = Path(__file__).parent
 # Argument order for the hand-written Lean proofs. Refuse silent interface drift.
 BINDINGS = {
+    "ordinaryPanic": ("R3098661L1081", "exitFromBuildingPart generalDoorRuleApplies occupancy"),
+    "assemblyPanic": ("R3098661L8141", "scheduleFiveAssemblyPart exitDoor capacity"),
+    "sanctionInTime": ("R3099041L3024", "demandServedUnder158Le paymentMade daysFromDemand"),
+    "sanctionLate": ("R3099041L3027", "sanctionPaymentDue paidOnTime"),
+    "grateWork": ("R2962156L1082", "commonPropertyAdaptation replacesDrainGrate"),
+    "otherDrain": ("R2962156L1088", "drainageFixtureChange grateUnderItem6 localEngineerApprovedNoHarm"),
+    "largePublic": ("R3098661L6258", "newPublicBuilding ordinaryAccessibleToiletRules occupancy"),
+    "singleToilet": ("R3098661L6261", "publicBuildingCovered specialProvision requiredToilets"),
+    "seniorClub": ("R3098661L6266", "coveredSeniorClub sharedLayout occupancy"),
+    "hospitalFloor": ("R3098661L6272", "coveredHospital floorHasPlannedPublicToilets"),
+    "tieBreak": ("R3099041L793", "voteAtPlanningBodyMeeting tiedVote"),
+    "interestedMember": ("R3099041L846", "planningBodyMember matterForBodyOrCommitteeDiscussion coveredPersonalInterest"),
+    "amendmentFee": ("R3098661L7956", "changeToPlansAttachedToPermit renewedLocalCommitteeHearingRequired"),
+    "ownWork": ("R3098661L7980", "localAuthorityOrCitiesUnion permitForOwnNeedsWork"),
     "defect": ("R2935355L52", "sellerDelivered partOrWrongQuantity differentAsset lacksNeededQualities doesNotMatchSample otherwiseNotAsAgreed"),
     "buyerBar": ("R2935355L60", "buyerKnewOfNonConformityAtConclusion nonConformityAsStatedInSection11 specialLawGoverns contraryAgreement"),
     "sellerOmission": ("R2935355L75", "sellerKnewAtContractFormation sellerShouldHaveKnownAtContractFormation nonConformityStemsFromThoseFacts sellerDisclosed noticeImmediatelyAfterDiscovery"),
@@ -57,6 +71,8 @@ def check_rows(rows, drafts):
 def verify(dest):
     drafts, packets = read_all()
     cases = json.loads((HERE / "fixtures/interaction_cases.json").read_text(encoding="utf-8"))
+    require(all(c.get("id") for c in cases) and len({c["id"] for c in cases}) == len(cases),
+            "Each scenario needs a unique ID")
     keys = {r["key"] for c in cases for r in c["rules"]}
     lines = ["import Std", "namespace InteractionAudit"]
     sources = {}

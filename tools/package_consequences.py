@@ -3,7 +3,7 @@ import json
 import shutil
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from consequence_audit import DIRECTORY, run
+from consequence_audit import DIRECTORY, SOURCE_COMMIT, run
 from interaction_cases import verify
 from interaction_screen import replay_pairs, run as screen
 from validation import ROOT
@@ -15,7 +15,7 @@ def package():
     # A failed replay must never be packaged from stale build output.
     run(main)
     verify(extra)
-    screen(extra)
+    screen(extra, revision=SOURCE_COMMIT)
     replay_pairs(extra)
     dest = ROOT / "site-src"
     report = main / "audit.json"

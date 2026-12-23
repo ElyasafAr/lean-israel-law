@@ -101,4 +101,38 @@ def symbolic(drafts, bindings):
     liable = predicate("payerLiable",True,True,g)
     query("Two independent fraud labels without a link",[n,m,f,g],"sat",shield,liable)
     query("Same fraud determination for one misuse",[n,m,f,g],"unsat",shield,liable,f==g)
+
+    # Equal headcounts in two separate regulatory settings.
+    people = z3.Int("headcount")
+    different = predicate("ordinaryPanic",True,True,people) != predicate("assemblyPanic",True,True,people)
+    query("Door threshold divergence",[people],"sat",different)
+    query("Door divergence differs from exactly 100",[people],"unsat",different != (people == 100))
+
+    day = z3.Int("paymentDay")
+    timely = predicate("sanctionInTime",True,True,day)
+    charges = predicate("sanctionLate",True,timely)
+    query("First late day after a timely payment day",[day],"sat",day > 0,charges,
+          predicate("sanctionInTime",True,True,day-1))
+    query("Late charge trigger differs from day > 30",[day],"unsat",charges != (day > 30))
+
+    grate, approved = z3.Bools("replacementGrate engineerApproval")
+    query("Both drainage routes for one fixture",[grate,approved],"unsat",
+          predicate("grateWork",True,grate),predicate("otherDrain",True,grate,approved))
+
+    club, shared, hospital, planned = z3.Bools("club shared hospital planned")
+    count = z3.Int("requiredFixtures")
+    special = z3.Or(predicate("seniorClub",club,shared,people),predicate("hospitalFloor",hospital,planned))
+    query("A linked ordinary toilet route survives a special rule",
+          [club,shared,hospital,planned,people,count],"unsat",special,
+          z3.Or(predicate("largePublic",True,z3.Not(special),people),
+                predicate("singleToilet",True,special,count)))
+
+    tied, interested = z3.Bools("tied coveredInterest")
+    both = z3.And(predicate("tieBreak",True,tied),predicate("interestedMember",True,True,interested))
+    query("Chair overlap differs from a tie with interest",[tied,interested],"unsat",
+          both != z3.And(tied,interested))
+    hearing, own = z3.Bools("rehearing ownWork")
+    both = z3.And(predicate("amendmentFee",True,hearing),predicate("ownWork",True,own))
+    query("Authority fee overlap differs from rehearing for own work",[hearing,own],"unsat",
+          both != z3.And(hearing,own))
     return out

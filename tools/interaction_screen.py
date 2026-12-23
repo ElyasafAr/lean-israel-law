@@ -35,7 +35,7 @@ def terms(key, draft):
     return variables, domain, translate(draft["when"], draft["facts"], variables)
 
 
-def run(dest):
+def run(dest, revision=None):
     dest.mkdir(parents=True, exist_ok=True)
     drafts, packets = read_all()
     index = defaultdict(list)
@@ -86,7 +86,7 @@ def run(dest):
                 checks.append(dict(keys=[a,b], shared=sorted(shared), outcomes=result))
     n = len(drafts)
     total = n*(n-1)//2
-    report = dict(revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+    report = dict(revision=revision or subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                   z3=z3.get_version_string(),drafts=n,source_revisions=len({k.split("L")[0] for k in drafts}),
                   total_pairs=total,independent_by_name=total-len(edges),shared_pairs=len(edges),
                   cross_revision_shared=sum(cross.values()),patterns=count,cross_patterns=cross)

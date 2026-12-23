@@ -1302,5 +1302,392 @@
         "supports": false
       }
     ]
+  },
+  {
+    "title": "Two door thresholds part at 100",
+    "kind": "boundary",
+    "description": "Compare equal headcounts in two separate settings. The general trigger requires more than 100, while the Fifth Schedule assembly trigger includes 100. At 101 both fire.",
+    "limits": "Occupancy and design capacity are given the same integer for comparison only. These are different scopes and the duties are compatible. The pinned Fifth Schedule heading points to regulation 17א, marked repealed in the same source. No current applicability is assumed.",
+    "rules": [
+      {
+        "key": "R3098661L1081",
+        "input": {
+          "exitFromBuildingPart": true,
+          "generalDoorRuleApplies": true,
+          "occupancy": 100
+        },
+        "supports": false
+      },
+      {
+        "key": "R3098661L8141",
+        "input": {
+          "scheduleFiveAssemblyPart": true,
+          "exitDoor": true,
+          "capacity": 100
+        },
+        "supports": true
+      }
+    ],
+    "control": [
+      {
+        "key": "R3098661L1081",
+        "input": {
+          "exitFromBuildingPart": true,
+          "generalDoorRuleApplies": true,
+          "occupancy": 101
+        },
+        "supports": true
+      },
+      {
+        "key": "R3098661L8141",
+        "input": {
+          "scheduleFiveAssemblyPart": true,
+          "exitDoor": true,
+          "capacity": 101
+        },
+        "supports": true
+      }
+    ],
+    "id": "doorThreshold"
+  },
+  {
+    "title": "Payment on day 30 or day 31",
+    "kind": "guard",
+    "description": "The same monetary sanction is paid on day 30, then one day later in the control. Link the timeliness input to the ordinary payment rule.",
+    "limits": "Assume service, a payment due and made, counted days and no stay or shifted deadline. No amount of interest is calculated.",
+    "rules": [
+      {
+        "key": "R3099041L3024",
+        "input": {
+          "demandServedUnder158Le": true,
+          "paymentMade": true,
+          "daysFromDemand": 30
+        },
+        "supports": true
+      },
+      {
+        "key": "R3099041L3027",
+        "input": {
+          "sanctionPaymentDue": true,
+          "paidOnTime": true
+        },
+        "supports": false
+      }
+    ],
+    "control": [
+      {
+        "key": "R3099041L3024",
+        "input": {
+          "demandServedUnder158Le": true,
+          "paymentMade": true,
+          "daysFromDemand": 31
+        },
+        "supports": false
+      },
+      {
+        "key": "R3099041L3027",
+        "input": {
+          "sanctionPaymentDue": true,
+          "paidOnTime": false
+        },
+        "supports": true
+      }
+    ],
+    "id": "paymentDay"
+  },
+  {
+    "title": "Replacing a grate or changing another drainage fixture",
+    "kind": "guard",
+    "description": "With engineering approval held fixed, a replacement grate fits item 6 and is excluded from item 12. A different drainage fixture takes the second route.",
+    "limits": "The common-property work is one of these two alternatives. This comparison does not cover new grate installation or other conditions of section 59ג.",
+    "rules": [
+      {
+        "key": "R2962156L1082",
+        "input": {
+          "commonPropertyAdaptation": true,
+          "replacesDrainGrate": true
+        },
+        "supports": true
+      },
+      {
+        "key": "R2962156L1088",
+        "input": {
+          "drainageFixtureChange": true,
+          "grateUnderItem6": true,
+          "localEngineerApprovedNoHarm": true
+        },
+        "supports": false
+      }
+    ],
+    "control": [
+      {
+        "key": "R2962156L1082",
+        "input": {
+          "commonPropertyAdaptation": true,
+          "replacesDrainGrate": false
+        },
+        "supports": false
+      },
+      {
+        "key": "R2962156L1088",
+        "input": {
+          "drainageFixtureChange": true,
+          "grateUnderItem6": false,
+          "localEngineerApprovedNoHarm": true
+        },
+        "supports": true
+      }
+    ],
+    "id": "drainage"
+  },
+  {
+    "title": "Special accessibility rule for a senior club",
+    "kind": "guard",
+    "description": "Use the special rule to switch off both ordinary routes. Compare an otherwise ordinary new public building at the same occupancy.",
+    "limits": "Hypothetical baseline requirement of one fixture at occupancy 1,001. Only the named exception is present. The test isolates the override and makes no claim about fixture schedules for an actual building.",
+    "rules": [
+      {
+        "key": "R3098661L6258",
+        "input": {
+          "newPublicBuilding": true,
+          "ordinaryAccessibleToiletRules": false,
+          "occupancy": 1001
+        },
+        "supports": false
+      },
+      {
+        "key": "R3098661L6261",
+        "input": {
+          "publicBuildingCovered": true,
+          "specialProvision": true,
+          "requiredToilets": 1
+        },
+        "supports": false
+      },
+      {
+        "key": "R3098661L6266",
+        "input": {
+          "coveredSeniorClub": true,
+          "sharedLayout": true,
+          "occupancy": 1001
+        },
+        "supports": true
+      },
+      {
+        "key": "R3098661L6272",
+        "input": {
+          "coveredHospital": false,
+          "floorHasPlannedPublicToilets": true
+        },
+        "supports": false
+      }
+    ],
+    "control": [
+      {
+        "key": "R3098661L6258",
+        "input": {
+          "newPublicBuilding": true,
+          "ordinaryAccessibleToiletRules": true,
+          "occupancy": 1001
+        },
+        "supports": true
+      },
+      {
+        "key": "R3098661L6261",
+        "input": {
+          "publicBuildingCovered": true,
+          "specialProvision": false,
+          "requiredToilets": 1
+        },
+        "supports": true
+      },
+      {
+        "key": "R3098661L6266",
+        "input": {
+          "coveredSeniorClub": false,
+          "sharedLayout": true,
+          "occupancy": 1001
+        },
+        "supports": false
+      },
+      {
+        "key": "R3098661L6272",
+        "input": {
+          "coveredHospital": false,
+          "floorHasPlannedPublicToilets": true
+        },
+        "supports": false
+      }
+    ],
+    "id": "seniorClub"
+  },
+  {
+    "title": "Special accessibility rule for a hospital floor",
+    "kind": "guard",
+    "description": "Use the special rule to switch off both ordinary routes. Compare an otherwise ordinary new public building at the same occupancy.",
+    "limits": "Hypothetical baseline requirement of one fixture at occupancy 1,001. Only the named exception is present. The test isolates the override and makes no claim about fixture schedules for an actual building.",
+    "rules": [
+      {
+        "key": "R3098661L6258",
+        "input": {
+          "newPublicBuilding": true,
+          "ordinaryAccessibleToiletRules": false,
+          "occupancy": 1001
+        },
+        "supports": false
+      },
+      {
+        "key": "R3098661L6261",
+        "input": {
+          "publicBuildingCovered": true,
+          "specialProvision": true,
+          "requiredToilets": 1
+        },
+        "supports": false
+      },
+      {
+        "key": "R3098661L6266",
+        "input": {
+          "coveredSeniorClub": false,
+          "sharedLayout": true,
+          "occupancy": 1001
+        },
+        "supports": false
+      },
+      {
+        "key": "R3098661L6272",
+        "input": {
+          "coveredHospital": true,
+          "floorHasPlannedPublicToilets": true
+        },
+        "supports": true
+      }
+    ],
+    "control": [
+      {
+        "key": "R3098661L6258",
+        "input": {
+          "newPublicBuilding": true,
+          "ordinaryAccessibleToiletRules": true,
+          "occupancy": 1001
+        },
+        "supports": true
+      },
+      {
+        "key": "R3098661L6261",
+        "input": {
+          "publicBuildingCovered": true,
+          "specialProvision": false,
+          "requiredToilets": 1
+        },
+        "supports": true
+      },
+      {
+        "key": "R3098661L6266",
+        "input": {
+          "coveredSeniorClub": false,
+          "sharedLayout": true,
+          "occupancy": 1001
+        },
+        "supports": false
+      },
+      {
+        "key": "R3098661L6272",
+        "input": {
+          "coveredHospital": false,
+          "floorHasPlannedPublicToilets": true
+        },
+        "supports": false
+      }
+    ],
+    "id": "hospital"
+  },
+  {
+    "title": "A tied vote with an interested chair",
+    "kind": "opposition",
+    "description": "An otherwise valid vote is tied. The chair is a member with a covered interest in the same matter. Remove that interest in the control.",
+    "limits": "The permission reading assumes the extra vote can be exercised by this chair. Whether a recused chair may participate is the question under review.",
+    "rules": [
+      {
+        "key": "R3099041L793",
+        "input": {
+          "voteAtPlanningBodyMeeting": true,
+          "tiedVote": true
+        },
+        "supports": true
+      },
+      {
+        "key": "R3099041L846",
+        "input": {
+          "planningBodyMember": true,
+          "matterForBodyOrCommitteeDiscussion": true,
+          "coveredPersonalInterest": true
+        },
+        "supports": true
+      }
+    ],
+    "control": [
+      {
+        "key": "R3099041L793",
+        "input": {
+          "voteAtPlanningBodyMeeting": true,
+          "tiedVote": true
+        },
+        "supports": true
+      },
+      {
+        "key": "R3099041L846",
+        "input": {
+          "planningBodyMember": true,
+          "matterForBodyOrCommitteeDiscussion": true,
+          "coveredPersonalInterest": false
+        },
+        "supports": false
+      }
+    ],
+    "id": "planningChair"
+  },
+  {
+    "title": "A local authority changes its own permit plans",
+    "kind": "opposition",
+    "description": "The change calls for another hearing. The authority applies for its own work. In the control only the purpose of the work changes.",
+    "limits": "Opposition requires the amendment charge to be part of the same permit fee and the amount rule to imply payment even for an exempt applicant.",
+    "rules": [
+      {
+        "key": "R3098661L7956",
+        "input": {
+          "changeToPlansAttachedToPermit": true,
+          "renewedLocalCommitteeHearingRequired": true
+        },
+        "supports": true
+      },
+      {
+        "key": "R3098661L7980",
+        "input": {
+          "localAuthorityOrCitiesUnion": true,
+          "permitForOwnNeedsWork": true
+        },
+        "supports": true
+      }
+    ],
+    "control": [
+      {
+        "key": "R3098661L7956",
+        "input": {
+          "changeToPlansAttachedToPermit": true,
+          "renewedLocalCommitteeHearingRequired": true
+        },
+        "supports": true
+      },
+      {
+        "key": "R3098661L7980",
+        "input": {
+          "localAuthorityOrCitiesUnion": true,
+          "permitForOwnNeedsWork": false
+        },
+        "supports": false
+      }
+    ],
+    "id": "amendmentFee"
   }
 ]
