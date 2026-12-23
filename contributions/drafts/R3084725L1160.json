@@ -1,0 +1,97 @@
+{
+  "source": "R3084725L1160:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "יראו את יום ו' בשבוע כיום פגרה, אם הוא היום האחרון לפתיחת הליך או לביצועה של פעולה בהליך המתנהל לפני הממונה",
+  "effect": "A Friday that is the last day to open a proceeding or to perform an act before the Insolvency Commissioner is treated as a recess day when counting a period fixed by law or by the Commissioner.",
+  "limits": "Models only the treatment of the day as a recess day. The section does not say what follows from it, such as a move to a later day; other provisions decide that. Weekday numbers run from 1 for Sunday to 7 for Saturday, so Friday is 6. Which day is the last day comes from the other rules on the period. Periods fixed by a court or by agreement are not modeled. A Friday inside a period but not its last day, and a Saturday, do not qualify under this section alone. Another rule may still apply. Applicability on the current date is not checked.",
+  "facts": {
+    "proceedingBeforeCommissioner": "Bool",
+    "periodFixedByLawOrCommissioner": "Bool",
+    "weekdayNumberSundayIsOne": "Nat",
+    "lastDayToOpenProceeding": "Bool",
+    "lastDayToPerformAct": "Bool"
+  },
+  "when": "proceedingBeforeCommissioner and periodFixedByLawOrCommissioner and weekdayNumberSundayIsOne == 6 and (lastDayToOpenProceeding or lastDayToPerformAct)",
+  "requires": "lastDayToOpenProceeding or lastDayToPerformAct",
+  "examples": [
+    {
+      "input": {
+        "proceedingBeforeCommissioner": true,
+        "periodFixedByLawOrCommissioner": true,
+        "weekdayNumberSundayIsOne": 6,
+        "lastDayToOpenProceeding": true,
+        "lastDayToPerformAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingBeforeCommissioner": true,
+        "periodFixedByLawOrCommissioner": true,
+        "weekdayNumberSundayIsOne": 6,
+        "lastDayToOpenProceeding": false,
+        "lastDayToPerformAct": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingBeforeCommissioner": true,
+        "periodFixedByLawOrCommissioner": true,
+        "weekdayNumberSundayIsOne": 6,
+        "lastDayToOpenProceeding": true,
+        "lastDayToPerformAct": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingBeforeCommissioner": true,
+        "periodFixedByLawOrCommissioner": true,
+        "weekdayNumberSundayIsOne": 6,
+        "lastDayToOpenProceeding": false,
+        "lastDayToPerformAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingBeforeCommissioner": true,
+        "periodFixedByLawOrCommissioner": true,
+        "weekdayNumberSundayIsOne": 7,
+        "lastDayToOpenProceeding": true,
+        "lastDayToPerformAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingBeforeCommissioner": true,
+        "periodFixedByLawOrCommissioner": true,
+        "weekdayNumberSundayIsOne": 5,
+        "lastDayToOpenProceeding": false,
+        "lastDayToPerformAct": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingBeforeCommissioner": false,
+        "periodFixedByLawOrCommissioner": true,
+        "weekdayNumberSundayIsOne": 6,
+        "lastDayToOpenProceeding": false,
+        "lastDayToPerformAct": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingBeforeCommissioner": true,
+        "periodFixedByLawOrCommissioner": false,
+        "weekdayNumberSundayIsOne": 6,
+        "lastDayToOpenProceeding": false,
+        "lastDayToPerformAct": true
+      },
+      "supports": false
+    }
+  ]
+}
