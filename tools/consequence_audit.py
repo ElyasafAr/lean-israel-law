@@ -68,7 +68,7 @@ def read_catalog(drafts, folder=DIRECTORY):
 def stronger(group, edges):
     above = {e.key:[] for e in group}
     for link in edges:
-        if link["basis"]=="express":
+        if link["basis"] in ("express", "statutory", "case"):
             above[link["loser"]].append(link["winner"])
     done = set()
 
@@ -83,12 +83,16 @@ def stronger(group, edges):
     return above
 
 
-def definition(key, d, packet, effects):
-    lines = compile_rule(key,packet,d).splitlines()[:2] + [f"end Draft.{key}"]
+def constructor(e, d):
+    key = e.key
     params = " ".join(f"(x{i} : {t})" for i,t in enumerate(d["facts"].values()))
     args = " ".join(f"x{i}" for i in range(len(d["facts"])))
-    for e in effects:
-        lines.append(f'def {e.name} {params} : Conclusion := ⟨"{e.atom}", .{e.mode}, Draft.{key}.supports {args}⟩')
+    return f'def {e.name} {params} : Conclusion := ⟨"{e.atom}", .{e.mode}, Draft.{key}.supports {args}⟩'
+
+
+def definition(key, d, packet, effects):
+    lines = compile_rule(key,packet,d).splitlines()[:2] + [f"end Draft.{key}"]
+    lines.extend(constructor(e,d) for e in effects)
     variables, domain, when = terms(key,d)
     solver = z3.Solver()
     solver.set(timeout=5000)
@@ -103,7 +107,7 @@ def definition(key, d, packet, effects):
     return lines
 
 
-def test_group(group, drafts, links, joins, lines, results):
+def test_group(group, drafts, links, joins, lines, results, reviews=None):
     """Separate input spaces unless a stated equality or condition connects them."""
     above = stronger(group,links)
     keys = [e.key for e in group]
@@ -165,13 +169,54 @@ def test_group(group, drafts, links, joins, lines, results):
         for e in (a,b):
             consistency.assert_and_track(z3.Or(*(decision==v for v in BITS[e.mode])),e.key)
         require(consistency.check()==z3.unsat,"Incorrect incompatibility classification")
+        review = (reviews or {}).get((k,l), {})
+        index = len(results)
         before = check((k,l),"raw",[raw[k],raw[l]],[texts[k],texts[l]])
         if before is None:
             after = None
             verdict = "exclusive"
+        elif "projection" in review:
+            # Retain the original challenge and prove compatibility on distinct decisions.
+            projected = Effect(**review["projection"])
+            require(projected.key == l and projected.atom != a.atom, "Wrong scope projection")
+            choices = [z3.Int("decision_" + e.atom) for e in (a, projected)]
+            require(solver.check(live(k), live(l),
+                                 *(z3.Or(*(x == v for v in BITS[e.mode]))
+                                   for x,e in zip(choices, (a, projected)))) == z3.sat,
+                    "Projected decisions must coexist")
+            values = [solver.model().eval(x).as_long() for x in choices]
+            new_call = calls[l].replace(b.name, projected.name)
+            witness = [before[key][n] for key in keys for n in drafts[key]["facts"]]
+            statement = " ∧ ".join(conds + [f"{call}.triggered = true ∧ accepts {call}.mode {v} = true"
+                                           for call,v in zip((calls[k], new_call), values)])
+            lines.append(f"theorem joint{index} : {instantiate(statement,witness)} := by decide +kernel")
+            lines.append(f'theorem effective{index} (x y : Bool) : conflict '
+                         f'⟨"{a.atom}", .{a.mode}, x⟩ ⟨"{projected.atom}", .{projected.mode}, y⟩ x y = false '
+                         ':= by cases x <;> cases y <;> decide +kernel')
+            after, verdict = None, "separate"
         else:
             after = check((k,l),"effective",[live(k),live(l)],[active(k),active(l)])
             verdict = "open" if after else "blocked"
+        if review.get("treatment") == "guard":
+            for side, key in enumerate((k,l)):
+                require(solver.check(raw[key]) == z3.sat, "Unreachable guard control")
+                model = solver.model()
+                values = [str(model.eval(x,model_completion=True)) for x in variables.values()]
+                statement = " ∧ ".join(conds + [f"{texts[key]} = true"])
+                lines.append(f"theorem reachable{index}_{side} : {instantiate(statement,values)} := by decide +kernel")
+        if "winner" in review:
+            winner = review["winner"]
+            loser = l if k == winner else k
+            # Exclude vacuous priorities. Both must survive in the appropriate cases.
+            for label, args, goals in [
+                ("override", [raw[loser],live(winner)], [texts[loser],active(winner)]),
+                ("control", [live(loser),z3.Not(raw[winner])], [active(loser),f"(!{texts[winner]})"])
+            ]:
+                require(solver.check(*args) == z3.sat, f"Missing {label} witness {k} {l}")
+                model = solver.model()
+                inputs = [str(model.eval(x,model_completion=True)) for x in variables.values()]
+                statement = " ∧ ".join(conds + [f"{goal} = true" for goal in goals])
+                lines.append(f"theorem {label}{index} : {instantiate(statement,inputs)} := by decide +kernel")
         results.append(dict(id=len(results),atom=a.atom,keys=[k,l],modes=[a.mode,b.mode],
                             verdict=verdict,raw=before,effective=after,
                             core=sorted(str(v) for v in consistency.unsat_core())))
@@ -192,6 +237,40 @@ def compare_snapshot(drafts, entries, results):
             "A previous comparison changed. Review the result before publication.")
     return dict(previous=previous, rules=sorted(added), effects=sum(e.key in added for e in entries),
                 pairs=[r["id"] for r in results if not added.isdisjoint(r["keys"])])
+
+
+def apply_review(original, links, joins):
+    reviews = {}
+    pending = {tuple(p["keys"]):p for p in original if p["verdict"] == "open"}
+    for item in json.loads((DIRECTORY/"review.json").read_text(encoding="utf-8")):
+        keys = tuple(item["keys"])
+        require(keys in pending and keys not in reviews, f"Unexpected review {keys}")
+        require(all(item[field].strip() for field in ("title","analysis","case","recommendation","he"))
+                and len(item["sources"]) >= 2 and all(s["label"] and s["url"].startswith("https://")
+                                                      for s in item["sources"]), "Missing evidence")
+        kind = item["treatment"]
+        require(kind in ("statutory","case","guard","separate","open")
+                and ("winner" in item) == (kind in ("statutory","case"))
+                and ("projection" in item) == (kind == "separate")
+                and (kind != "guard" or item.get("condition")), "Invalid review action")
+        edge = next(e for e in links if {e["winner"],e["loser"]} == set(keys))
+        require(edge["basis"] == "candidate", "Already prioritized")
+        if "winner" in item:
+            require(item["winner"] == edge["winner"], "Reversed priority")
+            edge.update(basis=kind, reason=item["recommendation"])
+        if "condition" in item:
+            binding = joins[edge["atom"]]
+            binding["conditions"].append(item["condition"])
+            binding["reason"] += " " + item["recommendation"]
+        reviews[keys] = item
+    require(reviews.keys() == pending.keys(), "Review all baseline conflicts")
+    for keys, review in reviews.items():
+        if "projection" in review:
+            projection = review["projection"]
+            require(all(reviews.get(tuple(pair["keys"]), {}).get("projection") == projection
+                        for pair in original if projection["key"] in pair["keys"]
+                        and pair["atom"] == pending[keys]["atom"]), "Incomplete projection")
+    return reviews
 
 
 def run(dest):
@@ -222,11 +301,36 @@ def run(dest):
         lines.extend(definition(k,d,packets[k],by_key[k]))
         records[k] = dict(title=packets[k]["title"],section=packets[k]["label"],effect=d["effect"],
                           when=d["when"],source=d["source"],limits=d["limits"],quote=d["quote"],conclusions=[[e.mode,e.atom] for e in by_key[k]])
-    results = []
-    for atom,group in sorted(by_atom.items()):
-        if len(group)>1:
-            test_group(group,drafts,[l for l in links if l["atom"]==atom],
-                       joins.get(atom,{}).get("conditions",[]),lines,results)
+    def scan(reviews=None):
+        pairs = []
+        for atom,group in sorted(by_atom.items()):
+            if len(group)>1:
+                test_group(group,drafts,[l for l in links if l["atom"]==atom],
+                           joins.get(atom,{}).get("conditions",[]),lines,pairs,reviews)
+        return pairs
+
+    lines.append("namespace Original")
+    original = scan()
+    lines.append("end Original")
+    update = compare_snapshot(drafts, entries, original)
+    reviews = apply_review(original, links, joins)
+    projections = {Effect(**r["projection"]) for r in reviews.values() if "projection" in r}
+    for e in sorted(projections):
+        require(e.atom not in by_atom and e.mode in BITS, "Invalid projection")
+        # The draft is already defined. Only emit the revised conclusion constructor.
+        lines.append(constructor(e, drafts[e.key]))
+    results = scan(reviews)
+    require(len(original) == len(results), "Lost comparison")
+    for before, pair in zip(original, results):
+        require(before["keys"] == pair["keys"] and before["atom"] == pair["atom"], "Changed pairing")
+        review = reviews.get(tuple(pair["keys"]))
+        if review:
+            pair["review"] = review
+            pair["original"] = before["effective"]
+            expected = {"guard":"exclusive", "separate":"separate", "open":"open"}.get(review["treatment"],"blocked")
+            require(pair["verdict"] == expected, f"Unexpected review result {pair['id']}")
+        else:
+            require(before["verdict"] == pair["verdict"], f"Unreviewed change {pair['id']}")
     opposed = {tuple(sorted(r["keys"])) for r in results}
     for link in links:
         require(tuple(sorted([link["winner"],link["loser"]])) in opposed,
@@ -234,7 +338,6 @@ def run(dest):
     require({r["atom"] for r in results} == set(joins), "Each opposing issue needs explicit scope")
     require({tuple(sorted([edge["winner"],edge["loser"]])) for edge in links} == opposed,
             "Every opposing pair needs an explicit priority assessment")
-    update = compare_snapshot(drafts, entries, results)
     lines.append("end Consequences")
     dest.mkdir(parents=True,exist_ok=True)
     path = dest/"Consequences.lean"
@@ -246,6 +349,8 @@ def run(dest):
                    opposed_issues=len({r["atom"] for r in results}),
                    opposed_rules=len({k for r in results for k in r["keys"]}),
                    cross_revision=sum(r["keys"][0].split("L")[0]!=r["keys"][1].split("L")[0] for r in results),
+                   baseline=Counter(p["verdict"] for p in original),
+                   reviews=Counter(r["treatment"] for r in reviews.values()),
                    results=Counter(r["verdict"] for r in results))
     print(json.dumps(summary,indent=2),flush=True)
     subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=480)

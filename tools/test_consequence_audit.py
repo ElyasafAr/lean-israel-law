@@ -39,19 +39,44 @@ class PublishedAudit(unittest.TestCase):
                    if not added.isdisjoint(p["keys"])}
         self.assertEqual(changed, {
             ("R3098661L7956", "R3098661L7980"): "open",
-            ("R3099041L793", "R3099041L846"): "open",
+            ("R3099041L793", "R3099041L846"): "blocked",
             ("R3098661L3296", "R3098661L3316"): "exclusive",
             ("R3098661L3296", "R3098661L3322"): "exclusive",
             ("R3098661L3296", "R3098661L3325"): "exclusive",
             ("R3098661L1041", "R3098661L3322"): "blocked",
         })
         self.assertEqual(update["pairs"], [p["id"] for p in data["pairs"] if tuple(p["keys"]) in changed])
+        baseline, revised = proofs.split("end Original")
+        expected = {4:"statutory",5:"statutory",6:"statutory",7:"statutory",13:"case",
+                    14:"open",21:"guard",45:"statutory",61:"statutory",69:"guard",
+                    70:"guard",76:"open",77:"statutory",81:"separate",82:"separate"}
+        self.assertEqual({p["id"]: p["review"]["treatment"] for p in data["pairs"]
+                          if "review" in p}, expected)
+        self.assertEqual(data["summary"]["results"], dict(open=2,exclusive=44,blocked=41,separate=2))
+        self.assertEqual(data["summary"]["baseline"], dict(open=15,exclusive=41,blocked=33))
         for pair in data["pairs"]:
+            i = pair["id"]
             self.assertEqual(pair["core"], sorted(pair["keys"]))
-            self.assertIn(f'theorem raw{pair["id"]} ', proofs)
-            self.assertEqual(f'theorem effective{pair["id"]} ' in proofs, bool(pair["raw"]))
+            self.assertIn(f'theorem raw{i} ', revised)
+            self.assertEqual(f'theorem effective{i} ' in revised, bool(pair["raw"]))
             self.assertEqual(bool(pair["effective"]), pair["verdict"] == "open")
             self.assertEqual(bool(pair["raw"]), pair["verdict"] != "exclusive")
+            if i in expected:
+                self.assertTrue(pair["original"])
+                self.assertIn(f"theorem effective{i} ", baseline)
+                review = pair["review"]
+                self.assertEqual(review["keys"], pair["keys"])
+                self.assertGreaterEqual(len(review["sources"]), 2)
+                if "winner" in review:
+                    self.assertIn(f"theorem override{i} ", revised)
+                    self.assertIn(f"theorem control{i} ", revised)
+                    self.assertEqual(pair["verdict"], "blocked")
+                elif expected[i] == "guard":
+                    for side in (0,1):
+                        self.assertIn(f"theorem reachable{i}_{side} ", revised)
+                elif expected[i] == "separate":
+                    self.assertIn(f"theorem joint{i} ", revised)
+                    self.assertEqual(review["projection"]["atom"], "seller.voucher_channel_satisfied")
 
 
 @unittest.skipUnless(find_spec("z3"), "Optional discovery solver")
@@ -82,6 +107,13 @@ class ConsequenceChecks(unittest.TestCase):
         self.assertEqual(self.check([edge], ["not (A_on and B_on)"])[0]["verdict"], "exclusive")
         with self.assertRaisesRegex(ValueError,"individually"):
             self.check([], ["not A_on"])
+
+    def test_inferred_edges_are_checked_for_cycles(self):
+        for basis in ("case", "statutory"):
+            edge = dict(winner="B",loser="A",basis=basis)
+            self.assertEqual(self.check([edge])[0]["verdict"], "blocked")
+            with self.assertRaisesRegex(ValueError,"cycle"):
+                stronger(self.group,[edge,dict(winner="A",loser="B",basis="express")])
 
     def test_cycle_rejected(self):
         with self.assertRaisesRegex(ValueError,"cycle"):
