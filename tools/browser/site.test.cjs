@@ -1442,3 +1442,33 @@ for (const language of ["he", "en"]) {
     assert.match(await p.innerText("#audit-list details[open]"), /employer.employ_overtime/);
   });
 }
+
+for (const language of ["he", "en"]) {
+  test(language + " translation audit separates source issues from mutation gaps", async t => {
+    const p = await open(t, language, "translation.html?case=R3023928L77");
+    await p.waitForSelector("#tx-cases details[open] blockquote");
+    assert.equal(await p.locator("#tx-cases details").count(), 9);
+    assert.equal(await p.locator("#tx-cases summary .scope").count(), 3);
+    assert.match(await p.innerText("#tx-cases details[open]"), /commissionDirections18YOr18YA/);
+    assert.equal(await p.locator(".tx-outcomes > div").count(), 2);
+    await checkLayout(p);
+    await p.click("#lang");
+    assert.match(await p.innerText("#tx-cases details[open]"), /Readings.lean/);
+    assert.equal(await p.locator("#tx-list details").count(), 21);
+    await p.selectOption("#tx-filter","all");
+    await p.click("#tx-more");
+    assert.equal(await p.locator("#tx-list details").count(), 75);
+    await p.fill("#tx-query","R3008074L52");
+    await p.click("#tx-list summary");
+    await p.waitForSelector("#tx-list blockquote");
+    assert.match(await p.innerText("#tx-list"), /difference0/);
+    await checkLayout(p);
+    await p.click("#case-R3099043L44 summary");
+    await p.click('a[href="?rule=R3099043L1397"]');
+    await p.waitForSelector("#rule-R3099043L1397[open] blockquote");
+    assert.match(await p.innerText("#tx-list"),/bankingCorporation/);
+    await p.fill("#tx-query","");
+    await p.selectOption("#tx-filter","review");
+    assert.ok(await p.locator("#tx-list details").count() > 0);
+  });
+}
