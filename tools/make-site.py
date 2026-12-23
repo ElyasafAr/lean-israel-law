@@ -193,6 +193,8 @@ def write_site(out, counts, special, verified, laws):
             ("brief.css", "bills.js", "claims.js", "pension-links.js", "pension-model.js"))).hexdigest()[:10],
         "impact_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
             ("impact.js", "impact.css", "pension-model.js", "pension-links.js"))).hexdigest()[:10],
+        "translation_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
+            ("translation.js","translation.css","translation-data.json","translation-evidence.zip"))).hexdigest()[:10],
         "consequences_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
             ("consequences.js", "consequences.css", "consequences-data.json", "consequences-evidence.zip"))).hexdigest()[:10],
         "discovery_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
@@ -230,13 +232,15 @@ def write_site(out, counts, special, verified, laws):
         page = path.stem
         content = path.read_text(encoding="utf-8")
         special["title"] = {"index": "", "claims": "Claim verification · ", "bills": "Legislative impact · ", "impact": "Pension simulator · ", "findings": "Findings · ", "laws": "Legislation · ", "definitions": "Definitions · ",
-                            "consequences": "Consequences and priorities · ", "discovery": "Z3 rule discovery · ", "review": "Review · ", "rules": "Calculators · "}[page] + "Lean Israel Law"
+                            "translation": "Hebrew to Lean · ", "consequences": "Consequences and priorities · ", "discovery": "Z3 rule discovery · ", "review": "Review · ", "rules": "Calculators · "}[page] + "Lean Israel Law"
         special["page_css"] = (f'<link rel="stylesheet" href="{page}.css?v={special["assets"]}">'
                                if page in ("rules", "review") else "")
         if page in ("bills", "claims"):
             special["page_css"] = f'<link rel="stylesheet" href="brief.css?v={special["brief_version"]}">'
         if page == "definitions":
             special["page_css"] = f'<link rel="stylesheet" href="definitions.css?v={special["definitions_version"]}">'
+        if page == "translation":
+            special["page_css"] = f'<link rel="stylesheet" href="translation.css?v={special["translation_version"]}">'
         if page == "consequences":
             special["page_css"] = f'<link rel="stylesheet" href="consequences.css?v={special["consequences_version"]}">'
         if page == "discovery":
