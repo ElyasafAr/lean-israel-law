@@ -1,0 +1,71 @@
+{
+  "source": "R3024042L1295:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "אם נקבע במידע להיתר, ייערך תרשים של רצף חזית המבנים כלפי הרחוב שלאורכו הבניין המבוקש ממוקם, במרחק של עשרים מטרים מגבולות המגרש המוצע",
+  "effect": "When the permit information requires it, the facade sequence diagram must cover an existing building whose facade faces the street of the requested building and lies within 20 meters of the proposed plot boundary.",
+  "limits": "Reads the distance as the shortest distance from the building to any plot boundary, with exactly 20 meters inside the limit. Another reading is 20 meters along the street. Does not decide if the requested building itself or buildings across the street are covered. Does not cover the 1:250 scale, the contents, or the photo and silhouette alternatives. The engineer may permit another scale (reg. 35(1)). The 250 meter range of the site placement annex (item 3) is a different rule. A failed test leaves other grounds open.",
+  "facts": {
+    "permitInfoRequiresDiagram": "Bool",
+    "facesSameStreet": "Bool",
+    "boundaryDistanceMeters": "Nat"
+  },
+  "when": "permitInfoRequiresDiagram and facesSameStreet and boundaryDistanceMeters <= 20",
+  "requires": "boundaryDistanceMeters < 21",
+  "examples": [
+    {
+      "input": {
+        "permitInfoRequiresDiagram": true,
+        "facesSameStreet": true,
+        "boundaryDistanceMeters": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitInfoRequiresDiagram": true,
+        "facesSameStreet": true,
+        "boundaryDistanceMeters": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitInfoRequiresDiagram": true,
+        "facesSameStreet": true,
+        "boundaryDistanceMeters": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitInfoRequiresDiagram": true,
+        "facesSameStreet": true,
+        "boundaryDistanceMeters": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitInfoRequiresDiagram": false,
+        "facesSameStreet": true,
+        "boundaryDistanceMeters": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitInfoRequiresDiagram": true,
+        "facesSameStreet": false,
+        "boundaryDistanceMeters": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitInfoRequiresDiagram": true,
+        "facesSameStreet": true,
+        "boundaryDistanceMeters": 250
+      },
+      "supports": false
+    }
+  ]
+}
