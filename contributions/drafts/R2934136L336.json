@@ -2,20 +2,28 @@
   "source": "R2934136L336:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "חויב משלם מכוח הרשאה לחיוב וסכום החיוב חרג מהסכום שהמשלם יכול היה לצפות שיחויב בו באופן סביר, בהתחשב בחיובים הקודמים שבוצעו מכוח אותה הרשאה ובנסיבות העניין, ישיב לו נותן שירותי התשלום למשלם את סכום החיוב, בערכו ביום החיוב",
   "effect": "The payer's payment service provider returns the charged amount to the payer.",
-  "limits": "Covers §38(א). The exception in §38(ג), supplied as one fact, the seven-business-day deadline and the right to re-charge are not otherwise modeled.",
+  "limits": "Covers §38(א). The exception in §38(ג), supplied as one fact, the seven-business-day deadline and the right to re-charge are not otherwise modeled. Under §38(d) all three facts are needed to disapply §38(a). Count the days from disclosure of the amount to debit. Direct consent is given to the payment provider. Section 48 exclusions and valid exemptions for this transaction are supplied as a separate fact.",
   "facts": {
     "chargedUnderDebitAuthorisation": "Bool",
     "exceedsReasonablyExpectedAmount": "Bool",
-    "subsectionCExceptionApplies": "Bool"
+    "subsectionCExceptionApplies": "Bool",
+    "contractualOptOut": "Bool",
+    "disclosureDaysBeforeDebit": "Nat",
+    "directConsentToProvider": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "chargedUnderDebitAuthorisation and exceedsReasonablyExpectedAmount and not subsectionCExceptionApplies",
+  "when": "chargedUnderDebitAuthorisation and exceedsReasonablyExpectedAmount and not subsectionCExceptionApplies and not (contractualOptOut and disclosureDaysBeforeDebit >= 15 and directConsentToProvider) and not excludedOrExemptedBySection48",
   "requires": "exceedsReasonablyExpectedAmount",
   "examples": [
     {
       "input": {
         "chargedUnderDebitAuthorisation": true,
         "exceedsReasonablyExpectedAmount": true,
-        "subsectionCExceptionApplies": false
+        "subsectionCExceptionApplies": false,
+        "contractualOptOut": false,
+        "disclosureDaysBeforeDebit": 0,
+        "directConsentToProvider": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -23,7 +31,11 @@
       "input": {
         "chargedUnderDebitAuthorisation": true,
         "exceedsReasonablyExpectedAmount": true,
-        "subsectionCExceptionApplies": true
+        "subsectionCExceptionApplies": true,
+        "contractualOptOut": false,
+        "disclosureDaysBeforeDebit": 0,
+        "directConsentToProvider": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -31,7 +43,11 @@
       "input": {
         "chargedUnderDebitAuthorisation": true,
         "exceedsReasonablyExpectedAmount": false,
-        "subsectionCExceptionApplies": false
+        "subsectionCExceptionApplies": false,
+        "contractualOptOut": false,
+        "disclosureDaysBeforeDebit": 0,
+        "directConsentToProvider": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -39,7 +55,71 @@
       "input": {
         "chargedUnderDebitAuthorisation": false,
         "exceedsReasonablyExpectedAmount": true,
-        "subsectionCExceptionApplies": false
+        "subsectionCExceptionApplies": false,
+        "contractualOptOut": false,
+        "disclosureDaysBeforeDebit": 0,
+        "directConsentToProvider": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedUnderDebitAuthorisation": true,
+        "exceedsReasonablyExpectedAmount": true,
+        "subsectionCExceptionApplies": false,
+        "contractualOptOut": true,
+        "disclosureDaysBeforeDebit": 15,
+        "directConsentToProvider": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedUnderDebitAuthorisation": true,
+        "exceedsReasonablyExpectedAmount": true,
+        "subsectionCExceptionApplies": false,
+        "contractualOptOut": true,
+        "disclosureDaysBeforeDebit": 14,
+        "directConsentToProvider": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargedUnderDebitAuthorisation": true,
+        "exceedsReasonablyExpectedAmount": true,
+        "subsectionCExceptionApplies": false,
+        "contractualOptOut": false,
+        "disclosureDaysBeforeDebit": 15,
+        "directConsentToProvider": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargedUnderDebitAuthorisation": true,
+        "exceedsReasonablyExpectedAmount": true,
+        "subsectionCExceptionApplies": false,
+        "contractualOptOut": true,
+        "disclosureDaysBeforeDebit": 15,
+        "directConsentToProvider": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargedUnderDebitAuthorisation": true,
+        "exceedsReasonablyExpectedAmount": true,
+        "subsectionCExceptionApplies": false,
+        "contractualOptOut": false,
+        "disclosureDaysBeforeDebit": 0,
+        "directConsentToProvider": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

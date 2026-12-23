@@ -38,11 +38,11 @@ class DraftTests(unittest.TestCase):
                 compile_rule(self.key, self.section, {**bad, field: edit})
 
     def test_example_limit(self):
-        rows = [{"input": {"defaultsApply": True, "assigned": 22, "acting": n},
-                 "supports": n > 11} for n in range(23)]
-        draft = {**self.example, "examples": rows[:22]}
-        self.assertEqual(compile_rule(self.key, self.section, draft).count("example :"), 22)
-        with self.assertRaisesRegex(ValueError, "Supply 2–22 examples"):
+        rows = [{"input": {"defaultsApply": True, "assigned": 24, "acting": n},
+                 "supports": n > 12} for n in range(25)]
+        draft = {**self.example, "examples": rows[:24]}
+        self.assertEqual(compile_rule(self.key, self.section, draft).count("example :"), 24)
+        with self.assertRaisesRegex(ValueError, "Supply 2–24 examples"):
             compile_rule(self.key, self.section, {**draft, "examples": rows})
 
     def test_lines_and_repeated_labels(self):
