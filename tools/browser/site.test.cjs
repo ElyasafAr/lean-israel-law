@@ -356,6 +356,12 @@ for (const language of ["he", "en"]) {
       if (report.total) {
         assert.ok(await page.locator(".evidence-link").first().isVisible());
         assert.equal(await page.locator('a[href*="/issues/new"]').count(),0);
+        assert.ok(await page.isVisible("#report-history"));
+        const guide = await page.innerText(".report-guide");
+        assert.match(guide, language === "he" ? /בלי חשבון GitHub/ : /without a GitHub account/);
+        assert.match(guide, language === "he" ? /פתיחת טופס דיווח/ : /Open report form/);
+        assert.match(guide, language === "he" ? /באותו דפדפן/ : /same browser/);
+        assert.match(await page.innerText("#raw-report"), /GitHub/);
         const history = new URL(await page.getAttribute("#report-history","href"));
         assert.equal(history.href, "https://volunteer-production-9d45eae4.up.railway.app/?lang="+language+"#history");
       }
@@ -400,6 +406,8 @@ for (const language of ["he", "en"]) {
     assert.ok(await page.locator(".help-instructions summary").evaluate(node => node === document.activeElement));
     await page.keyboard.press("Enter");
     assert.ok(await page.locator(".help-instructions").evaluate(node => node.open));
+    assert.match(await page.innerText(".help-instructions"), language === "he" ?
+      /בפומבי ב־GitHub.*אישור הצוות/ : /publicly on GitHub.*team’s approval/);
   });
 }
 
@@ -416,13 +424,20 @@ for (const language of ["he", "en"]) {
     const items = JSON.parse(read("data/evidence/external-0.json")).groups[0];
     await page.locator(".evidence-pager button").last().click();
     assert.deepEqual(visits,[]);
+    const openForm = language === "he" ? "פתיחת טופס דיווח" : "Open report form";
+    assert.equal(await page.innerText(".evidence-draft"),openForm);
+    assert.match(await page.innerText(".evidence-review p"),language === "he" ? /ההגשות שלי/ : /My submissions/);
     await page.click(".evidence-draft");
     await page.waitForURL(workspace+"?lang="+language+"&finding="+items[1].id);
     const duplicates = JSON.parse(read("data/evidence/duplicates-0.json"));
     await page.goto(base+"findings.html?type=duplicates");
+    assert.equal(await page.locator(".evidence-link").nth(1).innerText(),openForm);
     await page.locator(".evidence-link").nth(1).click();
     await page.waitForURL(workspace+"?lang="+language+"&finding="+duplicates.groups[1][0].id);
-    assert.deepEqual(visits,["GET","GET"]);
+    await page.goto(base+"findings.html?lang="+language);
+    await page.click("#report-history");
+    await page.waitForURL(workspace+"?lang="+language+"#history");
+    assert.deepEqual(visits,["GET","GET","GET"]);
   });
 
   test(language + " inspect a pinned finding without losing the filter or posting a review", async t => {
@@ -534,6 +549,19 @@ for (const language of ["he", "en"]) {
     }
   });
 }
+
+test("workspace language reaches findings and follows a later language switch", async t => {
+  const page = await open(t,"he","findings.html");
+  await page.goto(base+"findings.html?lang=en&type=duplicates");
+  await page.waitForSelector(".evidence-link");
+  assert.equal(await page.getAttribute("html","lang"),"en");
+  assert.match(await page.getAttribute("#report-history","href"),/lang=en#history$/);
+  await page.click("#lang");
+  await page.reload();
+  await page.waitForSelector(".evidence-link");
+  assert.equal(await page.getAttribute("html","lang"),"he");
+  assert.match(await page.getAttribute("#report-history","href"),/lang=he#history$/);
+});
 
 test("Hebrew law aliases resolve to parent laws and preserve ambiguous names", async t => {
   const page = await open(t, "he", "laws.html?q=" + encodeURIComponent("חוק הלאום"));

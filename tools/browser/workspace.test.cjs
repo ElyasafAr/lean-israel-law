@@ -40,6 +40,15 @@ test("guest finding, consent, reviewer reply, correction, history, closure and m
     return route.fulfill({status:202,json:job});
   });
   const link = origin + "/?lang=he&finding=" + record.id;
+  await page.goto(origin+"/?lang=en#history");
+  await page.waitForSelector("#history p");
+  assert.equal(await page.evaluate(() => document.activeElement.id),"mySubmissions");
+  assert.match(await page.innerText("#history"),/browser you used/);
+  assert.match(await page.innerText("#browserInfo"),/No GitHub account or access key/);
+  assert.equal(await page.getAttribute("#findings","href"),"https://matanpaul.github.io/lean-israel-law/findings.html?lang=en");
+  await page.click("#lang");
+  assert.match(await page.getAttribute("#findings","href"),/lang=he$/);
+  assert.deepEqual(writes,[]);
   await page.goto(link);
   await page.waitForSelector("#findingPanels");
   assert.equal(await page.isVisible("#message"),false, await page.innerText("#message"));
@@ -48,6 +57,13 @@ test("guest finding, consent, reviewer reply, correction, history, closure and m
   assert.equal(await page.isVisible("#login"),false);
   assert.equal(await page.getAttribute("#original","href"),"https://he.wikisource.org/w/index.php?oldid="+record.revision);
   assert.equal(await page.isVisible("#byline"),false);
+  assert.ok(await page.isVisible("#reportAccess"));
+  assert.match(await page.innerText("#reportAccess"),/אין צורך בחשבון GitHub/);
+  assert.match(await page.innerText("#publication"),/בפומבי ב־GitHub.*בדיקה ואישור של הצוות.*לא כללתי מידע פרטי/);
+  assert.equal(await page.innerText("#reportSend"),"פרסום הדיווח ושליחה לבדיקה");
+  assert.match(await page.innerText("#tracking"),/ההגשות שלי.*באותו דפדפן/);
+  assert.equal(await page.isVisible("#trackReport"),false);
+  assert.equal(await page.isChecked("#agree"),false);
   for (const width of [320,390,860,1320]) {
     await page.setViewportSize({width,height:840});
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),width);
@@ -60,11 +76,25 @@ test("guest finding, consent, reviewer reply, correction, history, closure and m
   assert.deepEqual(writes,[]);
   await page.click("#lang");
   assert.equal(await page.getAttribute("html","dir"),"ltr");
+  assert.match(await page.innerText("#reportAccess"),/No GitHub account needed/);
+  assert.match(await page.innerText("#publication"),/publicly on GitHub.*review and approve.*private information/);
+  assert.equal(await page.innerText("#reportSend"),"Publish report for review");
+  assert.match(await page.innerText("#tracking"),/My submissions.*same browser/);
   await page.check("#agree");
   await page.click("#reportSend");
   await page.getByText("Report sent for human review",{exact:true}).waitFor();
   assert.deepEqual(writes,[["POST","/session",{}],["POST","/findings",{finding:record.id,publish:true,
     report:{text:"בדיקה של שתי הכותרות",source:"מקור לבדיקה בלבד"}}]]);
+  assert.ok(await page.isHidden("#reportAccess"));
+  assert.equal(await page.isChecked("#agree"),false);
+  await page.click("#trackReport");
+  await page.waitForSelector("#history button");
+  assert.equal(new URL(page.url()).hash,"#history");
+  assert.equal(new URL(page.url()).search,"?lang=en");
+  assert.match(await page.innerText("#history"),/Report sent for human review/);
+  await page.click("#history button");
+  await page.waitForSelector("#findingPanels");
+  assert.equal(await page.innerText("#reportSend"),"Publish correction");
   job.state = "feedback";
   job.feedback = [{text:"Check the date <b>again</b>",author:"Reviewer",key:"",current:true}];
   await page.goto(link+"&size=1");

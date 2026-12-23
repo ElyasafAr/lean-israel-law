@@ -298,8 +298,9 @@ A transition clause may deliberately cite an earlier law.
 Choose **View evidence** on a [finding](https://matanpaul.github.io/lean-israel-law/findings.html?type=ambiguous).
 The panel identifies the source revision when known, the CSV line, the
 machine result and its limits. A grouped title opens individual citations.
-Choose **Submit review**, describe your check and cite the official source.
-The project account publishes the report for human review after you confirm.
+Choose **Open report form**, describe your check and cite the official source.
+Choose **Publish report for review** to post the report publicly on GitHub
+through the project account. Changes to the site require team review and approval.
 Public credit is optional. Return to [My submissions](https://volunteer-production-9d45eae4.up.railway.app/?lang=en#history)
 in the same browser to read feedback or correct your report. You can do
 this without a GitHub account.
