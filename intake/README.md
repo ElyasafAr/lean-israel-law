@@ -37,6 +37,14 @@ The original report and corrections remain public. Closing an issue records
 the review status. A maintainer separately documents any
 [finding decision](../tools/FINDING_REVIEW.md).
 
+### Follow a review
+
+Leave **My submissions** open in the same browser. Active assignments and
+finding reports update automatically, usually within a minute. The list shows
+a preview of the latest reply for the current revision. Open the submission
+to read the full discussion. Automatic checks pause in a hidden tab and
+resume when you return. You can also use **Refresh** at any time.
+
 ### Browser access
 
 Your first reservation or report starts a private session lasting up to 90 days.
@@ -87,7 +95,7 @@ formatted draft. Every ID belongs to one account.
 | GET | `/findings/{finding_id}` | Returns one record from the bundled evidence snapshot. Available to guests before a session starts. |
 | POST | `/findings` | Accepts `finding` (64-character evidence ID), `publish:true`, and `report` with `text` (5–3,000 characters) and `source` (5–600). A public display name requires both `credit` and `creditConsent:true`. |
 | POST | `/claim` | Accepts `{"keys":[...],"publish":true}`. Returns the assignment ID and a status location. |
-| GET | `/submissions` | Lists your work and current status. |
+| GET | `/submissions` | Lists your work in creation order, newest first. When available, `latestReply` includes the author, a plain-text preview of up to 180 characters and the count of current-revision replies in the review history. |
 | GET | `/submissions/{id}` | Returns sections, drafts, version, status, validation problems and reviewer feedback. |
 | POST | `/submit` | Accepts `id`, `version`, `publish:true` and the full `drafts` object keyed by section. Optional `credit:true` uses the account display name. |
 | PATCH | `/submissions/{id}` | Send the current `version`, `publish:true` and either a complete replacement `report` for a finding or a nonempty subset of complete replacement `drafts` for sections. |
@@ -334,8 +342,10 @@ resumes pending publications.
   publication. Coordinate with the reviewer for those cases.
 - Reviewers can comment on the PR or an individual draft and request changes.
   Up to 80 recent comments from owners, members and collaborators are shown
-  as text. Opening an assignment schedules a refresh if the last sync was
-  over 45 seconds ago. Idle reviews are checked hourly. Corrected drafts
+  as text. Viewing the list or a submission schedules an active review check
+  if the last sync was at least 45 seconds ago. The visible client checks
+  every 15 seconds during review and every two seconds while processing.
+  Idle reviews are checked hourly. Corrected drafts
   update only the service branch via a non-forced fast-forward.
 - Watch the service log for provider failures. Jobs back off and retry up to
   every 15 minutes. The service checks for a complete Git tree, matching

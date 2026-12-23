@@ -193,13 +193,29 @@ class TestIntake(unittest.TestCase):
         self.assertTrue(self.service.work())
         get = lambda: self.browser("GET", url, cookie=a)[1]
         self.assertEqual(get()["feedback"][0]["text"], "Please clarify")
+        listing = lambda: self.browser("GET", "/submissions", cookie=a)[1]["submissions"][0]
+        self.assertEqual(listing()["latestReply"]["text"], "Please clarify")
+        self.assertNotIn("feedback", listing())
+        self.assertEqual(self.browser("GET", "/submissions", cookie=b)[1]["submissions"], [])
+        self.now += 45
+        self.assertTrue(listing()["refreshing"])
+        replies = [dict(text="old", current=False), dict(text="Please clarify", current=True),
+                   dict(text="new\n" + "x" * 300, current=True, author="reviewer")]
+        self.backend.finding_review.return_value = (41, "feedback", replies)
+        self.assertTrue(self.service.work())
+        self.assertEqual(listing()["latestReply"], dict(author="reviewer", count=2, text="new " + "x"*175 + "…"))
+        self.assertEqual(len(get()["feedback"][-1]["text"]), 304)
         for _ in range(2):
             self.assertEqual(self.browser("PATCH", url, update, cookie=a)[1]["version"], 2)
+        self.assertNotIn("latestReply", listing())
         self.assertEqual(self.browser("PATCH", url, dict(update,report=data["report"]), cookie=a)[0], 409)
-        self.backend.finding_review.return_value = (41, "resolved", [])
+        self.backend.finding_review.return_value = (41, "resolved", [dict(text="previous", current=False)])
         self.service.work()
         self.assertEqual(get()["state"], "resolved")
         self.now += 46
+        self.assertNotIn("latestReply", listing())
+        self.assertNotIn("refreshing", listing())
+        self.assertFalse(self.service.work())
         self.assertTrue(get()["refreshing"])
         self.backend.finding_review.return_value = (41, "in_review", [])
         self.service.work()
@@ -262,6 +278,42 @@ class TestIntake(unittest.TestCase):
     def submit(self, drafts, version=0):
         return self.request("POST", "/submit", dict(id=self.id, version=version, drafts=drafts,
                                                       publish=True, credit=True))
+
+    def test_history_refreshes_section_reviews_and_keeps_the_list_in_creation_order(self):
+        self.service.validator = lambda *_: {}
+        self.submit(self.reserve())
+        self.assertTrue(self.service.work())
+        self.assertTrue(self.service.work())
+        self.now += 10
+        report = self.service.report(self.owner, self.report())
+        self.backend.finding_review = Mock(return_value=(41, "in_review", []))
+        self.assertTrue(self.service.work())
+
+        def history():
+            rows = self.service.listing(self.owner)["submissions"]
+            self.assertEqual([row["id"] for row in rows], [report["id"], self.id])
+            return rows
+
+        self.now += 34
+        self.assertFalse(history()[1]["refreshing"])
+        self.now += 1
+        self.assertTrue(history()[1]["refreshing"])
+        self.assertFalse(history()[0]["refreshing"])
+        self.backend.review_state = "changes_requested"
+        self.assertTrue(self.service.work())
+        section = history()[1]
+        self.assertEqual(section["state"], "changes_requested")
+        self.assertEqual(section["latestReply"]["text"], "Please check day zero.")
+        self.assertNotIn("drafts", section)
+        self.assertFalse(self.service.work())
+        self.now += 45
+        self.backend.review_state = "merged"
+        self.assertTrue(history()[1]["refreshing"])
+        self.assertTrue(self.service.work())
+        self.assertTrue(self.service.work())
+        self.assertFalse(self.service.work())
+        self.assertEqual(history()[1]["state"], "merged")
+        self.assertNotIn("refreshing", history()[1])
 
     def test_submit_lean_fix_and_human_review(self):
         drafts = self.reserve(5)
