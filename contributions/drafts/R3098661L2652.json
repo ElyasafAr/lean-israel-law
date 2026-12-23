@@ -1,0 +1,128 @@
+{
+  "source": "R3098661L2652:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "יש להתקין אם מתקיים אחד מאלה",
+  "effect": "In a day-hospitalization clinic inside a medical-institution building, sprinklers are required if the clinic area exceeds 2,000 sqm or any part of the clinic is above or below the entry floor. A qualifying operating room in a separate fire wing is excluded.",
+  "limits": "Models only the sprinkler column for row (2), the day-hospitalization clinic. It does not cover a hospital, the other columns, the parking rule in item 3.4.11.19 or the fire extinguisher rule in item 3.4.5.5. It does not decide whether a unit is a clinic for day hospitalization or how the clinic area is measured. The area and floor tests describe the clinic as a whole, while the operating-room exemption describes the single space examined. The text does not say whether the floor triggers apply when only the operating rooms lie above or below the entry floor. This model leaves that case open. Assumes the regulation applies to the building and that no amending or transitional provision changes the duty. A false result leaves other grounds open.",
+  "facts": {
+    "medicalInstitutionBuilding": "Bool",
+    "dayHospitalizationClinic": "Bool",
+    "clinicAreaSqm": "Nat",
+    "clinicPartAboveEntryFloor": "Bool",
+    "clinicPartBelowEntryFloor": "Bool",
+    "spaceIsOperatingRoomInSeparateFireWing": "Bool"
+  },
+  "when": "medicalInstitutionBuilding and dayHospitalizationClinic and (clinicAreaSqm > 2000 or clinicPartAboveEntryFloor or clinicPartBelowEntryFloor) and not spaceIsOperatingRoomInSeparateFireWing",
+  "requires": "not spaceIsOperatingRoomInSeparateFireWing",
+  "examples": [
+    {
+      "input": {
+        "medicalInstitutionBuilding": true,
+        "dayHospitalizationClinic": true,
+        "clinicAreaSqm": 1500,
+        "clinicPartAboveEntryFloor": true,
+        "clinicPartBelowEntryFloor": false,
+        "spaceIsOperatingRoomInSeparateFireWing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalInstitutionBuilding": true,
+        "dayHospitalizationClinic": true,
+        "clinicAreaSqm": 2001,
+        "clinicPartAboveEntryFloor": false,
+        "clinicPartBelowEntryFloor": false,
+        "spaceIsOperatingRoomInSeparateFireWing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalInstitutionBuilding": true,
+        "dayHospitalizationClinic": true,
+        "clinicAreaSqm": 2000,
+        "clinicPartAboveEntryFloor": false,
+        "clinicPartBelowEntryFloor": false,
+        "spaceIsOperatingRoomInSeparateFireWing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalInstitutionBuilding": true,
+        "dayHospitalizationClinic": true,
+        "clinicAreaSqm": 500,
+        "clinicPartAboveEntryFloor": false,
+        "clinicPartBelowEntryFloor": true,
+        "spaceIsOperatingRoomInSeparateFireWing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalInstitutionBuilding": true,
+        "dayHospitalizationClinic": true,
+        "clinicAreaSqm": 500,
+        "clinicPartAboveEntryFloor": false,
+        "clinicPartBelowEntryFloor": false,
+        "spaceIsOperatingRoomInSeparateFireWing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalInstitutionBuilding": true,
+        "dayHospitalizationClinic": true,
+        "clinicAreaSqm": 3000,
+        "clinicPartAboveEntryFloor": true,
+        "clinicPartBelowEntryFloor": true,
+        "spaceIsOperatingRoomInSeparateFireWing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalInstitutionBuilding": true,
+        "dayHospitalizationClinic": true,
+        "clinicAreaSqm": 3000,
+        "clinicPartAboveEntryFloor": true,
+        "clinicPartBelowEntryFloor": false,
+        "spaceIsOperatingRoomInSeparateFireWing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "medicalInstitutionBuilding": true,
+        "dayHospitalizationClinic": false,
+        "clinicAreaSqm": 3000,
+        "clinicPartAboveEntryFloor": true,
+        "clinicPartBelowEntryFloor": false,
+        "spaceIsOperatingRoomInSeparateFireWing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalInstitutionBuilding": false,
+        "dayHospitalizationClinic": true,
+        "clinicAreaSqm": 3000,
+        "clinicPartAboveEntryFloor": true,
+        "clinicPartBelowEntryFloor": false,
+        "spaceIsOperatingRoomInSeparateFireWing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "medicalInstitutionBuilding": true,
+        "dayHospitalizationClinic": true,
+        "clinicAreaSqm": 100,
+        "clinicPartAboveEntryFloor": true,
+        "clinicPartBelowEntryFloor": true,
+        "spaceIsOperatingRoomInSeparateFireWing": false
+      },
+      "supports": true
+    }
+  ]
+}
