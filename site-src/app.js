@@ -46,6 +46,8 @@
       url.searchParams.set("lang", root.lang);
       url.searchParams.set("size", sizes.querySelector("input:checked").value);
       workspace.href = url.href;
+      const historyLink = document.querySelector("[data-history]");
+      if (historyLink) historyLink.href = workspace.origin + "/?lang=" + root.lang + "#history";
     }
     updateWorkspace();
     document.addEventListener("langchange", updateWorkspace);

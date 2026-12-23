@@ -164,6 +164,8 @@ for (const language of ["he", "en"]) {
     }
     await checkLayout(page);
     await page.goto(base+"review.html#contribute");
+    assert.equal(await page.getAttribute("[data-history]","href"),
+      "https://volunteer-production-9d45eae4.up.railway.app/?lang="+language+"#history");
     assert.ok(await option(1).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       value: { writeText: async () => { throw Error("denied"); } }
@@ -352,12 +354,10 @@ for (const language of ["he", "en"]) {
       assert.ok(fs.existsSync(path.join(site, "../results", labels.csv)));
       assert.equal(await page.locator("tbody tr").count(), Math.min(25, report.total));
       if (report.total) {
-        const link = page.locator(".evidence-link").first();
-        const draft = new URL(await link.getAttribute("href"));
-        assert.equal(draft.pathname, "/matanpaul/lean-israel-law/issues/new");
-        assert.ok(draft.searchParams.get("title").startsWith("[finding-" + type + "]"));
-        assert.ok(draft.searchParams.get("body").includes(results.counts.latest_revision));
-        assert.ok(draft.searchParams.get("body").includes(String(report.rows[0][0])));
+        assert.ok(await page.locator(".evidence-link").first().isVisible());
+        assert.equal(await page.locator('a[href*="/issues/new"]').count(),0);
+        const history = new URL(await page.getAttribute("#report-history","href"));
+        assert.equal(history.href, "https://volunteer-production-9d45eae4.up.railway.app/?lang="+language+"#history");
       }
       if (type === "internal") {
         assert.match(await page.getAttribute("#scope a", "href"), /internal-unchecked[.]csv$/);
@@ -404,33 +404,51 @@ for (const language of ["he", "en"]) {
 }
 
 for (const language of ["he", "en"]) {
+  test(language + " submit the exact finding without a GitHub login or an implicit write", async t => {
+    const page = await open(t, language, "findings.html?type=external");
+    const workspace = "https://volunteer-production-9d45eae4.up.railway.app/";
+    const visits = [];
+    await page.route(workspace+"**", route => {
+      visits.push(route.request().method());
+      return route.fulfill({contentType:"text/html",body:"<main>Review form</main>"});
+    });
+    await page.locator(".evidence-link").first().click();
+    const items = JSON.parse(read("data/evidence/external-0.json")).groups[0];
+    await page.locator(".evidence-pager button").last().click();
+    assert.deepEqual(visits,[]);
+    await page.click(".evidence-draft");
+    await page.waitForURL(workspace+"?lang="+language+"&finding="+items[1].id);
+    const duplicates = JSON.parse(read("data/evidence/duplicates-0.json"));
+    await page.goto(base+"findings.html?type=duplicates");
+    await page.locator(".evidence-link").nth(1).click();
+    await page.waitForURL(workspace+"?lang="+language+"&finding="+duplicates.groups[1][0].id);
+    assert.deepEqual(visits,["GET","GET"]);
+  });
+
   test(language + " inspect a pinned finding without losing the filter or posting a review", async t => {
     const page = await open(t, language, "findings.html?type=external");
     const dialog = page.locator("#evidence");
     const trigger = page.locator(".view-evidence").first();
     const draft = async () => new URL(await dialog.locator(".evidence-draft").getAttribute("href"));
-    const details = async () => (await draft()).searchParams.get("body");
     const verifyItem = async (meta, item) => {
       await dialog.locator(".finding-id").waitFor();
       assert.equal(await dialog.locator(".finding-id").textContent(), item.id);
       const url = await draft();
-      assert.equal(url.origin + url.pathname, "https://github.com/matanpaul/lean-israel-law/issues/new");
-      const body = url.searchParams.get("body");
-      assert.ok(body.includes(item.id));
+      assert.equal(url.origin + url.pathname, "https://volunteer-production-9d45eae4.up.railway.app/");
+      assert.deepEqual([...url.searchParams], [["lang",language],["finding",item.id]]);
+      assert.equal(url.hash, "");
+      assert.equal(await dialog.locator('a[href*="/issues/new"]').count(),0);
       const csv = await dialog.locator(".evidence-csv").getAttribute("href");
       assert.ok(csv.includes("/blob/" + (meta.csv_commit || "main") + "/results/"));
       assert.ok(csv.endsWith("#L" + item.line));
-      assert.ok(body.includes(csv));
       if (item.revision) {
         const source = "https://he.wikisource.org/w/index.php?oldid=" + item.revision;
         assert.equal(await dialog.locator(".pinned-source").getAttribute("href"), source);
-        assert.ok(body.includes(source));
       } else {
         assert.equal(await dialog.locator(".pinned-source").count(), 0);
       }
       for (const name of item.candidates) {
         assert.ok((await dialog.locator(".evidence-candidates").textContent()).includes(name));
-        assert.ok(body.includes(name));
       }
     };
     const preview = async type => {
@@ -454,15 +472,10 @@ for (const language of ["he", "en"]) {
     assert.ok(await dialog.locator(".evidence-head button").evaluate(node => node === document.activeElement));
     if (results.verified) assert.ok((await dialog.innerText()).includes(external.proof_digest.slice(0,12)));
     await preview("external");
-    const credit = dialog.locator("input[type=checkbox]");
-    assert.equal(await credit.isChecked(), false);
-    assert.match(await details(), /No site credit requested|ללא קרדיט באתר/);
-    await credit.check();
-    assert.match(await details(), /I would like site credit|ארצה קרדיט באתר/);
+    assert.equal(await dialog.locator("input[type=checkbox]").count(),0);
     await dialog.locator(".evidence-pager button").last().click();
     await verifyItem(external, items[1]);
-    assert.ok(!(await details()).includes(items[0].id));
-    assert.equal(await credit.isChecked(), false);
+    assert.ok(!(await draft()).href.includes(items[0].id));
     await dialog.locator("select").selectOption(String(items.length - 1));
     await verifyItem(external, items.at(-1));
     await page.keyboard.press("Escape");
