@@ -1,0 +1,172 @@
+{
+  "source": "R3099041L5025:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הסכום לא יעלה על 10% מיתרת ההכנסות או על מכפלה של 75 שקלים חדשים במספר התלמידים הלומדים במוסדות החינוך ברשות המקומית, לפי הנמוך",
+  "effect": "סכום שרשות מקומית משקיעה בחינוך מיתרת הכנסות היטל ההשבחה באותה שנת כספים עומד במגבלת תוספת שלישית 13(ב)(1): לא יותר מ־10% מיתרת ההכנסות ולא יותר מ־75 ש״ח לכל תלמיד, והנמוך מביניהם קובע.",
+  "limits": "מדגים רק את מגבלת הסכום שבפסקה (1). אינו בודק את תנאי פסקאות (2)–(7), את החלטת המועצה ברוב חבריה, את אישור השר לפי סעיף קטן (ג) (השר רשאי לסרב גם כשכל התנאים מתקיימים), ואת ההגדרה של השקעה בחינוך בסעיף קטן (ה). יתרת ההכנסות מחושבת כהכנסות היטל השבחה בשנה הקודמת פחות הוצאות לפי (א) והתחייבויות להוצאות כאלה באותה שנה. אם הוצאות הגבייה מנוכות לפני כן לפי (א) לא הוכרע כאן, והן אינן נכללות בקלט. הסכום 75 ש״ח נלקח כפי שהוא בנוסח המקורי, בלי הצמדה או תיקון מאוחר. המספר הוא סך השימוש בשנת כספים אחת. אם מספר התלמידים נספר לפי מקום המגורים או מקום הלימוד לא הוכרע כאן, והקלט הוא מספר הלומדים במוסדות ברשות. אין כאן קביעה אם החוק חל היום.",
+  "facts": {
+    "investsSurplusInEducationUnderB": "Bool",
+    "amountForEducationNis": "Nat",
+    "levyCollectedPrevYearNis": "Nat",
+    "listedExpensesPrevYearNis": "Nat",
+    "listedLiabilitiesPrevYearNis": "Nat",
+    "pupilsInAuthorityInstitutions": "Nat"
+  },
+  "when": "investsSurplusInEducationUnderB and amountForEducationNis > 0 and amountForEducationNis * 10 + listedExpensesPrevYearNis + listedLiabilitiesPrevYearNis <= levyCollectedPrevYearNis and amountForEducationNis <= pupilsInAuthorityInstitutions * 75",
+  "requires": "pupilsInAuthorityInstitutions > 0 and levyCollectedPrevYearNis > listedExpensesPrevYearNis + listedLiabilitiesPrevYearNis",
+  "examples": [
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 100000,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 100001,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 75000,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 75001,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 400000,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 0,
+        "listedLiabilitiesPrevYearNis": 0,
+        "pupilsInAuthorityInstitutions": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 400000,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 1,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 2000000,
+        "pupilsInAuthorityInstitutions": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 1,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 4500000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": false,
+        "amountForEducationNis": 50000,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 0,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 1,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 80000,
+        "levyCollectedPrevYearNis": 800000,
+        "listedExpensesPrevYearNis": 0,
+        "listedLiabilitiesPrevYearNis": 0,
+        "pupilsInAuthorityInstitutions": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 90000,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 1200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "investsSurplusInEducationUnderB": true,
+        "amountForEducationNis": 90001,
+        "levyCollectedPrevYearNis": 5000000,
+        "listedExpensesPrevYearNis": 3000000,
+        "listedLiabilitiesPrevYearNis": 1000000,
+        "pupilsInAuthorityInstitutions": 1200
+      },
+      "supports": false
+    }
+  ]
+}
