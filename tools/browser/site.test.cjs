@@ -1357,11 +1357,11 @@ for (const language of ["he", "en"]) {
     await p.click("#audit-boundaries summary");
     assert.match(await p.innerText("#audit-boundaries"), /panicThreshold/);
     await p.locator("#audit-stories button").first().click();
-    await p.waitForSelector("details[open] blockquote");
-    assert.match(await p.innerText("details[open]"), /effective\d+/);
-    assert.equal(await p.locator("details[open] blockquote").count(), 2);
+    await p.waitForSelector("#audit-list details[open] blockquote");
+    assert.match(await p.innerText("#audit-list details[open]"), /effective\d+/);
+    assert.equal(await p.locator("#audit-list details[open] blockquote").count(), 2);
     await p.click("#lang");
-    assert.match(await p.innerText("details[open]"), /coveredPersonalInterest/);
+    assert.match(await p.innerText("#audit-list details[open]"), /coveredPersonalInterest/);
     await p.click("#audit-list details[open] a[href^='?pair=']");
     await p.waitForSelector("#audit-list details[open] blockquote");
     assert.match(await p.innerText("#audit-list details[open]"), /planning_member.cast_vote_on_matter/);
@@ -1369,7 +1369,7 @@ for (const language of ["he", "en"]) {
     await p.fill("#audit-search","R2935355L60");
     await rows.first().locator("summary").click();
     await p.waitForSelector("#audit-list details[open] blockquote");
-    assert.match(await p.innerText("details[open]"), /buyerKnewOfNonConformityAtConclusion/);
+    assert.match(await p.innerText("#audit-list details[open]"), /buyerKnewOfNonConformityAtConclusion/);
     await checkLayout(p);
     await p.click("#audit-reset");
     await p.selectOption("#audit-filter", "cross");
@@ -1381,6 +1381,6 @@ for (const language of ["he", "en"]) {
     assert.equal(await rows.count(), 1);
     await p.click("#audit-list summary");
     await p.click("#audit-list details button");
-    assert.match(await p.innerText("details[open]"), /employer.employ_overtime/);
+    assert.match(await p.innerText("#audit-list details[open]"), /employer.employ_overtime/);
   });
 }

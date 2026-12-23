@@ -71,6 +71,8 @@ def check_rows(rows, drafts):
 def verify(dest):
     drafts, packets = read_all()
     cases = json.loads((HERE / "fixtures/interaction_cases.json").read_text(encoding="utf-8"))
+    require(all(c.get("id") for c in cases) and len({c["id"] for c in cases}) == len(cases),
+            "Each scenario needs a unique ID")
     keys = {r["key"] for c in cases for r in c["rules"]}
     lines = ["import Std", "namespace InteractionAudit"]
     sources = {}
