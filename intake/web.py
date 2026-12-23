@@ -22,6 +22,7 @@ FILES = {
     "/dm-sans.woff2": (ROOT / "site-src/fonts/dm-sans.woff2", "font/woff2"),
 }
 LIMIT = 400 * 1024
+PAGES = "https://matanpaul.github.io"
 
 
 def body(env):
@@ -60,10 +61,16 @@ class Application:
                 return 200, {"preview": False, "public": True, "session": bool(visitors.account(env))}
             return 200, {"preview": service.backend.demo}
         origin = env.get("HTTP_ORIGIN", "")
+        if visitors and visitors.railway and path == "/reply-count" and method == "GET":
+            require(origin == PAGES and not env.get("HTTP_AUTHORIZATION"), "Use the project site.", 403)
+            headers.extend([("Access-Control-Allow-Origin", PAGES),
+                            ("Access-Control-Allow-Credentials", "true"), ("Vary", "Origin")])
+            return 200, {"count": visitors.badge_count(env)}
         require(not origin or origin == env["wsgi.url_scheme"] + "://" + env.get("HTTP_HOST", ""),
                 "Use the service origin.", 403)
         auth = env.get("HTTP_AUTHORIZATION", "")
         finding = re.fullmatch(r"/findings/([0-9a-f]{64})", path)
+        read = re.fullmatch(r"/submissions/([0-9a-f]{32})/read", path)
         if visitors and not auth:
             if method != "GET":
                 require(origin and env["wsgi.url_scheme"] == "https"
@@ -78,7 +85,7 @@ class Application:
             else:
                 account = visitors.account(env)
                 require(account, "Please enable cookies and reopen the workspace.", 401)
-                if method in {"POST", "PATCH"} and (path in {"/claim", "/submit", "/findings"}
+                if not read and method in {"POST", "PATCH"} and (path in {"/claim", "/submit", "/findings"}
                                                     or path.startswith("/submissions/")):
                     visitors.limit(env, "claim" if path in {"/claim", "/findings"} else "submit")
         else:
@@ -101,7 +108,11 @@ class Application:
             require(isinstance(identifier, str), "Include the assignment id.")
             return 202, service.submit(account, identifier, data)
         if path == "/submissions" and method == "GET":
+            if visitors and visitors.railway and not auth and env.get("HTTP_SEC_FETCH_SITE") == "same-origin":
+                visitors.enable_badge(env, headers)
             return 200, service.listing(account)
+        if read and method == "POST":
+            return 200, service.mark_read(account, read[1], body(env))
         match = re.fullmatch(r"/submissions/([0-9a-f]{32})", path)
         if match:
             if method == "GET":

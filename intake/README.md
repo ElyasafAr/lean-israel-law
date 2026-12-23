@@ -39,11 +39,17 @@ the review status. A maintainer separately documents any
 
 ### Follow a review
 
-Leave **My submissions** open in the same browser. Active assignments and
-finding reports update automatically, usually within a minute. The list shows
-a preview of the latest reply for the current revision. Open the submission
-to read the full discussion. Automatic checks pause in a hidden tab and
-resume when you return. You can also use **Refresh** at any time.
+Look for the blue number beside **My submissions**. It counts new reviewer
+replies across your current submissions, including while you work on another
+report. Open a highlighted submission and scroll through the new replies to
+clear its count. A list preview leaves them unread. Earlier revisions and
+status changes alone do not add to the count.
+
+The workspace checks active reviews automatically, usually within a minute.
+Checks pause in a hidden tab and resume when you return. You can also use
+**Refresh**. After a visit to the workspace, guests can see the number on
+the Findings and Review pages too, if their browser allows cross-site cookies.
+If those cookies are blocked, the count still works inside the workspace.
 
 ### Browser access
 
@@ -95,8 +101,9 @@ formatted draft. Every ID belongs to one account.
 | GET | `/findings/{finding_id}` | Returns one record from the bundled evidence snapshot. Available to guests before a session starts. |
 | POST | `/findings` | Accepts `finding` (64-character evidence ID), `publish:true`, and `report` with `text` (5–3,000 characters) and `source` (5–600). A public display name requires both `credit` and `creditConsent:true`. |
 | POST | `/claim` | Accepts `{"keys":[...],"publish":true}`. Returns the assignment ID and a status location. |
-| GET | `/submissions` | Lists your work in creation order, newest first. When available, `latestReply` includes the author, a plain-text preview of up to 180 characters and the count of current-revision replies in the review history. |
-| GET | `/submissions/{id}` | Returns sections, drafts, version, status, validation problems and reviewer feedback. |
+| GET | `/submissions` | Lists your work newest first with each unread count. When available, `latestReply` previews the latest unread reply or, when caught up, the latest reply. It includes the author, up to 180 plain-text characters and the number of current-revision replies. |
+| GET | `/submissions/{id}` | Returns sections, drafts, version, status, problems, feedback and unread count. Unread replies include a receipt and zero-based `unreadIndices` within current-revision feedback. |
+| POST | `/submissions/{id}/read` | Send `{"receipt":"…"}` after viewing the replies. Returns 409 if they have changed. This spends no submission quota. |
 | POST | `/submit` | Accepts `id`, `version`, `publish:true` and the full `drafts` object keyed by section. Optional `credit:true` uses the account display name. |
 | PATCH | `/submissions/{id}` | Send the current `version`, `publish:true` and either a complete replacement `report` for a finding or a nonempty subset of complete replacement `drafts` for sections. |
 
@@ -301,6 +308,16 @@ public offers and separate browser sessions. Unset it and redeploy to return
 to key-only access. The app sets a host-only Secure, HttpOnly, SameSite=Strict
 cookie and verifies the Origin on guest writes. Sessions store only a digest
 of the token. The publication confirmation, Lean checks and review still apply.
+
+In public Railway mode an authenticated guest visit to the submission list
+also sets an independent Secure, HttpOnly, SameSite=None count cookie.
+Only `GET /reply-count` accepts it. The project Pages origin
+(`https://matanpaul.github.io`) can read just `{"count":N}`. No cross-origin
+access to submissions, reply content or writes is allowed. The count cookie
+expires with the guest session and is revoked by **Forget this browser**.
+Personal keys never enable it. The first upgrade treats replies already
+present as read. Read receipts store message fingerprints separately from
+the worker's job snapshots.
 
 New sessions, offers, reservations and submissions have separate rolling
 limits per network and across the service in [visitors.py](visitors.py).
