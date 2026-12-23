@@ -1,0 +1,97 @@
+{
+  "source": "R3024042L113:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "נמשכה תקלה כאמור מעל שעה במצטבר בין השעות 8 עד 17, לא יבוא אותו יום במניין הימים לגבי אותן בקשות",
+  "effect": "A day on which a fault in the Rishui Zamin system, which prevents an action under the regulations, lasts more than one hour in total between 08:00 and 17:00 is not counted in day periods for the requests affected by the fault.",
+  "limits": "Models only regulation 9(א). Fault minutes are whole minutes inside 08:00-17:00, summed across the day, and exactly 60 minutes is not over one hour. The text says a notice 'will be published' on the Planning Administration site. This draft does not treat publication as a condition and leaves that reading open. Software updates (ב) and events or local-committee computer faults needing the director's approval (ג) are not modeled. Which requests the fault affected and whether an action was truly prevented are judgments made outside the model. A failed test leaves other grounds for extending a time period open.",
+  "facts": {
+    "faultInRishuiZamin": "Bool",
+    "faultPreventsAction": "Bool",
+    "requestAffectedByFault": "Bool",
+    "faultMinutesIn8To17": "Nat"
+  },
+  "when": "faultInRishuiZamin and faultPreventsAction and requestAffectedByFault and faultMinutesIn8To17 > 60",
+  "requires": "faultMinutesIn8To17 >= 61",
+  "examples": [
+    {
+      "input": {
+        "faultInRishuiZamin": true,
+        "faultPreventsAction": true,
+        "requestAffectedByFault": true,
+        "faultMinutesIn8To17": 61
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "faultInRishuiZamin": true,
+        "faultPreventsAction": true,
+        "requestAffectedByFault": true,
+        "faultMinutesIn8To17": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "faultInRishuiZamin": true,
+        "faultPreventsAction": true,
+        "requestAffectedByFault": true,
+        "faultMinutesIn8To17": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "faultInRishuiZamin": true,
+        "faultPreventsAction": true,
+        "requestAffectedByFault": true,
+        "faultMinutesIn8To17": 70
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "faultInRishuiZamin": true,
+        "faultPreventsAction": true,
+        "requestAffectedByFault": true,
+        "faultMinutesIn8To17": 540
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "faultInRishuiZamin": true,
+        "faultPreventsAction": true,
+        "requestAffectedByFault": true,
+        "faultMinutesIn8To17": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "faultInRishuiZamin": false,
+        "faultPreventsAction": true,
+        "requestAffectedByFault": true,
+        "faultMinutesIn8To17": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "faultInRishuiZamin": true,
+        "faultPreventsAction": false,
+        "requestAffectedByFault": true,
+        "faultMinutesIn8To17": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "faultInRishuiZamin": true,
+        "faultPreventsAction": true,
+        "requestAffectedByFault": false,
+        "faultMinutesIn8To17": 120
+      },
+      "supports": false
+    }
+  ]
+}
