@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L8253:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בכל מקרה של חריגה מן התקנים הקבועים לגבי מבנים חדשים או במקרה שרמת הקורוזיה של הפלדה אינה עונה על דרישות הקיום של המבנה ל-50 שנים נוספות לפחות, יגדיר מהנדס התכנון את התיקונים הנדרשים בקונסטרוקציה ובחלקי הפלדה.",
+  "effect": "For a historic building or archaeological site with a primary steel structure, the planning engineer must define the required corrections to the structure and the steel parts if the steel deviates from the new-building standards or its corrosion level supports fewer than 50 further years.",
+  "limits": "Models only paragraph (b) of item 4.07 of Part D of the Fifth Schedule. Assumes the building or site is one to which the Fifth Schedule applies (regulation 17A) and that paragraph (a) tests were done. Paragraph (b) opens with 'in every case of deviation', so it may reach buildings outside paragraph (a); this draft does not model that wider reading. Which standards count as the new-building standards is not defined here. The text does not say how to estimate the further years the steel supports. This draft treats 50 years exactly as meeting the requirement. The draft does not decide what the corrections are or what the Local Committee approves under item 4.08. Other grounds for corrections stay open.",
+  "facts": {
+    "fifthScheduleApplies": "Bool",
+    "steelIsMainStructuralMaterial": "Bool",
+    "deviatesFromNewBuildingStandards": "Bool",
+    "furtherYearsSupportedByCorrosionLevel": "Nat"
+  },
+  "when": "fifthScheduleApplies and steelIsMainStructuralMaterial and (deviatesFromNewBuildingStandards or furtherYearsSupportedByCorrosionLevel < 50)",
+  "requires": "steelIsMainStructuralMaterial",
+  "examples": [
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "steelIsMainStructuralMaterial": true,
+        "deviatesFromNewBuildingStandards": true,
+        "furtherYearsSupportedByCorrosionLevel": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "steelIsMainStructuralMaterial": true,
+        "deviatesFromNewBuildingStandards": false,
+        "furtherYearsSupportedByCorrosionLevel": 49
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "steelIsMainStructuralMaterial": true,
+        "deviatesFromNewBuildingStandards": false,
+        "furtherYearsSupportedByCorrosionLevel": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "steelIsMainStructuralMaterial": true,
+        "deviatesFromNewBuildingStandards": false,
+        "furtherYearsSupportedByCorrosionLevel": 51
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "steelIsMainStructuralMaterial": true,
+        "deviatesFromNewBuildingStandards": false,
+        "furtherYearsSupportedByCorrosionLevel": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "steelIsMainStructuralMaterial": true,
+        "deviatesFromNewBuildingStandards": true,
+        "furtherYearsSupportedByCorrosionLevel": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "steelIsMainStructuralMaterial": false,
+        "deviatesFromNewBuildingStandards": true,
+        "furtherYearsSupportedByCorrosionLevel": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": false,
+        "steelIsMainStructuralMaterial": true,
+        "deviatesFromNewBuildingStandards": true,
+        "furtherYearsSupportedByCorrosionLevel": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "steelIsMainStructuralMaterial": false,
+        "deviatesFromNewBuildingStandards": false,
+        "furtherYearsSupportedByCorrosionLevel": 30
+      },
+      "supports": false
+    }
+  ]
+}
