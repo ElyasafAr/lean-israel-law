@@ -1,0 +1,117 @@
+{
+  "source": "R2962156L503:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "התביעה תוגש תוך 30 ימים מיום קבלת ההחלטה, ואם בעל הדירה לא היה נוכח בעת קבלת ההחלטה, תוך 30 ימים מיום המצאת ההחלטה",
+  "effect": "A claim to the supervisor opposing a 71ב(א) decision is filed within the 30-day period without an extension.",
+  "limits": "Covers only a claim opposing a decision under 71ב(א). Requests for an appraiser and disputes about an appraiser's determination are left open, because the text gives no start date for them. Counts full days elapsed, with day 30 included. Calendar rules for holidays and court recess are not modeled. Delivery is assumed to be a legally valid delivery, and daysSinceDelivery is unused when deliveredToOwner is false. A decision not yet delivered to an absent owner leaves this test false and the question open. The supervisor's power to extend the deadline for recorded special reasons is not modeled. A failed test does not prove the claim is late. Inputs must be consistent, so delivery is not before the decision. Facts are generic and fictional.",
+  "facts": {
+    "claimOpposesDecision71b": "Bool",
+    "attendedDecisionMeeting": "Bool",
+    "deliveredToOwner": "Bool",
+    "daysSinceDecision": "Nat",
+    "daysSinceDelivery": "Nat"
+  },
+  "when": "claimOpposesDecision71b and ((attendedDecisionMeeting and daysSinceDecision <= 30) or (not attendedDecisionMeeting and deliveredToOwner and daysSinceDelivery <= 30))",
+  "requires": "daysSinceDecision <= 30 or daysSinceDelivery <= 30",
+  "examples": [
+    {
+      "input": {
+        "claimOpposesDecision71b": true,
+        "attendedDecisionMeeting": true,
+        "deliveredToOwner": true,
+        "daysSinceDecision": 20,
+        "daysSinceDelivery": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimOpposesDecision71b": true,
+        "attendedDecisionMeeting": true,
+        "deliveredToOwner": true,
+        "daysSinceDecision": 30,
+        "daysSinceDelivery": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimOpposesDecision71b": true,
+        "attendedDecisionMeeting": true,
+        "deliveredToOwner": true,
+        "daysSinceDecision": 31,
+        "daysSinceDelivery": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimOpposesDecision71b": true,
+        "attendedDecisionMeeting": false,
+        "deliveredToOwner": true,
+        "daysSinceDecision": 45,
+        "daysSinceDelivery": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimOpposesDecision71b": true,
+        "attendedDecisionMeeting": false,
+        "deliveredToOwner": true,
+        "daysSinceDecision": 50,
+        "daysSinceDelivery": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimOpposesDecision71b": true,
+        "attendedDecisionMeeting": false,
+        "deliveredToOwner": true,
+        "daysSinceDecision": 60,
+        "daysSinceDelivery": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimOpposesDecision71b": true,
+        "attendedDecisionMeeting": false,
+        "deliveredToOwner": false,
+        "daysSinceDecision": 10,
+        "daysSinceDelivery": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimOpposesDecision71b": false,
+        "attendedDecisionMeeting": true,
+        "deliveredToOwner": true,
+        "daysSinceDecision": 10,
+        "daysSinceDelivery": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimOpposesDecision71b": true,
+        "attendedDecisionMeeting": true,
+        "deliveredToOwner": false,
+        "daysSinceDecision": 0,
+        "daysSinceDelivery": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimOpposesDecision71b": true,
+        "attendedDecisionMeeting": false,
+        "deliveredToOwner": true,
+        "daysSinceDecision": 31,
+        "daysSinceDelivery": 25
+      },
+      "supports": true
+    }
+  ]
+}
