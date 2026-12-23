@@ -2,20 +2,24 @@
   "source": "R3081331L321:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "ביטוח אחריות מכסה גם הוצאות משפט סבירות שעל המבוטח לשאת בשל חבותו, והוא אף מעל לסכום הביטוח.",
   "effect": "The liability insurance covers the legal expenses, even above the sum insured.",
-  "limits": "Covers §66. Whether the expenses are reasonable and borne because of the insured's liability is supplied as a fact. Policy terms are not modeled.",
+  "limits": "Covers §66. Whether the expenses are reasonable and borne because of the insured's liability is supplied as a fact. Policy terms are not modeled. Section 72(a) excludes reinsurance and marine or aviation insurance for this provision. The preserved provisions (§62 or §§62 and 69) are separate. Assume no displacing order or special law.",
   "facts": {
     "liabilityInsurance": "Bool",
     "reasonableLegalExpenses": "Bool",
-    "insuredBearsBecauseOfLiability": "Bool"
+    "insuredBearsBecauseOfLiability": "Bool",
+    "reinsuranceContract": "Bool",
+    "marineOrAviationInsurance": "Bool"
   },
-  "when": "liabilityInsurance and reasonableLegalExpenses and insuredBearsBecauseOfLiability",
+  "when": "(liabilityInsurance and reasonableLegalExpenses and insuredBearsBecauseOfLiability) and not (reinsuranceContract or marineOrAviationInsurance)",
   "requires": "liabilityInsurance",
   "examples": [
     {
       "input": {
         "liabilityInsurance": true,
         "reasonableLegalExpenses": true,
-        "insuredBearsBecauseOfLiability": true
+        "insuredBearsBecauseOfLiability": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
@@ -23,7 +27,9 @@
       "input": {
         "liabilityInsurance": false,
         "reasonableLegalExpenses": true,
-        "insuredBearsBecauseOfLiability": true
+        "insuredBearsBecauseOfLiability": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": false
     },
@@ -31,7 +37,9 @@
       "input": {
         "liabilityInsurance": true,
         "reasonableLegalExpenses": false,
-        "insuredBearsBecauseOfLiability": true
+        "insuredBearsBecauseOfLiability": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": false
     },
@@ -39,7 +47,29 @@
       "input": {
         "liabilityInsurance": true,
         "reasonableLegalExpenses": true,
-        "insuredBearsBecauseOfLiability": false
+        "insuredBearsBecauseOfLiability": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "reasonableLegalExpenses": true,
+        "insuredBearsBecauseOfLiability": true,
+        "reinsuranceContract": true,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liabilityInsurance": true,
+        "reasonableLegalExpenses": true,
+        "insuredBearsBecauseOfLiability": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": true
       },
       "supports": false
     }

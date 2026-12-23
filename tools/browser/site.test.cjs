@@ -1447,14 +1447,22 @@ for (const language of ["he", "en"]) {
   test(language + " translation audit separates source issues from mutation gaps", async t => {
     const p = await open(t, language, "translation.html?case=R3023928L77");
     await p.waitForSelector("#tx-cases details[open] blockquote");
-    assert.equal(await p.locator("#tx-cases details").count(), 9);
-    assert.equal(await p.locator("#tx-cases summary .scope").count(), 3);
+    assert.equal(await p.locator("#tx-cases details").count(), 48);
+    assert.equal(await p.locator("#tx-cases summary .scope").count(), 42);
     assert.match(await p.innerText("#tx-cases details[open]"), /commissionDirections18YOr18YA/);
     assert.equal(await p.locator(".tx-outcomes > div").count(), 2);
     await checkLayout(p);
     await p.click("#lang");
     assert.match(await p.innerText("#tx-cases details[open]"), /Readings.lean/);
-    assert.equal(await p.locator("#tx-list details").count(), 21);
+    await p.click('[data-kind="proposed"]');
+    assert.equal(await p.locator("#tx-cases details").count(), 4);
+    await p.click('[data-kind="all"]');
+    await p.click('#tx-metrics a[href="?filter=open#tx-explore"]');
+    await p.waitForSelector("#tx-list > details");
+    assert.equal(await p.inputValue("#tx-filter"), "open");
+    assert.equal(await p.locator("#tx-list > details").count(), 8);
+    await p.selectOption("#tx-filter", "adopted");
+    assert.equal(await p.locator("#tx-list > details").count(), 21);
     await p.selectOption("#tx-filter","all");
     await p.click("#tx-more");
     assert.equal(await p.locator("#tx-list details").count(), 75);
@@ -1463,6 +1471,8 @@ for (const language of ["he", "en"]) {
     await p.waitForSelector("#tx-list blockquote");
     assert.match(await p.innerText("#tx-list"), /difference0/);
     await checkLayout(p);
+    await p.click("#tx-list .tx-fact summary >> nth=0");
+    assert.match(await p.innerText("#tx-list .tx-fact[open]"), /change0_0/);
     await p.click("#case-R3099043L44 summary");
     await p.click('a[href="?rule=R3099043L1397"]');
     await p.waitForSelector("#rule-R3099043L1397[open] blockquote");

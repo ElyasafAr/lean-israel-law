@@ -2,32 +2,44 @@
   "source": "R2934136L319:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "הרשאה לחיוב שלא נעשה בה שימוש 24 חודשים ממועד אישור ההרשאה לפי [[סעיף 33]] או ממועד החיוב האחרון שנעשה מכוחה, לפי המאוחר - אינה תקפה",
   "effect": "The debit authorisation is not valid.",
-  "limits": "Covers §34(ג). Months run from the later of approval under §33 and the last charge. Cancellation by notice is not modeled.",
+  "limits": "Covers §34(ג). Months run from the later of approval under §33 and the last charge. Cancellation by notice is not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "isDebitAuthorisation": "Bool",
-    "monthsUnusedFromLaterDate": "Nat"
+    "monthsUnusedFromLaterDate": "Nat",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "isDebitAuthorisation and monthsUnusedFromLaterDate >= 24",
+  "when": "(isDebitAuthorisation and monthsUnusedFromLaterDate >= 24) and not (excludedOrExemptedBySection48)",
   "requires": "monthsUnusedFromLaterDate >= 24",
   "examples": [
     {
       "input": {
         "isDebitAuthorisation": true,
-        "monthsUnusedFromLaterDate": 24
+        "monthsUnusedFromLaterDate": 24,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
     {
       "input": {
         "isDebitAuthorisation": true,
-        "monthsUnusedFromLaterDate": 23
+        "monthsUnusedFromLaterDate": 23,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
     {
       "input": {
         "isDebitAuthorisation": false,
-        "monthsUnusedFromLaterDate": 24
+        "monthsUnusedFromLaterDate": 24,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDebitAuthorisation": true,
+        "monthsUnusedFromLaterDate": 24,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

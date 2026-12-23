@@ -117,7 +117,7 @@ def run(output, timeout_ms):
         template = Path(__file__).with_name("discovery.html").read_text(encoding="utf-8")
         payload = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
         (dest / "index.html").write_text(template.replace("__REPORT__", payload), encoding="utf-8")
-        for path in dest.iterdir():
+        for path in sorted(dest.iterdir()):
             path.replace(output / path.name)
     print(json.dumps(summary, indent=2))
     print(output / "index.html")

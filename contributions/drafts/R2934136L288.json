@@ -2,14 +2,15 @@
   "source": "R2934136L288:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": ": (ב) חויב משלם בשל פעולת תשלום במסמך חסר והודיע לנותן שירותי התשלום למשלם, בתוך 30 ימים מיום שמסר לו הודעה על החיוב, כי הוא לא ביצע את פעולת התשלום או כי הסכום לחיוב הוגדל בלא הרשאה, ישיב לו נותן שירותי התשלום למשלם את סכום החיוב בערכו ביום החיוב, או את ההפרש בין הסכום שחויב בו בלא הרשאתו ובין הסכום שעליו הודיע המשלם כי התחייב בו, לפי העניין; הסכום כאמור יושב בתוך שמונה ימי עסקים מיום מסירת הודעת המשלם,",
   "effect": "The payer's provider must refund the charge or the unauthorized difference within eight business days.",
-  "limits": "Covers §29(b). The definition of an incomplete-document transaction and the conditions applied from §§27(b) and 28(b) are inputs or not modeled.",
+  "limits": "Covers §29(b). The definition of an incomplete-document transaction and the conditions applied from §§27(b) and 28(b) are inputs or not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "chargedForIncompleteDocumentTransaction": "Bool",
     "daysFromChargeNoticeToPayerNotice": "Nat",
     "payerSaysDidNotPerform": "Bool",
-    "payerSaysAmountRaisedWithoutAuthority": "Bool"
+    "payerSaysAmountRaisedWithoutAuthority": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "chargedForIncompleteDocumentTransaction and daysFromChargeNoticeToPayerNotice <= 30 and (payerSaysDidNotPerform or payerSaysAmountRaisedWithoutAuthority)",
+  "when": "(chargedForIncompleteDocumentTransaction and daysFromChargeNoticeToPayerNotice <= 30 and (payerSaysDidNotPerform or payerSaysAmountRaisedWithoutAuthority)) and not (excludedOrExemptedBySection48)",
   "requires": "chargedForIncompleteDocumentTransaction and daysFromChargeNoticeToPayerNotice <= 30",
   "examples": [
     {
@@ -17,7 +18,8 @@
         "chargedForIncompleteDocumentTransaction": true,
         "daysFromChargeNoticeToPayerNotice": 30,
         "payerSaysDidNotPerform": true,
-        "payerSaysAmountRaisedWithoutAuthority": false
+        "payerSaysAmountRaisedWithoutAuthority": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -26,7 +28,8 @@
         "chargedForIncompleteDocumentTransaction": true,
         "daysFromChargeNoticeToPayerNotice": 31,
         "payerSaysDidNotPerform": true,
-        "payerSaysAmountRaisedWithoutAuthority": false
+        "payerSaysAmountRaisedWithoutAuthority": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -35,7 +38,8 @@
         "chargedForIncompleteDocumentTransaction": true,
         "daysFromChargeNoticeToPayerNotice": 30,
         "payerSaysDidNotPerform": false,
-        "payerSaysAmountRaisedWithoutAuthority": false
+        "payerSaysAmountRaisedWithoutAuthority": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -44,7 +48,8 @@
         "chargedForIncompleteDocumentTransaction": true,
         "daysFromChargeNoticeToPayerNotice": 30,
         "payerSaysDidNotPerform": false,
-        "payerSaysAmountRaisedWithoutAuthority": true
+        "payerSaysAmountRaisedWithoutAuthority": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -53,7 +58,18 @@
         "chargedForIncompleteDocumentTransaction": false,
         "daysFromChargeNoticeToPayerNotice": 30,
         "payerSaysDidNotPerform": true,
-        "payerSaysAmountRaisedWithoutAuthority": false
+        "payerSaysAmountRaisedWithoutAuthority": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargedForIncompleteDocumentTransaction": true,
+        "daysFromChargeNoticeToPayerNotice": 30,
+        "payerSaysDidNotPerform": true,
+        "payerSaysAmountRaisedWithoutAuthority": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

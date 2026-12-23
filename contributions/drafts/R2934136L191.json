@@ -2,7 +2,7 @@
   "source": "R2934136L191:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "יפסיק נותן שירותי התשלום להעביר את הכספים האמורים להיות משולמים במסגרת פעולת התשלום",
   "effect": "The participating payment service provider must stop transferring the amount under review to the payee during the pending application.",
-  "limits": "For this secured payment for deferred supply, the provider has learned of a qualifying application against the payee published as required or served on the provider. Evaluate each amount separately. A court can order resumption for all or part under §18(c) or (e). The provider may independently be authorized to resume under (d) or (e), including the supply finding, applicable separation of a partial credit and the required advance written notice. Both release flags concern only the amount tested. Treatment after the court decision is separate.",
+  "limits": "For this secured payment for deferred supply, the provider has learned of a qualifying application against the payee published as required or served on the provider. Evaluate each amount separately. A court can order resumption for all or part under §18(c) or (e). The provider may independently be authorized to resume under (d) or (e), including the supply finding, applicable separation of a partial credit and the required advance written notice. Both release flags concern only the amount tested. Treatment after the court decision is separate. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "securedPayment": "Bool",
     "delayedSupply": "Bool",
@@ -12,9 +12,10 @@
     "decided": "Bool",
     "providerPartyToPayment": "Bool",
     "courtOrderedReleaseForPart": "Bool",
-    "providerReleaseAuthorizedForPart": "Bool"
+    "providerReleaseAuthorizedForPart": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "securedPayment and delayedSupply and applicationFiled and publishedOrServed and providerAware and not decided and providerPartyToPayment and not courtOrderedReleaseForPart and not providerReleaseAuthorizedForPart",
+  "when": "(securedPayment and delayedSupply and applicationFiled and publishedOrServed and providerAware and not decided and providerPartyToPayment and not courtOrderedReleaseForPart and not providerReleaseAuthorizedForPart) and not (excludedOrExemptedBySection48)",
   "requires": "providerAware",
   "examples": [
     {
@@ -27,7 +28,8 @@
         "decided": false,
         "providerPartyToPayment": true,
         "courtOrderedReleaseForPart": false,
-        "providerReleaseAuthorizedForPart": false
+        "providerReleaseAuthorizedForPart": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -41,7 +43,8 @@
         "decided": false,
         "providerPartyToPayment": true,
         "courtOrderedReleaseForPart": false,
-        "providerReleaseAuthorizedForPart": false
+        "providerReleaseAuthorizedForPart": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -55,7 +58,8 @@
         "decided": false,
         "providerPartyToPayment": true,
         "courtOrderedReleaseForPart": false,
-        "providerReleaseAuthorizedForPart": false
+        "providerReleaseAuthorizedForPart": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -69,7 +73,8 @@
         "decided": true,
         "providerPartyToPayment": true,
         "courtOrderedReleaseForPart": false,
-        "providerReleaseAuthorizedForPart": false
+        "providerReleaseAuthorizedForPart": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -83,7 +88,8 @@
         "decided": false,
         "providerPartyToPayment": true,
         "courtOrderedReleaseForPart": false,
-        "providerReleaseAuthorizedForPart": false
+        "providerReleaseAuthorizedForPart": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -97,7 +103,8 @@
         "decided": false,
         "providerPartyToPayment": true,
         "courtOrderedReleaseForPart": true,
-        "providerReleaseAuthorizedForPart": false
+        "providerReleaseAuthorizedForPart": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -111,7 +118,8 @@
         "decided": false,
         "providerPartyToPayment": true,
         "courtOrderedReleaseForPart": false,
-        "providerReleaseAuthorizedForPart": true
+        "providerReleaseAuthorizedForPart": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -125,7 +133,23 @@
         "decided": false,
         "providerPartyToPayment": false,
         "courtOrderedReleaseForPart": false,
-        "providerReleaseAuthorizedForPart": false
+        "providerReleaseAuthorizedForPart": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securedPayment": true,
+        "delayedSupply": true,
+        "applicationFiled": true,
+        "publishedOrServed": true,
+        "providerAware": true,
+        "decided": false,
+        "providerPartyToPayment": true,
+        "courtOrderedReleaseForPart": false,
+        "providerReleaseAuthorizedForPart": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

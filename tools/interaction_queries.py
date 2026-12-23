@@ -98,7 +98,7 @@ def symbolic(drafts, bindings):
     n,m = z3.Ints("noticeTime misuseTime")
     f,g = z3.Bools("payerFraud fraudulentIntent")
     shield = predicate("afterNotice",True,n,m,f)
-    liable = predicate("payerLiable",True,True,g)
+    liable = predicate("payerLiable",True,True,g,False)
     query("Two independent fraud labels without a link",[n,m,f,g],"sat",shield,liable)
     query("Same fraud determination for one misuse",[n,m,f,g],"unsat",shield,liable,f==g)
 

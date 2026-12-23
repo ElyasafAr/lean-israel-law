@@ -9,7 +9,7 @@ import re
 
 from validation import require
 
-MAX_EXAMPLES = 22
+MAX_EXAMPLES = 24
 
 
 def unique_fields(pairs):

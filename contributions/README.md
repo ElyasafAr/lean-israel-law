@@ -82,7 +82,7 @@ The revision and line distinguish numbered items even when numbering restarts.
 - Use `and`, `or`, `not`, parentheses and natural-number comparisons
   (`== != < > <= >=`). Addition and multiplication by a constant on the right
   are supported. No function calls, user Lean or arbitrary Python are executed.
-- Supply 2–22 examples covering both outcomes. Each `examples` entry contains
+- Supply 2–24 examples covering both outcomes. Each `examples` entry contains
   a complete `input` object and a boolean `supports`. Try equality, just over the boundary,
   an exception and a plausible competing reading.
 

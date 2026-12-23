@@ -40,7 +40,7 @@ BINDINGS = {
     "aboveTariff": ("R3079892L427", "bankingCorporation auxiliaryTypeExcludedUnderSection9 chargedFee tariffFee followsTariffTerms exemptUnder19b"),
     "aboveAgreement": ("R3079892L430", "isBankingCorporation feeAgreedWithCustomer agreementCoversThisCharge agreedFeeAgorot tariffFeeAgorot chargedFeeAgorot exemptedUnderSection19b"),
     "afterNotice": ("R2934136L260", "noticeDelivered noticeTime misuseTime payerFraud"),
-    "payerLiable": ("R2934136L275", "payer misuse fraudulentIntent"),
+    "payerLiable": ("R2934136L275", "payer misuse fraudulentIntent excludedOrExemptedBySection48"),
     "forfeiture": ("R3008074L136", "dismissedByEmployer policeOrPrisonService directAgreement directJustifies sectorAgreement sectorJustifies"),
     "noticeException": ("R2967520L53", "dismissedByEmployer noSeveranceUnderSec16Or17 disciplinaryTribunalDismissal withoutSeveranceInOrder statutoryDisciplinaryJurisdiction"),
     "protectedBuyer": ("R3099035L1437", "cancellationUnderDivision laterThirdPartyAcquisition goodFaith consideration"),
