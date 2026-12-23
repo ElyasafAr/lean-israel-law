@@ -1,0 +1,106 @@
+{
+  "source": "R3099041L3837:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא יבוצע צו הריסה מינהלי שניתן לגבי עבודה אסורה שטרם הסתיימה אלא אם כן חלפו ארבעה ימים מיום המצאתו, ולגבי עבודה אסורה שהסתיימה – אלא אם כן חלפו שבעה ימים מיום המצאתו.",
+  "effect": "The waiting period in §222(ג) does not bar executing an administrative demolition order. This is four elapsed days after service for unfinished prohibited work and seven for finished work.",
+  "limits": "Models only the earliest-execution waiting period. Does not model the 60-day execution deadline in §222(ב), a stay under §254ח or §254ט, a cancellation request under §228, or whether the order was validly issued under §221. A failed test leaves other grounds open. Assumes the work is prohibited work under the Law. The text does not say when the work is classed as finished (at service or at execution). The model uses the status when execution is attempted. The text does not give a day-counting rule. The model takes the input as whole days elapsed after the day of service, so the day of service is not counted. Service is taken as the date the order was served on the person it was issued to. Whether service was valid is not modeled. Other statutes and case law are not checked.",
+  "facts": {
+    "adminDemolitionOrder": "Bool",
+    "served": "Bool",
+    "workFinished": "Bool",
+    "daysSinceService": "Nat"
+  },
+  "when": "adminDemolitionOrder and served and ((not workFinished and daysSinceService >= 4) or (workFinished and daysSinceService >= 7))",
+  "requires": "daysSinceService >= 4",
+  "examples": [
+    {
+      "input": {
+        "adminDemolitionOrder": true,
+        "served": true,
+        "workFinished": false,
+        "daysSinceService": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adminDemolitionOrder": true,
+        "served": true,
+        "workFinished": false,
+        "daysSinceService": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminDemolitionOrder": true,
+        "served": true,
+        "workFinished": false,
+        "daysSinceService": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adminDemolitionOrder": true,
+        "served": true,
+        "workFinished": true,
+        "daysSinceService": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adminDemolitionOrder": true,
+        "served": true,
+        "workFinished": true,
+        "daysSinceService": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminDemolitionOrder": true,
+        "served": true,
+        "workFinished": true,
+        "daysSinceService": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminDemolitionOrder": true,
+        "served": true,
+        "workFinished": true,
+        "daysSinceService": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adminDemolitionOrder": true,
+        "served": true,
+        "workFinished": false,
+        "daysSinceService": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminDemolitionOrder": true,
+        "served": false,
+        "workFinished": false,
+        "daysSinceService": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adminDemolitionOrder": false,
+        "served": true,
+        "workFinished": false,
+        "daysSinceService": 10
+      },
+      "supports": false
+    }
+  ]
+}
