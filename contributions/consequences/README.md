@@ -13,13 +13,44 @@ Only 136 drafts participate in those opposing pairs. Five pairs cross source rev
 The remaining mappings carry no implicit priority. In particular, differently named issues may still interact.
 The screen does not model general chains of events or infer new input facts from unrelated outcomes.
 
-| Outcome | Original | After review |
-| --- | ---: | ---: |
-| No joint trigger under the stated assumptions | 41 | 44 |
-| Joint trigger prevented by priority | 33 | 41 |
-| Distinct decisions after narrowing a consequence | 0 | 2 |
-| Both opposing consequences survive | 15 | 2 |
-| Comparisons | 89 | 89 |
+| Outcome | Original | First review | Within the new conditions |
+| --- | ---: | ---: | ---: |
+| No joint trigger under the stated assumptions | 41 | 44 | 44 |
+| Joint trigger prevented by priority | 33 | 41 | 43 |
+| Distinct decisions after narrowing a consequence | 0 | 2 | 2 |
+| Both opposing consequences survive | 15 | 2 | 0 |
+| Comparisons | 89 | 89 | 89 |
+
+### Two conditional priorities
+
+[scope.json](scope.json) gives the authorities, history, scope flags and control inputs for the two follow-up decisions.
+Each applies only when every listed assumption holds. The published count uses this restricted domain.
+Omitting either priority restores the corresponding first-review witness. A missing assumption calls for a new review.
+
+* **Apartment repair, pair 14.** [CA 4720/10](https://psikan.com/rulings/%D7%A2%D7%90-4720-10)
+  applied Sale Law §12 to apartment purchasers who knew of the defects. The model extends that reasoning
+  to timely notice of the same ordinary defect in a completed unit under the current notice provision.
+  The seller must establish actual knowledge at signing. A visit, plan or possibility of discovery is insufficient.
+  There is no promise or expected correction before delivery. The notice predicate stays true in both examples.
+  Removing actual knowledge restores the modeled reliance inference. See `noticeAndKnowledge`.
+* **Municipal amendment fee, pair 76.** [Gazette 6525, pp. 134–135](https://olaw.org.il/takanot/takanot-6525.pdf#page=4)
+  places the charge and own-use exemption in the same schedule. We infer a payment exemption only
+  for the same covered permit fee and qualifying changed work. Neither judgment in the review settles
+  that classification. `grossAndPayable` preserves the greater of the minimum and additional-work
+  rates and sets the payable amount for this item to zero on exemption. The non-own-use control excludes
+  other exemptions. No rehearing or an unconfirmed scope yields no determination.
+
+`FirstReview.effective14` and `FirstReview.effective76` replay the previous conflicts.
+The ordinary graph is evaluated with the new conditions satisfied. For the two new edges,
+`scope14` and `scope76` also quantify over all scope flag values. If both original triggers fire,
+the two modeled conclusions survive together exactly when at least one condition is missing.
+That counterfactual tests sensitivity to the interpretation, without deciding any out-of-scope case.
+
+An independent regression enumerates all 412 Boolean trigger combinations on the 53 opposed issues.
+It derives possible survivor sets from the authored priority directions and checks the production Z3
+evaluator against them, including four tests that omit or reverse the new priorities. Some trigger
+combinations are unreachable once factual constraints apply. Run it after regenerating the report with
+`python3 -m unittest discover -s tools -p test_priority_vectors.py` in the solver environment.
 
 ### Review of the 15 original witnesses
 
@@ -33,12 +64,12 @@ The judgments were read from the linked copies. A search that finds no direct ju
 | --- | --- |
 | 4–7 | Each applicable tariff, agreement, performance or supervision restriction independently defeats the limited basis for a bank fee. An operative order is an input. The July 2027 limit is not applied retroactively. |
 | 13 | Actual knowledge of the same defect at signing defeats reliance under Sale Law §16 in the default scope of §12. See the reasoning in CA 8068/11. |
-| 14 | **Open**. Timely apartment notice may establish only the notice condition. We retain the broader right pending resolution of its relationship to prior knowledge. |
+| 14 | **Open in the first review**. Timely apartment notice may establish only the notice condition. We retain the broader right pending resolution of its relationship to prior knowledge. |
 | 21 | Dispatch counts as timely for the delay protection only while the offer is live. We assume the lapse precedes dispatch, with no same-day ordering inference. |
 | 45 | The valid workplace designation bars employment even under the vacation exception to the age rule. |
 | 61 | Independently proved claim fraud defeats the payment inference. We assume one culpable claiming beneficiary and false statements to the insurer. No rights of other claimants are modeled. |
 | 69–70 | For one purely clerical error, the intended deal would still have been made. Separate inducement or fraud requires a separate case. |
-| 76 | **Open**. It is unclear whether setting the amendment fee imposes liability and whether the municipal own-work exemption covers this charge. |
+| 76 | **Open in the first review**. It is unclear whether setting the amendment fee imposes liability and whether the municipal own-work exemption covers this charge. |
 | 77 | The interested member must abstain on this question, including when chairing a tie. Recusal leaves the general tie-breaking power intact. |
 | 81–82 | A voucher satisfies a payment-channel requirement. Receipt restrictions and their timing are separate decisions. |
 
@@ -80,12 +111,12 @@ Some scope restrictions are stated in prose because the underlying drafts provid
 Each trigger in an opposing group must still be reachable individually. This avoids exclusions caused by a dead rule.
 
 Each *-links.json records a proposed winner, loser, basis and source rationale. The 72 express edges encode our reading of
-specific exceptions, limitations and exclusions, including guards already in the drafts. The first run leaves 17 candidates inactive. The second activates seven statutory inferences and one judicial interpretation. Nine candidates remain inactive.
+specific exceptions, limitations and exclusions, including guards already in the drafts. The first run leaves 17 candidates inactive. The second activates seven statutory inferences and one judicial interpretation. The last adds one of each, leaving seven candidates inactive.
 An active edge defeats a weaker conclusion only when the stronger one is triggered and survives its own stronger competitors.
 The graph must be acyclic within each issue. No default based on recency, specificity or draft order is applied.
 
 The original TSVs, links and bindings are preserved. The review is applied after replaying them in the
-Original namespace. The audit.json rules, issues, modes and decision cores describe the original comparison set.
+Original namespace. The FirstReview namespace preserves the intermediate run. The audit.json rules, issues, modes and decision cores describe the original comparison set.
 The report gives the revised links and bindings. Reviewed pairs include their original witness and review.
 For a projected rule, the revised atom replaces the broad decision for both comparisons involving that rule.
 The original two-label core then describes only the broad reading.

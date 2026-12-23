@@ -1375,8 +1375,18 @@ for (const language of ["he", "en"]) {
     const report = JSON.parse(read("consequences-data.json"));
     const rows = p.locator("#audit-list details");
     assert.equal(await rows.count(), report.summary.baseline.open);
-    await p.click("#audit-open");
-    assert.equal(await rows.count(), report.summary.results.open);
+    await p.click("#audit-scoped");
+    assert.equal(await rows.count(), report.summary.firstReview.open);
+    assert.equal(report.summary.results.open, 0);
+    for (const [id,proof] of [[14,"noticeAndKnowledge"],[76,"grossAndPayable"]]) {
+      const pair = p.locator("#pair-" + id);
+      await pair.locator(":scope > summary").click();
+      await pair.locator(".audit-review li").first().waitFor();
+      assert.equal(await pair.locator(".audit-review li").count(), 4);
+      assert.ok((await pair.innerText()).includes(proof));
+      assert.ok((await pair.innerText()).includes("FirstReview.effective" + id));
+      await checkLayout(p);
+    }
     await p.selectOption("#audit-filter", "separate");
     assert.equal(await rows.count(), 2);
     await rows.first().locator("summary").click();
@@ -1400,7 +1410,11 @@ for (const language of ["he", "en"]) {
     assert.equal(await rows.count(), 10);
     await p.click("#audit-boundaries summary");
     assert.match(await p.innerText("#audit-boundaries"), /panicThreshold/);
-    await p.locator("#audit-stories button").first().click();
+    await p.locator("#audit-stories button").last().click();
+    await p.waitForSelector("#audit-list details[open] blockquote");
+    assert.match(await p.innerText("#audit-list details[open]"), /grossAndPayable/);
+    await p.click("#audit-new-pairs");
+    await p.click("#pair-77 > summary");
     await p.waitForSelector("#audit-list details[open] blockquote");
     assert.match(await p.innerText("#audit-list details[open]"), /effective\d+/);
     assert.equal(await p.locator("#audit-list details[open] blockquote").count(), 2);

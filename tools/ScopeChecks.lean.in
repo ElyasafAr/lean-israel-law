@@ -1,0 +1,29 @@
+-- Appended to Consequences.lean after the compiled drafts and generated scope checks.
+-- Fix one ordinary defect, the default Sale Law regime, and the scope of pair 14.
+theorem noticeAndKnowledge (knew visible inYear reasonable : Bool) :
+    let notice := Draft.R2970213L51.supports true visible inYear reasonable
+    let bar := Draft.R2935355L60.supports knew true false false
+    notice = (if visible then inYear else reasonable) ∧
+      survives notice [bar] = (notice && !knew) := by
+  cases visible <;> cases knew <;> simp [Draft.R2970213L51.supports,
+    Draft.R2935355L60.supports, survives]
+
+-- Only the amount attributable to this item. None means no determination.
+def amendmentAmounts (hearing ownUse applicable sameFee samePurpose noOther : Bool)
+    (minimum additional : Nat) : Option (Nat × Nat) :=
+  let charge := Draft.R3098661L7956.supports true hearing
+  let exempt := Draft.R3098661L7980.supports true ownUse
+  let gross := max minimum additional
+  if within76 applicable sameFee samePurpose noOther && charge then
+    some (gross, if survives charge [exempt] then gross else 0)
+  else none
+
+theorem grossAndPayable (hearing ownUse applicable sameFee samePurpose noOther : Bool)
+    (minimum additional : Nat) :
+    amendmentAmounts hearing ownUse applicable sameFee samePurpose noOther minimum additional =
+      if applicable && sameFee && samePurpose && noOther && hearing then
+        some (max minimum additional, if ownUse then 0 else max minimum additional)
+      else none := by
+  cases hearing <;> cases ownUse <;>
+    simp [amendmentAmounts, within76, Draft.R3098661L7956.supports,
+      Draft.R3098661L7980.supports, survives]
