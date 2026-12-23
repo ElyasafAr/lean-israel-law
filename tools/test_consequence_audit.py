@@ -17,12 +17,35 @@ class PublishedAudit(unittest.TestCase):
         with ZipFile(site / "consequences-evidence.zip") as z:
             self.assertEqual(z.read("audit.json"), report)
             proofs = z.read("Consequences.lean").decode()
+            scenarios = z.read("Scenarios.lean").decode()
+            for name in ("panicThreshold", "paymentBoundary", "drainageExclusion",
+                         "specialToiletGuards", "voteOverlap", "feeOverlap"):
+                self.assertIn("theorem " + name + " ", scenarios)
+            models = [q.get("model") for q in json.loads(z.read("cases.json"))["symbolic"]]
+            self.assertIn({"headcount": 100}, models)
+            self.assertIn({"paymentDay": 31}, models)
             for path in (ROOT / "contributions/consequences").iterdir():
                 if path.suffix in {".tsv", ".json", ".sha256"}:
                     self.assertEqual(path.read_bytes(), z.read(path.name))
         data = json.loads(report)
         self.assertEqual(len(data["rules"]), data["summary"]["drafts"])
         self.assertTrue(all(r["conclusions"] for r in data["rules"].values()))
+        update = data["update"]
+        added = set(update["rules"])
+        self.assertEqual(len(added), 190)
+        self.assertEqual(len(added) + update["previous"]["drafts"], len(data["rules"]))
+        self.assertEqual(sum(len(data["rules"][k]["conclusions"]) for k in added), update["effects"])
+        changed = {tuple(p["keys"]): p["verdict"] for p in data["pairs"]
+                   if not added.isdisjoint(p["keys"])}
+        self.assertEqual(changed, {
+            ("R3098661L7956", "R3098661L7980"): "open",
+            ("R3099041L793", "R3099041L846"): "open",
+            ("R3098661L3296", "R3098661L3316"): "exclusive",
+            ("R3098661L3296", "R3098661L3322"): "exclusive",
+            ("R3098661L3296", "R3098661L3325"): "exclusive",
+            ("R3098661L1041", "R3098661L3322"): "blocked",
+        })
+        self.assertEqual(update["pairs"], [p["id"] for p in data["pairs"] if tuple(p["keys"]) in changed])
         for pair in data["pairs"]:
             self.assertEqual(pair["core"], sorted(pair["keys"]))
             self.assertIn(f'theorem raw{pair["id"]} ', proofs)

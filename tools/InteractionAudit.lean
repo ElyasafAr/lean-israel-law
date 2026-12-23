@@ -101,3 +101,38 @@ theorem feeGuard (agreed charged tariff : Nat) (h : charged ≤ agreed) :
 theorem unlinkedFraud (n m : Nat) (h : n < m) :
     afterNotice true n m false = true ∧ payerLiable true true true = true := by
   simp [afterNotice, payerLiable, Draft.R2934136L260.supports, Draft.R2934136L275.supports, h]
+
+-- Compare the same natural number in two separately scoped door tests.
+theorem panicThreshold (n : Nat) :
+    (ordinaryPanic true true n ≠ assemblyPanic true true n) ↔ n = 100 := by
+  simp [ordinaryPanic, assemblyPanic, Draft.R3098661L1081.supports, Draft.R3098661L8141.supports]
+  omega
+
+-- One payment made after valid service with no stay or deadline adjustment.
+theorem paymentBoundary (day : Nat) :
+    sanctionLate true (sanctionInTime true true day) = true ↔ day > 30 := by
+  simp [sanctionLate, sanctionInTime, Draft.R3099041L3024.supports, Draft.R3099041L3027.supports]
+  <;> omega
+
+-- A replacement grate cannot qualify by both routes even with approval.
+theorem drainageExclusion (grate approved : Bool) :
+    ¬ (grateWork true grate = true ∧ otherDrain true grate approved = true) := by
+  cases grate <;> cases approved <;> decide +kernel
+
+-- Feed the two special outcomes into both ordinary guards, for any occupancy.
+theorem specialToiletGuards (club shared hospital planned : Bool) (n count : Nat) :
+    let special := seniorClub club shared n || hospitalFloor hospital planned
+    special = true →
+      largePublic true (!special) n = false ∧ singleToilet true special count = false := by
+  intro special h
+  simp [largePublic, singleToilet, Draft.R3098661L6258.supports, Draft.R3098661L6261.supports, h]
+
+theorem voteOverlap (tied interest : Bool) :
+    (tieBreak true tied = true ∧ interestedMember true true interest = true) ↔
+      tied = true ∧ interest = true := by
+  simp [tieBreak, interestedMember, Draft.R3099041L793.supports, Draft.R3099041L846.supports]
+
+theorem feeOverlap (rehearing own : Bool) :
+    (amendmentFee true rehearing = true ∧ ownWork true own = true) ↔
+      rehearing = true ∧ own = true := by
+  simp [amendmentFee, ownWork, Draft.R3098661L7956.supports, Draft.R3098661L7980.supports]

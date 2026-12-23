@@ -16,7 +16,7 @@ from interaction_screen import read_all, terms
 from rule_drafts import compile_rule, expression
 from validation import ROOT, require
 
-SOURCE_COMMIT = "962e6978d752b50ab8edcab146291322d514bf9f"
+SOURCE_COMMIT = "c2280811bf07bb966929b778f4c81ce653c7d62a"
 DIRECTORY = ROOT / "contributions/consequences"
 BITS = dict(duty={2}, forbid={0}, permit={1,2}, exempt={0,1},
             right={1}, deny={0}, holds={1}, excludes={0})
@@ -177,6 +177,23 @@ def test_group(group, drafts, links, joins, lines, results):
                             core=sorted(str(v) for v in consistency.unsat_core())))
 
 
+def compare_snapshot(drafts, entries, results):
+    """Check the old input and verdict sets, ignoring solver witness choices and pair IDs."""
+    previous = json.loads((DIRECTORY / "previous.json").read_text(encoding="utf-8"))
+    added = {k for k in drafts if k.split("L")[0] in previous["added_revisions"]}
+    original = {k: d for k, d in drafts.items() if k not in added}
+    digest = hashlib.sha256(json.dumps(original, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    require(len(original) == previous["drafts"] and digest == previous["digest"],
+            "The previous drafts changed. Review the baseline before comparing results.")
+    old = sorted([r["atom"], r["keys"], r["modes"], r["verdict"]]
+                 for r in results if added.isdisjoint(r["keys"]))
+    require(len(old) == previous["comparisons"] and
+            hashlib.sha256(json.dumps(old).encode()).hexdigest() == previous["verdict_digest"],
+            "A previous comparison changed. Review the result before publication.")
+    return dict(previous=previous, rules=sorted(added), effects=sum(e.key in added for e in entries),
+                pairs=[r["id"] for r in results if not added.isdisjoint(r["keys"])])
+
+
 def run(dest):
     drafts,packets = read_all()
     entries, by_atom, links = read_catalog(drafts)
@@ -217,6 +234,7 @@ def run(dest):
     require({r["atom"] for r in results} == set(joins), "Each opposing issue needs explicit scope")
     require({tuple(sorted([edge["winner"],edge["loser"]])) for edge in links} == opposed,
             "Every opposing pair needs an explicit priority assessment")
+    update = compare_snapshot(drafts, entries, results)
     lines.append("end Consequences")
     dest.mkdir(parents=True,exist_ok=True)
     path = dest/"Consequences.lean"
@@ -231,7 +249,7 @@ def run(dest):
                    results=Counter(r["verdict"] for r in results))
     print(json.dumps(summary,indent=2),flush=True)
     subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=480)
-    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,rules=records,pairs=results,links=links,bindings=joins,
+    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,update=update,rules=records,pairs=results,links=links,bindings=joins,
                   z3=z3.get_version_string(),lean=(ROOT/"lean-toolchain").read_text().strip())
     (dest/"audit.json").write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 
