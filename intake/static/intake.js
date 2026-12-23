@@ -114,8 +114,8 @@ function passages(container, sections) {
 function historyView() {
   $("history").replaceChildren();
   if (!historyRows.length) $("history").append(text("p", tr(
-    "כאן יופיעו המשימות שלך, הדיווחים על ממצאים ותגובות הצוות.",
-    "Your assignments, finding reports and reviewer feedback will appear here.")));
+    "עדיין אין כאן הגשות. אם כבר שלחתם דיווח, פתחו את ״ההגשות שלי״ בדפדפן שבו שלחתם אותו.",
+    "No submissions here yet. If you already sent a report, open “My submissions” in the browser you used to send it.")));
   for (const job of historyRows) {
     const button = document.createElement("button");
     const title = text("bdi", "");
@@ -171,7 +171,7 @@ async function home(openLink = false) {
 }
 function showReport(job) {
   const f = job.finding, row = f.row;
-  $("title").textContent = tr("בדיקת ממצא", "Review a finding");
+  $("title").textContent = tr("דיווח על ממצא", "Finding report");
   $("category").textContent = tr(...f.label);
   $("law").textContent = f.title;
   $("recordId").textContent = f.id;
@@ -204,8 +204,10 @@ function showReport(job) {
   $("reportSend").hidden = !canEdit;
   $("reportSend").disabled = !!job.version && !dirty;
   $("reportSend").textContent = preview ? tr("שמירה מקומית", "Save locally") : job.version ?
-    tr("שליחת עדכון לצוות", "Send update to reviewers") : tr("שליחת בדיקה", "Submit review");
+    tr("פרסום תיקון לדיווח", "Publish correction") : tr("פרסום הדיווח ושליחה לבדיקה", "Publish report for review");
+  $("reportAccess").hidden = preview || !!job.version || !!token;
   $("tracking").hidden = preview || !!token;
+  $("trackReport").hidden = !job.id;
   if (job.state === "resolved") $("detail").textContent = tr(
     "סיום הבדיקה אינו אישור לטעות בחוק.", "Closing a review does not establish an error in the law.");
 }
@@ -323,12 +325,16 @@ function translate() {
     el.textContent = tr(el.dataset.he, el.dataset.en);
   });
   $("lang").textContent = tr("English", "עברית");
+  $("findings").search = "?lang=" + document.documentElement.lang;
   if (preview) $("claimInfo").textContent = tr("המשימה תישמר בתצוגה המקומית בלבד.", "Only reserved in this local preview.");
   if (current) showState();
   historyView();
 }
 $("lang").onclick = () => {
   document.documentElement.lang = tr("en", "he");
+  const url = new URL(location.href);
+  url.searchParams.set("lang", document.documentElement.lang);
+  history.replaceState(null, "", url);
   translate();
 };
 $("login").onsubmit = event => {
@@ -445,7 +451,7 @@ $("reportForm").onsubmit = event => {
     openJob(saved, true);
   });
 };
-$("back").onclick = () => {
+$("back").onclick = $("trackReport").onclick = () => {
   if (confirmExit()) action(async () => {
     const url = new URL(location.href);
     url.searchParams.delete("finding");

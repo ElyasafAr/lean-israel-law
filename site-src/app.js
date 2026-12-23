@@ -26,13 +26,23 @@
     document.dispatchEvent(new Event("langchange"));
   }
 
+  // The guest workspace and Pages use different origins and cannot share a preference.
+  const requestedLanguage = document.getElementById("report-history") && new URLSearchParams(location.search).get("lang");
+  if (requestedLanguage === "en" || requestedLanguage === "he") language(requestedLanguage);
+  else {
+    try {
+      if (localStorage.getItem("lil-lang") === "en") language("en");
+    } catch {}
+  }
   toggle.addEventListener("click", () => {
     language(root.lang === "he" ? "en" : "he");
+    if (requestedLanguage) {
+      const url = new URL(location.href);
+      url.searchParams.set("lang", root.lang);
+      history.replaceState(null, "", url);
+    }
     try { localStorage.setItem("lil-lang", root.lang); } catch {}
   });
-  try {
-    if (localStorage.getItem("lil-lang") === "en") language("en");
-  } catch {}
 
   const invite = document.getElementById("contribute");
   if (invite) {

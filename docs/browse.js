@@ -642,6 +642,7 @@ window.FINDING_CATEGORIES = {"internal":{"label":["הפניה פנימית לל�
     return value || "—";
   }
 
+  const reportAction = () => tr("פתיחת טופס דיווח", "Open report form");
   function workspaceURL(id) {
     const url = new URL($("#report-history").href);
     url.searchParams.set("lang", document.documentElement.lang);
@@ -712,12 +713,12 @@ window.FINDING_CATEGORIES = {"internal":{"label":["הפניה פנימית לל�
     } else {
       sources.append(el("p", tr("אין גרסת ויקיטקסט מזוהה לרשומה זו.", "No pinned Wikisource revision for this record.")));
     }
-    sources.append(link(csv, tr("שורת CSV מספר ", "CSV line ") + item.line, "evidence-csv"));
+    sources.append(link(csv, tr("שורת CSV מספר ", "CSV line ") + item.line + tr(" ב־GitHub ↖", " on GitHub ↗"), "evidence-csv"));
 
     const review = el("div", null, "evidence-review");
-    review.append(link(workspaceURL(item.id), tr("שליחת בדיקה", "Submit review"), "rv-btn evidence-draft"),
-      el("p", tr("בטופס יופיעו פרטי הממצא הזה. אפשר להגיש ולעקוב בלי חשבון GitHub.",
-        "The form includes this record. Submit and track your review without a GitHub account.")));
+    review.append(link(workspaceURL(item.id), reportAction(), "rv-btn evidence-draft"),
+      el("p", tr("פרטי הממצא כבר בטופס. הוסיפו הסבר ומקור ושלחו. אפשר לעקוב אחרי התגובות דרך ״ההגשות שלי״ בלי חשבון GitHub.",
+        "The form includes this finding. Add your explanation and source, then submit. Track replies in “My submissions” without a GitHub account.")));
     card.append(review, fieldsList, sources);
     return card;
   }
@@ -809,7 +810,7 @@ window.FINDING_CATEGORIES = {"internal":{"label":["הפניה פנימית לל�
 
   function evidenceButton(type, row, submit = false) {
     const grouped = type === "external" && row[data[type].head.indexOf("references")] > 1;
-    const action = grouped ? tr("בחירת הפניה לבדיקה", "Choose a citation") : tr("שליחת בדיקה", "Submit review");
+    const action = grouped ? tr("בחירת הפניה לדיווח", "Choose a citation to report") : reportAction();
     const button = el("button", submit ? action : tr("עיון במקור", "View evidence"),
       submit ? "evidence-link" : "view-evidence");
     button.type = "button";
