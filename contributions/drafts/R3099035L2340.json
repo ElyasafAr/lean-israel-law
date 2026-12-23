@@ -1,0 +1,79 @@
+{
+  "source": "R3099035L2340:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "שכר המומחה והעלויות כאמור בסעיף קטן (א) ישולמו בידי החברה, אלא אם כן קבע בית המשפט אחרת",
+  "effect": "The bond company is the default payer of the court-appointed expert's court-set fee and approved costs.",
+  "limits": "Models only the default payer. Assumes the expert was appointed under §329 and still serves. Models a court order for another payer as a defeater, but not the requirement to record special reasons or the effect of a missing record. A wider arrangement with other creditors leaves the payer to the court under the proviso. Fee amount, §329(ו) end of office and later allocation are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "expertAppointedByCourt": "Bool",
+    "courtSetFeeOrApprovedCosts": "Bool",
+    "partOfArrangementWithOtherCreditors": "Bool",
+    "courtOrderedOtherPayer": "Bool"
+  },
+  "when": "expertAppointedByCourt and courtSetFeeOrApprovedCosts and not partOfArrangementWithOtherCreditors and not courtOrderedOtherPayer",
+  "requires": "not partOfArrangementWithOtherCreditors",
+  "examples": [
+    {
+      "input": {
+        "expertAppointedByCourt": true,
+        "courtSetFeeOrApprovedCosts": true,
+        "partOfArrangementWithOtherCreditors": false,
+        "courtOrderedOtherPayer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "expertAppointedByCourt": true,
+        "courtSetFeeOrApprovedCosts": true,
+        "partOfArrangementWithOtherCreditors": false,
+        "courtOrderedOtherPayer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "expertAppointedByCourt": true,
+        "courtSetFeeOrApprovedCosts": true,
+        "partOfArrangementWithOtherCreditors": true,
+        "courtOrderedOtherPayer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "expertAppointedByCourt": true,
+        "courtSetFeeOrApprovedCosts": true,
+        "partOfArrangementWithOtherCreditors": true,
+        "courtOrderedOtherPayer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "expertAppointedByCourt": true,
+        "courtSetFeeOrApprovedCosts": false,
+        "partOfArrangementWithOtherCreditors": false,
+        "courtOrderedOtherPayer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "expertAppointedByCourt": false,
+        "courtSetFeeOrApprovedCosts": true,
+        "partOfArrangementWithOtherCreditors": false,
+        "courtOrderedOtherPayer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "expertAppointedByCourt": false,
+        "courtSetFeeOrApprovedCosts": false,
+        "partOfArrangementWithOtherCreditors": false,
+        "courtOrderedOtherPayer": false
+      },
+      "supports": false
+    }
+  ]
+}
