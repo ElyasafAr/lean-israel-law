@@ -58,7 +58,8 @@ before merging. A merged draft still needs human interpretation review.
 [Local MCP tools](../mcp/README.md#local-contribution-tools) follow the same workflow.
 
 Use `python3 tools/contribute.py status --pr NUMBER` to read the discussion,
-review summaries and inline threads, including their location and resolution
+the current head's `ruleReview` checks and annotations, review summaries and
+inline threads, including their location and resolution
 state. For threads longer than 100 comments, `moreRepliesAt` links to the
 files view for the remaining replies.
 
@@ -91,6 +92,48 @@ The command emits inspectable Lean under `build/`. Lean checks the implication a
 replays the examples. It cannot establish correspondence with the Hebrew, the
 completeness of a section or whether a law applies today. Every draft is provisional.
 The separate [human review process](../CONTRIBUTING.md) remains unchanged.
+
+## Rule review
+
+On pull requests, **CI / Rule review** tests added and edited draft JSON against
+the base branch's sources, checker and [reviewer cases](review-cases.json).
+Run it locally in a virtual environment with the same keys as the Lean check.
+
+```sh
+python3 -m venv build/review-env
+build/review-env/bin/python -m pip install -r tools/requirements-discovery.txt
+build/review-env/bin/python tools/review_drafts.py --json R2934042L109
+```
+
+Omit `--json` for text. To review a branch from a trusted checkout, use
+`--diff BASE HEAD` with two commits in the same repository. Use the merge base
+for BASE or compare the PR merge commit with its first parent. The checker reads
+committed blobs. It exits with status 1 for errors. Warnings invite human review.
+
+- **Assertion or reviewer case.** Replay the reported input. Compare `expected`
+  with `actual` and reread the cited passage and the draft's limits. Correct
+  the rule or explain the disputed assumption to the reviewer.
+- **Coverage.** A changed rule still passes every submitted example. For
+  example, tests at ages 17 and 19 cannot distinguish `age >= 18` from
+  `age > 18`. The check also tries ignoring each Boolean fact or comparison,
+  reversing Boolean facts and changing logical operators. The two outputs describe how the formulas
+  behave. Decide the expected result from the source before adding a test.
+- **Inactive fact or vacuous requirement.** Explain why an input can never
+  affect the answer, or fix the condition. A requirement that is always true
+  needs a meaningful replacement.
+
+Rerun both checks and update the existing PR. The command above and
+`contribute.py status --pr NUMBER` expose failures to agents without posting
+a comment. An empty `ruleReview` list means no matching check was found.
+Use the job summary for the full report. Passing still leaves interpretation,
+omitted exceptions and assumptions to human reviewers.
+
+Reviewers can add a case in a separate change using the pinned `source`, a
+`given` object, a Boolean `supports` and a short `reason`. An omitted input
+means the expectation must hold for **every** value of that fact. Use complete
+inputs when only a single example is justified. Missing or retyped inputs
+require a reviewer to check the mapping. A scope change may require changing
+the case. Never change a case just to make a submission pass.
 
 ## Discover missing examples
 

@@ -292,6 +292,7 @@ def start(queue, existing, offline, claim, size=1):
         print(json.dumps(packet, ensure_ascii=False, indent=2))
     args = " ".join(keys)
     print(f"Check: python3 tools/contribute.py check {args}")
+    print(f"Test examples with Z3 locally or in CI. Run python3 tools/review_drafts.py {args}")
     if not claim:
         print(f"After approval: python3 tools/contribute.py claim {args}")
     print(f"Push only these drafts to codex/rule-{keys[0]} after approval.")
@@ -364,7 +365,26 @@ def submit(queue, keys):
 
 def pr_status(number):
     result = json.loads(gh("pr", "view", str(number), "--repo", REPO, "--json",
-                           "url,state,isDraft,reviewDecision,comments,reviews"))
+                           "url,state,isDraft,reviewDecision,comments,reviews,headRefOid,statusCheckRollup"))
+    # Use the current head's job ID, never a URL supplied in a comment or an older run.
+    result["ruleReview"] = []
+    for check in result.pop("statusCheckRollup", None) or []:
+        if check.get("name") != "Rule review" or check.get("workflowName") != "CI":
+            continue
+        job = re.fullmatch(rf"https://github\.com/{REPO}/actions/runs/[0-9]+/job/([0-9]+)",
+                           check.get("detailsUrl") or "")
+        if not job:
+            continue
+        entry = dict(url=check["detailsUrl"], status=check["status"],
+                     conclusion=check.get("conclusion"), annotations=[])
+        if check["status"] == "COMPLETED":
+            try:
+                annotations = gh("api", "--paginate", f"repos/{REPO}/check-runs/{job[1]}/annotations",
+                                 "--jq", ".[] | {path, line: .start_line, level: .annotation_level, message} | @json")
+                entry["annotations"] = [json.loads(line) for line in annotations.splitlines()]
+            except (ValueError, subprocess.TimeoutExpired):
+                entry["error"] = "Annotations unavailable. Open the linked job for details."
+        result["ruleReview"].append(entry)
     # gh pr view returns review summaries, but inline findings live on threads.
     owner, name = REPO.split("/")
     query = """

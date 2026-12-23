@@ -208,6 +208,7 @@ class BatchTests(unittest.TestCase):
                 self.assertEqual(len(keys), size)
                 self.assertIn(keys, list(queue.batches(self.group, self.keys, size)))
                 self.assertIn("check " + " ".join(keys), out.getvalue())
+                self.assertIn("review_drafts.py " + " ".join(keys), out.getvalue())
                 self.assertIn("claim " + " ".join(keys), out.getvalue())
                 for k in keys:
                     self.assertEqual(read_draft(Path(temp) / f"{k}.json"), queue.template(self.group[k]))
@@ -334,6 +335,21 @@ class BatchTests(unittest.TestCase):
         threads[0]["comments"]["totalCount"] = 101
         with patch.object(queue, "gh", side_effect=[json.dumps(summary), json.dumps(threads[0])]):
             self.assertEqual(queue.pr_status(1)["reviewThreads"][0]["moreRepliesAt"], url + "/files")
+
+    def test_status_includes_rule_feedback_for_current_job(self):
+        url = f"https://github.com/{queue.REPO}/actions/runs/8/job/9"
+        check = dict(name="Rule review", detailsUrl=url, workflowName="CI",
+                     status="COMPLETED", conclusion="FAILURE")
+        pr = dict(headRefOid="abc", statusCheckRollup=[check, dict(check, name="Unrelated"),
+                  dict(check, detailsUrl="https://example.org/9")])
+        note = dict(path="draft.json", line=9, level="failure", message="Missing boundary")
+        with patch.object(queue, "gh", side_effect=[json.dumps(pr), json.dumps(note), ""]) as gh:
+            result = queue.pr_status(1)
+            self.assertIn(f"repos/{queue.REPO}/check-runs/9/annotations", gh.call_args_list[1].args)
+        self.assertEqual(result["ruleReview"], [dict(url=url, status="COMPLETED", conclusion="FAILURE",
+                                                    annotations=[note])])
+        with patch.object(queue, "gh", side_effect=[json.dumps(pr), ValueError("Unavailable"), ""]):
+            self.assertIn("error", queue.pr_status(1)["ruleReview"][0])
 
     def test_submit_one_checked_pr_only(self):
         keys = self.keys[:5]
