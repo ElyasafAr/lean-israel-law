@@ -6,6 +6,7 @@ enters only as the system under test in analyze(). These checks start at the
 typed draft. They make no claim about its fidelity to the Hebrew provision.
 """
 from dataclasses import dataclass
+from itertools import chain
 import re
 
 import z3
@@ -172,7 +173,17 @@ def _variants(text, facts):
         yield kind, text[:token.start()] + new + text[token.end():]
 
 
-def analyze(draft, timeout_ms=5000):
+class Counterexample(ValueError):
+    """A concrete failure of an author-supplied assertion."""
+    def __init__(self, field, message, inputs, expected, actual):
+        super().__init__(message)
+        self.field = field
+        self.inputs = inputs
+        self.expected = expected
+        self.actual = actual
+
+
+def analyze(draft, timeout_ms=5000, *, extra_variants=()):
     """Check production Z3 against the reference and return reproducible probes.
 
     Counts are per mutation site. A missed mutant differs on the full domain
@@ -208,11 +219,15 @@ def analyze(draft, timeout_ms=5000):
 
     text = draft["when"]
     original = predicates["when"]
-    if witness(original, z3.Not(predicates["requires"])) is not None:
-        raise ValueError("Claimed requirement is not necessary")
-    for example in examples:
-        if evaluate(text, facts, example["input"]) is not example["supports"]:
-            raise ValueError("Reference disagrees with a supplied example")
+    invalid = witness(original, z3.Not(predicates["requires"]))
+    if invalid is not None:
+        raise Counterexample("requires", "Claimed requirement is not necessary. "
+                             "Here 'when' holds but 'requires' fails.", invalid, True, False)
+    for i, example in enumerate(examples, 1):
+        actual = evaluate(text, facts, example["input"])
+        if actual is not example["supports"]:
+            raise Counterexample("examples", f"Reference disagrees with a supplied example (#{i}).",
+                                 example["input"], example["supports"], actual)
     probes = []
     for state in (True, False):
         inputs = witness(original == state)
@@ -222,7 +237,7 @@ def analyze(draft, timeout_ms=5000):
 
     result = dict(probes=probes, examples=len(examples), mutations=0, detected=0,
                   equivalent=0, missed=0, gaps=[], witness=None)
-    for kind, variant in _variants(text, facts):
+    for kind, variant in chain(_variants(text, facts), extra_variants):
         changed = _parse(variant, facts)
         result["mutations"] += 1
         inputs = witness(original != _interpret(changed, symbols, True))
