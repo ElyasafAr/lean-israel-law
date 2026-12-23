@@ -1,0 +1,202 @@
+{
+  "source": "R3098661L1394:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "גג ייחשב גג מוגן בתנאי שנתקיימו בו התנאים האלה",
+  "effect": "A roof counts as a protected roof (item 3.2.8.1 of the second schedule) when all five listed conditions hold: fire-resistant roof elements, a marked walking surface, a continuous unobstructed surface not directly exposed to fire from inside the building and leading to the street or an exit route, enough width, and a smoke-release outlet, if any, at least 5 m from the walking surface and at least 3 m above the roof.",
+  "limits": "Models only the five listed conditions as a sufficient set. It does not decide whether the word בתנאי also makes each one necessary. A failed test leaves other grounds open. The structural-element fact excludes insulation and sealing materials, as the text allows. Whether a material is fire-resistant, whether a sign is suitable, whether a surface is free of obstacles or directly exposed, and the width required by the occupancy are external judgments or inputs from other items, for example 3.2.12.10 on measuring width. The no-outlet case assumes that condition 5 then does not apply. The distance and height values are whole centimetres, so fractions are not modelled. Assumes the roof has a walking surface that is part of an exit route and that the schedule applies to the building and to the date of the permit.",
+  "facts": {
+    "structuralElementsFireResistant": "Bool",
+    "walkingSurfaceMarkedAndSigned": "Bool",
+    "walkingSurfaceContinuousAndUnobstructed": "Bool",
+    "walkingSurfaceDirectlyExposedToBuildingFire": "Bool",
+    "walkingSurfaceLeadsToStreetOrExitRoute": "Bool",
+    "walkingSurfaceWidthCm": "Nat",
+    "requiredWidthForOccupancyCm": "Nat",
+    "smokeReleaseOutletInstalledOnRoof": "Bool",
+    "outletDistanceFromWalkingSurfaceCm": "Nat",
+    "outletHeightAboveRoofCm": "Nat"
+  },
+  "when": "structuralElementsFireResistant and walkingSurfaceMarkedAndSigned and walkingSurfaceContinuousAndUnobstructed and not walkingSurfaceDirectlyExposedToBuildingFire and walkingSurfaceLeadsToStreetOrExitRoute and walkingSurfaceWidthCm >= requiredWidthForOccupancyCm and (not smokeReleaseOutletInstalledOnRoof or (outletDistanceFromWalkingSurfaceCm >= 500 and outletHeightAboveRoofCm >= 300))",
+  "requires": "not smokeReleaseOutletInstalledOnRoof or outletDistanceFromWalkingSurfaceCm >= 500",
+  "examples": [
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 120,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": true,
+        "outletDistanceFromWalkingSurfaceCm": 600,
+        "outletHeightAboveRoofCm": 350
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 150,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": false,
+        "outletDistanceFromWalkingSurfaceCm": 0,
+        "outletHeightAboveRoofCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 150,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": false,
+        "outletDistanceFromWalkingSurfaceCm": 100,
+        "outletHeightAboveRoofCm": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 110,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": true,
+        "outletDistanceFromWalkingSurfaceCm": 500,
+        "outletHeightAboveRoofCm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 109,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": true,
+        "outletDistanceFromWalkingSurfaceCm": 600,
+        "outletHeightAboveRoofCm": 350
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 120,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": true,
+        "outletDistanceFromWalkingSurfaceCm": 499,
+        "outletHeightAboveRoofCm": 350
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 120,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": true,
+        "outletDistanceFromWalkingSurfaceCm": 600,
+        "outletHeightAboveRoofCm": 299
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": false,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 120,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": false,
+        "outletDistanceFromWalkingSurfaceCm": 0,
+        "outletHeightAboveRoofCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": false,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 120,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": false,
+        "outletDistanceFromWalkingSurfaceCm": 0,
+        "outletHeightAboveRoofCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": false,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 120,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": false,
+        "outletDistanceFromWalkingSurfaceCm": 0,
+        "outletHeightAboveRoofCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": true,
+        "walkingSurfaceLeadsToStreetOrExitRoute": true,
+        "walkingSurfaceWidthCm": 120,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": false,
+        "outletDistanceFromWalkingSurfaceCm": 0,
+        "outletHeightAboveRoofCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structuralElementsFireResistant": true,
+        "walkingSurfaceMarkedAndSigned": true,
+        "walkingSurfaceContinuousAndUnobstructed": true,
+        "walkingSurfaceDirectlyExposedToBuildingFire": false,
+        "walkingSurfaceLeadsToStreetOrExitRoute": false,
+        "walkingSurfaceWidthCm": 120,
+        "requiredWidthForOccupancyCm": 110,
+        "smokeReleaseOutletInstalledOnRoof": false,
+        "outletDistanceFromWalkingSurfaceCm": 0,
+        "outletHeightAboveRoofCm": 0
+      },
+      "supports": false
+    }
+  ]
+}
