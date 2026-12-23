@@ -8,6 +8,7 @@ import secrets
 import sqlite3
 import threading
 import time
+from collections import Counter
 
 import contribute
 from rule_drafts import template
@@ -34,6 +35,28 @@ def require(ok, message, status=400):
 
 def token_hash(value):
     return hashlib.sha256(value.encode()).hexdigest()
+
+
+def current_replies(job):
+    if job["state"] in WORK:
+        return []
+    return [note for note in job["feedback"] if note.get("current", True)]
+
+
+def reply_keys(notes):
+    # Worker timestamps change on every sync. Compare the actual messages, even
+    # when an edit is beyond the preview, a message disappears or the 80th rolls off.
+    return [token_hash(json.dumps([note.get(k) for k in ("at", "author", "key", "text")]))
+            for note in notes]
+
+
+def unread_indices(notes, seen):
+    previous = Counter(json.loads(seen or "[]"))
+    for index, key in enumerate(reply_keys(notes)):
+        if previous[key]:
+            previous[key] -= 1
+        else:
+            yield index
 
 
 class Preview:
@@ -68,6 +91,14 @@ class Service:
                 CREATE INDEX IF NOT EXISTS inbox ON jobs(owner, state);
                 CREATE INDEX IF NOT EXISTS work ON jobs(due);
             """)
+            # Keep receipts separate from worker-owned job snapshots. On upgrade,
+            # don't announce the whole existing discussion as new.
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='reply_reads'").fetchone():
+                db.execute("CREATE TABLE reply_reads(id TEXT PRIMARY KEY, seen TEXT NOT NULL)")
+                for identifier, data in db.execute("SELECT id,data FROM jobs"):
+                    keys = reply_keys(current_replies(json.loads(data)))
+                    if keys:
+                        db.execute("INSERT INTO reply_reads VALUES(?,?)", (identifier, json.dumps(keys)))
 
     def bind(self, repo, initial_digest=None):
         """Refuse a staging/production mix-up and allow one first invitation on an empty host."""
@@ -165,19 +196,21 @@ class Service:
             self._expire(db)
             # A worker sync replaces the SQLite row, even when nothing changed.
             # Keep the list stable while someone is reading a reply.
-            rows = db.execute("SELECT data FROM jobs WHERE owner=? "
+            rows = db.execute("SELECT data,seen FROM jobs LEFT JOIN reply_reads USING(id) WHERE owner=? "
                               "ORDER BY json_extract(data, '$.created') DESC, id DESC", (account[0],))
             jobs = []
-            for data, in rows.fetchall():
+            for data, seen in rows.fetchall():
                 job = json.loads(data)
                 summary = self._public(job, full=False)
                 if self._watching(job):
                     summary["refreshing"] = self._refresh(db, job)
                 # Only show feedback for the current revision in the list. Full
                 # comments, including prior rounds, stay on the individual submission.
-                replies = [note for note in job["feedback"] if note.get("current", True)]
-                if replies and job["state"] not in WORK:
-                    last = replies[-1]
+                replies = current_replies(job)
+                unseen = list(unread_indices(replies, seen))
+                summary["unread"] = len(unseen)
+                if replies:
+                    last = replies[unseen[-1] if unseen else -1]
                     message = " ".join(last["text"].split())
                     summary["latestReply"] = dict(author=last.get("author", ""), count=len(replies),
                                                   text=message if len(message) <= 180 else message[:179] + "…")
@@ -205,7 +238,24 @@ class Service:
             # A maintainer can reopen a closed issue. Sync terminal reports only on demand.
             watched = self._watching(job) or ("finding" in job and job["state"] in {"closed", "resolved"})
             refreshing = watched and self._refresh(db, job)
-        return dict(self._public(job), refreshing=refreshing)
+            row = db.execute("SELECT seen FROM reply_reads WHERE id=?", (identifier,)).fetchone()
+            replies = current_replies(job)
+            unseen = list(unread_indices(replies, row[0] if row else None))
+        result = dict(self._public(job), refreshing=refreshing, unread=len(unseen))
+        if unseen:
+            result["unreadIndices"] = unseen
+            result["receipt"] = token_hash(json.dumps(reply_keys(replies)))
+        return result
+
+    def mark_read(self, account, identifier, data):
+        # A reply arriving between display and acknowledgement must stay unread.
+        with self.transaction() as db:
+            job = self._find(db, account[0], identifier)
+            keys = reply_keys(current_replies(job))
+            seen = json.dumps(keys)
+            require(keys and data == {"receipt": token_hash(seen)}, "Replies changed.", 409)
+            db.execute("INSERT OR REPLACE INTO reply_reads VALUES(?,?)", (identifier, seen))
+        return {"unread": 0}
 
     def tasks(self, size):
         require(type(size) is int and size in contribute.SIZES, "Choose 1, 5 or 10 sections.")
