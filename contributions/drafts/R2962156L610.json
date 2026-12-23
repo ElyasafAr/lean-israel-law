@@ -1,0 +1,97 @@
+{
+  "source": "R2962156L610:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "מופטר הוא על ידי תשלום החוב לבעל המשכנתה הקודם",
+  "effect": "A debtor who did not know of a transferred mortgage is discharged by paying the whole debt to the previous mortgagee.",
+  "limits": "Reads the missing knowledge as missing when the debtor paid. The text does not say what counts as knowing, so a registered transfer or a notice to a relative is left open. Covers full payment only. A partial payment and the discharge of part of the debt are not modeled. The mortgage terms in §87(א) and the claim of the new holder against the previous holder are not modeled. A failed test leaves other grounds for discharge open.",
+  "facts": {
+    "mortgageWasTransferred": "Bool",
+    "debtorKnewOfTransferWhenPaying": "Bool",
+    "paidThePreviousMortgagee": "Bool",
+    "debtShekels": "Nat",
+    "paidShekels": "Nat"
+  },
+  "when": "mortgageWasTransferred and not debtorKnewOfTransferWhenPaying and paidThePreviousMortgagee and debtShekels > 0 and paidShekels >= debtShekels",
+  "requires": "paidShekels > 0",
+  "examples": [
+    {
+      "input": {
+        "mortgageWasTransferred": true,
+        "debtorKnewOfTransferWhenPaying": false,
+        "paidThePreviousMortgagee": true,
+        "debtShekels": 350000,
+        "paidShekels": 350000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mortgageWasTransferred": true,
+        "debtorKnewOfTransferWhenPaying": false,
+        "paidThePreviousMortgagee": true,
+        "debtShekels": 350000,
+        "paidShekels": 349999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageWasTransferred": true,
+        "debtorKnewOfTransferWhenPaying": false,
+        "paidThePreviousMortgagee": true,
+        "debtShekels": 350000,
+        "paidShekels": 350001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mortgageWasTransferred": true,
+        "debtorKnewOfTransferWhenPaying": true,
+        "paidThePreviousMortgagee": true,
+        "debtShekels": 350000,
+        "paidShekels": 350000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageWasTransferred": true,
+        "debtorKnewOfTransferWhenPaying": false,
+        "paidThePreviousMortgagee": false,
+        "debtShekels": 350000,
+        "paidShekels": 350000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageWasTransferred": false,
+        "debtorKnewOfTransferWhenPaying": false,
+        "paidThePreviousMortgagee": true,
+        "debtShekels": 350000,
+        "paidShekels": 350000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageWasTransferred": true,
+        "debtorKnewOfTransferWhenPaying": false,
+        "paidThePreviousMortgagee": true,
+        "debtShekels": 350000,
+        "paidShekels": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mortgageWasTransferred": true,
+        "debtorKnewOfTransferWhenPaying": false,
+        "paidThePreviousMortgagee": true,
+        "debtShekels": 0,
+        "paidShekels": 0
+      },
+      "supports": false
+    }
+  ]
+}
