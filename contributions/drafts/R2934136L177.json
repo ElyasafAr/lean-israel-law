@@ -2,14 +2,15 @@
   "source": "R2934136L177:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": ": (א)(1) המשלם רשאי לבטל הוראת תשלום שניתנה שלא במסגרת פעולת תשלום מובטחת, בהודעה לנותן שירותי התשלום למשלם, כל עוד באפשרות נותן שירותי התשלום להפסיק את ביצוע הוראת התשלום בהתאם למגבלות הטכנולוגיות הסבירות החלות עליו או בהתאם למועד הקבוע בחוזה שירותי התשלום ובלבד שהוא סביר.",
   "effect": "The payer may cancel the payment order.",
-  "limits": "Covers §16(a)(1). Secured payment transactions and notification through an initiation service are not modeled.",
+  "limits": "Covers §16(a)(1). Secured payment transactions and notification through an initiation service are not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "partOfSecuredPaymentTransaction": "Bool",
     "providerCanStillStopWithinTechnologicalLimits": "Bool",
     "withinContractDeadline": "Bool",
-    "contractDeadlineReasonable": "Bool"
+    "contractDeadlineReasonable": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "not partOfSecuredPaymentTransaction and (providerCanStillStopWithinTechnologicalLimits or (withinContractDeadline and contractDeadlineReasonable))",
+  "when": "(not partOfSecuredPaymentTransaction and (providerCanStillStopWithinTechnologicalLimits or (withinContractDeadline and contractDeadlineReasonable))) and not (excludedOrExemptedBySection48)",
   "requires": "not partOfSecuredPaymentTransaction",
   "examples": [
     {
@@ -17,7 +18,8 @@
         "partOfSecuredPaymentTransaction": false,
         "providerCanStillStopWithinTechnologicalLimits": true,
         "withinContractDeadline": false,
-        "contractDeadlineReasonable": false
+        "contractDeadlineReasonable": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -26,7 +28,8 @@
         "partOfSecuredPaymentTransaction": false,
         "providerCanStillStopWithinTechnologicalLimits": false,
         "withinContractDeadline": false,
-        "contractDeadlineReasonable": false
+        "contractDeadlineReasonable": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -35,7 +38,8 @@
         "partOfSecuredPaymentTransaction": false,
         "providerCanStillStopWithinTechnologicalLimits": false,
         "withinContractDeadline": true,
-        "contractDeadlineReasonable": true
+        "contractDeadlineReasonable": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -44,7 +48,8 @@
         "partOfSecuredPaymentTransaction": false,
         "providerCanStillStopWithinTechnologicalLimits": false,
         "withinContractDeadline": true,
-        "contractDeadlineReasonable": false
+        "contractDeadlineReasonable": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -53,7 +58,18 @@
         "partOfSecuredPaymentTransaction": true,
         "providerCanStillStopWithinTechnologicalLimits": true,
         "withinContractDeadline": false,
-        "contractDeadlineReasonable": false
+        "contractDeadlineReasonable": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfSecuredPaymentTransaction": false,
+        "providerCanStillStopWithinTechnologicalLimits": true,
+        "withinContractDeadline": false,
+        "contractDeadlineReasonable": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

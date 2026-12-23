@@ -2,14 +2,15 @@
   "source": "R2934136L330:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "ובלבד שיודיע למשלם באופן מיידי על ביטול ההרשאה או על אי-ביצוע פעולת התשלום מכוחה ויציין את הטעמים לכך",
   "effect": "A payer's provider may cancel a debit authorization or refuse a debit under it for reasonable grounds, if it immediately informs the payer with reasons.",
-  "limits": "§36 only. Reasonableness and immediacy are external judgments.",
+  "limits": "§36 only. Reasonableness and immediacy are external judgments. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "payerProvider": "Bool",
     "reasonableGrounds": "Bool",
     "immediateNotice": "Bool",
-    "reasonsStated": "Bool"
+    "reasonsStated": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "payerProvider and reasonableGrounds and immediateNotice and reasonsStated",
+  "when": "(payerProvider and reasonableGrounds and immediateNotice and reasonsStated) and not (excludedOrExemptedBySection48)",
   "requires": "reasonableGrounds",
   "examples": [
     {
@@ -17,7 +18,8 @@
         "payerProvider": true,
         "reasonableGrounds": true,
         "immediateNotice": true,
-        "reasonsStated": true
+        "reasonsStated": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -26,7 +28,8 @@
         "payerProvider": true,
         "reasonableGrounds": false,
         "immediateNotice": true,
-        "reasonsStated": true
+        "reasonsStated": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -35,7 +38,8 @@
         "payerProvider": true,
         "reasonableGrounds": true,
         "immediateNotice": false,
-        "reasonsStated": true
+        "reasonsStated": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -44,7 +48,8 @@
         "payerProvider": true,
         "reasonableGrounds": true,
         "immediateNotice": true,
-        "reasonsStated": false
+        "reasonsStated": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -53,7 +58,18 @@
         "payerProvider": false,
         "reasonableGrounds": true,
         "immediateNotice": true,
-        "reasonsStated": true
+        "reasonsStated": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerProvider": true,
+        "reasonableGrounds": true,
+        "immediateNotice": true,
+        "reasonsStated": true,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

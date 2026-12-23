@@ -2,20 +2,22 @@
   "source": "R2934136L127:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "חייב לגלות ללקוח כל פרט מהותי לגבי תוכנו, היקפו, תנאיו ומחירו של שירות שהוא נותן",
   "effect": "A provider that does not disclose a material detail about a service it gives breaches §7(א).",
-  "limits": "Materiality is an external judgment. The summary duty in (ב) and consequences are not modeled.",
+  "limits": "Materiality is an external judgment. The summary duty in (ב) and consequences are not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "providerOfService": "Bool",
     "materialDetail": "Bool",
-    "disclosed": "Bool"
+    "disclosed": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "providerOfService and materialDetail and not disclosed",
+  "when": "(providerOfService and materialDetail and not disclosed) and not (excludedOrExemptedBySection48)",
   "requires": "materialDetail",
   "examples": [
     {
       "input": {
         "providerOfService": true,
         "materialDetail": true,
-        "disclosed": false
+        "disclosed": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -23,7 +25,8 @@
       "input": {
         "providerOfService": true,
         "materialDetail": true,
-        "disclosed": true
+        "disclosed": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -31,7 +34,8 @@
       "input": {
         "providerOfService": true,
         "materialDetail": false,
-        "disclosed": false
+        "disclosed": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -39,7 +43,17 @@
       "input": {
         "providerOfService": false,
         "materialDetail": true,
-        "disclosed": false
+        "disclosed": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerOfService": true,
+        "materialDetail": true,
+        "disclosed": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

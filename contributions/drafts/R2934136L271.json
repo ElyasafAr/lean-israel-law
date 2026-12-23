@@ -2,7 +2,7 @@
   "source": "R2934136L271:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "לא יהיה המשלם אחראי לשימוש לרעה שנעשה באמצעי התשלום לאחר מועד הסיום או ההחזרה כאמור",
   "effect": "The payer is not liable for this misuse of the payment instrument.",
-  "limits": "The termination branch requires the payer to have ended the contract under §6. A provider-initiated termination at the same time leaves that branch unsupported. terminationTime is the effective end, which can differ from the notice time. Misuse must follow the effective termination or the return of the instrument to the provider. The independent freeze branch tests misuse during a supplied freeze interval, including the first and last instants of the freeze. Times share a single scale. payerFraud means fraudulent intent connected with the misuse under §26. A negative result leaves liability open.",
+  "limits": "The termination branch requires the payer to have ended the contract under §6. A provider-initiated termination at the same time leaves that branch unsupported. terminationTime is the effective end, which can differ from the notice time. Misuse must follow the effective termination or the return of the instrument to the provider. The independent freeze branch tests misuse during a supplied freeze interval, including the first and last instants of the freeze. Times share a single scale. payerFraud means fraudulent intent connected with the misuse under §26. A negative result leaves liability open. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "terminatedUnderSection6": "Bool",
     "terminationTime": "Nat",
@@ -13,9 +13,10 @@
     "freezeEndTime": "Nat",
     "misuseTime": "Nat",
     "payerFraud": "Bool",
-    "terminatedByPayer": "Bool"
+    "terminatedByPayer": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "(((terminatedUnderSection6 and terminatedByPayer and misuseTime > terminationTime) or (returnedToProvider and misuseTime > returnTime) or (isFrozen and misuseTime >= freezeStartTime and misuseTime <= freezeEndTime)) and not payerFraud)",
+  "when": "((((terminatedUnderSection6 and terminatedByPayer and misuseTime > terminationTime) or (returnedToProvider and misuseTime > returnTime) or (isFrozen and misuseTime >= freezeStartTime and misuseTime <= freezeEndTime)) and not payerFraud)) and not (excludedOrExemptedBySection48)",
   "requires": "not payerFraud",
   "examples": [
     {
@@ -29,7 +30,8 @@
         "freezeEndTime": 0,
         "misuseTime": 11,
         "payerFraud": false,
-        "terminatedByPayer": true
+        "terminatedByPayer": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -44,7 +46,8 @@
         "freezeEndTime": 0,
         "misuseTime": 10,
         "payerFraud": false,
-        "terminatedByPayer": true
+        "terminatedByPayer": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -59,7 +62,8 @@
         "freezeEndTime": 0,
         "misuseTime": 11,
         "payerFraud": true,
-        "terminatedByPayer": true
+        "terminatedByPayer": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -74,7 +78,8 @@
         "freezeEndTime": 0,
         "misuseTime": 25,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -89,7 +94,8 @@
         "freezeEndTime": 0,
         "misuseTime": 15,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -104,7 +110,8 @@
         "freezeEndTime": 40,
         "misuseTime": 35,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -119,7 +126,8 @@
         "freezeEndTime": 40,
         "misuseTime": 45,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -134,7 +142,8 @@
         "freezeEndTime": 40,
         "misuseTime": 25,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -149,7 +158,8 @@
         "freezeEndTime": 0,
         "misuseTime": 50,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -164,7 +174,8 @@
         "freezeEndTime": 0,
         "misuseTime": 11,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -179,7 +190,8 @@
         "freezeEndTime": 0,
         "misuseTime": 11,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -194,7 +206,8 @@
         "freezeEndTime": 0,
         "misuseTime": 0,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -209,9 +222,26 @@
         "freezeEndTime": 0,
         "misuseTime": 0,
         "payerFraud": false,
-        "terminatedByPayer": false
+        "terminatedByPayer": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "terminatedUnderSection6": true,
+        "terminationTime": 10,
+        "returnedToProvider": false,
+        "returnTime": 0,
+        "isFrozen": false,
+        "freezeStartTime": 0,
+        "freezeEndTime": 0,
+        "misuseTime": 11,
+        "payerFraud": false,
+        "terminatedByPayer": true,
+        "excludedOrExemptedBySection48": true
+      },
+      "supports": false
     }
   ]
 }

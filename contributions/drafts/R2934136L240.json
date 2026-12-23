@@ -2,32 +2,44 @@
   "source": "R2934136L240:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "פעולת תשלום שבוצעה על סמך קוד זיהוי ייחודי של המוטב שמסר לקוח, בין שנמסר לבדו ובין שנמסר עם פרטים נוספים, תיחשב כפעולה שבוצעה כנדרש, לעניין זהות המוטב.",
   "effect": "The payment transaction is treated as properly executed as to the payee's identity.",
-  "limits": "Covers §21(ב). Liability for a wrong identifier under later subsections is not modeled.",
+  "limits": "Covers §21(ב). Liability for a wrong identifier under later subsections is not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "executedBasedOnUniqueIdentifier": "Bool",
-    "identifierOfPayeeGivenByCustomer": "Bool"
+    "identifierOfPayeeGivenByCustomer": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "executedBasedOnUniqueIdentifier and identifierOfPayeeGivenByCustomer",
+  "when": "(executedBasedOnUniqueIdentifier and identifierOfPayeeGivenByCustomer) and not (excludedOrExemptedBySection48)",
   "requires": "identifierOfPayeeGivenByCustomer",
   "examples": [
     {
       "input": {
         "executedBasedOnUniqueIdentifier": true,
-        "identifierOfPayeeGivenByCustomer": true
+        "identifierOfPayeeGivenByCustomer": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
     {
       "input": {
         "executedBasedOnUniqueIdentifier": false,
-        "identifierOfPayeeGivenByCustomer": true
+        "identifierOfPayeeGivenByCustomer": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
     {
       "input": {
         "executedBasedOnUniqueIdentifier": true,
-        "identifierOfPayeeGivenByCustomer": false
+        "identifierOfPayeeGivenByCustomer": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executedBasedOnUniqueIdentifier": true,
+        "identifierOfPayeeGivenByCustomer": true,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

@@ -54,7 +54,7 @@ theorem lowerFee (agreed charged tariff : Nat) (h : agreed < charged) (h' : char
 
 -- The same mental-state input must drive both rules for the same misuse.
 theorem fraudGuard (n m : Nat) (fraud : Bool) :
-    ¬ (afterNotice true n m fraud = true ∧ payerLiable true true fraud = true) := by
+    ¬ (afterNotice true n m fraud = true ∧ payerLiable true true fraud false = true) := by
   simp [afterNotice, payerLiable, Draft.R2934136L260.supports, Draft.R2934136L275.supports]
 
 -- Section 16 has one Boolean for no OR partial severance. It cannot determine
@@ -99,7 +99,7 @@ theorem feeGuard (agreed charged tariff : Nat) (h : charged ≤ agreed) :
 
 -- Negative control only. The two fraud inputs here disagree.
 theorem unlinkedFraud (n m : Nat) (h : n < m) :
-    afterNotice true n m false = true ∧ payerLiable true true true = true := by
+    afterNotice true n m false = true ∧ payerLiable true true true false = true := by
   simp [afterNotice, payerLiable, Draft.R2934136L260.supports, Draft.R2934136L275.supports, h]
 
 -- Compare the same natural number in two separately scoped door tests.

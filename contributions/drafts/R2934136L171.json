@@ -2,14 +2,15 @@
   "source": "R2934136L171:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": ": (ב) סירב נותן שירותי תשלום לבצע פעולת תשלום או להעביר הוראת תשלום יודיע על כך ללקוח, בתוך זמן סביר בנסיבות העניין; בהודעה כאמור יפרט נותן שירותי התשלום את הטעמים לסירוב ואת האופן שבו הלקוח יכול לתקן את הפגם שהביא לסירוב, אם ישנו, אלא אם כן פירוט כאמור עלול לסכל את המטרה שלשמה נדרש הסירוב, בין השאר אם פירוט כאמור אסור על פי דין או אם התקיים חשש סביר לכך שהלקוח מבצע הונאה.",
   "effect": "The provider must give the reasons for the refusal in its notice.",
-  "limits": "Covers the reasons requirement in §15(b). The duty to notify of the refusal itself and the fix-it explanation are not modeled.",
+  "limits": "Covers the reasons requirement in §15(b). The duty to notify of the refusal itself and the fix-it explanation are not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "providerRefused": "Bool",
     "detailingProhibitedByLaw": "Bool",
     "reasonableSuspicionOfFraud": "Bool",
-    "detailingWouldOtherwiseFrustratePurpose": "Bool"
+    "detailingWouldOtherwiseFrustratePurpose": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "providerRefused and not (detailingProhibitedByLaw or reasonableSuspicionOfFraud or detailingWouldOtherwiseFrustratePurpose)",
+  "when": "(providerRefused and not (detailingProhibitedByLaw or reasonableSuspicionOfFraud or detailingWouldOtherwiseFrustratePurpose)) and not (excludedOrExemptedBySection48)",
   "requires": "providerRefused",
   "examples": [
     {
@@ -17,7 +18,8 @@
         "providerRefused": true,
         "detailingProhibitedByLaw": false,
         "reasonableSuspicionOfFraud": false,
-        "detailingWouldOtherwiseFrustratePurpose": false
+        "detailingWouldOtherwiseFrustratePurpose": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -26,7 +28,8 @@
         "providerRefused": true,
         "detailingProhibitedByLaw": true,
         "reasonableSuspicionOfFraud": false,
-        "detailingWouldOtherwiseFrustratePurpose": false
+        "detailingWouldOtherwiseFrustratePurpose": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -35,7 +38,8 @@
         "providerRefused": true,
         "detailingProhibitedByLaw": false,
         "reasonableSuspicionOfFraud": true,
-        "detailingWouldOtherwiseFrustratePurpose": false
+        "detailingWouldOtherwiseFrustratePurpose": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -44,7 +48,8 @@
         "providerRefused": true,
         "detailingProhibitedByLaw": false,
         "reasonableSuspicionOfFraud": false,
-        "detailingWouldOtherwiseFrustratePurpose": true
+        "detailingWouldOtherwiseFrustratePurpose": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -53,7 +58,18 @@
         "providerRefused": false,
         "detailingProhibitedByLaw": false,
         "reasonableSuspicionOfFraud": false,
-        "detailingWouldOtherwiseFrustratePurpose": false
+        "detailingWouldOtherwiseFrustratePurpose": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerRefused": true,
+        "detailingProhibitedByLaw": false,
+        "reasonableSuspicionOfFraud": false,
+        "detailingWouldOtherwiseFrustratePurpose": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }
