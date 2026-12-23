@@ -16,7 +16,7 @@ from interaction_screen import read_all, terms
 from rule_drafts import compile_rule, expression
 from validation import ROOT, require
 
-SOURCE_COMMIT = "c2280811bf07bb966929b778f4c81ce653c7d62a"
+SOURCE_COMMIT = "4fd681fe9129f130003c508e6f3f1fe84b4cdbcc"
 DIRECTORY = ROOT / "contributions/consequences"
 BITS = dict(duty={2}, forbid={0}, permit={1,2}, exempt={0,1},
             right={1}, deny={0}, holds={1}, excludes={0})
@@ -288,6 +288,11 @@ def compare_snapshot(drafts, entries, results):
     previous = json.loads((DIRECTORY / "previous.json").read_text(encoding="utf-8"))
     added = {k for k in drafts if k.split("L")[0] in previous["added_revisions"]}
     original = {k: d for k, d in drafts.items() if k not in added}
+    # Restore only the changed inputs to authenticate the historical snapshot.
+    # The comparison below still uses the verdicts from the live, corrected rules.
+    baseline = json.loads((ROOT / "contributions/translation/baseline.json").read_text(encoding="utf-8"))
+    require(baseline.keys() <= drafts.keys(), "Unknown historical draft")
+    original.update({k: d for k, d in baseline.items() if k in original})
     digest = hashlib.sha256(json.dumps(original, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     require(len(original) == previous["drafts"] and digest == previous["digest"],
             "The previous drafts changed. Review the baseline before comparing results.")

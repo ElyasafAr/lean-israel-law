@@ -1,8 +1,10 @@
 # Consequences and priorities
 
-This research snapshot covers 2,148 contribution drafts from [c2280811](https://github.com/matanpaul/lean-israel-law/tree/c2280811bf07bb966929b778f4c81ce653c7d62a/contributions/drafts).
+This research snapshot covers 2,148 contribution drafts from [4fd681fe](https://github.com/matanpaul/lean-israel-law/tree/4fd681fe9129f130003c508e6f3f1fe84b4cdbcc/contributions/drafts).
 The drafts are sufficient conditions. The catalogue proposes consequences and priority readings for review.
 No draft, approval or source text is changed by the audit. These results cannot establish a contradiction in Israeli law.
+
+The semantic review revised 44 predicates and added 95 examples. All 89 pair classifications were reproduced using the updated predicates. The earlier 1,958-draft digest is checked by restoring historical records from contributions/translation/baseline.json. The current snapshot digest is checked separately. The scenario controls assume ordinary in-scope payment services and insurance unless an exclusion is being tested.
 
 ## Read the results
 
@@ -84,7 +86,7 @@ The supplementary Scenarios.lean file contains six additional general theorems.
 | --- | --- |
 | voteOverlap | For a member-chair on the same question, both rules trigger exactly on a tie with a covered interest. |
 | feeOverlap | For a local authority amending attached plans, both triggers require a rehearing and own-use work. |
-| panicThreshold | The general threshold and Fifth Schedule assembly threshold differ only at 100 when given equal headcounts. The [schedule heading](https://github.com/matanpaul/lean-israel-law/blob/c2280811bf07bb966929b778f4c81ce653c7d62a/contributions/sources/3098661.txt#L8043-L8044) points to [regulation 17א marked repealed](https://github.com/matanpaul/lean-israel-law/blob/c2280811bf07bb966929b778f4c81ce653c7d62a/contributions/sources/3098661.txt#L154). These are separate hypothetical settings. |
+| panicThreshold | The general threshold and Fifth Schedule assembly threshold differ only at 100 when given equal headcounts. The [schedule heading](https://github.com/matanpaul/lean-israel-law/blob/4fd681fe9129f130003c508e6f3f1fe84b4cdbcc/contributions/sources/3098661.txt#L8043-L8044) points to [regulation 17א marked repealed](https://github.com/matanpaul/lean-israel-law/blob/4fd681fe9129f130003c508e6f3f1fe84b4cdbcc/contributions/sources/3098661.txt#L154). These are separate hypothetical settings. |
 | paymentBoundary | With no stay or deadline change and a served demand, the linked late-charge test first fires on day 31. |
 | drainageExclusion | Treating the same grate replacement consistently prevents the other fixture route from firing. |
 | specialToiletGuards | Linking the senior club and hospital exceptions to the ordinary accessibility inputs switches off both ordinary routes when either special trigger holds. |
@@ -142,7 +144,7 @@ lean -DwarningAsError=true Pairs.lean
 ```
 
 The separate Scenarios and Pairs files are supplemental checks. The former covers 27 cases and controls with 142 individual draft outcomes.
-The latter screens 4,268 pairs sharing a field name and type, replaying positive intersections and proving excluded outcomes.
+The latter screens 4,697 pairs sharing a field name and type, replaying positive intersections and proving excluded outcomes.
 Sharing a name is only a hypothesis. These counts do not contribute to the 89 opposing pairs.
 
 To rerun the search from this repository at the publication revision, install the pinned toolchain and use Python 3.11 or later.
