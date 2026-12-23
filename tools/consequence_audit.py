@@ -107,6 +107,60 @@ def definition(key, d, packet, effects):
     return lines
 
 
+def live(k, raw, above, guards=None):
+    """A surviving competitor defeats the target only within the edge's scope."""
+    guards = guards or {}
+    return z3.And(raw[k], *(z3.Not(z3.And(guards.get((h,k), True), live(h,raw,above,guards)))
+                            for h in above[k]))
+
+
+def active(k, texts, above, guards=None):
+    guards = guards or {}
+    competitors = []
+    for h in above[k]:
+        term = active(h, texts, above, guards)
+        if (h,k) in guards:
+            term = f"({guards[h,k]} && {term})"
+        competitors.append(term)
+    return f"(survives {texts[k]} [" + ", ".join(competitors) + "])"
+
+
+def check_scope(index, review, solver, raw, above, lines):
+    """Independently vary every external assumption on the two newly reviewed edges."""
+    winner = review["winner"]
+    loser, = set(review["keys"]) - {winner}
+    flags = list(review["scope"])
+    require(flags and all(re.fullmatch("[a-z][a-zA-Z0-9]+", f) for f in flags), "Bad scope flags")
+    require(not above[winner] and above[loser] == [winner], "Expected one direct competitor")
+    bits = [z3.Bool(f) for f in flags]
+    scope = z3.And(*bits)
+    gates = {(winner,loser):scope}
+    both = z3.And(live(winner,raw,above,gates), live(loser,raw,above,gates))
+    require(solver.check(both != z3.And(raw[winner],raw[loser],z3.Not(scope))) == z3.unsat,
+            "Incorrect conditional priority")
+    require(solver.check(scope, both) == z3.unsat, "Priority failed in scope")
+    for i in range(len(bits)):
+        require(solver.check(both, *(z3.Not(b) if j == i else b for j,b in enumerate(bits))) == z3.sat,
+                f"Unreachable counterfactual for {flags[i]}")
+    if loser == "R3098661L7956":
+        minimum, extra = z3.Ints("minimum extra")
+        gross = z3.If(minimum >= extra, minimum, extra)
+        payable = z3.If(live(loser,raw,above,gates), gross, 0)
+        require(solver.check(scope, raw[loser], minimum > 0, extra >= 0,
+                             z3.Or(gross < minimum, gross < extra,
+                                   payable != z3.If(raw[winner],0,gross))) == z3.unsat,
+                "Gross fee or exemption mismatch")
+    args = " ".join(flags)
+    lines.append(f"def within{index} ({args} : Bool) : Bool := " + " && ".join(flags))
+    gate = f"(within{index} {args})"
+    guards = {(winner,loser):gate}
+    names = {winner:"strong", loser:"weak"}
+    a, b = (active(k,names,above,guards) for k in (winner,loser))
+    lines.append(f"theorem scope{index} (strong weak {args} : Bool) : "
+                 f"({a} && {b}) = (strong && weak && !{gate}) := by "
+                 "cases strong <;> cases weak <;> simp [survives]")
+
+
 def test_group(group, drafts, links, joins, lines, results, reviews=None):
     """Separate input spaces unless a stated equality or condition connects them."""
     above = stronger(group,links)
@@ -133,10 +187,10 @@ def test_group(group, drafts, links, joins, lines, results, reviews=None):
     for k in keys:
         if any(not BITS[e.mode] & BITS[o.mode] for e in group if e.key==k for o in group):
             require(solver.check(raw[k]) == z3.sat, f"Scope rules out {k} individually")
-    def live(k):
-        return z3.And(raw[k],*(z3.Not(live(h)) for h in above[k]))
-    def active(k):
-        return f"(survives {texts[k]} ["+", ".join(active(h) for h in above[k])+"])"
+    def survives(k):
+        return live(k,raw,above)
+    def proof(k):
+        return active(k,texts,above)
     def instantiate(expr,inputs):
         return re.sub(r"\bf(\d+)\b",lambda m: str(inputs[int(m[1])]).lower(),expr)
     def check(pair, stage, args, bools):
@@ -180,7 +234,7 @@ def test_group(group, drafts, links, joins, lines, results, reviews=None):
             projected = Effect(**review["projection"])
             require(projected.key == l and projected.atom != a.atom, "Wrong scope projection")
             choices = [z3.Int("decision_" + e.atom) for e in (a, projected)]
-            require(solver.check(live(k), live(l),
+            require(solver.check(survives(k), survives(l),
                                  *(z3.Or(*(x == v for v in BITS[e.mode]))
                                    for x,e in zip(choices, (a, projected)))) == z3.sat,
                     "Projected decisions must coexist")
@@ -195,7 +249,7 @@ def test_group(group, drafts, links, joins, lines, results, reviews=None):
                          ':= by cases x <;> cases y <;> decide +kernel')
             after, verdict = None, "separate"
         else:
-            after = check((k,l),"effective",[live(k),live(l)],[active(k),active(l)])
+            after = check((k,l),"effective",[survives(k),survives(l)],[proof(k),proof(l)])
             verdict = "open" if after else "blocked"
         if review.get("treatment") == "guard":
             for side, key in enumerate((k,l)):
@@ -204,14 +258,21 @@ def test_group(group, drafts, links, joins, lines, results, reviews=None):
                 values = [str(model.eval(x,model_completion=True)) for x in variables.values()]
                 statement = " ∧ ".join(conds + [f"{texts[key]} = true"])
                 lines.append(f"theorem reachable{index}_{side} : {instantiate(statement,values)} := by decide +kernel")
+        if "scope" in review:
+            check_scope(index,review,solver,raw,above,lines)
         if "winner" in review:
             winner = review["winner"]
             loser = l if k == winner else k
             # Exclude vacuous priorities. Both must survive in the appropriate cases.
             for label, args, goals in [
-                ("override", [raw[loser],live(winner)], [texts[loser],active(winner)]),
-                ("control", [live(loser),z3.Not(raw[winner])], [active(loser),f"(!{texts[winner]})"])
+                ("override", [raw[loser],survives(winner)], [texts[loser],proof(winner)]),
+                ("control", [survives(loser),z3.Not(raw[winner])], [proof(loser),f"(!{texts[winner]})"])
             ]:
+                if "scope" in review:
+                    # Fix a meaningful control, e.g. timely notice without actual knowledge.
+                    for expr in review[label]:
+                        args.append(translate(expr,facts,variables))
+                        goals.append("decide (" + expression(expr,facts)[0] + ")")
                 require(solver.check(*args) == z3.sat, f"Missing {label} witness {k} {l}")
                 model = solver.model()
                 inputs = [str(model.eval(x,model_completion=True)) for x in variables.values()]
@@ -239,10 +300,10 @@ def compare_snapshot(drafts, entries, results):
                 pairs=[r["id"] for r in results if not added.isdisjoint(r["keys"])])
 
 
-def apply_review(original, links, joins):
+def apply_review(original, links, joins, filename="review.json"):
     reviews = {}
     pending = {tuple(p["keys"]):p for p in original if p["verdict"] == "open"}
-    for item in json.loads((DIRECTORY/"review.json").read_text(encoding="utf-8")):
+    for item in json.loads((DIRECTORY/filename).read_text(encoding="utf-8")):
         keys = tuple(item["keys"])
         require(keys in pending and keys not in reviews, f"Unexpected review {keys}")
         require(all(item[field].strip() for field in ("title","analysis","case","recommendation","he"))
@@ -258,6 +319,10 @@ def apply_review(original, links, joins):
         if "winner" in item:
             require(item["winner"] == edge["winner"], "Reversed priority")
             edge.update(basis=kind, reason=item["recommendation"])
+        if filename == "scope.json":
+            require(kind in ("case","statutory") and item["scope"] and item["history"]
+                    and item["control"] and item["override"], "Incomplete scoped review")
+            edge["scope"] = item["scope"]
         if "condition" in item:
             binding = joins[edge["atom"]]
             binding["conditions"].append(item["condition"])
@@ -319,7 +384,17 @@ def run(dest):
         require(e.atom not in by_atom and e.mode in BITS, "Invalid projection")
         # The draft is already defined. Only emit the revised conclusion constructor.
         lines.append(constructor(e, drafts[e.key]))
+    lines.append("namespace FirstReview")
+    first = scan(reviews)
+    lines.append("end FirstReview")
+    scoped = apply_review(first, links, joins, "scope.json")
+    reviews.update(scoped)
     results = scan(reviews)
+    for old,pair in zip(first,results):
+        if tuple(pair["keys"]) in scoped:
+            pair["firstWitness"] = old["effective"]
+        else:
+            require(old["verdict"] == pair["verdict"], "Change outside follow-up review")
     require(len(original) == len(results), "Lost comparison")
     for before, pair in zip(original, results):
         require(before["keys"] == pair["keys"] and before["atom"] == pair["atom"], "Changed pairing")
@@ -338,6 +413,7 @@ def run(dest):
     require({r["atom"] for r in results} == set(joins), "Each opposing issue needs explicit scope")
     require({tuple(sorted([edge["winner"],edge["loser"]])) for edge in links} == opposed,
             "Every opposing pair needs an explicit priority assessment")
+    lines.append(Path(__file__).with_name("ScopeChecks.lean.in").read_text(encoding="utf-8"))
     lines.append("end Consequences")
     dest.mkdir(parents=True,exist_ok=True)
     path = dest/"Consequences.lean"
@@ -350,8 +426,9 @@ def run(dest):
                    opposed_rules=len({k for r in results for k in r["keys"]}),
                    cross_revision=sum(r["keys"][0].split("L")[0]!=r["keys"][1].split("L")[0] for r in results),
                    baseline=Counter(p["verdict"] for p in original),
+                   firstReview=Counter(p["verdict"] for p in first),
                    reviews=Counter(r["treatment"] for r in reviews.values()),
-                   results=Counter(r["verdict"] for r in results))
+                   results=Counter((r["verdict"] for r in results), open=0))
     print(json.dumps(summary,indent=2),flush=True)
     subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=480)
     report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,update=update,rules=records,pairs=results,links=links,bindings=joins,

@@ -38,7 +38,7 @@ class PublishedAudit(unittest.TestCase):
         changed = {tuple(p["keys"]): p["verdict"] for p in data["pairs"]
                    if not added.isdisjoint(p["keys"])}
         self.assertEqual(changed, {
-            ("R3098661L7956", "R3098661L7980"): "open",
+            ("R3098661L7956", "R3098661L7980"): "blocked",
             ("R3099041L793", "R3099041L846"): "blocked",
             ("R3098661L3296", "R3098661L3316"): "exclusive",
             ("R3098661L3296", "R3098661L3322"): "exclusive",
@@ -47,12 +47,17 @@ class PublishedAudit(unittest.TestCase):
         })
         self.assertEqual(update["pairs"], [p["id"] for p in data["pairs"] if tuple(p["keys"]) in changed])
         baseline, revised = proofs.split("end Original")
+        first, revised = revised.split("end FirstReview")
+        self.assertIn("theorem noticeAndKnowledge ", revised)
+        self.assertIn("theorem grossAndPayable ", revised)
+        self.assertEqual(data["summary"]["firstReview"], dict(open=2,exclusive=44,blocked=41,separate=2))
+        self.assertEqual([p["id"] for p in data["pairs"] if p.get("firstWitness")], [14,76])
         expected = {4:"statutory",5:"statutory",6:"statutory",7:"statutory",13:"case",
-                    14:"open",21:"guard",45:"statutory",61:"statutory",69:"guard",
-                    70:"guard",76:"open",77:"statutory",81:"separate",82:"separate"}
+                    14:"case",21:"guard",45:"statutory",61:"statutory",69:"guard",
+                    70:"guard",76:"statutory",77:"statutory",81:"separate",82:"separate"}
         self.assertEqual({p["id"]: p["review"]["treatment"] for p in data["pairs"]
                           if "review" in p}, expected)
-        self.assertEqual(data["summary"]["results"], dict(open=2,exclusive=44,blocked=41,separate=2))
+        self.assertEqual(data["summary"]["results"], dict(open=0,exclusive=44,blocked=43,separate=2))
         self.assertEqual(data["summary"]["baseline"], dict(open=15,exclusive=41,blocked=33))
         for pair in data["pairs"]:
             i = pair["id"]
@@ -66,6 +71,12 @@ class PublishedAudit(unittest.TestCase):
                 self.assertIn(f"theorem effective{i} ", baseline)
                 review = pair["review"]
                 self.assertEqual(review["keys"], pair["keys"])
+                if i in (14,76):
+                    self.assertIn(f"theorem effective{i} ", first)
+                    self.assertIn(f"theorem scope{i} ", revised)
+                    self.assertTrue(review["history"])
+                    self.assertEqual(len(review["scope"]), 4)
+                    self.assertEqual(review["winner"], "R2935355L60" if i==14 else "R3098661L7980")
                 self.assertGreaterEqual(len(review["sources"]), 2)
                 if "winner" in review:
                     self.assertIn(f"theorem override{i} ", revised)
