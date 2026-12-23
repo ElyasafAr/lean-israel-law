@@ -1,0 +1,107 @@
+{
+  "source": "R3084725L1023:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "הנאמן ישלח הודעה כאמור [[בתקנה 136י]] לנושים האלה:\n: (1) טרם חלף המועד להגשת תביעות חוב לפי [[סעיף 210 לחוק]] - לנושה שהגיש תביעת חוב, או שמנוי בבקשת החייב לצו לפתיחת הליכים;\n: (2) חלף המועד להגשת תביעות חוב לפי [[סעיף 210 לחוק]] - לנושה שהגיש תביעת חוב.",
+  "effect": "A creditor is an addressee of the trustee's notice of a creditors' meeting: before the claims deadline passes, if the creditor filed a claim or is named in the debtor's request for an opening order; after it passes, only if the creditor filed a claim.",
+  "limits": "Models only who receives the notice, not its timing (21 days), content, delivery or the legality of the meeting (§136י-136יב). Assumes the notice is sent for a meeting under §136י and that the claims deadline of §210 of the Law is known and is a day number. Treats the deadline as passed if the notice is sent after the deadline day, and as not passed on the deadline day itself. This timing reading is an inference from the text. Treats any filed claim as a claim, without testing its validity or later rejection. The regulation does not state whether a creditor named in the debtor's request who did not file a claim is addressed after the deadline. This draft reads the text as excluding that creditor, so a failed test leaves other grounds open. It does not cover the debtor, who is addressed in §136י(א), or other persons the court or the Commissioner may direct. Day numbers are fictional.",
+  "facts": {
+    "meetingConvened": "Bool",
+    "creditorFiledClaim": "Bool",
+    "creditorNamedInDebtorRequest": "Bool",
+    "claimDeadlineDay": "Nat",
+    "noticeSendDay": "Nat"
+  },
+  "when": "meetingConvened and ((noticeSendDay <= claimDeadlineDay and (creditorFiledClaim or creditorNamedInDebtorRequest)) or (noticeSendDay > claimDeadlineDay and creditorFiledClaim))",
+  "requires": "creditorFiledClaim or creditorNamedInDebtorRequest",
+  "examples": [
+    {
+      "input": {
+        "meetingConvened": true,
+        "creditorFiledClaim": true,
+        "creditorNamedInDebtorRequest": false,
+        "claimDeadlineDay": 60,
+        "noticeSendDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingConvened": true,
+        "creditorFiledClaim": false,
+        "creditorNamedInDebtorRequest": true,
+        "claimDeadlineDay": 60,
+        "noticeSendDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingConvened": true,
+        "creditorFiledClaim": false,
+        "creditorNamedInDebtorRequest": false,
+        "claimDeadlineDay": 60,
+        "noticeSendDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingConvened": true,
+        "creditorFiledClaim": true,
+        "creditorNamedInDebtorRequest": false,
+        "claimDeadlineDay": 60,
+        "noticeSendDay": 75
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingConvened": true,
+        "creditorFiledClaim": false,
+        "creditorNamedInDebtorRequest": true,
+        "claimDeadlineDay": 60,
+        "noticeSendDay": 75
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingConvened": true,
+        "creditorFiledClaim": false,
+        "creditorNamedInDebtorRequest": true,
+        "claimDeadlineDay": 60,
+        "noticeSendDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetingConvened": true,
+        "creditorFiledClaim": false,
+        "creditorNamedInDebtorRequest": true,
+        "claimDeadlineDay": 60,
+        "noticeSendDay": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingConvened": false,
+        "creditorFiledClaim": true,
+        "creditorNamedInDebtorRequest": true,
+        "claimDeadlineDay": 60,
+        "noticeSendDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetingConvened": true,
+        "creditorFiledClaim": true,
+        "creditorNamedInDebtorRequest": true,
+        "claimDeadlineDay": 60,
+        "noticeSendDay": 61
+      },
+      "supports": true
+    }
+  ]
+}
