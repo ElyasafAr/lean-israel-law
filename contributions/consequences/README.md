@@ -13,25 +13,39 @@ Only 136 drafts participate in those opposing pairs. Five pairs cross source rev
 The remaining mappings carry no implicit priority. In particular, differently named issues may still interact.
 The screen does not model general chains of events or infer new input facts from unrelated outcomes.
 
-| Step | Pairs |
-| --- | ---: |
-| Opposing outcomes on one issue | 89 |
-| No joint trigger under the stated assumptions | 41 |
-| Joint trigger before priority | 48 |
-| Joint trigger prevented by priority | 33 |
-| Both consequences survive | 15 |
+| Outcome | Original | After review |
+| --- | ---: | ---: |
+| No joint trigger under the stated assumptions | 41 | 44 |
+| Joint trigger prevented by priority | 33 | 41 |
+| Distinct decisions after narrowing a consequence | 0 | 2 |
+| Both opposing consequences survive | 15 | 2 |
+| Comparisons | 89 | 89 |
 
-### What changed
+### Review of the 15 original witnesses
 
-The 190 additions cover three source revisions and add 214 proposed consequences.
-The [previous report](https://github.com/matanpaul/lean-israel-law/tree/b0a47bc34a35c7252bf765b31da3735654d214c5/contributions/consequences)
-has the same 83 verdicts when rerun here. The generator checks both the old input digest and a digest
-of the sorted issue, draft keys, modes and verdict for every earlier comparison. Pair numbers may change.
+[review.json](review.json) records the statutory reading, judgment and its limits, links to the sources,
+and the executable change for every original open pair. The [report](https://matanpaul.github.io/lean-israel-law/consequences.html)
+links each draft to the exact lines of the pinned Hebrew text. Enactments may predate amendments.
+The review distinguishes a court’s reasoning from an analogous case or a procedural ruling.
+The judgments were read from the linked copies. A search that finds no direct judgment cannot exclude one.
 
-Six opposing pairs are new. Three residential exceptions switch off the general door reference
-for the selected requirement. Another comparison applies an express exception to the stair reentry duty
-under §3.2.1.14 for one dwelling per floor. The two new open pairs are listed first below.
-Their suggested priorities remain inactive. Both results depend on how a positive trigger is interpreted.
+| Pairs | Interpretation used in the second run |
+| --- | --- |
+| 4–7 | Each applicable tariff, agreement, performance or supervision restriction independently defeats the limited basis for a bank fee. An operative order is an input. The July 2027 limit is not applied retroactively. |
+| 13 | Actual knowledge of the same defect at signing defeats reliance under Sale Law §16 in the default scope of §12. See the reasoning in CA 8068/11. |
+| 14 | **Open**. Timely apartment notice may establish only the notice condition. We retain the broader right pending resolution of its relationship to prior knowledge. |
+| 21 | Dispatch counts as timely for the delay protection only while the offer is live. We assume the lapse precedes dispatch, with no same-day ordering inference. |
+| 45 | The valid workplace designation bars employment even under the vacation exception to the age rule. |
+| 61 | Independently proved claim fraud defeats the payment inference. We assume one culpable claiming beneficiary and false statements to the insurer. No rights of other claimants are modeled. |
+| 69–70 | For one purely clerical error, the intended deal would still have been made. Separate inducement or fraud requires a separate case. |
+| 76 | **Open**. It is unclear whether setting the amendment fee imposes liability and whether the municipal own-work exemption covers this charge. |
+| 77 | The interested member must abstain on this question, including when chairing a tie. Recusal leaves the general tie-breaking power intact. |
+| 81–82 | A voucher satisfies a payment-channel requirement. Receipt restrictions and their timing are separate decisions. |
+
+The original catalogue includes 190 additions with 214 consequences from three source revisions.
+Before applying the review, the generator checks both the old input digest and all 83 verdicts from the
+[earlier snapshot](https://github.com/matanpaul/lean-israel-law/tree/b0a47bc34a35c7252bf765b31da3735654d214c5/contributions/consequences).
+It matches reviews by rule keys and rejects changes outside the 15 reviewed pairs. Pair numbers refer to this release.
 
 The supplementary Scenarios.lean file contains six additional general theorems.
 
@@ -43,23 +57,6 @@ The supplementary Scenarios.lean file contains six additional general theorems.
 | paymentBoundary | With no stay or deadline change and a served demand, the linked late-charge test first fires on day 31. |
 | drainageExclusion | Treating the same grate replacement consistently prevents the other fixture route from firing. |
 | specialToiletGuards | Linking the senior club and hospital exceptions to the ordinary accessibility inputs switches off both ordinary routes when either special trigger holds. |
-
-### What to review first
-
-The 15 surviving pairs cover nine issues. Each is a model conflict with a concrete example.
-They may point to an overly broad consequence or an unstated scope condition.
-
-| Issue | Pairs | Question for review |
-| --- | ---: | --- |
-| Chair’s extra vote | 1 | Does a tie confer permission to cast an extra vote if the chair has a covered interest in the question? |
-| Amendment charge | 1 | Does the amount rule create a payment duty for the same fee covered by the local authority’s own-work exemption? |
-| Bank fee for changing housing loan dates | 4 | Does satisfying a special fee cap leave the tariff, individual agreement, service and supervisory limits intact? |
-| Reliance on a defect | 2 | What happens when the buyer already knew and the seller failed to disclose, or when the apartment notice rule applies? |
-| Acceptance after lapse | 1 | Does timely dispatch imply the original offer was still alive? |
-| Vacation work | 1 | Should compliance with light-work conditions include the separate workplace designation? |
-| Life insurance | 1 | Does removing the suicide exclusion address a separate fraudulent claim? |
-| Rescission | 2 | Is the clerical error the only alleged ground, or is there a separate mistake or misrepresentation? |
-| Apartment payment | 2 | Does use of a voucher settle security and construction-stage requirements, and at what time? |
 
 ## Semantics
 
@@ -83,13 +80,23 @@ Some scope restrictions are stated in prose because the underlying drafts provid
 Each trigger in an opposing group must still be reachable individually. This avoids exclusions caused by a dead rule.
 
 Each *-links.json records a proposed winner, loser, basis and source rationale. The 72 express edges encode our reading of
-specific exceptions, limitations and exclusions, including guards already in the drafts. The 17 candidate edges have no force.
-An express edge defeats a weaker conclusion only when the stronger one is triggered and survives its own stronger competitors.
+specific exceptions, limitations and exclusions, including guards already in the drafts. The first run leaves 17 candidates inactive. The second activates seven statutory inferences and one judicial interpretation. Nine candidates remain inactive.
+An active edge defeats a weaker conclusion only when the stronger one is triggered and survives its own stronger competitors.
 The graph must be acyclic within each issue. No default based on recency, specificity or draft order is applied.
+
+The original TSVs, links and bindings are preserved. The review is applied after replaying them in the
+Original namespace. The audit.json rules, issues, modes and decision cores describe the original comparison set.
+The report gives the revised links and bindings. Reviewed pairs include their original witness and review.
+For a projected rule, the revised atom replaces the broad decision for both comparisons involving that rule.
+The original two-label core then describes only the broad reading.
 
 In audit.json, each pair has an id N. The theorem rawN in Consequences.lean checks the input witness or proves
 non-overlap for all inputs under the shared constraints. If both triggers can fire, effectiveN repeats the test
-after priorities. Witnesses include all rules on the issue, including any other competitors. Natural numbers are model units.
+after priorities. For each activated edge, overrideN checks that the stronger rule can survive while the
+other triggers and controlN checks that the weaker rule can survive without its competitor.
+For separate decisions, jointN checks two accepted values with both triggers true and effectiveN proves
+the distinct issues cannot conflict. Original.effectiveN checks the earlier open witness.
+Witnesses include all rules on the issue, including any other competitors. Natural numbers are model units.
 The generic theorem noJointDecision rules out a shared decision for incompatible modes. Lean verifies the formal claims.
 The names, interpretations, completeness of the mapping and validity of the shared assumptions still require human review.
 

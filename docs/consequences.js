@@ -2,6 +2,7 @@ const el = id => document.getElementById("audit-" + id);
 const tr = (he,en) => document.documentElement.lang === "he" ? he : en;
 const num = n => n.toLocaleString("en-US");
 const labels = () => ({
+  separate:tr("הכרעות נפרדות","Separate decisions"),
   open:tr("סתירה פתוחה","Open conflict"),
   blocked:tr("הוכרעה לפי קדימות","Resolved by priority"),
   exclusive:tr("לא חלים יחד","Cannot fire together")
@@ -52,29 +53,77 @@ function rule(parent,key) {
   source.dir = "auto";
   add(box,"blockquote",r.quote).dir = "rtl";
   add(box,"p",r.effect).dir = "auto";
+  const revised = data.pairs.find(p => p.review?.projection?.key === key)?.review.projection;
+  if (revised) add(box,"small",tr("תוצאה במיפוי המקורי","Original mapping"));
   add(box,"pre",r.when + "\n→ " + r.conclusions.map(([m,a]) => m + "  " + a).join("\n→ "));
+  if (revised) {
+    add(box,"small",tr("תוצאה לאחר הבדיקה","Reviewed consequence"));
+    add(box,"pre","→ " + revised.mode + "  " + revised.atom);
+  }
   add(box,"small",r.limits).dir = "auto";
+}
+function witness(parent, facts) {
+  add(parent,"pre",Object.entries(facts).map(([key,values]) =>
+    key + "\n" + Object.entries(values).map(([n,v]) => "  " + n + " = " + v).join("\n")).join("\n\n"));
+}
+function review(parent,p) {
+  const r = p.review;
+  const type = {
+    case:tr("קדימות לפי הנמקת בית המשפט","Priority from judicial reasoning"),
+    statutory:tr("קדימות לפי פרשנות החוק","Priority inferred from legislation"),
+    open:tr("השאלה נשארה פתוחה","Question left open"),
+    guard:tr("תנאי תחולה מדויק יותר","Narrowed conditions"),
+    separate:tr("הפרדת התוצאות","Separate decisions")
+  };
+  const box = add(parent,"div",undefined,"audit-review");
+  add(box,"h3",type[r.treatment]);
+  if (document.documentElement.lang === "he") add(box,"p",r.he);
+  const analysis = add(box,"div");
+  analysis.lang = "en";
+  analysis.dir = "ltr";
+  for (const key of ["analysis","case","recommendation"]) add(analysis,"p",r[key]);
+  if (r.projection) add(box,"pre",r.projection.key + " → " + r.projection.mode + "  " + r.projection.atom);
+  add(box,"h3",tr("חקיקה ופסיקה","Legislation and case law"));
+  for (const {label,url} of r.sources) {
+    const link = add(box,"a",label,"link");
+    link.href = url;
+    link.dir = "ltr";
+    link.lang = "en";
+  }
 }
 function pair(parent,p) {
   const edge = pairLink(p), binding = data.bindings[p.atom];
   add(parent,"a",tr("קישור לזוג הזה","Link to this pair"),"link").href = "?pair=" + p.keys.join("-");
-  const applied = edge.basis === "express";
-  add(parent,"h3",tr("סוגיה משותפת","Shared issue"));
+  if (p.review) review(parent,p);
+  const applied = edge.basis !== "candidate";
+  add(parent,"h3",p.review?.projection ? tr("ההשוואה המקורית","Original comparison") : tr("סוגיה משותפת","Shared issue"));
   add(parent,"pre",p.atom + "\n" + p.keys.map((key,i) => key + "  " + modes()[p.modes[i]]).join("\n"));
   add(parent,"p",binding.reason).dir = "auto";
-  add(parent,"h3",applied ? tr("קדימות במודל","Priority in the model") : tr("הצעת קדימות שלא הופעלה","Proposed priority, inactive"));
-  add(parent,"pre",edge.winner + "  ≻  " + edge.loser);
-  add(parent,"p",edge.reason).dir = "auto";
+  if (applied || !p.review) {
+    add(parent,"h3",applied ? tr("קדימות במודל","Priority in the model") : tr("הצעת קדימות שלא הופעלה","Proposed priority, inactive"));
+    add(parent,"pre",edge.winner + "  ≻  " + edge.loser);
+    if (!p.review) add(parent,"p",edge.reason).dir = "auto";
+  }
   const facts = p.effective || p.raw;
-  if (facts) {
+  if (facts && !p.review?.projection) {
     add(parent,"h3",p.effective ? tr("מקרה שנותר אחרי קדימות","Witness after priorities") : tr("מקרה לפני קדימות","Witness before priorities"));
-    add(parent,"pre",Object.entries(facts).map(([key,values]) =>
-      key + "\n" + Object.entries(values).map(([n,v]) => "  " + n + " = " + v).join("\n")).join("\n\n"));
+    witness(parent,facts);
+  }
+  if (p.original) {
+    const original = add(parent,"details");
+    add(original,"summary",tr("הדוגמה המקורית לפני הבדיקה","Original witness before review"));
+    witness(original,p.original);
   }
   add(parent,"h3",tr("תנאים משותפים","Shared constraints"));
   add(parent,"pre",binding.conditions.join("\n\n"));
   add(parent,"h3",tr("משפטים בקובץ ההוכחות","Theorems in the proof file"));
-  add(parent,"pre","Consequences.lean  ·  raw" + p.id + (p.raw ? "  ·  effective" + p.id : ""));
+  const proofs = ["raw" + p.id];
+  if (p.raw) proofs.push("effective" + p.id);
+  if (p.original) proofs.unshift("Original.effective" + p.id);
+  if (p.review?.winner) proofs.push("override" + p.id, "control" + p.id);
+  if (p.review?.projection) proofs.push("joint" + p.id);
+  if (p.review?.condition && !applied) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
+  add(parent,"pre","Consequences.lean  ·  " + proofs.join("  ·  "));
   for (const key of p.keys) rule(parent,key);
 }
 function list(keep = new Set()) {
@@ -82,6 +131,7 @@ function list(keep = new Set()) {
   const rules = ["rules","newRules"].includes(filter.value);
   const newKeys = new Set(data.update.rules);
   const items = rules ? Object.keys(data.rules) : data.pairs.filter(p => {
+    if (filter.value === "reviewed") return !!p.review;
     if (filter.value === "newPairs") return data.update.pairs.includes(p.id);
     if (filter.value === "cross") return p.keys[0].split("L")[0] !== p.keys[1].split("L")[0];
     return filter.value === "pairs" || filter.value === p.verdict;
@@ -91,7 +141,7 @@ function list(keep = new Set()) {
     if (filter.value === "newRules" && !newKeys.has(item)) return false;
     if (!needle) return true;
     const keys = rules ? [item] : item.keys;
-    const parts = rules ? [] : [names[item.atom],pairLink(item).reason];
+    const parts = rules ? [] : [names[item.atom],pairLink(item).reason,JSON.stringify(item.review)];
     for (const k of keys) {
       const r = byId(k);
       parts.push(k,r.title,r.section,r.effect,r.when,r.conclusions.flat().join(" "));
@@ -106,7 +156,7 @@ function list(keep = new Set()) {
     const row = add(box,"details");
     row.id = rules ? item : "pair-" + item.id;
     const summary = add(row,"summary");
-    const title = rules ? byId(item).title : names[item.atom] || item.atom.replace(/[._]/g," ");
+    const title = rules ? byId(item).title : tr(names[item.atom],item.review?.title || names[item.atom]) || item.atom.replace(/[._]/g," ");
     const name = add(summary,"span",title);
     name.dir = "auto";
     add(name,"small",rules ? item : item.keys.join("  ·  ")).dir = "ltr";
@@ -139,7 +189,7 @@ function focusPair(p) {
   row.querySelector("summary").focus({preventScroll:true});
   row.scrollIntoView({block:"start"});
 }
-const expanded = () => new Set([...el("list").querySelectorAll("details[open]")].map(d => d.id));
+const expanded = () => new Set([...el("list").querySelectorAll(":scope > details[open]")].map(d => d.id));
 function render() {
   const s = data.summary, v = s.results, counts = clear("counts");
   const openIssues = new Set(data.pairs.filter(p => p.verdict === "open").map(p => p.atom)).size;
@@ -147,6 +197,7 @@ function render() {
     [tr("טיוטות שמופו","Drafts mapped"),s.drafts],
     [tr("זוגות עם תוצאות מנוגדות","Pairs with opposing outcomes"),s.comparisons],
     [tr("לא חלים יחד","Cannot fire together"),v.exclusive],
+    [labels().separate,v.separate],
     [tr("הוכרעו לפי קדימות","Resolved by priority"),v.blocked],
     [tr("סתירות פתוחות ב־"+openIssues+" סוגיות","Open conflicts across "+openIssues+" issues"),v.open]
   ]) {
@@ -154,18 +205,18 @@ function render() {
     add(row,"span",label);
     add(row,"strong",num(n));
   }
-  const u = data.update;
+  const r = s.reviews;
   el("delta").textContent = tr(
-    "ל־"+u.rules.length+" הטיוטות החדשות מיפינו "+u.effects+" תוצאות. מתוך שישה זוגות מנוגדים חדשים, שלושה לא יכולים לחול יחד, אחד הוכרע לפי קדימות ושניים נותרו פתוחים. כל "+u.previous.comparisons+" התוצאות הקודמות נשמרו.",
-    "We mapped "+u.effects+" consequences for "+u.rules.length+" new drafts. Of six new opposing pairs, three cannot fire together, one is resolved by priority and two remain open. All "+u.previous.comparisons+" earlier verdicts stayed the same.");
+    "בדקנו את החקיקה והפסיקה לכל אחד מ־"+s.baseline.open+" הזוגות. ב־"+(r.statutory+r.case)+" זוגות הוספנו קדימות, ב־"+r.guard+" דייקנו את תנאי התחולה וב־"+r.separate+" הפרדנו בין החלטות שונות. נותרו שתי שאלות פתוחות על ליקויי דירות ואגרות היתר. Lean אימתה את שתי הריצות.",
+    "We checked the legislation and relevant judgments for all "+s.baseline.open+" pairs. We added "+(r.statutory+r.case)+" priorities, narrowed the conditions in "+r.guard+" pairs and separated distinct decisions in "+r.separate+". Two questions remain open about apartment defects and permit fees. Lean checked both runs.");
   const stories = clear("stories");
   for (const [k,l,title,body] of [
     ["R3099041L793","R3099041L846",tr("מי מכריע בתיקו?","Who breaks the tie?"),
-     tr("ליושב הראש קול נוסף, אך לחבר בעל עניין אישי אסור להצביע. האם הקול הנוסף מקנה גם זכות להשתמש בו כשהיו״ר הוא אותו חבר?","The chair gets an extra vote, but a member with a personal interest cannot vote. If the chair is that member, does the extra vote include permission to cast it?")],
+     tr("כאשר ליו״ר עניין אישי המכוסה בסעיף 47, המודל מחיל את חובת ההימנעות גם על הקול הנוסף. השאלה מי יחליף אותו נשארת מחוץ למודל.","When the chair has a covered personal interest, the model applies the voting ban to the extra vote too. It leaves open who takes the chair.")],
     ["R3098661L7956","R3098661L7980",tr("האם הרשות חייבת באגרה?","Does the authority owe a fee?"),
      tr("שינוי תוכנית מצריך דיון חוזר. הסתירה תלויה בשאלה אם חישוב האגרה מחייב בתשלום ואם הפטור לעבודות הרשות עצמה מכסה אותה אגרה.","Amended plans require another hearing. A conflict arises if the rate rule requires payment and the authority’s exemption for its own work covers that same charge.")],
-    ["R3098661L1041","R3098661L3322",tr("דירה אחת בכל קומה","One dwelling per floor"),
-     tr("בחדר מדרגות פנימי המשרת חמש קומות חל הכלל הרגיל בדבר חזרה לבניין. במודל, החריג לבניין מגורים עם דירה אחת בכל קומה מסיר חובה זו.","An internal stair serves five floors. In this example the residential exception for one dwelling per floor removes the general reentry duty. It leaves other requirements open.")]
+    ["R3085776L32","R3085776L83",tr("מה מוכיח השובר?","What does a voucher prove?"),
+     tr("השובר מעיד על אופן התשלום. יש לבדוק בנפרד אם הכספים הובטחו במועד ומה הסכום שכבר שולם.","A voucher shows how the buyer paid. Whether the money was secured in time depends on the safeguards and the total already paid.")]
   ]) {
     const p = data.pairs.find(p => p.keys.includes(k) && p.keys.includes(l));
     const card = add(stories,"article",undefined,"audit-paper");
@@ -189,8 +240,8 @@ function render() {
     "מיפינו "+num(s.effects)+" תוצאות ב־"+s.revisions+" גרסאות מקור. מתוך "+num(s.issues)+" סוגיות, "+s.shared_issues+" משותפות לכמה כללים. רק ב־"+s.opposed_issues+" סוגיות נמצאו תוצאות מנוגדות, ב־"+s.opposed_rules+" טיוטות. כל יתר הסוגיות נותרו ללא הכרעת קדימות.",
     "We mapped "+num(s.effects)+" consequences across "+s.revisions+" source revisions. Of "+num(s.issues)+" issues, "+s.shared_issues+" are shared by multiple drafts. Only "+s.opposed_issues+" issues contain opposing outcomes, involving "+s.opposed_rules+" drafts. All other issues have no priority decision.");
   el("priorities").textContent = tr(
-    "קודדנו "+s.priorities.express+" יחסי קדימות לפי הוראות מפורשות. כלל חזק יותר גובר רק אם הוא חל ולא נדחה בעצמו. "+s.priorities.candidate+" הצעות נוספות לא הופעלו.",
-    "We encoded "+s.priorities.express+" priorities based on explicit provisions. A stronger rule overrides another only if it applies and survives its own exceptions. We left "+s.priorities.candidate+" proposed priorities inactive.");
+    "קודדנו "+s.priorities.express+" יחסי קדימות לפי הוראות מפורשות. הוספנו שבעה לפי פרשנות החקיקה ואחד לפי הנמקה בפסיקה. כלל חזק יותר גובר רק אם הוא חל ולא נדחה בעצמו. "+s.priorities.candidate+" הצעות נוספות לא הופעלו.",
+    "We encoded "+s.priorities.express+" priorities based on explicit provisions. The review adds seven statutory inferences and one priority based on judicial reasoning. A stronger rule overrides another only if it applies and survives its own exceptions. We left "+s.priorities.candidate+" proposed priorities inactive.");
   list(expanded());
 }
 try {
@@ -198,9 +249,9 @@ try {
   if (!response.ok) throw Error();
   data = await response.json();
   input.oninput = filter.onchange = () => { limit = 30; list(); };
-  el("reset").onclick = () => { input.value = ""; filter.value = "open"; filter.onchange(); };
+  el("reset").onclick = () => { input.value = ""; filter.value = "reviewed"; filter.onchange(); };
   el("more").onclick = () => { limit += 50; list(expanded()); };
-  for (const [id,value] of [["new-pairs","newPairs"],["new-rules","newRules"]]) {
+  for (const [id,value] of [["reviewed","reviewed"],["open","open"],["new-pairs","newPairs"],["new-rules","newRules"]]) {
     el(id).onclick = () => {
       input.value = "";
       filter.value = value;
