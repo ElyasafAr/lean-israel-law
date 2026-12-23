@@ -18,7 +18,7 @@ const states = {
 const checking = ["queued", "reserving", "publishing"];
 const editable = ["claimed", "needs_changes", "changes_requested", "in_review"];
 let token = "", preview = false, size = 1, offer, current, historyRows = [], credit = "";
-let timer, dirty = false, pending = false;
+let timer, background, failures = 0, dirty = false, pending = false;
 let publicAccess = false, session = false;
 const reportStates = {
   composing: ["", ""],
@@ -78,28 +78,32 @@ function text(tag, value, className = "") {
   el.className = className;
   return el;
 }
-async function request(path, method = "GET", body) {
+async function request(path, method = "GET", body, signal) {
   const headers = {};
   if (token) headers.Authorization = "Bearer " + token;
   if (body) headers["Content-Type"] = "application/json";
+  const timeout = AbortSignal.timeout(45000);
   const response = await fetch(path, {method, headers, body: JSON.stringify(body),
-    redirect: "error", signal: AbortSignal.timeout(45000)});
+    redirect: "error", signal: signal ? AbortSignal.any([signal, timeout]) : timeout});
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error);
+  if (!response.ok) throw Object.assign(new Error(result.error), {status:response.status});
   return result;
 }
-function showError(error) {
+function showError(error, focus = true) {
   $("message").textContent = explain(error.message);
   $("message").hidden = false;
-  $("message").focus();
+  if (focus) $("message").focus();
 }
 async function action(fn) {
   if (pending) return;
+  stopUpdates();
   pending = true;
+  failures = 0;
+  $("syncError").hidden = true;
   $("busy").hidden = false;
   $("message").hidden = true;
   try { await fn(); } catch (error) { showError(error); }
-  finally { pending = false; $("busy").hidden = true; }
+  finally { pending = false; $("busy").hidden = true; scheduleUpdates(); }
 }
 function passages(container, sections) {
   container.replaceChildren();
@@ -112,36 +116,94 @@ function passages(container, sections) {
   }
 }
 function historyView() {
-  $("history").replaceChildren();
-  if (!historyRows.length) $("history").append(text("p", tr(
-    "עדיין אין כאן הגשות. אם כבר שלחתם דיווח, פתחו את ״ההגשות שלי״ בדפדפן שבו שלחתם אותו.",
-    "No submissions here yet. If you already sent a report, open “My submissions” in the browser you used to send it.")));
-  for (const job of historyRows) {
-    const button = document.createElement("button");
+  const list = $("history");
+  $("historySync").hidden = !historyRows.some(watched);
+  if (!historyRows.length) {
+    list.replaceChildren(text("p", tr(
+      "עדיין אין כאן הגשות. אם כבר שלחתם דיווח, פתחו את ״ההגשות שלי״ בדפדפן שבו שלחתם אותו.",
+      "No submissions here yet. If you already sent a report, open “My submissions” in the browser you used to send it.")));
+    return;
+  }
+  // Keep the focused button and avoid announcing unchanged rows on every poll.
+  const previous = new Map([...list.children].map(node => [node.value, node]));
+  for (const [index, job] of historyRows.entries()) {
+    const button = previous.get(job.id) || document.createElement("button");
+    button.value = job.id;
     const title = text("bdi", "");
     if (job.kind === "finding") title.textContent = tr("ממצא · ", "Finding · ") + job.title;
     else taskTitle(title, job.title);
-    button.append(title, text("small", label(job)));
+    const parts = [title, text("small", label(job))];
+    if (job.latestReply) {
+      const {author, count, text:body} = job.latestReply;
+      const reply = document.createElement("span");
+      reply.className = "reply";
+      reply.append(text("small", [tr("תגובה אחרונה", "Latest reply"), author, count > 1 ? "(" + count + ")" : ""]
+        .filter(Boolean).join(" · ")), text("bdi", body));
+      parts.push(reply);
+    }
+    if (parts.length !== button.childElementCount || parts.some((part, i) => !part.isEqualNode(button.children[i])))
+      button.replaceChildren(...parts);
     button.onclick = () => action(async () => openJob(await request("/submissions/" + job.id), true));
-    $("history").append(button);
+    if (list.children[index] !== button) list.insertBefore(button, list.children[index] || null);
+  }
+  while (list.childElementCount > historyRows.length) list.lastElementChild.remove();
+}
+function checkingNow(job) {
+  return job.refreshing || checking.includes(job.state);
+}
+function watched(job) {
+  return checkingNow(job) || ["claimed", "needs_changes", "in_review", "changes_requested", "feedback"].includes(job.state);
+}
+function stopUpdates() {
+  clearTimeout(timer);
+  background?.abort();
+  background = null;
+}
+function scheduleUpdates(immediate = false) {
+  stopUpdates();
+  const jobs = current ? [current] : historyRows;
+  if (pending || document.hidden || (!current && $("workspace").hidden) || !jobs.some(watched)) return;
+  // The service coalesces GitHub checks. Poll the queue faster only while it is working.
+  const normal = jobs.some(checkingNow) ? 2000 : 15000;
+  const delay = failures ? Math.min(60000, 5000 * 2 ** (failures - 1)) : normal;
+  timer = setTimeout(poll, immediate ? 0 : delay);
+}
+async function poll() {
+  if (pending || document.hidden) return;
+  // Background reads never block a click, change the selected task or steal focus.
+  const controller = new AbortController();
+  background = controller;
+  try {
+    const path = current ? "/submissions/" + current.id : "/submissions";
+    const data = await request(path, "GET", undefined, controller.signal);
+    if (controller.signal.aborted) return;
+    failures = 0;
+    $("syncError").hidden = true;
+    if (current) applyStatus(data);
+    else {
+      historyRows = data.submissions;
+      historyView();
+    }
+  } catch (error) {
+    if (controller.signal.aborted) return;
+    if ([401,403,404,409].includes(error.status)) {
+      stopUpdates();
+      $("historySync").hidden = $("syncError").hidden = true;
+      showError(error, false);
+      return;
+    }
+    failures++;
+    $("syncError").hidden = false;
+  } finally {
+    if (!controller.signal.aborted) scheduleUpdates();
   }
 }
-function watchHistory() {
-  if (!historyRows.some(job => job.kind === "finding" && (job.refreshing || job.state === "publishing"))) return;
-  timer = setTimeout(async () => {
-    if (current || $("workspace").hidden) return;
-    if (pending || document.hidden) { watchHistory(); return; }
-    await action(async () => {
-      historyRows = (await request("/submissions")).submissions;
-      historyView();
-      watchHistory();
-    });
-  }, 2200);
-}
+document.addEventListener("visibilitychange", () => scheduleUpdates(true));
+window.addEventListener("online", () => scheduleUpdates(true));
+window.addEventListener("pageshow", event => { if (event.persisted) scheduleUpdates(true); });
 async function home(openLink = false) {
   const guest = publicAccess && !token;
   const data = guest && !session ? {credit:"", submissions:[]} : await request("/submissions");
-  clearTimeout(timer);
   current = null;
   dirty = false;
   credit = data.credit;
@@ -152,7 +214,6 @@ async function home(openLink = false) {
   $("browserInfo").hidden = !guest;
   $("forget").hidden = !session;
   historyView();
-  watchHistory();
   const params = new URLSearchParams(location.search);
   if (openLink && params.has("finding")) {
     const key = params.get("finding");
@@ -248,7 +309,6 @@ function showState() {
   }
 }
 function openJob(job, reset) {
-  clearTimeout(timer);
   current = job;
   $("start").hidden = true;
   $("work").hidden = false;
@@ -281,23 +341,16 @@ function openJob(job, reset) {
     if (job.state !== "composing") $("title").focus();
     window.scrollTo(0, 0);
   }
-  const pendingCheck = job.refreshing || checking.includes(job.state);
-  if (pendingCheck || ["in_review","changes_requested","feedback"].includes(job.state)) {
-    timer = setTimeout(poll, pendingCheck ? 1600 : 30000);
-  }
 }
-async function poll() {
-  if (pending || document.hidden) {
-    timer = setTimeout(poll, 3000);
-    return;
-  }
-  await action(update);
-}
-async function update() {
-  const job = await request("/submissions/" + current.id);
-  if (dirty && job.version !== current.version)
-    throw new Error(tr("הגרסה השתנתה. שמרו את הטקסט לפני טעינה מחדש.",
+function applyStatus(job) {
+  if (dirty && job.version !== current.version) {
+    const error = new Error(tr("הגרסה השתנתה. שמרו את הטקסט לפני טעינה מחדש.",
       "This version changed. Copy your text before reopening the assignment."));
+    throw Object.assign(error, {status:409});
+  }
+  // Keep the reader's selection and unsaved corrections on unchanged checks.
+  if (job.version === current.version && job.state === current.state && job.notice === current.notice &&
+      job.refreshing === current.refreshing && JSON.stringify(job.feedback) === JSON.stringify(current.feedback)) return;
   openJob(job, current.version !== job.version);
 }
 function promptFor(job) {
@@ -347,6 +400,7 @@ $("login").onsubmit = event => {
   });
 };
 $("signin").onclick = () => {
+  stopUpdates();
   $("workspace").hidden = true;
   $("cancelLogin").hidden = $("login").hidden = false;
   $("key").focus();
@@ -355,6 +409,7 @@ $("cancelLogin").onclick = () => {
   $("key").value = "";
   $("message").hidden = $("login").hidden = true;
   $("workspace").hidden = false;
+  scheduleUpdates(true);
 };
 $("forget").onclick = () => action(async () => {
   if (!window.confirm(tr("הגישה להגשות שלך בדפדפן הזה תאבד. להמשיך?",
@@ -461,7 +516,7 @@ $("back").onclick = $("trackReport").onclick = () => {
   });
 };
 $("refresh").onclick = () => action(home);
-$("update").onclick = () => action(update);
+$("update").onclick = () => action(async () => applyStatus(await request("/submissions/" + current.id)));
 window.addEventListener("beforeunload", event => {
   if (dirty) { event.preventDefault(); event.returnValue = ""; }
 });

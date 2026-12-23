@@ -163,15 +163,32 @@ class Service:
     def listing(self, account):
         with self.transaction() as db:
             self._expire(db)
-            rows = db.execute("SELECT data FROM jobs WHERE owner=? ORDER BY rowid DESC", (account[0],))
+            # A worker sync replaces the SQLite row, even when nothing changed.
+            # Keep the list stable while someone is reading a reply.
+            rows = db.execute("SELECT data FROM jobs WHERE owner=? "
+                              "ORDER BY json_extract(data, '$.created') DESC, id DESC", (account[0],))
             jobs = []
             for data, in rows.fetchall():
                 job = json.loads(data)
                 summary = self._public(job, full=False)
-                if "finding" in job and job["state"] in {"in_review", "feedback"}:
+                if self._watching(job):
                     summary["refreshing"] = self._refresh(db, job)
+                # Only show feedback for the current revision in the list. Full
+                # comments, including prior rounds, stay on the individual submission.
+                replies = [note for note in job["feedback"] if note.get("current", True)]
+                if replies and job["state"] not in WORK:
+                    last = replies[-1]
+                    message = " ".join(last["text"].split())
+                    summary["latestReply"] = dict(author=last.get("author", ""), count=len(replies),
+                                                  text=message if len(message) <= 180 else message[:179] + "…")
                 jobs.append(summary)
         return dict(submissions=jobs, credit=account[1], preview=self.backend.demo)
+
+    @staticmethod
+    def _watching(job):
+        if "finding" in job:
+            return job["state"] in {"in_review", "feedback"}
+        return job["pr"] is not None and job["state"] not in FINAL | WORK
 
     def _refresh(self, db, job):
         now = int(self.now())
@@ -186,8 +203,7 @@ class Service:
             self._expire(db)
             job = self._find(db, account[0], identifier)
             # A maintainer can reopen a closed issue. Sync terminal reports only on demand.
-            watched = (job["state"] in {"in_review", "feedback", "closed", "resolved"}
-                       if "finding" in job else job["pr"] is not None and job["state"] not in FINAL | WORK)
+            watched = self._watching(job) or ("finding" in job and job["state"] in {"closed", "resolved"})
             refreshing = watched and self._refresh(db, job)
         return dict(self._public(job), refreshing=refreshing)
 

@@ -10,6 +10,129 @@ const evidence = JSON.parse(fs.readFileSync(path.join(root, "docs/data/evidence/
 const record = {...evidence.groups[0][0], label:["מספר סעיף חוזר","Repeated number"],
   row:{section:"20", times:2}, snapshot:evidence.snapshot, title:evidence.groups[0][0].instrument};
 
+async function historyFixture(t, language) {
+  const browser = await chromium.launch({channel:"chrome"});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:360,height:800}});
+  page.setDefaultTimeout(5000);
+  const job = {id:"a".repeat(32), title:record.title, kind:"finding", findingId:record.id, finding:record,
+    state:"in_review", version:1, report:{text:"Test only",source:"Original source"}, feedback:[], problems:{}};
+  const data = {rows:[job], reads:0, fail:false, writes:[], errors:[]};
+  page.on("pageerror", e => data.errors.push(e.message));
+  t.after(() => {
+    assert.deepEqual(data.errors,[]);
+    assert.deepEqual(data.writes,[]);
+  });
+  await page.route("**/*", async route => {
+    const req = route.request(), url = new URL(req.url()), key = url.pathname;
+    if (req.method() !== "GET") data.writes.push(key);
+    if (url.origin !== origin || req.method() !== "GET") return route.abort();
+    if (key === "/" || key === "/intake.js" || key === "/intake.css")
+      return route.fulfill({path:path.join(root, "intake/static", key === "/" ? "index.html" : key)});
+    if (key === "/mode") return route.fulfill({json:{public:true, preview:false, session:true}});
+    if (key === "/submissions/" + job.id) return route.fulfill({json:job});
+    if (key !== "/submissions") return route.abort();
+    data.reads++;
+    if (data.fail) return route.fulfill({status:503,json:{error:"Temporary failure"}});
+    if (data.hold) await data.hold;
+    return route.fulfill({json:{credit:"", submissions:data.rows}});
+  });
+  await page.clock.install({time:new Date("2026-01-01T10:00:00Z")});
+  await page.clock.pauseAt(new Date("2026-01-01T10:00:05Z"));
+  await page.goto(origin + "/?lang=" + language + "#history");
+  await page.waitForSelector("#history button");
+  return {page,job,data};
+}
+
+test("visible history receives successive replies and status changes without a reload", async t => {
+  const {page,job,data} = await historyFixture(t,"he");
+  const row = page.locator("#history button");
+  await row.focus();
+  assert.match(await page.innerText("#historySync"), /אוטומטית/);
+  // A quiet review must keep polling even when the initial response wasn't refreshing.
+  data.fail = true;
+  await page.clock.fastForward(15000);
+  await page.waitForSelector("#syncError");
+  assert.equal(await page.isVisible("#busy"),false);
+  assert.equal(data.reads,2);
+  data.fail = false;
+  job.refreshing = true;
+  await page.clock.fastForward(5000);
+  await page.waitForSelector("#syncError",{state:"hidden"});
+  job.refreshing = false;
+  job.state = "feedback";
+  job.latestReply = {author:"Reviewer",count:1,text:"Check <b>this</b>"};
+  await page.clock.fastForward(2000);
+  await page.getByText("Check <b>this</b>",{exact:true}).waitFor();
+  assert.equal(await row.locator(".reply b").count(),0);
+  assert.equal(await row.evaluate(node => node === document.activeElement),true);
+  assert.match(await row.innerText(),/התקבלה תגובה מהצוות/);
+  job.latestReply = {author:"Reviewer",count:2,text:"Second reply"};
+  await page.clock.fastForward(15000);
+  await page.getByText("Second reply").waitFor();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),360);
+  job.state = "closed";
+  await page.clock.fastForward(15000);
+  await page.getByText("הדיווח נסגר",{exact:true}).waitFor();
+  assert.equal(await page.isVisible("#historySync"),false);
+  const reads = data.reads;
+  await page.clock.fastForward(120000);
+  assert.equal(data.reads,reads);
+});
+
+test("history resumes on visibility, follows section reviews and yields to navigation", async t => {
+  const {page,job,data} = await historyFixture(t,"en");
+  const setHidden = hidden => page.evaluate(value => {
+    Object.defineProperty(document, "hidden", {configurable:true, value});
+    document.dispatchEvent(new Event("visibilitychange"));
+  },hidden);
+  await setHidden(true);
+  job.state = "closed";
+  const section = {id:"c".repeat(32),title:"Section",state:"in_review"};
+  data.rows.push(section);
+  await page.clock.fastForward(60000);
+  assert.equal(data.reads,1);
+  await setHidden(false);
+  await page.clock.runFor(1);
+  await page.getByText("Section",{exact:true}).waitFor();
+  section.state = "changes_requested";
+  section.latestReply = {author:"Reviewer",count:1,text:"Please check the example."};
+  await page.clock.fastForward(15000);
+  await page.getByText("Please check the example.").waitFor();
+  let release;
+  data.hold = new Promise(resolve => { release = resolve; });
+  const pending = page.waitForRequest(origin+"/submissions");
+  await page.clock.fastForward(15000);
+  await pending;
+  await page.locator("#history button").first().click();
+  await page.waitForSelector("#findingPanels");
+  release();
+  await page.clock.fastForward(30000);
+  assert.ok(await page.isVisible("#findingPanels"));
+  assert.ok(await page.isHidden("#workspace"));
+  assert.ok(await page.isHidden("#syncError"));
+});
+
+test("a background reply preserves unsent text, focus and consent", async t => {
+  const {page,job} = await historyFixture(t,"en");
+  await page.click("#history button");
+  await page.fill("#reference","My unsent correction");
+  await page.focus("#reference");
+  job.feedback = [{author:"Owner",text:"Thanks for checking!",current:true}];
+  job.state = "feedback";
+  await page.clock.fastForward(15000);
+  await page.getByText(/Thanks for checking!/).waitFor();
+  assert.ok(await page.locator("#reference").evaluate(node => node === document.activeElement));
+  assert.equal(await page.inputValue("#reference"),"My unsent correction");
+  assert.equal(await page.isChecked("#agree"),false);
+  job.version++;
+  job.report.source = "Other tab";
+  await page.clock.fastForward(15000);
+  await page.getByText(/This version changed/).waitFor();
+  assert.equal(await page.inputValue("#reference"),"My unsent correction");
+  assert.equal(await page.isVisible("#syncError"),false);
+});
+
 test("guest finding, consent, reviewer reply, correction, history, closure and mobile layout", async t => {
   const browser = await chromium.launch({channel:"chrome"});
   t.after(() => browser.close());
