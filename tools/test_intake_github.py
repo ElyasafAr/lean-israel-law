@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import unittest
 from unittest.mock import patch
 
+from intake import findings
 from intake.github import GitHub, Conflict
 
 
@@ -55,6 +56,12 @@ class Fixture(GitHub):
             result = dict(data, number=42, state="open", user={"login": self.login},
                           created_at=datetime.now(timezone.utc).isoformat())
             self.issues.append(result)
+            self.replies["issues/42"] = result
+            self.replies["issues/42/comments"] = []
+        elif path == "issues/42/comments":
+            comments = self.replies[path]
+            result = dict(data, user={"login": self.login}, id=len(comments)+1, author_association="MEMBER")
+            comments.append(result)
         elif path == "git/trees":
             result = {"sha": "files-" + str(len(self.commits))}
         elif path == "git/commits":
@@ -95,6 +102,47 @@ class TestGitHub(unittest.TestCase):
     def publish(self):
         self.job["pr"], self.job["head"] = self.backend.publish(self.job, "Test title")
         self.assertEqual(self.job["pr"], 50)
+
+    def test_finding_issue_recovers_and_only_reports_human_replies(self):
+        api = self.backend
+        item = next(f for f in findings.catalog().values() if f["type"] == "external")
+        job = dict(id="e"*32, issue=None, state="publishing", version=1, credit="Example",
+                   created=1000, finding=item, report=dict(source="Test source", text="Hello\n\n@user\n![x](a)"))
+        api.drop = "issues"
+        with self.assertRaises(TimeoutError):
+            api.finding_review(job)
+        self.assertEqual(api.finding_review(job), (42, "in_review", []))
+        self.assertEqual(len(api.issues), 1)
+        issue = api.issues[0]
+        job["issue"] = 42
+        for value in (item["id"], str(item["revision"]), "    @user\n    ![x]", "    Example",
+                      item["csv"]+"#L"+str(item["line"])):
+            self.assertIn(value, issue["body"])
+        comments = api.replies["issues/42/comments"]
+        comments.extend(dict(user={"login":"helper"}, id=i, body=association,
+                             author_association=association, created_at="2026-01-01")
+                        for i, association in enumerate(("NONE","OWNER"),1))
+        _, state, replies = api.finding_review(job)
+        self.assertEqual((state, [c["text"] for c in replies]), ("feedback", ["OWNER"]))
+        job.update(version=2, report=dict(source="Second source",text="Updated evidence"))
+        api.drop = "issues/42/comments"
+        with self.assertRaises(TimeoutError):
+            api.finding_review(job)
+        _, state, replies = api.finding_review(job)
+        self.assertEqual(state, "in_review")
+        self.assertFalse(replies[0]["current"])
+        self.assertEqual(len(comments), 3)
+        self.assertIn("Updated evidence", comments[-1]["body"])
+        issue.update(state="closed", state_reason="completed")
+        self.assertEqual(api.finding_review(job)[1], "resolved")
+        issue["state_reason"] = "not_planned"
+        self.assertEqual(api.finding_review(job)[1], "closed")
+        with self.assertRaises(Conflict):
+            api.finding_review(dict(job, version=3))
+        issue["user"] = {"login":"other"}
+        with self.assertRaises(Conflict):
+            api.finding_review(job)
+        self.assertEqual([w[0] for w in api.writes], ["issues", "issues/42/comments"])
 
     def test_publish_and_correct_on_one_branch(self):
         self.reserve()

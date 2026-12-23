@@ -20,14 +20,32 @@ const editable = ["claimed", "needs_changes", "changes_requested", "in_review"];
 let token = "", preview = false, size = 1, offer, current, historyRows = [], credit = "";
 let timer, dirty = false, pending = false;
 let publicAccess = false, session = false;
-const label = job => tr(...states[job.state]);
-function explain(message) {
+const reportStates = {
+  composing: ["", ""],
+  publishing: ["הדיווח נשמר ומועבר לצוות", "Report saved, sending to reviewers"],
+  in_review: ["הדיווח נשלח לבדיקה אנושית", "Report sent for human review"],
+  feedback: ["התקבלה תגובה מהצוות", "Reviewer feedback received"],
+  resolved: ["הצוות סיים את הבדיקה", "Review completed"],
+  closed: ["הדיווח נסגר", "Report closed"],
+  conflict: ["נדרשת בדיקה של הצוות", "Report needs maintainer attention"],
+  previewed: ["הדיווח נשמר בתצוגה המקומית", "Report saved in local preview"]
+};
+const label = job => tr(...(job.kind === "finding" ? reportStates : states)[job.state]);
+function explain(message = "") {
   if (document.documentElement.lang !== "he") return message;
   const example = message.match(/^Example (\d+) disagrees/);
   if (example) return "דוגמה " + example[1] + " לא תואמת לתנאי. בדקו את ערכי הקלט ואת התוצאה הצפויה.";
   const missing = message.match(/^Missing (quote|effect|limits)$/);
   if (missing) return "בדקו שהשדה " + missing[1] + " כולל לפחות חמישה תווים.";
   return ({
+    "This finding is unavailable. Reopen it from the findings page.": "הממצא אינו זמין. פתחו אותו שוב מדף הממצאים.",
+    "Check your observations and source. Use at least five characters in each.": "בדקו את ההסבר ואת המקור. כתבו לפחות חמישה תווים בכל שדה.",
+    "Use a short display name without links or markup.": "הזינו שם קצר לתצוגה, ללא קישורים או סימון מיוחד.",
+    "You already submitted this finding. Reopen it in My submissions.": "כבר הגשתם דיווח לממצא הזה. פתחו אותו דרך ההגשות שלי.",
+    "This report cannot be edited.": "אי אפשר לערוך את הדיווח במצב הזה.",
+    "This copy is stale. Reload before editing.": "גרסת הדיווח השתנתה. העתיקו את הטקסט וטענו מחדש.",
+    "The review changed. Your latest edit could not be confirmed.": "מצב הבדיקה השתנה. לא הצלחנו לאשר את פרסום העדכון האחרון.",
+    "Daily report limit reached.": "הגעתם למכסת הדיווחים היומית.",
     "Quote must be copied from the assigned section": "יש להעתיק את הציטוט במדויק מהסעיף שנבחר.",
     "Source changed. Read the new text before redrafting": "המקור השתנה. יש לקרוא את הנוסח החדש לפני העריכה.",
     "Use between 1 and 12 facts": "יש להגדיר בין עובדה אחת ל־12 עובדות.",
@@ -96,18 +114,31 @@ function passages(container, sections) {
 function historyView() {
   $("history").replaceChildren();
   if (!historyRows.length) $("history").append(text("p", tr(
-    "עדיין אין משימות. המשימות ששמרתם והערות הבודקים יופיעו כאן.",
-    "Your reserved tasks and reviewer feedback will appear here.")));
+    "כאן יופיעו המשימות שלך, הדיווחים על ממצאים ותגובות הצוות.",
+    "Your assignments, finding reports and reviewer feedback will appear here.")));
   for (const job of historyRows) {
     const button = document.createElement("button");
     const title = text("bdi", "");
-    taskTitle(title, job.title);
+    if (job.kind === "finding") title.textContent = tr("ממצא · ", "Finding · ") + job.title;
+    else taskTitle(title, job.title);
     button.append(title, text("small", label(job)));
     button.onclick = () => action(async () => openJob(await request("/submissions/" + job.id), true));
     $("history").append(button);
   }
 }
-async function home() {
+function watchHistory() {
+  if (!historyRows.some(job => job.kind === "finding" && (job.refreshing || job.state === "publishing"))) return;
+  timer = setTimeout(async () => {
+    if (current || $("workspace").hidden) return;
+    if (pending || document.hidden) { watchHistory(); return; }
+    await action(async () => {
+      historyRows = (await request("/submissions")).submissions;
+      historyView();
+      watchHistory();
+    });
+  }, 2200);
+}
+async function home(openLink = false) {
   const guest = publicAccess && !token;
   const data = guest && !session ? {credit:"", submissions:[]} : await request("/submissions");
   clearTimeout(timer);
@@ -121,11 +152,68 @@ async function home() {
   $("browserInfo").hidden = !guest;
   $("forget").hidden = !session;
   historyView();
+  watchHistory();
+  const params = new URLSearchParams(location.search);
+  if (openLink && params.has("finding")) {
+    const key = params.get("finding");
+    if (params.getAll("finding").length !== 1 || !/^[a-f0-9]{64}$/.test(key))
+      throw new Error("This finding is unavailable. Reopen it from the findings page.");
+    const prior = historyRows.find(job => job.findingId === key);
+    if (prior) openJob(await request("/submissions/" + prior.id), true);
+    else {
+      const finding = await request("/findings/" + key);
+      openJob({kind:"finding", finding, version:0, state:"composing", feedback:[], problems:{}}, true);
+    }
+  } else if (location.hash === "#history") {
+    $("mySubmissions").focus();
+    $("mySubmissions").scrollIntoView();
+  }
+}
+function showReport(job) {
+  const f = job.finding, row = f.row;
+  $("title").textContent = tr("בדיקת ממצא", "Review a finding");
+  $("category").textContent = tr(...f.label);
+  $("law").textContent = f.title;
+  $("recordId").textContent = f.id;
+  $("context").replaceChildren();
+  function field(name, value) {
+    if (value) $("context").append(text("dt", name), text("dd", String(value)));
+  }
+  field(tr("מיקום", "Location"), [row.site_heading, f.site].filter(Boolean).join(" · "));
+  field(tr("סעיף", "Section"), row.section || row.cited_section);
+  field(tr("סעיף קטן", "Subdivision"), row.cited_subdivision);
+  field(tr("חוק מצוטט", "Cited law"), row.cited_law || row.cited_instrument);
+  field(tr("הפניה", "Citation"), f.citation || row.cited_name);
+  field(tr("יעדים אפשריים", "Possible targets"), f.candidates.join(" · "));
+  field(tr("מעמד במאגר", "Registry status"), row.registry_status || row.status);
+  field(tr("מזהה כנסת", "Knesset ID"), row.knesset_id);
+  field(tr("מופעים", "Occurrences"), row.times);
+  field(tr("שורה במקור", "Source line"), f.source_line);
+  field(tr("גרסה שנבדקה", "Snapshot"), f.snapshot);
+  field(tr("שורה בדוח", "Report row"), f.line);
+  $("original").hidden = !f.revision && !row.knesset_id;
+  $("original").href = f.revision ? "https://he.wikisource.org/w/index.php?oldid=" + f.revision :
+    "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawPrimary.aspx?t=lawlaws&st=lawlaws&lawitemid=" + encodeURIComponent(row.knesset_id);
+  $("original").textContent = f.revision ? tr("לגרסת ויקיטקסט שנבדקה ↖", "View Wikisource revision ↗") :
+    tr("למאגר הכנסת ↖", "View Knesset registry ↗");
+  const canEdit = ["composing", "in_review", "feedback"].includes(job.state);
+  $("observations").readOnly = $("reference").readOnly = !canEdit;
+  $("nameBox").hidden = !!job.version || preview;
+  $("publication").hidden = !canEdit || preview;
+  $("agree").required = canEdit && !preview;
+  $("reportSend").hidden = !canEdit;
+  $("reportSend").disabled = !!job.version && !dirty;
+  $("reportSend").textContent = preview ? tr("שמירה מקומית", "Save locally") : job.version ?
+    tr("שליחת עדכון לצוות", "Send update to reviewers") : tr("שליחת בדיקה", "Submit review");
+  $("tracking").hidden = preview || !!token;
+  if (job.state === "resolved") $("detail").textContent = tr(
+    "סיום הבדיקה אינו אישור לטעות בחוק.", "Closing a review does not establish an error in the law.");
 }
 function showState() {
   const job = current;
   $("state").textContent = label(job);
-  $("state").parentElement.classList.toggle("good", ["merged", "previewed"].includes(job.state));
+  $("state").parentElement.hidden = job.state === "composing";
+  $("state").parentElement.classList.toggle("good", ["merged", "previewed", "resolved"].includes(job.state));
   $("detail").textContent = explain(job.notice) || (job.state === "merged" ?
     tr("הטיוטה עדיין כפופה לבדיקת הפרשנות המשפטית.", "Legal interpretation remains subject to review.") : "");
   if (job.refreshing) $("detail").textContent = tr("בודקים אם יש עדכונים מהצוות…", "Checking for reviewer updates…");
@@ -143,6 +231,7 @@ function showState() {
       message.current ? "" : tr("גרסה קודמת", "Earlier revision")].filter(Boolean).join(" · ")
       + "\n" + message.text, "note"));
   }
+  if (job.kind === "finding") { showReport(job); return; }
   $("edit").hidden = !editable.includes(job.state);
   $("submitted").hidden = !job.version || !$("edit").hidden;
   $("saved").textContent = JSON.stringify(job.drafts, null, 2);
@@ -161,7 +250,19 @@ function openJob(job, reset) {
   current = job;
   $("start").hidden = true;
   $("work").hidden = false;
-  if (reset) {
+  const isReport = job.kind === "finding";
+  $("update").hidden = !job.id;
+  $("sectionPanels").hidden = isReport;
+  $("findingPanels").hidden = !isReport;
+  if (isReport && reset) {
+    $("submitted").hidden = true;
+    $("reportForm").reset();
+    $("observations").value = job.report?.text || "";
+    $("reference").value = job.report?.source || "";
+    $("byline").hidden = true;
+    $("byline").required = false;
+    dirty = false;
+  } else if (reset) {
     taskTitle($("title"), job.title);
     $("submitted").open = false;
     $("source").hidden = !job.sections.length;
@@ -172,11 +273,14 @@ function openJob(job, reset) {
     $("consent").checked = false;
     $("credit").checked = !!job.credit;
     dirty = false;
-    $("title").focus();
   }
   showState();
+  if (reset) {
+    if (job.state !== "composing") $("title").focus();
+    window.scrollTo(0, 0);
+  }
   const pendingCheck = job.refreshing || checking.includes(job.state);
-  if (pendingCheck || ["in_review","changes_requested"].includes(job.state)) {
+  if (pendingCheck || ["in_review","changes_requested","feedback"].includes(job.state)) {
     timer = setTimeout(poll, pendingCheck ? 1600 : 30000);
   }
 }
@@ -232,7 +336,7 @@ $("login").onsubmit = event => {
   action(async () => {
     token = $("key").value.trim();
     $("key").value = "";
-    try { await home(); }
+    try { await home(true); }
     catch (e) { token = ""; throw e; }
   });
 };
@@ -267,14 +371,17 @@ $("pick").onclick = () => action(async () => {
   passages($("sample"), offer.sections);
   $("offer").hidden = false;
 });
-$("claim").onclick = () => action(async () => {
+async function ensureSession() {
   if (publicAccess && !token && !session) {
     await request("/session", "POST", {});
-    // Verify the cookie round trip before publishing a reservation.
+    // Verify the cookie round trip before any public write.
     await request("/submissions");
     session = true;
     $("forget").hidden = false;
   }
+}
+$("claim").onclick = () => action(async () => {
+  await ensureSession();
   const job = await request("/claim", "POST", {keys:offer.keys, publish:true});
   openJob(job, true);
 });
@@ -308,7 +415,45 @@ $("submit").onsubmit = event => {
     openJob(job, true);
   });
 };
-$("back").onclick = () => { if (confirmExit()) action(home); };
+$("nameConsent").onchange = () => {
+  $("byline").hidden = !$("nameConsent").checked;
+  $("byline").required = $("nameConsent").checked;
+  if (!$("byline").hidden) $("byline").focus();
+};
+$("reportForm").oninput = event => {
+  if (event.target === $("agree")) return;
+  dirty = true;
+  $("agree").checked = false;
+  $("reportSend").disabled = false;
+};
+$("reportForm").onsubmit = event => {
+  event.preventDefault();
+  action(async () => {
+    const job = current;
+    const data = {publish:true, report:{text:$("observations").value.trim(), source:$("reference").value.trim()}};
+    if (job.version) data.version = job.version;
+    else {
+      data.finding = job.finding.id;
+      if ($("nameConsent").checked) {
+        data.creditConsent = true;
+        data.credit = $("byline").value.trim();
+      }
+    }
+    await ensureSession();
+    const saved = job.version ? await request("/submissions/" + job.id, "PATCH", data)
+      : await request("/findings", "POST", data);
+    openJob(saved, true);
+  });
+};
+$("back").onclick = () => {
+  if (confirmExit()) action(async () => {
+    const url = new URL(location.href);
+    url.searchParams.delete("finding");
+    url.hash = "history";
+    history.replaceState(null, "", url);
+    await home();
+  });
+};
 $("refresh").onclick = () => action(home);
 $("update").onclick = () => action(update);
 window.addEventListener("beforeunload", event => {
@@ -328,6 +473,6 @@ action(async () => {
   session = !!mode.session;
   $("preview").hidden = !preview;
   translate();
-  if (preview || publicAccess) await home();
+  if (preview || publicAccess) await home(true);
   else $("login").hidden = false;
 });

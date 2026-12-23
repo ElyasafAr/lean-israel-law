@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import Mock
 
+from intake import findings
 from intake.github import Conflict
 from intake.service import Error, Preview, Service
 from intake.validation import check
@@ -155,6 +156,93 @@ class TestIntake(unittest.TestCase):
         self.assertEqual(self.browser("POST", "/session", {}, ip="2001:db8::f")[0], 429)
         self.assertNotIn(b"192.0.2.1", self.path.read_bytes())
         self.assertNotIn(first.split("=")[1].encode(), self.path.read_bytes())
+
+    def report(self):
+        key = next(k for k, f in findings.catalog().items() if f["type"] == "duplicates")
+        return dict(finding=key, publish=True, report=dict(text="בדקתי את הנוסח", source="דוגמה לבדיקה בלבד"))
+
+    def test_guest_finding_lifecycle_and_section_history(self):
+        self.app = Application(self.service, public=True)
+        data = self.report()
+        path = "/findings/" + data["finding"]
+        self.assertEqual(self.browser("GET", path)[1]["type"], "duplicates")
+        self.assertNotIn("Set-Cookie", self.headers)
+        self.assertEqual(self.browser("POST", "/findings", data)[0], 401)
+        a, b = self.start_session(), self.start_session()
+        self.assertEqual(self.browser("POST", "/findings", data, cookie=a, origin="")[0], 403)
+        self.assertEqual(self.browser("POST", "/findings", data, cookie=a, site="cross-site")[0], 403)
+        status, job = self.browser("POST", "/findings", data, cookie=a)
+        url = self.headers["Location"]
+        self.assertEqual((status, job["kind"], job["state"]), (202, "finding", "publishing"))
+        self.assertEqual(self.browser("POST", "/findings", data, cookie=a)[1]["id"], job["id"])
+        self.assertEqual(self.browser("GET", url, cookie=b)[0], 404)
+        self.assertEqual(self.browser("GET", "/submissions", cookie=b)[1]["submissions"], [])
+        update = dict(report=dict(data["report"], text="תיקון של הדיווח"), publish=True, version=1)
+        self.assertEqual(self.browser("PATCH", url, update, cookie=b)[0], 404)
+        self.assertEqual(self.browser("PATCH", url, update, cookie=a)[0], 409)
+        self.assertEqual(self.browser("PATCH", url, dict(drafts={"id":{}}, publish=True, version=1), cookie=a)[0], 400)
+        self.backend.finding_review = Mock(return_value=(41, "in_review", []))
+        self.assertTrue(self.service.work())
+        self.assertFalse(self.backend.published or self.backend.reserved)
+        self.now += 46
+        summary = self.browser("GET", "/submissions", cookie=a)[1]["submissions"][0]
+        self.assertTrue(summary["refreshing"])
+        self.assertEqual(summary["findingId"], data["finding"])
+        self.assertNotIn("report", summary)
+        self.backend.finding_review.return_value = (41, "feedback", [{"text":"Please clarify"}])
+        self.assertTrue(self.service.work())
+        get = lambda: self.browser("GET", url, cookie=a)[1]
+        self.assertEqual(get()["feedback"][0]["text"], "Please clarify")
+        for _ in range(2):
+            self.assertEqual(self.browser("PATCH", url, update, cookie=a)[1]["version"], 2)
+        self.assertEqual(self.browser("PATCH", url, dict(update,report=data["report"]), cookie=a)[0], 409)
+        self.backend.finding_review.return_value = (41, "resolved", [])
+        self.service.work()
+        self.assertEqual(get()["state"], "resolved")
+        self.now += 46
+        self.assertTrue(get()["refreshing"])
+        self.backend.finding_review.return_value = (41, "in_review", [])
+        self.service.work()
+        self.assertEqual(get()["state"], "in_review")
+        keys = self.service.tasks(1)["keys"]
+        self.assertEqual(self.browser("POST", "/claim", dict(keys=keys,publish=True), cookie=a)[0], 202)
+        self.assertEqual(len(self.browser("GET", "/submissions", cookie=a)[1]["submissions"]), 2)
+        self.assertEqual(self.browser("DELETE", "/session", {}, cookie=a)[0], 200)
+        self.assertEqual(self.browser("GET", url, cookie=a)[0], 401)
+
+    def test_finding_validation_limits_and_preview(self):
+        data = self.report()
+        for change in ({"finding":"a"*64}, {"finding":[]}, {"publish":1}, {"publish":False},
+                       {"credit":"Guest"}, {"creditConsent":True}, {"credit":"@org", "creditConsent":True},
+                       {"issue":42}, {"report":[]}, {"report":dict(data["report"], extra="no")},
+                       *({"report":dict(data["report"],text=t)} for t in
+                         (True, "    ", "a"*3001, "test\x00message", "mismatch\u202e"))):
+            self.assertIn(self.request("POST", "/findings", dict(data,**change))[0], (400,404))
+        self.assertFalse(self.service.work())
+        self.app = Application(self.service, public=True)
+        cookie = self.start_session()
+        for _ in range(6):
+            self.assertEqual(self.browser("POST", "/findings", {}, cookie=cookie)[0], 400)
+        self.assertEqual(self.browser("POST", "/findings", data, cookie=cookie)[0], 429)
+        self.service.backend = Preview()
+        jobs = list(ThreadPoolExecutor(4).map(lambda _: self.service.report(self.owner, copy.deepcopy(data)), range(4)))
+        self.assertEqual(len({j["id"] for j in jobs}), 1)
+        self.assertTrue(self.service.work())
+        self.assertEqual(self.service.status(self.owner, jobs[0]["id"])["state"], "previewed")
+        self.assertFalse(self.service.work())
+        self.assertEqual(self.request("POST", "/findings", dict(data,report=dict(data["report"],text="Other notes")))[0],409)
+
+    def test_every_published_finding_resolves_to_the_correct_record(self):
+        catalog = findings.catalog()
+        self.assertEqual(set(f["type"] for f in catalog.values()),
+                         {"internal","external","ambiguous","cross","subdivision","notinforce","coverage","duplicates"})
+        for page in (findings.ROOT / "docs/data/evidence").glob("*.json"):
+            meta = json.loads(page.read_text(encoding="utf-8"))
+            for group in meta["groups"]:
+                for item in group:
+                    bound = self.service.finding(item["id"])
+                    self.assertEqual((bound["type"],bound["revision"],bound["line"]),
+                                     (meta["type"],item["revision"],item["line"]))
 
     def reserve(self, size=1):
         offer = self.service.tasks(size)

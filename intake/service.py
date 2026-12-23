@@ -11,10 +11,11 @@ import time
 
 import contribute
 from rule_drafts import template
+from . import findings
 from .github import Conflict
 from .validation import canonical, check
 
-FINAL = {"closed", "merged", "expired", "conflict", "previewed"}
+FINAL = {"closed", "merged", "expired", "conflict", "previewed", "resolved"}
 WORK = {"reserving", "queued", "publishing"}
 REVIEW = {"in_review", "changes_requested"}
 MAX_DRAFT = 32768
@@ -119,7 +120,7 @@ class Service:
     def _save(self, db, job, delay=0):
         now = int(self.now())
         job["updated"] = now
-        due = None if job["state"] in FINAL or job["state"] == "claimed" or (
+        due = None if (job["state"] in FINAL and not job["attempts"]) or job["state"] == "claimed" or (
             job["state"] == "needs_changes" and not job["pr"]) else now + delay
         db.execute("INSERT OR REPLACE INTO jobs VALUES(?,?,?,?,?)",
                    (job["id"], job["owner"], job["state"], due, json.dumps(job)))
@@ -151,6 +152,10 @@ class Service:
         if full:
             fields += ("drafts", "problems", "feedback")
         result = {k: job[k] for k in fields}
+        if "finding" in job:
+            result.update(kind="finding", findingId=job["finding"]["id"])
+            if full:
+                result.update(finding=job["finding"], report=job["report"])
         if full:
             result["sections"] = self._sections(job["keys"])
         return result
@@ -159,19 +164,31 @@ class Service:
         with self.transaction() as db:
             self._expire(db)
             rows = db.execute("SELECT data FROM jobs WHERE owner=? ORDER BY rowid DESC", (account[0],))
-            jobs = [self._public(json.loads(data), full=False) for data, in rows]
+            jobs = []
+            for data, in rows.fetchall():
+                job = json.loads(data)
+                summary = self._public(job, full=False)
+                if "finding" in job and job["state"] in {"in_review", "feedback"}:
+                    summary["refreshing"] = self._refresh(db, job)
+                jobs.append(summary)
         return dict(submissions=jobs, credit=account[1], preview=self.backend.demo)
+
+    def _refresh(self, db, job):
+        now = int(self.now())
+        if job["attempts"] or now - job["updated"] < 45:
+            return False
+        # Repeated browser polls must not move a pending check to the back of the queue.
+        db.execute("UPDATE jobs SET due=min(coalesce(due, ?), ?) WHERE id=?", (now, now, job["id"]))
+        return True
 
     def status(self, account, identifier):
         with self.transaction() as db:
             self._expire(db)
             job = self._find(db, account[0], identifier)
-            now = int(self.now())
-            refreshing = (job["pr"] is not None and job["state"] not in FINAL | WORK
-                          and not job["attempts"] and now - job["updated"] >= 45)
-            if refreshing:
-                # Repeated browser polls must not move a pending check to the back of the queue.
-                db.execute("UPDATE jobs SET due=min(due, ?) WHERE id=?", (now, identifier))
+            # A maintainer can reopen a closed issue. Sync terminal reports only on demand.
+            watched = (job["state"] in {"in_review", "feedback", "closed", "resolved"}
+                       if "finding" in job else job["pr"] is not None and job["state"] not in FINAL | WORK)
+            refreshing = watched and self._refresh(db, job)
         return dict(self._public(job), refreshing=refreshing)
 
     def tasks(self, size):
@@ -203,14 +220,16 @@ class Service:
         with self.transaction() as db:
             self._expire(db)
             active = [json.loads(row[0]) for row in db.execute(
-                "SELECT data,state FROM jobs WHERE owner=?", (account[0],)) if row[1] not in FINAL]
+                "SELECT data,state FROM jobs WHERE owner=? AND json_extract(data,'$.finding') IS NULL",
+                (account[0],)) if row[1] not in FINAL]
             for job in active:
                 if keys == job["keys"]:
                     return self._public(job)
             require(len(active) < 5 and all(j["pr"] for j in active),
                     "Finish the current assignment before reserving another.", 409)
             require(not self._held(db).intersection(keys), "Already reserved. Pick another assignment.", 409)
-            recent = db.execute("SELECT count(*) FROM jobs WHERE owner=? AND json_extract(data,'$.created')>?",
+            recent = db.execute("SELECT count(*) FROM jobs WHERE owner=? AND json_extract(data,'$.finding') IS NULL "
+                                "AND json_extract(data,'$.created')>?",
                                 (account[0], int(self.now()) - 86400)).fetchone()[0]
             require(recent < 20, "Daily assignment limit reached.", 429)
             now = int(self.now())
@@ -221,7 +240,68 @@ class Service:
             self._save(db, job)
         return self._public(job)
 
+    def finding(self, key):
+        record = findings.catalog().get(key) if isinstance(key, str) else None
+        require(record, "This finding is unavailable. Reopen it from the findings page.", 404)
+        return record
+
+    def report(self, account, data, identifier=None):
+        require(data.get("publish") is True, "Confirm publication of this report.")
+        fields = {"report", "publish", "version"} if identifier else {"report", "publish", "finding"}
+        if not identifier and "credit" in data:
+            fields.update({"credit", "creditConsent"})
+            require(data.get("creditConsent") is True and isinstance(data["credit"], str)
+                    and re.fullmatch(r"[a-zA-Z0-9א-ת][a-zA-Z0-9א-ת .'-]{0,59}", data["credit"]),
+                    "Use a short display name without links or markup.")
+        report = data.get("report")
+        require(set(data) == fields and isinstance(report, dict) and set(report) == {"text", "source"},
+                "Include your observations and the source.")
+        for field, limit in (("text", 3000), ("source", 600)):
+            value = report[field]
+            require(isinstance(value, str) and 5 <= len(value.strip()) <= limit and len(value) <= limit
+                    and not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]", value),
+                    "Check your observations and source. Use at least five characters in each.")
+            report[field] = value.strip()
+
+        now = int(self.now())
+        record = None if identifier else self.finding(data["finding"])
+        with self.transaction() as db:
+            if identifier:
+                job = self._find(db, account[0], identifier)
+                require("finding" in job, "Expected a finding report.")
+                version = data["version"]
+                require(type(version) is int and version > 0, "Supply a revision number.")
+                if report == job["report"] and version in (job["version"], job["version"] - 1):
+                    return self._public(job)
+                require(version == job["version"], "This copy is stale. Reload before editing.", 409)
+                require(job["state"] in ("in_review", "feedback"), "This report cannot be edited.", 409)
+                require(version < 20, "Revision limit reached. Contact a maintainer.", 429)
+            else:
+                # One report per browser account and evidence ID, including retries after a lost reply.
+                row = db.execute("SELECT data FROM jobs WHERE owner=? AND json_extract(data, '$.finding.id')=?",
+                                 (account[0], record["id"])).fetchone()
+                if row:
+                    job = json.loads(row[0])
+                    require(job["report"] == report and job["credit"] == data.get("credit", ""),
+                            "You already submitted this finding. Reopen it in My submissions.", 409)
+                    return self._public(job)
+                recent = db.execute("SELECT count(*) FROM jobs WHERE owner=? AND json_extract(data,'$.finding.id') "
+                                    "IS NOT NULL AND json_extract(data,'$.created')>?",
+                                    (account[0], now - 86400)).fetchone()[0]
+                require(recent < 20, "Daily report limit reached.", 429)
+                context = record["row"].get("section") or record["row"].get("cited_section")
+                title = record["title"] + (f" · §{context}" if context else "")
+                job = dict(id=secrets.token_hex(16), owner=account[0], created=now, finding=record,
+                           title=f"{title} · #{record['line']}", keys=[],
+                           credit=data.get("credit", ""), version=0, issue=None, pr=None, expires=None,
+                           feedback=[], problems={}, drafts={})
+            job.update(report=report, version=job["version"]+1, state="publishing", notice="", attempts=0)
+            self._save(db, job)
+        return self._public(job)
+
     def submit(self, account, identifier, data, *, patch=False):
+        if patch and "report" in data:
+            return self.report(account, data, identifier)
         require(set(data) <= {"version", "drafts", "publish", "credit"} and data.get("publish") is True,
                 "Confirm publication of the checked drafts.")
         version, drafts = data.get("version"), data.get("drafts")
@@ -231,6 +311,7 @@ class Service:
         with self.transaction() as db:
             self._expire(db)
             job = self._find(db, account[0], identifier)
+            require("finding" not in job, "Expected a section assignment.")
             keys = set(job["keys"])
             require(drafts.keys() <= keys and (patch or drafts.keys() == keys),
                     "Submit exactly your assigned keys, or patch only corrected sections.")
@@ -255,7 +336,12 @@ class Service:
 
     def _step(self, job):
         state = job["state"]
-        if state in WORK and not job["pr"] and job["expires"] <= self.now():
+        if "finding" in job:
+            if self.backend.demo:
+                job["state"] = "previewed"
+            else:
+                job["issue"], job["state"], job["feedback"] = self.backend.finding_review(job)
+        elif state in WORK and not job["pr"] and job["expires"] <= self.now():
             job["state"] = "expired"
         elif state in WORK and any(k not in self.queue for k in job["keys"]):
             raise Conflict("Source revision changed. Please choose another assignment.")

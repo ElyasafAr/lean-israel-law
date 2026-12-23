@@ -20,6 +20,9 @@ COPY --from=prover /opt/lean /opt/lean
 COPY tools/contribute.py tools/parse.py tools/rule_drafts.py tools/rule_interactions.py tools/RuleInteractions.lean tools/validation.py tools/
 COPY docs/data/laws.json docs/data/
 COPY docs/data/search/manifest.json docs/data/search/
+COPY docs/data/results.json docs/data/
+COPY docs/data/evidence docs/data/evidence/
+COPY tools/finding_categories.json tools/
 COPY contributions/sources contributions/sources/
 COPY contributions/drafts contributions/drafts/
 COPY site-src/mark.svg site-src/reading.webp site-src/
@@ -27,5 +30,5 @@ COPY site-src/fonts site-src/fonts/
 COPY lean-toolchain LICENSE NOTICE.md ./
 COPY intake/*.py intake/start.sh intake/
 COPY intake/static intake/static/
-RUN gosu intake lean --version && gosu intake python -c "import intake, contribute; from intake.validation import lean; assert contribute.inventory() and not lean('example : 2 + 2 = 4 := by decide')"
+RUN gosu intake lean --version && gosu intake python -c "from intake.findings import catalog; import contribute; from intake.validation import lean; assert catalog() and contribute.inventory() and not lean('example : 2 + 2 = 4 := by decide')"
 CMD ["sh", "intake/start.sh"]
