@@ -17,13 +17,13 @@
       <button type="button" id="logout" data-en="Sign out" hidden>יציאה</button></div>
   </div></header>
   <main class="wrap">
-    <p id="preview" hidden data-en="Local preview · Real Lean checks. Nothing is published or sent for review.">תצוגה מקומית · הבדיקה ב־Lean אמיתית. שום דבר לא יפורסם או יישלח לבדיקה אנושית.</p>
+    <p id="preview" hidden data-en="Local preview · Section drafts run through Lean. Nothing is published or sent for review.">תצוגה מקומית · טיוטות סעיפים נבדקות ב־Lean. שום דבר לא יפורסם או יישלח לבדיקה אנושית.</p>
     <div id="message" role="alert" tabindex="-1" hidden></div>
     <div id="start">
       <section class="banner">
         <p class="kicker" data-en="Volunteer workspace">מרחב התנדבות</p>
         <h1 data-en="Put a law to the test">מעמידים את החוק למבחן</h1>
-        <p data-en="Choose a section, describe one rule and test it with examples. A human reviewer will check the interpretation.">בוחרים סעיף, מנסחים כלל אחד ובודקים אותו בעזרת דוגמאות. צוות הפרויקט יבדוק את הפרשנות.</p>
+        <p data-en="Test a section with examples or check a finding against the source. Follow both reviews here.">אפשר לנסח כלל לסעיף בחוק או לבדוק ממצא מול המקור. כאן אפשר לעקוב אחרי שתי הבדיקות.</p>
       </section>
       <form class="panel" id="login" hidden>
         <h2 data-en="Open your workspace">כניסה למרחב האישי</h2>
@@ -43,6 +43,7 @@
             <button value="10" aria-pressed="false" data-en="10 sections">10 סעיפים</button>
           </div>
           <button id="pick" class="primary" data-en="Find a task">איתור משימה</button>
+          <p><a href="https://matanpaul.github.io/lean-israel-law/findings.html" data-en="Browse findings to review">בחירת ממצא לבדיקה</a></p>
           <div id="offer" hidden>
             <h3 dir="auto" id="offerTitle"></h3>
             <div id="sample"></div>
@@ -51,7 +52,7 @@
           </div>
         </section>
         <section class="panel">
-          <div class="bar"><h2 data-en="My submissions">ההגשות שלי</h2><button id="refresh" data-en="Refresh">רענון</button></div>
+          <div class="bar"><h2 id="mySubmissions" tabindex="-1" data-en="My submissions">ההגשות שלי</h2><button id="refresh" data-en="Refresh">רענון</button></div>
           <div id="history"></div>
           <div id="browserInfo" hidden>
             <p data-en="Return here in this browser for up to 90 days. Clearing cookies or closing a private window ends access to your work.">אפשר לחזור להגשות בדפדפן הזה עד 90 יום. מחיקת עוגיות או סגירת חלון גלישה פרטית תנתק את הגישה לעבודה שלכם.</p>
@@ -63,7 +64,7 @@
     </div>
 
     <article id="work" hidden>
-      <div class="bar"><button id="back" data-en="All assignments">כל המשימות</button>
+      <div class="bar"><button id="back" data-en="My submissions">ההגשות שלי</button>
         <button id="update" data-en="Check status">בדיקת מצב</button></div>
       <h1 id="title" dir="auto" tabindex="-1"></h1>
       <div class="status" role="status">
@@ -75,7 +76,7 @@
         <summary data-en="View saved draft">צפייה בטיוטה שנשמרה</summary>
         <pre dir="ltr" id="saved"></pre>
       </details>
-      <div class="columns">
+      <div class="columns" id="sectionPanels">
         <section class="panel">
           <div class="bar"><h2 data-en="Source text">נוסח המקור</h2>
             <a id="source" target="_blank" rel="noopener" data-en="Full text ↗">לנוסח המלא ↖</a></div>
@@ -97,6 +98,33 @@
             </label>
             <button class="primary" id="send" data-en="Check and submit">בדיקה והגשה</button>
           </form>
+        </section>
+      </div>
+      <div class="columns" id="findingPanels" hidden>
+        <section class="panel">
+          <p id="category" class="kicker"></p>
+          <h2 id="law" dir="auto"></h2>
+          <dl id="context"></dl>
+          <a id="original" target="_blank" rel="noopener"></a>
+          <p class="hint" data-en="Compare the text with the official version in force on the relevant date. A flag alone does not establish an error.">השוו את הטקסט לנוסח הרשמי במועד הרלוונטי. סימון הממצא לבדו אינו מעיד על טעות.</p>
+          <details><summary data-en="Finding ID">מזהה הממצא</summary><code id="recordId" dir="ltr"></code></details>
+        </section>
+        <section class="panel">
+          <h2 data-en="Your review">הבדיקה שלך</h2>
+          <form id="reportForm">
+            <label for="observations" data-en="What did you find?">מה מצאת?</label>
+            <p class="hint" id="observationHint" data-en="Explain what you checked and what remains uncertain. If you used AI, say what you verified yourself.">הסבירו מה בדקתם ומה עדיין לא ברור. אם נעזרתם בבינה מלאכותית, ציינו מה אימתתם בעצמכם.</p>
+            <textarea id="observations" dir="auto" rows="5" required minlength="5" maxlength="3000" aria-describedby="observationHint"></textarea>
+            <label for="reference" data-en="Official source, section and effective date">מקור רשמי, סעיף ותאריך תחולה</label>
+            <textarea id="reference" dir="auto" rows="2" required minlength="5" maxlength="600"></textarea>
+            <div id="nameBox">
+              <label><input id="nameConsent" type="checkbox"> <span data-en="Include a public name for credit (optional)">הוספת שם לקרדיט פומבי (רשות)</span></label>
+              <input type="text" id="byline" maxlength="60" dir="auto" hidden aria-label="שם לתצוגה / Display name">
+            </div>
+            <label id="publication"><input id="agree" type="checkbox" required> <span data-en="I agree to publish this report on GitHub through the project account for human review. I left out private information.">אני מסכים/ה לפרסום הדיווח ב־GitHub דרך חשבון הפרויקט לבדיקה אנושית. לא כללתי מידע פרטי.</span></label>
+            <button id="reportSend" class="primary" type="submit"></button>
+          </form>
+          <p id="tracking" class="hint" data-en="Return to My submissions in this browser to see the team’s response. Clearing cookies or closing a private window ends access.">כדי לראות את תשובת הצוות חזרו ל״ההגשות שלי״ בדפדפן הזה. מחיקת עוגיות או סגירת חלון גלישה פרטית תנתק את הגישה.</p>
         </section>
       </div>
     </article>

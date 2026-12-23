@@ -9,6 +9,7 @@ git archive "$rev" -- \
   tools/contribute.py tools/parse.py tools/rule_drafts.py tools/rule_interactions.py \
   tools/validation.py tools/RuleInteractions.lean lean-toolchain \
   docs/data/laws.json docs/data/search/manifest.json contributions/sources \
+  docs/data/evidence docs/data/results.json tools/finding_categories.json \
   site-src/mark.svg site-src/reading.webp site-src/fonts LICENSE NOTICE.md | tar -x -C "$out"
 cp "$out/intake/Dockerfile" "$out/Dockerfile"
 # The production queue reads accepted section IDs live from main. Only the

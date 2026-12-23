@@ -63,6 +63,7 @@ class Application:
         require(not origin or origin == env["wsgi.url_scheme"] + "://" + env.get("HTTP_HOST", ""),
                 "Use the service origin.", 403)
         auth = env.get("HTTP_AUTHORIZATION", "")
+        finding = re.fullmatch(r"/findings/([0-9a-f]{64})", path)
         if visitors and not auth:
             if method != "GET":
                 require(origin and env["wsgi.url_scheme"] == "https"
@@ -72,17 +73,21 @@ class Application:
                 require(not body(env), "Send an empty object.")
                 visitors.session(env, headers, end=method == "DELETE")
                 return 200, {"session": method == "POST"}
-            if path == "/tasks" and method == "GET":
+            if (path == "/tasks" or finding) and method == "GET":
                 visitors.limit(env, "browse")
             else:
                 account = visitors.account(env)
                 require(account, "Please enable cookies and reopen the workspace.", 401)
-                if method in {"POST", "PATCH"} and (path in {"/claim", "/submit"}
+                if method in {"POST", "PATCH"} and (path in {"/claim", "/submit", "/findings"}
                                                     or path.startswith("/submissions/")):
-                    visitors.limit(env, "claim" if path == "/claim" else "submit")
+                    visitors.limit(env, "claim" if path in {"/claim", "/findings"} else "submit")
         else:
             token = auth[7:] if auth.startswith("Bearer ") else ""
             account = service.auth(self.preview_key or token)
+        if finding and method == "GET":
+            return 200, service.finding(finding[1])
+        if path == "/findings" and method == "POST":
+            return 202, service.report(account, body(env))
         if path == "/tasks" and method == "GET":
             params = parse_qs(env.get("QUERY_STRING", ""), keep_blank_values=True)
             value = params.get("size", ["1"])

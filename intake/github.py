@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 
 import contribute
-from . import ROOT
+from . import ROOT, findings
 from .auth import AppToken, request_json
 from .validation import canonical
 
@@ -182,6 +182,53 @@ class GitHub:
             if visible and visible["number"] == pr["number"] and visible["head"]["sha"] == head:
                 return pr["number"], head
         raise RuntimeError("Unconfirmed review revision")
+
+    def finding_review(self, job):
+        """Publish once per report/version and sync the human review on that same issue."""
+        number, version = job["issue"], job["version"]
+        marker = findings.marker(job, 1)
+
+        def ours(row, prefix=marker):
+            return row["user"]["login"] == self.login and (row.get("body") or "").startswith(prefix)
+
+        if number:
+            issue = self.api(f"issues/{number}")
+            if issue["number"] != number or "pull_request" in issue or not ours(issue):
+                raise Conflict("The original report changed. Contact a maintainer.")
+        else:
+            # Recover a write interrupted after GitHub received it, including an already closed issue.
+            since = datetime.fromtimestamp(job["created"] - 300, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            matches = [i for i in self.pages("issues", state="all", creator=self.login, since=since)
+                       if "pull_request" not in i and ours(i)]
+            if len(matches) > 1:
+                raise Conflict("Multiple reviews found. Contact a maintainer.")
+            if matches:
+                issue = matches[0]
+            else:
+                title = f"[finding-{job['finding']['type']}] {job['finding']['title']} · row {job['finding']['line']}"
+                issue = self.api("issues", "POST", dict(title=title[:240], body=findings.message(job, self.repo)))
+            number = issue["number"]
+
+        comments = list(self.pages(f"issues/{number}/comments"))
+        boundary = 0
+        if version > 1:
+            prefix = findings.marker(job, version)
+            posted = next((c for c in comments if ours(c, prefix)), None)
+            if not posted:
+                if issue["state"] != "open" or issue.get("locked") or job["state"] != "publishing":
+                    raise Conflict("The review changed. Your latest edit could not be confirmed.")
+                posted = self.api(f"issues/{number}/comments", "POST", {"body": findings.message(job, self.repo)})
+            boundary = posted["id"]
+
+        feedback = [dict(author=c["user"]["login"], text=c["body"][:4000], key="",
+                         at=c["created_at"], current=c["id"] > boundary) for c in comments
+                    if c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR")
+                    and c["user"]["login"] != self.login and c.get("body")]
+        if issue["state"] == "closed":
+            state = "resolved" if issue.get("state_reason") == "completed" else "closed"
+        else:
+            state = "feedback" if any(c["current"] for c in feedback) else "in_review"
+        return number, state, feedback[-80:]
 
     def review(self, job):
         n = job["pr"]

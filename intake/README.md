@@ -20,7 +20,24 @@ assistant. The service does not call a model.
    decide whether to include the draft. Lean checks the written implication and
    examples. It cannot decide whether the model faithfully represents the law.
 
-Your first reservation starts a private session lasting up to 90 days.
+### Submit a finding
+
+From [Findings](https://matanpaul.github.io/lean-israel-law/findings.html),
+choose **View evidence** and select the exact record if several citations
+share a row. Choose **Submit review**. Describe what you checked and cite the
+source, section and relevant date. Explain any uncertainty or AI assistance.
+You can add a public display name. Leave private details out.
+
+After you confirm, the project account posts the report for human review
+in a public issue. Open **My submissions** to see replies and send corrections
+on the same issue. This takes no section reservation and runs no Lean proof.
+The original report and corrections remain public. Closing an issue records
+the review status. A maintainer separately documents any
+[finding decision](../tools/FINDING_REVIEW.md).
+
+### Browser access
+
+Your first reservation or report starts a private session lasting up to 90 days.
 Anyone using that browser profile can access it. Clearing cookies, closing a
 private window, or choosing **Forget this browser** ends your access. Keep
 a local copy. There is no email recovery. Signing out with an existing personal
@@ -65,11 +82,13 @@ formatted draft. Every ID belongs to one account.
 | GET | `/mode` | Reports preview mode. Public deployments also report `public` and whether a guest `session` is active. |
 | POST / DELETE | `/session` | Public deployments accept `{}` with a matching HTTPS Origin. Start or reuse a browser session, or revoke it. Returns 200. |
 | GET | `/tasks?size=5` | Offers one batch with ordered keys, pinned text, source links, paths and templates. No reservation. |
+| GET | `/findings/{finding_id}` | Returns one record from the bundled evidence snapshot. Available to guests before a session starts. |
+| POST | `/findings` | Accepts `finding` (64-character evidence ID), `publish:true`, and `report` with `text` (5–3,000 characters) and `source` (5–600). A public display name requires both `credit` and `creditConsent:true`. |
 | POST | `/claim` | Accepts `{"keys":[...],"publish":true}`. Returns the assignment ID and a status location. |
 | GET | `/submissions` | Lists your work and current status. |
 | GET | `/submissions/{id}` | Returns sections, drafts, version, status, validation problems and reviewer feedback. |
 | POST | `/submit` | Accepts `id`, `version`, `publish:true` and the full `drafts` object keyed by section. Optional `credit:true` uses the account display name. |
-| PATCH | `/submissions/{id}` | Accepts the current `version`, `publish:true` and a nonempty subset of complete replacement drafts. All sections are rechecked. |
+| PATCH | `/submissions/{id}` | Send the current `version`, `publish:true` and either a complete replacement `report` for a finding or a nonempty subset of complete replacement `drafts` for sections. |
 
 Assignment writes return 202 and a `Location` header. Use the same ID throughout.
 Poll every few seconds while work is pending and back off during review.
@@ -84,9 +103,20 @@ Times are Unix seconds except reviewer timestamps, which use ISO 8601.
 | `queued`, `publishing` | Checks or publication are in progress. A temporary outage sets `notice` and retries automatically. |
 | `needs_changes` | Inspect `problems` by section key. Fix and PATCH. |
 | `in_review`, `changes_requested` | Inspect `feedback`. Correct the same submission when needed. |
+| `feedback` | A maintainer replied on the finding. Read the reply and update the report if needed. |
+| `resolved` | The reviewer marked the finding review complete. Other closure reasons show as `closed`. |
 | `merged`, `closed` | Review finished with or without inclusion. Interpretation remains provisional. |
 | `expired`, `conflict` | Read the notice and pick again, or ask the maintainer to reconcile an existing submission. |
-| `previewed` | Local proof checks passed. Nothing was published. |
+| `previewed` | A local report was saved or section proof checks passed. Nothing was published. |
+
+Finding jobs have `kind: "finding"` and `findingId`. Use the private submission
+ID from the 202 response for all status reads and edits. Reports are limited
+to one thread per account and evidence ID, 20 new reports daily per account
+and 20 versions per thread. New guest reports share the public reservation
+quota. Edits share the submission quota. Keep the marker at the top of each
+bot issue and comment so the worker can recover after an interrupted write.
+Only comments from owners, members and collaborators appear as feedback.
+Reopening a closed issue is detected on the next eligible detail refresh.
 
 A replay of the same claim or accepted payload returns the existing record.
 A stale edit gets 409. Reload before retrying. Other errors include 400 for
