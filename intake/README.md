@@ -24,13 +24,15 @@ assistant. The service does not call a model.
 
 From [Findings](https://matanpaul.github.io/lean-israel-law/findings.html),
 choose **View evidence** and select the exact record if several citations
-share a row. Choose **Submit review**. Describe what you checked and cite the
+share a row. Choose **Open report form**. Describe what you checked and cite the
 source, section and relevant date. Explain any uncertainty or AI assistance.
 You can add a public display name. Leave private details out.
 
-After you confirm, the project account posts the report for human review
-in a public issue. Open **My submissions** to see replies and send corrections
-on the same issue. This takes no section reservation and runs no Lean proof.
+Choose **Publish report for review** to post the report publicly on GitHub
+through the project account. The team must review and approve any site change.
+Open **My submissions** in the same browser to check the status, see replies
+and send corrections on the same issue. No GitHub account or section
+reservation is required. Reporting a finding runs no Lean proof.
 The original report and corrections remain public. Closing an issue records
 the review status. A maintainer separately documents any
 [finding decision](../tools/FINDING_REVIEW.md).
