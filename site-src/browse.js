@@ -641,29 +641,14 @@
     return value || "—";
   }
 
-  function evidenceLink(type, row, details = null, credit = false) {
-    const report = data[type];
-    const issue = new URL("https://github.com/matanpaul/lean-israel-law/issues/new");
-    issue.searchParams.set("title", "[finding-" + type + "] " + String(row[0]).slice(0, 100));
-    const body = [
-      tr(...reports[type].label) + " · " + data.counts.latest_revision,
-      location.href,
-      ...(details || [$("#raw-report").href]),
-      report.head.map((key, i) => key + ": " + row[i]).join("\n"),
-      tr("איזו הפניה בדקתי ומה מצאתי?", "Which citation did I check and what did I find?"),
-      tr("קישור למקור הרשמי, סעיף ותאריך תחולה", "Official source, section and effective date"),
-      tr("אם נעזרתי ב־AI, מה בדקתי בעצמי?", "If I used AI, what did I verify myself?"),
-      !details ? tr("קרדיט באתר (רשות): השאירו ריק כדי לוותר", "Optional site credit: leave blank to decline")
-        : credit ? tr("ארצה קרדיט באתר בשם הבא", "I would like site credit under this name")
-        : tr("ללא קרדיט באתר", "No site credit requested")
-    ];
-    issue.searchParams.set("body", body.join("\n\n"));
-    const action = details
-      ? link(issue.href, tr("פתיחת טיוטה לרשומה זו", "Open draft for this record"), "rv-btn evidence-draft")
-      : link(issue.href, tr("שליחת אסמכתה", "Submit evidence"), "evidence-link");
-    action.target = "_blank";
-    action.rel = "noopener";
-    return action;
+  function workspaceURL(id) {
+    const url = new URL($("#report-history").href);
+    url.searchParams.set("lang", document.documentElement.lang);
+    if (id) {
+      url.hash = "";
+      url.searchParams.set("finding", id);
+    }
+    return url.href;
   }
 
   const machineLabels = {
@@ -680,13 +665,11 @@
   function evidenceRecord(type, row, meta, item) {
     const card = el("div");
     const fieldsList = el("dl");
-    const details = [];
     function add(name, value, cls) {
       if (!value) return;
       const dd = el("dd", null, cls);
       dd.append(el(cls === "finding-id" ? "code" : "bdi", value));
       fieldsList.append(el("dt", name), dd);
-      details.push(name + " · " + value);
     }
     const column = key => row[data[type].head.indexOf(key)];
     add(tr("דבר חקיקה", "Instrument"), item.instrument || column("name"));
@@ -721,27 +704,20 @@
     }
     const sources = el("div", null, "evidence-sources");
     const csv = $("#raw-report").href.replace("/blob/main/", "/blob/" + (meta.csv_commit || "main") + "/") + "#L" + item.line;
-    details.push(csv);
     if (column("knesset_id")) sources.append(link(knesset(column("knesset_id")), tr("מאגר הכנסת", "Knesset registry")));
     if (item.revision) {
       const url = "https://he.wikisource.org/w/index.php?oldid=" + item.revision;
       sources.append(link(url, tr("גרסת ויקיטקסט ", "Wikisource revision ") + item.revision, "pinned-source"));
-      details.push(url);
     } else {
       sources.append(el("p", tr("אין גרסת ויקיטקסט מזוהה לרשומה זו.", "No pinned Wikisource revision for this record.")));
     }
     sources.append(link(csv, tr("שורת CSV מספר ", "CSV line ") + item.line, "evidence-csv"));
 
     const review = el("div", null, "evidence-review");
-    const consent = el("input");
-    consent.type = "checkbox";
-    const choice = el("label");
-    choice.append(consent, tr("ארצה קרדיט באתר אם הבדיקה תתקבל", "Credit me on the site if my review is accepted"));
-    const draft = evidenceLink(type, row, details);
-    consent.onchange = () => { draft.href = evidenceLink(type, row, details, consent.checked).href; };
-    review.append(el("p", tr("השוו לנוסח הרשמי לפני שליחה. רק שליחה ב־GitHub תפרסם את הדיווח עם שם המשתמש שלכם.",
-      "Check the official text first. GitHub publishes your review under your username only when you submit it.")), choice, draft);
-    card.append(fieldsList, sources, review);
+    review.append(link(workspaceURL(item.id), tr("שליחת בדיקה", "Submit review"), "rv-btn evidence-draft"),
+      el("p", tr("בטופס יופיעו פרטי הממצא הזה. אפשר להגיש ולעקוב בלי חשבון GitHub.",
+        "The form includes this record. Submit and track your review without a GitHub account.")));
+    card.append(review, fieldsList, sources);
     return card;
   }
 
@@ -775,7 +751,7 @@
     return group;
   }
 
-  async function showEvidence(type, row) {
+  async function showEvidence(type, row, submit = false) {
     const dialog = $("#evidence");
     const status = el("p", tr("טעינת אסמכתאות…", "Loading evidence…"));
     status.setAttribute("role", "status");
@@ -808,13 +784,18 @@
           !Array.isArray(meta.groups) || !Array.isArray(items) || !items.length ||
           (type === "external" && items.length !== row[data.external.head.indexOf("references")]) ||
           items.some(item =>
-            typeof item.id !== "string" || !item.id || !Number.isSafeInteger(item.line) || item.line < 2 ||
+            typeof item.id !== "string" || !/^[a-f0-9]{64}$/.test(item.id) || !Number.isSafeInteger(item.line) || item.line < 2 ||
             (item.revision !== null && (!Number.isSafeInteger(item.revision) || item.revision < 1)) ||
             !Array.isArray(item.candidates) || item.candidates.some(c => typeof c !== "string") ||
             !Object.hasOwn(machineLabels, item.result) ||
             !Object.hasOwn(explanations, item.explanation))) throw Error("Invalid evidence");
       if (items.some(item => type === "external" ? item.citation !== row[0]
           : type !== "coverage" && item.instrument !== row[0])) throw Error("Stale evidence");
+      if (submit && items.length === 1) {
+        dialog.close();
+        location.assign(workspaceURL(items[0].id));
+        return;
+      }
       const group = evidenceGroup(type, row, meta, items);
       status.className = "sr";
       status.textContent = tr("האסמכתאות נטענו", "Evidence loaded");
@@ -825,16 +806,20 @@
     }
   }
 
-  function evidenceButton(type, row) {
-    const button = el("button", tr("עיון במקור", "View evidence"), "view-evidence");
+  function evidenceButton(type, row, submit = false) {
+    const grouped = type === "external" && row[data[type].head.indexOf("references")] > 1;
+    const action = grouped ? tr("בחירת הפניה לבדיקה", "Choose a citation") : tr("שליחת בדיקה", "Submit review");
+    const button = el("button", submit ? action : tr("עיון במקור", "View evidence"),
+      submit ? "evidence-link" : "view-evidence");
     button.type = "button";
-    button.setAttribute("aria-haspopup", "dialog");
+    if (!submit || grouped) button.setAttribute("aria-haspopup", "dialog");
     button.setAttribute("aria-label", button.textContent + " · " + row[0]);
-    button.onclick = () => showEvidence(type, row);
+    button.onclick = () => showEvidence(type, row, submit);
     return button;
   }
 
   function renderReports() {
+    $("#report-history").href = workspaceURL();
     const group = $("#categories");
     const select = $("#type");
     const requested = params.get("type");
@@ -986,7 +971,7 @@
         content.append(instrument ? link(wiki(row[0]),value,"law-title") : value);
         if (!laws && col === columns[0]) {
           const type = $("#type").value;
-          content.append(evidenceButton(type, row), evidenceLink(type, row));
+          content.append(evidenceButton(type, row), evidenceButton(type, row, true));
         }
         if (instrument && matchedAliases.has(row)) {
           const hint = el("small", tr("נמצא לפי ", "Matched on "));

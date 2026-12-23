@@ -306,8 +306,11 @@ A transition clause may deliberately cite an earlier law.
 Choose **View evidence** on a [finding](https://matanpaul.github.io/lean-israel-law/findings.html?type=ambiguous).
 The panel identifies the source revision when known, the CSV line, the
 machine result and its limits. A grouped title opens individual citations.
-The draft link prepares a review for you to check before posting. Site
-credit is optional.
+Choose **Submit review**, describe your check and cite the official source.
+The project account publishes the report for human review after you confirm.
+Public credit is optional. Return to [My submissions](https://volunteer-production-9d45eae4.up.railway.app/?lang=en#history)
+in the same browser to read feedback or correct your report. You can do
+this without a GitHub account.
 
 Use `python3 tools/finding_evidence.py` to export the [local evidence
 file](tools/FINDING_REVIEW.md) for every CSV row, including records outside
