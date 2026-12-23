@@ -7,6 +7,7 @@ import secrets
 from .service import require, token_hash
 
 COOKIE = "__Host-volunteer"
+BADGE = "__Host-volunteer-count"
 LIFETIME = 90 * 86400
 # Rolling windows in seconds, per network and across the service. Deleting cookies
 # cannot reset the limits on creating GitHub work or running the prover.
@@ -25,6 +26,7 @@ class Visitors:
         with service.transaction() as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS visitor_salt(id INTEGER PRIMARY KEY, salt BLOB);
+                CREATE TABLE IF NOT EXISTS badge_sessions(session TEXT PRIMARY KEY, badge TEXT UNIQUE NOT NULL);
                 CREATE TABLE IF NOT EXISTS requests(kind TEXT, network BLOB, at INTEGER, until INTEGER);
                 CREATE INDEX IF NOT EXISTS recent ON requests(kind, at);
                 CREATE INDEX IF NOT EXISTS cleanup ON requests(until);
@@ -54,14 +56,46 @@ class Visitors:
             db.execute("INSERT INTO requests VALUES(?,?,?,?)",
                        (kind, network, now, now + LIMITS[kind][-1][0]))
 
-    def account(self, env):
-        values = re.findall(r"(?:^|;\s*)" + COOKIE + r"=([A-Za-z0-9_-]{43})(?=;|$)",
+    @staticmethod
+    def _cookie(env, name):
+        values = re.findall(r"(?:^|;\s*)" + name + r"=([A-Za-z0-9_-]{43})(?=;|$)",
                             env.get("HTTP_COOKIE", ""))
-        if len(values) != 1:
+        return token_hash(values[0]) if len(values) == 1 else None
+
+    def account(self, env):
+        digest = self._cookie(env, COOKIE)
+        if not digest:
             return None
         with self.service.transaction() as db:
             return db.execute("SELECT owner, '' FROM sessions WHERE digest=? AND expires>?",
-                              (token_hash(values[0]), int(self.service.now()))).fetchone()
+                              (digest, int(self.service.now()))).fetchone()
+
+    def enable_badge(self, env, headers):
+        # Only an authenticated first-party visit can provision the Pages count.
+        # This independent random value cannot authenticate any workspace route.
+        now = int(self.service.now())
+        with self.service.transaction() as db:
+            digest = self._cookie(env, COOKIE)
+            row = db.execute("SELECT badge,expires FROM sessions LEFT JOIN badge_sessions ON session=digest "
+                             "WHERE digest=? AND expires>?",
+                             (digest, now)).fetchone()
+            if not row or (row[0] and row[0] == self._cookie(env, BADGE)):
+                return
+            token = secrets.token_urlsafe(32)
+            db.execute("INSERT OR REPLACE INTO badge_sessions VALUES(?,?)", (digest, token_hash(token)))
+        headers.append(("Set-Cookie", f"{BADGE}={token}; Max-Age={row[1]-now}; Path=/; Secure; HttpOnly; SameSite=None"))
+
+    def badge_count(self, env):
+        digest = self._cookie(env, BADGE)
+        if not digest:
+            return 0
+        with self.service.transaction() as db:
+            account = db.execute("SELECT owner, '' FROM sessions JOIN badge_sessions ON session=digest "
+                                 "WHERE badge=? AND expires>?",
+                                 (digest, int(self.service.now()))).fetchone()
+        if not account:
+            return 0
+        return sum(row["unread"] for row in self.service.listing(account)["submissions"])
 
     def session(self, env, headers, *, end=False):
         account = self.account(env)
@@ -81,7 +115,10 @@ class Visitors:
             db.execute("DELETE FROM accounts WHERE id IN (SELECT owner FROM sessions WHERE expires<=?) "
                        "AND id NOT IN (SELECT owner FROM jobs)", (now,))
             db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
+            db.execute("DELETE FROM badge_sessions WHERE session NOT IN (SELECT digest FROM sessions)")
             if not end:
                 owner = db.execute("INSERT INTO accounts(digest,credit) VALUES(NULL,'')").lastrowid
                 db.execute("INSERT INTO sessions VALUES(?,?,?)", (token_hash(token), owner, now + age))
+        if end:
+            headers.append(("Set-Cookie", f"{BADGE}=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=None"))
         headers.append(("Set-Cookie", f"{COOKIE}={token}; Max-Age={age}; Path=/; Secure; HttpOnly; SameSite=Strict"))

@@ -115,7 +115,81 @@ function passages(container, sections) {
     container.append(el);
   }
 }
+function unreadLabel(count) {
+  return count === 1 ? tr("תגובה חדשה", "1 new reply")
+    : tr(count + " תגובות חדשות", count + " new replies");
+}
+function otherJobs() {
+  return historyRows.filter(job => job.id !== current?.id);
+}
+function badges() {
+  const count = otherJobs().reduce((n, job) => n + (job.unread || 0), current?.unread || 0);
+  $("inbox").hidden = !!current || $("workspace").hidden || !count;
+  for (const id of ["inbox", "mySubmissions", "back", "trackReport"]) {
+    const container = $(id);
+    let badge = container.querySelector(".unread-badge");
+    if (!count) { badge?.remove(); continue; }
+    if (!badge) {
+      badge = text("span", "", "unread-badge");
+      badge.setAttribute("role", "status");
+      container.append(badge);
+    }
+    const label = unreadLabel(count);
+    if (badge.title !== label) {
+      badge.title = label;
+      badge.setAttribute("aria-label", label);
+      badge.textContent = count > 99 ? "99+" : count;
+    }
+  }
+}
+$("inbox").onclick = () => {
+  $("mySubmissions").focus();
+  $("mySubmissions").scrollIntoView();
+};
+
+// Only acknowledge the full reply on screen. Listing, previewing, scrolling
+// past another submission or preloading a hidden tab never marks anything read.
+const awaitingView = new Map();
+let acknowledging, viewed = new Set(), thread;
+const reader = new IntersectionObserver(entries => {
+  if (document.hidden) return;
+  for (const entry of entries) {
+    if (entry.isIntersecting && entry.intersectionRect.height > 0 && awaitingView.has(entry.target)) {
+      viewed.add(awaitingView.get(entry.target));
+      awaitingView.delete(entry.target);
+      reader.unobserve(entry.target);
+      if (!awaitingView.size) acknowledge();
+    }
+  }
+}, {threshold:0.001});
+async function acknowledge() {
+  const job = current;
+  if (!job?.receipt || document.hidden || acknowledging === job) return;
+  acknowledging = job;
+  try {
+    await request("/submissions/" + job.id + "/read", "POST", {receipt:job.receipt});
+    if (current === job) {
+      job.unread = 0;
+      delete job.receipt;
+      delete job.unreadIndices;
+      reader.disconnect();
+      badges();
+    } else if (!pending) scheduleUpdates(true);
+  } catch {
+    // Keep it unread. A stale receipt cannot clear a more recent reply.
+    if (current === job) scheduleUpdates();
+  } finally {
+    if (acknowledging === job) acknowledging = null;
+  }
+}
+function observeReplies() {
+  reader.disconnect();
+  if (document.hidden || !current?.receipt) return;
+  for (const node of awaitingView.keys()) reader.observe(node);
+  if (viewed.size === current.unread) acknowledge();
+}
 function historyView() {
+  badges();
   const list = $("history");
   $("historySync").hidden = !historyRows.some(watched);
   if (!historyRows.length) {
@@ -136,8 +210,9 @@ function historyView() {
     if (job.latestReply) {
       const {author, count, text:body} = job.latestReply;
       const reply = document.createElement("span");
-      reply.className = "reply";
-      reply.append(text("small", [tr("תגובה אחרונה", "Latest reply"), author, count > 1 ? "(" + count + ")" : ""]
+      reply.className = job.unread ? "reply unread" : "reply";
+      const heading = job.unread ? unreadLabel(job.unread) : tr("תגובה אחרונה", "Latest reply");
+      reply.append(text("small", [heading, author, !job.unread && count > 1 ? "(" + count + ")" : ""]
         .filter(Boolean).join(" · ")), text("bdi", body));
       parts.push(reply);
     }
@@ -161,33 +236,54 @@ function stopUpdates() {
 }
 function scheduleUpdates(immediate = false) {
   stopUpdates();
-  const jobs = current ? [current] : historyRows;
-  if (pending || document.hidden || (!current && $("workspace").hidden) || !jobs.some(watched)) return;
+  const jobs = current ? [current, ...otherJobs()] : historyRows;
+  if (pending || document.hidden || (!current && $("workspace").hidden) ||
+      (!immediate && !jobs.some(job => watched(job) || job.unread))) return;
   // The service coalesces GitHub checks. Poll the queue faster only while it is working.
   const normal = jobs.some(checkingNow) ? 2000 : 15000;
   const delay = failures ? Math.min(60000, 5000 * 2 ** (failures - 1)) : normal;
-  timer = setTimeout(poll, immediate ? 0 : delay);
+  timer = setTimeout(() => poll(immediate), immediate ? 0 : delay);
 }
-async function poll() {
+async function poll(resuming) {
   if (pending || document.hidden) return;
   // Background reads never block a click, change the selected task or steal focus.
   const controller = new AbortController();
   background = controller;
   try {
-    const path = current ? "/submissions/" + current.id : "/submissions";
-    const data = await request(path, "GET", undefined, controller.signal);
+    // A new report has no ID yet. Other reviews can still need attention while
+    // the volunteer is writing it. Never replace their form with a list response.
+    const detail = current?.id && (watched(current) || current.unread);
+    const list = resuming || !current || otherJobs().some(job => watched(job) || job.unread);
+    const get = path => request(path, "GET", undefined, controller.signal);
+    if (publicAccess && !token && !session) {
+      const mode = await get("/mode");
+      if (controller.signal.aborted || !mode.session) return;
+      session = true;
+      $("forget").hidden = false;
+    }
+    const [job, data] = await Promise.all([
+      detail && get("/submissions/" + current.id), list && get("/submissions")
+    ]);
     if (controller.signal.aborted) return;
     failures = 0;
     $("syncError").hidden = true;
-    if (current) applyStatus(data);
-    else {
+    if (job) applyStatus(job);
+    if (data) {
       historyRows = data.submissions;
-      historyView();
+      if (current) badges();
+      else historyView();
     }
   } catch (error) {
     if (controller.signal.aborted) return;
     if ([401,403,404,409].includes(error.status)) {
       stopUpdates();
+      if (error.status === 401 && !token) {
+        session = false;
+        historyRows = [];
+        if (current) { current.unread = 0; delete current.receipt; }
+        $("forget").hidden = true;
+        historyView();
+      }
       $("historySync").hidden = $("syncError").hidden = true;
       showError(error, false);
       return;
@@ -198,13 +294,14 @@ async function poll() {
     if (!controller.signal.aborted) scheduleUpdates();
   }
 }
-document.addEventListener("visibilitychange", () => scheduleUpdates(true));
+document.addEventListener("visibilitychange", () => { observeReplies(); scheduleUpdates(true); });
 window.addEventListener("online", () => scheduleUpdates(true));
 window.addEventListener("pageshow", event => { if (event.persisted) scheduleUpdates(true); });
 async function home(openLink = false) {
   const guest = publicAccess && !token;
   const data = guest && !session ? {credit:"", submissions:[]} : await request("/submissions");
   current = null;
+  reader.disconnect();
   dirty = false;
   credit = data.credit;
   historyRows = data.submissions;
@@ -284,16 +381,28 @@ function showState() {
     ? tr("שמור עד ", "Reserved until ") + new Date(job.expires * 1000).toLocaleString(document.documentElement.lang)
     : "";
   $("feedback").replaceChildren();
+  awaitingView.clear();
+  const snapshot = job.id + "/" + job.receipt;
+  if (thread !== snapshot) viewed.clear();
+  thread = snapshot;
   for (const [key, problems] of Object.entries(job.problems)) {
     const note = text("div", "", "note error");
     note.append(text("strong", key), text("div", problems.map(explain).join("\n")));
     $("feedback").append(note);
   }
+  let index = 0;
   for (const message of job.feedback) {
     $("feedback").append(text("div", [message.author, message.key,
-      message.current ? "" : tr("גרסה קודמת", "Earlier revision")].filter(Boolean).join(" · ")
+      message.current === false ? tr("גרסה קודמת", "Earlier revision") : ""].filter(Boolean).join(" · ")
       + "\n" + message.text, "note"));
+    if (message.current !== false) {
+      if (job.unreadIndices?.includes(index) && !viewed.has(index))
+        awaitingView.set($("feedback").lastElementChild, index);
+      index++;
+    }
   }
+  badges();
+  observeReplies();
   if (job.kind === "finding") { showReport(job); return; }
   $("edit").hidden = !editable.includes(job.state);
   $("submitted").hidden = !job.version || !$("edit").hidden;
@@ -350,7 +459,11 @@ function applyStatus(job) {
   }
   // Keep the reader's selection and unsaved corrections on unchanged checks.
   if (job.version === current.version && job.state === current.state && job.notice === current.notice &&
-      job.refreshing === current.refreshing && JSON.stringify(job.feedback) === JSON.stringify(current.feedback)) return;
+      job.refreshing === current.refreshing && job.receipt === current.receipt &&
+      JSON.stringify(job.feedback) === JSON.stringify(current.feedback)) {
+    if (job.receipt) observeReplies();
+    return;
+  }
   openJob(job, current.version !== job.version);
 }
 function promptFor(job) {
@@ -401,6 +514,7 @@ $("login").onsubmit = event => {
 };
 $("signin").onclick = () => {
   stopUpdates();
+  $("inbox").hidden = true;
   $("workspace").hidden = true;
   $("cancelLogin").hidden = $("login").hidden = false;
   $("key").focus();
@@ -409,6 +523,7 @@ $("cancelLogin").onclick = () => {
   $("key").value = "";
   $("message").hidden = $("login").hidden = true;
   $("workspace").hidden = false;
+  badges();
   scheduleUpdates(true);
 };
 $("forget").onclick = () => action(async () => {
@@ -515,7 +630,10 @@ $("back").onclick = $("trackReport").onclick = () => {
     await home();
   });
 };
-$("refresh").onclick = () => action(home);
+$("refresh").onclick = () => action(async () => {
+  if (publicAccess && !token) session = !!(await request("/mode")).session;
+  await home();
+});
 $("update").onclick = () => action(async () => applyStatus(await request("/submissions/" + current.id)));
 window.addEventListener("beforeunload", event => {
   if (dirty) { event.preventDefault(); event.returnValue = ""; }

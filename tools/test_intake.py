@@ -161,6 +161,95 @@ class TestIntake(unittest.TestCase):
         key = next(k for k, f in findings.catalog().items() if f["type"] == "duplicates")
         return dict(finding=key, publish=True, report=dict(text="בדקתי את הנוסח", source="דוגמה לבדיקה בלבד"))
 
+    def test_badge_counts_only_and_review_receipts_are_private(self):
+        self.app = Application(self.service, public=True, railway=True)
+        pages = "https://matanpaul.github.io"
+        a, b = self.start_session(), self.start_session()
+        self.browser("GET", "/submissions", cookie=a)
+        value = self.headers["Set-Cookie"]
+        for attr in ("__Host-volunteer-count=", "HttpOnly", "Secure", "SameSite=None", "Path=/"):
+            self.assertIn(attr, value)
+        badge = value.split(";")[0]
+        self.assertNotIn(badge.split("=")[1].encode(), self.path.read_bytes())
+        self.browser("GET", "/submissions", cookie=a+"; "+badge)
+        self.assertNotIn("Set-Cookie", self.headers)
+        self.assertEqual(self.browser("GET", "/submissions", cookie=badge)[0], 401)
+        self.assertEqual(self.browser("GET", "/submissions", cookie=a, origin=pages)[0], 403)
+        self.assertNotIn("Access-Control-Allow-Origin", self.headers)
+        for origin in ("", "null", "https://elsewhere.github.io", pages+".test"):
+            self.assertEqual(self.browser("GET", "/reply-count", cookie=badge, origin=origin)[0], 403)
+            self.assertNotIn("Access-Control-Allow-Origin", self.headers)
+        self.assertEqual(self.request("GET", "/reply-count", origin=pages)[0], 403)
+
+        def count(cookie):
+            result = self.browser("GET", "/reply-count", cookie=cookie, origin=pages, site="cross-site")
+            self.assertEqual(self.headers["Access-Control-Allow-Origin"], pages)
+            self.assertEqual(self.headers["Access-Control-Allow-Credentials"], "true")
+            self.assertNotIn("Set-Cookie", self.headers)
+            return result
+
+        self.assertEqual(count(badge), (200, {"count":0}))
+        self.browser("POST", "/findings", self.report(), cookie=a)
+        url = self.headers["Location"]
+        notes = [dict(text="Old guidance", current=False), dict(text="One", current=True)]
+        self.backend.finding_review = Mock(return_value=(41, "feedback", notes))
+        self.assertTrue(self.service.work())
+        self.assertEqual(count(badge), (200, {"count":1}))
+        for cookie in ("", a, b, badge+"; "+badge):
+            self.assertEqual(count(cookie), (200, {"count":0}))
+        get = lambda: self.browser("GET", url, cookie=a)[1]
+        receipt = {"receipt":get()["receipt"]}
+        self.assertEqual(get()["unread"], 1)
+        self.assertEqual(self.browser("POST", url+"/read", receipt, cookie=b)[0], 404)
+        self.assertEqual(self.browser("POST", url+"/read", receipt, cookie=badge)[0], 401)
+        self.assertEqual(self.browser("POST", url+"/read", receipt, cookie=a, origin=pages)[0], 403)
+        self.now += 46
+        self.assertEqual(count(badge), (200, {"count":1}))
+        notes.append(dict(text="Two", current=True))
+        self.assertTrue(self.service.work())
+        self.assertEqual(self.browser("POST", url+"/read", receipt, cookie=a)[0], 409)
+        self.assertEqual(count(badge), (200, {"count":2}))
+        receipt = {"receipt":get()["receipt"]}
+        # Reading replies never spends the public submission budget.
+        for _ in range(21):
+            self.assertEqual(self.browser("POST", url+"/read", receipt, cookie=a), (200, {"unread":0}))
+        self.assertNotIn("receipt", get())
+        self.assertEqual(count(badge), (200, {"count":0}))
+        self.now += 46
+        notes.pop()
+        notes.append(dict(text="Replacement", current=True))
+        self.backend.finding_review.return_value = (41, "closed", notes)
+        self.assertEqual(count(badge), (200, {"count":0}))
+        self.assertTrue(self.service.work())
+        self.assertEqual(count(badge), (200, {"count":1}))
+        self.assertEqual(self.browser("DELETE", "/session", {}, cookie=a)[0], 200)
+        self.assertEqual(count(badge), (200, {"count":0}))
+
+    def test_existing_replies_start_read_and_new_ones_survive_restart(self):
+        self.service.validator = lambda *_: {}
+        self.submit(self.reserve())
+        self.service.work()
+        self.service.work()
+        self.now += 46
+        self.assertTrue(self.status()["refreshing"])
+        self.service.work()
+        self.assertEqual(self.status()["unread"], 1)
+        # Emulate a database created before reply receipts were added.
+        with self.service.transaction() as db:
+            db.execute("DROP TABLE reply_reads")
+        def restart():
+            return Service(self.path, self.backend, queue=self.queue, now=lambda: self.now)
+        self.assertEqual(restart().status(self.owner, self.id)["unread"], 0)
+        self.now += 46
+        self.assertTrue(self.status()["refreshing"])
+        previous = self.status()["feedback"]
+        self.backend.review = Mock(return_value=("in_review", previous + [{"text":"Another reply"}]))
+        self.service.work()
+        self.assertEqual(restart().listing(self.owner)["submissions"][0]["unread"], 1)
+        data = {"receipt":self.status()["receipt"]}
+        self.assertEqual(self.request("POST", self.url+"/read", data)[0], 200)
+        self.assertEqual(restart().status(self.owner, self.id)["unread"], 0)
+
     def test_guest_finding_lifecycle_and_section_history(self):
         self.app = Application(self.service, public=True)
         data = self.report()

@@ -25,6 +25,14 @@ async function historyFixture(t, language) {
   });
   await page.route("**/*", async route => {
     const req = route.request(), url = new URL(req.url()), key = url.pathname;
+    if (url.origin === origin && key === "/submissions/" + job.id + "/read" && req.method() === "POST" &&
+        job.receipt && req.postDataJSON().receipt === job.receipt) {
+      data.ack = job.receipt;
+      job.unread = 0;
+      delete job.receipt;
+      delete job.unreadIndices;
+      return route.fulfill({json:{unread:0}});
+    }
     if (req.method() !== "GET") data.writes.push(key);
     if (url.origin !== origin || req.method() !== "GET") return route.abort();
     if (key === "/" || key === "/intake.js" || key === "/intake.css")
@@ -43,6 +51,129 @@ async function historyFixture(t, language) {
   await page.waitForSelector("#history button");
   return {page,job,data};
 }
+
+test("unread counts survive preview, translation and refresh, then clear per opened review", async t => {
+  const {page,job,data} = await historyFixture(t,"he");
+  const second = {id:"c".repeat(32),title:"Section",state:"changes_requested",unread:1,
+    latestReply:{author:"Reviewer",count:1,text:"Check the definition."}};
+  data.rows.push(second);
+  job.feedback = [{author:"Owner",text:"First",current:true},{author:"Owner",text:"Second",current:true}];
+  job.latestReply = {author:"Owner",count:2,text:"Second"};
+  Object.assign(job,{state:"feedback",unread:2,unreadIndices:[0,1],receipt:"first-set"});
+  await page.clock.fastForward(15000);
+  await page.waitForSelector("#inbox .unread-badge");
+  assert.equal(await page.innerText("#inbox .unread-badge"),"3");
+  assert.equal(await page.getAttribute("#mySubmissions .unread-badge","aria-label"),"3 תגובות חדשות");
+  await page.click("#inbox");
+  assert.equal(await page.evaluate(() => document.activeElement.id),"mySubmissions");
+  await page.click("#lang");
+  await page.click("#refresh");
+  await page.getByText("2 new replies · Owner").waitFor();
+  assert.equal(await page.getAttribute("#inbox .unread-badge","aria-label"),"3 new replies");
+  assert.equal(data.ack,undefined);
+  await page.locator("#history button").first().click();
+  await page.waitForSelector("#feedback .note");
+  await page.waitForSelector('#back .unread-badge[aria-label="1 new reply"]');
+  assert.equal(data.ack,"first-set");
+  assert.equal(await page.innerText("#trackReport .unread-badge"),"1");
+  await page.click("#back");
+  await page.getByText("Latest reply · Owner · (2)").waitFor();
+  assert.equal(await page.locator("#history .unread").count(),1);
+  await page.reload();
+  await page.waitForSelector("#inbox .unread-badge");
+  assert.equal(await page.innerText("#inbox .unread-badge"),"1");
+  second.unread = 0;
+  Object.assign(job,{unread:1,unreadIndices:[2],receipt:"another-set"});
+  job.feedback.push({author:"Owner",text:"Third",current:true});
+  job.latestReply = {author:"Owner",count:3,text:"Third"};
+  await page.click("#refresh");
+  await page.getByText("Third",{exact:true}).waitFor();
+  await page.locator("#history button").first().click();
+  await page.waitForSelector("#findingPanels");
+  await page.waitForSelector("#back .unread-badge",{state:"detached"});
+  assert.equal(data.ack,"another-set");
+  assert.equal(await page.locator(".unread-badge").count(),0);
+});
+
+test("a different submission gets a reply while writing with no focus or text loss", async t => {
+  const {page,job,data} = await historyFixture(t,"he");
+  const other = {id:"d".repeat(32),title:"Section",state:"in_review"};
+  data.rows.push(other);
+  await page.click("#refresh");
+  await page.getByText("Section",{exact:true}).waitFor();
+  job.state = "closed";
+  await page.locator("#history button").first().click();
+  await page.waitForSelector("#findingPanels");
+  other.unread = 1;
+  await page.clock.fastForward(15000);
+  await page.waitForSelector("#back .unread-badge");
+  assert.equal(await page.getAttribute("#back .unread-badge","aria-label"),"תגובה חדשה");
+  assert.equal(data.ack,undefined);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth),360);
+  job.state = "in_review";
+  await page.click("#update");
+  await page.fill("#reference","Unsaved correction");
+  other.unread = 2;
+  await page.clock.fastForward(15000);
+  await page.waitForSelector('#back .unread-badge[aria-label="2 תגובות חדשות"]');
+  assert.equal(await page.inputValue("#reference"),"Unsaved correction");
+  assert.equal(await page.evaluate(() => document.activeElement.id),"reference");
+  assert.equal(data.ack,undefined);
+});
+
+test("offscreen replies stay unread until visible, even if a later reply is already read", async t => {
+  const {page,job,data} = await historyFixture(t,"en");
+  const note = text => ({author:"Owner",text,current:true});
+  job.feedback = [note("Already read. ".repeat(260)),note("Updated guidance"),note("Also read")];
+  Object.assign(job,{state:"feedback",unread:1,unreadIndices:[1],receipt:"edited"});
+  await page.click("#history button");
+  await page.waitForSelector("#back .unread-badge");
+  await page.clock.fastForward(15000);
+  assert.equal(data.ack,undefined);
+  await page.getByText(/Updated guidance/).scrollIntoViewIfNeeded();
+  await page.waitForSelector("#back .unread-badge",{state:"detached"});
+  assert.equal(data.ack,"edited");
+});
+
+test("Pages shows only the count on Findings and Review in both languages, with no stale digits", async t => {
+  const browser = await chromium.launch({channel:"chrome"});
+  t.after(() => browser.close());
+  const production = "https://matanpaul.github.io";
+  const url = production + "/lean-israel-law/";
+  const endpoint = "https://volunteer-production-9d45eae4.up.railway.app/reply-count";
+  for (const file of ["findings.html","review.html"]) {
+    const page = await browser.newPage({viewport:{width:360,height:800}});
+    page.setDefaultTimeout(5000);
+    let count = 2;
+    await page.route("**/*", async route => {
+      const req = route.request(), target = new URL(req.url());
+      if (target.href === endpoint) {
+        assert.equal(req.headers().origin, production);
+        assert.equal(req.headers().referer, undefined);
+        return route.fulfill({json:{count},headers:{"Access-Control-Allow-Origin":production,
+          "Access-Control-Allow-Credentials":"true"}});
+      }
+      if (!target.href.startsWith(url)) return route.abort();
+      return route.fulfill({path:path.join(root,"docs",target.pathname.slice("/lean-israel-law/".length))});
+    });
+    await page.clock.install();
+    await page.goto(url+file);
+    const link = page.locator("#report-history, [data-history]");
+    await link.locator(".reply-count").waitFor();
+    assert.equal(await link.innerText(),"ההגשות שלי\n2");
+    assert.equal(await link.locator(".reply-count").getAttribute("aria-label"),"2 תגובות חדשות");
+    await page.click("#lang");
+    assert.equal(await link.locator(".reply-count").getAttribute("aria-label"),"2 new replies");
+    await page.click("#lang");
+    assert.equal((await link.textContent()).trim(),"ההגשות שלי2");
+    count = 0;
+    await page.clock.fastForward(30000);
+    await link.locator(".reply-count").waitFor({state:"detached"});
+    assert.equal((await link.textContent()).trim(),"ההגשות שלי");
+    assert.equal(new URL(await link.getAttribute("href")).hash,"#history");
+    await page.close();
+  }
+});
 
 test("visible history receives successive replies and status changes without a reload", async t => {
   const {page,job,data} = await historyFixture(t,"he");
