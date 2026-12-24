@@ -1,0 +1,107 @@
+{
+  "source": "R3098661L119:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "הועדה המקומית או המהנדס לא יקבלו לטיפול או לדיון בקשה להיתר בניה, אלא אם נמצאת בידיהם מפת הנכס מסומנת כאמור בתקנה זו, או אם עברו שלושים ימים מהיום שבו הומצאה לועדה המפה לצרכי סימון כאמור, או אם ניתן פטור לגבי אותה בקשה לפי תקנת משנה (א).",
+  "effect": "Section 1A(c) bars the local committee or its engineer from taking this building-permit application for handling or discussion because of the property-map precondition.",
+  "limits": "Assumes the submitted map meets 1A(a) (licensed surveyor, two copies, required details). fullDaysAfterMapDeliveryDay excludes the day the map was delivered and is 0 if none was delivered; the 30-day route counts only a delivery for marking and needs the 30th day to end; whether 30 days have 'passed' during day 30 is unresolved. Exemption is the engineer's judgment under 1A(a). Lifting this bar does not require acceptance. Whether this step still operates beside the 2016 licensing-procedure regulations (information-for-permit process) is not verified.",
+  "facts": {
+    "buildingPermitApplication": "Bool",
+    "markedMapHeld": "Bool",
+    "mapDeliveryWasForMarking": "Bool",
+    "fullDaysAfterMapDeliveryDay": "Nat",
+    "exemptionGranted": "Bool"
+  },
+  "when": "buildingPermitApplication and not markedMapHeld and not exemptionGranted and not (mapDeliveryWasForMarking and fullDaysAfterMapDeliveryDay >= 30)",
+  "requires": "not mapDeliveryWasForMarking or fullDaysAfterMapDeliveryDay < 30",
+  "examples": [
+    {
+      "input": {
+        "buildingPermitApplication": true,
+        "markedMapHeld": false,
+        "mapDeliveryWasForMarking": false,
+        "fullDaysAfterMapDeliveryDay": 0,
+        "exemptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingPermitApplication": true,
+        "markedMapHeld": false,
+        "mapDeliveryWasForMarking": true,
+        "fullDaysAfterMapDeliveryDay": 10,
+        "exemptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingPermitApplication": true,
+        "markedMapHeld": false,
+        "mapDeliveryWasForMarking": true,
+        "fullDaysAfterMapDeliveryDay": 29,
+        "exemptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingPermitApplication": true,
+        "markedMapHeld": false,
+        "mapDeliveryWasForMarking": true,
+        "fullDaysAfterMapDeliveryDay": 30,
+        "exemptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingPermitApplication": true,
+        "markedMapHeld": false,
+        "mapDeliveryWasForMarking": true,
+        "fullDaysAfterMapDeliveryDay": 31,
+        "exemptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingPermitApplication": true,
+        "markedMapHeld": true,
+        "mapDeliveryWasForMarking": true,
+        "fullDaysAfterMapDeliveryDay": 5,
+        "exemptionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingPermitApplication": true,
+        "markedMapHeld": false,
+        "mapDeliveryWasForMarking": false,
+        "fullDaysAfterMapDeliveryDay": 0,
+        "exemptionGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingPermitApplication": true,
+        "markedMapHeld": false,
+        "mapDeliveryWasForMarking": false,
+        "fullDaysAfterMapDeliveryDay": 45,
+        "exemptionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingPermitApplication": false,
+        "markedMapHeld": false,
+        "mapDeliveryWasForMarking": false,
+        "fullDaysAfterMapDeliveryDay": 0,
+        "exemptionGranted": false
+      },
+      "supports": false
+    }
+  ]
+}
