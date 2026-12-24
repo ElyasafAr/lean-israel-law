@@ -1,0 +1,115 @@
+{
+  "source": "R3098661L4879:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במרתף של בנין רב-קומות או בנין המשמש להתקהלות ציבורית, שאינו מנוקז בדרך גרוויטציונית והמכיל גנרטורים, משאבות מים, או מכונות לאיוור, להסקה או להפעלת מעליות, יותקן תחת רצפתו בור אטום ובו משאבות ניקוז להסרת מי ההצפה מעליו.",
+  "effect": "A sealed pit with drainage pumps must be installed under the floor of the basement to remove flood water from above it.",
+  "limits": "Whether a building is multi-storey or used for public assembly, and whether the basement is drained gravitationally, are external judgments. Assumes the passage is applied as a Second Schedule item 5.35(א) of the 1970 regulations. Does not model 5.35(ב) (automatic operation of the pumps), the neighbouring item 5.34 (pumping systems for flooded basements generally), or any exemptions or other rules. The reading of 'containing' equipment (permanent installation vs. presence) is left open. A failed test does not mean no pit is required on other grounds.",
+  "facts": {
+    "hasBasement": "Bool",
+    "multiStoreyBuilding": "Bool",
+    "publicAssemblyBuilding": "Bool",
+    "basementGravityDrained": "Bool",
+    "basementHasGenerators": "Bool",
+    "basementHasWaterPumps": "Bool",
+    "basementHasVentilationHeatingOrElevatorMachines": "Bool"
+  },
+  "when": "hasBasement and (multiStoreyBuilding or publicAssemblyBuilding) and not basementGravityDrained and (basementHasGenerators or basementHasWaterPumps or basementHasVentilationHeatingOrElevatorMachines)",
+  "requires": "not basementGravityDrained",
+  "examples": [
+    {
+      "input": {
+        "hasBasement": true,
+        "multiStoreyBuilding": true,
+        "publicAssemblyBuilding": false,
+        "basementGravityDrained": false,
+        "basementHasGenerators": true,
+        "basementHasWaterPumps": false,
+        "basementHasVentilationHeatingOrElevatorMachines": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasBasement": true,
+        "multiStoreyBuilding": false,
+        "publicAssemblyBuilding": true,
+        "basementGravityDrained": false,
+        "basementHasGenerators": false,
+        "basementHasWaterPumps": true,
+        "basementHasVentilationHeatingOrElevatorMachines": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasBasement": true,
+        "multiStoreyBuilding": false,
+        "publicAssemblyBuilding": false,
+        "basementGravityDrained": false,
+        "basementHasGenerators": true,
+        "basementHasWaterPumps": false,
+        "basementHasVentilationHeatingOrElevatorMachines": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasBasement": true,
+        "multiStoreyBuilding": true,
+        "publicAssemblyBuilding": false,
+        "basementGravityDrained": true,
+        "basementHasGenerators": true,
+        "basementHasWaterPumps": false,
+        "basementHasVentilationHeatingOrElevatorMachines": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasBasement": true,
+        "multiStoreyBuilding": true,
+        "publicAssemblyBuilding": false,
+        "basementGravityDrained": false,
+        "basementHasGenerators": false,
+        "basementHasWaterPumps": false,
+        "basementHasVentilationHeatingOrElevatorMachines": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasBasement": false,
+        "multiStoreyBuilding": true,
+        "publicAssemblyBuilding": false,
+        "basementGravityDrained": false,
+        "basementHasGenerators": true,
+        "basementHasWaterPumps": false,
+        "basementHasVentilationHeatingOrElevatorMachines": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasBasement": true,
+        "multiStoreyBuilding": false,
+        "publicAssemblyBuilding": true,
+        "basementGravityDrained": false,
+        "basementHasGenerators": false,
+        "basementHasWaterPumps": false,
+        "basementHasVentilationHeatingOrElevatorMachines": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasBasement": true,
+        "multiStoreyBuilding": true,
+        "publicAssemblyBuilding": true,
+        "basementGravityDrained": false,
+        "basementHasGenerators": false,
+        "basementHasWaterPumps": false,
+        "basementHasVentilationHeatingOrElevatorMachines": false
+      },
+      "supports": false
+    }
+  ]
+}
