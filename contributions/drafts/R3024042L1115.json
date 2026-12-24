@@ -1,0 +1,87 @@
+{
+  "source": "R3024042L1115:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "נמסרה הודעה למהנדס כאמור [[בתקנה 119לד]], המהנדס רשאי לתת למורשה להיתר, בתוך 7 ימים מיום שנמסרה לו ההודעה, הנחיות לתיאום תחילת העבודות בעניין שנכללו לגביו תנאי או הוראה במידע להיתר או בהיתר בנוגע לתיאום תחילת העבודות, וחל שינוי באותו עניין מאז שנכללו התנאי או ההוראה כאמור.",
+  "effect": "The engineer may give the authorized permitter (מורשה להיתר) instructions for coordinating the start of works on the matter in question.",
+  "limits": "Covers only the engineer's power under §119לה regarding one specific matter. Whether the notice was validly delivered under §119לד, whether a condition or instruction concerns coordination of the start of works, and whether the matter has changed are external judgments supplied as facts. daysSinceNoticeDelivered counts days after the delivery day (0 = the delivery day); the model reads 'within 7 days' as at most 7 and does not address holidays, rest days or other rules for computing periods. If the matter appears in both the permit information and the permit, the passage does not say from which inclusion the change is measured; this is left to the changedSinceIncluded input. The content and reasonableness of the instructions, and their effect on the start-of-works approval under §119לו, are not modeled. A false result does not exclude a power under another provision.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "daysSinceNoticeDelivered": "Nat",
+    "coordinationTermInPermitInfo": "Bool",
+    "coordinationTermInPermit": "Bool",
+    "matterChangedSinceIncluded": "Bool"
+  },
+  "when": "noticeDelivered and daysSinceNoticeDelivered <= 7 and (coordinationTermInPermitInfo or coordinationTermInPermit) and matterChangedSinceIncluded",
+  "requires": "noticeDelivered and daysSinceNoticeDelivered <= 7",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 3,
+        "coordinationTermInPermitInfo": true,
+        "coordinationTermInPermit": false,
+        "matterChangedSinceIncluded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 7,
+        "coordinationTermInPermitInfo": false,
+        "coordinationTermInPermit": true,
+        "matterChangedSinceIncluded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 8,
+        "coordinationTermInPermitInfo": false,
+        "coordinationTermInPermit": true,
+        "matterChangedSinceIncluded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "daysSinceNoticeDelivered": 0,
+        "coordinationTermInPermitInfo": true,
+        "coordinationTermInPermit": true,
+        "matterChangedSinceIncluded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 2,
+        "coordinationTermInPermitInfo": false,
+        "coordinationTermInPermit": false,
+        "matterChangedSinceIncluded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 2,
+        "coordinationTermInPermitInfo": true,
+        "coordinationTermInPermit": true,
+        "matterChangedSinceIncluded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceNoticeDelivered": 0,
+        "coordinationTermInPermitInfo": true,
+        "coordinationTermInPermit": true,
+        "matterChangedSinceIncluded": true
+      },
+      "supports": true
+    }
+  ]
+}
