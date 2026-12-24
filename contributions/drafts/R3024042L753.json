@@ -1,0 +1,79 @@
+{
+  "source": "R3024042L753:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "שלחה רשות הרישוי הודעה כאמור עד המועד הנקוב בתקנת משנה (א), לא תינתן תעודת גמר אלא לאחר ששולמו החיובים כאמור.",
+  "effect": "Regulation 96(b) bars issuing the completion certificate while the charges remain unpaid.",
+  "limits": "Covers only the bar in reg. 96(b). A false result does not mean a certificate must or may be issued: other conditions (e.g. reg. 97) are not modelled. The passage does not say what follows from a late or missing notice, and no conclusion is drawn about other legal routes to collect or condition payment. Whether charges exist, were unpaid when the permit was given, and are now fully paid are external inputs; partial payment counts as not paid. The notice is assumed to be addressed to the permit holder with the content required by reg. 96(a). Days are whole days counted from submission of the completion-certificate application, with day 20 treated as timely; legal rules for counting periods and deemed delivery are not modelled. A notice sent before the application is entered as 0 days, which is an interpretive assumption. Regulation 98(a), which states a similar bar, is not separately formalized.",
+  "facts": {
+    "chargesUnpaidAtPermit": "Bool",
+    "noticeSentToPermitHolder": "Bool",
+    "daysFromApplicationToNotice": "Nat",
+    "allChargesNowPaid": "Bool"
+  },
+  "when": "chargesUnpaidAtPermit and noticeSentToPermitHolder and daysFromApplicationToNotice <= 20 and not allChargesNowPaid",
+  "requires": "noticeSentToPermitHolder and not allChargesNowPaid",
+  "examples": [
+    {
+      "input": {
+        "chargesUnpaidAtPermit": true,
+        "noticeSentToPermitHolder": true,
+        "daysFromApplicationToNotice": 10,
+        "allChargesNowPaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargesUnpaidAtPermit": true,
+        "noticeSentToPermitHolder": true,
+        "daysFromApplicationToNotice": 20,
+        "allChargesNowPaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargesUnpaidAtPermit": true,
+        "noticeSentToPermitHolder": true,
+        "daysFromApplicationToNotice": 21,
+        "allChargesNowPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargesUnpaidAtPermit": true,
+        "noticeSentToPermitHolder": true,
+        "daysFromApplicationToNotice": 0,
+        "allChargesNowPaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargesUnpaidAtPermit": true,
+        "noticeSentToPermitHolder": true,
+        "daysFromApplicationToNotice": 10,
+        "allChargesNowPaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargesUnpaidAtPermit": true,
+        "noticeSentToPermitHolder": false,
+        "daysFromApplicationToNotice": 10,
+        "allChargesNowPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargesUnpaidAtPermit": false,
+        "noticeSentToPermitHolder": true,
+        "daysFromApplicationToNotice": 10,
+        "allChargesNowPaid": false
+      },
+      "supports": false
+    }
+  ]
+}
