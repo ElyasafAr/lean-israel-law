@@ -24,10 +24,9 @@ const revision = key => key.slice(1).split("L")[0];
 function entry(box,id,title,key,tag,cls,fill,expanded) {
   const node = put(box,"details");
   node.id = id;
-  const summary = put(node,"summary");
-  const span = put(summary,"span",title);
-  span.dir = "auto";
-  put(span,"small",key).dir = "ltr";
+  const summary = put(node,"summary",undefined,"tx-row");
+  put(summary,"span",title).dir = "auto";
+  put(summary,"small",key,"tx-id").dir = "ltr";
   put(summary,"small",tag,cls);
   const build = () => { if (node.children.length === 1) fill(node); };
   node.ontoggle = () => { if (node.open) build(); };
