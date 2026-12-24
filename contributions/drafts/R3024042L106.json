@@ -1,0 +1,95 @@
+{
+  "source": "R3024042L106:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "בקשה או מסמך שהוגשו באופן מקוון באמצעות מערכת רישוי זמין, יראו כמוגשים במועד קבלת אישור הגשה",
+  "effect": "A request or document submitted online through Zamin counts as submitted no later than a given time when it passed the technical acceptance check, is not rejected under §8 for a virus or hostile code, and its retrievable submission confirmation was received by that time.",
+  "limits": "Times are positions on one common clock. Reads §7(b) as applying to requests as well as documents. Receipt is taken as a supplied time; the text does not clearly say whether issue and receipt of the confirmation can differ. An upload before the time does not count if the confirmation came later. The §8 rejection of a file carrying a virus or hostile code that may cause damage or disruption to the Zamin system or the local committee's computer is added as an exception. Deadlines, day counting, excluded days under §9, content completeness and acceptance under §15 are outside this rule. A false result means only that this passage does not establish submission by then.",
+  "facts": {
+    "submittedOnlineThroughZamin": "Bool",
+    "passedTechnicalCheck": "Bool",
+    "retrievableConfirmationToPreparer": "Bool",
+    "carriesHarmfulCode": "Bool",
+    "confirmationTime": "Nat",
+    "byTime": "Nat"
+  },
+  "when": "submittedOnlineThroughZamin and passedTechnicalCheck and retrievableConfirmationToPreparer and not carriesHarmfulCode and confirmationTime <= byTime",
+  "requires": "passedTechnicalCheck and confirmationTime <= byTime",
+  "examples": [
+    {
+      "input": {
+        "submittedOnlineThroughZamin": true,
+        "passedTechnicalCheck": true,
+        "retrievableConfirmationToPreparer": true,
+        "carriesHarmfulCode": false,
+        "confirmationTime": 100,
+        "byTime": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedOnlineThroughZamin": true,
+        "passedTechnicalCheck": true,
+        "retrievableConfirmationToPreparer": true,
+        "carriesHarmfulCode": false,
+        "confirmationTime": 200,
+        "byTime": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedOnlineThroughZamin": true,
+        "passedTechnicalCheck": true,
+        "retrievableConfirmationToPreparer": true,
+        "carriesHarmfulCode": false,
+        "confirmationTime": 201,
+        "byTime": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedOnlineThroughZamin": true,
+        "passedTechnicalCheck": false,
+        "retrievableConfirmationToPreparer": true,
+        "carriesHarmfulCode": false,
+        "confirmationTime": 100,
+        "byTime": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedOnlineThroughZamin": true,
+        "passedTechnicalCheck": true,
+        "retrievableConfirmationToPreparer": false,
+        "carriesHarmfulCode": false,
+        "confirmationTime": 100,
+        "byTime": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedOnlineThroughZamin": false,
+        "passedTechnicalCheck": true,
+        "retrievableConfirmationToPreparer": true,
+        "carriesHarmfulCode": false,
+        "confirmationTime": 100,
+        "byTime": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedOnlineThroughZamin": true,
+        "passedTechnicalCheck": true,
+        "retrievableConfirmationToPreparer": true,
+        "carriesHarmfulCode": true,
+        "confirmationTime": 100,
+        "byTime": 200
+      },
+      "supports": false
+    }
+  ]
+}
