@@ -1,0 +1,127 @@
+{
+  "source": "R3084725L1268:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "(א) אישר בית המשפט את הסדר החוב, ימציא מנהל ההסדר את החלטת בית המשפט לממונה בלא דיחוי, לשם פרסומה בידי הממונה; לא מונה מנהל הסדר, תחול תקנה זו על המבקש.\n: (ב) מנהל ההסדר ימציא בהקדם האפשרי ולא יאוחר מ-3 ימים לאחר שנודע לו על החלטת בית המשפט, העתקים מההחלטה לתאגיד לכל בעל עניין שהומצאה לו הבקשה להסדר החוב ולכל בעל עניין אחר שעליו נודע לו לאחר מכן ושהיה זכאי לקבל הזמנה לאסיפות כאמור.",
+  "effect": "After court approval of the arrangement, the person bearing the duty (the arrangement manager, or the applicant if none was appointed) has exceeded the 3-day outer limit for giving a copy of the decision to a party entitled to it and known to that person within those 3 days.",
+  "limits": "The count runs from when the responsible person learned of the decision to delivery, or to today if not yet delivered; day counting and extensions are not modeled. Serving within 3 days does not by itself show compliance, since sub-reg (b) also requires service as soon as possible. Those entitled are the corporation, every interested party served with the application, and any other interested party learned of later who was entitled to invitations to the meetings; whether a recipient is one is an input. Only a recipient known within the 3 days is covered; how the limit applies to one first learned of afterwards is unresolved. That the applicant takes over the (b) duty reads 'this regulation' in (a) as covering all of it. For an individual's arrangement reg 159יז(ד) applies reg 159יד with the necessary changes, which are not modeled, and reg 159יז(ה) adds service without delay on whoever gave an opening order, also not modeled. Publication via the Commissioner is not modeled.",
+  "facts": {
+    "arrangementApproved": "Bool",
+    "managerAppointed": "Bool",
+    "actorIsManager": "Bool",
+    "actorIsApplicant": "Bool",
+    "recipientEntitled": "Bool",
+    "recipientKnownByDay3": "Bool",
+    "daysFromLearningToDeliveryOrToday": "Nat"
+  },
+  "when": "arrangementApproved and recipientEntitled and recipientKnownByDay3 and daysFromLearningToDeliveryOrToday > 3 and ((managerAppointed and actorIsManager) or (not managerAppointed and actorIsApplicant))",
+  "requires": "arrangementApproved and recipientEntitled and recipientKnownByDay3 and daysFromLearningToDeliveryOrToday > 3",
+  "examples": [
+    {
+      "input": {
+        "arrangementApproved": true,
+        "managerAppointed": true,
+        "actorIsManager": true,
+        "actorIsApplicant": false,
+        "recipientEntitled": true,
+        "recipientKnownByDay3": true,
+        "daysFromLearningToDeliveryOrToday": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "arrangementApproved": true,
+        "managerAppointed": true,
+        "actorIsManager": true,
+        "actorIsApplicant": false,
+        "recipientEntitled": true,
+        "recipientKnownByDay3": true,
+        "daysFromLearningToDeliveryOrToday": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arrangementApproved": true,
+        "managerAppointed": false,
+        "actorIsManager": false,
+        "actorIsApplicant": true,
+        "recipientEntitled": true,
+        "recipientKnownByDay3": true,
+        "daysFromLearningToDeliveryOrToday": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "arrangementApproved": true,
+        "managerAppointed": true,
+        "actorIsManager": false,
+        "actorIsApplicant": true,
+        "recipientEntitled": true,
+        "recipientKnownByDay3": true,
+        "daysFromLearningToDeliveryOrToday": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arrangementApproved": true,
+        "managerAppointed": false,
+        "actorIsManager": false,
+        "actorIsApplicant": false,
+        "recipientEntitled": true,
+        "recipientKnownByDay3": true,
+        "daysFromLearningToDeliveryOrToday": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arrangementApproved": true,
+        "managerAppointed": true,
+        "actorIsManager": false,
+        "actorIsApplicant": false,
+        "recipientEntitled": true,
+        "recipientKnownByDay3": true,
+        "daysFromLearningToDeliveryOrToday": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arrangementApproved": false,
+        "managerAppointed": true,
+        "actorIsManager": true,
+        "actorIsApplicant": false,
+        "recipientEntitled": true,
+        "recipientKnownByDay3": true,
+        "daysFromLearningToDeliveryOrToday": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arrangementApproved": true,
+        "managerAppointed": true,
+        "actorIsManager": true,
+        "actorIsApplicant": false,
+        "recipientEntitled": false,
+        "recipientKnownByDay3": true,
+        "daysFromLearningToDeliveryOrToday": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "arrangementApproved": true,
+        "managerAppointed": true,
+        "actorIsManager": true,
+        "actorIsApplicant": false,
+        "recipientEntitled": true,
+        "recipientKnownByDay3": false,
+        "daysFromLearningToDeliveryOrToday": 5
+      },
+      "supports": false
+    }
+  ]
+}
