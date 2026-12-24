@@ -1,0 +1,432 @@
+{
+  "source": "R2962156L491:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "רשאים מי שבבעלותם שלושה רבעים מהדירות ושני שלישים מהרכוש המשותף צמוד לדירותיהם, להחליט בדבר הוצאה של חלקים מסויימים מהרכוש המשותף והצמדתם לדירה פלונית, לשם בניה שמטרתה הרחבת אותה דירה, וכן להחליט בדבר חלוקת זכויות הבניה הנדרשות לצורך זה ואולם, היה נושא ההחלטה כאמור הרחבת דירה פלונית אחת או יותר לשם בניית מרחב מוגן דירתי או מרחב מוגן קומתי, רשאים להחליט על כך מי שבבעלותם שישים אחוזים מהדירות.",
+  "effect": "The consenting owners may adopt the §71ב(א) decision to take specified common parts and attach them to a particular apartment for its expansion, with the related division of building rights.",
+  "limits": "Reads the fractions as minimums and the shelter proviso as 60% of apartments with no common-property share test. apartmentsConsenting and sharesConsenting count the supporting owners and also owners whom §71ב(ג) treats as consenting because their apartment was already expanded; whether the proposed expansion is similar is judged by the caller. forEnlargingThatApartment means the attachment is for construction that expands that apartment, as הרחבה is defined in §71א (a building permit can be obtained under a valid plan); it is also set for protection improvements that §71ב(א1) treats alike. shelterPurpose includes those cases; mixed purposes are unresolved. The two sukkah facts describe the same owner: set both true if at least one owner would lose the option and used to build a sukkah before the decision. The caller picks the right building or wing (§71ב(א)(2)-(3)) and judges harm to relative building rights. titleC1Excluded means an agreed bylaw excludes Title C1 under §71ד(א), which cannot exclude its shelter and protection provisions. §71ד(ב) preserves a special agreed-bylaw provision on apartment expansion or building rights, in shelter cases too: overridesSpecialBylawProvision is True when the decision would derogate from one, as judged by the caller. Whether such a provision can also limit the shelter route, which §71ד(א) protects from exclusion, is unresolved; the draft cautiously applies it there too. §55(ג) bars a bylaw from attaching stairwells, a lift, shelters and installations serving all owners to one apartment. attachesStairsLiftShelterOrSharedSystem is True when the decision would attach one of these. §71ב(א) sets aside only the end of §62(א) and model bylaw 12(b), so the draft cautiously infers that the bar also reaches a §71ב decision; the text does not say so expressly. Meeting procedure, balancing payments, inspector review under §71ג, actual permit issuance and §77ב buildings are not modeled.",
+  "facts": {
+    "apartments": "Nat",
+    "apartmentsConsenting": "Nat",
+    "shares": "Nat",
+    "sharesConsenting": "Nat",
+    "forEnlargingThatApartment": "Bool",
+    "attachesStairsLiftShelterOrSharedSystem": "Bool",
+    "shelterPurpose": "Bool",
+    "titleC1Excluded": "Bool",
+    "overridesSpecialBylawProvision": "Bool",
+    "harmsRelativeRights": "Bool",
+    "blocksAnOwnersSukkah": "Bool",
+    "thatOwnerUsedToBuildSukkah": "Bool"
+  },
+  "when": "forEnlargingThatApartment and apartments > 0 and apartmentsConsenting <= apartments and not harmsRelativeRights and not overridesSpecialBylawProvision and not attachesStairsLiftShelterOrSharedSystem and not (blocksAnOwnersSukkah and thatOwnerUsedToBuildSukkah) and ((shelterPurpose and apartmentsConsenting * 5 >= apartments * 3) or (not shelterPurpose and not titleC1Excluded and shares > 0 and sharesConsenting <= shares and apartmentsConsenting * 4 >= apartments * 3 and sharesConsenting * 3 >= shares * 2))",
+  "requires": "forEnlargingThatApartment and apartmentsConsenting * 5 >= apartments * 3 and not harmsRelativeRights",
+  "examples": [
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 6,
+        "shares": 120,
+        "sharesConsenting": 80,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 5,
+        "shares": 120,
+        "sharesConsenting": 90,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 6,
+        "shares": 120,
+        "sharesConsenting": 79,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 10,
+        "apartmentsConsenting": 6,
+        "shares": 120,
+        "sharesConsenting": 60,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": true,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "apartments": 10,
+        "apartmentsConsenting": 5,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": true,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 10,
+        "apartmentsConsenting": 6,
+        "shares": 120,
+        "sharesConsenting": 110,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 8,
+        "shares": 120,
+        "sharesConsenting": 120,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": true,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 10,
+        "apartmentsConsenting": 9,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": true,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": true,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 7,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": true,
+        "thatOwnerUsedToBuildSukkah": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 7,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": true,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 7,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 7,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": true,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 10,
+        "apartmentsConsenting": 7,
+        "shares": 120,
+        "sharesConsenting": 70,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": true,
+        "titleC1Excluded": true,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "apartments": 10,
+        "apartmentsConsenting": 7,
+        "shares": 120,
+        "sharesConsenting": 70,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": true,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": true,
+        "thatOwnerUsedToBuildSukkah": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 0,
+        "apartmentsConsenting": 0,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 0,
+        "apartmentsConsenting": 0,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": true,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 9,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 7,
+        "shares": 120,
+        "sharesConsenting": 121,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 7,
+        "shares": 0,
+        "sharesConsenting": 0,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 8,
+        "shares": 120,
+        "sharesConsenting": 120,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 8,
+        "shares": 120,
+        "sharesConsenting": 120,
+        "forEnlargingThatApartment": false,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 10,
+        "apartmentsConsenting": 9,
+        "shares": 120,
+        "sharesConsenting": 100,
+        "forEnlargingThatApartment": false,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": true,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 10,
+        "apartmentsConsenting": 6,
+        "shares": 120,
+        "sharesConsenting": 60,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": false,
+        "shelterPurpose": true,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": true,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "apartments": 8,
+        "apartmentsConsenting": 8,
+        "shares": 120,
+        "sharesConsenting": 120,
+        "forEnlargingThatApartment": true,
+        "attachesStairsLiftShelterOrSharedSystem": true,
+        "shelterPurpose": false,
+        "titleC1Excluded": false,
+        "overridesSpecialBylawProvision": false,
+        "harmsRelativeRights": false,
+        "blocksAnOwnersSukkah": false,
+        "thatOwnerUsedToBuildSukkah": false
+      },
+      "supports": false
+    }
+  ]
+}
