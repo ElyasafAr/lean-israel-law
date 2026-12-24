@@ -1,0 +1,97 @@
+{
+  "source": "R3099041L5116:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "העברת הבעלות או החזקה בדירה שנבנתה או שהורחבה כאמור בפסקה (1) או שניתן להרחיבה לפי תכנית, לא יראו כמימוש זכויות ולא תחול בגינה חובת תשלום ההיטל, אם המחזיק במקרקעין או קרובו השתמשו בדירה למגוריהם או למגורי בני משפחתם הקרובים מגמר הבניה ועד מכירתה משך זמן שאינו פחות מארבע שנים",
+  "effect": "The transfer of ownership or possession of the apartment is not treated as a realization of rights, and no betterment levy is due on account of that transfer.",
+  "limits": "Covers only the sufficient condition in subsection (c)(2) of item 19 of the Third Schedule. A false result does not mean a levy is due: other exemptions in item 19 or elsewhere may apply. Whether the apartment was built or expanded 'as stated in paragraph (1)' (including its permit application and 140 sq m conditions and any proportional levy on extra area), whether it can be expanded under a plan, who counts as a relative or close family member, and when construction was completed (the section refers to the Property Tax and Compensation Fund Law, 1961) are external judgments. Four years is modeled as 48 whole months of residential use between completion of construction and the sale. The text does not clearly say whether the use must be continuous; the input assumes the period has already been determined as qualifying. The text opens with a transfer of ownership or possession but measures the period until 'sale'; for a non-sale transfer, the model assumes the period runs until that transfer. It is not resolved how completion of construction applies to an apartment that can be expanded under a plan but was not built or expanded.",
+  "facts": {
+    "isOwnershipOrPossessionTransfer": "Bool",
+    "builtOrExpandedAsInParagraph1": "Bool",
+    "expandableUnderPlan": "Bool",
+    "usedByHolderOrRelativeForOwnOrCloseFamilyResidence": "Bool",
+    "monthsOfResidentialUseFromCompletionToSale": "Nat"
+  },
+  "when": "isOwnershipOrPossessionTransfer and (builtOrExpandedAsInParagraph1 or expandableUnderPlan) and usedByHolderOrRelativeForOwnOrCloseFamilyResidence and monthsOfResidentialUseFromCompletionToSale >= 48",
+  "requires": "monthsOfResidentialUseFromCompletionToSale >= 48",
+  "examples": [
+    {
+      "input": {
+        "isOwnershipOrPossessionTransfer": true,
+        "builtOrExpandedAsInParagraph1": true,
+        "expandableUnderPlan": false,
+        "usedByHolderOrRelativeForOwnOrCloseFamilyResidence": true,
+        "monthsOfResidentialUseFromCompletionToSale": 48
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isOwnershipOrPossessionTransfer": true,
+        "builtOrExpandedAsInParagraph1": true,
+        "expandableUnderPlan": false,
+        "usedByHolderOrRelativeForOwnOrCloseFamilyResidence": true,
+        "monthsOfResidentialUseFromCompletionToSale": 47
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOwnershipOrPossessionTransfer": true,
+        "builtOrExpandedAsInParagraph1": false,
+        "expandableUnderPlan": true,
+        "usedByHolderOrRelativeForOwnOrCloseFamilyResidence": true,
+        "monthsOfResidentialUseFromCompletionToSale": 72
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isOwnershipOrPossessionTransfer": true,
+        "builtOrExpandedAsInParagraph1": false,
+        "expandableUnderPlan": false,
+        "usedByHolderOrRelativeForOwnOrCloseFamilyResidence": true,
+        "monthsOfResidentialUseFromCompletionToSale": 72
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOwnershipOrPossessionTransfer": true,
+        "builtOrExpandedAsInParagraph1": true,
+        "expandableUnderPlan": false,
+        "usedByHolderOrRelativeForOwnOrCloseFamilyResidence": false,
+        "monthsOfResidentialUseFromCompletionToSale": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOwnershipOrPossessionTransfer": false,
+        "builtOrExpandedAsInParagraph1": true,
+        "expandableUnderPlan": false,
+        "usedByHolderOrRelativeForOwnOrCloseFamilyResidence": true,
+        "monthsOfResidentialUseFromCompletionToSale": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isOwnershipOrPossessionTransfer": true,
+        "builtOrExpandedAsInParagraph1": true,
+        "expandableUnderPlan": true,
+        "usedByHolderOrRelativeForOwnOrCloseFamilyResidence": true,
+        "monthsOfResidentialUseFromCompletionToSale": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isOwnershipOrPossessionTransfer": true,
+        "builtOrExpandedAsInParagraph1": true,
+        "expandableUnderPlan": false,
+        "usedByHolderOrRelativeForOwnOrCloseFamilyResidence": true,
+        "monthsOfResidentialUseFromCompletionToSale": 0
+      },
+      "supports": false
+    }
+  ]
+}
