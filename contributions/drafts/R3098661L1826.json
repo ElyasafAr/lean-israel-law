@@ -1,0 +1,241 @@
+{
+  "source": "R3098661L1826:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) לא יפחת משניים מספר דרכי מוצא מקומה בבניין, למעט במקרים האלה:\n:: (1) בניין מגורים שאינו רב-קומות;\n:: (2) בניין שאינו רב-קומות שבו מספר האנשים המרבי שקומה כלשהי מיועדת להכיל אינו עולה על 30, ושמרחק ההליכה מכל נקודה בקומה אל מוצא בטוח או אל יציאה אינו עולה על 30 מטרים.\n: (ב) לא יפחת משלוש מספר דרכי מוצא מקומה בבניין המיועדת להכיל למעלה מ-500 איש אך לא יותר מ-1,000 איש.\n: (ג) לא יפחת מארבע מספר דרכי מוצא מקומה בבניין המיועדת להכיל למעלה מ-1,000 איש.\n: (ד) מספר דרכי המוצא בקומה לא יפחת ממספר דרכי המוצא הנדרשות מחדר או מחלק בניין הכלול בתוכה.",
+  "effect": "מספר דרכי המוצא מהקומה עומד בדרישת פרט 3.2.13.3.",
+  "limits": "people הוא מספר האנשים שהקומה הנבדקת מיועדת להכיל, ו-maxPeopleAnyFloor המספר הגדול ביותר בקומה כלשהי בבניין, לרבות הקומה הנבדקת; נתונים סותרים אינם מאושרים. walkingDm הוא מרחק ההליכה הגדול ביותר, בכל קומה בבניין, מנקודה בקומה אל מוצא בטוח או אל יציאה, בדצימטרים מעוגלים כלפי מעלה. residential ו-multiStorey מציינים בניין מגורים ובניין רב-קומות. requiredFromInnerPart הוא מספר דרכי המוצא הגדול ביותר הנדרש מחדר או מחלק בניין הכלול בקומה. exitRoutes הוא מספר דרכי המוצא. הנחה: כשחל חריג, הכלל דורש לפחות דרך אחת, אף שהנוסח אינו אומר זאת במפורש. דרישות נפרדות, למשל שני חדרי מדרגות מוגנים בבניין גבוה לפי פרט 3.7.1.2, אינן נבדקות. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, למשל פרט 3.9.17.1(ב), שמוציא מסימן י\"ג אזור מגודר של פסטיבל מחוץ לבניין. אז הכלל אינו מכריע. המדידות, האישורים והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אינה מוכיחה הפרה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "otherArrangement": "Bool",
+    "people": "Nat",
+    "maxPeopleAnyFloor": "Nat",
+    "walkingDm": "Nat",
+    "residential": "Bool",
+    "multiStorey": "Bool",
+    "requiredFromInnerPart": "Nat",
+    "exitRoutes": "Nat"
+  },
+  "when": "not otherArrangement and people <= maxPeopleAnyFloor and exitRoutes >= 1 and exitRoutes >= requiredFromInnerPart and (exitRoutes >= 2 or (not multiStorey and (residential or (maxPeopleAnyFloor <= 30 and walkingDm <= 300)))) and (people <= 500 or exitRoutes >= 3) and (people <= 1000 or exitRoutes >= 4)",
+  "requires": "exitRoutes >= requiredFromInnerPart and (not multiStorey or exitRoutes >= 2) and (people <= 1000 or exitRoutes >= 4)",
+  "examples": [
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": true,
+        "people": 25,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 0,
+        "exitRoutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 31,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 31,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 31,
+        "walkingDm": 250,
+        "residential": true,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 300,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 301,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": true,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 250,
+        "residential": true,
+        "multiStorey": true,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": true,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 25,
+        "maxPeopleAnyFloor": 30,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 2,
+        "exitRoutes": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 500,
+        "maxPeopleAnyFloor": 500,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 501,
+        "maxPeopleAnyFloor": 501,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 1000,
+        "maxPeopleAnyFloor": 1000,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 1001,
+        "maxPeopleAnyFloor": 1001,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "people": 1001,
+        "maxPeopleAnyFloor": 1001,
+        "walkingDm": 250,
+        "residential": false,
+        "multiStorey": false,
+        "requiredFromInnerPart": 1,
+        "exitRoutes": 4
+      },
+      "supports": true
+    }
+  ]
+}

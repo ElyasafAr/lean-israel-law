@@ -1,0 +1,175 @@
+{
+  "source": "R3098661L1838:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) הותקנה מחיצה ניידת לחלוקת חדר או חלל, בכל חלק של החדר או החלל לאחר החלוקה יתקיימו דרישות מספר דרכי מוצא המפורטות [[$ פרק זה חלק זה לתוספת|בסימן זה]], דרישות מיקום דרכי מוצא המפורטות [[$ פרק זה חלק זה לתוספת|בסימן י\"ד]] ודרישות מרחקי הליכה המפורטות [[$ פרק זה חלק זה לתוספת|בסימן ט\"ו]].\n: (ב) במחיצה ניידת ניתן להתקין דלת סובבת או פתח המאפשרים מעבר בין צד אחד של החדר המחולק למשנהו; פתח זה ייחשב במניין פתחי היציאה מהחדר לאחר החלוקה ובלבד שתפוסת החלק שממנו אין מעבר ישיר לפרוזדור איננה עולה על 20 איש.\n: (ג) מחיצה ניידת לא תחסום מעבר או פרוזדור המשמש גישה למוצא בטוח באותה קומה.\n: (ד) במחיצה ניידת יתקיימו דרישות [[$ חלק זה לתוספת|פרק ו']] לעניין חומרי גמר בבניין.",
+  "effect": "חלוקת החדר או החלל במחיצה ניידת עומדת בדרישות פרט 3.2.13.5.",
+  "limits": "dividedByMovablePartition מציין חדר או חלל שחולק במחיצה ניידת כהגדרתה בפרט 3.1.1.1. countMet, locationMet ו-walkingMet מציינים שבכל אחד מהחלקים מתקיימות הדרישות למספר דרכי מוצא, למיקומן ולמרחקי הליכה, לפי סימנים י\"ג, י\"ד וט\"ו. partitionOpeningCounted מציין שדלת סובבת או פתח במחיצה נספרו במניין היציאות של חלק כלשהו, ו-peopleWithoutCorridorAccess הוא התפוסה הגדולה ביותר של חלק שאין ממנו מעבר ישיר לפרוזדור. blocksAccess מציין שהמחיצה חוסמת מעבר או פרוזדור המשמש גישה למוצא בטוח באותה קומה. finishMeetsChapter6 מציין עמידה בדרישות פרק ו' לחומרי גמר. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, למשל פרט 3.9.17.1(ב), שמוציא מסימן י\"ג אזור מגודר של פסטיבל מחוץ לבניין. אז הכלל אינו מכריע. המדידות, האישורים והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אינה מוכיחה הפרה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "otherArrangement": "Bool",
+    "dividedByMovablePartition": "Bool",
+    "countMet": "Bool",
+    "locationMet": "Bool",
+    "walkingMet": "Bool",
+    "partitionOpeningCounted": "Bool",
+    "peopleWithoutCorridorAccess": "Nat",
+    "blocksAccess": "Bool",
+    "finishMeetsChapter6": "Bool"
+  },
+  "when": "not otherArrangement and dividedByMovablePartition and countMet and locationMet and walkingMet and (not partitionOpeningCounted or peopleWithoutCorridorAccess <= 20) and not blocksAccess and finishMeetsChapter6",
+  "requires": "countMet and locationMet and walkingMet and not blocksAccess and finishMeetsChapter6",
+  "examples": [
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": true,
+        "countMet": true,
+        "locationMet": true,
+        "walkingMet": true,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 15,
+        "blocksAccess": false,
+        "finishMeetsChapter6": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": true,
+        "dividedByMovablePartition": true,
+        "countMet": true,
+        "locationMet": true,
+        "walkingMet": true,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 15,
+        "blocksAccess": false,
+        "finishMeetsChapter6": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": true,
+        "countMet": true,
+        "locationMet": true,
+        "walkingMet": true,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 20,
+        "blocksAccess": false,
+        "finishMeetsChapter6": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": true,
+        "countMet": true,
+        "locationMet": true,
+        "walkingMet": true,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 21,
+        "blocksAccess": false,
+        "finishMeetsChapter6": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": true,
+        "countMet": true,
+        "locationMet": true,
+        "walkingMet": true,
+        "partitionOpeningCounted": false,
+        "peopleWithoutCorridorAccess": 21,
+        "blocksAccess": false,
+        "finishMeetsChapter6": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": true,
+        "countMet": true,
+        "locationMet": true,
+        "walkingMet": true,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 15,
+        "blocksAccess": true,
+        "finishMeetsChapter6": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": false,
+        "countMet": true,
+        "locationMet": true,
+        "walkingMet": true,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 15,
+        "blocksAccess": false,
+        "finishMeetsChapter6": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": true,
+        "countMet": false,
+        "locationMet": true,
+        "walkingMet": true,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 15,
+        "blocksAccess": false,
+        "finishMeetsChapter6": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": true,
+        "countMet": true,
+        "locationMet": false,
+        "walkingMet": true,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 15,
+        "blocksAccess": false,
+        "finishMeetsChapter6": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": true,
+        "countMet": true,
+        "locationMet": true,
+        "walkingMet": false,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 15,
+        "blocksAccess": false,
+        "finishMeetsChapter6": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "dividedByMovablePartition": true,
+        "countMet": true,
+        "locationMet": true,
+        "walkingMet": true,
+        "partitionOpeningCounted": true,
+        "peopleWithoutCorridorAccess": 15,
+        "blocksAccess": false,
+        "finishMeetsChapter6": false
+      },
+      "supports": false
+    }
+  ]
+}
