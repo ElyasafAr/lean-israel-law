@@ -1,0 +1,70 @@
+{
+  "source": "R3099035L1176:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "נפטר יחיד לאחר שניתן לגביו צו לפתיחת הליכים, יימשכו הליכי חדלות הפירעון בהתאם להוראות [[סעיף 177(ה)]].",
+  "effect": "The insolvency proceedings of an individual who died after an order to open proceedings was given for that individual continue, in accordance with section 177(e).",
+  "limits": "Covers only continuation of the proceedings. The manner of continuation under section 177(e) is incorporated by reference and not modeled. Days are abstract day numbers on one common scale, and orderDay is ignored when no order was given. 'After' is read as a strictly later day: a death on the same day as the order is not covered by this condition, and the order of events within one day is left unresolved. Assumes the order concerns that same individual and that the proceedings had not already ended or the order been cancelled before the death; the model does not check this. Death before an opening order is governed by other provisions. A false result does not mean the proceedings end or cannot continue on another ground.",
+  "facts": {
+    "openingOrderGiven": "Bool",
+    "individualDied": "Bool",
+    "orderDay": "Nat",
+    "deathDay": "Nat"
+  },
+  "when": "openingOrderGiven and individualDied and deathDay > orderDay",
+  "requires": "openingOrderGiven and individualDied",
+  "examples": [
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "individualDied": true,
+        "orderDay": 100,
+        "deathDay": 250
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "individualDied": true,
+        "orderDay": 100,
+        "deathDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "individualDied": true,
+        "orderDay": 100,
+        "deathDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "individualDied": true,
+        "orderDay": 100,
+        "deathDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": false,
+        "individualDied": true,
+        "orderDay": 100,
+        "deathDay": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "individualDied": false,
+        "orderDay": 100,
+        "deathDay": 250
+      },
+      "supports": false
+    }
+  ]
+}
