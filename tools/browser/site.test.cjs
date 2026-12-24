@@ -1443,6 +1443,28 @@ for (const language of ["he", "en"]) {
   });
 }
 
+async function checkTranslationRows(page) {
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 800, 801, 1190]) {
+    await page.setViewportSize({width, height:850});
+    const rows = await page.locator("#tx-cases > details > summary, #tx-list > details > summary")
+      .evaluateAll(summaries => summaries.map(summary => {
+        const centers = [...summary.querySelectorAll("span, small")].map(cell => {
+          const range = document.createRange();
+          range.selectNodeContents(cell.firstChild);
+          const {top, height} = range.getBoundingClientRect();
+          return top + height / 2;
+        });
+        return [summary.parentElement.id, ...centers];
+      }));
+    for (const [row, title, id, status] of rows) {
+      assert.ok(Math.abs(id - status) <= 1, row + " ID and status at " + width);
+      if (width > 800) assert.ok(Math.abs(id - title) <= 1, row + " ID and title at " + width);
+      else assert.ok(id > title, row + " metadata below title at " + width);
+    }
+  }
+}
+
 for (const language of ["he", "en"]) {
   test(language + " translation audit separates source issues from mutation gaps", async t => {
     const p = await open(t, language, "translation.html?case=R3023928L77");
@@ -1451,6 +1473,7 @@ for (const language of ["he", "en"]) {
     assert.equal(await p.locator("#tx-cases summary .scope").count(), 42);
     assert.match(await p.innerText("#tx-cases details[open]"), /commissionDirections18YOr18YA/);
     assert.equal(await p.locator(".tx-outcomes > div").count(), 2);
+    await checkTranslationRows(p);
     await checkLayout(p);
     await p.click("#lang");
     assert.match(await p.innerText("#tx-cases details[open]"), /Readings.lean/);
