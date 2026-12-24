@@ -1,0 +1,194 @@
+{
+  "source": "R3098661L5970:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "מספר שהוא תוצאת חישוב אחוזים לפי תקנות אלה, יעוגל למספר השלם הקרוב, ומחצית תעוגל למספר השלם הנמוך ממנו.",
+  "effect": "Tests whether a whole number is the correct rounding of a percentage calculation result under these regulations: the nearest whole number, with an exact half going down.",
+  "limits": "The result is supplied exactly as wholePart plus fractionNumerator/fractionDenominator, with the fraction below 1; the calculation itself is not checked. The text says 'these regulations' although the item sits in Part H'1, chapter A; it is read literally, and a narrower reading would confine it to that Part. permitExcludedUnder843 means the calculation belongs to a permit for in-construction changes that item 8.43 takes out of Part H'1, with all its conditions. The building exemptions in 8.231 lift the Part's conditions and are not treated here as changing how a number is rounded. Which figures count as results of a percentage calculation (for example a measured slope) is not decided. Applied literally to 'at least' percentage duties, rounding can give less than the stated percentage; separate minimum counts in other provisions are not modelled. The source states no commencement date. The schedule cites repealed regulation 17, so its legal basis is unresolved. A false result claims nothing.",
+  "facts": {
+    "percentageResultUnderTheseRegulations": "Bool",
+    "permitExcludedUnder843": "Bool",
+    "wholePart": "Nat",
+    "fractionNumerator": "Nat",
+    "fractionDenominator": "Nat",
+    "roundedNumber": "Nat"
+  },
+  "when": "percentageResultUnderTheseRegulations and not permitExcludedUnder843 and fractionNumerator < fractionDenominator and ((fractionNumerator * 2 <= fractionDenominator and roundedNumber == wholePart) or (fractionNumerator * 2 > fractionDenominator and roundedNumber == wholePart + 1))",
+  "requires": "roundedNumber >= wholePart and roundedNumber <= wholePart + 1",
+  "examples": [
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 1,
+        "fractionDenominator": 2,
+        "roundedNumber": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 1,
+        "fractionDenominator": 2,
+        "roundedNumber": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 51,
+        "fractionDenominator": 100,
+        "roundedNumber": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 51,
+        "fractionDenominator": 100,
+        "roundedNumber": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 49,
+        "fractionDenominator": 100,
+        "roundedNumber": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 49,
+        "fractionDenominator": 100,
+        "roundedNumber": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 7,
+        "fractionNumerator": 0,
+        "fractionDenominator": 1,
+        "roundedNumber": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 7,
+        "fractionNumerator": 0,
+        "fractionDenominator": 1,
+        "roundedNumber": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 0,
+        "fractionNumerator": 1,
+        "fractionDenominator": 2,
+        "roundedNumber": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 0,
+        "fractionNumerator": 3,
+        "fractionDenominator": 4,
+        "roundedNumber": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": false,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 1,
+        "fractionDenominator": 2,
+        "roundedNumber": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": true,
+        "wholePart": 2,
+        "fractionNumerator": 1,
+        "fractionDenominator": 2,
+        "roundedNumber": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 2,
+        "fractionDenominator": 2,
+        "roundedNumber": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 3,
+        "fractionDenominator": 2,
+        "roundedNumber": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 1,
+        "fractionDenominator": 2,
+        "roundedNumber": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "percentageResultUnderTheseRegulations": true,
+        "permitExcludedUnder843": false,
+        "wholePart": 2,
+        "fractionNumerator": 3,
+        "fractionDenominator": 4,
+        "roundedNumber": 4
+      },
+      "supports": false
+    }
+  ]
+}
