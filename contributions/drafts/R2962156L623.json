@@ -1,0 +1,49 @@
+{
+  "source": "R2962156L623:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "אין למשכן מקרקעין או שכירות רשומה במקרקעין אלא על ידי משכנתה",
+  "effect": "Section 91 bars this way of pledging the asset, because land or a registered lease of land may be pledged only by mortgage.",
+  "limits": "Covers the second clause of §91 only. Applying the Pledges Law to mortgages, subject to this chapter, is not modeled. Whether an act is a pledge, whether the asset is land as defined in §1 (which excludes separable fixtures) or a registered lease, and whether it was done by mortgage are external inputs. Whether an unregistered mortgage document, an undertaking under §7(b), counts as done by mortgage is left open, as is the legal result of an attempted pledge in another form. A buyer's not-yet-registered right to acquire land (an undertaking, §7(b)) is not classified here as land or a registered lease, and assetIsLand must not be assumed true for it. Special provisions in other laws (§163), including any on company floating charges, and the extension to gratuitous rights (§83) are not modeled. pledgeMadeBeforeLawBegan marks a pledge, or the undertaking to make it, from before 1 January 1970 (§169), which §166(a) leaves to the earlier law. The text does not settle whether this reaches a pledge made after that date under an earlier undertaking; the draft abstains there. A false result does not mean the act is valid.",
+  "facts": {
+    "pledgesAsset": "Bool",
+    "assetIsLand": "Bool",
+    "assetIsRegisteredLease": "Bool",
+    "doneByMortgage": "Bool",
+    "pledgeMadeBeforeLawBegan": "Bool"
+  },
+  "when": "pledgesAsset and (assetIsLand or assetIsRegisteredLease) and not doneByMortgage and not pledgeMadeBeforeLawBegan",
+  "requires": "(assetIsLand or assetIsRegisteredLease) and not doneByMortgage",
+  "examples": [
+    {
+      "input": {"pledgesAsset": true, "assetIsLand": true, "assetIsRegisteredLease": false, "doneByMortgage": false, "pledgeMadeBeforeLawBegan": false},
+      "supports": true
+    },
+    {
+      "input": {"pledgesAsset": true, "assetIsLand": false, "assetIsRegisteredLease": true, "doneByMortgage": false, "pledgeMadeBeforeLawBegan": false},
+      "supports": true
+    },
+    {
+      "input": {"pledgesAsset": true, "assetIsLand": true, "assetIsRegisteredLease": false, "doneByMortgage": true, "pledgeMadeBeforeLawBegan": false},
+      "supports": false
+    },
+    {
+      "input": {"pledgesAsset": true, "assetIsLand": false, "assetIsRegisteredLease": true, "doneByMortgage": true, "pledgeMadeBeforeLawBegan": false},
+      "supports": false
+    },
+    {
+      "input": {"pledgesAsset": true, "assetIsLand": false, "assetIsRegisteredLease": false, "doneByMortgage": false, "pledgeMadeBeforeLawBegan": false},
+      "supports": false
+    },
+    {
+      "input": {"pledgesAsset": false, "assetIsLand": true, "assetIsRegisteredLease": false, "doneByMortgage": false, "pledgeMadeBeforeLawBegan": false},
+      "supports": false
+    },
+    {
+      "input": {"pledgesAsset": false, "assetIsLand": false, "assetIsRegisteredLease": true, "doneByMortgage": false, "pledgeMadeBeforeLawBegan": false},
+      "supports": false
+    },
+    {
+      "input": {"pledgesAsset": true, "assetIsLand": true, "assetIsRegisteredLease": false, "doneByMortgage": false, "pledgeMadeBeforeLawBegan": true},
+      "supports": false
+    }
+  ]
+}
