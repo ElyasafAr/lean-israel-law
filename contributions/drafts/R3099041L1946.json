@@ -1,0 +1,263 @@
+{
+  "source": "R3099041L1946:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יעביר מוסד התכנון את הדיון למוסד התכנון האחר, ואולם אם החליט מוסד התכנון על הפקדת התכנית לפני שעברה הסמכות למוסד התכנון האחר, תהיה נתונה לו הסמכות להמשיך ולדון בתכנית",
+  "effect": "A planning institution that began discussing a plan and had not finished when authority over it passed to another institution under a listed provision must transfer the discussion, unless it had already decided to deposit the plan.",
+  "limits": "Tests only the duty to transfer. authorityPassedUnderListedProvision means authority over this same plan passed from this institution to another planning institution under section 31א or section 62א(א1)(1), (א1)(3), (ג), (ד)(1א)(ג) or (ה1); whether it did, and on which day, is an outside judgment. Moves under other provisions are outside this rule. The discussion, completion and deposit inputs all refer to the institution that lost the authority and to this plan. Dates are YYYYMMDD and assumed valid. The order of events on one day is not decided, so a start, completion or deposit decision dated the day authority passes gives no support. Count a conditional decision to deposit as a deposit decision; whether it is one is an open reading, and counting it only withholds support. Applies section 62א(ו1)(3)(ד): a plan filed with the district committee before 1 June 2023 on a subject in section 62א(א) paragraphs (13א), (13ב), (13ג) or (25), or section 62א(א1)(1), stays with that committee. A plan mixing such a subject with others is treated as covered by that exclusion. The exception's grant of power to continue is not itself modelled. Commencement and transition of the amendments that added or changed this section are not checked. A failed test does not decide which institution has authority.",
+  "facts": {
+    "discussionBegun": "Bool",
+    "discussionBegunYmd": "Nat",
+    "authorityPassedUnderListedProvision": "Bool",
+    "authorityPassedYmd": "Nat",
+    "discussionCompleted": "Bool",
+    "discussionCompletedYmd": "Nat",
+    "depositDecided": "Bool",
+    "depositDecisionYmd": "Nat",
+    "filedWithDistrictCommittee": "Bool",
+    "districtFilingYmd": "Nat",
+    "subjectInDistrictRetentionList": "Bool"
+  },
+  "when": "discussionBegun and authorityPassedUnderListedProvision and discussionBegunYmd < authorityPassedYmd and (not discussionCompleted or discussionCompletedYmd > authorityPassedYmd) and (not depositDecided or depositDecisionYmd > authorityPassedYmd) and not (filedWithDistrictCommittee and subjectInDistrictRetentionList and districtFilingYmd < 20230601)",
+  "requires": "not depositDecided or depositDecisionYmd > authorityPassedYmd",
+  "examples": [
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240110,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "discussionBegun": false,
+        "discussionBegunYmd": 0,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240110,
+        "authorityPassedUnderListedProvision": false,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240601,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240602,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240110,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": true,
+        "discussionCompletedYmd": 20240531,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240110,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": true,
+        "discussionCompletedYmd": 20240601,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240110,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": true,
+        "discussionCompletedYmd": 20240602,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240110,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": true,
+        "depositDecisionYmd": 20240531,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240110,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": true,
+        "depositDecisionYmd": 20240601,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240110,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": true,
+        "depositDecisionYmd": 20240602,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20230801,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": true,
+        "districtFilingYmd": 20230531,
+        "subjectInDistrictRetentionList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20230801,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": true,
+        "districtFilingYmd": 20230601,
+        "subjectInDistrictRetentionList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20230801,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": true,
+        "districtFilingYmd": 20230531,
+        "subjectInDistrictRetentionList": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "discussionBegun": true,
+        "discussionBegunYmd": 20240110,
+        "authorityPassedUnderListedProvision": true,
+        "authorityPassedYmd": 20240601,
+        "discussionCompleted": false,
+        "discussionCompletedYmd": 0,
+        "depositDecided": false,
+        "depositDecisionYmd": 0,
+        "filedWithDistrictCommittee": false,
+        "districtFilingYmd": 0,
+        "subjectInDistrictRetentionList": true
+      },
+      "supports": true
+    }
+  ]
+}
