@@ -1,0 +1,217 @@
+{
+  "source": "R3099035L1407:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": נתפס נכס של החייב במסגרת הליך גבייה ובמועד מתן הצו לפתיחת הליכים טרם התקבלה בידי הנושה מלוא התמורה בעד מכירתו, יחולו הוראות אלה:\n: (1) אם הנכס טרם נמכר - ייכלל הנכס בנכסי קופת הנשייה וההוצאות שהוצאו לתפיסתו ומכירתו יהיו שעבוד ראשון על הנכס;\n: (2) אם הנכס נמכר - תיכלל התמורה שהתקבלה ממכירתו, לאחר ניכוי ההוצאות שהוצאו לתפיסתו ולמכירתו, בנכסי קופת הנשייה.",
+  "effect": "כאשר נכס של החייב שנתפס בהליך גבייה נמכר לפני מתן הצו לפתיחת הליכים, ובמועד הצו הנושה טרם קיבל את מלוא התמורה בעד מכירתו, התמורה שהתקבלה ממכירתו, לאחר ניכוי ההוצאות שהוצאו לתפיסתו ולמכירתו, נכללת בנכסי קופת הנשייה.",
+  "limits": "כל העובדות מתייחסות לאותו חייב, אותו נכס, אותו הליך גבייה, אותו נושה ואותו צו לפתיחת הליכים. debtorAssetSeizedInCollectionProceeding מציין שהנכס הוא נכס של החייב, ולא של צד שלישי, ושנתפס בהליך גבייה כהגדרתו בסעיף 4. openingOrderCancelledOrSuspended מציין שביטול הצו נכנס לתוקף (סעיפים 108, 183, 185(ב) או 286) או שתוקפו או תוצאותיו הנוגעות לנכס הותלו (סעיף 108(ב)). נבדקת פסקה (2) בלבד. פסקה (1), לנכס שטרם נמכר ולשעבוד הראשון על ההוצאות, אינה נבדקת. סכום התמורה וההוצאות אינו מחושב, ואין הכרעה מה דינו של חלק מהתמורה שכבר הגיע לנושה. השאלה אם הנכס נמכר נקראת כנבחנת במועד הצו. מכירה או קבלת מלוא התמורה ביום הצו עצמו אינן מוכרעות ולכן הכלל אינו תומך בהן. orderDay, saleDay ו-fullReceiptDay נספרים על אותו לוח ימים, ו-saleDay ו-fullReceiptDay חסרי משמעות כשאין מכירה או קבלה. orderDay הוא המועד שיש לראותו כמועד מתן הצו: כשניתן קודם סעד זמני של הקפאת הליכים (סעיפים 20 ו-119), או צו עיכוב הליכים זמני בהתקיים תנאי סעיף 319כח, זהו מועד הסעד או הצו המוקדם. שיוך הנכס לסעיף 217 נתון. צו לפתיחת הליכים לפי חוק זה הוא נתון, והליכים לפי הדין הקודם שהיו תלויים ערב יום התחילה (סעיף 373(ב)) אינם נבדקים. עיקול חוב, זכויות נושה מובטח וביטול פעולות לפי סימן ב' אינם נבדקים.",
+  "facts": {
+    "openingOrderUnderThisLaw": "Bool",
+    "openingOrderCancelledOrSuspended": "Bool",
+    "debtorAssetSeizedInCollectionProceeding": "Bool",
+    "individualDebtor": "Bool",
+    "assetExcludedBySection217": "Bool",
+    "assetSold": "Bool",
+    "saleDay": "Nat",
+    "orderDay": "Nat",
+    "creditorReceivedFullConsideration": "Bool",
+    "fullReceiptDay": "Nat"
+  },
+  "when": "openingOrderUnderThisLaw and not openingOrderCancelledOrSuspended and debtorAssetSeizedInCollectionProceeding and assetSold and saleDay < orderDay and (not creditorReceivedFullConsideration or fullReceiptDay > orderDay) and not (individualDebtor and assetExcludedBySection217)",
+  "requires": "not creditorReceivedFullConsideration or fullReceiptDay > orderDay",
+  "examples": [
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": true,
+        "fullReceiptDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": true,
+        "fullReceiptDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": true,
+        "fullReceiptDay": 95
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 99,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 100,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 105,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": false,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": false,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": false,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": true,
+        "assetSold": true,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": false,
+        "assetExcludedBySection217": true,
+        "assetSold": true,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": true,
+        "debtorAssetSeizedInCollectionProceeding": true,
+        "individualDebtor": true,
+        "assetExcludedBySection217": false,
+        "assetSold": true,
+        "saleDay": 90,
+        "orderDay": 100,
+        "creditorReceivedFullConsideration": false,
+        "fullReceiptDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
