@@ -1,0 +1,71 @@
+{
+  "source": "R3098661L13:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "\"בנין גבוה\" - בנין שבו הפרש הגובה בין מפלס הכניסה הקובעת לבנין לבין מפלס הכניסה לקומה הגבוהה ביותר המיועדת לאכלוס, שהכניסה אליה דרך חדר מדרגות משותף, עולה על 13 מטרים ואינו עולה על 29 מטרים",
+  "effect": "The building is a \"tall building\" (בנין גבוה) for the purposes of these regulations.",
+  "limits": "Covers only the definition of \"בנין גבוה\" in §1; the other definitions in the section are omitted. Whether something is a building, which entrance is the determining entrance (defined separately in §1) and which floors are intended for occupancy are external inputs. Reads the shared-stairwell clause as identifying the floor to which the height is measured: the highest occupancy floor entered through a shared stairwell, so higher floors not entered that way are not measured. This reading is an interpretive choice. A building with no such floor is not supported by this rule. Height is given in whole centimetres between the two entrance levels; finer fractions are not represented. Does not model any duty that attaches to tall buildings, or the \"multi-storey building\" (בנין רב קומות) definition above 29 metres. Assumes no context in the regulations requires a different meaning.",
+  "facts": {
+    "isBuilding": "Bool",
+    "hasOccupancyFloorEnteredViaSharedStairwell": "Bool",
+    "heightToHighestSuchFloorCm": "Nat"
+  },
+  "when": "isBuilding and hasOccupancyFloorEnteredViaSharedStairwell and heightToHighestSuchFloorCm > 1300 and heightToHighestSuchFloorCm <= 2900",
+  "requires": "heightToHighestSuchFloorCm > 1300",
+  "examples": [
+    {
+      "input": {
+        "isBuilding": true,
+        "hasOccupancyFloorEnteredViaSharedStairwell": true,
+        "heightToHighestSuchFloorCm": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBuilding": true,
+        "hasOccupancyFloorEnteredViaSharedStairwell": true,
+        "heightToHighestSuchFloorCm": 1300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBuilding": true,
+        "hasOccupancyFloorEnteredViaSharedStairwell": true,
+        "heightToHighestSuchFloorCm": 1301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBuilding": true,
+        "hasOccupancyFloorEnteredViaSharedStairwell": true,
+        "heightToHighestSuchFloorCm": 2900
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBuilding": true,
+        "hasOccupancyFloorEnteredViaSharedStairwell": true,
+        "heightToHighestSuchFloorCm": 2901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBuilding": true,
+        "hasOccupancyFloorEnteredViaSharedStairwell": false,
+        "heightToHighestSuchFloorCm": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBuilding": false,
+        "hasOccupancyFloorEnteredViaSharedStairwell": true,
+        "heightToHighestSuchFloorCm": 2000
+      },
+      "supports": false
+    }
+  ]
+}
