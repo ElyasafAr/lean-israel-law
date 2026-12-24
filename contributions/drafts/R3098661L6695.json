@@ -1,0 +1,398 @@
+{
+  "source": "R3098661L6695:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בשלח המדרגה הראשונה והמדרגה האחרונה בכל מהלך מדרגות בתוך בניין מגורים חדש יהיה סימון לפי הוראות ת\"י 1918 חלק 3.1 בסעיף הדן באמצעי אזהרה למדרגות; הוראות אלה לא יחולו על המדרגה הראשונה במהלך המדרגות העולה הראשון במפלס הכניסה.",
+  "effect": "Tests whether item 8.290(c) requires the stair warning marking of SI 1918 part 3.1 on a given step inside a new residential building. It covers the first and last step of a flight, except the first step of the first ascending flight at the entrance level.",
+  "limits": "True means only that this step must be marked; the marking itself, the standard and items 8.290(a), (b) and (d) are not checked. The flight, the units and the permits all belong to the same new residential building or part (item 8.250). commonFlightOfThisBuilding is false for a flight elsewhere, such as in a non-residential part of a mixed-use building, and for a flight within one dwelling: the item says every flight inside the building, but section 158ו2 of the Law speaks of shared areas, so nothing is claimed there. unitsSharingEntranceOrStairwell counts the units that share an entrance or stairwell; which permit day counts when there are several is the reader's input. The chapter's start date is not stated: permitDecidedWhileChapterInForce is an outside judgment about the permit whose conditions are applied, which is the construction permit or, where that predates the chapter, the change permit. In the latter case support is limited to a permit for changes during construction adding over 15 square metres (item 8.252 excludes smaller ones, item 8.301 exempts later additions without new units to an older building), and nothing is claimed otherwise. exemptFromThisMarking is true where item 8.231, read with item 8.230, exempts the building or part (for example service-only or security parts) or an exemption from this marking was granted under item 8.304. A temporary mobile dwelling is left unsupported because item 19.02 puts SI 5412 first. Steps are counted from the bottom; a one-step first flight at the entrance is left unsupported. The second schedule is headed by regulation 17, which is repealed, and the text does not say what now gives it effect. False leaves other duties open, such as under an applicable plan.",
+  "facts": {
+    "unitsSharingEntranceOrStairwell": "Nat",
+    "buildingOrUsePermitYmd": "Nat",
+    "permitDecidedWhileChapterInForce": "Bool",
+    "constructionPermitBeforeChapter": "Bool",
+    "changePermitDuringConstruction": "Bool",
+    "addedAreaSqmHundredths": "Nat",
+    "exemptFromThisMarking": "Bool",
+    "temporaryMobileDwelling": "Bool",
+    "commonFlightOfThisBuilding": "Bool",
+    "firstAscendingFlightAtEntranceLevel": "Bool",
+    "stepsInFlight": "Nat",
+    "stepFromBottom": "Nat"
+  },
+  "when": "unitsSharingEntranceOrStairwell >= 6 and buildingOrUsePermitYmd > 20061101 and permitDecidedWhileChapterInForce and (not constructionPermitBeforeChapter or (changePermitDuringConstruction and addedAreaSqmHundredths > 1500)) and not exemptFromThisMarking and not temporaryMobileDwelling and commonFlightOfThisBuilding and stepFromBottom >= 1 and stepFromBottom <= stepsInFlight and (stepFromBottom == 1 or stepFromBottom == stepsInFlight) and not (firstAscendingFlightAtEntranceLevel and stepFromBottom == 1)",
+  "requires": "permitDecidedWhileChapterInForce and (stepFromBottom == 1 or stepFromBottom == stepsInFlight) and not (firstAscendingFlightAtEntranceLevel and stepFromBottom == 1)",
+  "examples": [
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": true,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": true,
+        "stepsInFlight": 10,
+        "stepFromBottom": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": false,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 6,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 5,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20061101,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": true,
+        "changePermitDuringConstruction": true,
+        "addedAreaSqmHundredths": 2000,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20061102,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": true,
+        "changePermitDuringConstruction": true,
+        "addedAreaSqmHundredths": 2000,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": true,
+        "changePermitDuringConstruction": true,
+        "addedAreaSqmHundredths": 1500,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": true,
+        "changePermitDuringConstruction": true,
+        "addedAreaSqmHundredths": 1501,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": true,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 2000,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": true,
+        "addedAreaSqmHundredths": 1000,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": true,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": true,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 0,
+        "stepFromBottom": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 0,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 1,
+        "stepFromBottom": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20150310,
+        "permitDecidedWhileChapterInForce": true,
+        "constructionPermitBeforeChapter": false,
+        "changePermitDuringConstruction": false,
+        "addedAreaSqmHundredths": 0,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": true,
+        "stepsInFlight": 1,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntranceOrStairwell": 12,
+        "buildingOrUsePermitYmd": 20070315,
+        "permitDecidedWhileChapterInForce": false,
+        "constructionPermitBeforeChapter": true,
+        "changePermitDuringConstruction": true,
+        "addedAreaSqmHundredths": 2000,
+        "exemptFromThisMarking": false,
+        "temporaryMobileDwelling": false,
+        "commonFlightOfThisBuilding": true,
+        "firstAscendingFlightAtEntranceLevel": false,
+        "stepsInFlight": 10,
+        "stepFromBottom": 1
+      },
+      "supports": false
+    }
+  ]
+}
