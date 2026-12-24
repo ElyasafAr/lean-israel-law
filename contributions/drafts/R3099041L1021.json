@@ -1,0 +1,364 @@
+{
+  "source": "R3099041L1021:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ועדה מחוזית רשאית להכין תכנית מיתאר מקומית או תכנית מפורטת, שהן בסמכות ועדה מחוזית, אם התקיים אחד מאלה:",
+  "effect": "Tests whether a district committee may itself prepare a local outline or detailed plan that is within district-committee authority, under §61א(ב3). It checks the grounds (comprehensive plan, all or most of one locality, more than one local planning area, or part of one area with the local committee's consent or after notice and a lapsed period) and withholds support for special-planning-area land or where a joint-committee order bars or limits the power.",
+  "limits": "Support covers only the power to prepare under §61א(ב3), not a duty, deposit or approval. False means this rule alone does not establish it; other routes to a plan stay open. All facts concern the same plan and district committee. Plan type, district authority and comprehensive-plan status (תכנית כוללנית, §62א(ג)) are given judgments. specialAreaOrJointOrderDisplacesPower is true in either of two cases. One is that any plan land is in a special planning area, where §36(א) gives district-committee powers to the special committee alone. The other is that an Interior Minister's order under §39 (joint committee) bars or limits this district committee's use of this power for any plan land. The rule then claims nothing, even for land or cases such a limit might leave open. When the plan applies in one locality only, localityArea is that locality's whole area and planAreaInItsOnlyLocality is the part of it the plan covers. planAreaInItsOnlyLocality is 0 if the plan applies in no locality or in several. How paragraph (1) reads for a plan reaching several localities is unresolved and the rule claims nothing on that ground. Both areas use one unit and most means more than half. Paragraph (3) is read as not reaching a plan that covers a whole single planning area. Consent, notice and any local plan concern this plan's area and that local committee. Days are positive numbers from one calendar. noticeDay is the day the district committee notified the local committee of its intent, or 0 if it did not. The notice is read as one given no later than periodLastDay; the text states no separate notice date. periodLastDay is the effective last day set by the district committee's decision. localFilingDay is the day the local committee filed such a plan for the area, or 0 if it filed none. preparationDay must be after periodLastDay on this limb. Commencement and transition of amendments to §61א are not checked.",
+  "facts": {
+    "districtAuthorityLocalOrDetailedPlan": "Bool",
+    "specialAreaOrJointOrderDisplacesPower": "Bool",
+    "comprehensivePlan": "Bool",
+    "localityArea": "Nat",
+    "planAreaInItsOnlyLocality": "Nat",
+    "localAreasCovered": "Nat",
+    "partOfOneArea": "Bool",
+    "localCommitteeConsented": "Bool",
+    "noticeDay": "Nat",
+    "periodLastDay": "Nat",
+    "localFilingDay": "Nat",
+    "preparationDay": "Nat"
+  },
+  "when": "districtAuthorityLocalOrDetailedPlan and not specialAreaOrJointOrderDisplacesPower and (comprehensivePlan or (planAreaInItsOnlyLocality <= localityArea and planAreaInItsOnlyLocality * 2 > localityArea) or localAreasCovered > 1 or (localAreasCovered == 1 and partOfOneArea and (localCommitteeConsented or (noticeDay > 0 and noticeDay <= periodLastDay and preparationDay > periodLastDay and (localFilingDay == 0 or localFilingDay > periodLastDay)))))",
+  "requires": "not specialAreaOrJointOrderDisplacesPower and (comprehensivePlan or planAreaInItsOnlyLocality * 2 > localityArea or localAreasCovered > 1 or localCommitteeConsented or preparationDay > periodLastDay)",
+  "examples": [
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 51,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 50,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 100,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 101,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 0,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": true,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 0,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 0,
+        "localAreasCovered": 2,
+        "partOfOneArea": false,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": true,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": false,
+        "localCommitteeConsented": true,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 0,
+        "partOfOneArea": true,
+        "localCommitteeConsented": true,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 50,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 50,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 100,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 101,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 50,
+        "periodLastDay": 100,
+        "localFilingDay": 100,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 50,
+        "periodLastDay": 100,
+        "localFilingDay": 101,
+        "preparationDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": false,
+        "specialAreaOrJointOrderDisplacesPower": false,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 51,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": true,
+        "comprehensivePlan": false,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 51,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtAuthorityLocalOrDetailedPlan": true,
+        "specialAreaOrJointOrderDisplacesPower": true,
+        "comprehensivePlan": true,
+        "localityArea": 100,
+        "planAreaInItsOnlyLocality": 10,
+        "localAreasCovered": 1,
+        "partOfOneArea": true,
+        "localCommitteeConsented": false,
+        "noticeDay": 0,
+        "periodLastDay": 100,
+        "localFilingDay": 0,
+        "preparationDay": 150
+      },
+      "supports": false
+    }
+  ]
+}
