@@ -1,0 +1,296 @@
+{
+  "source": "R3099035L2444:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (ב) החלטה אחרת של בית משפט מחוזי שניתנה לפי חוק זה ניתנת לערעור לפני בית המשפט העליון אם ניתנה רשות לכך מאת שופט של בית המשפט העליון שנשיא בית המשפט העליון קבע לכך; החלטה אחרת של בית משפט שלום שניתנה לפי חוק זה ניתנת לערעור לפני בית משפט מחוזי אם ניתנה רשות לכך מאת שופט של בית המשפט המחוזי שנשיא בית המשפט המחוזי קבע לכך.\n: (ג) על אף האמור בסעיף קטן (ב), לא תינתן רשות ערעור על סוגי החלטות ששר המשפטים קבע בצו, באישור ועדת החוקה; נקבע סוג החלטה בצו כאמור, יחול הצו על החלטה שהתקבלה לאחר תחילתו.\n: (ד) אין בהוראות סעיף קטן (ג) כדי לגרוע מזכותו של בעל דין לערער על החלטה כאמור באותו סעיף קטן במסגרת ערעור על פסק הדין.",
+  "effect": "Tests whether a District or Magistrate's Court decision under this law that is not a judgment or deemed judgment may be appealed once leave is given by the designated judge of the court above, unless leave is barred for that type of decision.",
+  "limits": "Only subsection (b), with the bar in subsection (c) and the bar in regulation 167A of the Insolvency and Economic Rehabilitation Regulations. Judgments and the decisions listed in subsection (a)(1)-(15) are outside this rule; subsection (a) governs their appeal. Subsection (d), challenging a barred decision within an appeal against the judgment, is not modelled. District Court decisions count only when the court sits at first instance; other District Court decisions are left open. All inputs concern one decision and one proceeding. Each leave input means leave by a judge of that court whom its President designated. Whether an order under subsection (c) exists, which types it names and when it took effect are external; a decision made on the day the order took effect is left unsupported. typeListedInCourtsNoLeaveOrder2009 means the decision is of a type listed in the Courts Order (Types of Decisions in which Leave to Appeal is not Given), 5769-2009, to which regulation 167A refers (no leave to appeal is given). The Order is not in the pinned source, regulation 167A is not presented as an order under subsection (c) and its effective date is not tested; out of caution the rule claims nothing for a listed type, whenever the decision was given. When it is unknown whether the type is listed, answer true. The law applies to proceedings begun from 15.9.2019 (computed from section 373(a)). Time limits, procedure, the merits of leave and decisions of the Commissioner or the execution registrar are not checked.",
+  "facts": {
+    "decisionGivenUnderThisLaw": "Bool",
+    "proceedingStartYmd": "Nat",
+    "districtFirstInstanceDecision": "Bool",
+    "magistrateCourtDecision": "Bool",
+    "isJudgment": "Bool",
+    "listedInSubsectionA": "Bool",
+    "leaveBySupremeDesignee": "Bool",
+    "leaveByDistrictDesignee": "Bool",
+    "typeListedInCourtsNoLeaveOrder2009": "Bool",
+    "typeNamedInBarOrder": "Bool",
+    "orderStartYmd": "Nat",
+    "decisionYmd": "Nat"
+  },
+  "when": "decisionGivenUnderThisLaw and proceedingStartYmd >= 20190915 and not isJudgment and not listedInSubsectionA and ((districtFirstInstanceDecision and leaveBySupremeDesignee) or (magistrateCourtDecision and leaveByDistrictDesignee)) and not typeListedInCourtsNoLeaveOrder2009 and (not typeNamedInBarOrder or decisionYmd < orderStartYmd)",
+  "requires": "not isJudgment and not listedInSubsectionA and (leaveBySupremeDesignee or leaveByDistrictDesignee) and not typeListedInCourtsNoLeaveOrder2009 and (not typeNamedInBarOrder or decisionYmd < orderStartYmd)",
+  "examples": [
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": false,
+        "magistrateCourtDecision": true,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": false,
+        "leaveByDistrictDesignee": true,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": false,
+        "leaveByDistrictDesignee": true,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": false,
+        "magistrateCourtDecision": true,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": false,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": false,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": false,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20190915,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20190914,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": true,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": true,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": true,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": true,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20230601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": false,
+        "typeNamedInBarOrder": true,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20230531
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": true,
+        "magistrateCourtDecision": false,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": true,
+        "leaveByDistrictDesignee": false,
+        "typeListedInCourtsNoLeaveOrder2009": true,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionGivenUnderThisLaw": true,
+        "proceedingStartYmd": 20220105,
+        "districtFirstInstanceDecision": false,
+        "magistrateCourtDecision": true,
+        "isJudgment": false,
+        "listedInSubsectionA": false,
+        "leaveBySupremeDesignee": false,
+        "leaveByDistrictDesignee": true,
+        "typeListedInCourtsNoLeaveOrder2009": true,
+        "typeNamedInBarOrder": false,
+        "orderStartYmd": 20230601,
+        "decisionYmd": 20240310
+      },
+      "supports": false
+    }
+  ]
+}
