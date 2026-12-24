@@ -1,0 +1,87 @@
+{
+  "source": "R3098661L7787:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בבריכת השחיה יוצללו 25% לפחות משטח פני המים הכולל; ואולם בבריכת פעוטות יוצללו 75% לפחות משטח פני המים הכולל",
+  "effect": "The pool's shaded water surface meets the minimum share set in item 21.1.6.3(2): at least 25%, or at least 75% for a toddler pool.",
+  "limits": "Covers only the water-surface percentage in paragraph (2). It does not decide compliance with item 21.1.6.3 as a whole: the opening requirement of adequate sun protection, especially in summer and hot hours, the non-water visitor area in paragraph (1), and the effectiveness between 10:00 and 16:00 \"as far as possible\" in paragraph (3) are omitted. Assumes the regulation and this part of the Second Schedule apply to the site, including any transitional rules, which are not modeled. Whether a pool is a toddler pool, and what counts as shaded water, are external judgments. The model measures each pool separately against its own water surface. The phrase \"total water surface\" could also be read as aggregating the water surfaces at the site, especially for the 25% rule, and that reading is not resolved here. Areas are whole numbers in one common unit (for example square metres or square decimetres), so fractions must be expressed in a smaller unit. A positive water area and a shaded area no larger than the water area are modeling assumptions. A false result means only that this modeled condition does not support the effect.",
+  "facts": {
+    "isToddlerPool": "Bool",
+    "waterSurfaceArea": "Nat",
+    "shadedWaterSurfaceArea": "Nat"
+  },
+  "when": "waterSurfaceArea > 0 and shadedWaterSurfaceArea <= waterSurfaceArea and ((not isToddlerPool and shadedWaterSurfaceArea * 4 >= waterSurfaceArea) or (isToddlerPool and shadedWaterSurfaceArea * 4 >= waterSurfaceArea * 3))",
+  "requires": "shadedWaterSurfaceArea * 4 >= waterSurfaceArea",
+  "examples": [
+    {
+      "input": {
+        "isToddlerPool": false,
+        "waterSurfaceArea": 400,
+        "shadedWaterSurfaceArea": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerPool": false,
+        "waterSurfaceArea": 400,
+        "shadedWaterSurfaceArea": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "waterSurfaceArea": 40,
+        "shadedWaterSurfaceArea": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "waterSurfaceArea": 40,
+        "shadedWaterSurfaceArea": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "waterSurfaceArea": 40,
+        "shadedWaterSurfaceArea": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": false,
+        "waterSurfaceArea": 40,
+        "shadedWaterSurfaceArea": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerPool": false,
+        "waterSurfaceArea": 0,
+        "shadedWaterSurfaceArea": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": false,
+        "waterSurfaceArea": 100,
+        "shadedWaterSurfaceArea": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerPool": true,
+        "waterSurfaceArea": 40,
+        "shadedWaterSurfaceArea": 40
+      },
+      "supports": true
+    }
+  ]
+}
