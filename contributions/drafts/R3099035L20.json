@@ -1,0 +1,97 @@
+{
+  "source": "R3099035L20:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "או שהתחייבויות החייב, לרבות התחייבויות עתידיות ומותנות שלו, עולות על שווי נכסיו",
+  "effect": "The debtor is in the economic state of insolvency (on the balance-sheet limb of the definition).",
+  "limits": "Covers only the balance-sheet limb of §2; the separate inability-to-pay limb (cannot pay debts on time, whether or not they have fallen due) is not modeled, so a failed test does not mean the debtor is solvent. The amounts are external valuations in the same whole currency unit and at the same point in time, which the section does not specify. How to value assets and future or contingent liabilities (including any discounting or probability weighting) is an outside judgment. The three liability inputs are assumed not to overlap and to cover all of the debtor's liabilities. Who counts as a debtor is decided outside this rule. The conclusion is not a court declaration of insolvency and does not itself open proceedings or settle who may start them (§3).",
+  "facts": {
+    "isDebtor": "Bool",
+    "presentLiabilities": "Nat",
+    "futureLiabilities": "Nat",
+    "contingentLiabilities": "Nat",
+    "assetValue": "Nat"
+  },
+  "when": "isDebtor and presentLiabilities + futureLiabilities + contingentLiabilities > assetValue",
+  "requires": "isDebtor and (presentLiabilities > 0 or futureLiabilities > 0 or contingentLiabilities > 0)",
+  "examples": [
+    {
+      "input": {
+        "isDebtor": true,
+        "presentLiabilities": 150,
+        "futureLiabilities": 0,
+        "contingentLiabilities": 0,
+        "assetValue": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDebtor": true,
+        "presentLiabilities": 100,
+        "futureLiabilities": 0,
+        "contingentLiabilities": 0,
+        "assetValue": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDebtor": true,
+        "presentLiabilities": 101,
+        "futureLiabilities": 0,
+        "contingentLiabilities": 0,
+        "assetValue": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDebtor": true,
+        "presentLiabilities": 60,
+        "futureLiabilities": 50,
+        "contingentLiabilities": 0,
+        "assetValue": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDebtor": true,
+        "presentLiabilities": 60,
+        "futureLiabilities": 30,
+        "contingentLiabilities": 20,
+        "assetValue": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDebtor": true,
+        "presentLiabilities": 60,
+        "futureLiabilities": 30,
+        "contingentLiabilities": 0,
+        "assetValue": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDebtor": true,
+        "presentLiabilities": 60,
+        "futureLiabilities": 30,
+        "contingentLiabilities": 20,
+        "assetValue": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDebtor": false,
+        "presentLiabilities": 150,
+        "futureLiabilities": 0,
+        "contingentLiabilities": 0,
+        "assetValue": 100
+      },
+      "supports": false
+    }
+  ]
+}
