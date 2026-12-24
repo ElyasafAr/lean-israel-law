@@ -1,0 +1,87 @@
+{
+  "source": "R3099041L2210:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "היו המקרקעין שלגביהם מוגשת בקשה להיתר מקרקעי ישראל, וקבע שר הפנים לפי חוק זה כי נדרשת הסכמת רשות מקרקעי ישראל לבקשה להיתר, תינתן תגובתה לבקשה להיתר בתוך 90 ימים מיום שהוגשה לה בקשה לתת את הסכמתה; ואולם היו המקרקעין מיועדים להקצאה למבקש ההיתר בפטור ממכרז, תינתן תגובת רשות מקרקעי ישראל לאחר שהתמלאו התנאים לביצוע הקצאה כאמור לפי כל דין.",
+  "effect": "The Israel Land Authority's response to the permit application is still outstanding after the 90-day period of subsection (a) has passed.",
+  "limits": "Whether the land is Israel lands, whether the Minister of Interior's determination requires the Authority's consent for this application, and whether the land is designated for allocation to the applicant with a tender exemption are external inputs. Days are a whole number counted from the day the consent request was submitted to the Authority; day 90 is read as still within the period. Calendar counting rules, holidays, suspensions and extensions under other law are not modeled. For land designated for tender-exempt allocation to the applicant, the draft concludes nothing: the text ties the response to fulfilment of the allocation conditions and states no day count here. A response given late is not covered, only one still missing. The rule does not conclude that the Authority is deemed not to object: subsection (b) leaves those cases to the Minister's determination, which is not modeled. No remedy or effect on the permit is concluded. A false result does not mean the Authority has no duty to respond.",
+  "facts": {
+    "isIsraelLand": "Bool",
+    "ministerRequiresAuthorityConsent": "Bool",
+    "designatedForTenderExemptAllocationToApplicant": "Bool",
+    "daysSinceConsentRequest": "Nat",
+    "responseGiven": "Bool"
+  },
+  "when": "isIsraelLand and ministerRequiresAuthorityConsent and not designatedForTenderExemptAllocationToApplicant and daysSinceConsentRequest > 90 and not responseGiven",
+  "requires": "daysSinceConsentRequest > 90",
+  "examples": [
+    {
+      "input": {
+        "isIsraelLand": true,
+        "ministerRequiresAuthorityConsent": true,
+        "designatedForTenderExemptAllocationToApplicant": false,
+        "daysSinceConsentRequest": 91,
+        "responseGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isIsraelLand": true,
+        "ministerRequiresAuthorityConsent": true,
+        "designatedForTenderExemptAllocationToApplicant": false,
+        "daysSinceConsentRequest": 90,
+        "responseGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIsraelLand": true,
+        "ministerRequiresAuthorityConsent": true,
+        "designatedForTenderExemptAllocationToApplicant": false,
+        "daysSinceConsentRequest": 200,
+        "responseGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isIsraelLand": true,
+        "ministerRequiresAuthorityConsent": true,
+        "designatedForTenderExemptAllocationToApplicant": false,
+        "daysSinceConsentRequest": 120,
+        "responseGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIsraelLand": true,
+        "ministerRequiresAuthorityConsent": true,
+        "designatedForTenderExemptAllocationToApplicant": true,
+        "daysSinceConsentRequest": 120,
+        "responseGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIsraelLand": false,
+        "ministerRequiresAuthorityConsent": true,
+        "designatedForTenderExemptAllocationToApplicant": false,
+        "daysSinceConsentRequest": 120,
+        "responseGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIsraelLand": true,
+        "ministerRequiresAuthorityConsent": false,
+        "designatedForTenderExemptAllocationToApplicant": false,
+        "daysSinceConsentRequest": 120,
+        "responseGiven": false
+      },
+      "supports": false
+    }
+  ]
+}
