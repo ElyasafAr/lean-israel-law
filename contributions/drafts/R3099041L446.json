@@ -1,0 +1,117 @@
+{
+  "source": "R3099041L446:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "בכפוף להוראות [[סעיף 11ד]], דין החלטת ועדת משנה כדין החלטת הועדה המחוזית.",
+  "effect": "לפי סעיף 11ה, דין החלטת ועדת המשנה כדין החלטת הוועדה המחוזית, כשסעיף 11ד אינו חל עליה או כשחלף המועד בלי דרישה כשירה לדיון במליאה.",
+  "limits": "תנאי מספיק לפי סעיף 11ה בלבד. districtSubcommitteeDecision מניח ועדת משנה של הוועדה המחוזית שהוקמה כדין והחליטה בגדר סמכותה; אלה לא נבחנו. section11eDisapplied מציין שהוראה מיוחדת מחריגה את סעיף 11ה: סעיפים 11א1(ו), 11א2(ז), 11א4(ז) ו-11א5(ב). הוראות אלה מקנות להחלטה מעמד דומה בעצמן, ולכן תוצאה שלילית כאן אינה שוללת אותו. section11dApplies הוא שלילי כשהוראה אחרת מחריגה את סעיף 11ד בלבד, למשל בסעיף 109א לגבי תכנית שהועברה לוועדה המחוזית. demandWindowClosed מציין שחלפו שבעה ימים מאז שההחלטה הגיעה לידי כל אחד מחברי הוועדה המחוזית; חישוב הימים נעשה מחוץ למודל. timelyDemandingMembers סופר חברים שונים בוועדה המחוזית שדרשו דיון במועד. demandMeetsForm מציין דרישה בכתב, מנומקת בפגם משפטי או תכנוני ובפירוט הנימוקים. המודל אינו בודק אם הפגם אכן קיים. שאלות פתוחות: הנוסח אינו אומר במפורש מה מעמד ההחלטה לפני שחלף המועד, או לאחר דרישה כשירה ועד להחלטת המליאה. במצבים אלה הכלל אינו מכריע, ותוצאה שלילית אינה אומרת שההחלטה חסרת תוקף. לא נבחנו החלטת המליאה, ערר, תחילה ותחולה בזמן.",
+  "facts": {
+    "districtSubcommitteeDecision": "Bool",
+    "section11eDisapplied": "Bool",
+    "section11dApplies": "Bool",
+    "demandWindowClosed": "Bool",
+    "timelyDemandingMembers": "Nat",
+    "demandMeetsForm": "Bool"
+  },
+  "when": "districtSubcommitteeDecision and not section11eDisapplied and (not section11dApplies or (demandWindowClosed and not (timelyDemandingMembers >= 2 and demandMeetsForm)))",
+  "requires": "not section11dApplies or demandWindowClosed",
+  "examples": [
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "section11eDisapplied": false,
+        "section11dApplies": true,
+        "demandWindowClosed": true,
+        "timelyDemandingMembers": 0,
+        "demandMeetsForm": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "section11eDisapplied": false,
+        "section11dApplies": true,
+        "demandWindowClosed": false,
+        "timelyDemandingMembers": 0,
+        "demandMeetsForm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "section11eDisapplied": false,
+        "section11dApplies": true,
+        "demandWindowClosed": true,
+        "timelyDemandingMembers": 1,
+        "demandMeetsForm": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "section11eDisapplied": false,
+        "section11dApplies": true,
+        "demandWindowClosed": true,
+        "timelyDemandingMembers": 2,
+        "demandMeetsForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "section11eDisapplied": false,
+        "section11dApplies": true,
+        "demandWindowClosed": true,
+        "timelyDemandingMembers": 3,
+        "demandMeetsForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "section11eDisapplied": false,
+        "section11dApplies": true,
+        "demandWindowClosed": true,
+        "timelyDemandingMembers": 2,
+        "demandMeetsForm": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "section11eDisapplied": false,
+        "section11dApplies": false,
+        "demandWindowClosed": false,
+        "timelyDemandingMembers": 2,
+        "demandMeetsForm": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": true,
+        "section11eDisapplied": true,
+        "section11dApplies": false,
+        "demandWindowClosed": true,
+        "timelyDemandingMembers": 0,
+        "demandMeetsForm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtSubcommitteeDecision": false,
+        "section11eDisapplied": false,
+        "section11dApplies": true,
+        "demandWindowClosed": true,
+        "timelyDemandingMembers": 0,
+        "demandMeetsForm": false
+      },
+      "supports": false
+    }
+  ]
+}
