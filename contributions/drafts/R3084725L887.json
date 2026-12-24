@@ -1,0 +1,107 @@
+{
+  "source": "R3084725L887:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "נושה שרואה את עצמו נפגע מהכרעת הנאמן בתביעת חוב שהגיש, למעט החלטה בבקשה להארכת מועד כאמור [[בתקנה 122]], רשאי להגיש ערעור על ההכרעה לבית המשפט בתוך 45 ימים מהמצאת ההכרעה לידיו.",
+  "effect": "§131(a) supports a creditor's appeal to court against the trustee's decision on the debt claim that creditor submitted, filed within 45 days after the decision was served on the creditor. Decisions on a reg. 122 extension request are excluded.",
+  "limits": "daysSinceService is an already computed count from service; day 45 is read as inside. Recesses, holidays and validity of service are not modeled. Reg. 163 lets the court extend times for special recorded reasons, so false does not mean a late appeal is necessarily barred. Law §215 speaks of anyone who considers themself harmed; debtors and other creditors are outside this rule. An extension refusal is appealed under reg. 122(c). Rejection of a correction or reconsideration request has its own route in reg. 130(e); do not enter it as a claim decision. Reg. 130 states no appeal route for a decision that cancels or reduces an approved claim. Whether it is a decision on the claim under (a), with 45 days, is unresolved; do not enter it as decisionOnOwnClaim without review. Sub-regulations (b)-(c) are not tested.",
+  "facts": {
+    "isCreditor": "Bool",
+    "considersSelfHarmed": "Bool",
+    "decisionOnOwnClaim": "Bool",
+    "extensionRequestDecision": "Bool",
+    "daysSinceService": "Nat"
+  },
+  "when": "isCreditor and considersSelfHarmed and decisionOnOwnClaim and not extensionRequestDecision and daysSinceService <= 45",
+  "requires": "not extensionRequestDecision and daysSinceService <= 45",
+  "examples": [
+    {
+      "input": {
+        "isCreditor": true,
+        "considersSelfHarmed": true,
+        "decisionOnOwnClaim": true,
+        "extensionRequestDecision": false,
+        "daysSinceService": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditor": true,
+        "considersSelfHarmed": true,
+        "decisionOnOwnClaim": true,
+        "extensionRequestDecision": false,
+        "daysSinceService": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditor": true,
+        "considersSelfHarmed": true,
+        "decisionOnOwnClaim": true,
+        "extensionRequestDecision": false,
+        "daysSinceService": 16
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditor": true,
+        "considersSelfHarmed": true,
+        "decisionOnOwnClaim": true,
+        "extensionRequestDecision": false,
+        "daysSinceService": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditor": true,
+        "considersSelfHarmed": true,
+        "decisionOnOwnClaim": true,
+        "extensionRequestDecision": false,
+        "daysSinceService": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditor": true,
+        "considersSelfHarmed": true,
+        "decisionOnOwnClaim": true,
+        "extensionRequestDecision": true,
+        "daysSinceService": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditor": true,
+        "considersSelfHarmed": true,
+        "decisionOnOwnClaim": false,
+        "extensionRequestDecision": false,
+        "daysSinceService": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditor": false,
+        "considersSelfHarmed": true,
+        "decisionOnOwnClaim": true,
+        "extensionRequestDecision": false,
+        "daysSinceService": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditor": true,
+        "considersSelfHarmed": false,
+        "decisionOnOwnClaim": true,
+        "extensionRequestDecision": false,
+        "daysSinceService": 10
+      },
+      "supports": false
+    }
+  ]
+}
