@@ -1,0 +1,95 @@
+{
+  "source": "R3098661L553:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "חדר שירות למעט חדר ארונות יאוור באחד האמצעים האלה:\n: (1) חלון הנפתח לאוויר החוץ או למרפסת הסגורה באמצעות תריס בלבד;",
+  "effect": "The room's window counts as one of the ventilation means that item 2.40 permits for a service room.",
+  "limits": "Covers only the window alternative in item 2.40(1). The alternatives in item 2.40(2) (the hatch called 'tzohar', separate duct, collecting duct, mechanically ventilated duct) and their conditions in later items are not modelled, so a negative result does not mean the room is unlawfully ventilated. Whether a room is a 'service room' or a 'closet room', whether a window opens, what counts as outside air, and whether a balcony is enclosed only by a shutter are external judgments. 'Enclosed only by a shutter' is read as a balcony whose sole enclosure is a shutter, so a balcony that also has glazing or another closure does not qualify through the balcony branch. An unenclosed balcony is expected to be treated as outside air through that input. The text does not say whether the word 'only' allows other readings. Window size and other requirements elsewhere in the regulations, later amendments, transitional provisions and exemptions are not checked. Support does not mean the building or permit application complies.",
+  "facts": {
+    "isServiceRoom": "Bool",
+    "isClosetRoom": "Bool",
+    "windowOpens": "Bool",
+    "opensToOutsideAir": "Bool",
+    "opensToBalcony": "Bool",
+    "balconyEnclosedOnlyByShutter": "Bool"
+  },
+  "when": "isServiceRoom and not isClosetRoom and windowOpens and (opensToOutsideAir or (opensToBalcony and balconyEnclosedOnlyByShutter))",
+  "requires": "isServiceRoom and not isClosetRoom and windowOpens",
+  "examples": [
+    {
+      "input": {
+        "isServiceRoom": true,
+        "isClosetRoom": false,
+        "windowOpens": true,
+        "opensToOutsideAir": true,
+        "opensToBalcony": false,
+        "balconyEnclosedOnlyByShutter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isServiceRoom": true,
+        "isClosetRoom": false,
+        "windowOpens": true,
+        "opensToOutsideAir": false,
+        "opensToBalcony": true,
+        "balconyEnclosedOnlyByShutter": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isServiceRoom": true,
+        "isClosetRoom": false,
+        "windowOpens": true,
+        "opensToOutsideAir": false,
+        "opensToBalcony": true,
+        "balconyEnclosedOnlyByShutter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceRoom": true,
+        "isClosetRoom": false,
+        "windowOpens": true,
+        "opensToOutsideAir": false,
+        "opensToBalcony": false,
+        "balconyEnclosedOnlyByShutter": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceRoom": true,
+        "isClosetRoom": false,
+        "windowOpens": false,
+        "opensToOutsideAir": true,
+        "opensToBalcony": false,
+        "balconyEnclosedOnlyByShutter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceRoom": true,
+        "isClosetRoom": true,
+        "windowOpens": true,
+        "opensToOutsideAir": true,
+        "opensToBalcony": false,
+        "balconyEnclosedOnlyByShutter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isServiceRoom": false,
+        "isClosetRoom": false,
+        "windowOpens": true,
+        "opensToOutsideAir": true,
+        "opensToBalcony": false,
+        "balconyEnclosedOnlyByShutter": false
+      },
+      "supports": false
+    }
+  ]
+}
