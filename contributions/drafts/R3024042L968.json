@@ -1,0 +1,175 @@
+{
+  "source": "R3024042L968:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "המורשה להיתר יתייעץ עם רשות הכבאות ועם משרד הבריאות כאמור [[בתקנה 18]].",
+  "effect": "המורשה להיתר חייב להתייעץ עם רשות הכבאות.",
+  "limits": "נבדקת רק ההתייעצות עם רשות הכבאות; ההתייעצות עם משרד הבריאות לפי תקנה 18(ב) אינה נבדקת. authorizedPermitterTrack מציין הליך באמצעות מורשה להיתר, ו-permitForBuilding שההיתר המבוקש הוא לבניין. הכלל קורא את ההפניה לתקנה 18 כמחילה גם את החריגים שבתקנה 18(א). residentialOnly, floors ו-apartments נוגעים לחריג (1): בניין למגורים בלבד, עד 4 קומות ועד 24 דירות, כשקומת מרתף וקומת עמודים נספרות. totalAreaDm2 הוא השטח הכולל במאיות מ\"ר, מעוגל כלפי מטה, ו-assemblyOrHazmat שימוש להתקהלות או לאחסון חומרים מסוכנים, לחריג (2): עד 100 מ\"ר בלי שימוש כזה. exemptAddition מציין תוספת שחריג (3) או (4) חל עליה. otherArrangement מציין הוראת חוק, הוראת מעבר, הוראת שעה או הסדר מיוחד אחר שמשנים את התוצאה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה, ואינה מוכיחה הפרה או היעדר זכות. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "authorizedPermitterTrack": "Bool",
+    "permitForBuilding": "Bool",
+    "residentialOnly": "Bool",
+    "floors": "Nat",
+    "apartments": "Nat",
+    "totalAreaDm2": "Nat",
+    "assemblyOrHazmat": "Bool",
+    "exemptAddition": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "authorizedPermitterTrack and permitForBuilding and (not residentialOnly or floors > 4 or apartments > 24) and (totalAreaDm2 > 10000 or assemblyOrHazmat) and not exemptAddition and not otherArrangement",
+  "requires": "authorizedPermitterTrack and not exemptAddition and (totalAreaDm2 > 10000 or assemblyOrHazmat)",
+  "examples": [
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": true,
+        "residentialOnly": true,
+        "floors": 5,
+        "apartments": 20,
+        "totalAreaDm2": 200000,
+        "assemblyOrHazmat": false,
+        "exemptAddition": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": false,
+        "permitForBuilding": true,
+        "residentialOnly": true,
+        "floors": 5,
+        "apartments": 20,
+        "totalAreaDm2": 200000,
+        "assemblyOrHazmat": false,
+        "exemptAddition": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": false,
+        "residentialOnly": true,
+        "floors": 5,
+        "apartments": 20,
+        "totalAreaDm2": 200000,
+        "assemblyOrHazmat": false,
+        "exemptAddition": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": true,
+        "residentialOnly": true,
+        "floors": 5,
+        "apartments": 20,
+        "totalAreaDm2": 200000,
+        "assemblyOrHazmat": false,
+        "exemptAddition": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": true,
+        "residentialOnly": true,
+        "floors": 5,
+        "apartments": 20,
+        "totalAreaDm2": 200000,
+        "assemblyOrHazmat": false,
+        "exemptAddition": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": true,
+        "residentialOnly": true,
+        "floors": 4,
+        "apartments": 24,
+        "totalAreaDm2": 200000,
+        "assemblyOrHazmat": false,
+        "exemptAddition": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": true,
+        "residentialOnly": true,
+        "floors": 4,
+        "apartments": 25,
+        "totalAreaDm2": 200000,
+        "assemblyOrHazmat": false,
+        "exemptAddition": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": true,
+        "residentialOnly": false,
+        "floors": 4,
+        "apartments": 20,
+        "totalAreaDm2": 200000,
+        "assemblyOrHazmat": false,
+        "exemptAddition": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": true,
+        "residentialOnly": false,
+        "floors": 5,
+        "apartments": 20,
+        "totalAreaDm2": 10000,
+        "assemblyOrHazmat": false,
+        "exemptAddition": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": true,
+        "residentialOnly": false,
+        "floors": 5,
+        "apartments": 20,
+        "totalAreaDm2": 10001,
+        "assemblyOrHazmat": false,
+        "exemptAddition": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedPermitterTrack": true,
+        "permitForBuilding": true,
+        "residentialOnly": false,
+        "floors": 5,
+        "apartments": 20,
+        "totalAreaDm2": 10000,
+        "assemblyOrHazmat": true,
+        "exemptAddition": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
