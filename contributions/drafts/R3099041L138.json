@@ -1,0 +1,107 @@
+{
+  "source": "R3099041L138:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ואולם חבר המועצה שתקופת כהונתו תמה יוסיף לכהן עד למינוי חבר אחר במקומו או עד למינויו מחדש, ובלבד שלא חלפו יותר משישה חודשים מעת שתמה תקופת כהונתו",
+  "effect": "A National Planning Council member whose fixed term of office has expired keeps serving until a replacement or reappointment, for up to six months.",
+  "limits": "Covers only the continued-service rule in §2(d)(1). It does not cover members who sit by virtue of an office under §2(d)(2). Resignation, removal and death are not an expiry of the term. The text does not say who serves after the six months. The model counts whole calendar months plus extra days and does not decide how the date of appointment is proved. Whether a reappointment limit applies is a separate question.",
+  "facts": {
+    "fixedTermExpired": "Bool",
+    "seatHeldByVirtueOfOffice": "Bool",
+    "successorOrReappointmentMade": "Bool",
+    "wholeMonthsSinceTermEnd": "Nat",
+    "extraDaysSinceLastWholeMonth": "Nat"
+  },
+  "when": "fixedTermExpired and not seatHeldByVirtueOfOffice and not successorOrReappointmentMade and (wholeMonthsSinceTermEnd < 6 or (wholeMonthsSinceTermEnd == 6 and extraDaysSinceLastWholeMonth == 0))",
+  "requires": "wholeMonthsSinceTermEnd <= 6",
+  "examples": [
+    {
+      "input": {
+        "fixedTermExpired": true,
+        "seatHeldByVirtueOfOffice": false,
+        "successorOrReappointmentMade": false,
+        "wholeMonthsSinceTermEnd": 0,
+        "extraDaysSinceLastWholeMonth": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedTermExpired": true,
+        "seatHeldByVirtueOfOffice": false,
+        "successorOrReappointmentMade": false,
+        "wholeMonthsSinceTermEnd": 3,
+        "extraDaysSinceLastWholeMonth": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedTermExpired": true,
+        "seatHeldByVirtueOfOffice": false,
+        "successorOrReappointmentMade": false,
+        "wholeMonthsSinceTermEnd": 5,
+        "extraDaysSinceLastWholeMonth": 29
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedTermExpired": true,
+        "seatHeldByVirtueOfOffice": false,
+        "successorOrReappointmentMade": false,
+        "wholeMonthsSinceTermEnd": 6,
+        "extraDaysSinceLastWholeMonth": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedTermExpired": true,
+        "seatHeldByVirtueOfOffice": false,
+        "successorOrReappointmentMade": false,
+        "wholeMonthsSinceTermEnd": 6,
+        "extraDaysSinceLastWholeMonth": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTermExpired": true,
+        "seatHeldByVirtueOfOffice": false,
+        "successorOrReappointmentMade": false,
+        "wholeMonthsSinceTermEnd": 7,
+        "extraDaysSinceLastWholeMonth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTermExpired": true,
+        "seatHeldByVirtueOfOffice": false,
+        "successorOrReappointmentMade": true,
+        "wholeMonthsSinceTermEnd": 2,
+        "extraDaysSinceLastWholeMonth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTermExpired": true,
+        "seatHeldByVirtueOfOffice": true,
+        "successorOrReappointmentMade": false,
+        "wholeMonthsSinceTermEnd": 2,
+        "extraDaysSinceLastWholeMonth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedTermExpired": false,
+        "seatHeldByVirtueOfOffice": false,
+        "successorOrReappointmentMade": false,
+        "wholeMonthsSinceTermEnd": 2,
+        "extraDaysSinceLastWholeMonth": 0
+      },
+      "supports": false
+    }
+  ]
+}
