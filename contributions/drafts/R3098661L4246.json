@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L4246:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "היתר למקום ההתקהלות יינתן רק לבניין, חלק מבניין או חוץ הבניין, הנמצא במרחק העולה על 30 מטרים ממקום המשמש להחסנה או לייצור של חומרים רעילים, מתלקחים, רדיואקטיביים או חומרים מסוכנים דומים, למעט צובר גז שהוטמן בהתאם לתקן הישראלי ת\"י 158: מיתקנים לגזים פחמימניים מעובים, המסופקים בתוך מכלים מיטלטלים, ולמעט מכלי דלק שהותקנו בהתאם",
+  "effect": "A permit for the assembly place (building, part of a building, or outside the building) may not be granted on the ground of this passage, because it lies within 30 meters of a place used for storing or producing hazardous materials.",
+  "limits": "Whether a place counts as storing or producing toxic, flammable, radioactive or similar hazardous materials is an external judgment. How distance is measured (from which point to which point) is not formalized; the model takes it as a single number of meters. The two exceptions are modeled as Bool facts: a gas tank buried per Israeli Standard 158, and fuel tanks installed per the Business Licensing (Oil Storage) Regulations, 1977. Whether those conditions are actually met is an external judgment. The passage states a necessary condition for a permit (only if distance exceeds 30 m), so this draft only captures the denial direction. It does not say that a permit must be granted when the distance exceeds 30 m. All other permit requirements, and other rules in the regulations, are omitted.",
+  "facts": {
+    "hazardousStorageOrProduction": "Bool",
+    "distanceMeters": "Nat",
+    "exemptGasTank": "Bool",
+    "exemptFuelTank": "Bool"
+  },
+  "when": "hazardousStorageOrProduction and distanceMeters <= 30 and not exemptGasTank and not exemptFuelTank",
+  "requires": "distanceMeters <= 30",
+  "examples": [
+    {
+      "input": {
+        "hazardousStorageOrProduction": true,
+        "distanceMeters": 30,
+        "exemptGasTank": false,
+        "exemptFuelTank": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hazardousStorageOrProduction": true,
+        "distanceMeters": 31,
+        "exemptGasTank": false,
+        "exemptFuelTank": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hazardousStorageOrProduction": true,
+        "distanceMeters": 10,
+        "exemptGasTank": false,
+        "exemptFuelTank": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hazardousStorageOrProduction": true,
+        "distanceMeters": 0,
+        "exemptGasTank": false,
+        "exemptFuelTank": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hazardousStorageOrProduction": false,
+        "distanceMeters": 10,
+        "exemptGasTank": false,
+        "exemptFuelTank": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hazardousStorageOrProduction": true,
+        "distanceMeters": 10,
+        "exemptGasTank": true,
+        "exemptFuelTank": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hazardousStorageOrProduction": true,
+        "distanceMeters": 10,
+        "exemptGasTank": false,
+        "exemptFuelTank": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hazardousStorageOrProduction": true,
+        "distanceMeters": 100,
+        "exemptGasTank": true,
+        "exemptFuelTank": true
+      },
+      "supports": false
+    }
+  ]
+}
