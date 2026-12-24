@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L1211:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בחדר מדרגות המשרת קומות תחתיות יתקיימו דרישות [[* $ לתוספת|פרט 3.2.3.3]].",
+  "effect": "חדר המדרגות המשרת קומות תחתיות עומד בדרישת פרט 3.2.3.3, שפרט 3.2.2.18 מחיל.",
+  "limits": "תוכן הדרישה נלקח מפרט 3.2.3.3. requiredByPartC מציין חדר מדרגות המחויב לפי חלק ג'. depthBelowEntranceCm הוא המרחק מתחת למפלס הכניסה הקובעת לבניין של מפלס הכניסה הנמוך ביותר לקומות התחתיות שהוא משרת, בסנטימטרים שלמים מעוגלים כלפי מעלה. הנחה: 'נמוך מ-8 מטרים מתחת' פירושו יותר מ-8 מטרים. פרט 3.2.3.3 אינו אומר במפורש מה דינו של חדר מדרגות המחויב לפי חלק ג' בעומק של עד 8 מטרים. תוצאה חיובית שם אומרת רק שהפרט הזה אינו דורש חדר מדרגות מוגן, ולא שחדר לא מוגן מותר; ייתכן שהוראה אחרת דורשת הגנה. partOfExitRoute מציין מדרגות, חדר מדרגות, מעקה או בית אחיזה בדרך מוצא; הכלל נבדק רק לגביהם. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, למשל דרישה אחרת לחדר מדרגות מוגן בפרקים המיוחדים של חלק ג'. אז הכלל אינו מכריע. המדידות, האישורים והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אינה מוכיחה הפרה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "partOfExitRoute": "Bool",
+    "otherArrangement": "Bool",
+    "servesLowerFloors": "Bool",
+    "requiredByPartC": "Bool",
+    "depthBelowEntranceCm": "Nat",
+    "protectedStairwell": "Bool"
+  },
+  "when": "partOfExitRoute and not otherArrangement and servesLowerFloors and (protectedStairwell or not requiredByPartC or depthBelowEntranceCm <= 800)",
+  "requires": "protectedStairwell or not requiredByPartC or depthBelowEntranceCm <= 800",
+  "examples": [
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "servesLowerFloors": true,
+        "requiredByPartC": true,
+        "depthBelowEntranceCm": 1000,
+        "protectedStairwell": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": false,
+        "otherArrangement": false,
+        "servesLowerFloors": true,
+        "requiredByPartC": true,
+        "depthBelowEntranceCm": 1000,
+        "protectedStairwell": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": true,
+        "servesLowerFloors": true,
+        "requiredByPartC": true,
+        "depthBelowEntranceCm": 1000,
+        "protectedStairwell": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "servesLowerFloors": true,
+        "requiredByPartC": true,
+        "depthBelowEntranceCm": 1000,
+        "protectedStairwell": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "servesLowerFloors": true,
+        "requiredByPartC": true,
+        "depthBelowEntranceCm": 801,
+        "protectedStairwell": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "servesLowerFloors": true,
+        "requiredByPartC": true,
+        "depthBelowEntranceCm": 800,
+        "protectedStairwell": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "servesLowerFloors": true,
+        "requiredByPartC": false,
+        "depthBelowEntranceCm": 1000,
+        "protectedStairwell": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "servesLowerFloors": false,
+        "requiredByPartC": true,
+        "depthBelowEntranceCm": 1000,
+        "protectedStairwell": true
+      },
+      "supports": false
+    }
+  ]
+}
