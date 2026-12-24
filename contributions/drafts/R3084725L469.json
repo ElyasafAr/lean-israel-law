@@ -1,0 +1,97 @@
+{
+  "source": "R3084725L469:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "הורה בית המשפט על פירוקו של התאגיד, יורה באותו מועד על מועד לקיום דיון בחיסול התאגיד בתוך 18 חודשים מהמועד האמור ורשאי הוא להורות על מועד מאוחר יותר מטעמים מיוחדים שיירשמו.",
+  "effect": "The court's scheduling of the hearing on the dissolution of the corporation, made when it ordered the liquidation, satisfies the timing rule of regulation 61.",
+  "limits": "Covers only the timing of the court's scheduling under regulation 61, not the validity of the liquidation order or whether the corporation should be dissolved. Whether reasons are 'special' is an external judicial judgment taken as an input. monthsToHearing counts months from the date of the liquidation order to the scheduled hearing, with any part of a month rounded up; exact calendar computation and the law on computing periods are not modeled. 'Within 18 months' is read as including the 18th month. Special recorded reasons matter only for a date later than 18 months. Later postponements or rescheduling of the hearing are not addressed. The consequences of not complying are not stated in the passage and are not modeled. A failed test does not mean the scheduling or any order is void.",
+  "facts": {
+    "courtOrderedLiquidation": "Bool",
+    "hearingDateSetAtSameTime": "Bool",
+    "monthsToHearing": "Nat",
+    "specialReasonsExist": "Bool",
+    "specialReasonsRecorded": "Bool"
+  },
+  "when": "courtOrderedLiquidation and hearingDateSetAtSameTime and (monthsToHearing <= 18 or (specialReasonsExist and specialReasonsRecorded))",
+  "requires": "monthsToHearing <= 18 or specialReasonsRecorded",
+  "examples": [
+    {
+      "input": {
+        "courtOrderedLiquidation": true,
+        "hearingDateSetAtSameTime": true,
+        "monthsToHearing": 12,
+        "specialReasonsExist": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrderedLiquidation": true,
+        "hearingDateSetAtSameTime": true,
+        "monthsToHearing": 18,
+        "specialReasonsExist": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrderedLiquidation": true,
+        "hearingDateSetAtSameTime": true,
+        "monthsToHearing": 19,
+        "specialReasonsExist": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedLiquidation": true,
+        "hearingDateSetAtSameTime": true,
+        "monthsToHearing": 24,
+        "specialReasonsExist": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrderedLiquidation": true,
+        "hearingDateSetAtSameTime": true,
+        "monthsToHearing": 24,
+        "specialReasonsExist": true,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedLiquidation": true,
+        "hearingDateSetAtSameTime": true,
+        "monthsToHearing": 24,
+        "specialReasonsExist": false,
+        "specialReasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedLiquidation": true,
+        "hearingDateSetAtSameTime": false,
+        "monthsToHearing": 12,
+        "specialReasonsExist": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedLiquidation": false,
+        "hearingDateSetAtSameTime": true,
+        "monthsToHearing": 12,
+        "specialReasonsExist": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    }
+  ]
+}
