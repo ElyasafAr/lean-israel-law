@@ -1,0 +1,398 @@
+{
+  "source": "R3099041L5370:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "התקשר שוכר שהושכרה לו יחידת דיור בהשכרה במחיר מופחת בהסכם לרכישת יחידת דיור שאינה חדשה, יפקע הסכם השכירות עמו להשכרה במחיר מופחת במועד הכניסה ליחידת הדיור שרכש או בתום שישה חודשים ממועד הרכישה, לפי המוקדם",
+  "effect": "Tests whether a reduced-price rental lease has expired by the observation day because the tenant, while renting under it, agreed to buy a dwelling unit that is not new. Expiry comes at the earlier of the tenant's entry into that unit and the end of six months from the purchase.",
+  "limits": "Covers only §5א(b) of the Sixth Schedule. §5א(a), a new unit still to be built, including a deferred entry, is not modelled; a finished new unit is not decided either. All facts concern the same tenant, lease and purchased unit; a purchase made only by a family member is not decided. The lease must be a reduced-price rental (השכרה במחיר מופחת) as §1 defines it, not a long-term rental. The tenant test follows the §1 definition of שוכר, which leaves out an owner's relative and a controlling holder of a corporate owner. Days are whole numbers on one common count. The purchase agreement must be made while this tenant already rents under this lease, renewal periods included; an agreement made before the unit was leased to the tenant, or after the lease ended, is not covered. purchaseDay is read as the day the tenant made the purchase agreement; the text does not define it for this purpose. sixMonthPeriodLastDay is the effective last day of six months from that day, worked out outside the rule; a value less than 181 days after purchaseDay is rejected. The rule claims nothing on the entry day or on that last day itself. An entry before the purchase day is not counted. entryDay is ignored when the tenant has not entered, and cancellationDay when the purchase was not cancelled. The text does not deal with a cancelled purchase. A cancellation on or before the day the lease would lapse is left open, so the rule claims nothing; a later one is read as not reviving a lease that had already lapsed. Commencement and transition of the amendment that added §5א (תשע״ח–3) are not checked. A false result does not mean the lease continues; another ground may end it.",
+  "facts": {
+    "leaseIsReducedPriceRental": "Bool",
+    "tenantIsOwnerRelativeOrController": "Bool",
+    "purchaseAgreedWhileTenantInThisLease": "Bool",
+    "tenantAgreedToBuyUnit": "Bool",
+    "purchasedUnitIsNew": "Bool",
+    "purchaseCancelled": "Bool",
+    "cancellationDay": "Nat",
+    "purchaseDay": "Nat",
+    "enteredPurchasedUnit": "Bool",
+    "entryDay": "Nat",
+    "sixMonthPeriodLastDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "leaseIsReducedPriceRental and not tenantIsOwnerRelativeOrController and tenantAgreedToBuyUnit and not purchasedUnitIsNew and purchaseAgreedWhileTenantInThisLease and ((enteredPurchasedUnit and entryDay >= purchaseDay and observationDay > entryDay and (not purchaseCancelled or cancellationDay > entryDay)) or (sixMonthPeriodLastDay >= purchaseDay + 181 and observationDay > sixMonthPeriodLastDay and (not purchaseCancelled or cancellationDay > sixMonthPeriodLastDay)))",
+  "requires": "(enteredPurchasedUnit and observationDay > entryDay) or observationDay > sixMonthPeriodLastDay",
+  "examples": [
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 151
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": false,
+        "entryDay": 0,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 284
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": false,
+        "entryDay": 0,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 283
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": false,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 400,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": false,
+        "entryDay": 0,
+        "sixMonthPeriodLastDay": 281,
+        "observationDay": 282
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": false,
+        "entryDay": 0,
+        "sixMonthPeriodLastDay": 280,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 100,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 90,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": false,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": true,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": false,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": true,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": false,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": false,
+        "entryDay": 0,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 284
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": false,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": false,
+        "cancellationDay": 0,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": true,
+        "cancellationDay": 120,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": true,
+        "cancellationDay": 150,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": true,
+        "cancellationDay": 200,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": true,
+        "entryDay": 150,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": true,
+        "cancellationDay": 283,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": false,
+        "entryDay": 0,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsReducedPriceRental": true,
+        "tenantIsOwnerRelativeOrController": false,
+        "purchaseAgreedWhileTenantInThisLease": true,
+        "tenantAgreedToBuyUnit": true,
+        "purchasedUnitIsNew": false,
+        "purchaseCancelled": true,
+        "cancellationDay": 290,
+        "purchaseDay": 100,
+        "enteredPurchasedUnit": false,
+        "entryDay": 0,
+        "sixMonthPeriodLastDay": 283,
+        "observationDay": 300
+      },
+      "supports": true
+    }
+  ]
+}
