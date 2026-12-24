@@ -1,0 +1,106 @@
+{
+  "source": "R3084725L592:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "אם נושה הגיש את הבקשה לסעד זמני והבקשה לא הוגשה במעמד צד אחד, יגיש היחיד לבית המשפט את תגובתו לבקשה בתוך 7 ימים מיום שהומצאה לו הבקשה ולא יאוחר מ-24 שעות לפני המועד שנקבע לדיון בבקשה וימציאה למבקש הסעד הזמני.",
+  "effect": "The individual's response to a creditor's interim-relief application, which was not filed ex parte, meets the filing, timing and service duty of regulation 84(c).",
+  "limits": "Covers only regulation 84(c): a creditor's interim-relief application that was not filed ex parte, where the application was served on the individual and a hearing date was set. daysFromService is the day count from the date of service as computed under the applicable time-computation rules, which are not modelled (rest days, holidays, recesses). hoursBeforeHearing is the time between filing with the court and the scheduled hearing; both time limits must be met. The text states no separate deadline for serving the response on the applicant, so only the fact of service is tested and its timing and method are not assessed. Court orders that extend or shorten the time, the civil procedure rules applied by regulation 84(a), and the content of the response are omitted. A false result does not mean the response is rejected or that another rule does not allow it.",
+  "facts": {
+    "creditorFiledRelief": "Bool",
+    "filedExParte": "Bool",
+    "responseFiledInCourt": "Bool",
+    "daysFromService": "Nat",
+    "hoursBeforeHearing": "Nat",
+    "responseServedOnApplicant": "Bool"
+  },
+  "when": "creditorFiledRelief and not filedExParte and responseFiledInCourt and daysFromService <= 7 and hoursBeforeHearing >= 24 and responseServedOnApplicant",
+  "requires": "daysFromService <= 7 and hoursBeforeHearing >= 24",
+  "examples": [
+    {
+      "input": {
+        "creditorFiledRelief": true,
+        "filedExParte": false,
+        "responseFiledInCourt": true,
+        "daysFromService": 5,
+        "hoursBeforeHearing": 72,
+        "responseServedOnApplicant": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorFiledRelief": true,
+        "filedExParte": false,
+        "responseFiledInCourt": true,
+        "daysFromService": 7,
+        "hoursBeforeHearing": 24,
+        "responseServedOnApplicant": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorFiledRelief": true,
+        "filedExParte": false,
+        "responseFiledInCourt": true,
+        "daysFromService": 8,
+        "hoursBeforeHearing": 72,
+        "responseServedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorFiledRelief": true,
+        "filedExParte": false,
+        "responseFiledInCourt": true,
+        "daysFromService": 3,
+        "hoursBeforeHearing": 23,
+        "responseServedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorFiledRelief": true,
+        "filedExParte": true,
+        "responseFiledInCourt": true,
+        "daysFromService": 3,
+        "hoursBeforeHearing": 72,
+        "responseServedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorFiledRelief": false,
+        "filedExParte": false,
+        "responseFiledInCourt": true,
+        "daysFromService": 3,
+        "hoursBeforeHearing": 72,
+        "responseServedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorFiledRelief": true,
+        "filedExParte": false,
+        "responseFiledInCourt": false,
+        "daysFromService": 3,
+        "hoursBeforeHearing": 72,
+        "responseServedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorFiledRelief": true,
+        "filedExParte": false,
+        "responseFiledInCourt": true,
+        "daysFromService": 3,
+        "hoursBeforeHearing": 72,
+        "responseServedOnApplicant": false
+      },
+      "supports": false
+    }
+  ]
+}
