@@ -1,0 +1,87 @@
+{
+  "source": "R3099035L479:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "חוזה שתאגיד בהפעלה הוא צד לו, שמועד כריתתו קדם למועד מתן הצו לפתיחת הליכים לגבי התאגיד וביצועו טרם הושלם בידי הצדדים לו עד אותו מועד",
+  "effect": "The contract is an \"existing contract\" (חוזה קיים) for the purposes of the subsection on existing contracts of a corporation in operation.",
+  "limits": "Whether the corporation is a \"corporation in operation\" (תאגיד בהפעלה), whether it is a party, when the contract was concluded and whether performance was completed by the parties are external judgments. The phrase \"performance not yet completed by the parties\" is taken as one input. The draft does not decide whether full performance by only one side ends the contract's status as existing. Dates are day numbers on a common scale, so a contract concluded on the same day as the opening order is treated as not concluded before it, and order within a day is not modelled. The order is the order opening proceedings regarding that corporation. The definition applies only within this subsection. It does not by itself grant or deny any right to cancel or continue the contract (sections 67 to 71 and later).",
+  "facts": {
+    "corporationInOperation": "Bool",
+    "corporationIsParty": "Bool",
+    "contractConcludedDay": "Nat",
+    "openingOrderDay": "Nat",
+    "performanceCompletedByOrder": "Bool"
+  },
+  "when": "corporationInOperation and corporationIsParty and contractConcludedDay < openingOrderDay and not performanceCompletedByOrder",
+  "requires": "contractConcludedDay < openingOrderDay",
+  "examples": [
+    {
+      "input": {
+        "corporationInOperation": true,
+        "corporationIsParty": true,
+        "contractConcludedDay": 100,
+        "openingOrderDay": 200,
+        "performanceCompletedByOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationInOperation": true,
+        "corporationIsParty": true,
+        "contractConcludedDay": 199,
+        "openingOrderDay": 200,
+        "performanceCompletedByOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationInOperation": true,
+        "corporationIsParty": true,
+        "contractConcludedDay": 200,
+        "openingOrderDay": 200,
+        "performanceCompletedByOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationInOperation": true,
+        "corporationIsParty": true,
+        "contractConcludedDay": 250,
+        "openingOrderDay": 200,
+        "performanceCompletedByOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationInOperation": true,
+        "corporationIsParty": true,
+        "contractConcludedDay": 100,
+        "openingOrderDay": 200,
+        "performanceCompletedByOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationInOperation": false,
+        "corporationIsParty": true,
+        "contractConcludedDay": 100,
+        "openingOrderDay": 200,
+        "performanceCompletedByOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationInOperation": true,
+        "corporationIsParty": false,
+        "contractConcludedDay": 100,
+        "openingOrderDay": 200,
+        "performanceCompletedByOrder": false
+      },
+      "supports": false
+    }
+  ]
+}
