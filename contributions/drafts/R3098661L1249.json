@@ -1,0 +1,347 @@
+{
+  "source": "R3098661L1249:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "יותר שימוש בסולם מילוט בתנאי שיתקיימו בו דרישות [[* $ לתוספת|פרטים 3.2.2.24]] [[* $ לתוספת|ו-3.2.2.25]] בגישה אל המקומות המפורטים להלן או במילוט מהם:\n: (1) גג או עליית גג לא מאוכלסים;\n: (2) דרך מוצא ממגדל, משטח או חלל מוגבה או מונמך, המשמש ציוד מכני או שימוש דומה, אשר תפוסתו אינה עולה על 3 אנשים;\n: (3) דרך מוצא שנייה מחדר מכונות או חלל דומה.",
+  "effect": "An escape ladder that meets items 3.2.2.24 and 3.2.2.25 may be used for access to or escape from an unoccupied roof or roof attic, as the exit route from a tower or a raised or lowered platform or space serving mechanical equipment or a similar use with an occupancy of at most 3, or as a second exit route from a machine room or similar space.",
+  "limits": "Compliance with item 3.2.2.24 (installation angle) and item 3.2.2.25 (access to the ladder) is an input and is not re-tested. 'Unoccupied' is read as covering both the roof and the roof attic. The 3-person limit is read as belonging only to clause (2); occupancy is the term defined in item 3.1.1.1, and how to count it for such a place is an outside judgment. The opening words speak of access or escape, while clauses (2) and (3) speak of an exit route from the place. This rule supports clauses (2) and (3) only when the ladder is that exit route, and says nothing about a ladder used only to get to such a place. What counts as a similar use or a similar space is an outside judgment. Other ladder provisions, such as item 3.9.17.4 on technical galleries and the fifth schedule on visitor sites, are not modelled. The heading notes an amendment of 5768, but the text gives no commencement or transition date, so timing is not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "deviceIsEscapeLadder": "Bool",
+    "ladderMeetsItem24": "Bool",
+    "ladderMeetsItem25": "Bool",
+    "placeIsRoofOrRoofAttic": "Bool",
+    "roofOrRoofAtticOccupied": "Bool",
+    "ladderUsedForAccessToOrEscapeFromPlace": "Bool",
+    "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": "Bool",
+    "placeServesMechanicalEquipmentOrSimilarUse": "Bool",
+    "placeOccupancy": "Nat",
+    "ladderIsExitRouteFromPlace": "Bool",
+    "placeIsMachineRoomOrSimilarSpace": "Bool",
+    "ladderIsSecondExitRouteFromPlace": "Bool"
+  },
+  "when": "deviceIsEscapeLadder and ladderMeetsItem24 and ladderMeetsItem25 and ((placeIsRoofOrRoofAttic and not roofOrRoofAtticOccupied and ladderUsedForAccessToOrEscapeFromPlace) or (placeIsTowerOrRaisedOrLoweredPlatformOrSpace and placeServesMechanicalEquipmentOrSimilarUse and placeOccupancy <= 3 and ladderIsExitRouteFromPlace) or (placeIsMachineRoomOrSimilarSpace and ladderIsSecondExitRouteFromPlace))",
+  "requires": "deviceIsEscapeLadder and ladderMeetsItem24 and ladderMeetsItem25",
+  "examples": [
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": true,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": true,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": true,
+        "roofOrRoofAtticOccupied": true,
+        "ladderUsedForAccessToOrEscapeFromPlace": true,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": true,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": true,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": false,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": true,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": true,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": false,
+        "placeIsRoofOrRoofAttic": true,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": true,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": false,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": true,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": true,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": true,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": true,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 10,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": true,
+        "placeServesMechanicalEquipmentOrSimilarUse": true,
+        "placeOccupancy": 3,
+        "ladderIsExitRouteFromPlace": true,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": true,
+        "placeServesMechanicalEquipmentOrSimilarUse": true,
+        "placeOccupancy": 4,
+        "ladderIsExitRouteFromPlace": true,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": true,
+        "placeServesMechanicalEquipmentOrSimilarUse": true,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": true,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": true,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 3,
+        "ladderIsExitRouteFromPlace": true,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": true,
+        "placeOccupancy": 3,
+        "ladderIsExitRouteFromPlace": true,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": true,
+        "placeServesMechanicalEquipmentOrSimilarUse": true,
+        "placeOccupancy": 3,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": true,
+        "ladderIsSecondExitRouteFromPlace": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 10,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": true,
+        "ladderIsSecondExitRouteFromPlace": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": true,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsEscapeLadder": true,
+        "ladderMeetsItem24": true,
+        "ladderMeetsItem25": true,
+        "placeIsRoofOrRoofAttic": false,
+        "roofOrRoofAtticOccupied": false,
+        "ladderUsedForAccessToOrEscapeFromPlace": false,
+        "placeIsTowerOrRaisedOrLoweredPlatformOrSpace": false,
+        "placeServesMechanicalEquipmentOrSimilarUse": false,
+        "placeOccupancy": 0,
+        "ladderIsExitRouteFromPlace": false,
+        "placeIsMachineRoomOrSimilarSpace": false,
+        "ladderIsSecondExitRouteFromPlace": false
+      },
+      "supports": false
+    }
+  ]
+}
