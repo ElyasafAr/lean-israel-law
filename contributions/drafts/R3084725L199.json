@@ -1,0 +1,117 @@
+{
+  "source": "R3084725L199:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "יגיש התאגיד לבית המשפט את תגובתו לבקשה בתוך 7 ימים מיום שהומצאה לו, ולא יאוחר מ-24 שעות לפני המועד שנקבע לדיון בבקשה וימציאה למבקש הסעד הזמני",
+  "effect": "The corporation's response to a creditor's interim-relief request, which was not filed ex parte, meets the timing and service duty of §29(a).",
+  "limits": "Models only §29(a), where a creditor applied. §29(b) covers an application by the corporation and is not modeled. Counts whole days after service and treats day 7 as inside the period. Does not model how the service day is counted, court holidays, or a court extension of time through the Civil Procedure Regulations that §28 imports. Does not decide whether a late response is rejected. A failed test leaves other grounds open.",
+  "facts": {
+    "creditorApplied": "Bool",
+    "exParte": "Bool",
+    "daysFromServiceToResponse": "Nat",
+    "hoursFromResponseToHearing": "Nat",
+    "servedOnApplicant": "Bool"
+  },
+  "when": "creditorApplied and not exParte and daysFromServiceToResponse <= 7 and hoursFromResponseToHearing >= 24 and servedOnApplicant",
+  "requires": "hoursFromResponseToHearing >= 24",
+  "examples": [
+    {
+      "input": {
+        "creditorApplied": true,
+        "exParte": false,
+        "daysFromServiceToResponse": 3,
+        "hoursFromResponseToHearing": 72,
+        "servedOnApplicant": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorApplied": true,
+        "exParte": false,
+        "daysFromServiceToResponse": 7,
+        "hoursFromResponseToHearing": 100,
+        "servedOnApplicant": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorApplied": true,
+        "exParte": false,
+        "daysFromServiceToResponse": 8,
+        "hoursFromResponseToHearing": 100,
+        "servedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorApplied": true,
+        "exParte": false,
+        "daysFromServiceToResponse": 2,
+        "hoursFromResponseToHearing": 24,
+        "servedOnApplicant": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorApplied": true,
+        "exParte": false,
+        "daysFromServiceToResponse": 2,
+        "hoursFromResponseToHearing": 23,
+        "servedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorApplied": true,
+        "exParte": false,
+        "daysFromServiceToResponse": 1,
+        "hoursFromResponseToHearing": 0,
+        "servedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorApplied": false,
+        "exParte": false,
+        "daysFromServiceToResponse": 3,
+        "hoursFromResponseToHearing": 72,
+        "servedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorApplied": true,
+        "exParte": true,
+        "daysFromServiceToResponse": 3,
+        "hoursFromResponseToHearing": 72,
+        "servedOnApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorApplied": true,
+        "exParte": false,
+        "daysFromServiceToResponse": 3,
+        "hoursFromResponseToHearing": 72,
+        "servedOnApplicant": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorApplied": true,
+        "exParte": false,
+        "daysFromServiceToResponse": 0,
+        "hoursFromResponseToHearing": 500,
+        "servedOnApplicant": true
+      },
+      "supports": true
+    }
+  ]
+}
