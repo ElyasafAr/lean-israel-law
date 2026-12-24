@@ -1,0 +1,398 @@
+{
+  "source": "R3099041L378:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ועדת משנה ליישובי מיעוטים רשאית לאשר תכנית מסוימת ביישוב מיעוטים לאחר שהתקיימו שני אלה",
+  "effect": "Tests whether section 11a2(h) lets the minority-localities sub-committee of the locality's district approve a registration plan, or a point plan of at most 50 housing units, in a minority locality, after a matching registration plan was submitted to the director of the Survey of Israel and the director gave notice that it will be approved as fit for registration with and according to the sub-committee approval.",
+  "limits": "Covers only the permission in subsection (h) with the definitions in (a), the three districts in (b) and the definition in section 1 of a minority locality: at least 80 percent non-Jewish residents on Central Bureau of Statistics data. A true result does not mean approval is due or otherwise lawful: the sub-committee has discretion, and deposit, objections, higher plans and every other approval requirement still apply. The bars on deposit decisions in (k) and (l) are not modelled. planDistrictMinoritySubcommitteeDecides means the decider is the sub-committee for minority localities of one of the Northern, Haifa or Central district committees and the plan's locality is in that same district. localOutlineOrDetailedPlanWithDetailInLocality means a local outline or detailed plan that includes detailed-plan provisions and applies within the area of the locality whose residents are counted; a plan only partly within it is left open. onlyRegistrationProvisions means those provisions are the ones needed to register a subdivision or new subdivision in the land registers, and only those. housingLandWithOnlyAccompanyingUses means the plan designates land for housing and for uses accompanying housing; a point plan that also designates other uses is left open. submittedPlanMatchesThisPlan means the registration plan submitted to the director matches this plan. noticeSaysSubmittedPlanRegistrableOnAndPerApproval means the director's notice says the Survey of Israel will approve that submitted, matching registration plan as fit for registration under the Survey Ordinance and the Land Law, with and according to the sub-committee approval of this plan; a refusal or a notice on other terms is false. These judgments, which provisions are needed for registration and how units are counted are made outside the rule. submissionDay is the day of submission to the director and noticeDay the day of the director's notice. Days are whole numbers on one calendar, and 0 for either means the step has not happened. Approval on the same day as the notice is left open, and a notice dated before the submission is not accepted. Whether the sub-committee was duly set up and published is not checked. Commencement and transition provisions of the amendment were not checked.",
+  "facts": {
+    "planDistrictMinoritySubcommitteeDecides": "Bool",
+    "localOutlineOrDetailedPlanWithDetailInLocality": "Bool",
+    "localityResidents": "Nat",
+    "localityNonJewishResidents": "Nat",
+    "onlyRegistrationProvisions": "Bool",
+    "housingLandWithOnlyAccompanyingUses": "Bool",
+    "housingUnits": "Nat",
+    "submissionDay": "Nat",
+    "submittedPlanMatchesThisPlan": "Bool",
+    "noticeDay": "Nat",
+    "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": "Bool",
+    "approvalDay": "Nat"
+  },
+  "when": "planDistrictMinoritySubcommitteeDecides and localOutlineOrDetailedPlanWithDetailInLocality and localityResidents > 0 and localityNonJewishResidents <= localityResidents and localityNonJewishResidents * 100 >= localityResidents * 80 and (onlyRegistrationProvisions or (housingLandWithOnlyAccompanyingUses and housingUnits <= 50)) and submissionDay > 0 and submittedPlanMatchesThisPlan and noticeDay >= submissionDay and noticeSaysSubmittedPlanRegistrableOnAndPerApproval and approvalDay > noticeDay",
+  "requires": "submittedPlanMatchesThisPlan and noticeSaysSubmittedPlanRegistrableOnAndPerApproval and submissionDay > 0 and noticeDay >= submissionDay and approvalDay > noticeDay",
+  "examples": [
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 200,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": false,
+        "housingLandWithOnlyAccompanyingUses": true,
+        "housingUnits": 50,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": false,
+        "housingLandWithOnlyAccompanyingUses": true,
+        "housingUnits": 51,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": false,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 10,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 1000,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 800,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 799,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 0,
+        "localityNonJewishResidents": 0,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 1001,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": false,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": false,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 0,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 0,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 20,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 21,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": false,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": true,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": true,
+        "housingLandWithOnlyAccompanyingUses": false,
+        "housingUnits": 0,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": false,
+        "approvalDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDistrictMinoritySubcommitteeDecides": true,
+        "localOutlineOrDetailedPlanWithDetailInLocality": true,
+        "localityResidents": 1000,
+        "localityNonJewishResidents": 950,
+        "onlyRegistrationProvisions": false,
+        "housingLandWithOnlyAccompanyingUses": true,
+        "housingUnits": 50,
+        "submissionDay": 10,
+        "submittedPlanMatchesThisPlan": true,
+        "noticeDay": 20,
+        "noticeSaysSubmittedPlanRegistrableOnAndPerApproval": false,
+        "approvalDay": 30
+      },
+      "supports": false
+    }
+  ]
+}
