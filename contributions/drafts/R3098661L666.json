@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L666:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "חדר מדרגות יאוור באמצעות פתח הכניסה לבניין ופתחים באחד מקירותיו החיצוניים או בתקרתו העליונה",
+  "effect": "Tests whether a building stairwell has the ventilation arrangement of item 2.85: the building entrance opening together with openings in one of its exterior walls or in its upper ceiling.",
+  "limits": "Reads 'its' exterior walls and upper ceiling as the stairwell's own; the wording could also point to the building. The item says openings in the plural, so this rule claims support only from at least two ventilating openings in the same exterior wall or at least two in the upper ceiling; whether one opening is enough is left open. Openings split between two walls, or one in a wall and one in the ceiling, are not counted together. Size, type and whether an opening must stay open are not stated and not tested; the caller decides what ventilates. Does not decide how this item fits with Part C for protected stairwells (fixed fire-resisting glazing in item 3.2.3.1, smoke release and pressurisation in item 3.7.2.1), and does not test those duties or artificial lighting. The text gives no commencement or transition rule for this item, so which permit applications it reaches is not checked. The second schedule cites regulation 17, shown as repealed, and its present legal basis is not addressed. A failed test is not a finding of breach.",
+  "facts": {
+    "buildingStairwell": "Bool",
+    "ventilatedByBuildingEntranceOpening": "Bool",
+    "ventOpeningsInOneExteriorWall": "Nat",
+    "ventOpeningsInUpperCeiling": "Nat"
+  },
+  "when": "buildingStairwell and ventilatedByBuildingEntranceOpening and (ventOpeningsInOneExteriorWall >= 2 or ventOpeningsInUpperCeiling >= 2)",
+  "requires": "ventilatedByBuildingEntranceOpening",
+  "examples": [
+    {
+      "input": {
+        "buildingStairwell": true,
+        "ventilatedByBuildingEntranceOpening": true,
+        "ventOpeningsInOneExteriorWall": 2,
+        "ventOpeningsInUpperCeiling": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingStairwell": true,
+        "ventilatedByBuildingEntranceOpening": true,
+        "ventOpeningsInOneExteriorWall": 0,
+        "ventOpeningsInUpperCeiling": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingStairwell": true,
+        "ventilatedByBuildingEntranceOpening": true,
+        "ventOpeningsInOneExteriorWall": 3,
+        "ventOpeningsInUpperCeiling": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingStairwell": true,
+        "ventilatedByBuildingEntranceOpening": false,
+        "ventOpeningsInOneExteriorWall": 3,
+        "ventOpeningsInUpperCeiling": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingStairwell": true,
+        "ventilatedByBuildingEntranceOpening": true,
+        "ventOpeningsInOneExteriorWall": 0,
+        "ventOpeningsInUpperCeiling": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingStairwell": true,
+        "ventilatedByBuildingEntranceOpening": true,
+        "ventOpeningsInOneExteriorWall": 1,
+        "ventOpeningsInUpperCeiling": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingStairwell": true,
+        "ventilatedByBuildingEntranceOpening": true,
+        "ventOpeningsInOneExteriorWall": 0,
+        "ventOpeningsInUpperCeiling": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingStairwell": true,
+        "ventilatedByBuildingEntranceOpening": true,
+        "ventOpeningsInOneExteriorWall": 1,
+        "ventOpeningsInUpperCeiling": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingStairwell": false,
+        "ventilatedByBuildingEntranceOpening": true,
+        "ventOpeningsInOneExteriorWall": 2,
+        "ventOpeningsInUpperCeiling": 2
+      },
+      "supports": false
+    }
+  ]
+}
