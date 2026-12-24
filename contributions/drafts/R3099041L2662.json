@@ -1,0 +1,128 @@
+{
+  "source": "R3099041L2662:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יורו השר או הועדה המקומית, לפי הענין, לרשות הרישוי לבטל את רשיון העסק",
+  "effect": "The Minister or the local committee, whichever gave the instruction, must direct the licensing authority to cancel the licence of the business.",
+  "limits": "Models only the duty to direct the licensing authority. The cancellation itself is decided under the business licensing law. Assumes the instruction was given under section 158ג(א) or (ב). Does not decide if late compliance, relief under section 147 granted under 158ג(ג), or a pending cost appeal under 158ד changes the result. Counting of days at the boundary is assumed. A failed test leaves other grounds open.",
+  "facts": {
+    "businessNeedsLicense": "Bool",
+    "businessIsMainUse": "Bool",
+    "instructionGiven": "Bool",
+    "periodDays": "Nat",
+    "daysElapsed": "Nat",
+    "compliedWithinPeriod": "Bool"
+  },
+  "when": "businessNeedsLicense and businessIsMainUse and instructionGiven and daysElapsed > periodDays and not compliedWithinPeriod",
+  "requires": "instructionGiven and not compliedWithinPeriod",
+  "examples": [
+    {
+      "input": {
+        "businessNeedsLicense": true,
+        "businessIsMainUse": true,
+        "instructionGiven": true,
+        "periodDays": 90,
+        "daysElapsed": 120,
+        "compliedWithinPeriod": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "businessNeedsLicense": true,
+        "businessIsMainUse": true,
+        "instructionGiven": true,
+        "periodDays": 90,
+        "daysElapsed": 91,
+        "compliedWithinPeriod": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "businessNeedsLicense": true,
+        "businessIsMainUse": true,
+        "instructionGiven": true,
+        "periodDays": 90,
+        "daysElapsed": 90,
+        "compliedWithinPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessNeedsLicense": true,
+        "businessIsMainUse": true,
+        "instructionGiven": true,
+        "periodDays": 90,
+        "daysElapsed": 30,
+        "compliedWithinPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessNeedsLicense": true,
+        "businessIsMainUse": true,
+        "instructionGiven": true,
+        "periodDays": 90,
+        "daysElapsed": 200,
+        "compliedWithinPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessNeedsLicense": true,
+        "businessIsMainUse": false,
+        "instructionGiven": true,
+        "periodDays": 90,
+        "daysElapsed": 200,
+        "compliedWithinPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessNeedsLicense": false,
+        "businessIsMainUse": true,
+        "instructionGiven": true,
+        "periodDays": 90,
+        "daysElapsed": 200,
+        "compliedWithinPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessNeedsLicense": true,
+        "businessIsMainUse": true,
+        "instructionGiven": false,
+        "periodDays": 90,
+        "daysElapsed": 200,
+        "compliedWithinPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessNeedsLicense": true,
+        "businessIsMainUse": true,
+        "instructionGiven": true,
+        "periodDays": 1095,
+        "daysElapsed": 1096,
+        "compliedWithinPeriod": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "businessNeedsLicense": true,
+        "businessIsMainUse": true,
+        "instructionGiven": true,
+        "periodDays": 1095,
+        "daysElapsed": 1095,
+        "compliedWithinPeriod": false
+      },
+      "supports": false
+    }
+  ]
+}
