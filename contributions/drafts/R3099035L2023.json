@@ -1,0 +1,347 @@
+{
+  "source": "R3099035L2023:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ":- \"נושה מהותי\" - נושה של תאגיד שמתקיים בו אחד מאלה:\n:: (1) נושה מובטח;\n:: (2) מי שבמועד הגשת הבקשה לצו עיכוב הליכים זמני התאגיד חב לו סכום העולה על 75,000 שקלים חדשים או יותר מ-10% מסך חובות התאגיד שאינם חובות מובטחים, לפי הנמוך;\n:: (3) נאמן לסדרת תעודות התחייבות של התאגיד, אחת או יותר, ובלבד שבמועד הגשת הבקשה יתרת הערך של סדרת תעודות ההתחייבות אינה פחותה מהמפורט בפסקה (2);",
+  "effect": "לעניין בקשה של תאגיד לצו עיכוב הליכים זמני, נבדק אם נושה שלו הוא 'נושה מהותי': נושה מובטח, מי שהתאגיד חב לו במועד הגשת הבקשה יותר מהסכום הקבוע (75,000 ש\"ח, מעודכן) או מ-10% מהחובות שאינם מובטחים, לפי הנמוך, או נאמן לסדרת תעודות התחייבות של התאגיד שיתרת הערך שלה גבוהה מאותו סף.",
+  "limits": "מודלת רק ההגדרה 'נושה מהותי'; ההגדרות 'חוב עבר' ו'צו עיכוב הליכים זמני' לא נבדקות. כל העובדות מתייחסות לאותו תאגיד, לאותו נושה ולאותה בקשה. תאגיד כהגדרתו בסעיף 4: companyNotPublicBenefit היא חברה שאינה חברה לתועלת הציבור כמשמעותה בסעיף 345א לחוק החברות, ו-partnership היא שותפות; גוף שהוחל עליו החוק בצו לפי סעיף 354 לא נבדק. currentCorporateStayApplication אמת כשאותו תאגיד עצמו הגיש את הבקשה לפי סימן ג' לפרק א'1 בנוסח תשפ״ו; בקשת יחיד לפי סימן ד' אינה נכללת, ומועד התחילה והוראות המעבר של התיקון אינם בקובץ המקור. oldLawCasePending הוא הליך פירוק, פשרה או הסדר עם צו הקפאת הליכים, או פשיטת רגל, שהיה תלוי ועומד ערב 15.9.2019 ונשאר בדין הקודם (סעיף 373(ב)). corporationOpeningOrder אמת אם צו לפתיחת הליכים היה בתוקף לגבי התאגיד במועד הגשת הבקשה או במועד שבו נבדק המעמד (סעיפים 319(1) ו-319ג(א)). שאר תנאי הגשת הבקשה לא נבדקים. סיווג נושה מובטח (סעיף 4) ויתרת הערך של הסדרה נתונים. corporationSeriesTrustee הוא נאמן לסדרת תעודות התחייבות של אותו תאגיד, ומעמדו כנושה שלו נתון. הסכומים באגורות. updatedSumAgorot הוא הסכום של 75,000 ש\"ח לאחר עדכון לפי סעיף 352 למועד ההגשה; ערך נמוך מ-75,000 ש\"ח אינו נתמך במסלול הסכום. unsecuredDebtAgorot כולל את כל חובות התאגיד שאינם מובטחים, ומניחים שנמדד במועד הגשת הבקשה. בנאמן, הנוסח דורש יתרה ש'אינה פחותה מהמפורט בפסקה (2)'; יתרה השווה בדיוק לסף אינה נתמכת כאן משום שלא ברור אם הוא כולל שוויון. seriesBalanceAgorot היא של סדרה אחת; צירוף כמה סדרות נותר פתוח.",
+  "facts": {
+    "currentCorporateStayApplication": "Bool",
+    "companyNotPublicBenefit": "Bool",
+    "partnership": "Bool",
+    "corporationOpeningOrder": "Bool",
+    "oldLawCasePending": "Bool",
+    "creditorOfCorporation": "Bool",
+    "securedCreditor": "Bool",
+    "owedAgorot": "Nat",
+    "unsecuredDebtAgorot": "Nat",
+    "updatedSumAgorot": "Nat",
+    "corporationSeriesTrustee": "Bool",
+    "seriesBalanceAgorot": "Nat"
+  },
+  "when": "currentCorporateStayApplication and (companyNotPublicBenefit or partnership) and not corporationOpeningOrder and not oldLawCasePending and creditorOfCorporation and (securedCreditor or owedAgorot * 10 > unsecuredDebtAgorot or (updatedSumAgorot >= 7500000 and owedAgorot > updatedSumAgorot) or (corporationSeriesTrustee and (seriesBalanceAgorot * 10 > unsecuredDebtAgorot or (updatedSumAgorot >= 7500000 and seriesBalanceAgorot > updatedSumAgorot))))",
+  "requires": "creditorOfCorporation and (companyNotPublicBenefit or partnership) and (securedCreditor or corporationSeriesTrustee or owedAgorot > 7500000 or owedAgorot * 10 > unsecuredDebtAgorot)",
+  "examples": [
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": true,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": false,
+        "securedCreditor": true,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": false,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": true,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": true,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": true,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 7500001,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 7500000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 5000001,
+        "unsecuredDebtAgorot": 50000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 5000000,
+        "unsecuredDebtAgorot": 50000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 7800000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 8000000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 7200000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7000000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": true,
+        "seriesBalanceAgorot": 7500001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": true,
+        "seriesBalanceAgorot": 7500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 50000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": true,
+        "seriesBalanceAgorot": 5000001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 50000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": true,
+        "seriesBalanceAgorot": 5000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7000000,
+        "corporationSeriesTrustee": true,
+        "seriesBalanceAgorot": 7200000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 90000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": false,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": true,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": false,
+        "partnership": true,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": false,
+        "creditorOfCorporation": true,
+        "securedCreditor": true,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentCorporateStayApplication": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "corporationOpeningOrder": false,
+        "oldLawCasePending": true,
+        "creditorOfCorporation": true,
+        "securedCreditor": true,
+        "owedAgorot": 100000,
+        "unsecuredDebtAgorot": 900000000,
+        "updatedSumAgorot": 7500000,
+        "corporationSeriesTrustee": false,
+        "seriesBalanceAgorot": 0
+      },
+      "supports": false
+    }
+  ]
+}
