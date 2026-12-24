@@ -1,0 +1,79 @@
+{
+  "source": "R3099035L204:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "בית המשפט רשאי, לאחר שמיעת הצדדים להליך, להאריך את התקופה האמורה לתקופה אחת נוספת שלא תעלה על 30 ימים",
+  "effect": "Section 20(c) empowers the court to extend a temporary relief by the proposed additional period.",
+  "limits": "Covers only the power to extend under §20(c), not whether the court should exercise it. Assumes the relief was validly granted under §20(a); the conditions for granting it and the §20(b) considerations are not modelled. Whether the parties were heard is an external judgment. The 30-day cap on the initial period is not modelled. The text does not say whether the extension must be decided before the initial period expires, and this is left unresolved. Days are counted as whole numbers, and how they are calculated is not modelled. A zero-day extension is treated as no extension. Relief under other powers, including the civil procedure regulations (§20(d)), and the ex parte rules of §21 are outside this rule. A failed test does not show that no other legal basis exists.",
+  "facts": {
+    "reliefGrantedUnderSection20": "Bool",
+    "partiesHeard": "Bool",
+    "previousExtensions": "Nat",
+    "extensionDays": "Nat"
+  },
+  "when": "reliefGrantedUnderSection20 and partiesHeard and previousExtensions == 0 and extensionDays > 0 and extensionDays <= 30",
+  "requires": "partiesHeard and previousExtensions == 0 and extensionDays <= 30",
+  "examples": [
+    {
+      "input": {
+        "reliefGrantedUnderSection20": true,
+        "partiesHeard": true,
+        "previousExtensions": 0,
+        "extensionDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reliefGrantedUnderSection20": true,
+        "partiesHeard": true,
+        "previousExtensions": 0,
+        "extensionDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reliefGrantedUnderSection20": true,
+        "partiesHeard": true,
+        "previousExtensions": 0,
+        "extensionDays": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefGrantedUnderSection20": true,
+        "partiesHeard": true,
+        "previousExtensions": 0,
+        "extensionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefGrantedUnderSection20": true,
+        "partiesHeard": false,
+        "previousExtensions": 0,
+        "extensionDays": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefGrantedUnderSection20": true,
+        "partiesHeard": true,
+        "previousExtensions": 1,
+        "extensionDays": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefGrantedUnderSection20": false,
+        "partiesHeard": true,
+        "previousExtensions": 0,
+        "extensionDays": 15
+      },
+      "supports": false
+    }
+  ]
+}
