@@ -1,0 +1,87 @@
+{
+  "source": "R3099041L2527:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא החליטה ועדה מקומית בבקשה להקלה או בבקשה להיתר לשימוש חורג, בתוך תשעים ימים ממועד קליטתה, יראו זאת כסירוב לבקשה",
+  "effect": "The request for a relief or for a non-conforming use permit is deemed refused.",
+  "limits": "Covers only §157(b). §157(a), on a local licensing authority and the period in §145(b1), is not modelled. The expired subsections (c)-(h) are ignored. The applicant's right to apply to the appeals committee follows in the text but is not modelled, nor are any time limits or procedure for that application. Whether something is a relief or a non-conforming use request, when it was received (קליטה), and whether the local committee made a decision are external legal judgments. Days are whole days counted from intake, and the deeming is read to apply only once more than 90 days have passed (day 90 is still within the period). Day-counting rules, suspensions or extensions under other provisions are not modelled. A decision made after the 90 days is read as not undoing the deemed refusal; the passage does not expressly address a late decision. A false result does not mean the request was granted or that no other ground for refusal or appeal exists.",
+  "facts": {
+    "beforeLocalCommittee": "Bool",
+    "reliefRequest": "Bool",
+    "nonConformingUseRequest": "Bool",
+    "decidedWithin90Days": "Bool",
+    "daysSinceIntake": "Nat"
+  },
+  "when": "beforeLocalCommittee and (reliefRequest or nonConformingUseRequest) and not decidedWithin90Days and daysSinceIntake > 90",
+  "requires": "daysSinceIntake > 90",
+  "examples": [
+    {
+      "input": {
+        "beforeLocalCommittee": true,
+        "reliefRequest": true,
+        "nonConformingUseRequest": false,
+        "decidedWithin90Days": false,
+        "daysSinceIntake": 91
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "beforeLocalCommittee": true,
+        "reliefRequest": false,
+        "nonConformingUseRequest": true,
+        "decidedWithin90Days": false,
+        "daysSinceIntake": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "beforeLocalCommittee": true,
+        "reliefRequest": true,
+        "nonConformingUseRequest": false,
+        "decidedWithin90Days": false,
+        "daysSinceIntake": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beforeLocalCommittee": true,
+        "reliefRequest": true,
+        "nonConformingUseRequest": false,
+        "decidedWithin90Days": true,
+        "daysSinceIntake": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beforeLocalCommittee": true,
+        "reliefRequest": false,
+        "nonConformingUseRequest": false,
+        "decidedWithin90Days": false,
+        "daysSinceIntake": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beforeLocalCommittee": false,
+        "reliefRequest": true,
+        "nonConformingUseRequest": false,
+        "decidedWithin90Days": false,
+        "daysSinceIntake": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beforeLocalCommittee": true,
+        "reliefRequest": true,
+        "nonConformingUseRequest": true,
+        "decidedWithin90Days": false,
+        "daysSinceIntake": 200
+      },
+      "supports": true
+    }
+  ]
+}
