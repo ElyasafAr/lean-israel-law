@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L4040:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "ואולם הגבלת האורך לא תחול על מעבר בלא מוצא בתנאי שהמושבים שהוא משרת אינם רחוקים ביותר מ-24 מושבים ממעבר אחר, ורוחב הגישה למעבר בין השורות הוא לא פחות מ-40 סנטימטרים, בתוספת רוחב של 1.5 סנטימטר בעבור כל מושב נוסף מעבר למושב העשרים בשורה.",
+  "effect": "The 6 metre length limit does not apply to this dead-end aisle.",
+  "limits": "Covers only the exception to the 6 m limit in item 3.9.20.2, for a dead-end aisle serving rows of seats that are not at tables. A false result does not mean the aisle is unlawful: an aisle no longer than 6 m complies with the length rule without the exception. Whether the aisle is a dead end and serves such rows is an external judgment. seatsToOtherAisle is the largest distance, counted in seats, from any served seat to another aisle; the passage does not say how to count it. Widths are whole millimetres (40 cm = 400 mm, 1.5 cm = 15 mm), with fractions rounded down. 'Each additional seat beyond the twentieth' is read as the number of seats in the row minus 20, never below zero. seatsInRow and rowAccessWidthMm describe the governing row; where rows differ, each served row must be tested. Drawing 3.9.20.2, minimum aisle widths (3.9.20.3), occupancy requirements and other fire safety rules are not modelled.",
+  "facts": {
+    "deadEndAisleServingNonTableRows": "Bool",
+    "seatsToOtherAisle": "Nat",
+    "seatsInRow": "Nat",
+    "rowAccessWidthMm": "Nat"
+  },
+  "when": "deadEndAisleServingNonTableRows and seatsToOtherAisle <= 24 and rowAccessWidthMm >= 400 and rowAccessWidthMm >= seatsInRow * 15 + 100",
+  "requires": "seatsToOtherAisle <= 24 and rowAccessWidthMm >= 400",
+  "examples": [
+    {
+      "input": {
+        "deadEndAisleServingNonTableRows": true,
+        "seatsToOtherAisle": 24,
+        "seatsInRow": 20,
+        "rowAccessWidthMm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deadEndAisleServingNonTableRows": true,
+        "seatsToOtherAisle": 25,
+        "seatsInRow": 20,
+        "rowAccessWidthMm": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deadEndAisleServingNonTableRows": true,
+        "seatsToOtherAisle": 10,
+        "seatsInRow": 12,
+        "rowAccessWidthMm": 399
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deadEndAisleServingNonTableRows": true,
+        "seatsToOtherAisle": 20,
+        "seatsInRow": 21,
+        "rowAccessWidthMm": 415
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deadEndAisleServingNonTableRows": true,
+        "seatsToOtherAisle": 20,
+        "seatsInRow": 21,
+        "rowAccessWidthMm": 414
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deadEndAisleServingNonTableRows": true,
+        "seatsToOtherAisle": 24,
+        "seatsInRow": 30,
+        "rowAccessWidthMm": 550
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deadEndAisleServingNonTableRows": true,
+        "seatsToOtherAisle": 24,
+        "seatsInRow": 30,
+        "rowAccessWidthMm": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deadEndAisleServingNonTableRows": false,
+        "seatsToOtherAisle": 10,
+        "seatsInRow": 10,
+        "rowAccessWidthMm": 450
+      },
+      "supports": false
+    }
+  ]
+}
