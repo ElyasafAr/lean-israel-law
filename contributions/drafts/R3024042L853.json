@@ -1,0 +1,79 @@
+{
+  "source": "R3024042L853:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא הודיע המהנדס על החלטתו בעניין עמידת הבקשה בהוראות [[החוק]], יראו את הבקשה כבקשה שנקלטה בתום אותה תקופה, ובלבד שהפרסום על פי [[סעיף 149 לחוק]] נעשה כדין.",
+  "effect": "The request is deemed accepted for processing (נקלטה) as of the end of the 10-day examination period.",
+  "limits": "Covers only deemed acceptance under §107(c), not actual acceptance under §107(a) or a non-acceptance notice under §107(b). Assumes a request for a relief or non-conforming use within this Part. Whether the documents listed in reg. 104 were submitted, and whether the publication under section 149 of the Law was lawfully made, are external legal judgments. fullDaysSinceSubmission counts complete days of the 10-day period from submission of those documents; how days are counted (holidays, rest days, extensions) is not modeled. The text does not say by when the lawful publication must have been made; the model takes its status as given when the question is asked. 'Did not notify' is read as no notice of the engineer's decision within the 10 days, so a later notice does not undo the deemed acceptance; an uncommunicated internal acceptance is not counted as notice. Deemed acceptance does not mean the request is approved. A failed test does not mean the request was not accepted on another ground.",
+  "facts": {
+    "reg104DocumentsSubmitted": "Bool",
+    "fullDaysSinceSubmission": "Nat",
+    "engineerNotifiedDecisionWithinPeriod": "Bool",
+    "section149PublicationLawful": "Bool"
+  },
+  "when": "reg104DocumentsSubmitted and fullDaysSinceSubmission >= 10 and not engineerNotifiedDecisionWithinPeriod and section149PublicationLawful",
+  "requires": "section149PublicationLawful",
+  "examples": [
+    {
+      "input": {
+        "reg104DocumentsSubmitted": true,
+        "fullDaysSinceSubmission": 10,
+        "engineerNotifiedDecisionWithinPeriod": false,
+        "section149PublicationLawful": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg104DocumentsSubmitted": true,
+        "fullDaysSinceSubmission": 9,
+        "engineerNotifiedDecisionWithinPeriod": false,
+        "section149PublicationLawful": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg104DocumentsSubmitted": true,
+        "fullDaysSinceSubmission": 25,
+        "engineerNotifiedDecisionWithinPeriod": false,
+        "section149PublicationLawful": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg104DocumentsSubmitted": true,
+        "fullDaysSinceSubmission": 12,
+        "engineerNotifiedDecisionWithinPeriod": true,
+        "section149PublicationLawful": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg104DocumentsSubmitted": true,
+        "fullDaysSinceSubmission": 12,
+        "engineerNotifiedDecisionWithinPeriod": false,
+        "section149PublicationLawful": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg104DocumentsSubmitted": false,
+        "fullDaysSinceSubmission": 12,
+        "engineerNotifiedDecisionWithinPeriod": false,
+        "section149PublicationLawful": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg104DocumentsSubmitted": true,
+        "fullDaysSinceSubmission": 0,
+        "engineerNotifiedDecisionWithinPeriod": false,
+        "section149PublicationLawful": true
+      },
+      "supports": false
+    }
+  ]
+}
