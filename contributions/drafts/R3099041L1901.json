@@ -1,0 +1,391 @@
+{
+  "source": "R3099041L1901:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הערר יוגש בתוך חמישה עשר ימים מיום שהומצאה לעורר החלטת הועדה המקומית",
+  "effect": "For a plan submitter, a rejected objector or a §106(ב) arguer, tests whether their appeal to the appeals committee against a local committee's approval or rejection of its own §62א plan is within §112. They may file directly within the time from delivery, but where the committee is independent or special independent they need the appeals chair's leave, asked for in time, and then file within the time counted from the day leave was given.",
+  "limits": "Inputs: ownPlanDecision is a local committee decision approving or rejecting a plan in its own authority under §62א; needsLeaveClass is the plan submitter, a person whose objection was rejected or a person who made arguments under §106(ב); independent is an independent or special independent local committee; leaveGiven and leaveDay are leave from the appeals committee chair and the day it was given. All inputs concern one filer, one plan and one decision, on one shared day count. firstLastDay is the effective last day of subsection (ב), for an appeal or a leave request, at least 15 days after delivery; secondLastDay is the effective last day to appeal after leave, at least 15 days after leave was given. Rest days, other law and emergency extensions that may move them are worked out outside the rule. A step taken before the delivery that starts the period gives no support, though it may be good. The appeals of paired members and of the district planner in subsection (א)(1) to (4) are not modelled; a filer who is also a submitter, rejected objector or arguer before an independent committee is held to the leave route, a cautious reading. Committee status is taken at the time of the decision; a later change is not modelled. currentWording means that the wording with subsection (א1) governs this decision; commencement and transition of that amendment are not in the section. The chair's 15 days and considerations on a leave request, the committee's decision and notice times, and the merits are not tested. A district committee decision, including on a plan in a district planning area or one moved to it, is outside this rule. A false result leaves other grounds open.",
+  "facts": {
+    "currentWording": "Bool",
+    "ownPlanDecision": "Bool",
+    "needsLeaveClass": "Bool",
+    "independent": "Bool",
+    "leaveGiven": "Bool",
+    "deliveredDay": "Nat",
+    "firstLastDay": "Nat",
+    "requestDay": "Nat",
+    "leaveDay": "Nat",
+    "secondLastDay": "Nat",
+    "filedDay": "Nat"
+  },
+  "when": "currentWording and ownPlanDecision and needsLeaveClass and firstLastDay >= deliveredDay + 15 and ((not independent and deliveredDay <= filedDay and filedDay <= firstLastDay) or (independent and leaveGiven and deliveredDay <= requestDay and requestDay <= firstLastDay and requestDay <= leaveDay and leaveDay <= filedDay and filedDay <= secondLastDay and secondLastDay >= leaveDay + 15))",
+  "requires": "not independent or leaveGiven",
+  "examples": [
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 115
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 116
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 120,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 114,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": false,
+        "independent": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 115
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": false,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 115
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": false,
+        "needsLeaveClass": true,
+        "independent": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 115
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 125,
+        "secondLastDay": 140,
+        "filedDay": 140
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 0,
+        "leaveDay": 0,
+        "secondLastDay": 0,
+        "filedDay": 115
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 125,
+        "secondLastDay": 140,
+        "filedDay": 140
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 116,
+        "leaveDay": 125,
+        "secondLastDay": 140,
+        "filedDay": 140
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 99,
+        "leaveDay": 125,
+        "secondLastDay": 140,
+        "filedDay": 140
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 114,
+        "secondLastDay": 140,
+        "filedDay": 140
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 125,
+        "secondLastDay": 140,
+        "filedDay": 124
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 125,
+        "secondLastDay": 140,
+        "filedDay": 125
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 125,
+        "secondLastDay": 140,
+        "filedDay": 141
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 125,
+        "secondLastDay": 139,
+        "filedDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 125,
+        "secondLastDay": 143,
+        "filedDay": 143
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": false,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 125,
+        "secondLastDay": 140,
+        "filedDay": 140
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 100,
+        "leaveDay": 100,
+        "secondLastDay": 115,
+        "filedDay": 110
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWording": true,
+        "ownPlanDecision": true,
+        "needsLeaveClass": true,
+        "independent": false,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "firstLastDay": 115,
+        "requestDay": 115,
+        "leaveDay": 125,
+        "secondLastDay": 140,
+        "filedDay": 140
+      },
+      "supports": false
+    }
+  ]
+}
