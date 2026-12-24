@@ -1,0 +1,262 @@
+{
+  "source": "R3099041L3334:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": ": (ז) על אף האמור [[בסעיף 172]], הוועדה למיתקנים ביטחוניים רשאית לתת היתר לבניית מיתקן ביטחוני נוסף בתחום מיתקן קיים שרואים אותו לפי הוראות סעיף זה כמיתקן ביטחוני, ובלבד שהתקיימו כל אלה:\n:: (1) השטח הכולל של הבנייה הנוספת לא יעלה במצטבר על 15% מהשטח הכולל הבנוי במיתקן הקיים במועד ההפרטה, ולגבי מיתקנים המצויים בשטח המצוין [[בפרט (3) לתוספת השמינית]] – על 5% מהשטח הכולל הבנוי במיתקן הקיים במועד ההפרטה; מהשטח המצטבר המותר לבנייה כאמור ינוכה סך שטחי הבנייה שבנייתם אושרה לפי סעיף קטן (ו);\n:: (2) אגף ההנדסה והבינוי במשרד הביטחון אישר את המיתקן הנוסף בדרך שבה היה מאשר בניית מיתקן ביטחוני בידי מערכת הביטחון;\n:: (3) הבנייה בוצעה בתוך שבע שנים ממועד ההפרטה; שר הביטחון רשאי להאריך את התקופה האמורה בשלוש שנים נוספות, ורשאי הוא לשוב ולהאריכה בתקופה אחת של שנתיים נוספות.",
+  "effect": "Tests whether the Security Installations Committee may permit an additional security facility inside a privatised company's existing facility under §177א(ז). The defence engineering wing must have approved it, the construction must fall within the period, and cumulative added area, including area approved under (ו), may not exceed 15% (5% in the Eighth Schedule item (3) area) of the built area at privatisation.",
+  "limits": "Only subsection (ז). Whether the facility is still deemed a security facility under (א) to (ד) (the specification approved within one year, plan approval and the caps in (ג) and (ד)) is an input, as is the §159 meaning of security facility. Days are counted from the privatisation date (day 0). periodLastDay is the effective last day of the seven years, including any extension the Defense Minister actually granted (three years, then once two more) and any lawful postponement; the rule only rejects a value under seven years and does not check an upper limit. constructionDay is read as the day the construction is completed. Areas are whole square metres. earlierCommitteeArea counts earlier additions under (ז). A facility partly in the item (3) area is not resolved. The committee may still refuse. Permit procedure, the (ו) exemption route and (ה) are not modelled.",
+  "facts": {
+    "existingFacilityStillDeemedSecurity": "Bool",
+    "additionIsSecurityFacilityInsideIt": "Bool",
+    "facilityInEighthScheduleItem3": "Bool",
+    "defenceEngineeringWingApproved": "Bool",
+    "constructionDay": "Nat",
+    "periodLastDay": "Nat",
+    "builtAreaAtPrivatisation": "Nat",
+    "newArea": "Nat",
+    "earlierCommitteeArea": "Nat",
+    "exemptRouteArea": "Nat"
+  },
+  "when": "existingFacilityStillDeemedSecurity and additionIsSecurityFacilityInsideIt and defenceEngineeringWingApproved and periodLastDay >= 2556 and constructionDay <= periodLastDay and ((not facilityInEighthScheduleItem3 and (newArea + earlierCommitteeArea + exemptRouteArea) * 100 <= builtAreaAtPrivatisation * 15) or (facilityInEighthScheduleItem3 and (newArea + earlierCommitteeArea + exemptRouteArea) * 100 <= builtAreaAtPrivatisation * 5))",
+  "requires": "(newArea + earlierCommitteeArea + exemptRouteArea) * 100 <= builtAreaAtPrivatisation * 15",
+  "examples": [
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1501,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": true,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": true,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 501,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": true,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1000,
+        "earlierCommitteeArea": 300,
+        "exemptRouteArea": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1000,
+        "earlierCommitteeArea": 300,
+        "exemptRouteArea": 201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1000,
+        "earlierCommitteeArea": 301,
+        "exemptRouteArea": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": true,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 400,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 2556,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 2557,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 3000,
+        "periodLastDay": 3653,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2555,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": false,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": false,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": true,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingFacilityStillDeemedSecurity": true,
+        "additionIsSecurityFacilityInsideIt": true,
+        "facilityInEighthScheduleItem3": false,
+        "defenceEngineeringWingApproved": false,
+        "constructionDay": 1000,
+        "periodLastDay": 2556,
+        "builtAreaAtPrivatisation": 10000,
+        "newArea": 1500,
+        "earlierCommitteeArea": 0,
+        "exemptRouteArea": 0
+      },
+      "supports": false
+    }
+  ]
+}
