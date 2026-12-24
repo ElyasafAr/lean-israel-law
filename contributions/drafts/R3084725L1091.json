@@ -1,0 +1,128 @@
+{
+  "source": "R3084725L1091:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "מועד שליחתו של מסמך שנשלח בהמצאה אלקטרונית לפי התאריך והשעה שמופיעים בשעון הפנימי שבמערכת המחשוב של השולח, המכויל לפי כללים מקובלים, יהיה מועד ההמצאה; ואולם אם היה המועד אחרי השעה 17:00 בימים א' עד ה' בשבוע או ביום ו' או ביום מנוחה שנקבע בחיקוק, ייחשב המסמך האלקטרוני כאילו הומצא ביום החול שלאחריו",
+  "effect": "The sending date and time of the electronically served document count as its time of service (no roll-over to the next business day).",
+  "limits": "Covers only electronic service through the online system under regulation 144. dayOfWeek is 1 for Sunday through 7 for Saturday. Saturday is assumed to be a rest day fixed by law and is excluded; this comes from law outside this passage. Whether any other day is a statutory rest day is an external input. secondsAfterMidnight is the sending time on the sender's internal clock; exactly 17:00:00 is read as not after 17:00. Whether the clock is calibrated by accepted rules is an external judgment. Under paragraph (2), any recipient affidavit of non-receipt or of later receipt removes support here; the model does not decide whether service occurred, or when, after such an affidavit, or assess the affidavit's truth. The deferral to the following business day is not modelled, nor is the submission confirmation in paragraph (3). A false result does not mean the document was not served.",
+  "facts": {
+    "electronicServiceViaOnlineSystem": "Bool",
+    "senderClockCalibrated": "Bool",
+    "dayOfWeek": "Nat",
+    "secondsAfterMidnight": "Nat",
+    "statutoryRestDay": "Bool",
+    "recipientFiledNonReceiptOrLaterReceiptAffidavit": "Bool"
+  },
+  "when": "electronicServiceViaOnlineSystem and senderClockCalibrated and dayOfWeek >= 1 and dayOfWeek <= 5 and secondsAfterMidnight <= 61200 and not statutoryRestDay and not recipientFiledNonReceiptOrLaterReceiptAffidavit",
+  "requires": "not recipientFiledNonReceiptOrLaterReceiptAffidavit",
+  "examples": [
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": true,
+        "senderClockCalibrated": true,
+        "dayOfWeek": 1,
+        "secondsAfterMidnight": 36000,
+        "statutoryRestDay": false,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": true,
+        "senderClockCalibrated": true,
+        "dayOfWeek": 5,
+        "secondsAfterMidnight": 61200,
+        "statutoryRestDay": false,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": true,
+        "senderClockCalibrated": true,
+        "dayOfWeek": 5,
+        "secondsAfterMidnight": 61201,
+        "statutoryRestDay": false,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": true,
+        "senderClockCalibrated": true,
+        "dayOfWeek": 6,
+        "secondsAfterMidnight": 36000,
+        "statutoryRestDay": false,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": true,
+        "senderClockCalibrated": true,
+        "dayOfWeek": 7,
+        "secondsAfterMidnight": 36000,
+        "statutoryRestDay": true,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": true,
+        "senderClockCalibrated": true,
+        "dayOfWeek": 3,
+        "secondsAfterMidnight": 36000,
+        "statutoryRestDay": true,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": true,
+        "senderClockCalibrated": true,
+        "dayOfWeek": 2,
+        "secondsAfterMidnight": 36000,
+        "statutoryRestDay": false,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": false,
+        "senderClockCalibrated": true,
+        "dayOfWeek": 2,
+        "secondsAfterMidnight": 36000,
+        "statutoryRestDay": false,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": true,
+        "senderClockCalibrated": false,
+        "dayOfWeek": 2,
+        "secondsAfterMidnight": 36000,
+        "statutoryRestDay": false,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electronicServiceViaOnlineSystem": true,
+        "senderClockCalibrated": true,
+        "dayOfWeek": 0,
+        "secondsAfterMidnight": 36000,
+        "statutoryRestDay": false,
+        "recipientFiledNonReceiptOrLaterReceiptAffidavit": false
+      },
+      "supports": false
+    }
+  ]
+}
