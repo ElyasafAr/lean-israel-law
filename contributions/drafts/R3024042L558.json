@@ -1,0 +1,235 @@
+{
+  "source": "R3024042L558:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "גובה הערבות יהיה פי עשרה מסכום האגרה לפי [[תקנה 66]] ובלבד שלא תפחת מסכום של 5,000 שקלים חדשים ולא תעלה על סכום של 100,000 שקלים חדשים",
+  "effect": "The proposed sum is the §70(b) amount of the bank guarantee: ten times the §66 permit fee, held between the index-updated minimum and maximum.",
+  "limits": "minimumShekels and maximumShekels are the 5,000 and 100,000 figures as updated under §69; feeShekels is the §66 fee set under the application regulations. All are external inputs. Any full or partial §70(c) exemption falls outside this rule. Deposit terms, extension, forfeiture and return are not modeled; §70(f) points to (c) for the extension duty that appears in (d), and its 30-day notice wording is unclear. Whether a larger guarantee would be accepted is not addressed. §70(a) covers a permit for an addition to, change of or repair of an existing building; any one of the three is enough. licensedPermitterRoute marks a permit given by a licensed permit-giver, which is outside this rule: §119כה lists the Part 6 provisions applied to it and §70 is not among them. A false result there is not a finding that no guarantee is due under other law. Amounts are whole shekels; a §66 fee with agorot cannot be entered and §70(b) states no rounding rule.",
+  "facts": {
+    "additionChangeOrRepairOfExistingBuilding": "Bool",
+    "exemptionGranted": "Bool",
+    "feeShekels": "Nat",
+    "minimumShekels": "Nat",
+    "maximumShekels": "Nat",
+    "guaranteeShekels": "Nat",
+    "licensedPermitterRoute": "Bool"
+  },
+  "when": "not licensedPermitterRoute and (additionChangeOrRepairOfExistingBuilding and not exemptionGranted and guaranteeShekels >= minimumShekels and guaranteeShekels <= maximumShekels and (guaranteeShekels == feeShekels * 10 or (guaranteeShekels == minimumShekels and feeShekels * 10 < minimumShekels) or (guaranteeShekels == maximumShekels and feeShekels * 10 > maximumShekels)))",
+  "requires": "additionChangeOrRepairOfExistingBuilding and guaranteeShekels >= minimumShekels and guaranteeShekels <= maximumShekels",
+  "examples": [
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 1200,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 12000,
+        "licensedPermitterRoute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 1200,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 11999,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 300,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 5000,
+        "licensedPermitterRoute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 300,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 3000,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 500,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 5000,
+        "licensedPermitterRoute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 501,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 5010,
+        "licensedPermitterRoute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 501,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 5000,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 10000,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 100000,
+        "licensedPermitterRoute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 15000,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 100000,
+        "licensedPermitterRoute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 15000,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 150000,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 9999,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 100000,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 300,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 6000,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 15000,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 90000,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": false,
+        "exemptionGranted": false,
+        "feeShekels": 1200,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 12000,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": true,
+        "feeShekels": 1200,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 12000,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 300,
+        "minimumShekels": 6000,
+        "maximumShekels": 120000,
+        "guaranteeShekels": 6000,
+        "licensedPermitterRoute": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 300,
+        "minimumShekels": 6000,
+        "maximumShekels": 120000,
+        "guaranteeShekels": 5000,
+        "licensedPermitterRoute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionChangeOrRepairOfExistingBuilding": true,
+        "exemptionGranted": false,
+        "feeShekels": 1200,
+        "minimumShekels": 5000,
+        "maximumShekels": 100000,
+        "guaranteeShekels": 12000,
+        "licensedPermitterRoute": true
+      },
+      "supports": false
+    }
+  ]
+}
