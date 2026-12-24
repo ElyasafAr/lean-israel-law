@@ -1,0 +1,227 @@
+{
+  "source": "R3098661L5564:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "היתר להקמת בנין הנועד לשמש מטרה מן המפורטות [[* סעיף 8.01 לתוספת|בפסקה (4) להגדרת \"בנין ציבורי ב'\" שבסעיף 8.01]] (בסעיף זה - מקום לאירוח), והיתר להוספת יחידות אכסון למקום לאירוח קיים, מותנים בקיומן, בהתאמתן או בהקמתן, לפי הענין, של מספר יחידות מיוחדות בתוך כלל יחידות האכסון שבאותו מקום אירוח, הכל כמפורט להלן:\n:: (1) בבנין שבו מ-25 עד 70 יחידות אכסון - יחידה מיוחדת אחת לפחות;\n:: (2) בבנין שבו מ-71 עד 150 יחידות אכסון - שתי יחידות מיוחדות לפחות;\n:: (3) בבנין שבו מ-151 עד 200 יחידות אכסון - שלוש יחידות מיוחדות לפחות;\n:: (4) בבנין שבו מ-201 עד 300 יחידות אכסון - ארבע יחידות מיוחדות לפחות;\n:: (5) לכל 75 יחידות אכסון נוספות - יחידה מיוחדת אחת.",
+  "effect": "Tests whether a permit to erect a whole, single-building lodging place fails the special-unit condition of item 8.02(c): the building has fewer special units than the listed minimum for its number of lodging units, and no fifth-schedule exemption from the condition applies to its site.",
+  "limits": "Only the counts of 8.02(c) are tested. siteExemptedFromCondition is true where the local committee exempted this site, an archaeological site or historic structure under the fifth schedule, from this condition under item 9.02 of that schedule; alternative technical means under 9.02(3) are not modelled. A false result does not mean a permit may be given: the other Part H conditions, the access routes of (d), Part H'1 and every other ground remain. Part H'1 item 8.182 has its own, generally higher, table for new public lodging buildings and is not modelled. Adding units to an existing lodging place follows (e), with its committee exemption and discretion, and is not modelled; (f) leaves changes, repairs and added other parts outside these conditions. The text speaks both of units in the lodging place and of units in a building, so places with more than one building are not decided. Under paragraph (5) one further special unit is counted only for each full group of 75 units above 300; whether part of a group also counts is open, and no shortage is claimed on it. Lodging unit and special unit have the Part H meanings (items 8.01 and 8.25). Whether the purpose falls within paragraph (4) of public building B, including its 20-bed and open-to-the-public conditions, is an input. Assumes this text governs the permit: the source states no commencement date for Part H, its amendments or Part H'1. The second schedule cites regulation 17, shown as repealed.",
+  "facts": {
+    "lodgingPurposeInParagraph4": "Bool",
+    "permitToErectWholeLodgingPlace": "Bool",
+    "placeIsOneBuilding": "Bool",
+    "siteExemptedFromCondition": "Bool",
+    "lodgingUnits": "Nat",
+    "specialUnits": "Nat"
+  },
+  "when": "lodgingPurposeInParagraph4 and permitToErectWholeLodgingPlace and placeIsOneBuilding and not siteExemptedFromCondition and ((lodgingUnits >= 25 and specialUnits < 1) or (lodgingUnits >= 71 and specialUnits < 2) or (lodgingUnits >= 151 and specialUnits < 3) or (lodgingUnits >= 201 and specialUnits < 4) or lodgingUnits >= specialUnits * 75 + 75)",
+  "requires": "permitToErectWholeLodgingPlace and lodgingUnits >= 25",
+  "examples": [
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 24,
+        "specialUnits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 25,
+        "specialUnits": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 25,
+        "specialUnits": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 70,
+        "specialUnits": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 71,
+        "specialUnits": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 71,
+        "specialUnits": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 150,
+        "specialUnits": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 151,
+        "specialUnits": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 200,
+        "specialUnits": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 201,
+        "specialUnits": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 300,
+        "specialUnits": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 374,
+        "specialUnits": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 375,
+        "specialUnits": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 449,
+        "specialUnits": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 450,
+        "specialUnits": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": false,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 100,
+        "specialUnits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": false,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 100,
+        "specialUnits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": false,
+        "siteExemptedFromCondition": false,
+        "lodgingUnits": 100,
+        "specialUnits": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lodgingPurposeInParagraph4": true,
+        "permitToErectWholeLodgingPlace": true,
+        "placeIsOneBuilding": true,
+        "siteExemptedFromCondition": true,
+        "lodgingUnits": 100,
+        "specialUnits": 0
+      },
+      "supports": false
+    }
+  ]
+}
