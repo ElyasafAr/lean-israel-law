@@ -1,0 +1,87 @@
+{
+  "source": "R3098661L5361:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במבנה שבו גובה המפלס של רצפת קומתו העליונה עולה על 40 מטרים מעל המפלס הקובע, יהא הזמן שבו חייבים עמודים, קורות וקירות נושאים לעמוד באש 3 שעות ולא 2 שעות",
+  "effect": "The fire-resistance period required of this column, beam or load-bearing wall is 3 hours instead of 2 hours.",
+  "limits": "Height is the level of the top storey's floor above the determining level (המפלס הקובע), in whole centimetres; measuring it and identifying that level are external inputs, and sub-centimetre differences are not modelled. It is assumed that the appendix containing this section applies to the building, and that classifying an element as a column, beam or load-bearing wall is decided outside the model. Section 2 of the appendix, which sets the 2-hour baseline, is not formalized and was not reviewed in full. The rule does not decide whether another provision requires more than 3 hours, nor does it reduce any stricter requirement. It does not determine whether an element actually achieves the required fire resistance. A case that fails the test leaves the period to other provisions and does not mean that no fire resistance is required.",
+  "facts": {
+    "appendixApplies": "Bool",
+    "topFloorLevelAboveDatumCm": "Nat",
+    "isColumn": "Bool",
+    "isBeam": "Bool",
+    "isLoadBearingWall": "Bool"
+  },
+  "when": "appendixApplies and topFloorLevelAboveDatumCm > 4000 and (isColumn or isBeam or isLoadBearingWall)",
+  "requires": "topFloorLevelAboveDatumCm > 4000",
+  "examples": [
+    {
+      "input": {
+        "appendixApplies": true,
+        "topFloorLevelAboveDatumCm": 4500,
+        "isColumn": true,
+        "isBeam": false,
+        "isLoadBearingWall": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appendixApplies": true,
+        "topFloorLevelAboveDatumCm": 4001,
+        "isColumn": false,
+        "isBeam": true,
+        "isLoadBearingWall": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appendixApplies": true,
+        "topFloorLevelAboveDatumCm": 6000,
+        "isColumn": false,
+        "isBeam": false,
+        "isLoadBearingWall": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appendixApplies": true,
+        "topFloorLevelAboveDatumCm": 4000,
+        "isColumn": true,
+        "isBeam": false,
+        "isLoadBearingWall": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appendixApplies": true,
+        "topFloorLevelAboveDatumCm": 2500,
+        "isColumn": false,
+        "isBeam": false,
+        "isLoadBearingWall": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appendixApplies": true,
+        "topFloorLevelAboveDatumCm": 4500,
+        "isColumn": false,
+        "isBeam": false,
+        "isLoadBearingWall": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appendixApplies": false,
+        "topFloorLevelAboveDatumCm": 4500,
+        "isColumn": true,
+        "isBeam": false,
+        "isLoadBearingWall": false
+      },
+      "supports": false
+    }
+  ]
+}
