@@ -1,0 +1,398 @@
+{
+  "source": "R3098661L3923:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "באזור מחסה יתקיימו הדרישות המפורטות [[$ חלק זה לתוספת|בסימן י\"א לפרק ב']].",
+  "effect": "Tests whether item 3.9.15.1 applies item 3.2.11.N of chapter B siman 11 to a refuge area serving a place of assembly. Items 1, 6 and 7 are applied only where their own preconditions hold, and nothing is claimed for items 4 to 9 where a dwelling serves as the refuge area.",
+  "limits": "Tests only that an item is applied, not whether the area meets it, and not whether a refuge area must be provided at a given place. siman11Item is the last number of 3.2.11.N (1 to 9). A refuge area is the regulation 1 category; that classification is an input. servesPermittedAssemblyPlace means the area serves a building or yard that the permit designates, wholly or partly, for assembly of 50 people or more for a purpose listed in part C of the second schedule (regulation 1). servedPartOccupancy and servedPartServesMainUse describe the room or part of that place which the area serves. A part under 50 that does not serve the main use is not removed by item 3.9.3.2 and is reached only as part of such a place. Three preconditions are inputs. Item 3.2.11.1 covers a refuge area that is part of an accessible egress route, while regulation 1 also counts one merely next to an egress route. Item 3.2.11.6(a) speaks of each floor accessible to persons with disabilities, here the floor of this area. Item 3.2.11.7 covers an area meant for more than one wheelchair. The floor exclusion is item 3.2.11.6(b). The dwelling exclusion is item 3.8.14.2, which sits in the residential chapter; whether it reaches a dwelling serving an assembly refuge area is open, so nothing is claimed for items 4 to 9 there. Places left out by item 3.9.2.1(b), and a room or part under 50 persons that serves the building's main use (item 3.9.3.2), are outside this item; siman 11 may still apply to them through items 3.1.1.2(a) or 3.9.3.2, so a false result leaves other grounds open. The staged source states no commencement or transition rule for the current text of Part C, so that is an input. The second schedule's heading cites a repealed regulation; what now gives it effect is not decided.",
+  "facts": {
+    "currentPartCApplies": "Bool",
+    "areaIsRefugeArea": "Bool",
+    "servesPermittedAssemblyPlace": "Bool",
+    "placeExcludedByItem3921b": "Bool",
+    "servedPartOccupancy": "Nat",
+    "servedPartServesMainUse": "Bool",
+    "siman11Item": "Nat",
+    "areaPartOfAccessibleEgressRoute": "Bool",
+    "floorAccessibleToPersonsWithDisabilities": "Bool",
+    "areaMeantForMoreThanOneWheelchair": "Bool",
+    "areaIsDwellingServingAsRefuge": "Bool",
+    "floorExitOutsideNeedsNoStairs": "Bool"
+  },
+  "when": "currentPartCApplies and areaIsRefugeArea and servesPermittedAssemblyPlace and not placeExcludedByItem3921b and not (servedPartOccupancy < 50 and servedPartServesMainUse) and siman11Item >= 1 and siman11Item <= 9 and not (areaIsDwellingServingAsRefuge and siman11Item >= 4) and (siman11Item != 1 or areaPartOfAccessibleEgressRoute) and (siman11Item != 6 or floorAccessibleToPersonsWithDisabilities and not floorExitOutsideNeedsNoStairs) and (siman11Item != 7 or areaMeantForMoreThanOneWheelchair)",
+  "requires": "not (areaIsDwellingServingAsRefuge and siman11Item >= 4) and (siman11Item != 1 or areaPartOfAccessibleEgressRoute) and (siman11Item != 6 or floorAccessibleToPersonsWithDisabilities and not floorExitOutsideNeedsNoStairs) and (siman11Item != 7 or areaMeantForMoreThanOneWheelchair)",
+  "examples": [
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 1,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 9,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 10,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 0,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 6,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 6,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 5,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 7,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 3,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": true,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 4,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": true,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 9,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": true,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 49,
+        "servedPartServesMainUse": true,
+        "siman11Item": 3,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 50,
+        "servedPartServesMainUse": true,
+        "siman11Item": 3,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 49,
+        "servedPartServesMainUse": false,
+        "siman11Item": 3,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": true,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 3,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": false,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 3,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": false,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 3,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": false,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 3,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 1,
+        "areaPartOfAccessibleEgressRoute": false,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 6,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": false,
+        "areaMeantForMoreThanOneWheelchair": true,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 7,
+        "areaPartOfAccessibleEgressRoute": true,
+        "floorAccessibleToPersonsWithDisabilities": true,
+        "areaMeantForMoreThanOneWheelchair": false,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "areaIsRefugeArea": true,
+        "servesPermittedAssemblyPlace": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartServesMainUse": false,
+        "siman11Item": 9,
+        "areaPartOfAccessibleEgressRoute": false,
+        "floorAccessibleToPersonsWithDisabilities": false,
+        "areaMeantForMoreThanOneWheelchair": false,
+        "areaIsDwellingServingAsRefuge": false,
+        "floorExitOutsideNeedsNoStairs": false
+      },
+      "supports": true
+    }
+  ]
+}
