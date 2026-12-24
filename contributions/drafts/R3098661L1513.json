@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L1513:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "אזור מחסה המיועד ליותר מכיסא גלגלים אחד, יתוכנן באופן שלא יחסום יותר מכיסא גלגלים אחד אחר הנמצא באותו אזור מחסה",
+  "effect": "The refuge area design fails the wheelchair non-blocking requirement of Second Schedule item 3.2.11.7.",
+  "limits": "Reads the text as limiting how many other wheelchairs in the same refuge area any one wheelchair position may block; a reading that counts blocking by the whole layout or by other objects is not modelled. What counts as blocking, and the worst-case count, are external design judgments. Drawing 3.2.11.7 is not formalized. Assumes these regulations and this item apply to the building (transition, applicability and relief provisions are omitted). A false result does not establish compliance with this item under other readings or with the drawing, or with other refuge area requirements such as size, location, signage or egress width. Areas intended for at most one wheelchair are outside this item. Inputs where one wheelchair blocks as many or more others than the intended capacity allows are treated as inconsistent and unsupported, so occupancy beyond the intended capacity is not modelled.",
+  "facts": {
+    "isRefugeArea": "Bool",
+    "intendedWheelchairs": "Nat",
+    "maxOtherWheelchairsBlockedByOne": "Nat"
+  },
+  "when": "isRefugeArea and intendedWheelchairs > 1 and maxOtherWheelchairsBlockedByOne > 1 and maxOtherWheelchairsBlockedByOne < intendedWheelchairs",
+  "requires": "maxOtherWheelchairsBlockedByOne > 1",
+  "examples": [
+    {
+      "input": {
+        "isRefugeArea": true,
+        "intendedWheelchairs": 3,
+        "maxOtherWheelchairsBlockedByOne": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRefugeArea": true,
+        "intendedWheelchairs": 3,
+        "maxOtherWheelchairsBlockedByOne": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRefugeArea": true,
+        "intendedWheelchairs": 5,
+        "maxOtherWheelchairsBlockedByOne": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRefugeArea": true,
+        "intendedWheelchairs": 4,
+        "maxOtherWheelchairsBlockedByOne": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRefugeArea": true,
+        "intendedWheelchairs": 2,
+        "maxOtherWheelchairsBlockedByOne": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRefugeArea": true,
+        "intendedWheelchairs": 1,
+        "maxOtherWheelchairsBlockedByOne": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRefugeArea": false,
+        "intendedWheelchairs": 3,
+        "maxOtherWheelchairsBlockedByOne": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRefugeArea": true,
+        "intendedWheelchairs": 2,
+        "maxOtherWheelchairsBlockedByOne": 2
+      },
+      "supports": false
+    }
+  ]
+}
