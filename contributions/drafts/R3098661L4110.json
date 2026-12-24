@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L4110:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במעבר ששיפועו גדול מ-5% או במעבר מדורג יותקן מאחז יד בצד המעבר או לאורך מרכזו",
+  "effect": "Under item 3.9.21.1(c), subject to the exceptions in (h), a handrail must be installed at the side of the aisle or along its centre.",
+  "limits": "Applies only within the scope taken from the heading and item (a): an assembly-space aisle serving seating rows that are not at tables. Reading that scope into item (c) is an interpretation. Slope is given in tenths of a percent (5% = 50, 12.5% = 125); finer precision is not modelled. Whether an aisle is stepped, part of an accessible means of egress, serves seating on both sides, or has a built guard that includes a handrail are external judgments. The two exceptions in (h) are read as alternatives, and all elements of (h)(1) as cumulative. The 12.5% test in (h)(1) is applied literally to stepped and sloped aisles alike, although how to measure the slope of a stepped aisle is not stated. Continuity, gaps, end shape, intermediate rail, height and guard requirements in items (b), (d)-(g) and (i), the drawings, and other sources of a handrail duty are not modelled. A false result does not mean that no handrail is required.",
+  "facts": {
+    "servesSeatingRowsNotAtTables": "Bool",
+    "steppedAisle": "Bool",
+    "slopeTenthsPercent": "Nat",
+    "partOfAccessibleEgress": "Bool",
+    "seatingOnBothSides": "Bool",
+    "guardWithHandrailBuilt": "Bool"
+  },
+  "when": "servesSeatingRowsNotAtTables and (steppedAisle or slopeTenthsPercent > 50) and not (not partOfAccessibleEgress and slopeTenthsPercent < 125 and seatingOnBothSides) and not guardWithHandrailBuilt",
+  "requires": "steppedAisle or slopeTenthsPercent > 50",
+  "examples": [
+    {
+      "input": {
+        "servesSeatingRowsNotAtTables": true,
+        "steppedAisle": false,
+        "slopeTenthsPercent": 80,
+        "partOfAccessibleEgress": true,
+        "seatingOnBothSides": true,
+        "guardWithHandrailBuilt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servesSeatingRowsNotAtTables": true,
+        "steppedAisle": false,
+        "slopeTenthsPercent": 50,
+        "partOfAccessibleEgress": true,
+        "seatingOnBothSides": false,
+        "guardWithHandrailBuilt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesSeatingRowsNotAtTables": true,
+        "steppedAisle": false,
+        "slopeTenthsPercent": 51,
+        "partOfAccessibleEgress": false,
+        "seatingOnBothSides": false,
+        "guardWithHandrailBuilt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servesSeatingRowsNotAtTables": true,
+        "steppedAisle": false,
+        "slopeTenthsPercent": 124,
+        "partOfAccessibleEgress": false,
+        "seatingOnBothSides": true,
+        "guardWithHandrailBuilt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesSeatingRowsNotAtTables": true,
+        "steppedAisle": false,
+        "slopeTenthsPercent": 125,
+        "partOfAccessibleEgress": false,
+        "seatingOnBothSides": true,
+        "guardWithHandrailBuilt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servesSeatingRowsNotAtTables": true,
+        "steppedAisle": true,
+        "slopeTenthsPercent": 0,
+        "partOfAccessibleEgress": true,
+        "seatingOnBothSides": false,
+        "guardWithHandrailBuilt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servesSeatingRowsNotAtTables": true,
+        "steppedAisle": true,
+        "slopeTenthsPercent": 300,
+        "partOfAccessibleEgress": true,
+        "seatingOnBothSides": true,
+        "guardWithHandrailBuilt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesSeatingRowsNotAtTables": false,
+        "steppedAisle": true,
+        "slopeTenthsPercent": 300,
+        "partOfAccessibleEgress": true,
+        "seatingOnBothSides": false,
+        "guardWithHandrailBuilt": false
+      },
+      "supports": false
+    }
+  ]
+}
