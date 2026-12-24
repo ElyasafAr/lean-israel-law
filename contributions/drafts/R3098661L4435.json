@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L4435:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "ואולם אפשר להגדיל את אורך המעבר המדורג בלא מוצא בתנאי שהמושבים המשורתים על ידו, אינם רחוקים ביותר מ-40 מושבים ממעבר אחר, והמעבר בין הכיסאות הוא לא פחות מ-40 סנטימטרים בתוספת 0.8 סנטימטר בעבור כל מושב נוסף מעבר למושב ה-19 בשורה.",
+  "effect": "In a smoke-protected assembly place, the extension exception permits a dead-end stepped aisle longer than 21 rows.",
+  "limits": "Covers only the extension route beyond 21 rows; an aisle of 21 rows or fewer is permitted by the first clause and is not modelled here. Whether the place qualifies as a smoke-protected assembly place is an external classification. 'Not more than 40 seats from another aisle' is read as a seat count, measured for the farthest seat served by the dead-end aisle; the counting method is not defined in the passage. The passage between chairs is read as the narrowest clear width, in millimetres (40 cm = 400 mm, 0.8 cm = 8 mm). 'Each additional seat beyond the 19th in the row' is read as adding 8 mm per seat in the row above 19, with no reduction for rows of fewer than 19 seats, and using the longest row served. The passage states no upper limit on the extended length; other provisions (for example on row length, aisle width, travel distance and common path) may still restrict it and are not modelled. A false result does not by itself mean the aisle is prohibited.",
+  "facts": {
+    "isSmokeProtectedAssembly": "Bool",
+    "deadEndRows": "Nat",
+    "maxSeatsToOtherAisle": "Nat",
+    "seatsInRow": "Nat",
+    "clearPassageMm": "Nat"
+  },
+  "when": "isSmokeProtectedAssembly and deadEndRows > 21 and maxSeatsToOtherAisle <= 40 and clearPassageMm >= 400 and clearPassageMm + 152 >= 400 + seatsInRow * 8",
+  "requires": "maxSeatsToOtherAisle <= 40 and clearPassageMm >= 400",
+  "examples": [
+    {
+      "input": {
+        "isSmokeProtectedAssembly": true,
+        "deadEndRows": 25,
+        "maxSeatsToOtherAisle": 30,
+        "seatsInRow": 19,
+        "clearPassageMm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSmokeProtectedAssembly": true,
+        "deadEndRows": 22,
+        "maxSeatsToOtherAisle": 40,
+        "seatsInRow": 30,
+        "clearPassageMm": 488
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSmokeProtectedAssembly": true,
+        "deadEndRows": 22,
+        "maxSeatsToOtherAisle": 40,
+        "seatsInRow": 30,
+        "clearPassageMm": 487
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSmokeProtectedAssembly": true,
+        "deadEndRows": 25,
+        "maxSeatsToOtherAisle": 41,
+        "seatsInRow": 19,
+        "clearPassageMm": 450
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSmokeProtectedAssembly": true,
+        "deadEndRows": 21,
+        "maxSeatsToOtherAisle": 30,
+        "seatsInRow": 19,
+        "clearPassageMm": 450
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSmokeProtectedAssembly": false,
+        "deadEndRows": 25,
+        "maxSeatsToOtherAisle": 30,
+        "seatsInRow": 19,
+        "clearPassageMm": 450
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSmokeProtectedAssembly": true,
+        "deadEndRows": 25,
+        "maxSeatsToOtherAisle": 20,
+        "seatsInRow": 10,
+        "clearPassageMm": 399
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSmokeProtectedAssembly": true,
+        "deadEndRows": 30,
+        "maxSeatsToOtherAisle": 20,
+        "seatsInRow": 10,
+        "clearPassageMm": 400
+      },
+      "supports": true
+    }
+  ]
+}
