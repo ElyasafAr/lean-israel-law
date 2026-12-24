@@ -1,0 +1,359 @@
+{
+  "source": "R3098661L6146:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במקום חניה של בניין ציבורי, בחניון ציבורי ובמקום חניה במקומות עבודה, יוקצו מקומות חניה נגישים לרכב רגיל ולרכב גבוה כאמור בפרט משנה (ה)",
+  "effect": "For public building parking, a public parking lot or workplace parking, tests whether the accessible spaces for tall vehicles reach the minimum in the item 8.110(e) table on a base of 4 to 500 spaces. The base is the larger of the number the Parking Regulations require and the number set in the plan.",
+  "limits": "Tests the tall-vehicle column only; a tall vehicle is one with a lifting device (item 8.30). The regular-vehicle column is not tested, so a true result does not show that item 8.110 is met as a whole. Bases of 1 to 3 have no table row. Above 500 the table turns to percentages and counts tall spaces per six \"additional\" spaces without saying from where, so the rule claims nothing there. requiredSpaces is the number required by the addendum to the Parking Regulations and plannedSpaces is the total set in the plan (0 if it sets none); sub-items (b) and (c) make the larger one govern. tallSpaces counts accessible tall-vehicle spaces allocated to this parking that meet SI 1918 part 2 under sub-item (d), including spaces lawfully placed elsewhere under item 8.117 or 8.238; location is not tested. Items 8.114 (lodging) and 8.115 (assembly with fixed seats) can set a higher number of accessible spaces and are not tested. item8230Applies means any case in item 8.230(1) to (4), which defeats the small-workplace relief of item 8.232; that relief is read as reaching workplace parking only. exemptUnderItem8231Or8239 means an exemption from this allocation is actually in force, under item 8.231 (not barred by item 8.230) or as an individual exemption under item 8.239. permitBeforePartStart means an existing building under item 8.30; the start date of Part H'1 is not stated in this text, additions under item 8.41 are not modelled, and item 8.43 concerns only such earlier permits. Mixed uses are judged part by part under item 8.32. historicSiteExempted means the local committee actually exempted this archaeological site or historic building from this allocation under item 9.02 of the Fifth Schedule, on that item's conditions; item 8.230 does not limit that route, and the Fifth Schedule cites regulation 17A, also shown as repealed. Whether item 9.02 reaches these later Part 8A1 duties is open: it predates Part 8A1 and speaks of the 'special arrangements' of Part 8, while section 158ו1(ה) of the Planning and Building Law gives new public places their own historic-values exemption procedure (item 8.239). The rule claims nothing where a 9.02 exemption was in fact given. Item 10.02 of that schedule sets parking at such a site by the local committee's demand, notwithstanding the Parking Regulations; which base then applies is also open. The schedule heading cites regulation 17, shown as repealed, so what now gives the schedule effect is open. A false result means this rule alone does not establish that the minimum is met.",
+  "facts": {
+    "publicBuildingOrLotParking": "Bool",
+    "workplaceParking": "Bool",
+    "workplaceWorkers": "Nat",
+    "publicServiceAtWorkplace": "Bool",
+    "item8230Applies": "Bool",
+    "permitBeforePartStart": "Bool",
+    "exemptUnderItem8231Or8239": "Bool",
+    "historicSiteExempted": "Bool",
+    "requiredSpaces": "Nat",
+    "plannedSpaces": "Nat",
+    "tallSpaces": "Nat"
+  },
+  "when": "(publicBuildingOrLotParking or workplaceParking and (workplaceWorkers >= 6 or publicServiceAtWorkplace or item8230Applies)) and not permitBeforePartStart and not exemptUnderItem8231Or8239 and not historicSiteExempted and (requiredSpaces >= 4 or plannedSpaces >= 4) and (tallSpaces >= 1 and requiredSpaces <= 75 and plannedSpaces <= 75 or tallSpaces >= 2 and requiredSpaces <= 200 and plannedSpaces <= 200 or tallSpaces >= 3 and requiredSpaces <= 500 and plannedSpaces <= 500)",
+  "requires": "tallSpaces > 0 and requiredSpaces <= 500 and plannedSpaces <= 500 and not permitBeforePartStart",
+  "examples": [
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 4,
+        "plannedSpaces": 0,
+        "tallSpaces": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 2,
+        "plannedSpaces": 4,
+        "tallSpaces": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 3,
+        "plannedSpaces": 3,
+        "tallSpaces": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 10,
+        "plannedSpaces": 10,
+        "tallSpaces": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 75,
+        "plannedSpaces": 75,
+        "tallSpaces": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 76,
+        "plannedSpaces": 40,
+        "tallSpaces": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 40,
+        "plannedSpaces": 76,
+        "tallSpaces": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 200,
+        "plannedSpaces": 200,
+        "tallSpaces": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 201,
+        "plannedSpaces": 100,
+        "tallSpaces": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 100,
+        "plannedSpaces": 201,
+        "tallSpaces": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 500,
+        "plannedSpaces": 500,
+        "tallSpaces": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 501,
+        "plannedSpaces": 100,
+        "tallSpaces": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 100,
+        "plannedSpaces": 501,
+        "tallSpaces": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": false,
+        "workplaceParking": true,
+        "workplaceWorkers": 6,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 30,
+        "plannedSpaces": 30,
+        "tallSpaces": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": false,
+        "workplaceParking": true,
+        "workplaceWorkers": 5,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 30,
+        "plannedSpaces": 30,
+        "tallSpaces": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": false,
+        "workplaceParking": true,
+        "workplaceWorkers": 5,
+        "publicServiceAtWorkplace": true,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 30,
+        "plannedSpaces": 30,
+        "tallSpaces": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": false,
+        "workplaceParking": true,
+        "workplaceWorkers": 5,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": true,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 30,
+        "plannedSpaces": 30,
+        "tallSpaces": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": false,
+        "workplaceParking": false,
+        "workplaceWorkers": 6,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 30,
+        "plannedSpaces": 30,
+        "tallSpaces": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": true,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": false,
+        "requiredSpaces": 30,
+        "plannedSpaces": 30,
+        "tallSpaces": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": true,
+        "historicSiteExempted": false,
+        "requiredSpaces": 30,
+        "plannedSpaces": 30,
+        "tallSpaces": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingOrLotParking": true,
+        "workplaceParking": false,
+        "workplaceWorkers": 0,
+        "publicServiceAtWorkplace": false,
+        "item8230Applies": false,
+        "permitBeforePartStart": false,
+        "exemptUnderItem8231Or8239": false,
+        "historicSiteExempted": true,
+        "requiredSpaces": 4,
+        "plannedSpaces": 0,
+        "tallSpaces": 1
+      },
+      "supports": false
+    }
+  ]
+}
