@@ -1,0 +1,163 @@
+{
+  "source": "R3024042L489:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "(א) תקופת תוקפו של היתר היא שש שנים מיום שניתן; רשות הרישוי רשאית, מטעמים מיוחדים שיירשמו, לקבוע להיתר תקופת תוקף ארוכה יותר, שלא תעלה על תשע שנים, אם ראתה כי היקפה ומורכבותה של העבודה או הבנייה המותרת על פיו מצדיקים זאת.",
+  "effect": "תקופת התוקף של ההיתר לפי תקנה 59(א) טרם הסתיימה.",
+  "limits": "fullMonths הוא מספר החודשים המלאים שחלפו מיום מתן ההיתר. תקופת הבסיס היא שש שנים, 72 חודשים. setTermMonths היא תקופה ארוכה יותר שרשות הרישוי קבעה להיתר, בחודשים, או 0 אם לא נקבעה; היא נבחנת רק עד תשע שנים, 108 חודשים, וכש-specialReasonsRecorded מציין טעמים מיוחדים שנרשמו ו-scopeJustifiesLongerTerm שהרשות ראתה שהיקף העבודה ומורכבותה מצדיקים זאת. ביום שבו נשלמת התקופה הכלל כבר אינו נותן תוצאה חיובית. usePermit מציין היתר לשימוש או לשימוש חורג, שפוקע לפי תקנת משנה (ג) אם השימוש לא התחיל בתוך שנה, ו-stagedWork היתר לביצוע בשלבים לפי תקנת משנה (ב); הכלל אינו מכריע לגביהם. otherArrangement מציין הסדר אחר שמשפיע על התוקף, למשל היתר שתקופתו נקבעה לפי נוסח קודם, ביטול או התליה, חידוש לפי תקנה 60(ו) או הארכה בידי מורשה להיתר לפי תקנה 119כט; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה, ואינה מוכיחה הפרה או היעדר זכות. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "fullMonths": "Nat",
+    "setTermMonths": "Nat",
+    "specialReasonsRecorded": "Bool",
+    "scopeJustifiesLongerTerm": "Bool",
+    "usePermit": "Bool",
+    "stagedWork": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "not usePermit and not stagedWork and not otherArrangement and (fullMonths < 72 or (specialReasonsRecorded and scopeJustifiesLongerTerm and setTermMonths <= 108 and fullMonths < setTermMonths))",
+  "requires": "fullMonths < 108 and not usePermit",
+  "examples": [
+    {
+      "input": {
+        "fullMonths": 71,
+        "setTermMonths": 0,
+        "specialReasonsRecorded": false,
+        "scopeJustifiesLongerTerm": false,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fullMonths": 71,
+        "setTermMonths": 0,
+        "specialReasonsRecorded": false,
+        "scopeJustifiesLongerTerm": false,
+        "usePermit": true,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullMonths": 71,
+        "setTermMonths": 0,
+        "specialReasonsRecorded": false,
+        "scopeJustifiesLongerTerm": false,
+        "usePermit": false,
+        "stagedWork": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullMonths": 71,
+        "setTermMonths": 0,
+        "specialReasonsRecorded": false,
+        "scopeJustifiesLongerTerm": false,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullMonths": 72,
+        "setTermMonths": 0,
+        "specialReasonsRecorded": false,
+        "scopeJustifiesLongerTerm": false,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullMonths": 90,
+        "setTermMonths": 108,
+        "specialReasonsRecorded": true,
+        "scopeJustifiesLongerTerm": true,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fullMonths": 107,
+        "setTermMonths": 108,
+        "specialReasonsRecorded": true,
+        "scopeJustifiesLongerTerm": true,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fullMonths": 108,
+        "setTermMonths": 108,
+        "specialReasonsRecorded": true,
+        "scopeJustifiesLongerTerm": true,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullMonths": 90,
+        "setTermMonths": 109,
+        "specialReasonsRecorded": true,
+        "scopeJustifiesLongerTerm": true,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullMonths": 90,
+        "setTermMonths": 96,
+        "specialReasonsRecorded": false,
+        "scopeJustifiesLongerTerm": true,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullMonths": 90,
+        "setTermMonths": 96,
+        "specialReasonsRecorded": true,
+        "scopeJustifiesLongerTerm": false,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullMonths": 96,
+        "setTermMonths": 96,
+        "specialReasonsRecorded": true,
+        "scopeJustifiesLongerTerm": true,
+        "usePermit": false,
+        "stagedWork": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
