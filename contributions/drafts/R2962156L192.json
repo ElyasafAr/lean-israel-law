@@ -1,0 +1,139 @@
+{
+  "source": "R2962156L192:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "חובות שהשותפים חבים זה לזה עקב השיתוף ניתנים לקיזוז.",
+  "effect": "Opposite debts that two co-owners owe each other because of the co-ownership may be set off, up to the amount of each debt.",
+  "limits": "firstDebt is what A owes B and secondDebt what B owes A, in one currency. Reads both debts as needing to arise from the co-ownership; other set-off law may cover other debts. The cap at each debt is assumed. Due date, notice and disputes are not modeled. Default rule: a sharing agreement may differ (§29(ב)); agreementProvidesOtherwise means such a provision binding these co-owners (for a later co-owner, §29(א) gives it force once registered). Common property excluded, in common houses (§56(א)) and in unregistered buildings under chapter ו'1 (§77ב). §45 omitted.",
+  "facts": {
+    "firstDebtFromSharing": "Bool",
+    "secondDebtFromSharing": "Bool",
+    "agreementProvidesOtherwise": "Bool",
+    "commonProperty": "Bool",
+    "firstDebt": "Nat",
+    "secondDebt": "Nat",
+    "setOff": "Nat"
+  },
+  "when": "firstDebtFromSharing and secondDebtFromSharing and not agreementProvidesOtherwise and not commonProperty and setOff > 0 and setOff <= firstDebt and setOff <= secondDebt",
+  "requires": "firstDebtFromSharing and secondDebtFromSharing and setOff <= firstDebt and setOff <= secondDebt",
+  "examples": [
+    {
+      "input": {
+        "firstDebtFromSharing": true,
+        "secondDebtFromSharing": true,
+        "agreementProvidesOtherwise": false,
+        "commonProperty": false,
+        "firstDebt": 100,
+        "secondDebt": 60,
+        "setOff": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstDebtFromSharing": true,
+        "secondDebtFromSharing": true,
+        "agreementProvidesOtherwise": false,
+        "commonProperty": false,
+        "firstDebt": 100,
+        "secondDebt": 60,
+        "setOff": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDebtFromSharing": true,
+        "secondDebtFromSharing": true,
+        "agreementProvidesOtherwise": false,
+        "commonProperty": false,
+        "firstDebt": 60,
+        "secondDebt": 100,
+        "setOff": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstDebtFromSharing": true,
+        "secondDebtFromSharing": true,
+        "agreementProvidesOtherwise": false,
+        "commonProperty": false,
+        "firstDebt": 60,
+        "secondDebt": 100,
+        "setOff": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDebtFromSharing": true,
+        "secondDebtFromSharing": true,
+        "agreementProvidesOtherwise": false,
+        "commonProperty": false,
+        "firstDebt": 100,
+        "secondDebt": 60,
+        "setOff": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstDebtFromSharing": true,
+        "secondDebtFromSharing": true,
+        "agreementProvidesOtherwise": false,
+        "commonProperty": false,
+        "firstDebt": 100,
+        "secondDebt": 60,
+        "setOff": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDebtFromSharing": false,
+        "secondDebtFromSharing": true,
+        "agreementProvidesOtherwise": false,
+        "commonProperty": false,
+        "firstDebt": 100,
+        "secondDebt": 60,
+        "setOff": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDebtFromSharing": true,
+        "secondDebtFromSharing": false,
+        "agreementProvidesOtherwise": false,
+        "commonProperty": false,
+        "firstDebt": 100,
+        "secondDebt": 60,
+        "setOff": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDebtFromSharing": true,
+        "secondDebtFromSharing": true,
+        "agreementProvidesOtherwise": true,
+        "commonProperty": false,
+        "firstDebt": 100,
+        "secondDebt": 60,
+        "setOff": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstDebtFromSharing": true,
+        "secondDebtFromSharing": true,
+        "agreementProvidesOtherwise": false,
+        "commonProperty": true,
+        "firstDebt": 100,
+        "secondDebt": 60,
+        "setOff": 50
+      },
+      "supports": false
+    }
+  ]
+}
