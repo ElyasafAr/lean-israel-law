@@ -1,0 +1,71 @@
+{
+  "source": "R3099041L4949:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "שיעור ההיטל הוא מחצית ההשבחה.",
+  "effect": "The stated levy amount matches the general betterment levy rate of the Third Schedule §3: half of the betterment.",
+  "limits": "Assumes a betterment levy is chargeable and the betterment figure has already been validly determined (assessment, appeals and timing are not modelled). Whether §3A (urban renewal / pinui-binui plans, including local authority rate decisions) governs the case is an external legal judgment; when it does, this rule gives no support either way. Exemptions, reductions and other special provisions (e.g. §19), indexation, interest and allocation between owners or lessees are omitted. Amounts are natural numbers in one monetary unit with no rounding rule, so an odd betterment has no matching whole amount. A zero betterment is left outside the rule. A false result does not establish that the amount is unlawful.",
+  "facts": {
+    "betterment": "Nat",
+    "levyAmount": "Nat",
+    "governedBySection3A": "Bool"
+  },
+  "when": "not governedBySection3A and betterment > 0 and levyAmount * 2 == betterment",
+  "requires": "levyAmount < betterment",
+  "examples": [
+    {
+      "input": {
+        "betterment": 100000,
+        "levyAmount": 50000,
+        "governedBySection3A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "betterment": 2,
+        "levyAmount": 1,
+        "governedBySection3A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "betterment": 100000,
+        "levyAmount": 50001,
+        "governedBySection3A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "betterment": 100000,
+        "levyAmount": 49999,
+        "governedBySection3A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "betterment": 100000,
+        "levyAmount": 25000,
+        "governedBySection3A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "betterment": 100000,
+        "levyAmount": 50000,
+        "governedBySection3A": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "betterment": 0,
+        "levyAmount": 0,
+        "governedBySection3A": false
+      },
+      "supports": false
+    }
+  ]
+}
