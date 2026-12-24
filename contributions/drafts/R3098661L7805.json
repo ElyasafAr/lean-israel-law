@@ -1,0 +1,432 @@
+{
+  "source": "R3098661L7805:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "הוועדה המקומית רשאית, לפי בקשה מנומקת של מגיש בקשה להיתר, ליתן פטור מהוראות [[$ לתוספת|חלק זה]] המפורטות להלן או לקבוע הוראות אחרות, אם לדעתה ומטעמים שיירשמו ראוי לסטות מהמגבלות שבאותן הוראות, ובלבד ששוכנעה שלא ייפגעו בריאות הציבור - לאחר שקיבלה לעניין זה את הסכמת רשות הבריאות, ובטיחות הציבור:",
+  "effect": "Tests whether item 21.1.6.5 gives the local committee power, on a permit applicant's reasoned request, to exempt a swimming pool from a listed provision of Part כ\"א or to set another provision instead. It tests that the provision is listed for that pool, that the committee finds deviation warranted for recorded reasons, and that it is satisfied public health (after the health authority's consent) and public safety will not be harmed.",
+  "limits": "True means only that the power is open: the committee may still refuse. The substance of its opinion, reasons, satisfaction or any substitute provision is not judged. All facts concern one pool, application and provision. provision: 1 = 21.1.2.20, 2 = 21.1.2.2(ב), 3 = 21.1.2.2(ג), 4 = 21.1.2.3(א), 5 = 21.1.2.5(3), 6 = 21.1.2.4; other numbers are not listed. Codes 1 and 2 (paragraph 1) need a pool to be built in a building or pool site whose building permit was given before these regulations took effect. hostPermitDay is the day of that permit (0 if none) and startDay the commencement day, counted from one origin. The text gives no commencement date and does not say whether 'these regulations' means the amendment that added Part כ\"א, so the day is an input. Codes 3 to 6 (paragraph 2) need a special pool as defined in item 21.1.1.1. floorSlopePermille is the steepest floor slope the relaxation allows, rounded up to a whole permille; it matters only for code 6, where 7% is the ceiling. privatePool is the item 21.1.1.1 private pool (a special pool for at most four dwelling or accommodation units), to which item 21.1.4.6 says Part כ\"א does not apply. Paragraph 2 is subject to sign ד': publicJacuzzi is a public-use jacuzzi, from which item 21.1.4.3 already removes 21.1.2.2 and 21.1.2.3(א); finaGoverns means the pool is meant to meet FINA rules, those rules speak to the point and Part כ\"א has not been applied instead under item 21.1.4.2. Nothing is claimed in those cases, and applying them to paragraph 1 too is a cautious reading. healthAndSafetyAssured means the committee is satisfied that neither public health nor public safety will be harmed. Other sign ד' rules, other relaxation powers, appeals, and commencement or transition of amendments תשס\"ח-3 and תשס\"ח-4 are not modelled. The second schedule cites regulation 17, shown as repealed; what now gives it effect is not stated. A false result does not exclude other grounds for relief.",
+  "facts": {
+    "privatePool": "Bool",
+    "reasonedRequest": "Bool",
+    "deviationProperWithReasons": "Bool",
+    "healthConsentFirst": "Bool",
+    "healthAndSafetyAssured": "Bool",
+    "provision": "Nat",
+    "hostPermitDay": "Nat",
+    "startDay": "Nat",
+    "specialPool": "Bool",
+    "publicJacuzzi": "Bool",
+    "finaGoverns": "Bool",
+    "floorSlopePermille": "Nat"
+  },
+  "when": "not privatePool and reasonedRequest and deviationProperWithReasons and healthConsentFirst and healthAndSafetyAssured and not finaGoverns and not (publicJacuzzi and provision >= 2 and provision <= 4) and (provision >= 1 and provision <= 2 and hostPermitDay > 0 and hostPermitDay < startDay or specialPool and (provision >= 3 and provision <= 5 or provision == 6 and floorSlopePermille <= 70))",
+  "requires": "not privatePool and deviationProperWithReasons and healthConsentFirst and healthAndSafetyAssured",
+  "examples": [
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 2,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": false,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 1,
+        "hostPermitDay": 199,
+        "startDay": 200,
+        "specialPool": false,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 1,
+        "hostPermitDay": 200,
+        "startDay": 200,
+        "specialPool": false,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 2,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": false,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 3,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 4,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 6,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 70
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 6,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 71
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 5,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": true,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 3,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": true,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 4,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": true,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 2,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": true,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 1,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": true,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 3,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": false,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 6,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": false,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 2,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 7,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 0,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": true,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 3,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": false,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 2,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": false,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": false,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 2,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": false,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": false,
+        "healthAndSafetyAssured": true,
+        "provision": 2,
+        "hostPermitDay": 100,
+        "startDay": 200,
+        "specialPool": false,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": false,
+        "provision": 3,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": false,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "reasonedRequest": true,
+        "deviationProperWithReasons": true,
+        "healthConsentFirst": true,
+        "healthAndSafetyAssured": true,
+        "provision": 3,
+        "hostPermitDay": 0,
+        "startDay": 200,
+        "specialPool": true,
+        "publicJacuzzi": false,
+        "finaGoverns": true,
+        "floorSlopePermille": 50
+      },
+      "supports": false
+    }
+  ]
+}
