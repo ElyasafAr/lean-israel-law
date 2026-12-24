@@ -1,0 +1,139 @@
+{
+  "source": "R3024042L1013:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "(ב) המורשה להיתר יעביר לרשות הרישוי את הבקשה להיתר כאמור בתקנת משנה (א) לאחר שיש בידיו אשרור מקוון להצהרה או הצהרה חתומה בידי כל בעלי הזכויות במקרקעין כי הם מסכימים להגשת הבקשה בגרסה שהגיש עורך הבקשה.",
+  "effect": "The consent precondition of §119יח(ב) for the authorised permit professional to transfer the permit application to the licensing authority is met: for every holder of rights in the property the professional holds an online ratification of the declaration, or a signed declaration, agreeing to the version the application editor submitted.",
+  "limits": "Models only the consent precondition in subsection (ב), for licensing through an authorised permit professional, not the contents required by subsection (א) or the effect of the submission date in (ג). onlineRatifiers counts distinct rights holders whose online ratification the professional holds. signedOnlyDeclarants counts other distinct holders whose signed declaration is held. Online ratification is the §1 term אשרור מקוון (online consent after identity verification against the Population Registry); whether a consent meets it is an input judgment. A mix of the two forms across holders is assumed to count. A sum above rightsHolders signals double counting and is not treated as support. Who holds rights in the property is an input judgment. §119טז applies §36(ו) to this route subject to this chapter. §36(ו) does not appear in the pinned text (§56(ג) mentions §36(ו)(6) for a protected tenant), so whether it relaxes this all-holders condition is unresolved and not modelled. On Israel land, §119כ applies §36(ה), a separate consent procedure for the Israel Land Authority that operates despite §36(א) to (ד); whether the Authority also counts in rightsHolders here is unresolved.",
+  "facts": {
+    "authorizedProfessionalRoute": "Bool",
+    "rightsHolders": "Nat",
+    "onlineRatifiers": "Nat",
+    "signedOnlyDeclarants": "Nat",
+    "consentToSubmittedVersion": "Bool",
+    "heldBeforeTransfer": "Bool"
+  },
+  "when": "authorizedProfessionalRoute and rightsHolders > 0 and onlineRatifiers + signedOnlyDeclarants == rightsHolders and consentToSubmittedVersion and heldBeforeTransfer",
+  "requires": "authorizedProfessionalRoute and onlineRatifiers + signedOnlyDeclarants >= rightsHolders",
+  "examples": [
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 3,
+        "onlineRatifiers": 3,
+        "signedOnlyDeclarants": 0,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 3,
+        "onlineRatifiers": 0,
+        "signedOnlyDeclarants": 3,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 3,
+        "onlineRatifiers": 2,
+        "signedOnlyDeclarants": 1,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 3,
+        "onlineRatifiers": 2,
+        "signedOnlyDeclarants": 0,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 3,
+        "onlineRatifiers": 0,
+        "signedOnlyDeclarants": 1,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 3,
+        "onlineRatifiers": 2,
+        "signedOnlyDeclarants": 2,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 1,
+        "onlineRatifiers": 1,
+        "signedOnlyDeclarants": 0,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 0,
+        "onlineRatifiers": 0,
+        "signedOnlyDeclarants": 0,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 3,
+        "onlineRatifiers": 3,
+        "signedOnlyDeclarants": 0,
+        "consentToSubmittedVersion": false,
+        "heldBeforeTransfer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": true,
+        "rightsHolders": 3,
+        "onlineRatifiers": 3,
+        "signedOnlyDeclarants": 0,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProfessionalRoute": false,
+        "rightsHolders": 3,
+        "onlineRatifiers": 3,
+        "signedOnlyDeclarants": 0,
+        "consentToSubmittedVersion": true,
+        "heldBeforeTransfer": true
+      },
+      "supports": false
+    }
+  ]
+}
