@@ -1,0 +1,375 @@
+{
+  "source": "R3098661L534:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "לא ייבנה חלון הפונה אל חצר פנימית במטבח או בחדר שירות אלא אם נתקיימו לגבי החצר התנאים המפורטים",
+  "effect": "Item 2.25 forbids building a window that faces an internal courtyard in a kitchen or service room when the courtyard fails any condition of item 2.24(4)-(7): rectangular shape with length at least 1.5 times width, minimum width for the building height, an entrance from outside, or drainage.",
+  "limits": "A negative result claims nothing and is not permission to build: item 2.23 and other planning, safety and permit rules are not modelled. Items 2.24(1)-(3) are not imported by 2.25. External judgments: that the opening is a window (item 2.01), that the courtyard is internal (Part B does not define it), that the room is a kitchen or a service room (regulation 1: bathroom, toilet, pantry or closet room), the shape, and the drainage. The text does not say how building height or courtyard length and width are measured. Item 2.24(6) gives an entrance height of 2.00 m and width of 0.90 m without saying at least, so only a smaller entrance is treated as failing. Enter the opening or door giving entry from outside to the courtyard surface, choosing one that reaches both sizes if there is one, and 0 if there is none. Sizes are whole centimetres: courtyard length and building height rounded up, courtyard width and both entrance sizes rounded down, so that a courtyard meeting the conditions is not reported as failing. is5412GovernsMobileHomeCourtyardWindow means a temporary mobile residential building for which Israeli Standard 5412 part 1 has its own provision on courtyard windows; item 19.02 puts that standard ahead of this schedule, so the rule then claims nothing. No commencement or transition date for these items is stated, so none is modelled. The second schedule heading cites regulation 17, which this text shows as repealed.",
+  "facts": {
+    "windowFacesInternalCourtyard": "Bool",
+    "inKitchen": "Bool",
+    "inServiceRoom": "Bool",
+    "is5412GovernsMobileHomeCourtyardWindow": "Bool",
+    "courtyardRectangular": "Bool",
+    "courtyardLengthCm": "Nat",
+    "courtyardWidthCm": "Nat",
+    "buildingHeightCm": "Nat",
+    "entranceHeightCm": "Nat",
+    "entranceWidthCm": "Nat",
+    "courtyardHasDrainage": "Bool"
+  },
+  "when": "windowFacesInternalCourtyard and (inKitchen or inServiceRoom) and not is5412GovernsMobileHomeCourtyardWindow and (not courtyardRectangular or courtyardLengthCm * 2 < courtyardWidthCm * 3 or courtyardWidthCm < 300 or (buildingHeightCm > 1100 and courtyardWidthCm < 400) or (buildingHeightCm > 1700 and courtyardWidthCm < 500) or entranceHeightCm < 200 or entranceWidthCm < 90 or not courtyardHasDrainage)",
+  "requires": "windowFacesInternalCourtyard and (inKitchen or inServiceRoom)",
+  "examples": [
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": false,
+        "inServiceRoom": true,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": false,
+        "inServiceRoom": true,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": false,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": false,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": false,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 450,
+        "courtyardWidthCm": 300,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 449,
+        "courtyardWidthCm": 300,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 600,
+        "courtyardWidthCm": 299,
+        "buildingHeightCm": 1100,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 600,
+        "courtyardWidthCm": 300,
+        "buildingHeightCm": 1100,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 600,
+        "courtyardWidthCm": 399,
+        "buildingHeightCm": 1101,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 600,
+        "courtyardWidthCm": 400,
+        "buildingHeightCm": 1101,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 600,
+        "courtyardWidthCm": 399,
+        "buildingHeightCm": 1700,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 600,
+        "courtyardWidthCm": 400,
+        "buildingHeightCm": 1700,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 750,
+        "courtyardWidthCm": 499,
+        "buildingHeightCm": 1701,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 750,
+        "courtyardWidthCm": 500,
+        "buildingHeightCm": 1701,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 199,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 89,
+        "courtyardHasDrainage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 250,
+        "entranceWidthCm": 120,
+        "courtyardHasDrainage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": false,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 0,
+        "entranceWidthCm": 0,
+        "courtyardHasDrainage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windowFacesInternalCourtyard": true,
+        "inKitchen": true,
+        "inServiceRoom": false,
+        "is5412GovernsMobileHomeCourtyardWindow": true,
+        "courtyardRectangular": true,
+        "courtyardLengthCm": 900,
+        "courtyardWidthCm": 600,
+        "buildingHeightCm": 1000,
+        "entranceHeightCm": 200,
+        "entranceWidthCm": 90,
+        "courtyardHasDrainage": false
+      },
+      "supports": false
+    }
+  ]
+}
