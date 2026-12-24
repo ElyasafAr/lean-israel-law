@@ -1,0 +1,315 @@
+{
+  "source": "R3098661L3139:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "חדר מדרגות מוגן בבניין גבוה או רב קומות יגיע לגג הבניין, ואולם אם נדרשו בבניין זה יותר משני חדרי מדרגות מוגנים, יגיעו לפחות שניים מהם לגג; בין חדרי המדרגות במפלס הגג יהיה מעבר בלא מכשולים; לכל חדר מדרגות שלא יגיע לגג יהיה פתח וסולם ליציאה מחדר המדרגות אל הגג.",
+  "effect": "Tests whether the protected stairwells of a high or multi-storey building meet the roof access rule of item 3.7.1.4: all reach the roof, or at least two where more than two were required, with a clear passage between them at roof level and an opening and ladder to the roof for each one that stops short.",
+  "limits": "Covers only roof access. Whether the building has the required number of protected stairwells is not tested, and that number is an input fixed under other provisions. An extra protected stairwell that was not required is read as bound to reach the roof unless more than two were required. The passage and the opening with ladder are read as referring to protected stairwells. Whether they also reach unprotected stairwells is open. No passage is asked for where there is only one protected stairwell. Height is in whole centimetres, from the determining entrance level to the entrance level of the highest occupied floor reached by a shared stairwell (regulation 1), leaving out any duplex storey that item 3.7.1.1 excludes. Above 13 m the building is high or multi-storey. Claims nothing where items 3.8.30.3 to 3.8.30.5 say a residential roof addition does not by itself bring in the high-building or multi-storey rules. Under item 3.8.30.3(2) an addition passing 29 m is not such a case. Claims nothing for a stepped residential building on a slope with a direct exit from every dwelling (item 3.8.6.2). How far that exemption reaches is open. The door to the roof (item 3.2.1.15) is not tested. Which permits the current Part C governs, including commencement and transition, is an input. A failed test leaves other grounds open.",
+  "facts": {
+    "currentPartCApplies": "Bool",
+    "entranceToTopFloorCm": "Nat",
+    "roofAdditionExempts": "Bool",
+    "exemptSteppedSlopeBuilding": "Bool",
+    "requiredProtectedStairwells": "Nat",
+    "protectedStairwells": "Nat",
+    "protectedReachingRoof": "Nat",
+    "clearPassageAtRoof": "Bool",
+    "eachShortHasOpeningAndLadder": "Bool"
+  },
+  "when": "currentPartCApplies and entranceToTopFloorCm > 1300 and not roofAdditionExempts and not exemptSteppedSlopeBuilding and protectedStairwells >= 1 and protectedReachingRoof <= protectedStairwells and (protectedReachingRoof == protectedStairwells or (requiredProtectedStairwells > 2 and eachShortHasOpeningAndLadder)) and (requiredProtectedStairwells <= 2 or protectedReachingRoof >= 2) and (protectedStairwells == 1 or clearPassageAtRoof)",
+  "requires": "protectedReachingRoof >= 1",
+  "examples": [
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 2,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 2,
+        "protectedReachingRoof": 1,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 2,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": false,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 3,
+        "protectedStairwells": 3,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 3,
+        "protectedStairwells": 3,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 3,
+        "protectedStairwells": 3,
+        "protectedReachingRoof": 3,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 3,
+        "protectedStairwells": 3,
+        "protectedReachingRoof": 1,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 3,
+        "protectedStairwells": 3,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": false,
+        "eachShortHasOpeningAndLadder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 4,
+        "protectedStairwells": 4,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 3,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 3,
+        "protectedStairwells": 3,
+        "protectedReachingRoof": 4,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 1,
+        "protectedStairwells": 1,
+        "protectedReachingRoof": 1,
+        "clearPassageAtRoof": false,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 1,
+        "protectedStairwells": 1,
+        "protectedReachingRoof": 0,
+        "clearPassageAtRoof": false,
+        "eachShortHasOpeningAndLadder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 3,
+        "protectedStairwells": 1,
+        "protectedReachingRoof": 1,
+        "clearPassageAtRoof": false,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 1,
+        "protectedStairwells": 0,
+        "protectedReachingRoof": 0,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 1,
+        "protectedReachingRoof": 1,
+        "clearPassageAtRoof": false,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 1301,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 2,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 1300,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 2,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": true,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 2,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": true,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 2,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": false,
+        "entranceToTopFloorCm": 3500,
+        "roofAdditionExempts": false,
+        "exemptSteppedSlopeBuilding": false,
+        "requiredProtectedStairwells": 2,
+        "protectedStairwells": 2,
+        "protectedReachingRoof": 2,
+        "clearPassageAtRoof": true,
+        "eachShortHasOpeningAndLadder": false
+      },
+      "supports": false
+    }
+  ]
+}
