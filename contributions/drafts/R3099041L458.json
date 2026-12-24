@@ -1,0 +1,79 @@
+{
+  "source": "R3099041L458:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא נמסרה עמדת יושב ראש הארגון כאמור בפסקת משנה (א) בתוך 45 ימים מיום שפנה אליו השר בעניין, יראו בתום אותה תקופה, כאילו קוימה חובת ההתייעצות לפי סעיף קטן זה",
+  "effect": "The Minister of Interior's duty to consult on appointing the appeals committee's public representatives is deemed fulfilled because the organization chair's position was not delivered within the 45-day period.",
+  "limits": "Covers only the deeming route in §12א(a)(4)(b); actual consultation may satisfy the duty by other means, so a false result does not mean the duty is unmet. Assumes the approach was made by the Minister, on this appointment, to the chair of the organization representing the largest number of local authorities; identifying that organization is an external judgment. fullDaysElapsedSinceApproach counts completed days after the day of the approach, and positionDeliveryDay is the day number in that same count (ignored if no position was delivered); a position delivered on day 45 is treated as within the period. Holiday and other rules for computing time are not modelled, and what counts as delivering a position is not decided. Does not address the eligibility bars in §12א(a)(4)(c) or the validity of any appointment.",
+  "facts": {
+    "ministerApproachedChair": "Bool",
+    "fullDaysElapsedSinceApproach": "Nat",
+    "positionDelivered": "Bool",
+    "positionDeliveryDay": "Nat"
+  },
+  "when": "ministerApproachedChair and fullDaysElapsedSinceApproach >= 45 and (not positionDelivered or positionDeliveryDay > 45)",
+  "requires": "ministerApproachedChair and fullDaysElapsedSinceApproach >= 45",
+  "examples": [
+    {
+      "input": {
+        "ministerApproachedChair": true,
+        "fullDaysElapsedSinceApproach": 45,
+        "positionDelivered": false,
+        "positionDeliveryDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerApproachedChair": true,
+        "fullDaysElapsedSinceApproach": 44,
+        "positionDelivered": false,
+        "positionDeliveryDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerApproachedChair": false,
+        "fullDaysElapsedSinceApproach": 90,
+        "positionDelivered": false,
+        "positionDeliveryDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerApproachedChair": true,
+        "fullDaysElapsedSinceApproach": 60,
+        "positionDelivered": true,
+        "positionDeliveryDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerApproachedChair": true,
+        "fullDaysElapsedSinceApproach": 60,
+        "positionDelivered": true,
+        "positionDeliveryDay": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerApproachedChair": true,
+        "fullDaysElapsedSinceApproach": 60,
+        "positionDelivered": true,
+        "positionDeliveryDay": 46
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerApproachedChair": true,
+        "fullDaysElapsedSinceApproach": 100,
+        "positionDelivered": false,
+        "positionDeliveryDay": 0
+      },
+      "supports": true
+    }
+  ]
+}
