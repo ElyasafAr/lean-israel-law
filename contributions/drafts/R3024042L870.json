@@ -1,0 +1,163 @@
+{
+  "source": "R3024042L870:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "(ב) המהנדס יבדוק בתוך 30 ימים ממועד הגשת הבקשה המתוקנת אם הבקשה עומדת בתנאים שנקבעו בהחלטת הוועדה המקומית, ואם הוגש ערר לפי [[סעיף 152 לחוק]] - בתוך 30 ימים מיום ההחלטה בערר.",
+  "effect": "The engineer's check of the amended request against the local committee's conditions was made within the 30-day period of section 111(b).",
+  "limits": "Days follow the section 1 definition of 'day' (work days; August recess excluded for the engineer) and leave out days removed under section 9(a)-(c) (online-system faults, the three days after a software update, approved events); day 30 is within the period. An appeal means one under section 152 of the Law, and then the period runs from the appeal decision instead of filing. While that appeal is undecided, or for a check made before its decision, this rule does not establish timeliness. It does not resolve a withdrawn appeal or an amended request filed after the appeal decision. It says nothing about whether the conditions were met or about the consequence of delay. Section 111(c), which refers to repealed section 110, is not modeled.",
+  "facts": {
+    "conditionalApproval": "Bool",
+    "amendedRequestFiled": "Bool",
+    "checkDone": "Bool",
+    "appealFiled": "Bool",
+    "appealDecided": "Bool",
+    "checkBeforeAppealDecision": "Bool",
+    "daysFromFilingToCheck": "Nat",
+    "daysFromAppealDecisionToCheck": "Nat"
+  },
+  "when": "conditionalApproval and amendedRequestFiled and checkDone and ((not appealFiled and daysFromFilingToCheck <= 30) or (appealFiled and appealDecided and not checkBeforeAppealDecision and daysFromAppealDecisionToCheck <= 30))",
+  "requires": "checkDone and (appealFiled or daysFromFilingToCheck <= 30) and (not appealFiled or (appealDecided and not checkBeforeAppealDecision and daysFromAppealDecisionToCheck <= 30))",
+  "examples": [
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": true,
+        "checkDone": true,
+        "appealFiled": false,
+        "appealDecided": false,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 30,
+        "daysFromAppealDecisionToCheck": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": true,
+        "checkDone": true,
+        "appealFiled": false,
+        "appealDecided": false,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 31,
+        "daysFromAppealDecisionToCheck": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": true,
+        "checkDone": true,
+        "appealFiled": false,
+        "appealDecided": false,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 12,
+        "daysFromAppealDecisionToCheck": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": true,
+        "checkDone": true,
+        "appealFiled": true,
+        "appealDecided": true,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 75,
+        "daysFromAppealDecisionToCheck": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": true,
+        "checkDone": true,
+        "appealFiled": true,
+        "appealDecided": true,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 20,
+        "daysFromAppealDecisionToCheck": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": true,
+        "checkDone": true,
+        "appealFiled": true,
+        "appealDecided": false,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 5,
+        "daysFromAppealDecisionToCheck": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalApproval": false,
+        "amendedRequestFiled": true,
+        "checkDone": true,
+        "appealFiled": false,
+        "appealDecided": false,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 12,
+        "daysFromAppealDecisionToCheck": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": false,
+        "checkDone": true,
+        "appealFiled": false,
+        "appealDecided": false,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 12,
+        "daysFromAppealDecisionToCheck": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": true,
+        "checkDone": false,
+        "appealFiled": false,
+        "appealDecided": false,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 12,
+        "daysFromAppealDecisionToCheck": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": true,
+        "checkDone": true,
+        "appealFiled": true,
+        "appealDecided": true,
+        "checkBeforeAppealDecision": true,
+        "daysFromFilingToCheck": 10,
+        "daysFromAppealDecisionToCheck": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalApproval": true,
+        "amendedRequestFiled": true,
+        "checkDone": true,
+        "appealFiled": true,
+        "appealDecided": true,
+        "checkBeforeAppealDecision": false,
+        "daysFromFilingToCheck": 40,
+        "daysFromAppealDecisionToCheck": 0
+      },
+      "supports": true
+    }
+  ]
+}
