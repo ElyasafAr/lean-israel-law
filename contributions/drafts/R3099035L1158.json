@@ -1,0 +1,107 @@
+{
+  "source": "R3099035L1158:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "בית המשפט רשאי, בכל עת, להורות כי ההפטר בטל למפרע",
+  "effect": "After a discharge was granted, the court has authority to cancel it retroactively if new facts would have extended the payment period, or the individual failed to assist the trustee, or breached a material term of the order.",
+  "limits": "Models only the court's authority (רשאי), not whether it will cancel. Whether new facts would have met a ground in section 163(ג)-(ה), whether a term is material and whether the individual failed to cooperate as in section 174(ב)(2) are court judgments given as inputs. The text does not say whether the failure to assist must come after the discharge date, so this draft does not require it. No deadline is modeled because the text says בכל עת. Does not model changing the order, extending the payment period, or section 176(ב), which protects lawful acts done after the discharge and before cancellation. A failed test leaves other grounds open.",
+  "facts": {
+    "dischargeGranted": "Bool",
+    "newFactsDiscovered": "Bool",
+    "newFactsWouldHaveExtendedPaymentPeriod": "Bool",
+    "failedToAssistOrCooperateWithTrustee": "Bool",
+    "breachedMaterialOrderTermAfterDischarge": "Bool"
+  },
+  "when": "dischargeGranted and ((newFactsDiscovered and newFactsWouldHaveExtendedPaymentPeriod) or failedToAssistOrCooperateWithTrustee or breachedMaterialOrderTermAfterDischarge)",
+  "requires": "dischargeGranted and (newFactsDiscovered or failedToAssistOrCooperateWithTrustee or breachedMaterialOrderTermAfterDischarge)",
+  "examples": [
+    {
+      "input": {
+        "dischargeGranted": true,
+        "newFactsDiscovered": true,
+        "newFactsWouldHaveExtendedPaymentPeriod": true,
+        "failedToAssistOrCooperateWithTrustee": false,
+        "breachedMaterialOrderTermAfterDischarge": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dischargeGranted": true,
+        "newFactsDiscovered": true,
+        "newFactsWouldHaveExtendedPaymentPeriod": false,
+        "failedToAssistOrCooperateWithTrustee": false,
+        "breachedMaterialOrderTermAfterDischarge": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dischargeGranted": true,
+        "newFactsDiscovered": false,
+        "newFactsWouldHaveExtendedPaymentPeriod": true,
+        "failedToAssistOrCooperateWithTrustee": false,
+        "breachedMaterialOrderTermAfterDischarge": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dischargeGranted": true,
+        "newFactsDiscovered": false,
+        "newFactsWouldHaveExtendedPaymentPeriod": false,
+        "failedToAssistOrCooperateWithTrustee": true,
+        "breachedMaterialOrderTermAfterDischarge": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dischargeGranted": true,
+        "newFactsDiscovered": false,
+        "newFactsWouldHaveExtendedPaymentPeriod": false,
+        "failedToAssistOrCooperateWithTrustee": false,
+        "breachedMaterialOrderTermAfterDischarge": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dischargeGranted": true,
+        "newFactsDiscovered": false,
+        "newFactsWouldHaveExtendedPaymentPeriod": false,
+        "failedToAssistOrCooperateWithTrustee": false,
+        "breachedMaterialOrderTermAfterDischarge": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dischargeGranted": false,
+        "newFactsDiscovered": true,
+        "newFactsWouldHaveExtendedPaymentPeriod": true,
+        "failedToAssistOrCooperateWithTrustee": true,
+        "breachedMaterialOrderTermAfterDischarge": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dischargeGranted": true,
+        "newFactsDiscovered": true,
+        "newFactsWouldHaveExtendedPaymentPeriod": false,
+        "failedToAssistOrCooperateWithTrustee": false,
+        "breachedMaterialOrderTermAfterDischarge": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dischargeGranted": true,
+        "newFactsDiscovered": true,
+        "newFactsWouldHaveExtendedPaymentPeriod": true,
+        "failedToAssistOrCooperateWithTrustee": true,
+        "breachedMaterialOrderTermAfterDischarge": true
+      },
+      "supports": true
+    }
+  ]
+}
