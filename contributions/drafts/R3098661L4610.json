@@ -1,0 +1,87 @@
+{
+  "source": "R3098661L4610:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בעבור אחסון חומרים דליקים, לרבות אריזות דליקות, שאינם מוצגים, יותקן חדר אחסון המופרד מן הבניין על ידי רכיבים בעלי עמידות אש של 60 דקות והמוגן על ידי מערכת מתזים",
+  "effect": "The storage of non-displayed combustible materials for a display element fails the storage room requirement of paragraph (2).",
+  "limits": "Covers only paragraph (2) of item 3.9.42.1 in the Second Addendum; paragraph (1) on exits, exit signs and fire equipment is omitted. Whether something is a display element, whether materials or packaging are combustible and whether they are on display are external judgments. The 60 minute fire resistance is read as a minimum, so a higher rating also passes; the text does not say 'at least'. The rating is assumed to apply to all components separating the room from the building, given in whole minutes. Sprinkler system design and adequacy are not assessed. Transitional provisions, applicability of the regulations to a particular building, exemptions and approved alternatives are not modelled. A false result does not establish compliance with the section or with other fire safety rules.",
+  "facts": {
+    "isDisplayElement": "Bool",
+    "storesNonDisplayedCombustibles": "Bool",
+    "hasStorageRoom": "Bool",
+    "separationFireResistanceMinutes": "Nat",
+    "storageRoomSprinklered": "Bool"
+  },
+  "when": "isDisplayElement and storesNonDisplayedCombustibles and (not hasStorageRoom or separationFireResistanceMinutes < 60 or not storageRoomSprinklered)",
+  "requires": "isDisplayElement and storesNonDisplayedCombustibles",
+  "examples": [
+    {
+      "input": {
+        "isDisplayElement": true,
+        "storesNonDisplayedCombustibles": true,
+        "hasStorageRoom": true,
+        "separationFireResistanceMinutes": 60,
+        "storageRoomSprinklered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDisplayElement": true,
+        "storesNonDisplayedCombustibles": true,
+        "hasStorageRoom": true,
+        "separationFireResistanceMinutes": 59,
+        "storageRoomSprinklered": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDisplayElement": true,
+        "storesNonDisplayedCombustibles": true,
+        "hasStorageRoom": true,
+        "separationFireResistanceMinutes": 90,
+        "storageRoomSprinklered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDisplayElement": true,
+        "storesNonDisplayedCombustibles": true,
+        "hasStorageRoom": true,
+        "separationFireResistanceMinutes": 60,
+        "storageRoomSprinklered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDisplayElement": true,
+        "storesNonDisplayedCombustibles": true,
+        "hasStorageRoom": false,
+        "separationFireResistanceMinutes": 60,
+        "storageRoomSprinklered": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDisplayElement": true,
+        "storesNonDisplayedCombustibles": false,
+        "hasStorageRoom": false,
+        "separationFireResistanceMinutes": 0,
+        "storageRoomSprinklered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDisplayElement": false,
+        "storesNonDisplayedCombustibles": true,
+        "hasStorageRoom": false,
+        "separationFireResistanceMinutes": 0,
+        "storageRoomSprinklered": false
+      },
+      "supports": false
+    }
+  ]
+}
