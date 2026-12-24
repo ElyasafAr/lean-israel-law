@@ -1,0 +1,273 @@
+{
+  "source": "R3099041L4689:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תכניות מיתאר ותכניות מפורטות שנקבעו בהן הוראות שאי אפשר היה לקבוע לפי הפקודה, אך אפשר היה לקבוע אותן אילו בשעה שנקבעו היה חוק זה בתקפו – רואים אותן כאילו נקבעו ביום תחילת חוק זה, ויעמדו בתקפן במשך שלוש שנים מתחילת חוק זה, אם לא יבוטלו או ישונו לפני כן מכוח חוק זה.",
+  "effect": "Tests whether a pre-commencement outline or detailed plan, with provisions the Ordinance did not allow but this Law would have allowed, stands in force on the day asked under section 274. It does so only if the plan had not already ceased to have effect before commencement, within three years from commencement and before a cancellation or change under this Law takes effect.",
+  "limits": "Days are counted with the commencement day under section 279 as day 1. The last day of the three years is computed externally from the calendar, and the rule rejects a value below 1095 or above 1097, which three calendar years cannot give. Whether each provision exceeded the Ordinance, and whether this Law would have allowed it when the plan was made, are external legal judgments. All exceeding provisions must pass, so partial ratification is left open. The section does not expressly mention a plan that lapsed before commencement. The input ceasedToHaveEffectBeforeCommencement covers the plan, or any of the exceeding provisions, having been cancelled, expired, replaced or annulled before commencement, and the rule then claims nothing, to avoid reading the section as reviving it. A bare lack of power under the Ordinance, with no such act or lapse, does not count, because curing it is what the section does. Expiry or annulment after commencement other than by a cancellation or change under this Law is not tested. It claims nothing from the day a cancellation or change takes effect, although unchanged parts of a changed plan might continue. It is open whether the three-year limit reaches the whole plan or only the otherwise unauthorised provisions, so a false result after the period does not show that the plan lapsed. Section 273 and other grounds are not tested. Effects of other statutes or of later legislation extending the period are not checked. The separate deeming of the plan as made on commencement day is not tested.",
+  "facts": {
+    "outlineOrDetailedPlan": "Bool",
+    "madeUnderOrdinanceBeforeCommencement": "Bool",
+    "containsProvisionNotAllowedByOrdinance": "Bool",
+    "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": "Bool",
+    "ceasedToHaveEffectBeforeCommencement": "Bool",
+    "dayAsked": "Nat",
+    "lastDayOfThreeYears": "Nat",
+    "cancelledOrChangedUnderThisLaw": "Bool",
+    "cancelOrChangeEffectiveDay": "Nat"
+  },
+  "when": "outlineOrDetailedPlan and madeUnderOrdinanceBeforeCommencement and containsProvisionNotAllowedByOrdinance and allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade and not ceasedToHaveEffectBeforeCommencement and lastDayOfThreeYears >= 1095 and lastDayOfThreeYears <= 1097 and dayAsked >= 1 and dayAsked <= lastDayOfThreeYears and (not cancelledOrChangedUnderThisLaw or dayAsked < cancelOrChangeEffectiveDay)",
+  "requires": "dayAsked <= lastDayOfThreeYears and (not cancelledOrChangedUnderThisLaw or dayAsked < cancelOrChangeEffectiveDay)",
+  "examples": [
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 500,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 1,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 0,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 1096,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 1097,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 1095,
+        "lastDayOfThreeYears": 1095,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 500,
+        "lastDayOfThreeYears": 1094,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 1097,
+        "lastDayOfThreeYears": 1097,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 500,
+        "lastDayOfThreeYears": 1098,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 799,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": true,
+        "cancelOrChangeEffectiveDay": 800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 800,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": true,
+        "cancelOrChangeEffectiveDay": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 900,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": true,
+        "cancelOrChangeEffectiveDay": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 900,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": false,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 500,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": false,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 500,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": false,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 500,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": false,
+        "ceasedToHaveEffectBeforeCommencement": false,
+        "dayAsked": 500,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outlineOrDetailedPlan": true,
+        "madeUnderOrdinanceBeforeCommencement": true,
+        "containsProvisionNotAllowedByOrdinance": true,
+        "allSuchProvisionsAllowedHadThisLawBeenInForceWhenMade": true,
+        "ceasedToHaveEffectBeforeCommencement": true,
+        "dayAsked": 500,
+        "lastDayOfThreeYears": 1096,
+        "cancelledOrChangedUnderThisLaw": false,
+        "cancelOrChangeEffectiveDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
