@@ -1,0 +1,150 @@
+{
+  "source": "R3098661L7621:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(1) לבריכת שחיה עיקרית באתר בריכת שחיה, המצויה בשטח פתוח, בין שהיא מקורה ובין שאינה מקורה, תהיה דרך גישה לרכב ביטחון שאינו רכב לכיבוי שריפות, ושתגיע למרחק שלא יעלה על 10 מטרים מפתח כניסה לגדר המקיפה את בריכת השחיה כאמור [[* $ לתוספת|בפרט 21.1.3.4]];\n: (2) למתחם חומרים מסוכנים תהיה דרך גישה לרכב ביטחון, שתגיע למרחק שלא יעלה על 6 מטרים מפתח הכניסה למתחם;",
+  "effect": "מרחק דרך הגישה לרכב ביטחון מהפתח עומד בדרישת פרט 21.1.2.20(1) או (2).",
+  "limits": "בודק יעד אחד בכל פעם: mainOpenAreaPool, בריכת שחיה עיקרית המצויה בשטח פתוח, מקורה או לא, או hazmatCompound, מתחם חומרים מסוכנים. אם שניהם מסומנים, הכלל אינו מכריע. distanceCm הוא המרחק בסנטימטרים שלמים, מעוגל כלפי מעלה, מסוף דרך הגישה לפתח הכניסה: פתח הגדר שמקיפה את הבריכה, או פתח המתחם. suitableRoad מציין דרך המתאימה לרכב הביטחון הנדרש; לגבי הבריכה מדובר ברכב ביטחון שאינו רכב לכיבוי שריפות. לא נבחנו יתר הוראות סימן כ' בחלק ג'. הנוסח אינו אומר מאיזה פתח מודדים כשיש כמה פתחים או כשמשתמשים בתחליף לגדר לפי 21.1.3.4(ב). privatePool מציין בריכה פרטית: לפי פרט 21.1.4.6 חלק כ\"א אינו חל עליה ככלל, אלא בהסדר נפרד, ולכן הכלל אינו מכריע לגביה. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, למשל פטור או הוראה אחרת של הוועדה המקומית לפי 21.1.6.5(1), או ג'אקוזי לשימוש ציבורי, שפרט 21.1.3.4 על הגדר אינו חל עליו (21.1.4.3(א)). גם אז הכלל אינו מכריע. הבחירה בין תכנון לביצוע, המדידות והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אינה מוכיחה הפרה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "privatePool": "Bool",
+    "otherArrangement": "Bool",
+    "mainOpenAreaPool": "Bool",
+    "hazmatCompound": "Bool",
+    "suitableRoad": "Bool",
+    "distanceCm": "Nat"
+  },
+  "when": "not privatePool and not otherArrangement and suitableRoad and ((mainOpenAreaPool and not hazmatCompound and distanceCm <= 1000) or (hazmatCompound and not mainOpenAreaPool and distanceCm <= 600))",
+  "requires": "distanceCm <= 1000 and (mainOpenAreaPool or distanceCm <= 600)",
+  "examples": [
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": true,
+        "hazmatCompound": false,
+        "suitableRoad": true,
+        "distanceCm": 800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": true,
+        "otherArrangement": false,
+        "mainOpenAreaPool": true,
+        "hazmatCompound": false,
+        "suitableRoad": true,
+        "distanceCm": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": true,
+        "mainOpenAreaPool": true,
+        "hazmatCompound": false,
+        "suitableRoad": true,
+        "distanceCm": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": true,
+        "hazmatCompound": false,
+        "suitableRoad": true,
+        "distanceCm": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": true,
+        "hazmatCompound": false,
+        "suitableRoad": true,
+        "distanceCm": 1001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": false,
+        "hazmatCompound": true,
+        "suitableRoad": true,
+        "distanceCm": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": false,
+        "hazmatCompound": true,
+        "suitableRoad": true,
+        "distanceCm": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": false,
+        "hazmatCompound": true,
+        "suitableRoad": true,
+        "distanceCm": 601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": true,
+        "hazmatCompound": false,
+        "suitableRoad": false,
+        "distanceCm": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": false,
+        "hazmatCompound": false,
+        "suitableRoad": true,
+        "distanceCm": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": false,
+        "hazmatCompound": false,
+        "suitableRoad": true,
+        "distanceCm": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "mainOpenAreaPool": true,
+        "hazmatCompound": true,
+        "suitableRoad": true,
+        "distanceCm": 500
+      },
+      "supports": false
+    }
+  ]
+}

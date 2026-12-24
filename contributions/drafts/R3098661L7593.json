@@ -1,0 +1,150 @@
+{
+  "source": "R3098661L7593:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(5) חדר מכונות יאוורר ברציפות, באופן טבעי או מאולץ, כך שהאוויר בתוכו יוחלף בקצב של 8 החלפות לפחות בשעה, באמצעות פתחי האוויר שיתוכננו וימוקמו לפי הוראות [[* $ לתוספת|פרט 21.15]]; אם נעשה שימוש באוורור מאולץ - יותקן מחוץ לחדר, במקום בולט לעין, חיווי אזהרה אוטומטי למקרה שהאוורור אינו פועל;",
+  "effect": "אוורור חדר המכונות עומד בדרישת פרט 21.1.2.17(5).",
+  "limits": "מכסה את פסקה (5) בלבד, ולא מיקום, תאורה, חומרים, גישה או קרקעית. airChangesPerHour הוא מספר שלם של החלפות אוויר בשעה, מעוגל כלפי מטה. openingsComply מציין שפתחי האוויר עומדים בפרט שהפסקה מפנה אליו. הנחה: המקור מפנה ל\"פרט 21.15\", וההפניה נקראת כאן כפרט 21.1.2.15, שעוסק באוורור ושאליו מפנה ההוראה המקבילה בפרט 21.1.2.18(א)(4). forcedVentilation מציין שימוש באוורור מאולץ, גם אם רק בחלק מהזמן; אז נדרש outsideAutoWarning, חיווי אזהרה אוטומטי מחוץ לחדר ובמקום בולט לעין. privatePool מציין בריכה פרטית: לפי פרט 21.1.4.6 חלק כ\"א אינו חל עליה ככלל, אלא בהסדר נפרד, ולכן הכלל אינו מכריע לגביה. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, למשל כללי FINA (21.1.4.2). גם אז הכלל אינו מכריע. הבחירה בין תכנון לביצוע, המדידות והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אינה מוכיחה הפרה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "privatePool": "Bool",
+    "otherArrangement": "Bool",
+    "machineRoom": "Bool",
+    "continuousVentilation": "Bool",
+    "airChangesPerHour": "Nat",
+    "openingsComply": "Bool",
+    "forcedVentilation": "Bool",
+    "outsideAutoWarning": "Bool"
+  },
+  "when": "not privatePool and not otherArrangement and machineRoom and continuousVentilation and airChangesPerHour >= 8 and openingsComply and (not forcedVentilation or outsideAutoWarning)",
+  "requires": "airChangesPerHour >= 8 and (not forcedVentilation or outsideAutoWarning)",
+  "examples": [
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "machineRoom": true,
+        "continuousVentilation": true,
+        "airChangesPerHour": 10,
+        "openingsComply": true,
+        "forcedVentilation": true,
+        "outsideAutoWarning": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": true,
+        "otherArrangement": false,
+        "machineRoom": true,
+        "continuousVentilation": true,
+        "airChangesPerHour": 10,
+        "openingsComply": true,
+        "forcedVentilation": true,
+        "outsideAutoWarning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": true,
+        "machineRoom": true,
+        "continuousVentilation": true,
+        "airChangesPerHour": 10,
+        "openingsComply": true,
+        "forcedVentilation": true,
+        "outsideAutoWarning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "machineRoom": true,
+        "continuousVentilation": true,
+        "airChangesPerHour": 8,
+        "openingsComply": true,
+        "forcedVentilation": true,
+        "outsideAutoWarning": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "machineRoom": true,
+        "continuousVentilation": true,
+        "airChangesPerHour": 7,
+        "openingsComply": true,
+        "forcedVentilation": true,
+        "outsideAutoWarning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "machineRoom": true,
+        "continuousVentilation": true,
+        "airChangesPerHour": 10,
+        "openingsComply": true,
+        "forcedVentilation": true,
+        "outsideAutoWarning": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "machineRoom": true,
+        "continuousVentilation": true,
+        "airChangesPerHour": 10,
+        "openingsComply": true,
+        "forcedVentilation": false,
+        "outsideAutoWarning": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "machineRoom": true,
+        "continuousVentilation": false,
+        "airChangesPerHour": 10,
+        "openingsComply": true,
+        "forcedVentilation": true,
+        "outsideAutoWarning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "machineRoom": true,
+        "continuousVentilation": true,
+        "airChangesPerHour": 10,
+        "openingsComply": false,
+        "forcedVentilation": true,
+        "outsideAutoWarning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePool": false,
+        "otherArrangement": false,
+        "machineRoom": false,
+        "continuousVentilation": true,
+        "airChangesPerHour": 10,
+        "openingsComply": true,
+        "forcedVentilation": true,
+        "outsideAutoWarning": true
+      },
+      "supports": false
+    }
+  ]
+}
