@@ -1,0 +1,87 @@
+{
+  "source": "R3098661L4821:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "תוך 7 ימים ימציא מבקש ההיתר לועדה המקומית חוות דעת של מתכנן שלד הבנין וחוות דעת של האחראי לביקורת בדבר איכות חומרי השלד",
+  "effect": "The 7-day period for the permit applicant to deliver both required opinions to the local committee has passed with at least one of them still not delivered.",
+  "limits": "Covers only §5.04(c)(2) and only the two opinions of the skeleton planner and of the person responsible for review. The passage does not say when the 7 days start; counting from the approved laboratory's finding (rather than from notice to the committee or to the applicant) is an assumption, as is counting whole calendar days with day 7 still on time. A 'delivered' opinion is assumed to be adequate in content, including instructions on corrective measures; that is an external judgment. An engineer exemption under (d) is an input; its special circumstances are not assessed, and reading it as also releasing the permit applicant is an assumption, since (d) names the permit holder and the person responsible for executing the skeleton. The additional laboratory opinion required 'if needed' is omitted. Late delivery of both opinions is not covered, and no sanction or other consequence is stated. A false result does not mean that all duties were met.",
+  "facts": {
+    "approvedLabFoundNonconforming": "Bool",
+    "engineerExempted": "Bool",
+    "daysSinceFinding": "Nat",
+    "plannerOpinionDelivered": "Bool",
+    "reviewerOpinionDelivered": "Bool"
+  },
+  "when": "approvedLabFoundNonconforming and not engineerExempted and daysSinceFinding > 7 and not (plannerOpinionDelivered and reviewerOpinionDelivered)",
+  "requires": "approvedLabFoundNonconforming and daysSinceFinding > 7",
+  "examples": [
+    {
+      "input": {
+        "approvedLabFoundNonconforming": true,
+        "engineerExempted": false,
+        "daysSinceFinding": 8,
+        "plannerOpinionDelivered": false,
+        "reviewerOpinionDelivered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvedLabFoundNonconforming": true,
+        "engineerExempted": false,
+        "daysSinceFinding": 7,
+        "plannerOpinionDelivered": false,
+        "reviewerOpinionDelivered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedLabFoundNonconforming": true,
+        "engineerExempted": false,
+        "daysSinceFinding": 10,
+        "plannerOpinionDelivered": true,
+        "reviewerOpinionDelivered": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvedLabFoundNonconforming": true,
+        "engineerExempted": false,
+        "daysSinceFinding": 10,
+        "plannerOpinionDelivered": false,
+        "reviewerOpinionDelivered": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvedLabFoundNonconforming": true,
+        "engineerExempted": false,
+        "daysSinceFinding": 10,
+        "plannerOpinionDelivered": true,
+        "reviewerOpinionDelivered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedLabFoundNonconforming": true,
+        "engineerExempted": true,
+        "daysSinceFinding": 10,
+        "plannerOpinionDelivered": false,
+        "reviewerOpinionDelivered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedLabFoundNonconforming": false,
+        "engineerExempted": false,
+        "daysSinceFinding": 30,
+        "plannerOpinionDelivered": false,
+        "reviewerOpinionDelivered": false
+      },
+      "supports": false
+    }
+  ]
+}
