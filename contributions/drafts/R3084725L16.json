@@ -1,0 +1,117 @@
+{
+  "source": "R3084725L16:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": ":- \"נושה מהותי\" - נושה של תאגיד שמתקיימים בו אחד מאלה:\n:: (1) נושה מובטח;\n:: (2) מי שבמועד הגשת הבקשה לצו לפתיחת הליכים, התאגיד חב לו סכום העולה על 75,000 שקלים חדשים (((מתואם לשנת 2022, בשנת 2026, 83,450 ש\"ח))) או סכום העולה על 10% מסך כל חובות התאגיד שאינם חובות מובטחים, לפי הנמוך מביניהם;",
+  "effect": "For these regulations, a creditor of a corporation is a 'material creditor' if secured, or if owed at filing more than the applicable floor or more than 10% of the corporation's unsecured debts, whichever threshold is lower.",
+  "limits": "Covers limbs (1) and (2) only; a false result leaves the debenture-trustee limb (3) open. The definition is for these regulations; section 319A of the Law defines the same term differently for its own chapter. floorNis is the sum in force at filing under regulation 170, which changes amounts fixed in these regulations every 1 January by the consumer price index, rounded to a whole shekel; 75,000 is the base figure and an editorial note gives 83,450 for 2026. Which indexed figure applies to a filing is not verified. 'Debt' is assumed to have the meaning in section 4 of the Law, which includes contingent, unliquidated and not-yet-due debts; this affects owedAtFiling and unsecuredDebtTotal. Creditor, secured and unsecured status are external judgments. Amounts are whole shekels, measured at the filing of the request to open proceedings.",
+  "facts": {
+    "creditorOfCorporation": "Bool",
+    "securedCreditor": "Bool",
+    "owedAtFiling": "Nat",
+    "floorNis": "Nat",
+    "unsecuredDebtTotal": "Nat"
+  },
+  "when": "creditorOfCorporation and (securedCreditor or owedAtFiling > floorNis or owedAtFiling * 10 > unsecuredDebtTotal)",
+  "requires": "creditorOfCorporation and (securedCreditor or owedAtFiling > 0)",
+  "examples": [
+    {
+      "input": {
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAtFiling": 90000,
+        "floorNis": 83450,
+        "unsecuredDebtTotal": 10000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAtFiling": 50000,
+        "floorNis": 83450,
+        "unsecuredDebtTotal": 400000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAtFiling": 83450,
+        "floorNis": 83450,
+        "unsecuredDebtTotal": 10000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAtFiling": 83451,
+        "floorNis": 83450,
+        "unsecuredDebtTotal": 10000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAtFiling": 40000,
+        "floorNis": 83450,
+        "unsecuredDebtTotal": 400000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAtFiling": 40001,
+        "floorNis": 83450,
+        "unsecuredDebtTotal": 400000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOfCorporation": true,
+        "securedCreditor": true,
+        "owedAtFiling": 1000,
+        "floorNis": 83450,
+        "unsecuredDebtTotal": 10000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOfCorporation": false,
+        "securedCreditor": false,
+        "owedAtFiling": 200000,
+        "floorNis": 83450,
+        "unsecuredDebtTotal": 400000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAtFiling": 80000,
+        "floorNis": 75000,
+        "unsecuredDebtTotal": 10000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOfCorporation": true,
+        "securedCreditor": false,
+        "owedAtFiling": 80000,
+        "floorNis": 83450,
+        "unsecuredDebtTotal": 10000000
+      },
+      "supports": false
+    }
+  ]
+}
