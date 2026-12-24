@@ -1,0 +1,97 @@
+{
+  "source": "R3099041L5003:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "מתן היתר לשימוש החורג מהיתר, למטרת עסק, לא יותנה בתשלום של יותר מ־25% מההיטל או אותו חלק ממנו המגיע באותה שעה על פי [[תוספת זו]] בשל אותם מקרקעין, או במתן ערובה לתשלום ההיטל כולו או חלק ממנו העולה על 25%.",
+  "effect": "A permit for a business use that deviates from a permit may not be conditioned on the demanded payment or guarantee, because one of them exceeds 25% of the levy amount.",
+  "limits": "Covers only section 10(d) of the Third Schedule: use deviating from a permit, for a business purpose. It does not cover deviation from a plan (section 10(e), 40%), building permits or relaxations (section 10(c)), or land registration (section 10(a)-(a1)). Whether a use deviates from a permit, whether its purpose is business, and the levy amount are external determinations. Amounts are whole units of the same currency. amountDue is the levy, or the part of it, currently due for the same land. The guarantee limit is assumed to use the same base as the payment limit, although the text refers to the whole levy or part of it. Payment and guarantee are tested separately; whether they may be added together toward one 25% cap is not resolved. When the rule does not support the effect, this does not mean the demanded condition is lawful or that the permit must be granted.",
+  "facts": {
+    "useDeviatesFromPermit": "Bool",
+    "businessPurpose": "Bool",
+    "amountDue": "Nat",
+    "demandedPayment": "Nat",
+    "demandedGuarantee": "Nat"
+  },
+  "when": "useDeviatesFromPermit and businessPurpose and (demandedPayment * 4 > amountDue or demandedGuarantee * 4 > amountDue)",
+  "requires": "demandedPayment > 0 or demandedGuarantee > 0",
+  "examples": [
+    {
+      "input": {
+        "useDeviatesFromPermit": true,
+        "businessPurpose": true,
+        "amountDue": 1000,
+        "demandedPayment": 500,
+        "demandedGuarantee": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "useDeviatesFromPermit": true,
+        "businessPurpose": true,
+        "amountDue": 1000,
+        "demandedPayment": 250,
+        "demandedGuarantee": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useDeviatesFromPermit": true,
+        "businessPurpose": true,
+        "amountDue": 1000,
+        "demandedPayment": 251,
+        "demandedGuarantee": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "useDeviatesFromPermit": true,
+        "businessPurpose": true,
+        "amountDue": 1000,
+        "demandedPayment": 0,
+        "demandedGuarantee": 251
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "useDeviatesFromPermit": true,
+        "businessPurpose": true,
+        "amountDue": 1000,
+        "demandedPayment": 0,
+        "demandedGuarantee": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useDeviatesFromPermit": false,
+        "businessPurpose": true,
+        "amountDue": 1000,
+        "demandedPayment": 500,
+        "demandedGuarantee": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useDeviatesFromPermit": true,
+        "businessPurpose": false,
+        "amountDue": 1000,
+        "demandedPayment": 500,
+        "demandedGuarantee": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "useDeviatesFromPermit": true,
+        "businessPurpose": true,
+        "amountDue": 4000,
+        "demandedPayment": 500,
+        "demandedGuarantee": 0
+      },
+      "supports": false
+    }
+  ]
+}
