@@ -1,0 +1,117 @@
+{
+  "source": "R2962156L126:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "בחר בעל המקרקעין לקיים את המחוברים בידו, עליו לשלם למקים את השקעתו בשעת הקמתם או את שוויים בשעת השימוש בברירה לפי סעיף קטן (א), לפי הפחות יותר.",
+  "effect": "The given amount is the amount the landowner who chose to keep the attachments must pay the builder under §21(b): the lower of the builder's investment at the time of building and the attachments' value at the time the choice was exercised.",
+  "limits": "Covers only the amount under §21(b). Whether a person built or planted on another's land without entitlement by law or by agreement with the owner, and whether the owner chose to keep the attachments (including a deemed choice under §22), are external inputs. The investment and the value are externally assessed, at their respective times, as whole numbers in the same currency unit; the passage does not say how to assess them or whether to adjust for inflation or interest, and other law on that is omitted. Whether the builder's purchase right under §23 applies and prevails (§23(c)) is an external input. Payment in instalments and on terms set by the court (§25), set-off (§26), use fees (§24) and removal of the attachments (§21(c)-(d)) are not modelled. A false result does not decide that nothing is owed on any other ground.",
+  "facts": {
+    "builtOnAnothersLandWithoutEntitlement": "Bool",
+    "ownerChoseToKeep": "Bool",
+    "builderPurchaseRightPrevails": "Bool",
+    "investmentAtBuilding": "Nat",
+    "valueAtChoice": "Nat",
+    "amount": "Nat"
+  },
+  "when": "builtOnAnothersLandWithoutEntitlement and ownerChoseToKeep and not builderPurchaseRightPrevails and ((investmentAtBuilding <= valueAtChoice and amount == investmentAtBuilding) or (valueAtChoice <= investmentAtBuilding and amount == valueAtChoice))",
+  "requires": "amount <= investmentAtBuilding and amount <= valueAtChoice",
+  "examples": [
+    {
+      "input": {
+        "builtOnAnothersLandWithoutEntitlement": true,
+        "ownerChoseToKeep": true,
+        "builderPurchaseRightPrevails": false,
+        "investmentAtBuilding": 100,
+        "valueAtChoice": 150,
+        "amount": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtOnAnothersLandWithoutEntitlement": true,
+        "ownerChoseToKeep": true,
+        "builderPurchaseRightPrevails": false,
+        "investmentAtBuilding": 200,
+        "valueAtChoice": 150,
+        "amount": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtOnAnothersLandWithoutEntitlement": true,
+        "ownerChoseToKeep": true,
+        "builderPurchaseRightPrevails": false,
+        "investmentAtBuilding": 100,
+        "valueAtChoice": 150,
+        "amount": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtOnAnothersLandWithoutEntitlement": true,
+        "ownerChoseToKeep": true,
+        "builderPurchaseRightPrevails": false,
+        "investmentAtBuilding": 200,
+        "valueAtChoice": 150,
+        "amount": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtOnAnothersLandWithoutEntitlement": true,
+        "ownerChoseToKeep": true,
+        "builderPurchaseRightPrevails": false,
+        "investmentAtBuilding": 120,
+        "valueAtChoice": 120,
+        "amount": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtOnAnothersLandWithoutEntitlement": true,
+        "ownerChoseToKeep": true,
+        "builderPurchaseRightPrevails": false,
+        "investmentAtBuilding": 100,
+        "valueAtChoice": 150,
+        "amount": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtOnAnothersLandWithoutEntitlement": false,
+        "ownerChoseToKeep": true,
+        "builderPurchaseRightPrevails": false,
+        "investmentAtBuilding": 100,
+        "valueAtChoice": 150,
+        "amount": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtOnAnothersLandWithoutEntitlement": true,
+        "ownerChoseToKeep": false,
+        "builderPurchaseRightPrevails": false,
+        "investmentAtBuilding": 100,
+        "valueAtChoice": 150,
+        "amount": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtOnAnothersLandWithoutEntitlement": true,
+        "ownerChoseToKeep": true,
+        "builderPurchaseRightPrevails": true,
+        "investmentAtBuilding": 100,
+        "valueAtChoice": 150,
+        "amount": 100
+      },
+      "supports": false
+    }
+  ]
+}
