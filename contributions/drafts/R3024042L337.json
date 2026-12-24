@@ -1,0 +1,79 @@
+{
+  "source": "R3024042L337:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "בקשה להיתר אשר המהנדס לא הודיע על תוצאות בדיקת התנאים המוקדמים במועד האמור בתקנת משנה (א), יראו כבקשה שנקלטה בתום אותה תקופה.",
+  "effect": "A permit application whose preconditions-check results the engineer did not announce within the ten-day period is deemed received (accepted into the licensing authority) at the end of that period.",
+  "limits": "Assumes the ten days run from the date the application was submitted, and that day 10 is the end of the period (exact day counting, e.g. calendar days and holidays, is not modeled). Assumes any notice of results sent within the period, whether of acceptance under 38(a) or of non-acceptance under 38(c), counts as announcing the results and blocks the deemed-receipt rule; that reading is not tested here. The rule only deems the application received; it does not mean the application actually met the preconditions, and it says nothing about the later spatial-control review (reg. 40) or the merits of the permit. Other grounds for deemed receipt, and any extensions or special rules outside this subsection, are not modeled.",
+  "facts": {
+    "isPermitApplication": "Bool",
+    "engineerAnnouncedResultsInPeriod": "Bool",
+    "daysSinceSubmission": "Nat"
+  },
+  "when": "isPermitApplication and not engineerAnnouncedResultsInPeriod and daysSinceSubmission >= 10",
+  "requires": "daysSinceSubmission >= 10",
+  "examples": [
+    {
+      "input": {
+        "isPermitApplication": true,
+        "engineerAnnouncedResultsInPeriod": false,
+        "daysSinceSubmission": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "engineerAnnouncedResultsInPeriod": false,
+        "daysSinceSubmission": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "engineerAnnouncedResultsInPeriod": false,
+        "daysSinceSubmission": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "engineerAnnouncedResultsInPeriod": true,
+        "daysSinceSubmission": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "engineerAnnouncedResultsInPeriod": true,
+        "daysSinceSubmission": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": false,
+        "engineerAnnouncedResultsInPeriod": false,
+        "daysSinceSubmission": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "engineerAnnouncedResultsInPeriod": false,
+        "daysSinceSubmission": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "engineerAnnouncedResultsInPeriod": false,
+        "daysSinceSubmission": 11
+      },
+      "supports": true
+    }
+  ]
+}
