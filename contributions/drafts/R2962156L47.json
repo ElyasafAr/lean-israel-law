@@ -1,0 +1,231 @@
+{
+  "source": "R2962156L47:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "התחייב אדם לעשות עסקה במקרקעין ולפני שנגמרה העסקה ברישום חזר והתחייב כלפי אדם אחר לעסקה נוגדת, זכותו של בעל העסקה הראשונה עדיפה, אך אם השני פעל בתום-לב ובתמורה והעסקה לטובתו נרשמה בעודו בתום-לב - זכותו עדיפה",
+  "effect": "Where the same person made conflicting land undertakings, the second before the first transaction was completed by registration, the second party's right prevails if that party acted in good faith and for consideration and the transaction in their favor was registered while they were still in good faith.",
+  "limits": "The conflict between the two transactions, good faith and consideration are external judgments. Whether each undertaking is effective, including the writing rule of §8 and its exceptions (§§79, 83), is also external. registrationTime is the time the registrar approved the second transaction for registration (§7(a)), not the time of any later entry. Good faith is tested when the second party acted and again at registration. Both times use one common clock. Loss of good faith at the same time as registration is counted as too late, a cautious reading of 'while still in good faith'. The loss time is ignored when good faith was never lost. Whether the conflict is between short leases (or loans, §83) governed by §80 instead is an external input. §166(a) keeps the earlier law for undertakings made before 1 January 1970. How that applies when only one of the two predates the Law is unsettled, and this draft treats either case as outside the rule. secondDealUnapprovedInDesignatedLand marks a second deal that requires registration over designated land (§107) where neither it nor the undertaking behind it was approved by the Government or the minister it appointed; §111 leaves such a deal without validity, so registering it gives no priority under this rule. Designated status (§§107, 110) and approval are external judgments. A caveat that blocks registration (§§126-127) and case law on the first party's own conduct are not modeled. A false result means only that the second party's priority is not established here. It does not by itself give priority to the first where §9 does not apply.",
+  "facts": {
+    "conflictingUndertakingToAnother": "Bool",
+    "secondBeforeFirstRegistered": "Bool",
+    "eitherUndertakingBeforeLawBegan": "Bool",
+    "conflictGovernedBySection80": "Bool",
+    "secondDealUnapprovedInDesignatedLand": "Bool",
+    "secondActedInGoodFaith": "Bool",
+    "secondGaveConsideration": "Bool",
+    "secondRegistered": "Bool",
+    "secondLostGoodFaith": "Bool",
+    "registrationTime": "Nat",
+    "goodFaithLostTime": "Nat"
+  },
+  "when": "conflictingUndertakingToAnother and secondBeforeFirstRegistered and not eitherUndertakingBeforeLawBegan and not conflictGovernedBySection80 and not secondDealUnapprovedInDesignatedLand and secondActedInGoodFaith and secondGaveConsideration and secondRegistered and (not secondLostGoodFaith or registrationTime < goodFaithLostTime)",
+  "requires": "secondGaveConsideration and secondRegistered",
+  "examples": [
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": false,
+        "registrationTime": 10,
+        "goodFaithLostTime": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": true,
+        "registrationTime": 10,
+        "goodFaithLostTime": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": true,
+        "registrationTime": 10,
+        "goodFaithLostTime": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": true,
+        "registrationTime": 10,
+        "goodFaithLostTime": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": false,
+        "secondRegistered": true,
+        "secondLostGoodFaith": false,
+        "registrationTime": 10,
+        "goodFaithLostTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": false,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": false,
+        "registrationTime": 10,
+        "goodFaithLostTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": false,
+        "secondLostGoodFaith": false,
+        "registrationTime": 0,
+        "goodFaithLostTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": false,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": false,
+        "registrationTime": 10,
+        "goodFaithLostTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": false,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": false,
+        "registrationTime": 10,
+        "goodFaithLostTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": false,
+        "registrationTime": 10,
+        "goodFaithLostTime": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": true,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": false,
+        "registrationTime": 10,
+        "goodFaithLostTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": true,
+        "secondDealUnapprovedInDesignatedLand": false,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": false,
+        "registrationTime": 10,
+        "goodFaithLostTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conflictingUndertakingToAnother": true,
+        "secondBeforeFirstRegistered": true,
+        "eitherUndertakingBeforeLawBegan": false,
+        "conflictGovernedBySection80": false,
+        "secondDealUnapprovedInDesignatedLand": true,
+        "secondActedInGoodFaith": true,
+        "secondGaveConsideration": true,
+        "secondRegistered": true,
+        "secondLostGoodFaith": false,
+        "registrationTime": 10,
+        "goodFaithLostTime": 0
+      },
+      "supports": false
+    }
+  ]
+}
