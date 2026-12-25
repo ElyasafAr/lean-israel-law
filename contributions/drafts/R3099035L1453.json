@@ -1,0 +1,97 @@
+{
+  "source": "R3099035L1453:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "עיכב הנאמן תחת ידו כספים בניגוד להוראות סעיף קטן (ג), ישלם ריבית שקלית",
+  "effect": "The trustee must pay shekel interest on the money he retained.",
+  "limits": "Models only one way of breaching subsection (c): holding money past the deposit deadline directed by the Commissioner (הממונה). Breaches of the directed place or manner of deposit are not modelled, so a failed test does not mean no interest is due. Assumes the person holding the money is the trustee (נאמן) and that the money was not deposited during the days counted. Whether money was received during insolvency proceedings and is intended for distribution to creditors, what deadline the Commissioner directed, and how days are counted are external determinations. Shekel interest (ריבית שקלית) is defined in the Adjudication of Interest and Linkage Law; its rate, period and amount are not computed. The prohibition on depositing into the trustee's private account (subsection (e)) and other consequences of a breach are omitted. The section was amended in 5784; transitional provisions are not examined.",
+  "facts": {
+    "receivedInProceedings": "Bool",
+    "intendedForCreditors": "Bool",
+    "depositDeadlineDirected": "Bool",
+    "daysRetained": "Nat",
+    "directedDeadlineDays": "Nat"
+  },
+  "when": "receivedInProceedings and intendedForCreditors and depositDeadlineDirected and daysRetained > directedDeadlineDays",
+  "requires": "receivedInProceedings and intendedForCreditors and daysRetained > 0",
+  "examples": [
+    {
+      "input": {
+        "receivedInProceedings": true,
+        "intendedForCreditors": true,
+        "depositDeadlineDirected": true,
+        "daysRetained": 30,
+        "directedDeadlineDays": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedInProceedings": true,
+        "intendedForCreditors": true,
+        "depositDeadlineDirected": true,
+        "daysRetained": 15,
+        "directedDeadlineDays": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedInProceedings": true,
+        "intendedForCreditors": true,
+        "depositDeadlineDirected": true,
+        "daysRetained": 14,
+        "directedDeadlineDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedInProceedings": true,
+        "intendedForCreditors": true,
+        "depositDeadlineDirected": true,
+        "daysRetained": 3,
+        "directedDeadlineDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedInProceedings": false,
+        "intendedForCreditors": true,
+        "depositDeadlineDirected": true,
+        "daysRetained": 30,
+        "directedDeadlineDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedInProceedings": true,
+        "intendedForCreditors": false,
+        "depositDeadlineDirected": true,
+        "daysRetained": 30,
+        "directedDeadlineDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedInProceedings": true,
+        "intendedForCreditors": true,
+        "depositDeadlineDirected": false,
+        "daysRetained": 30,
+        "directedDeadlineDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedInProceedings": true,
+        "intendedForCreditors": true,
+        "depositDeadlineDirected": true,
+        "daysRetained": 1,
+        "directedDeadlineDays": 0
+      },
+      "supports": true
+    }
+  ]
+}
