@@ -1,0 +1,87 @@
+{
+  "source": "R2962156L675:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "סירב בעל זכות קדימה לרכוש את המקרקעין המוצעים לו במחיר הנדרש, יהיה המציע רשאי, תוך ששה חדשים מיום הסירוב, להעבירם כרצונו, ובלבד שלא יעבירם במחיר נמוך מהמחיר שצויין בהצעה",
+  "effect": "After the holder refuses to buy, §103(a) lets the offeror transfer the land as they wish within six months of the refusal, at a price not below the price stated in the offer.",
+  "limits": "Months run from the refusal to the transfer, any part month rounded up, so exactly six months is 6; the date arithmetic is external. Whether the transfer means signing the undertaking or completion by registration (§7) is unresolved and supplied externally. Refusal includes deemed refusal (§102(c)); with several holders all must have refused (§102(d)). Assumes a proper offer (§102(a)). Agreed terms may displace the rule for a §99 right. Gifts fall under §104. Payment terms are not compared. §103(b) (a transfer within the period ends the right; after it a new offer is needed) is not modeled. The permission is only as against this right of first refusal; other restrictions, such as other holders' rights, a caveat (§127) or §111, still apply.",
+  "facts": {
+    "holderRefused": "Bool",
+    "agreedTermsDisplaceRule": "Bool",
+    "monthsFromRefusalToTransferRoundedUp": "Nat",
+    "offerPrice": "Nat",
+    "transferPrice": "Nat"
+  },
+  "when": "holderRefused and not agreedTermsDisplaceRule and monthsFromRefusalToTransferRoundedUp <= 6 and transferPrice >= offerPrice",
+  "requires": "monthsFromRefusalToTransferRoundedUp <= 6 and transferPrice >= offerPrice",
+  "examples": [
+    {
+      "input": {
+        "holderRefused": true,
+        "agreedTermsDisplaceRule": false,
+        "monthsFromRefusalToTransferRoundedUp": 3,
+        "offerPrice": 1000000,
+        "transferPrice": 1000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderRefused": true,
+        "agreedTermsDisplaceRule": false,
+        "monthsFromRefusalToTransferRoundedUp": 6,
+        "offerPrice": 1000000,
+        "transferPrice": 1200000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderRefused": true,
+        "agreedTermsDisplaceRule": false,
+        "monthsFromRefusalToTransferRoundedUp": 7,
+        "offerPrice": 1000000,
+        "transferPrice": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRefused": true,
+        "agreedTermsDisplaceRule": false,
+        "monthsFromRefusalToTransferRoundedUp": 2,
+        "offerPrice": 1000000,
+        "transferPrice": 999999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRefused": false,
+        "agreedTermsDisplaceRule": false,
+        "monthsFromRefusalToTransferRoundedUp": 1,
+        "offerPrice": 1000000,
+        "transferPrice": 1100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRefused": true,
+        "agreedTermsDisplaceRule": true,
+        "monthsFromRefusalToTransferRoundedUp": 1,
+        "offerPrice": 500000,
+        "transferPrice": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRefused": true,
+        "agreedTermsDisplaceRule": false,
+        "monthsFromRefusalToTransferRoundedUp": 1,
+        "offerPrice": 500,
+        "transferPrice": 501
+      },
+      "supports": true
+    }
+  ]
+}
