@@ -1,0 +1,106 @@
+{
+  "source": "R3024042L145:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "בקשה מתוקנת שהוגשה תיקלט במועד הגשתה, אף אם לא התמלאו לגביה [[תקנות 11]] [[ו-12]]; לא שולמה אגרה כאמור [[בתקנה 14]], יראו את הבקשה כבקשה שלא נקלטה",
+  "effect": "A corrected permit-information request filed within 90 days after receipt of the engineer's shortfall notice, with the §14 fee for the request paid, is taken in at its submission time even if §§11 and 12 are still not fully met; on the licensing-officer route the survey map's extent must also match the property details stated under §11(1) (§119יא).",
+  "limits": "Combines §15(d) and (e). daysFromNoticeReceipt is supplied as working days under §1, after also excluding any days not counted under §9(a)-(c): Zamin faults of more than an hour in total between 08:00 and 17:00, the three days after a Zamin software update, and approved event periods. §1 words the August recess exclusion only for the licensing authority and engineer; whether it applies to the preparer's period is not settled here. feePaid means the §14 fee already due for the request; under §15(d) filing the corrected request needs no additional payment. Assumes the notice was a §15(b) notice and the filing is a real correction by the application preparer. For the licensing-officer route, §119יא also requires the survey map's extent to match the property details given; this is read as a condition on the whole route, and how it applies where the map was exempted under §13 is not addressed. §7 fixes the submission time. Deemed acceptance under §15(c) and the outcome of a late filing under §15(f) are not modeled. A false result leaves other grounds open.",
+  "facts": {
+    "shortfallNoticeReceived": "Bool",
+    "correctedRequestSubmitted": "Bool",
+    "daysFromNoticeReceipt": "Nat",
+    "feePaid": "Bool",
+    "licensingOfficerRoute": "Bool",
+    "mapAreaMatchesStatedProperty": "Bool"
+  },
+  "when": "shortfallNoticeReceived and correctedRequestSubmitted and daysFromNoticeReceipt <= 90 and feePaid and (not licensingOfficerRoute or mapAreaMatchesStatedProperty)",
+  "requires": "feePaid and daysFromNoticeReceipt <= 90",
+  "examples": [
+    {
+      "input": {
+        "shortfallNoticeReceived": true,
+        "correctedRequestSubmitted": true,
+        "daysFromNoticeReceipt": 10,
+        "feePaid": true,
+        "licensingOfficerRoute": false,
+        "mapAreaMatchesStatedProperty": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "shortfallNoticeReceived": true,
+        "correctedRequestSubmitted": true,
+        "daysFromNoticeReceipt": 90,
+        "feePaid": true,
+        "licensingOfficerRoute": false,
+        "mapAreaMatchesStatedProperty": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "shortfallNoticeReceived": true,
+        "correctedRequestSubmitted": true,
+        "daysFromNoticeReceipt": 91,
+        "feePaid": true,
+        "licensingOfficerRoute": false,
+        "mapAreaMatchesStatedProperty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "shortfallNoticeReceived": true,
+        "correctedRequestSubmitted": true,
+        "daysFromNoticeReceipt": 10,
+        "feePaid": false,
+        "licensingOfficerRoute": false,
+        "mapAreaMatchesStatedProperty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "shortfallNoticeReceived": false,
+        "correctedRequestSubmitted": true,
+        "daysFromNoticeReceipt": 10,
+        "feePaid": true,
+        "licensingOfficerRoute": false,
+        "mapAreaMatchesStatedProperty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "shortfallNoticeReceived": true,
+        "correctedRequestSubmitted": false,
+        "daysFromNoticeReceipt": 10,
+        "feePaid": true,
+        "licensingOfficerRoute": false,
+        "mapAreaMatchesStatedProperty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "shortfallNoticeReceived": true,
+        "correctedRequestSubmitted": true,
+        "daysFromNoticeReceipt": 45,
+        "feePaid": true,
+        "licensingOfficerRoute": true,
+        "mapAreaMatchesStatedProperty": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "shortfallNoticeReceived": true,
+        "correctedRequestSubmitted": true,
+        "daysFromNoticeReceipt": 45,
+        "feePaid": true,
+        "licensingOfficerRoute": true,
+        "mapAreaMatchesStatedProperty": false
+      },
+      "supports": false
+    }
+  ]
+}
