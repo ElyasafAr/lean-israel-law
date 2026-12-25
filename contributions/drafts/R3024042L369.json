@@ -1,0 +1,71 @@
+{
+  "source": "R3024042L369:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא החליטה רשות הרישוי בבקשה להיתר בתוך 45 ימים מיום קליטת הבקשה, יראו את הבקשה כבקשה שסורבה",
+  "effect": "The building permit application is deemed refused because the licensing authority did not decide on it within 45 days of its intake.",
+  "limits": "Covers only the deemed refusal in regulation 42(e). The intake date, the day count (calendar or other days, and any suspension, extension or different period under the Law or other regulations) and whether an act counts as a decision on the application are external judgments. daysElapsed and decisionDay are counted from intake, and decisionDay is read only when decisionMade is true. A decision on day 45 is treated as within the period. The effect of a decision given after day 45 on the deemed refusal is not resolved here; the model reads the text literally. The consequences under regulation 68 are not modelled. Refusal on other grounds, such as under regulation 44, remains possible when this test fails.",
+  "facts": {
+    "decisionMade": "Bool",
+    "decisionDay": "Nat",
+    "daysElapsed": "Nat"
+  },
+  "when": "daysElapsed > 45 and (not decisionMade or decisionDay > 45)",
+  "requires": "daysElapsed > 45",
+  "examples": [
+    {
+      "input": {
+        "decisionMade": false,
+        "decisionDay": 0,
+        "daysElapsed": 46
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionMade": false,
+        "decisionDay": 0,
+        "daysElapsed": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": false,
+        "decisionDay": 0,
+        "daysElapsed": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "decisionDay": 30,
+        "daysElapsed": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "decisionDay": 45,
+        "daysElapsed": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "decisionDay": 46,
+        "daysElapsed": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionMade": false,
+        "decisionDay": 0,
+        "daysElapsed": 120
+      },
+      "supports": true
+    }
+  ]
+}
