@@ -1,0 +1,151 @@
+{
+  "source": "R3098661L3135:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בבניין רב-קומות יהיו שני חדרי מדרגות מוגנים לפחות; כל חדר מדרגות נוסף שאינו נדרש לפי [[$ לתוספת|חלק זה]], מותר שיהיה חדר מדרגות שאינו מוגן.\n: (ב) ניתן להתקין מערכת מדרגות חוץ במקום אחד מחדרי המדרגות המוגנים, בתנאי שהמרחק הנמדד על מסלול ההליכה בין כל נקודה בכל קומה בבניין לבין דלת אש של חדר המדרגות המוגן הקרוב, אינו עולה על 30 מטרים.",
+  "effect": "Tests whether a multi-storey building meets the two-stairwell minimum of item 3.7.1.3: at least two protected stairwells, or one protected stairwell with an external stair system in place of the other, where no point on any floor is more than 30 metres along the walking route from the fire door of the nearest protected stairwell.",
+  "limits": "Covers only this minimum. Other provisions may require more protected stairwells, and that is not tested. Nor are the build rules for protected or external stairs, or the leave for extra stairwells to be unprotected. Height is in whole centimetres, from the determining entrance level to the entrance level of the highest occupied floor reached by a shared stairwell (regulation 1), leaving out any duplex storey that item 3.7.1.1 excludes. The walking distance is the longest one over all points on all floors, in whole centimetres rounded up. The item says מערכת מדרגות חוץ, which differs from the defined term מערכת מדרגות חיצונית used in item 3.2.4. Whether they mean the same is open, and the input is taken as given. With two or more protected stairwells the 30 m condition is not tested, even if an external stair stands in for a further one that other provisions require. Claims nothing where a residential roof addition took the building past 29 m, because item 3.8.30.3(2) then applies the high-building stairwell rules. Claims nothing for a stepped residential building on a slope with a direct exit from every dwelling (item 3.8.6.2). How far that exemption reaches is open. Which permits the current Part C governs, including commencement and transition, is an input. A failed test leaves other grounds open.",
+  "facts": {
+    "currentPartCApplies": "Bool",
+    "entranceToTopFloorCm": "Nat",
+    "passed29mByRoofAddition": "Bool",
+    "exemptSteppedSlopeBuilding": "Bool",
+    "protectedStairwells": "Nat",
+    "externalStairInPlaceOfOne": "Bool",
+    "longestWalkToProtectedDoorCm": "Nat"
+  },
+  "when": "currentPartCApplies and entranceToTopFloorCm > 2900 and not passed29mByRoofAddition and not exemptSteppedSlopeBuilding and (protectedStairwells >= 2 or (protectedStairwells == 1 and externalStairInPlaceOfOne and longestWalkToProtectedDoorCm <= 3000))",
+  "requires": "protectedStairwells >= 1",
+  "examples": [
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 6000,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 1,
+        "externalStairInPlaceOfOne": true,
+        "longestWalkToProtectedDoorCm": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 6000,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 1,
+        "externalStairInPlaceOfOne": true,
+        "longestWalkToProtectedDoorCm": 3001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 6000,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 1,
+        "externalStairInPlaceOfOne": false,
+        "longestWalkToProtectedDoorCm": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 6000,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 0,
+        "externalStairInPlaceOfOne": true,
+        "longestWalkToProtectedDoorCm": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 6000,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 2,
+        "externalStairInPlaceOfOne": false,
+        "longestWalkToProtectedDoorCm": 4500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 6000,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 3,
+        "externalStairInPlaceOfOne": false,
+        "longestWalkToProtectedDoorCm": 4500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 2901,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 2,
+        "externalStairInPlaceOfOne": false,
+        "longestWalkToProtectedDoorCm": 4500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 2900,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 2,
+        "externalStairInPlaceOfOne": false,
+        "longestWalkToProtectedDoorCm": 4500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 6000,
+        "passed29mByRoofAddition": true,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 2,
+        "externalStairInPlaceOfOne": false,
+        "longestWalkToProtectedDoorCm": 4500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "entranceToTopFloorCm": 6000,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": true,
+        "protectedStairwells": 2,
+        "externalStairInPlaceOfOne": false,
+        "longestWalkToProtectedDoorCm": 4500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": false,
+        "entranceToTopFloorCm": 6000,
+        "passed29mByRoofAddition": false,
+        "exemptSteppedSlopeBuilding": false,
+        "protectedStairwells": 2,
+        "externalStairInPlaceOfOne": false,
+        "longestWalkToProtectedDoorCm": 4500
+      },
+      "supports": false
+    }
+  ]
+}
