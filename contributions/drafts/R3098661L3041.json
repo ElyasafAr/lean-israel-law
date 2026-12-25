@@ -1,0 +1,279 @@
+{
+  "source": "R3098661L3041:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "שטח נטו של פתח שחרור עשן הנפתח באמצעות מנגנון אוטומטי, יהיה 2% לפחות משטח חלק הבניין שהוא משרת או 0.3 מ\"ר לפחות, הגדול מביניהם, זולת אם נאמר אחרת בתקנות אלה; ואולם בחלק מבניין שמותקנת בו מערכת מתזים, ניתן להקטין את שטח הפתח נטו, כך שלא יפחת מ-1.5% משטח חלק הבניין שהוא משרת.\n: (ב) מנגנון אוטומטי כאמור בפרט משנה (א) יופעל על ידי אחת מן השיטות האלה:\n:: (1) פיקוד מגלאי אש ועשן;\n:: (2) פיקוד מרגש זרימה של מערכת מתזים;\n:: (3) הפעלה מקומית על ידי נתיך טרמי;\n:: (4) הפעלה ידנית מרחוק.",
+  "effect": "Tests whether one automatically opened smoke release opening that alone serves a building part meets item 3.5.1.3: a net area of at least 0.3 square metres and at least 2% of the served floor area (1.5% where that part has sprinklers), with the mechanism operated by one of the four listed methods.",
+  "limits": "Assumes smoke control is required in the part (§3.5.1.1). All facts concern the same opening and the part it serves. Several openings whose total area meets the requirement (§3.5.1.8) are not modelled. The text does not settle whether the 0.3 square metre floor survives the sprinkler reduction; the rule keeps it, so a smaller opening in a sprinklered part is left unanswered. A different requirement elsewhere in these regulations, and a system with an engineering analysis approved by the fire authority (§3.5.1.9), are left outside the rule. Items that set their own requirement for the opening, so that otherwiseProvided is true, include 3.7.2.1(2)-(3) (protected stairwells in high and multi-storey buildings), 3.5.3.1(2) (public passage in a mall) and 3.8.26.2(c) (stairwells in lower residential buildings); the list may not be complete. For floor lobbies in high and multi-storey buildings, 3.7.2.1(1) states no different size, so otherwiseProvided stays false, but the only automatic mechanism it names is one operated by a fire and smoke detection system (Israeli Standard 1220 part 3). The rule does not test this, so a supporting result for such a lobby whose mechanism that system does not operate does not satisfy that item. Floor area is in whole square metres, any fraction rounded up, and the net opening in whole square centimetres, any fraction rounded down. How areas are measured, whether the mechanism works and whether a sprinkler system exists for the flow sensor method are not checked. Commencement and transition of the תשס\"ח-5 amendment are not in the staged source and are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "smokeControlRequired": "Bool",
+    "openedByAutomaticMechanism": "Bool",
+    "otherwiseProvided": "Bool",
+    "underApprovedEngineeringAnalysis": "Bool",
+    "partSprinklered": "Bool",
+    "operatedByFireSmokeDetectors": "Bool",
+    "operatedBySprinklerFlowSensor": "Bool",
+    "operatedByLocalThermalFuse": "Bool",
+    "operatedManuallyFromRemote": "Bool",
+    "floorAreaM2": "Nat",
+    "netOpeningCm2": "Nat"
+  },
+  "when": "smokeControlRequired and openedByAutomaticMechanism and not otherwiseProvided and not underApprovedEngineeringAnalysis and (operatedByFireSmokeDetectors or operatedBySprinklerFlowSensor or operatedByLocalThermalFuse or operatedManuallyFromRemote) and netOpeningCm2 >= 3000 and (netOpeningCm2 >= floorAreaM2 * 200 or (partSprinklered and netOpeningCm2 >= floorAreaM2 * 150))",
+  "requires": "netOpeningCm2 >= 3000 and netOpeningCm2 >= floorAreaM2 * 150",
+  "examples": [
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 20000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 19999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": true,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 15000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": true,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 14999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 15000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 10,
+        "netOpeningCm2": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 10,
+        "netOpeningCm2": 2999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": true,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 10,
+        "netOpeningCm2": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": true,
+        "operatedByFireSmokeDetectors": false,
+        "operatedBySprinklerFlowSensor": true,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 20000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": false,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": true,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 20000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": false,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": true,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 20000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": false,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 20000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": false,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 20000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": true,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 20000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeControlRequired": true,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": true,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 20000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeControlRequired": false,
+        "openedByAutomaticMechanism": true,
+        "otherwiseProvided": false,
+        "underApprovedEngineeringAnalysis": false,
+        "partSprinklered": false,
+        "operatedByFireSmokeDetectors": true,
+        "operatedBySprinklerFlowSensor": false,
+        "operatedByLocalThermalFuse": false,
+        "operatedManuallyFromRemote": false,
+        "floorAreaM2": 100,
+        "netOpeningCm2": 20000
+      },
+      "supports": false
+    }
+  ]
+}
