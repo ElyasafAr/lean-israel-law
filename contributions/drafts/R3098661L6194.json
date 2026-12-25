@@ -1,0 +1,343 @@
+{
+  "source": "R3098661L6194:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בבניין ציבורי חדש הנועד לשמש מקום להתקהלות שמותקנים בו מקומות ישיבה מקובעים, לא יפחת מספרם של מקומות החניה הנגישים ממספר מקומות הישיבה המיוחדים כמשמעותם [[$ פרק זה חלק זה לתוספת|בסימן י\"ג]]",
+  "effect": "Tests whether a new public assembly building with fixed seats has at least as many accessible parking spaces as special seating places, the floor in item 8.115 of the Second Schedule.",
+  "limits": "Only this floor is tested, not whether the parking as a whole complies. All inputs describe the same building. newPublicBuilding means a new public building under Chapter A of Part 8A1; it is false for an existing building as defined in item 8.30, including the changes during construction left out by item 8.43. The date this Part began is not stated in the staged text. permitAssemblyPersons and partCAssemblyPurpose follow the definition of an assembly place in regulation 1: the permit intends the building, wholly or partly, for assembly of 50 or more people for a purpose listed in Part C. requiredSpecialSeats is the minimum from item 8.210 for this building, worked out outside the model, and is never below 2. installedSpecialSeats is the number of special seating places actually provided. The text can be read to mean either number, so the rule asks for enough spaces to cover both. coveredByItem8231 and coveredByItem8232 say the building falls within those exemptions; exemptionBarredByItem8230 says item 8.230 stops them from applying. individualExemptionApplies means an exemption from this requirement was granted under item 8.239 and applies despite item 8.230. accessibleSpaces counts accessible parking spaces for this building; whether spaces outside the plot under item 8.117 count is left to the caller. The table in item 8.110(e), which may require more, the split between regular and tall vehicles, location and slope rules, and mixed-use division under item 8.32 are not modeled. The words 'notwithstanding the Parking Regulations' mean those regulations do not lower this floor. A false result means this passage alone does not establish that the floor is met.",
+  "facts": {
+    "newPublicBuilding": "Bool",
+    "permitAssemblyPersons": "Nat",
+    "partCAssemblyPurpose": "Bool",
+    "fixedSeatsInstalled": "Bool",
+    "coveredByItem8231": "Bool",
+    "coveredByItem8232": "Bool",
+    "exemptionBarredByItem8230": "Bool",
+    "individualExemptionApplies": "Bool",
+    "requiredSpecialSeats": "Nat",
+    "installedSpecialSeats": "Nat",
+    "accessibleSpaces": "Nat"
+  },
+  "when": "newPublicBuilding and permitAssemblyPersons >= 50 and partCAssemblyPurpose and fixedSeatsInstalled and (not (coveredByItem8231 or coveredByItem8232) or exemptionBarredByItem8230) and not individualExemptionApplies and requiredSpecialSeats >= 2 and accessibleSpaces >= requiredSpecialSeats and accessibleSpaces >= installedSpecialSeats",
+  "requires": "accessibleSpaces >= requiredSpecialSeats and accessibleSpaces >= installedSpecialSeats",
+  "examples": [
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 5,
+        "accessibleSpaces": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 5,
+        "accessibleSpaces": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 1,
+        "accessibleSpaces": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 2,
+        "installedSpecialSeats": 2,
+        "accessibleSpaces": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 1,
+        "installedSpecialSeats": 1,
+        "accessibleSpaces": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 50,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 49,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": false,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": false,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": false,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": true,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": true,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": true,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": true,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": true,
+        "exemptionBarredByItem8230": true,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": true,
+        "individualExemptionApplies": false,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": false,
+        "individualExemptionApplies": true,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "permitAssemblyPersons": 400,
+        "partCAssemblyPurpose": true,
+        "fixedSeatsInstalled": true,
+        "coveredByItem8231": false,
+        "coveredByItem8232": false,
+        "exemptionBarredByItem8230": true,
+        "individualExemptionApplies": true,
+        "requiredSpecialSeats": 3,
+        "installedSpecialSeats": 3,
+        "accessibleSpaces": 3
+      },
+      "supports": false
+    }
+  ]
+}
