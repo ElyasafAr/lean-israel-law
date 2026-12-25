@@ -1,0 +1,343 @@
+{
+  "source": "R3099035L1239:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (א) הליכי חדלות פירעון שנפתחו בידי יחיד בעל חובות בסכום נמוך יתנהלו בלשכת ההוצאה לפועל שבה פועל מסלול חדלות פירעון, במחוז שבו נפתחו מרבית תיקי הוצאה לפועל נגד היחיד; בהעדר מחוז כאמור - יתנהלו ההליכים במחוז שבו מתגורר היחיד או שבו נמצאים מקום עסקו העיקרי או נכסיו, ובהעדר מחוז כאמור - בירושלים.",
+  "effect": "נבדק אם לשכת הוצאה לפועל מסוימת היא לשכה שבה יתנהלו, לפי סעיף 189(א), הליכי חדלות פירעון שפתח יחיד בעל חובות בסכום נמוך לפי סעיף 187: לשכה שפועל בה מסלול חדלות פירעון, במחוז התיקים, ובהעדרו במחוז הזיקה, ובהעדרו בירושלים.",
+  "limits": "העובדות מתייחסות לאותו יחיד, הליך ולשכה. openedUnderSection187 אמת כשהיחיד עצמו פתח את ההליך לפני רשם ההוצאה לפועל באחת מדרכי סעיף 187, לרבות צו מטעמים מיוחדים לפי סעיף 187(ב). הוא שקרי להליך שבו נתן הממונה את הצו לבקשת היחיד, גם אם התברר שסכום החובות נמוך והממונה ממשיך לנהלו (סעיף 182), ולהליך לבקשת נושה או היועץ המשפטי לממשלה. openedByLowDebtIndividual הוא סיווג נתון לפי סעיף 186 של מי שפתח את ההליך. individualDied אמת כשהיחיד נפטר, לפני מתן הצו או אחריו: לרשם ההוצאה לפועל אין סמכות לגבי הליכי חדלות פירעון של יחיד שנפטר (סעיף 202(3)); אחרי צו ההליך נמשך באחריות הממונה (סעיפים 177(ה)(1) ו-178), ולפני צו ניהול העיזבון בהליך טעון בקשה לפי סעיף 177. managementTransferred נכון לאחר העברת הניהול לבית המשפט (סעיף 207) או לממונה (סעיף 208). proceedingStartYmd הוא יום פתיחת ההליך בצורת YYYYMMDD; 15.9.2019 חושב כ-18 חודשים מפרסום החוק ביום 15.3.2018 (סעיף 373(א)), והליך פשיטת רגל שהיה תלוי ועומד ערב יום התחילה נשאר בדין הקודם (סעיף 373(ב)). מניחים שההליך עדיין תלוי ועומד; ביטולו או סיומו אינם נבדקים. filesTotal הוא מספר תיקי ההוצאה לפועל שנפתחו נגד היחיד, ו-filesInOfficeDistrict מספרם במחוז הלשכה. \"מרבית\" ניתנת לקריאה כרוב או כמספר הגדול ביותר, ולכן הכלל תומך במחוז התיקים רק כשיש בו יותר ממחציתם, ועובר לזיקות רק כשאין תיקים כלל; פיזור ללא רוב, לרבות שוויון, אינו נתמך. connectionDistricts הוא מספר המחוזות השונים שבהם היחיד מתגורר או שבהם מקום עסקו העיקרי או נכסיו; כשיש יותר מאחד הנוסח אינו קובע סדר ביניהם והכלל אינו תומך באף לשכה. המועד לבחינת התיקים והזיקות ומנייתם של תיקים סגורים אינם נקבעים כאן. חלוקת המחוזות לפי סעיף 2(ג) לחוק ההוצאה לפועל והפרסום ברשומות (סעיף 189(ב)) אינם נבדקים. הגשת בקשות ומסמכים בכל לשכה (סעיף 189(ג)) היא עניין נפרד. תוצאה שלילית אינה קובעת שההתנהלות בלשכה פסולה.",
+  "facts": {
+    "proceedingStartYmd": "Nat",
+    "openedUnderSection187": "Bool",
+    "openedByLowDebtIndividual": "Bool",
+    "individualDied": "Bool",
+    "managementTransferred": "Bool",
+    "officeHasInsolvencyTrack": "Bool",
+    "filesTotal": "Nat",
+    "filesInOfficeDistrict": "Nat",
+    "connectionDistricts": "Nat",
+    "officeInConnectionDistrict": "Bool",
+    "officeInJerusalem": "Bool"
+  },
+  "when": "proceedingStartYmd >= 20190915 and openedUnderSection187 and openedByLowDebtIndividual and not individualDied and not managementTransferred and officeHasInsolvencyTrack and filesInOfficeDistrict <= filesTotal and (filesInOfficeDistrict * 2 > filesTotal or (filesTotal == 0 and ((connectionDistricts == 1 and officeInConnectionDistrict) or (connectionDistricts == 0 and officeInJerusalem))))",
+  "requires": "officeHasInsolvencyTrack and filesInOfficeDistrict <= filesTotal",
+  "examples": [
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 4,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 4,
+        "filesInOfficeDistrict": 2,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 1,
+        "filesInOfficeDistrict": 1,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 0,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": true,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 0,
+        "connectionDistricts": 0,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 2,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 0,
+        "filesInOfficeDistrict": 0,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": true,
+        "officeInJerusalem": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 0,
+        "filesInOfficeDistrict": 0,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 0,
+        "filesInOfficeDistrict": 0,
+        "connectionDistricts": 0,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 0,
+        "filesInOfficeDistrict": 0,
+        "connectionDistricts": 0,
+        "officeInConnectionDistrict": true,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 0,
+        "filesInOfficeDistrict": 0,
+        "connectionDistricts": 2,
+        "officeInConnectionDistrict": true,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 0,
+        "filesInOfficeDistrict": 0,
+        "connectionDistricts": 2,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190914,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": false,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": true,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": false,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190915,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": false,
+        "openedByLowDebtIndividual": true,
+        "individualDied": false,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200101,
+        "openedUnderSection187": true,
+        "openedByLowDebtIndividual": true,
+        "individualDied": true,
+        "managementTransferred": false,
+        "officeHasInsolvencyTrack": true,
+        "filesTotal": 5,
+        "filesInOfficeDistrict": 3,
+        "connectionDistricts": 1,
+        "officeInConnectionDistrict": false,
+        "officeInJerusalem": false
+      },
+      "supports": false
+    }
+  ]
+}
