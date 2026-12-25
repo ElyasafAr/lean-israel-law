@@ -1,0 +1,95 @@
+{
+  "source": "R3099041L4802:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא עשתה כן תוך ששים ימים כאמור – יראו את התכנית שהוגשה כמאושרת על־ידי הועדה",
+  "effect": "The submitted road plan is deemed approved by the committee under this section.",
+  "limits": "Covers only deemed approval after the committee did not condition a qualifying road plan on a route change within 60 days. Whether the roads were set in one of the listed plans is an external legal judgment. The phrase 'derived from it' is read as covering a detailed plan derived from a qualifying outline plan. Day 60 is treated as still within the period, so more than 60 days must have passed. How days are counted, and whether the period can be suspended or extended, is not modeled. The conditioning fact means that the committee made approval conditional on a route change within the period. Whether a condition that exceeds 750 metres, is not needed to protect agricultural land, or changes the plan substantially still prevents deemed approval is unresolved here. A refusal is not treated as such a condition. Appeals under §§12 and 14, the reservation of other laws in §15, and any approvals required elsewhere are not modeled. A false result does not mean the plan is not approved, since express approval and other grounds remain open.",
+  "facts": {
+    "submittedForApproval": "Bool",
+    "roadsSetInNationalRoadOutlinePlan": "Bool",
+    "roadsSetInOtherOutlinePlan": "Bool",
+    "roadsSetInDerivedDetailedPlan": "Bool",
+    "daysSinceSubmission": "Nat",
+    "routeChangeConditionSetWithin60Days": "Bool"
+  },
+  "when": "submittedForApproval and (roadsSetInNationalRoadOutlinePlan or roadsSetInOtherOutlinePlan or roadsSetInDerivedDetailedPlan) and daysSinceSubmission > 60 and not routeChangeConditionSetWithin60Days",
+  "requires": "submittedForApproval and daysSinceSubmission > 60",
+  "examples": [
+    {
+      "input": {
+        "submittedForApproval": true,
+        "roadsSetInNationalRoadOutlinePlan": true,
+        "roadsSetInOtherOutlinePlan": false,
+        "roadsSetInDerivedDetailedPlan": false,
+        "daysSinceSubmission": 61,
+        "routeChangeConditionSetWithin60Days": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedForApproval": true,
+        "roadsSetInNationalRoadOutlinePlan": true,
+        "roadsSetInOtherOutlinePlan": false,
+        "roadsSetInDerivedDetailedPlan": false,
+        "daysSinceSubmission": 60,
+        "routeChangeConditionSetWithin60Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedForApproval": true,
+        "roadsSetInNationalRoadOutlinePlan": false,
+        "roadsSetInOtherOutlinePlan": true,
+        "roadsSetInDerivedDetailedPlan": false,
+        "daysSinceSubmission": 90,
+        "routeChangeConditionSetWithin60Days": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedForApproval": true,
+        "roadsSetInNationalRoadOutlinePlan": false,
+        "roadsSetInOtherOutlinePlan": false,
+        "roadsSetInDerivedDetailedPlan": true,
+        "daysSinceSubmission": 75,
+        "routeChangeConditionSetWithin60Days": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedForApproval": true,
+        "roadsSetInNationalRoadOutlinePlan": false,
+        "roadsSetInOtherOutlinePlan": false,
+        "roadsSetInDerivedDetailedPlan": false,
+        "daysSinceSubmission": 90,
+        "routeChangeConditionSetWithin60Days": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedForApproval": true,
+        "roadsSetInNationalRoadOutlinePlan": true,
+        "roadsSetInOtherOutlinePlan": false,
+        "roadsSetInDerivedDetailedPlan": false,
+        "daysSinceSubmission": 90,
+        "routeChangeConditionSetWithin60Days": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedForApproval": false,
+        "roadsSetInNationalRoadOutlinePlan": true,
+        "roadsSetInOtherOutlinePlan": false,
+        "roadsSetInDerivedDetailedPlan": false,
+        "daysSinceSubmission": 90,
+        "routeChangeConditionSetWithin60Days": false
+      },
+      "supports": false
+    }
+  ]
+}
