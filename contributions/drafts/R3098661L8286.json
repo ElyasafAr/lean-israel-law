@@ -1,0 +1,175 @@
+{
+  "source": "R3098661L8286:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": ": (2) חלל מוגן אש יופרד משאר שטחי הקומה הגובלים בו, בקירות עמידי אש -\n:: (א) למשך שעה אחת לפחות - בבניינים נמוכים ובחדרים הקושרים עד 4 קומות:\n:: (ב) למשך שעתיים לפחות - בבניינים גבוהים ובחללים הקושרים למעלה מ-4 קומות;",
+  "effect": "For an existing stairwell in a historic building that must serve as a protected stairwell, tests whether the walls separating its fire-protected space from the rest of the floor meet the fire-resistance time in item 5.04(2). The test accepts two hours or more, and one hour only when the building is low and the space also links at most four floors; it claims nothing otherwise below two hours, or where a works permit lets those walls depart from the item.",
+  "limits": "Models only paragraph (2) of item 5.04 of the Fifth Schedule. Paragraphs (1) and (3) to (6) are not tested, including which adjoining spaces may join the protected space, openings, smoke release, materials and guardrails. All inputs concern one stairwell and its protected space; the wall input is the lowest rating, in whole minutes rounded down, of any wall separating it from the adjoining floor areas. Whether the stairwell must be protected, because of the building's height or type, is decided under the second schedule. Historic building is read within the schedule's definition of historic structure. Low building is not defined in the text read for this draft and is an outside judgment; a high or multi-storey building under regulation 1 is assumed not to be low. The text does not say whether a low building and a space linking up to four floors are both needed for one hour, or either is enough, so the rule claims nothing for mixed cases below two hours. It says rooms in (a) and spaces in (b); both are read as this protected space. Floor counting is not explained. Regulation 1 gives a 90-minute default for fire-resistant elements; the times stated in this item are used instead. The cited item 7.00.01 shows its definition as deleted, and regulation 1 defines protected stairwell. Item 2.10(d) sends such stairwells to item 5.05, apparently meaning 5.04, and item 2.10(c) is not read as removing this duty. Regulation 57(c) of the Building Licensing Regulations (revision 3024042, outside this source) lets the licensing authority permit works at a site, other than erecting a new building there, that depart from the Fifth Schedule, on two opinions. departureFromItemPermitted means a valid works permit of that kind lets these separating walls depart from item 5.04(2); its conditions are not tested. No commencement or transition date is stated. The schedule heading cites regulation 17A, shown as repealed; the draft assumes the schedule applies. A failed test leaves other grounds open.",
+  "facts": {
+    "existingStairwell": "Bool",
+    "inHistoricBuilding": "Bool",
+    "requiredAsProtectedStairwellForHeightOrType": "Bool",
+    "departureFromItemPermitted": "Bool",
+    "buildingIsLow": "Bool",
+    "floorsLinkedBySpace": "Nat",
+    "lowestSeparatingWallResistanceMinutes": "Nat"
+  },
+  "when": "existingStairwell and inHistoricBuilding and requiredAsProtectedStairwellForHeightOrType and not departureFromItemPermitted and (lowestSeparatingWallResistanceMinutes >= 120 or (lowestSeparatingWallResistanceMinutes >= 60 and buildingIsLow and floorsLinkedBySpace <= 4))",
+  "requires": "lowestSeparatingWallResistanceMinutes >= 60",
+  "examples": [
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": true,
+        "floorsLinkedBySpace": 3,
+        "lowestSeparatingWallResistanceMinutes": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": true,
+        "floorsLinkedBySpace": 4,
+        "lowestSeparatingWallResistanceMinutes": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": true,
+        "floorsLinkedBySpace": 5,
+        "lowestSeparatingWallResistanceMinutes": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": true,
+        "floorsLinkedBySpace": 4,
+        "lowestSeparatingWallResistanceMinutes": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": false,
+        "floorsLinkedBySpace": 3,
+        "lowestSeparatingWallResistanceMinutes": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": false,
+        "floorsLinkedBySpace": 6,
+        "lowestSeparatingWallResistanceMinutes": 119
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": false,
+        "floorsLinkedBySpace": 6,
+        "lowestSeparatingWallResistanceMinutes": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": false,
+        "floorsLinkedBySpace": 3,
+        "lowestSeparatingWallResistanceMinutes": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": true,
+        "floorsLinkedBySpace": 5,
+        "lowestSeparatingWallResistanceMinutes": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingStairwell": false,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": true,
+        "floorsLinkedBySpace": 3,
+        "lowestSeparatingWallResistanceMinutes": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": false,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": true,
+        "floorsLinkedBySpace": 3,
+        "lowestSeparatingWallResistanceMinutes": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": false,
+        "departureFromItemPermitted": false,
+        "buildingIsLow": true,
+        "floorsLinkedBySpace": 3,
+        "lowestSeparatingWallResistanceMinutes": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingStairwell": true,
+        "inHistoricBuilding": true,
+        "requiredAsProtectedStairwellForHeightOrType": true,
+        "departureFromItemPermitted": true,
+        "buildingIsLow": true,
+        "floorsLinkedBySpace": 3,
+        "lowestSeparatingWallResistanceMinutes": 60
+      },
+      "supports": false
+    }
+  ]
+}
