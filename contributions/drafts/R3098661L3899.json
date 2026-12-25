@@ -1,0 +1,117 @@
+{
+  "source": "R3098661L3899:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "הן יובילו ישירות למוצא בטוח, בתנאי שהמוצא הבטוח יסתיים ביציאה ישירה אל מחוץ לבניין; היציאה מן המוצא הבטוח אל מחוץ לבניין תהיה לפי הדרישות של שני שליש לפחות מתפוסת ההתקהלות",
+  "effect": "The exits of this assembly part meet the exit-destination condition of item 3.9.13.7(c) through the safe-exit alternative in (c)(2).",
+  "limits": "Covers only alternative (c)(2). Exits leading directly outside under (c)(1) can also meet (c), so a false result does not mean (c) is breached. 'This part of the building' is read, from (a), as a part used for assembly that is entered through a public passage or waiting hall; the cinema hall is only an example. 'According to the requirements of at least two thirds of the assembly occupancy' is read as: the exit from the safe exit to the outside is sized for a number of persons that is at least two thirds of that part's occupancy. How occupancy and that sizing are determined is external, as is what counts as a safe exit or a direct exit. All exits of the part are assumed to follow this route; mixing routes (c)(1) and (c)(2) between different exits is not resolved. Door placement and the 100% total width condition in (b), the permission in (a), the drawings and all other fire-safety requirements are not modelled. Meeting (c) does not mean the building complies.",
+  "facts": {
+    "partUsedForAssembly": "Bool",
+    "enteredViaPublicPassageOrWaitingHall": "Bool",
+    "exitsLeadDirectlyToSafeExit": "Bool",
+    "safeExitEndsDirectlyOutside": "Bool",
+    "assemblyOccupancy": "Nat",
+    "finalExitSizedForPersons": "Nat"
+  },
+  "when": "partUsedForAssembly and enteredViaPublicPassageOrWaitingHall and exitsLeadDirectlyToSafeExit and safeExitEndsDirectlyOutside and assemblyOccupancy > 0 and finalExitSizedForPersons * 3 >= assemblyOccupancy * 2",
+  "requires": "exitsLeadDirectlyToSafeExit and safeExitEndsDirectlyOutside",
+  "examples": [
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "enteredViaPublicPassageOrWaitingHall": true,
+        "exitsLeadDirectlyToSafeExit": true,
+        "safeExitEndsDirectlyOutside": true,
+        "assemblyOccupancy": 300,
+        "finalExitSizedForPersons": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "enteredViaPublicPassageOrWaitingHall": true,
+        "exitsLeadDirectlyToSafeExit": true,
+        "safeExitEndsDirectlyOutside": true,
+        "assemblyOccupancy": 300,
+        "finalExitSizedForPersons": 199
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "enteredViaPublicPassageOrWaitingHall": true,
+        "exitsLeadDirectlyToSafeExit": true,
+        "safeExitEndsDirectlyOutside": true,
+        "assemblyOccupancy": 301,
+        "finalExitSizedForPersons": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "enteredViaPublicPassageOrWaitingHall": true,
+        "exitsLeadDirectlyToSafeExit": true,
+        "safeExitEndsDirectlyOutside": true,
+        "assemblyOccupancy": 301,
+        "finalExitSizedForPersons": 201
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "enteredViaPublicPassageOrWaitingHall": true,
+        "exitsLeadDirectlyToSafeExit": true,
+        "safeExitEndsDirectlyOutside": false,
+        "assemblyOccupancy": 300,
+        "finalExitSizedForPersons": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "enteredViaPublicPassageOrWaitingHall": true,
+        "exitsLeadDirectlyToSafeExit": false,
+        "safeExitEndsDirectlyOutside": true,
+        "assemblyOccupancy": 300,
+        "finalExitSizedForPersons": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "enteredViaPublicPassageOrWaitingHall": false,
+        "exitsLeadDirectlyToSafeExit": true,
+        "safeExitEndsDirectlyOutside": true,
+        "assemblyOccupancy": 300,
+        "finalExitSizedForPersons": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": false,
+        "enteredViaPublicPassageOrWaitingHall": true,
+        "exitsLeadDirectlyToSafeExit": true,
+        "safeExitEndsDirectlyOutside": true,
+        "assemblyOccupancy": 300,
+        "finalExitSizedForPersons": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "enteredViaPublicPassageOrWaitingHall": true,
+        "exitsLeadDirectlyToSafeExit": true,
+        "safeExitEndsDirectlyOutside": true,
+        "assemblyOccupancy": 0,
+        "finalExitSizedForPersons": 0
+      },
+      "supports": false
+    }
+  ]
+}
