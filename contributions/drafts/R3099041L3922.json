@@ -1,0 +1,313 @@
+{
+  "source": "R3099041L3922:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "בוצעה עבודה אסורה או שנעשה שימוש אסור, רשאי בית המשפט המוסמך כהגדרתו [[בסעיף 234(ג)]], לבקשת תובע, לצוות על הגורמים המנויים [[בסעיף 243(ג) או (ו)]], לפי העניין, על הפסקת העבודה האסורה או השימוש האסור, או לתת צו לסגירת הבניין או המקום ([[בסימן זה]] – צו הפסקה שיפוטי).",
+  "effect": "Tests whether the competent court may, on a prosecutor's request, give a judicial stop order under §236 against a listed addressee, to stop prohibited work or use or to close the building or place. The court must find prima facie evidence of the work or the use that the order concerns, and an order against the State needs a prior hearing for the Attorney General or a representative.",
+  "limits": "All facts concern one request, one property and one addressee. Input meanings. orderConcernsUse is false for an order aimed at prohibited work and true for one aimed at prohibited use, including a closure order for either. primaFacieWork and primaFacieUse: the court is satisfied that the applicant holds prima facie evidence of that work or use (§236(ב)). listedIn243c and listedIn243f: the addressee is in the list of §243(ג) or §243(ו). barredLocalProsecution: the prosecutor acts for a local committee or authorised local authority in a matter withheld under §254יג, or with a power taken under §254יד without the prior written approval it allows. unheardStateAddressee: the addressee is the State and the Attorney General or a representative was not given a hearing (§259(ג)). Carrying out the work or use (§236(א)) and the prima facie finding (§236(ב)) are kept as separate inputs; this is cautious, since at the request stage the work or use may be shown only prima facie. Prohibited work and use (§203), the competent court (§234(ג) with §228(ב)) and the lists are outside judgments. §243(ו) says a person renting the property as their home is not charged under it; carrying that exception into the addressees of a use order is a cautious reading of an open point, and it is not applied to work orders. Requiring a listed addressee for a closure order is also a cautious reading. Whether §259(א) keeps the State outside the §243 lists altogether is left open. Under §236(ג) no other proceeding under this chapter is needed, so none is an input. Preparatory acts alone fall under §234. The test shows a power, not that the court will use it. Service, appeals, stays (§254ח, §254ט) and breach of the order (§237) are not tested. Commencement and transition provisions of Amendment 116 are not in the pinned source; the draft assumes the current Chapter 10 applies. A failed test is not a finding that an order is void or that no other power exists.",
+  "facts": {
+    "requestedByProsecutor": "Bool",
+    "competentCourt234c": "Bool",
+    "barredLocalProsecution": "Bool",
+    "orderConcernsUse": "Bool",
+    "prohibitedWorkDone": "Bool",
+    "prohibitedUseMade": "Bool",
+    "primaFacieWork": "Bool",
+    "primaFacieUse": "Bool",
+    "listedIn243c": "Bool",
+    "listedIn243f": "Bool",
+    "rentsAsOwnHome": "Bool",
+    "unheardStateAddressee": "Bool"
+  },
+  "when": "requestedByProsecutor and competentCourt234c and not barredLocalProsecution and ((not orderConcernsUse and prohibitedWorkDone and primaFacieWork and listedIn243c) or (orderConcernsUse and prohibitedUseMade and primaFacieUse and listedIn243f and not rentsAsOwnHome)) and not unheardStateAddressee",
+  "requires": "(not orderConcernsUse and primaFacieWork) or (orderConcernsUse and primaFacieUse)",
+  "examples": [
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": true,
+        "prohibitedUseMade": false,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": true,
+        "prohibitedWorkDone": false,
+        "prohibitedUseMade": true,
+        "primaFacieWork": false,
+        "primaFacieUse": true,
+        "listedIn243c": false,
+        "listedIn243f": true,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestedByProsecutor": false,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": true,
+        "prohibitedUseMade": false,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": false,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": true,
+        "prohibitedUseMade": false,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": true,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": true,
+        "prohibitedUseMade": false,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": false,
+        "prohibitedUseMade": false,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": true,
+        "prohibitedUseMade": false,
+        "primaFacieWork": false,
+        "primaFacieUse": true,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": true,
+        "prohibitedUseMade": false,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": false,
+        "listedIn243f": true,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": true,
+        "prohibitedUseMade": false,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": true,
+        "unheardStateAddressee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": true,
+        "prohibitedWorkDone": false,
+        "prohibitedUseMade": false,
+        "primaFacieWork": false,
+        "primaFacieUse": true,
+        "listedIn243c": false,
+        "listedIn243f": true,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": true,
+        "prohibitedWorkDone": false,
+        "prohibitedUseMade": true,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": false,
+        "listedIn243f": true,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": true,
+        "prohibitedWorkDone": false,
+        "prohibitedUseMade": true,
+        "primaFacieWork": false,
+        "primaFacieUse": true,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": true,
+        "prohibitedWorkDone": false,
+        "prohibitedUseMade": true,
+        "primaFacieWork": false,
+        "primaFacieUse": true,
+        "listedIn243c": false,
+        "listedIn243f": true,
+        "rentsAsOwnHome": true,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": true,
+        "prohibitedWorkDone": true,
+        "prohibitedUseMade": false,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": false,
+        "prohibitedUseMade": true,
+        "primaFacieWork": false,
+        "primaFacieUse": true,
+        "listedIn243c": false,
+        "listedIn243f": true,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": false,
+        "prohibitedWorkDone": true,
+        "prohibitedUseMade": false,
+        "primaFacieWork": true,
+        "primaFacieUse": false,
+        "listedIn243c": true,
+        "listedIn243f": false,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByProsecutor": true,
+        "competentCourt234c": true,
+        "barredLocalProsecution": false,
+        "orderConcernsUse": true,
+        "prohibitedWorkDone": false,
+        "prohibitedUseMade": true,
+        "primaFacieWork": false,
+        "primaFacieUse": true,
+        "listedIn243c": false,
+        "listedIn243f": true,
+        "rentsAsOwnHome": false,
+        "unheardStateAddressee": true
+      },
+      "supports": false
+    }
+  ]
+}
