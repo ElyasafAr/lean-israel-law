@@ -1,0 +1,115 @@
+{
+  "source": "R3099041L3465:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "החליטה הועדה המקומית לדחות את התביעה, כולה או חלקה, או החליטה כי בנסיבות הענין אין זה מן הצדק לשלם פיצויים עקב הוראות [[סעיף 200]], רשאי התובע או המשיב, לערור בפני ועדת הערר לפיצויים ולהיטל השבחה תוך 45 ימים מיום המצאת החלטת הועדה המקומית כאמור בסעיף קטן (ב); יושב ראש ועדת ערר לפיצויים ולהיטל השבחה רשאי להאריך את התקופה האמורה מטעמים מיוחדים שיירשמו.",
+  "effect": "Under section 198(d), this person may appeal the local committee's decision to the appeals committee for compensation and betterment levy, as far as party standing, type of decision and timing are concerned.",
+  "limits": "Covers only the appeal route in subsection (d). A false result does not exclude other routes, such as the decisive appraiser track in subsection (e) or other legal remedies. Whether a decision that accepts the claim but offers less than the sum claimed counts as a partial rejection is not resolved here; the input rejectedInWholeOrPart must be decided externally. Who is a claimant under section 197, and who is a respondent as defined in subsection (a), are external judgments. The date of service and the day count are inputs; day 45 is assumed to be within the period, and rules on computing periods (holidays, recesses) are not modelled. extendedLimitDays is the total number of days from service allowed by the chair's extension; the validity of the extension and of its recorded special reasons is assumed from the input. The fee or fee exemption required by subsection (e1) for the appeals committee to accept and hear the appeal is not modelled. Procedural regulations, the merits of the appeal and the further appeal under subsection (g) are omitted.",
+  "facts": {
+    "isClaimant": "Bool",
+    "isRespondent": "Bool",
+    "rejectedInWholeOrPart": "Bool",
+    "foundPaymentUnjustUnderSection200": "Bool",
+    "daysFromServiceToAppeal": "Nat",
+    "chairExtendedForRecordedSpecialReasons": "Bool",
+    "extendedLimitDays": "Nat"
+  },
+  "when": "(isClaimant or isRespondent) and (rejectedInWholeOrPart or foundPaymentUnjustUnderSection200) and (daysFromServiceToAppeal <= 45 or (chairExtendedForRecordedSpecialReasons and daysFromServiceToAppeal <= extendedLimitDays))",
+  "requires": "(isClaimant or isRespondent) and (rejectedInWholeOrPart or foundPaymentUnjustUnderSection200)",
+  "examples": [
+    {
+      "input": {
+        "isClaimant": true,
+        "isRespondent": false,
+        "rejectedInWholeOrPart": true,
+        "foundPaymentUnjustUnderSection200": false,
+        "daysFromServiceToAppeal": 30,
+        "chairExtendedForRecordedSpecialReasons": false,
+        "extendedLimitDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isClaimant": false,
+        "isRespondent": true,
+        "rejectedInWholeOrPart": false,
+        "foundPaymentUnjustUnderSection200": true,
+        "daysFromServiceToAppeal": 45,
+        "chairExtendedForRecordedSpecialReasons": false,
+        "extendedLimitDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "isRespondent": false,
+        "rejectedInWholeOrPart": true,
+        "foundPaymentUnjustUnderSection200": false,
+        "daysFromServiceToAppeal": 46,
+        "chairExtendedForRecordedSpecialReasons": false,
+        "extendedLimitDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "isRespondent": false,
+        "rejectedInWholeOrPart": true,
+        "foundPaymentUnjustUnderSection200": false,
+        "daysFromServiceToAppeal": 60,
+        "chairExtendedForRecordedSpecialReasons": true,
+        "extendedLimitDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "isRespondent": false,
+        "rejectedInWholeOrPart": true,
+        "foundPaymentUnjustUnderSection200": false,
+        "daysFromServiceToAppeal": 61,
+        "chairExtendedForRecordedSpecialReasons": true,
+        "extendedLimitDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "isRespondent": false,
+        "rejectedInWholeOrPart": true,
+        "foundPaymentUnjustUnderSection200": false,
+        "daysFromServiceToAppeal": 50,
+        "chairExtendedForRecordedSpecialReasons": false,
+        "extendedLimitDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimant": false,
+        "isRespondent": false,
+        "rejectedInWholeOrPart": true,
+        "foundPaymentUnjustUnderSection200": false,
+        "daysFromServiceToAppeal": 10,
+        "chairExtendedForRecordedSpecialReasons": false,
+        "extendedLimitDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimant": true,
+        "isRespondent": false,
+        "rejectedInWholeOrPart": false,
+        "foundPaymentUnjustUnderSection200": false,
+        "daysFromServiceToAppeal": 10,
+        "chairExtendedForRecordedSpecialReasons": false,
+        "extendedLimitDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
