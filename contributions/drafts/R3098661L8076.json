@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L8076:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "| rowspan=\"2\" | (2) || 2 || 750\n|-\n| colspan=\"2\" | ובלבד ששתי היציאות מובילות אל החוץ בלא שימוש במדרגות; בכל מקרה אחר יוגבל מספר בני האדם במקום ל-500",
+  "effect": "The number of people in a building, or part of one, served by two exits exceeds the cap set for two exits in item 2.03(b) of the Fifth Schedule (750 if both exits lead outside without using stairs, otherwise 500).",
+  "limits": "Covers only row (2) (exactly two exits) of the table in item 2.03(b). It omits the one-exit, three-exit and four-or-more-exit rows. A false result does not mean the occupancy is lawful: the occupancy factor in 2.03(a) and item 2.02, and the exit width, dimensions, location and escape distance rules in items 2.04 to 2.07, may impose stricter limits. Whether the item applies to the building, how exits are counted, whether an exit counts as leading outside without stairs (for example, by a ramp), and how people are counted are external judgments. Fenced outdoor areas under 2.03(c) and the responsible party's duties under 2.03(d) are not modeled. Transitional provisions and later amendments are not checked beyond the pinned source.",
+  "facts": {
+    "servesBuildingOrPart": "Bool",
+    "exitCount": "Nat",
+    "bothExitsLeadOutsideWithoutStairs": "Bool",
+    "peopleCount": "Nat"
+  },
+  "when": "servesBuildingOrPart and exitCount == 2 and ((bothExitsLeadOutsideWithoutStairs and peopleCount > 750) or (not bothExitsLeadOutsideWithoutStairs and peopleCount > 500))",
+  "requires": "peopleCount > 500",
+  "examples": [
+    {
+      "input": {
+        "servesBuildingOrPart": true,
+        "exitCount": 2,
+        "bothExitsLeadOutsideWithoutStairs": true,
+        "peopleCount": 750
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesBuildingOrPart": true,
+        "exitCount": 2,
+        "bothExitsLeadOutsideWithoutStairs": true,
+        "peopleCount": 751
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servesBuildingOrPart": true,
+        "exitCount": 2,
+        "bothExitsLeadOutsideWithoutStairs": false,
+        "peopleCount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesBuildingOrPart": true,
+        "exitCount": 2,
+        "bothExitsLeadOutsideWithoutStairs": false,
+        "peopleCount": 501
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servesBuildingOrPart": true,
+        "exitCount": 2,
+        "bothExitsLeadOutsideWithoutStairs": true,
+        "peopleCount": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesBuildingOrPart": true,
+        "exitCount": 1,
+        "bothExitsLeadOutsideWithoutStairs": false,
+        "peopleCount": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesBuildingOrPart": true,
+        "exitCount": 3,
+        "bothExitsLeadOutsideWithoutStairs": false,
+        "peopleCount": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesBuildingOrPart": false,
+        "exitCount": 2,
+        "bothExitsLeadOutsideWithoutStairs": false,
+        "peopleCount": 800
+      },
+      "supports": false
+    }
+  ]
+}
