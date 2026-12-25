@@ -1,0 +1,381 @@
+{
+  "source": "R3099035L1618:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (א) התמורה מפדיון או ממימוש הנכס המשועבד תיזקף תחילה לחשבון ההוצאות שהוצאו לשמירת ערכו, להשבחתו ולמימושו, ולאחר מכן לכל אחד מרכיבי החוב המובטח שלהלן, בהתאם לחלקו היחסי בחוב המובטח:\n:: (1) קרן החוב והפרשי הצמדה, ריבית ותוספת פיגורים שנוספו לפני מועד מתן הצו לפתיחת הליכים;\n:: (2) הפרשי הצמדה וריבית בסיסית שנוספו ממועד מתן הצו לפתיחת הליכים עד לפירעון החוב המובטח.",
+  "effect": "Tests the total credited to the secured debt components from the redemption or realisation proceeds of an asset under a fixed charge with no prior or equal charge. It must be what remains after the expenses of preserving, improving and realising that asset, but no more than the components total.",
+  "limits": "Models only the order and overall amount under §250(א). The split between components (א)(1) and (א)(2) by their relative share is not checked, so support does not approve any split. securedComponents is the unpaid total of those two components for one creditor's debt secured on this asset; an arrears addition from the order onward is in neither. The cap at that total relies on §243(ד), which sends a surplus to the estate. proceedsOfFixedChargeAsset means the money is the redemption or realisation proceeds of an asset under a fixed charge (שעבוד קבוע) in favour of this creditor. Floating charges are left outside: §§231, 233(ג) and 234(ב) let proceeding expenses and preferential debts reach floating charge assets (for charges covered by §374, under the older law), and §244 caps them. Lien rights (§253) are not covered. otherChargeRanksAheadOrEqual is any other charge on this asset ranking ahead of or equal to this one (for example under §§65(ד) or 218(1)); the rule then claims nothing. A right in land that serves as an individual debtor's home is excluded: §229(ז) also applies section 38(ג) of the Execution Law on alternative housing, which is not in the source, so whether a housing sum comes out of the proceeds is open. Where a rehabilitation plan was approved for a corporate debtor, distribution follows the plan (§230). proceedingStartYmd is the day the proceeding began, a real date written YYYYMMDD. §373(א) applies the law to proceedings begun from the commencement day, computed as 15.9.2019 (18 months after publication on 15.3.2018); §373(ב) leaves older pending proceedings under the old law. Which expenses count, and each amount, are given in the same whole money units. When expenses exceed the proceeds the rule claims nothing. Crediting is not transfer: under §250(ב) the trustee may hold the proceeds or require a guarantee while the debt claim is undecided. amendedWordingApplies means the current wording (amended תשפ\"ד) governs this proceeding; that amendment's commencement and transition text is not in the source. A false result leaves other grounds open.",
+  "facts": {
+    "amendedWordingApplies": "Bool",
+    "openingOrderGiven": "Bool",
+    "proceedingStartYmd": "Nat",
+    "debtorIsCorporation": "Bool",
+    "rehabPlanApproved": "Bool",
+    "proceedsOfFixedChargeAsset": "Bool",
+    "otherChargeRanksAheadOrEqual": "Bool",
+    "assetIsIndividualDebtorsHome": "Bool",
+    "proceeds": "Nat",
+    "assetExpenses": "Nat",
+    "securedComponents": "Nat",
+    "creditedToComponents": "Nat"
+  },
+  "when": "amendedWordingApplies and openingOrderGiven and proceedingStartYmd >= 20190915 and not (debtorIsCorporation and rehabPlanApproved) and proceedsOfFixedChargeAsset and not otherChargeRanksAheadOrEqual and not assetIsIndividualDebtorsHome and creditedToComponents + assetExpenses <= proceeds and creditedToComponents <= securedComponents and (creditedToComponents + assetExpenses == proceeds or creditedToComponents == securedComponents)",
+  "requires": "creditedToComponents + assetExpenses <= proceeds",
+  "examples": [
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 89
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 300,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 300,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 300,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 199
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 210,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 95,
+        "creditedToComponents": 95
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 300,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 290
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 10,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 9,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": false,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": false,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": true,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": true,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": false,
+        "rehabPlanApproved": true,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": false,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": true,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20190915,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20190914,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "proceedsOfFixedChargeAsset": true,
+        "otherChargeRanksAheadOrEqual": false,
+        "assetIsIndividualDebtorsHome": false,
+        "proceeds": 100,
+        "assetExpenses": 10,
+        "securedComponents": 200,
+        "creditedToComponents": 90
+      },
+      "supports": false
+    }
+  ]
+}
