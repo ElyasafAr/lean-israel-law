@@ -1,0 +1,79 @@
+{
+  "source": "R2962156L1000:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "לגבי דירה שהוחכרה לתקופה שלמעלה מעשרים וחמש שנים - החוכר או חוכר המשנה, לפי הענין, זולת אם נקבע בחוזה החכירה שלענין התקנון לא יראו אותם כבעלי דירה",
+  "effect": "The lessee or sub-lessee of an apartment leased for more than 25 years counts as its apartment owner for the standard rule book, unless the lease contract provides that they are not to be treated as apartment owners for the rule book.",
+  "limits": "standardRuleApplies means the standard rule book governs this point for the house: under section 64 where no rule book is registered or the registered one is silent on it, or under section 77ג. For a house under section 77ג, how this definition interacts with the section 77א definition of apartment owner (which covers written-agreement entitlements, presumes any holder of an apartment is an owner until shown otherwise, and states no lease opt-out) is unresolved. isRelevantLessee is the external choice between lessee and sub-lessee 'as the case may be'. 25 years is counted as 300 months. Renewal options, and whether a sub-lease is measured by its own term, are unresolved. leaseExcludesOwnerStatus means the lease says they are not treated as apartment owners for the rule book. A false result does not decide whether someone else, such as a registered owner, is an apartment owner.",
+  "facts": {
+    "standardRuleApplies": "Bool",
+    "leaseTermMonths": "Nat",
+    "isRelevantLessee": "Bool",
+    "leaseExcludesOwnerStatus": "Bool"
+  },
+  "when": "standardRuleApplies and leaseTermMonths > 300 and isRelevantLessee and not leaseExcludesOwnerStatus",
+  "requires": "leaseTermMonths > 300",
+  "examples": [
+    {
+      "input": {
+        "standardRuleApplies": true,
+        "leaseTermMonths": 588,
+        "isRelevantLessee": true,
+        "leaseExcludesOwnerStatus": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "standardRuleApplies": true,
+        "leaseTermMonths": 301,
+        "isRelevantLessee": true,
+        "leaseExcludesOwnerStatus": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "standardRuleApplies": true,
+        "leaseTermMonths": 300,
+        "isRelevantLessee": true,
+        "leaseExcludesOwnerStatus": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardRuleApplies": true,
+        "leaseTermMonths": 60,
+        "isRelevantLessee": true,
+        "leaseExcludesOwnerStatus": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardRuleApplies": true,
+        "leaseTermMonths": 588,
+        "isRelevantLessee": false,
+        "leaseExcludesOwnerStatus": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardRuleApplies": true,
+        "leaseTermMonths": 588,
+        "isRelevantLessee": true,
+        "leaseExcludesOwnerStatus": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "standardRuleApplies": false,
+        "leaseTermMonths": 588,
+        "isRelevantLessee": true,
+        "leaseExcludesOwnerStatus": false
+      },
+      "supports": false
+    }
+  ]
+}
