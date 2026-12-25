@@ -1,0 +1,115 @@
+{
+  "source": "R3099035L806:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "לא יתקשר בעסקה או יבצע פעולה הכרוכות בקבלת אשראי, ממועד מתן הצו עד תום הליכי חדלות הפירעון, אלא באישור הממונה",
+  "effect": "Section 123 bars the individual from carrying out this credit-involving transaction or action.",
+  "limits": "Whether a transaction or action involves receiving credit is an external legal judgment. The approval fact means a Commissioner approval that actually covers this matter, transaction or action; its validity, scope and any conditions are not modeled, nor is retroactive approval. The subsection (b) exception depends on provisions set by the Commissioner that are not part of this source: whether the expense is a covered subsistence expense and the applicable cap are inputs. The amount is compared with the cap as a single figure (inclusive, in whole currency units); whether the determined amounts are per transaction, cumulative or periodic is unresolved. When there is no applicable determination, the covered-expense fact should be false. The end of the insolvency proceedings is not determined here. Consequences of a breach, the effect on the transaction's validity, the duty in section 124(b) and restrictions under other provisions are omitted. A false result does not mean the transaction is lawful on other grounds.",
+  "facts": {
+    "openingOrderGiven": "Bool",
+    "fromOrderUntilProceedingsEnd": "Bool",
+    "involvesReceivingCredit": "Bool",
+    "commissionerApprovalCovers": "Bool",
+    "coveredSubsistenceExpense": "Bool",
+    "amount": "Nat",
+    "subsistenceCap": "Nat"
+  },
+  "when": "openingOrderGiven and fromOrderUntilProceedingsEnd and involvesReceivingCredit and not commissionerApprovalCovers and not (coveredSubsistenceExpense and amount <= subsistenceCap)",
+  "requires": "openingOrderGiven and fromOrderUntilProceedingsEnd and involvesReceivingCredit and not commissionerApprovalCovers",
+  "examples": [
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "fromOrderUntilProceedingsEnd": true,
+        "involvesReceivingCredit": true,
+        "commissionerApprovalCovers": false,
+        "coveredSubsistenceExpense": false,
+        "amount": 5000,
+        "subsistenceCap": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "fromOrderUntilProceedingsEnd": true,
+        "involvesReceivingCredit": true,
+        "commissionerApprovalCovers": true,
+        "coveredSubsistenceExpense": false,
+        "amount": 5000,
+        "subsistenceCap": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "fromOrderUntilProceedingsEnd": true,
+        "involvesReceivingCredit": true,
+        "commissionerApprovalCovers": false,
+        "coveredSubsistenceExpense": true,
+        "amount": 1000,
+        "subsistenceCap": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "fromOrderUntilProceedingsEnd": true,
+        "involvesReceivingCredit": true,
+        "commissionerApprovalCovers": false,
+        "coveredSubsistenceExpense": true,
+        "amount": 1001,
+        "subsistenceCap": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "fromOrderUntilProceedingsEnd": true,
+        "involvesReceivingCredit": true,
+        "commissionerApprovalCovers": false,
+        "coveredSubsistenceExpense": false,
+        "amount": 500,
+        "subsistenceCap": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "fromOrderUntilProceedingsEnd": true,
+        "involvesReceivingCredit": false,
+        "commissionerApprovalCovers": false,
+        "coveredSubsistenceExpense": false,
+        "amount": 5000,
+        "subsistenceCap": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": false,
+        "fromOrderUntilProceedingsEnd": true,
+        "involvesReceivingCredit": true,
+        "commissionerApprovalCovers": false,
+        "coveredSubsistenceExpense": false,
+        "amount": 5000,
+        "subsistenceCap": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "fromOrderUntilProceedingsEnd": false,
+        "involvesReceivingCredit": true,
+        "commissionerApprovalCovers": false,
+        "coveredSubsistenceExpense": false,
+        "amount": 5000,
+        "subsistenceCap": 1000
+      },
+      "supports": false
+    }
+  ]
+}
