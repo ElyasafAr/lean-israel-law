@@ -1,0 +1,296 @@
+{
+  "source": "R3099041L2084:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "מוסד תכנון שבסמכותו לאשר תכנית, מוסמך, באותה הדרך, לשנותה, לבטלה או להתלותה ובלבד שלמגיש התכנית תינתן, ככל האפשר, הזדמנות להשמיע דעתו.",
+  "effect": "Tests whether section 133 gives a planning institution the power to change, cancel or suspend an approved plan that it has authority to approve, by the same procedure and after giving the plan's submitter a chance to be heard as far as possible. It also checks that the institution may approve this particular change, the seven-year protection of small-flat provisions and the exclusion of plans changed by a security change order.",
+  "limits": "True means only that §133 gives the power. It does not oblige the institution to use it and does not show that the decision is otherwise valid. A failed test leaves other grounds open, such as the district committee's separate power over local plans (§134) or other routes for a local committee to change a plan (§62א), which are not modeled. A change, cancellation or suspension is itself a plan (§1). institutionMayApproveThisChangeCancelOrSuspension is an external judgment that no provision keeps this institution from considering and approving it; for example §62א(ח) bars a local committee from some plans, including while a district plan covering the area under §62א(ז) is noticed or deposited and not finished. Under §63ב(ד), provisions set in a plan under §63ב(ב) on small flats are not changed for seven years from that plan's start unless the conditions of §63ב(ג) were met in that period. Cancelling or suspending them is read cautiously as changing them. s63bcGroundFoundMetWithinSevenYears is true only where a planning institution found in a reasoned decision that a ground in §63ב(ג) was met within the seven years; whether less is enough is left open. sevenYearsLastDay is the last day of the seven years, worked out on the calendar; a value under 2556 days after planStartDay is rejected. Transition rules for §63ב are not modeled. followsApprovalProcedure is an external judgment that the institution used the same way it would approve the plan; which procedure applies when the law changed since the original approval is left open. The submitter is read as the one who submitted the plan being changed, cancelled or suspended; whether it also means whoever submits the change is left open. The opportunity is read as one given before the decision. An opportunity to be heard is enough, whether or not the submitter used it. actionDay is the day of the decision to change, cancel or suspend; planStartDay is the day the plan being changed, cancelled or suspended took effect. Day numbers are on one shared count. hearingWasPossible is an external judgment on 'ככל האפשר'; how full a partial opportunity must be is not graded. §175(י) says sign 9 does not apply to a plan changed by a change order; it is read here as excluding the whole plan, though it may reach only the ordered change. actionChangesCancelsOrSuspendsApprovedPlan narrows the rule: nothing is claimed about a plan not yet approved. Whether the Government, which approves national plans, counts as a planning institution is left to the input. Compensation and publication duties are not modeled.",
+  "facts": {
+    "planningInstitutionWithAuthorityToApproveThisPlan": "Bool",
+    "institutionMayApproveThisChangeCancelOrSuspension": "Bool",
+    "actionChangesCancelsOrSuspendsApprovedPlan": "Bool",
+    "followsApprovalProcedure": "Bool",
+    "planChangedBySecurityOrder": "Bool",
+    "actionAltersS63bSmallFlatProvisionsOfThisPlan": "Bool",
+    "s63bcGroundFoundMetWithinSevenYears": "Bool",
+    "planStartDay": "Nat",
+    "sevenYearsLastDay": "Nat",
+    "actionDay": "Nat",
+    "hearingWasPossible": "Bool",
+    "submitterGivenOpportunityBeforeDecision": "Bool"
+  },
+  "when": "planningInstitutionWithAuthorityToApproveThisPlan and institutionMayApproveThisChangeCancelOrSuspension and actionChangesCancelsOrSuspendsApprovedPlan and followsApprovalProcedure and not planChangedBySecurityOrder and (not actionAltersS63bSmallFlatProvisionsOfThisPlan or s63bcGroundFoundMetWithinSevenYears or (sevenYearsLastDay >= planStartDay + 2556 and actionDay > sevenYearsLastDay)) and (submitterGivenOpportunityBeforeDecision or not hearingWasPossible)",
+  "requires": "submitterGivenOpportunityBeforeDecision or not hearingWasPossible",
+  "examples": [
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": false,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": false,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": false,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": false,
+        "submitterGivenOpportunityBeforeDecision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": false,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": false,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": false,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": false,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": false,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": false,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": false,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": false,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": true,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": false,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": true,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": false,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": false,
+        "submitterGivenOpportunityBeforeDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": true,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": true,
+        "s63bcGroundFoundMetWithinSevenYears": true,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 1000,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": true,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 2657,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": true,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2657,
+        "actionDay": 2658,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": true,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2656,
+        "actionDay": 2657,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": true,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2655,
+        "actionDay": 2700,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitutionWithAuthorityToApproveThisPlan": true,
+        "institutionMayApproveThisChangeCancelOrSuspension": true,
+        "actionChangesCancelsOrSuspendsApprovedPlan": true,
+        "followsApprovalProcedure": true,
+        "planChangedBySecurityOrder": false,
+        "actionAltersS63bSmallFlatProvisionsOfThisPlan": true,
+        "s63bcGroundFoundMetWithinSevenYears": false,
+        "planStartDay": 100,
+        "sevenYearsLastDay": 2660,
+        "actionDay": 2659,
+        "hearingWasPossible": true,
+        "submitterGivenOpportunityBeforeDecision": true
+      },
+      "supports": false
+    }
+  ]
+}
