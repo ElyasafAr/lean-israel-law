@@ -1,0 +1,347 @@
+{
+  "source": "R3098661L3985:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "באזור מגודר מחוץ לבניין, שאינו מקורה, המשמש לפסטיבל, יהיו שתי דרכי מוצא לפחות, נפרדות ומרוחקות זו מזו בשיעור של לפחות שליש אורך האלכסון של האזור המגודר; בעבור תפוסה גדולה מ-6,000 אנשים יהיו 3 דרכי מוצא לפחות; בעבור תפוסה גדולה מ-9,000 אנשים יהיו 4 דרכי מוצא לפחות.",
+  "effect": "Tests whether the exit routes of a fenced, unroofed festival area outside a building meet item 3.9.17.2. It needs at least two separate routes, three above 6,000 people and four above 9,000, spaced at least a third of the area diagonal apart.",
+  "limits": "All inputs describe one fenced area and one set of counted routes. The text does not say whether the one-third spacing covers only the first two routes or every route. This rule asks it of every pair of counted routes, so it claims nothing where only one pair is that far apart. Item 3.2.14.1 measures only the two farthest doors for rooms and floors, which points to a looser reading. Spacing and diagonal are inputs in centimetres. How to measure them, and the diagonal of an irregular area, are not settled here. Festival means the item 3.9.1.1 term, an assembly without chairs or seats. The 50-person test comes from the assembly definition in regulation 1. The excluded-place input is item 3.9.2.1(ב)(1): an open-air place with a business licence where assembly events are held, such as a square, park or beach. An area that will only be fenced for an event, a partial roof and fixed structures inside the area are open readings. Exit width, other location rules such as siman 18, the safety survey above 1,000 people and occupancy calculation are not tested. Assumes the Second Schedule applies, in its current text. A failed test leaves other grounds open.",
+  "facts": {
+    "permitDesignatesAreaForAssemblyOfFiftyOrMore": "Bool",
+    "areaIsFenced": "Bool",
+    "areaIsOutsideBuilding": "Bool",
+    "areaIsWithinPropertyBoundaries": "Bool",
+    "areaHasRoof": "Bool",
+    "areaUsedForFestival": "Bool",
+    "licensedOpenAirEventPlace": "Bool",
+    "countedExitRoutesAreSeparate": "Bool",
+    "occupancy": "Nat",
+    "countedExitRoutes": "Nat",
+    "closestExitSpacingCm": "Nat",
+    "areaDiagonalCm": "Nat"
+  },
+  "when": "permitDesignatesAreaForAssemblyOfFiftyOrMore and areaIsFenced and areaIsOutsideBuilding and areaIsWithinPropertyBoundaries and not areaHasRoof and areaUsedForFestival and not licensedOpenAirEventPlace and countedExitRoutesAreSeparate and countedExitRoutes >= 2 and (occupancy <= 6000 or countedExitRoutes >= 3) and (occupancy <= 9000 or countedExitRoutes >= 4) and areaDiagonalCm > 0 and closestExitSpacingCm * 3 >= areaDiagonalCm",
+  "requires": "countedExitRoutesAreSeparate and countedExitRoutes >= 2 and (occupancy <= 9000 or countedExitRoutes >= 4) and closestExitSpacingCm * 3 >= areaDiagonalCm",
+  "examples": [
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 9999,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 1,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 6000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 6001,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 6001,
+        "countedExitRoutes": 3,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 9000,
+        "countedExitRoutes": 3,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 9001,
+        "countedExitRoutes": 3,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 9001,
+        "countedExitRoutes": 4,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 12000,
+        "countedExitRoutes": 5,
+        "closestExitSpacingCm": 15000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": true,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": true,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": false,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": false,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": false,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": false,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": false,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": false,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 10000,
+        "areaDiagonalCm": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitDesignatesAreaForAssemblyOfFiftyOrMore": true,
+        "areaIsFenced": true,
+        "areaIsOutsideBuilding": true,
+        "areaIsWithinPropertyBoundaries": true,
+        "areaHasRoof": false,
+        "areaUsedForFestival": true,
+        "licensedOpenAirEventPlace": false,
+        "countedExitRoutesAreSeparate": true,
+        "occupancy": 3000,
+        "countedExitRoutes": 2,
+        "closestExitSpacingCm": 0,
+        "areaDiagonalCm": 0
+      },
+      "supports": false
+    }
+  ]
+}
