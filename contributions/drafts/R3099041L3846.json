@@ -1,0 +1,381 @@
+{
+  "source": "R3099041L3846:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יחול צו ההריסה המינהלי גם על העבודה האסורה הנוספת, בלא צורך בהוצאת צו נוסף, אם הורה על כך נותן הצו, ובלבד שאם בוצע צו ההריסה המינהלי – במועד מתן ההוראה לא חלפו יותר משישה חודשים מיום ביצוע ההריסה, ולעניין הריסה בבית מגורים – בית המגורים לא אוכלס או שלא חלפו יותר מ־30 ימים מהיום שאוכלס.",
+  "effect": "Tests whether an administrative demolition order applies also to further prohibited work on the same land, without a new order, on the order giver's direction under §223(א) and (ב). The direction must come within six months of a demolition already carried out and, where an occupied dwelling house is involved, within 30 days of its occupation.",
+  "limits": "All facts concern one order, one further work and one direction. amendment116Applies: chapter 10 as replaced by Amendment 116 is in force and governs the case; its commencement and transition text is not in the source. demolitionOrderStands: an order under §221 was given and not cancelled. furtherProhibitedWork: prohibited work (§203) done after that order was given or carried out, on the land it applies to. inspectorReportAsSubsectionB: a written report to the order giver by an inspector (for a Parks Authority order, its warden, §233) stating that on inspection such work was done, its details, and that the periods have not passed; the statement is required even before execution. demolitionCarriedOut: the demolition had been done when the direction was given. originalOrFurtherWorkInOccupiedDwelling: the demolition under the original order, done or still to be done, or the further work that the direction would demolish, is in a dwelling house occupied by the time of the direction. orderGiverDirected: the giver of the order, satisfied on that report, directed that it apply. orderGiverNotBarred: §254יג and §254יד do not stop that person acting, and against the State only the national enforcement unit acts (§259(ב1)). It is also treated as false for a giver outside that unit where the district committee chair (for an authorisation under a §6ב(ב) national-infrastructure plan, the Infrastructures Committee chair, §6ב(ד)(5)) has determined under §261(ה)(6) that works to build a road structure, or through §261(ה1) a structure accompanying an underground infrastructure line, are being done without an authorisation or against its terms, which applies this chapter to them as it applies to the State; whether that reserves them to the unit is open. Days are counted after the day of demolition, or of the earliest occupation among those dwelling houses, up to the direction. The two limit inputs are the effective lengths of six months and of 30 days after calendar counting, rest days or lawful extension; only minimums of 181 and 30 are checked. Open reading: the dwelling words may belong only to the proviso for a carried-out order and concern only that demolition, or, as in §221(א), may also reach an unexecuted order and the further work. The rule takes the wider reach of the condition, so nothing is claimed when the original demolition or the further work is in a dwelling house occupied for longer than the limit. The words are also read as adding to the six months. Read as replacing the six months, they would allow later directions; that is not claimed. Partial execution is not addressed. Consultation (§225) is not treated as a condition of the direction, and whether an unexecuted order can be extended after the §222(ב) time has run is open. Security-system reservations (siman ג), §223(ג), §224 extensions, stays, service and the original order's validity are not modelled. A false result means only that this rule does not show the order applies.",
+  "facts": {
+    "amendment116Applies": "Bool",
+    "demolitionOrderStands": "Bool",
+    "furtherProhibitedWork": "Bool",
+    "inspectorReportAsSubsectionB": "Bool",
+    "orderGiverDirected": "Bool",
+    "orderGiverNotBarred": "Bool",
+    "demolitionCarriedOut": "Bool",
+    "daysDemolitionToDirection": "Nat",
+    "sixMonthLimitDays": "Nat",
+    "originalOrFurtherWorkInOccupiedDwelling": "Bool",
+    "daysOccupancyToDirection": "Nat",
+    "occupancyLimitDays": "Nat"
+  },
+  "when": "amendment116Applies and demolitionOrderStands and furtherProhibitedWork and inspectorReportAsSubsectionB and orderGiverDirected and orderGiverNotBarred and (not demolitionCarriedOut or (sixMonthLimitDays >= 181 and daysDemolitionToDirection <= sixMonthLimitDays)) and (not originalOrFurtherWorkInOccupiedDwelling or (occupancyLimitDays >= 30 and daysOccupancyToDirection <= occupancyLimitDays))",
+  "requires": "(not demolitionCarriedOut or daysDemolitionToDirection <= sixMonthLimitDays) and (not originalOrFurtherWorkInOccupiedDwelling or daysOccupancyToDirection <= occupancyLimitDays)",
+  "examples": [
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": false,
+        "daysDemolitionToDirection": 900,
+        "sixMonthLimitDays": 0,
+        "originalOrFurtherWorkInOccupiedDwelling": true,
+        "daysOccupancyToDirection": 500,
+        "occupancyLimitDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": false,
+        "daysDemolitionToDirection": 900,
+        "sixMonthLimitDays": 0,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 500,
+        "occupancyLimitDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": false,
+        "daysDemolitionToDirection": 900,
+        "sixMonthLimitDays": 0,
+        "originalOrFurtherWorkInOccupiedDwelling": true,
+        "daysOccupancyToDirection": 30,
+        "occupancyLimitDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": true,
+        "daysOccupancyToDirection": 500,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 181,
+        "sixMonthLimitDays": 181,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 400,
+        "occupancyLimitDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 184,
+        "sixMonthLimitDays": 184,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": true,
+        "daysOccupancyToDirection": 30,
+        "occupancyLimitDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": true,
+        "daysOccupancyToDirection": 32,
+        "occupancyLimitDays": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 182,
+        "sixMonthLimitDays": 181,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 100,
+        "sixMonthLimitDays": 180,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": true,
+        "daysOccupancyToDirection": 31,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": true,
+        "daysOccupancyToDirection": 10,
+        "occupancyLimitDays": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 200,
+        "sixMonthLimitDays": 184,
+        "originalOrFurtherWorkInOccupiedDwelling": true,
+        "daysOccupancyToDirection": 5,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": false,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": false,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": false,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": false,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": false,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": true,
+        "orderGiverNotBarred": false,
+        "demolitionCarriedOut": true,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "demolitionOrderStands": true,
+        "furtherProhibitedWork": true,
+        "inspectorReportAsSubsectionB": true,
+        "orderGiverDirected": false,
+        "orderGiverNotBarred": true,
+        "demolitionCarriedOut": false,
+        "daysDemolitionToDirection": 90,
+        "sixMonthLimitDays": 182,
+        "originalOrFurtherWorkInOccupiedDwelling": false,
+        "daysOccupancyToDirection": 0,
+        "occupancyLimitDays": 30
+      },
+      "supports": false
+    }
+  ]
+}
