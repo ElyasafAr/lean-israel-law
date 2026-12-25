@@ -1,0 +1,277 @@
+{
+  "source": "R3099041L3289:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "מערכת הבטחון לא תזדקק להיתר של הועדה למיתקנים בטחוניים או של כל מוסד תכנון אחר לגבי –\n: (1) מיתקן בטחוני שאיתורו אושר מטעם אגף התכנון של משרד הפנים לפני תחילתו של חוק זה;\n: (2) מיתקן בטחוני נוסף בתחום מיתקן בטחוני קיים, ובלבד שמחמת הקמת המיתקן הבטחוני הנוסף כאמור לא יוטלו מגבלות על אדם אחר, ולא יחולו שינויים במגבלות כאמור שהן קיימות, וייעודו הכללי של המיתקן הבטחוני הנוסף לא יהיה מסוג השונה מסוגו של המיתקן הבטחוני הקיים.",
+  "effect": "Tests whether the security system needs no permit from the Security Installations Committee or any other planning institution for a security installation whose location was approved by or on behalf of the Interior Ministry Planning Division before the Law commenced. It also tests this for an additional security installation inside an existing one not regarded as one under section 177A, if its construction imposes no restriction on another person and changes no existing restriction, and its general purpose is not of a different type from the existing one's.",
+  "limits": "Whether a body belongs to the security system, whether a building, camp or road meets the section 159 definition (including its exclusions for non-security use and places open to the public), and whether general purpose types differ are given facts. Days are whole numbers on one shared count. The commencement day is supplied as an input; section 279 sets it six months after publication in the official gazette, and the date is not computed here. The second route claims nothing where the existing installation is regarded as a security installation under section 177A (privatised government company, transition period), even if it may also meet section 159 in its own right. Section 177A(f) may apply section 172(2) there on size, approval and timing conditions that are not modelled, and section 177A(g) lets the committee grant permits there. Any change to existing restrictions, including a relaxation, is read as a change. Whether the existing installation was lawfully built is not checked. Permits or approvals from bodies that are not planning institutions, other law, and land-use limits such as the coastal environment rules are not addressed. A failed test does not show that a permit is required, because other exemptions may apply.",
+  "facts": {
+    "partyConcernedIsSecuritySystem": "Bool",
+    "installationIsSecurityInstallationUnderSection159": "Bool",
+    "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": "Bool",
+    "locationApprovalDay": "Nat",
+    "lawCommencementDay": "Nat",
+    "additionalInstallationWithinExistingSecurityInstallation": "Bool",
+    "existingInstallationIsRegardedAsSecurityUnderSection177A": "Bool",
+    "itsConstructionImposesRestrictionsOnAnotherPerson": "Bool",
+    "itsConstructionChangesExistingRestrictionsOnOthers": "Bool",
+    "itsGeneralPurposeIsOfDifferentTypeFromExisting": "Bool"
+  },
+  "when": "partyConcernedIsSecuritySystem and installationIsSecurityInstallationUnderSection159 and ((itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision and locationApprovalDay < lawCommencementDay) or (additionalInstallationWithinExistingSecurityInstallation and not existingInstallationIsRegardedAsSecurityUnderSection177A and not itsConstructionImposesRestrictionsOnAnotherPerson and not itsConstructionChangesExistingRestrictionsOnOthers and not itsGeneralPurposeIsOfDifferentTypeFromExisting))",
+  "requires": "(itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision and locationApprovalDay < lawCommencementDay) or (not itsConstructionImposesRestrictionsOnAnotherPerson and not itsConstructionChangesExistingRestrictionsOnOthers and not itsGeneralPurposeIsOfDifferentTypeFromExisting)",
+  "examples": [
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": true,
+        "locationApprovalDay": 100,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": false,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": true,
+        "locationApprovalDay": 199,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": false,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": true,
+        "locationApprovalDay": 200,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": false,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": true,
+        "locationApprovalDay": 201,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": false,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": false,
+        "locationApprovalDay": 100,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": false,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": true,
+        "locationApprovalDay": 100,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": false,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": true,
+        "itsConstructionChangesExistingRestrictionsOnOthers": true,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": false,
+        "locationApprovalDay": 0,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": true,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": false,
+        "locationApprovalDay": 0,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": true,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": true,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": false,
+        "locationApprovalDay": 0,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": true,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": true,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": false,
+        "locationApprovalDay": 0,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": true,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": false,
+        "locationApprovalDay": 0,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": true,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": true,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": true,
+        "locationApprovalDay": 300,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": true,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": false,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": true,
+        "locationApprovalDay": 100,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": false,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": false,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": false,
+        "locationApprovalDay": 0,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": true,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": false,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": true,
+        "locationApprovalDay": 100,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": false,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": false,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": false,
+        "locationApprovalDay": 0,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": true,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": false,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partyConcernedIsSecuritySystem": true,
+        "installationIsSecurityInstallationUnderSection159": true,
+        "itsLocationApprovedByOrOnBehalfOfInteriorPlanningDivision": true,
+        "locationApprovalDay": 100,
+        "lawCommencementDay": 200,
+        "additionalInstallationWithinExistingSecurityInstallation": true,
+        "existingInstallationIsRegardedAsSecurityUnderSection177A": true,
+        "itsConstructionImposesRestrictionsOnAnotherPerson": false,
+        "itsConstructionChangesExistingRestrictionsOnOthers": false,
+        "itsGeneralPurposeIsOfDifferentTypeFromExisting": false
+      },
+      "supports": true
+    }
+  ]
+}
