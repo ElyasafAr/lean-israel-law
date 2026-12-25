@@ -1,0 +1,70 @@
+{
+  "source": "R3098661L5934:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "\"מקום ציבורי חדש\" - מקום ציבורי כמפורט [[בתוספת הראשונה לחוק השוויון]].",
+  "effect": "Tests whether a place counts as a \"new public place\" for part H'1, chapter A: a First Schedule public place, intended for public use, whose first permit for construction or public use was given after the part took effect.",
+  "limits": "Item 8.31 names only the First Schedule. Public use and timing are read in from reg. 1, which adopts s.158ו1(a) of the Planning and Building Law, and from \"existing building\" in item 8.30; the rule claims nothing without them. The Schedule's contents and the commencement day are not in this text and are inputs, with days on one scale. A permit dated on the commencement day is not claimed. firstPermitDay is the earliest permit to build the place or use it as a public place; for a first permit still pending, use its grant day. The same test is meant for a part of a place. Assumes the regulations meant by s.158ו1(d) are this part. Changes during construction under an earlier permit are not claimed, including larger ones that item 8.43 may leave inside the part. Classification only: duties and exemptions (items 8.230 to 8.239) are not decided. A false result leaves other routes open, such as similar public uses (item 8.33) and workplaces (s.158ו1(h)).",
+  "facts": {
+    "listedInFirstSchedule": "Bool",
+    "intendedForPublicUse": "Bool",
+    "partStartDay": "Nat",
+    "firstPermitDay": "Nat"
+  },
+  "when": "listedInFirstSchedule and intendedForPublicUse and firstPermitDay > partStartDay",
+  "requires": "listedInFirstSchedule and firstPermitDay > partStartDay",
+  "examples": [
+    {
+      "input": {
+        "listedInFirstSchedule": true,
+        "intendedForPublicUse": true,
+        "partStartDay": 100,
+        "firstPermitDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedInFirstSchedule": true,
+        "intendedForPublicUse": true,
+        "partStartDay": 100,
+        "firstPermitDay": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedInFirstSchedule": true,
+        "intendedForPublicUse": true,
+        "partStartDay": 100,
+        "firstPermitDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedInFirstSchedule": true,
+        "intendedForPublicUse": true,
+        "partStartDay": 100,
+        "firstPermitDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedInFirstSchedule": false,
+        "intendedForPublicUse": true,
+        "partStartDay": 100,
+        "firstPermitDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedInFirstSchedule": true,
+        "intendedForPublicUse": false,
+        "partStartDay": 100,
+        "firstPermitDay": 200
+      },
+      "supports": false
+    }
+  ]
+}
