@@ -1,0 +1,189 @@
+{
+  "source": "R3098661L4627:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "המקומות המפורטים להלן יוגנו על ידי מערכת כיבוי אש אוטומטית:\n: (1) ביתן, בעל מפלס אחד, מקורה בתקרה, ששטחו גדול מ-30 מ\"ר;\n: (2) כל מפלס, בביתן רב-מפלסי, אם המפלס הגבוה ביותר מקורה בתקרה. לעניין פרט זה, במקרים שבהם המרווח בין ביתני תצוגה קטן מ-3 מטרים, ייחשב השטח כרציף;\n: (3) לעניין פסקה (1), תקרות עשויות מארג פתוח או מצללות, ששטחן הפתוח גדול מ-50% מן השטח הכולל של התקרה, כשפתחים אלו פזורים באופן אחיד, לא ייחשבו כתקרות.",
+  "effect": "יש להגן על ביתן התצוגה, ובביתן רב-מפלסי על כל מפלס בו, במערכת כיבוי אש אוטומטית.",
+  "limits": "multiLevel מציין ביתן רב-מפלסי; אחרת הביתן בעל מפלס אחד. coveredByCeiling מציין שהביתן, ובביתן רב-מפלסי המפלס הגבוה ביותר, מקורה בתקרה. openCeiling מציין תקרה ממארג פתוח או מצללה ששטחה הפתוח גדול מ-50% והפתחים בה פזורים באופן אחיד; פסקה (3) מוציאה אותה רק לעניין ביתן בעל מפלס אחד. בביתן רב-מפלסי עם תקרה כזו הנוסח אינו מכריע, ולכן הכלל אינו נותן תוצאה חיובית. areaDm2 הוא שטח הביתן במאיות מ\"ר, מעוגל כלפי מטה, יחד עם ביתנים שהמרווח ביניהם קטן מ-3 מטרים, שנחשבים שטח רציף. safetySurveyExemption מציין ביתן רב-מפלסי שהפרט אינו חל עליו לפי פרט 3.9.42.5. assemblyUse מציין בניין או חלק בניין המשמש להתקהלות כהגדרתה בתוספת, ו-exhibitionBooth ביתן תצוגה כהגדרתו בפרט 3.9.1.1: חלל או מבנה לתצוגת מוצרים או שירותים, תחום בקירות או בפרגודים. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, לא נמצאה הוראה כזו בחיפוש בתוספת השנייה, והעובדה נשמרת למקרה שקיימת. אז הכלל אינו מכריע. המדידות והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהחובה לא הוכחה מהפרט הזה; ייתכן שהוראה אחרת, למשל סימן י\"א לפרק ד', מחייבת מתזים. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "assemblyUse": "Bool",
+    "exhibitionBooth": "Bool",
+    "otherArrangement": "Bool",
+    "multiLevel": "Bool",
+    "coveredByCeiling": "Bool",
+    "openCeiling": "Bool",
+    "areaDm2": "Nat",
+    "safetySurveyExemption": "Bool"
+  },
+  "when": "assemblyUse and exhibitionBooth and not otherArrangement and coveredByCeiling and not openCeiling and ((not multiLevel and areaDm2 > 3000) or (multiLevel and not safetySurveyExemption))",
+  "requires": "coveredByCeiling and (multiLevel or areaDm2 > 3000)",
+  "examples": [
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": false,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 4000,
+        "safetySurveyExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assemblyUse": false,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": false,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 4000,
+        "safetySurveyExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": false,
+        "otherArrangement": false,
+        "multiLevel": false,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 4000,
+        "safetySurveyExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": true,
+        "multiLevel": false,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 4000,
+        "safetySurveyExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": false,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 3001,
+        "safetySurveyExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": false,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 3000,
+        "safetySurveyExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": false,
+        "coveredByCeiling": true,
+        "openCeiling": true,
+        "areaDm2": 4000,
+        "safetySurveyExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": true,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 2000,
+        "safetySurveyExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": true,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 2000,
+        "safetySurveyExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": true,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 4000,
+        "safetySurveyExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": false,
+        "coveredByCeiling": true,
+        "openCeiling": false,
+        "areaDm2": 4000,
+        "safetySurveyExemption": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": true,
+        "coveredByCeiling": true,
+        "openCeiling": true,
+        "areaDm2": 4000,
+        "safetySurveyExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assemblyUse": true,
+        "exhibitionBooth": true,
+        "otherArrangement": false,
+        "multiLevel": false,
+        "coveredByCeiling": false,
+        "openCeiling": false,
+        "areaDm2": 4000,
+        "safetySurveyExemption": false
+      },
+      "supports": false
+    }
+  ]
+}
