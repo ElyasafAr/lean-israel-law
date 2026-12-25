@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L4429:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בשורת מושבים המשורתת על ידי מעבר בקצה אחד בלבד, יהיה הרוחב המינימלי למעבר בין השורות 40 סנטימטרים; רוחב זה יגדל ב-1.6 סנטימטר בעבור כל מושב נוסף מעבר לנדרש בטבלה 3.9.37.3, אך אין חובה שהרוחב המינימלי בין השורות יהיה גדול מ-56 סנטימטרים.",
+  "effect": "The passage width between rows meets the minimum set by item 3.9.37.4 for a row served by an aisle at one end only in a smoke-protected assembly space.",
+  "limits": "Whether the space is a smoke-protected assembly space (מהתמ\"ע) and how the clear width between rows is measured are external inputs. extraSeats is the number of seats in the row beyond the number set by Table 3.9.37.3; the table is not formalized, so that count must be determined separately. Widths are in whole millimetres (400 mm base, 16 mm per extra seat, 560 mm ceiling on the required minimum). Rows served by aisles at both ends are not covered. Meeting this width does not establish compliance with other requirements, such as maximum row length, common path of travel (3.9.37.5), dead-end aisles or travel distance. A false result only means this rule does not support the conclusion.",
+  "facts": {
+    "smokeProtectedAssembly": "Bool",
+    "aisleAtOneEndOnly": "Bool",
+    "extraSeats": "Nat",
+    "rowPassageWidthMm": "Nat"
+  },
+  "when": "smokeProtectedAssembly and aisleAtOneEndOnly and (rowPassageWidthMm >= extraSeats * 16 + 400 or rowPassageWidthMm >= 560)",
+  "requires": "rowPassageWidthMm >= 400",
+  "examples": [
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "aisleAtOneEndOnly": true,
+        "extraSeats": 0,
+        "rowPassageWidthMm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "aisleAtOneEndOnly": true,
+        "extraSeats": 0,
+        "rowPassageWidthMm": 399
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "aisleAtOneEndOnly": true,
+        "extraSeats": 5,
+        "rowPassageWidthMm": 480
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "aisleAtOneEndOnly": true,
+        "extraSeats": 5,
+        "rowPassageWidthMm": 479
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "aisleAtOneEndOnly": true,
+        "extraSeats": 20,
+        "rowPassageWidthMm": 560
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "aisleAtOneEndOnly": true,
+        "extraSeats": 20,
+        "rowPassageWidthMm": 559
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": false,
+        "aisleAtOneEndOnly": true,
+        "extraSeats": 0,
+        "rowPassageWidthMm": 450
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "smokeProtectedAssembly": true,
+        "aisleAtOneEndOnly": false,
+        "extraSeats": 0,
+        "rowPassageWidthMm": 450
+      },
+      "supports": false
+    }
+  ]
+}
