@@ -1,0 +1,172 @@
+{
+  "source": "R3098661L3281:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": ": (א) מקום שבו בבניין מגורים הכולל חלק בניין שנועד לשימוש אחר נדרשה דרך מוצא אחת בלבד מדירות המגורים, דרך מוצא זו לא תעבור דרך חלק הבניין המיועד לשימוש שאינו למגורים.\n: (ב) על אף האמור בפרט משנה (א) -\n:: (1) בבניין המוגן כולו על ידי מערכת מתזים, אפשר שדרך המוצא תעבור דרך חלק הבניין שאינו משמש למגורים, ובתנאי שדרך המוצא לא תעבור דרך חלל המכיל חומרים מסוכנים;\n:: (2) אפשר שדרך המוצא תעבור דרך חלק הבניין שאינו משמש למגורים בתנאים אלה:\n::: (א) דרך המוצא מדירת המגורים עד חוץ הבניין תופרד על ידי אלמנטים בעלי עמידות אש למשך שעה לפחות למעט דלת הכניסה לדירת המגורים;\n::: (ב) דרך המוצא לא תעבור דרך חלל המכיל חומרים מסוכנים.",
+  "effect": "Tests whether the one required egress route from the dwellings of a mixed-use residential building is consistent with item 3.8.3.1: it either stays out of the non-residential part, or it passes through that part, crosses no space containing hazardous materials, and either the whole building is sprinkler-protected or the route is separated from the dwelling to outside by elements with at least one hour of fire resistance.",
+  "limits": "Applies only where the building includes a part meant for another use and a single egress route was required from the dwellings. That requirement is decided elsewhere. Where more routes are required the rule claims nothing. Paragraphs (b)(1) and (b)(2) are read as alternative permissions. Their hazardous-materials condition is not applied to a route that stays out of the non-residential part. The minutes input is the lowest rating of the elements separating the whole route from the dwelling to outside, 0 if any stretch is unseparated, leaving out only the dwelling's entrance door. Whether other doors in that separation must reach one hour is not decided (item 3.1.1.1 defines a fire door from 30 minutes). Hazardous material has the meaning in item 3.1.1.1 (the Hazardous Substances Law 1993) and sprinklers the meaning there (an automatic water system installed to SI 1596). Ratings, sprinkler cover and contents are outside judgments. Residential status follows regulation 1, since item 3.8.1.1 deleted its own definition. Other egress requirements and item 3.8.3.2 are not tested. A false result does not by itself establish a breach. The second schedule's heading cites regulation 17, which the same staged text shows as repealed, so what gives the schedule effect today is not stated. Commencement and transition of amendment תשס\"ח-5 are not in the staged source and are not decided.",
+  "facts": {
+    "residentialBuildingHasPartForOtherUse": "Bool",
+    "onlyOneEgressRouteRequiredFromDwellings": "Bool",
+    "routePassesThroughNonResidentialPart": "Bool",
+    "routeCrossesSpaceWithHazardousMaterials": "Bool",
+    "wholeBuildingSprinklerProtected": "Bool",
+    "leastSeparationMinutesDwellingToOutside": "Nat"
+  },
+  "when": "residentialBuildingHasPartForOtherUse and onlyOneEgressRouteRequiredFromDwellings and (not routePassesThroughNonResidentialPart or (not routeCrossesSpaceWithHazardousMaterials and (wholeBuildingSprinklerProtected or leastSeparationMinutesDwellingToOutside >= 60)))",
+  "requires": "not routePassesThroughNonResidentialPart or not routeCrossesSpaceWithHazardousMaterials",
+  "examples": [
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": false,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": false,
+        "leastSeparationMinutesDwellingToOutside": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": true,
+        "leastSeparationMinutesDwellingToOutside": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": false,
+        "leastSeparationMinutesDwellingToOutside": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": false,
+        "leastSeparationMinutesDwellingToOutside": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": false,
+        "leastSeparationMinutesDwellingToOutside": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": true,
+        "leastSeparationMinutesDwellingToOutside": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": true,
+        "wholeBuildingSprinklerProtected": true,
+        "leastSeparationMinutesDwellingToOutside": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": true,
+        "wholeBuildingSprinklerProtected": false,
+        "leastSeparationMinutesDwellingToOutside": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": true,
+        "wholeBuildingSprinklerProtected": true,
+        "leastSeparationMinutesDwellingToOutside": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": false,
+        "routeCrossesSpaceWithHazardousMaterials": true,
+        "wholeBuildingSprinklerProtected": false,
+        "leastSeparationMinutesDwellingToOutside": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": false,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": true,
+        "leastSeparationMinutesDwellingToOutside": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": false,
+        "routePassesThroughNonResidentialPart": true,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": true,
+        "leastSeparationMinutesDwellingToOutside": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": true,
+        "onlyOneEgressRouteRequiredFromDwellings": false,
+        "routePassesThroughNonResidentialPart": false,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": false,
+        "leastSeparationMinutesDwellingToOutside": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuildingHasPartForOtherUse": false,
+        "onlyOneEgressRouteRequiredFromDwellings": true,
+        "routePassesThroughNonResidentialPart": false,
+        "routeCrossesSpaceWithHazardousMaterials": false,
+        "wholeBuildingSprinklerProtected": false,
+        "leastSeparationMinutesDwellingToOutside": 0
+      },
+      "supports": false
+    }
+  ]
+}
