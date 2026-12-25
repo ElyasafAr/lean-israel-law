@@ -1,0 +1,127 @@
+{
+  "source": "R3099041L1695:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא החליט מוסד התכנון לבצע את הדרוש להפקדת התכנית כאמור בסעיף קטן (ב) יראו את החלטת מוסד התכנון על ההפקדה, בתום 30 הימים האמורים בסעיף קטן (ב), כבטלה.",
+  "effect": "The planning institution's conditional decision to deposit the plan is deemed void.",
+  "limits": "Covers only §86(d), read with §86(b). The period for the applicant is six months from delivery of notice of the decision, or three months when the institution is a local committee. monthsUnmet counts full months from that delivery during which a required change or condition stayed unfulfilled; calendar computation is external. daysAfterPeriod counts days elapsed since the applicable period ended, and 30 is read as the point at which the thirty days are over. decidedToExecute means a decision under §86(b) made within those thirty days; the effect of a later decision is not modelled. Any chair extension under §86(e) puts the case outside this rule: extended dates are not computed, and whether an extension is valid, including the §109A timetable proviso, is not assessed. Plans handled under the compact-plan route of §86A are excluded, since §86A(a)(5) sets a different rule; classification under §86A, including an applicant's opt-out under §86A(c), is an external input. The thirty-day execution duty in §86(c) and the pre-deposit demand power in §86(a) are not modelled. A false result does not mean the deposit decision is valid; other grounds are left open.",
+  "facts": {
+    "conditionalDeposit": "Bool",
+    "compactPlanRoute": "Bool",
+    "localCommittee": "Bool",
+    "monthsUnmet": "Nat",
+    "daysAfterPeriod": "Nat",
+    "decidedToExecute": "Bool",
+    "extensionGranted": "Bool"
+  },
+  "when": "conditionalDeposit and not compactPlanRoute and not extensionGranted and ((localCommittee and monthsUnmet >= 3) or (not localCommittee and monthsUnmet >= 6)) and daysAfterPeriod >= 30 and not decidedToExecute",
+  "requires": "conditionalDeposit and monthsUnmet >= 3 and not decidedToExecute",
+  "examples": [
+    {
+      "input": {
+        "conditionalDeposit": true,
+        "compactPlanRoute": false,
+        "localCommittee": true,
+        "monthsUnmet": 3,
+        "daysAfterPeriod": 30,
+        "decidedToExecute": false,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionalDeposit": true,
+        "compactPlanRoute": false,
+        "localCommittee": false,
+        "monthsUnmet": 6,
+        "daysAfterPeriod": 30,
+        "decidedToExecute": false,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionalDeposit": true,
+        "compactPlanRoute": false,
+        "localCommittee": false,
+        "monthsUnmet": 5,
+        "daysAfterPeriod": 30,
+        "decidedToExecute": false,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalDeposit": true,
+        "compactPlanRoute": false,
+        "localCommittee": true,
+        "monthsUnmet": 2,
+        "daysAfterPeriod": 30,
+        "decidedToExecute": false,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalDeposit": true,
+        "compactPlanRoute": false,
+        "localCommittee": true,
+        "monthsUnmet": 4,
+        "daysAfterPeriod": 29,
+        "decidedToExecute": false,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalDeposit": true,
+        "compactPlanRoute": false,
+        "localCommittee": true,
+        "monthsUnmet": 4,
+        "daysAfterPeriod": 45,
+        "decidedToExecute": true,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalDeposit": true,
+        "compactPlanRoute": false,
+        "localCommittee": false,
+        "monthsUnmet": 8,
+        "daysAfterPeriod": 60,
+        "decidedToExecute": false,
+        "extensionGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalDeposit": true,
+        "compactPlanRoute": true,
+        "localCommittee": true,
+        "monthsUnmet": 4,
+        "daysAfterPeriod": 30,
+        "decidedToExecute": false,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionalDeposit": false,
+        "compactPlanRoute": false,
+        "localCommittee": false,
+        "monthsUnmet": 7,
+        "daysAfterPeriod": 40,
+        "decidedToExecute": false,
+        "extensionGranted": false
+      },
+      "supports": false
+    }
+  ]
+}
