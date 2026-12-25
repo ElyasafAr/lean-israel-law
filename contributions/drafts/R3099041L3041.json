@@ -1,0 +1,79 @@
+{
+  "source": "R3099041L3041:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "אין בהגשת ערעור כאמור בסעיף קטן (א) כדי לעכב את תשלום העיצום הכספי, אלא אם כן הסכים לכך הממונה או שבית המשפט הורה על כך.",
+  "effect": "The filing of the appeal does not delay payment of the financial sanction.",
+  "limits": "appealFiled means an appeal against a payment demand under this chapter, filed in the Magistrate Court where the President of the Magistrate Court sits, as subsection (a) describes; whether these hold is judged externally. daysFromNotice is the number of days from delivery of the demand notice to the violator until filing, computed externally; delivery, day-counting rules and any extension of the 30-day period are not modelled. Treating an appeal filed after 30 days as outside this rule is a reading of 'an appeal as said in subsection (a)'; a false result does not mean that a late appeal delays payment. commissionerConsented and courtOrderedDelay mean consent or an order to delay this payment; their scope, duration and partial delay are not modelled. A false result does not by itself mean payment is delayed. Other grounds for delaying, cancelling or refunding payment, including the refund with interest in subsection (c), are omitted.",
+  "facts": {
+    "appealFiled": "Bool",
+    "daysFromNotice": "Nat",
+    "commissionerConsented": "Bool",
+    "courtOrderedDelay": "Bool"
+  },
+  "when": "appealFiled and daysFromNotice <= 30 and not commissionerConsented and not courtOrderedDelay",
+  "requires": "not commissionerConsented and not courtOrderedDelay",
+  "examples": [
+    {
+      "input": {
+        "appealFiled": true,
+        "daysFromNotice": 10,
+        "commissionerConsented": false,
+        "courtOrderedDelay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "daysFromNotice": 30,
+        "commissionerConsented": false,
+        "courtOrderedDelay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "daysFromNotice": 31,
+        "commissionerConsented": false,
+        "courtOrderedDelay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "daysFromNotice": 10,
+        "commissionerConsented": true,
+        "courtOrderedDelay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "daysFromNotice": 10,
+        "commissionerConsented": false,
+        "courtOrderedDelay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "daysFromNotice": 10,
+        "commissionerConsented": true,
+        "courtOrderedDelay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": false,
+        "daysFromNotice": 10,
+        "commissionerConsented": false,
+        "courtOrderedDelay": false
+      },
+      "supports": false
+    }
+  ]
+}
