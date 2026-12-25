@@ -1,0 +1,232 @@
+{
+  "source": "R3099041L2098:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תשריט יפרט באופן ברור את גבולות הקרקע, את גבולותיהן של החלקות המוצעות, את דרכי הגישה לכל חלקה, כפי שהן בתכנית שאושרה, וכל פרט שתדרוש הועדה המקומית כדי לאפשר לה לבדוק את התאמת החלוקה לתכנית שאושרה.",
+  "effect": "Tests whether a diagram submitted to divide land under section 137 falls short of section 138. It does if it does not clearly set out the land's boundaries, the boundaries of every proposed parcel, the access to every parcel as in the approved plan, or a detail the local committee required in order to check that the division fits that plan.",
+  "limits": "True means only that the diagram lacks a particular section 138 requires. The section does not say what follows (rejection, a request to complete, or whether approval is barred), and the rule does not say either. False does not show that the diagram is complete, fits the plan or may be approved. Section 138A (three-dimensional lots), publication for a deviation and other conditions of approval are not modelled. All facts concern one diagram, one piece of land and its approved plan. The preconditions come from section 137: an approved plan applies to the land, that plan does not itself divide it, and the owner (which under section 1 includes a long-term lessee) submits the diagram for the local committee's approval. Unification diagrams, to which section 144 applies the chapter with necessary changes, are not modelled. Clarity, fit with the plan and the purpose of the committee's demand are human judgments given as inputs. The words 'as in the approved plan' are applied to the access ways only. Whether they also govern the boundaries of the land is left open. Several demanded details are treated together: demandedDetailShownClearly is true only if all of them are clearly shown. Whether a demand by another body holding local committee powers, such as the subcommittees under sections 11א1 and 11א2, counts is left open. A parcel count higher than the number of proposed parcels is an inconsistent input and gives false. No commencement or transition date is modelled. All examples are fictional.",
+  "facts": {
+    "submittedByLandOwnerToDivideLand": "Bool",
+    "approvedPlanAppliesToLand": "Bool",
+    "approvedPlanIncludesDivision": "Bool",
+    "landBoundariesShownClearly": "Bool",
+    "proposedParcels": "Nat",
+    "parcelsWithBoundariesShownClearly": "Nat",
+    "parcelsWithAccessShownClearlyAsInPlan": "Nat",
+    "committeeDemandedDetail": "Bool",
+    "demandWasToCheckFitWithPlan": "Bool",
+    "demandedDetailShownClearly": "Bool"
+  },
+  "when": "submittedByLandOwnerToDivideLand and approvedPlanAppliesToLand and not approvedPlanIncludesDivision and parcelsWithBoundariesShownClearly <= proposedParcels and parcelsWithAccessShownClearlyAsInPlan <= proposedParcels and (not landBoundariesShownClearly or parcelsWithBoundariesShownClearly < proposedParcels or parcelsWithAccessShownClearlyAsInPlan < proposedParcels or (committeeDemandedDetail and demandWasToCheckFitWithPlan and not demandedDetailShownClearly))",
+  "requires": "submittedByLandOwnerToDivideLand and approvedPlanAppliesToLand and not approvedPlanIncludesDivision",
+  "examples": [
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": true,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": true,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": true,
+        "demandWasToCheckFitWithPlan": true,
+        "demandedDetailShownClearly": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": false,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": true,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 2,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": true,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 2,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": true,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 0,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": true,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": true,
+        "demandWasToCheckFitWithPlan": true,
+        "demandedDetailShownClearly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": true,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": true,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": true,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": true,
+        "demandedDetailShownClearly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": false,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": false,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": false,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": false,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": true,
+        "landBoundariesShownClearly": false,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": false,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 4,
+        "parcelsWithAccessShownClearlyAsInPlan": 3,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submittedByLandOwnerToDivideLand": true,
+        "approvedPlanAppliesToLand": true,
+        "approvedPlanIncludesDivision": false,
+        "landBoundariesShownClearly": false,
+        "proposedParcels": 3,
+        "parcelsWithBoundariesShownClearly": 3,
+        "parcelsWithAccessShownClearlyAsInPlan": 4,
+        "committeeDemandedDetail": false,
+        "demandWasToCheckFitWithPlan": false,
+        "demandedDetailShownClearly": false
+      },
+      "supports": false
+    }
+  ]
+}
