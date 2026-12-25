@@ -1,0 +1,70 @@
+{
+  "source": "R3098661L5341:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "| עמודים, קורות וקירות נושאים || ³⁄₄ || 1¹⁄₂ || 1¹⁄₂ || 2",
+  "effect": "The required fire-resistance time for this steel-skeleton load-bearing column, beam or wall in a class D building is 2 hours.",
+  "limits": "Covers only the class D cell of the load-bearing columns, beams and walls row. Building classification (class D) is an external input determined elsewhere in the Second Schedule. Fire resistance is as defined in Israeli Standard SI 931, which is not modelled. Section 3 (line 5362) replaces 2 hours with 3 hours for load-bearing columns, beams and walls where the top floor level is more than 40 metres above the determining level. It is modelled only as an exclusion above 4000 cm, and the 3-hour requirement itself is not formalized. Height is assumed to be measured as section 3 describes, in whole centimetres. Assumes no other special provision, amendment or approved alternative applies. A false result does not mean that no fire-resistance requirement applies. The rule does not decide whether a particular element actually achieves the required resistance.",
+  "facts": {
+    "steelSkeleton": "Bool",
+    "classDBuilding": "Bool",
+    "loadBearingColumnBeamOrWall": "Bool",
+    "topFloorHeightCm": "Nat"
+  },
+  "when": "steelSkeleton and classDBuilding and loadBearingColumnBeamOrWall and topFloorHeightCm <= 4000",
+  "requires": "topFloorHeightCm <= 4000",
+  "examples": [
+    {
+      "input": {
+        "steelSkeleton": true,
+        "classDBuilding": true,
+        "loadBearingColumnBeamOrWall": true,
+        "topFloorHeightCm": 3500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "steelSkeleton": true,
+        "classDBuilding": true,
+        "loadBearingColumnBeamOrWall": true,
+        "topFloorHeightCm": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "steelSkeleton": true,
+        "classDBuilding": true,
+        "loadBearingColumnBeamOrWall": true,
+        "topFloorHeightCm": 4001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "steelSkeleton": false,
+        "classDBuilding": true,
+        "loadBearingColumnBeamOrWall": true,
+        "topFloorHeightCm": 3500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "steelSkeleton": true,
+        "classDBuilding": false,
+        "loadBearingColumnBeamOrWall": true,
+        "topFloorHeightCm": 3500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "steelSkeleton": true,
+        "classDBuilding": true,
+        "loadBearingColumnBeamOrWall": false,
+        "topFloorHeightCm": 3500
+      },
+      "supports": false
+    }
+  ]
+}
