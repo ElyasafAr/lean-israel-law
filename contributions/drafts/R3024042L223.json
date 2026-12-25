@@ -1,0 +1,79 @@
+{
+  "source": "R3024042L223:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא נמסרה הודעה כאמור, יראו כאילו הוגשו כל המסמכים הנדרשים.",
+  "effect": "All the required documents are deemed to have been submitted to the recipient of the information request.",
+  "limits": "Covers only the deeming rule at the end of regulation 22(b), not the 30-day delivery period in 22(a). Whether the addressee is a body referred to under this Part, which documents regulation 16(g) requires, and whether any are missing are external inputs. 'Notice as aforesaid' is read as a notice to both the request editor and the engineer within five days of receiving the partial documents. The text does not expressly settle the effect of a notice sent to only one of them. The count of days (calendar or working days, start and end points, holidays) is not modelled: the input is the already-computed number of days, and the deeming is taken to arise only once more than five have passed. Actual submission of all documents is outside this rule, so a false result does not mean the documents are not considered submitted. Later consequences, such as when the 30-day period starts, are omitted.",
+  "facts": {
+    "requestReferredToRecipient": "Bool",
+    "requiredDocumentsMissing": "Bool",
+    "daysSincePartialDocumentsReceived": "Nat",
+    "noticeGivenToEditorAndEngineerWithinFiveDays": "Bool"
+  },
+  "when": "requestReferredToRecipient and requiredDocumentsMissing and daysSincePartialDocumentsReceived > 5 and not noticeGivenToEditorAndEngineerWithinFiveDays",
+  "requires": "not noticeGivenToEditorAndEngineerWithinFiveDays and daysSincePartialDocumentsReceived > 5",
+  "examples": [
+    {
+      "input": {
+        "requestReferredToRecipient": true,
+        "requiredDocumentsMissing": true,
+        "daysSincePartialDocumentsReceived": 6,
+        "noticeGivenToEditorAndEngineerWithinFiveDays": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestReferredToRecipient": true,
+        "requiredDocumentsMissing": true,
+        "daysSincePartialDocumentsReceived": 5,
+        "noticeGivenToEditorAndEngineerWithinFiveDays": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReferredToRecipient": true,
+        "requiredDocumentsMissing": true,
+        "daysSincePartialDocumentsReceived": 20,
+        "noticeGivenToEditorAndEngineerWithinFiveDays": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestReferredToRecipient": true,
+        "requiredDocumentsMissing": true,
+        "daysSincePartialDocumentsReceived": 6,
+        "noticeGivenToEditorAndEngineerWithinFiveDays": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReferredToRecipient": true,
+        "requiredDocumentsMissing": false,
+        "daysSincePartialDocumentsReceived": 6,
+        "noticeGivenToEditorAndEngineerWithinFiveDays": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReferredToRecipient": false,
+        "requiredDocumentsMissing": true,
+        "daysSincePartialDocumentsReceived": 6,
+        "noticeGivenToEditorAndEngineerWithinFiveDays": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReferredToRecipient": true,
+        "requiredDocumentsMissing": true,
+        "daysSincePartialDocumentsReceived": 0,
+        "noticeGivenToEditorAndEngineerWithinFiveDays": false
+      },
+      "supports": false
+    }
+  ]
+}
