@@ -1,0 +1,87 @@
+{
+  "source": "R3098661L6197:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "לא קיימים מקומות חניה אופקיים במרחק כאמור בפסקה (1), יהיו מקומות החניה הנגישים בשיפוע שלא יעלה על 5 אחוזים בכל כיוון",
+  "effect": "The accessible parking space fails the slope limit of item 8.116(2): no horizontal parking spaces lie within the 60 m distance and its slope exceeds 5 percent in some direction.",
+  "limits": "Assumes the assessed space is a required accessible parking space in a public parking lot of a new public building (Second Schedule, Part H1, Chapter A), with spaces arranged on a sloped ramp. Reads the distance in paragraph (1), cross-referenced by paragraph (2), as at most 60 m to the elevator or accessible entrance; exactly 60 m is within it. How the distance is measured, and what counts as a horizontal part or space, are external judgments. The slope is the steepest in any direction, in per mille (50 = 5 percent); finer fractions are not represented. The distance is in whole metres and is ignored when no horizontal spaces exist. Does not model paragraph (1)'s duty to place accessible spaces in horizontal parts when such spaces are within 60 m, nor item 8.117 (off-lot alternative), other items, parking regulations or exemptions. A false result does not mean the space or parking lot complies.",
+  "facts": {
+    "publicParkingLot": "Bool",
+    "spacesOnSlopedRamp": "Bool",
+    "horizontalSpacesExist": "Bool",
+    "nearestHorizontalSpaceDistanceMeters": "Nat",
+    "accessibleSpaceMaxSlopePermille": "Nat"
+  },
+  "when": "publicParkingLot and spacesOnSlopedRamp and (not horizontalSpacesExist or nearestHorizontalSpaceDistanceMeters > 60) and accessibleSpaceMaxSlopePermille > 50",
+  "requires": "spacesOnSlopedRamp and accessibleSpaceMaxSlopePermille > 50",
+  "examples": [
+    {
+      "input": {
+        "publicParkingLot": true,
+        "spacesOnSlopedRamp": true,
+        "horizontalSpacesExist": false,
+        "nearestHorizontalSpaceDistanceMeters": 0,
+        "accessibleSpaceMaxSlopePermille": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicParkingLot": true,
+        "spacesOnSlopedRamp": true,
+        "horizontalSpacesExist": false,
+        "nearestHorizontalSpaceDistanceMeters": 0,
+        "accessibleSpaceMaxSlopePermille": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicParkingLot": true,
+        "spacesOnSlopedRamp": true,
+        "horizontalSpacesExist": true,
+        "nearestHorizontalSpaceDistanceMeters": 61,
+        "accessibleSpaceMaxSlopePermille": 51
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicParkingLot": true,
+        "spacesOnSlopedRamp": true,
+        "horizontalSpacesExist": true,
+        "nearestHorizontalSpaceDistanceMeters": 60,
+        "accessibleSpaceMaxSlopePermille": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicParkingLot": false,
+        "spacesOnSlopedRamp": true,
+        "horizontalSpacesExist": false,
+        "nearestHorizontalSpaceDistanceMeters": 0,
+        "accessibleSpaceMaxSlopePermille": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicParkingLot": true,
+        "spacesOnSlopedRamp": false,
+        "horizontalSpacesExist": false,
+        "nearestHorizontalSpaceDistanceMeters": 0,
+        "accessibleSpaceMaxSlopePermille": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicParkingLot": true,
+        "spacesOnSlopedRamp": true,
+        "horizontalSpacesExist": true,
+        "nearestHorizontalSpaceDistanceMeters": 90,
+        "accessibleSpaceMaxSlopePermille": 30
+      },
+      "supports": false
+    }
+  ]
+}
