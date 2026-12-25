@@ -1,0 +1,79 @@
+{
+  "source": "R2996634L83:7fc39a031d4d07b9f9b270e8d3c1fcb0176d8aab3796b795e2e4ec73ff97f5d0",
+  "quote": "ניתן בהליך פסק דין בהעדר הגנה או שההליך הובא בסדר דין מקוצר ולא ניתנה בו רשות להתגונן",
+  "effect": "The litigant is exempt from paying the second half of the fee under regulation 6(a)(2).",
+  "limits": "Formalizes only the exemption ground in regulation 6(c)(1). The opening words of 6(c) and the two-installment rule of 6(a) are read as context. Whether the claim falls under items 1, 8 or 22 of the schedule is an external classification. Whether a judgment was given for lack of a defence, whether the proceeding was brought in summary procedure and whether leave to defend was granted are inputs. The text does not say how to treat a summary proceeding in which leave to defend is still undecided; here leaveToDefendGranted=false is meant to say that the proceeding ran its course on this point without leave being granted. The other ground in 6(c)(2), the refunds in 6(b) and 6(d), linkage differentials, payment dates, any refund of an already paid second half, and other exemptions from fees are not modeled. A false result does not mean the second half is owed.",
+  "facts": {
+    "claimUnderItems1Or8Or22": "Bool",
+    "judgmentGivenForLackOfDefence": "Bool",
+    "broughtInSummaryProcedure": "Bool",
+    "leaveToDefendGranted": "Bool"
+  },
+  "when": "claimUnderItems1Or8Or22 and (judgmentGivenForLackOfDefence or (broughtInSummaryProcedure and not leaveToDefendGranted))",
+  "requires": "claimUnderItems1Or8Or22 and (judgmentGivenForLackOfDefence or broughtInSummaryProcedure)",
+  "examples": [
+    {
+      "input": {
+        "claimUnderItems1Or8Or22": true,
+        "judgmentGivenForLackOfDefence": true,
+        "broughtInSummaryProcedure": false,
+        "leaveToDefendGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderItems1Or8Or22": true,
+        "judgmentGivenForLackOfDefence": false,
+        "broughtInSummaryProcedure": true,
+        "leaveToDefendGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderItems1Or8Or22": true,
+        "judgmentGivenForLackOfDefence": false,
+        "broughtInSummaryProcedure": true,
+        "leaveToDefendGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderItems1Or8Or22": true,
+        "judgmentGivenForLackOfDefence": true,
+        "broughtInSummaryProcedure": true,
+        "leaveToDefendGranted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimUnderItems1Or8Or22": true,
+        "judgmentGivenForLackOfDefence": false,
+        "broughtInSummaryProcedure": false,
+        "leaveToDefendGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderItems1Or8Or22": false,
+        "judgmentGivenForLackOfDefence": true,
+        "broughtInSummaryProcedure": false,
+        "leaveToDefendGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimUnderItems1Or8Or22": false,
+        "judgmentGivenForLackOfDefence": false,
+        "broughtInSummaryProcedure": true,
+        "leaveToDefendGranted": false
+      },
+      "supports": false
+    }
+  ]
+}
