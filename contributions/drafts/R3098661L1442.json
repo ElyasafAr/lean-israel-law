@@ -1,0 +1,231 @@
+{
+  "source": "R3098661L1442:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) מידות הכבש יהיו כמצוין בטבלה שלהלן:\n:: {| width=\"100%\"\n! רכיב הכבש !! width=\"150px\" | מידת הרכיב\n|-\n| רוחב מינימלי פנוי ממכשולים, למעט בליטות עד 9 סנטימטרים בגובה של מסעד יד או נמוך ממנו || 110 סנטימטרים\n|-\n| בבניין ציבורי רוחב מינימלי פנוי ממכשולים מדוד על פני רצפת הכבש || 130 סנטימטרים\n|-\n| שיפוע מרבי של כבש המשמש חלק מדרך מוצא נגישה לאדם עם מוגבלות || 8%\n|-\n| שיפוע מרבי בניצב לכיוון המילוט || 2%\n|-\n| הפרש גובה מרבי למהלך אחד של כבש || 75 סנטימטרים\n|}",
+  "effect": "מידות הכבש עומדות בטבלה שבפרט 3.2.10.2(א).",
+  "limits": "exemptRamp מציין כבש שפרט משנה (ב) מוציא מהטבלה: אינו מיועד לאדם עם מוגבלות, גישה לציוד תעשייתי, לחדרים טכניים או לחדרי אחסון, או כבש לתנועת מכוניות; הכלל אינו מכריע לגביו. clearWidthCm הוא הרוחב הפנוי הקטן ביותר, בלי להפחית בליטות עד 9 סנטימטרים בגובה המסעד או מתחתיו. floorWidthCm הוא הרוחב הפנוי על פני רצפת הכבש, ונבדק בבניין ציבורי. השיפועים בעשיריות אחוז, מעוגלים כלפי מעלה: slopeTenths בכיוון המילוט ו-crossSlopeTenths בניצב לו. riseCm הוא הפרש הגובה הגדול ביותר במהלך אחד. הנחה: כבש שאינו מוחרג לפי (ב) הוא חלק מדרך מוצא נגישה, ולכן נבדק לו שיפוע מרבי של 8%. partOfExitRoute מציין כבש, כהגדרתו (שיפוע גדול מ-5%), המשמש חלק מדרך מוצא; לפי פרט 3.2.10.1 הסימן נבחן רק לגביו. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, למשל פרט 3.9.14.1(ב), שמתיר שיפוע עד 12.5% בכבש מסוים בדרך מוצא לא נגישה במקום התקהלות או לפי חלק ח'. אז הכלל אינו מכריע. המדידות, האישורים והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אינה מוכיחה הפרה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "partOfExitRoute": "Bool",
+    "otherArrangement": "Bool",
+    "exemptRamp": "Bool",
+    "publicBuilding": "Bool",
+    "clearWidthCm": "Nat",
+    "floorWidthCm": "Nat",
+    "slopeTenths": "Nat",
+    "crossSlopeTenths": "Nat",
+    "riseCm": "Nat"
+  },
+  "when": "partOfExitRoute and not otherArrangement and not exemptRamp and clearWidthCm >= 110 and (not publicBuilding or floorWidthCm >= 130) and slopeTenths <= 80 and crossSlopeTenths <= 20 and riseCm <= 75",
+  "requires": "clearWidthCm >= 110 and slopeTenths <= 80 and riseCm <= 75",
+  "examples": [
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": false,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": true,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": true,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 110,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 109,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": true,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": true,
+        "clearWidthCm": 120,
+        "floorWidthCm": 130,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": true,
+        "clearWidthCm": 120,
+        "floorWidthCm": 129,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 80,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 81,
+        "crossSlopeTenths": 10,
+        "riseCm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 20,
+        "riseCm": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 21,
+        "riseCm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 75
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "otherArrangement": false,
+        "exemptRamp": false,
+        "publicBuilding": false,
+        "clearWidthCm": 120,
+        "floorWidthCm": 120,
+        "slopeTenths": 70,
+        "crossSlopeTenths": 10,
+        "riseCm": 76
+      },
+      "supports": false
+    }
+  ]
+}
