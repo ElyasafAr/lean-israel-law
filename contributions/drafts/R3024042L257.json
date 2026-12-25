@@ -1,0 +1,87 @@
+{
+  "source": "R3024042L257:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "בקשה להיתר על כל צרופותיה, תיחתם בחתימתו של עורך הבקשה ויצורף לה העתק האישור על מינויו בידי מבקש ההיתר.",
+  "effect": "The permit application does not meet the signature and attachment requirement of §29.",
+  "limits": "Covers only the formal requirement of §29. Reads 'על כל צרופותיה' as requiring the application editor's signature on the application and on each attachment; a reading under which one signature covers the whole package is not modelled. Reads 'בידי מבקש ההיתר' as describing who appointed the editor, not who must physically attach the copy. Whether a signature is valid (including electronic signature), whether a person is the duly appointed application editor, what counts as an attachment, and whether the appointment approval copy is itself an attachment that needs signing are external judgments. Assumes the signed count refers to the same attachments as the total count. Does not state the consequence of a defect or whether it can be cured. Other submission conditions, including those in §33, are omitted. A case not supported here is not thereby a complete or acceptable application.",
+  "facts": {
+    "isPermitApplication": "Bool",
+    "editorSignedApplication": "Bool",
+    "attachments": "Nat",
+    "attachmentsSignedByEditor": "Nat",
+    "appointmentApprovalCopyAttached": "Bool"
+  },
+  "when": "isPermitApplication and (not editorSignedApplication or attachmentsSignedByEditor < attachments or not appointmentApprovalCopyAttached)",
+  "requires": "isPermitApplication",
+  "examples": [
+    {
+      "input": {
+        "isPermitApplication": true,
+        "editorSignedApplication": true,
+        "attachments": 3,
+        "attachmentsSignedByEditor": 3,
+        "appointmentApprovalCopyAttached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "editorSignedApplication": false,
+        "attachments": 3,
+        "attachmentsSignedByEditor": 3,
+        "appointmentApprovalCopyAttached": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "editorSignedApplication": true,
+        "attachments": 3,
+        "attachmentsSignedByEditor": 2,
+        "appointmentApprovalCopyAttached": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "editorSignedApplication": true,
+        "attachments": 3,
+        "attachmentsSignedByEditor": 3,
+        "appointmentApprovalCopyAttached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "editorSignedApplication": true,
+        "attachments": 0,
+        "attachmentsSignedByEditor": 0,
+        "appointmentApprovalCopyAttached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": false,
+        "editorSignedApplication": false,
+        "attachments": 2,
+        "attachmentsSignedByEditor": 0,
+        "appointmentApprovalCopyAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "editorSignedApplication": true,
+        "attachments": 1,
+        "attachmentsSignedByEditor": 0,
+        "appointmentApprovalCopyAttached": true
+      },
+      "supports": true
+    }
+  ]
+}
