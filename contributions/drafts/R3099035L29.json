@@ -1,0 +1,330 @@
+{
+  "source": "R3099035L29:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ":- \"חוב עבר\" - חוב, לרבות תשלום עונשי, שמתקיים לגביו אחד מאלה:\n:: (1) החייב חב בו במועד מתן הצו לפתיחת הליכים, לרבות באופן מותנה;\n:: (2) הוא נובע ממעשה או מחדל שעשה החייב לפני מתן הצו לפתיחת הליכים, גם אם החוב נוצר לאחר מתן הצו;\n:: (3) הוא נובע מהפרת התחייבות שהחייב התחייב בה לפני מתן הצו לפתיחת הליכים, גם אם ההפרה נעשתה לאחר מתן הצו, ובלבד שההפרה נובעת מהליכי חדלות הפירעון;\n:: (4) חוב למוסד לביטוח לאומי הנובע מתשלום גמלה לפי [[פרק ח' לחוק הביטוח הלאומי]];",
+  "effect": "נבדק אם חוב של החייב, לרבות תשלום עונשי, הוא \"חוב עבר\": חוב שהחייב חב בו במועד מתן הצו לפתיחת הליכים, ולו באופן מותנה; חוב הנובע ממעשה או מחדל שעשה לפני הצו; חוב הנובע מהפרת התחייבות שקדמה לצו, כשההפרה נובעת מהליכי חדלות הפירעון; או חוב למוסד לביטוח לאומי בשל תשלום גמלה לפי פרק ח'.",
+  "limits": "נבחנת רק הגדרת \"חוב עבר\" מתוך סעיף 4. debtOfDebtorUnderUncancelledOpeningOrder - זהו חוב של חייב שניתן לגביו צו לפתיחת הליכים לפי חוק זה, והצו לא בוטל; effectiveOrderDay הוא יום אותו צו. מועד הצו הוא מועד מתנו בפועל, או המועד שרואים כמועד מתנו (סעיפים 20(א), 119(א) ו-319כח). מעשה או התחייבות ביום הצו עצמו אינם מוכרעים. המעשה או המחדל שבפסקה (2) הוא ההתנהגות שממנה נובע החוב, ובהפרה - המעשה או המחדל המפר; מתן ההתחייבות שהופרה לאחר מכן אינו נחשב כאן מעשה כזה, שאם לא כן היה הסייג \"ובלבד\" שבפסקה (3) מתרוקן. לכן, כשהחוב נובע מהפרה, ענף פסקה (2) חל רק אם גם יום ההפרה (breachDay) קדם לצו, ואז בלי דרישה שההפרה תנבע מהליכי חדלות הפירעון. בענף פסקה (3) הדרישה מוחלת על כל הפרה, בכל מועד שבו נעשתה. הסיווג כחוב שהחייב חב בו במועד הצו, ולו באופן מותנה (פסקה (1)), נתון ואינו נבחן; אין ללמוד אותו רק מכך שההתחייבות שהופרה ניתנה לפני הצו. ההגדרה המותאמת של סעיף 319א, וסכום שדינו כהוצאות הליכי חדלות הפירעון (למשל לפי סעיפים 73 ו-74(ב)), מוצאים מהכלל. פסקה (5) (הפרשי הצמדה, ריבית ותוספת פיגורים) והוראות אחרות שלפיהן דינו של סכום כדין חוב עבר (כגון סעיפים 73(ב) ו-74) אינן ממומשות. הוראות התחולה של תיקוני תשפ\"ד ותשפ\"ו אינן בקובץ המקור. תוצאה שלילית אינה קובעת שהחוב אינו חוב עבר.",
+  "facts": {
+    "debtOfDebtorUnderUncancelledOpeningOrder": "Bool",
+    "effectiveOrderDay": "Nat",
+    "classifiedForTempStayChapter": "Bool",
+    "treatedAsProceedingsExpense": "Bool",
+    "owedAtOrderIncludingContingently": "Bool",
+    "arisesFromDebtorActOrOmission": "Bool",
+    "actOrOmissionDay": "Nat",
+    "arisesFromBreachOfDebtorUndertaking": "Bool",
+    "undertakingDay": "Nat",
+    "breachDay": "Nat",
+    "breachResultsFromInsolvencyProceedings": "Bool",
+    "niiDebtForChapterHBenefit": "Bool"
+  },
+  "when": "debtOfDebtorUnderUncancelledOpeningOrder and not classifiedForTempStayChapter and not treatedAsProceedingsExpense and (owedAtOrderIncludingContingently or (arisesFromDebtorActOrOmission and actOrOmissionDay < effectiveOrderDay and (not arisesFromBreachOfDebtorUndertaking or breachDay < effectiveOrderDay)) or (arisesFromBreachOfDebtorUndertaking and undertakingDay < effectiveOrderDay and breachResultsFromInsolvencyProceedings) or niiDebtForChapterHBenefit)",
+  "requires": "debtOfDebtorUnderUncancelledOpeningOrder and not treatedAsProceedingsExpense",
+  "examples": [
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": true,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": false,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": true,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": true,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": true,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": true,
+        "owedAtOrderIncludingContingently": true,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": true,
+        "actOrOmissionDay": 99,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": true,
+        "actOrOmissionDay": 100,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": true,
+        "actOrOmissionDay": 101,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": true,
+        "undertakingDay": 99,
+        "breachDay": 120,
+        "breachResultsFromInsolvencyProceedings": true,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": true,
+        "undertakingDay": 100,
+        "breachDay": 120,
+        "breachResultsFromInsolvencyProceedings": true,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": true,
+        "undertakingDay": 101,
+        "breachDay": 120,
+        "breachResultsFromInsolvencyProceedings": true,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": true,
+        "undertakingDay": 90,
+        "breachDay": 120,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": true,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": true,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": false,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": false,
+        "undertakingDay": 90,
+        "breachDay": 95,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": true,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": true,
+        "undertakingDay": 90,
+        "breachDay": 110,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": true,
+        "actOrOmissionDay": 99,
+        "arisesFromBreachOfDebtorUndertaking": true,
+        "undertakingDay": 90,
+        "breachDay": 99,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtOfDebtorUnderUncancelledOpeningOrder": true,
+        "effectiveOrderDay": 100,
+        "classifiedForTempStayChapter": false,
+        "treatedAsProceedingsExpense": false,
+        "owedAtOrderIncludingContingently": false,
+        "arisesFromDebtorActOrOmission": true,
+        "actOrOmissionDay": 90,
+        "arisesFromBreachOfDebtorUndertaking": true,
+        "undertakingDay": 90,
+        "breachDay": 100,
+        "breachResultsFromInsolvencyProceedings": false,
+        "niiDebtForChapterHBenefit": false
+      },
+      "supports": false
+    }
+  ]
+}
