@@ -1,0 +1,71 @@
+{
+  "source": "R3099041L3803:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "במועד הגשת התצהיר לפי סעיף קטן (ג) לא חלפו יותר משישה חודשים מיום שהחל השימוש האסור באותו מקום, ולעניין שימוש אסור בבית מגורים – לא חלפו יותר מ־30 ימים מהיום שבו החל השימוש האסור.",
+  "effect": "The time condition of §219(b)(2) is not met, so an administrative stop-use order may not be given for this prohibited use.",
+  "limits": "Models only the time bar in §219(b)(2). Whether the use is prohibited, whether it is in a residential house, when it began at that place and when the inspector's affidavit under §219(c) was filed are external determinations. The six-month calendar calculation for non-residential use is an external input. Day counting is assumed to be elapsed days from the start of the use to the affidavit filing date; the method of counting is not resolved here. For residential use the 30-day limit is read as replacing the six-month limit. Mixed-use buildings and interrupted or renewed use are not addressed. A false result does not mean an order may be given: the other conditions in §219(a)-(d), including no indictment or judicial stop-order request under §236, a signed affidavit and consultation under §225, still apply.",
+  "facts": {
+    "residentialHouseUse": "Bool",
+    "daysFromUseStartToAffidavit": "Nat",
+    "moreThanSixMonthsFromUseStartToAffidavit": "Bool"
+  },
+  "when": "(residentialHouseUse and daysFromUseStartToAffidavit > 30) or (not residentialHouseUse and moreThanSixMonthsFromUseStartToAffidavit)",
+  "requires": "daysFromUseStartToAffidavit > 30 or moreThanSixMonthsFromUseStartToAffidavit",
+  "examples": [
+    {
+      "input": {
+        "residentialHouseUse": true,
+        "daysFromUseStartToAffidavit": 31,
+        "moreThanSixMonthsFromUseStartToAffidavit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialHouseUse": true,
+        "daysFromUseStartToAffidavit": 30,
+        "moreThanSixMonthsFromUseStartToAffidavit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialHouseUse": true,
+        "daysFromUseStartToAffidavit": 250,
+        "moreThanSixMonthsFromUseStartToAffidavit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialHouseUse": false,
+        "daysFromUseStartToAffidavit": 31,
+        "moreThanSixMonthsFromUseStartToAffidavit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialHouseUse": false,
+        "daysFromUseStartToAffidavit": 250,
+        "moreThanSixMonthsFromUseStartToAffidavit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialHouseUse": false,
+        "daysFromUseStartToAffidavit": 150,
+        "moreThanSixMonthsFromUseStartToAffidavit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialHouseUse": true,
+        "daysFromUseStartToAffidavit": 0,
+        "moreThanSixMonthsFromUseStartToAffidavit": false
+      },
+      "supports": false
+    }
+  ]
+}
