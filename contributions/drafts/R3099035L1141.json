@@ -1,0 +1,364 @@
+{
+  "source": "R3099035L1141:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "(א) בתום תקופת התשלומים, ואם ניתן ליחיד הפטר לאלתר לפי [[סעיף 167]] - עם מתן הצו לשיקום כלכלי, יהיה היחיד, והוא בלבד, פטור מחובות העבר שלא ניתן לפרוע מנכסי קופת הנשייה.",
+  "effect": "Tests whether, on a given day, the individual is discharged from one past debt that the estate cannot pay: from the day of a rehabilitation order that grants immediate discharge, or otherwise after the last day of the payment period. A death or further opening order on or before that order day or last day, a debt that section 175 keeps out of the discharge, a cancelled discharge or a cancelled opening order gives no support.",
+  "limits": "All facts concern one individual, one proceeding and one debt. Commencement on 15.9.2019 is computed from section 373(a) (18 months after publication on 15.3.2018); earlier bankruptcy proceedings stay under the old law (section 373(b)). Dates are real calendar dates as YYYYMMDD. deathOrFurtherOrderYmd is the day of the first of two events, the death of the individual or a further opening order under section 184(a); it is 0 if neither happened. After a death the proceeding continues under section 177(e), which applies the rules for a corporation being wound up (section 178). A further order consolidates the proceedings and they continue under it (section 184(c)). The rule claims nothing if either event falls on or before the day of an immediate-discharge order or the last day of the payment period, and reads a later event as leaving the earlier discharge in place. The payment period's last day is the one in force after any shortening or extension (sections 163, 170, 171 and 173). The period has no fixed last day when it is unlimited in time, or while it is extended under section 173(b) until the court decides; the date input is then ignored. Treating the day after the last day as the first day of discharge is a reading of the words at the end of the period. An immediate discharge granted later by changing the order under section 170(a)(3) is not covered. The discharge is personal: guarantors and co-debtors are not discharged. Whether the debt is a past debt, what the estate can pay (including the secured part of a secured debt) and the section 175 category, after any court order under section 175(b) or (c), are given; in the low-debt track the execution registrar holds those powers (section 204(3)). Section 176 cancellation and cancellation of the opening order (for example sections 183, 185(b) and 286) are given. Duties and trustee powers that survive under section 174(b) and the certificate under section 174(c) are not tested. A negative result does not decide that the debt survives under every other rule.",
+  "facts": {
+    "proceedingStartYmd": "Nat",
+    "isTheIndividual": "Bool",
+    "rehabOrderGiven": "Bool",
+    "rehabOrderYmd": "Nat",
+    "asOfYmd": "Nat",
+    "orderGrantsImmediateDischarge": "Bool",
+    "noFixedLastDay": "Bool",
+    "periodLastYmd": "Nat",
+    "deathOrFurtherOrderYmd": "Nat",
+    "pastDebtEstateCannotPay": "Bool",
+    "keptOutBySection175": "Bool",
+    "openingOrderOrDischargeCancelled": "Bool"
+  },
+  "when": "proceedingStartYmd >= 20190915 and isTheIndividual and rehabOrderGiven and asOfYmd >= rehabOrderYmd and (deathOrFurtherOrderYmd == 0 or deathOrFurtherOrderYmd > rehabOrderYmd) and (orderGrantsImmediateDischarge or (not noFixedLastDay and periodLastYmd >= rehabOrderYmd and asOfYmd > periodLastYmd and (deathOrFurtherOrderYmd == 0 or deathOrFurtherOrderYmd > periodLastYmd))) and pastDebtEstateCannotPay and not keptOutBySection175 and not openingOrderOrDischargeCancelled",
+  "requires": "asOfYmd >= rehabOrderYmd and (deathOrFurtherOrderYmd == 0 or deathOrFurtherOrderYmd > rehabOrderYmd) and (orderGrantsImmediateDischarge or (periodLastYmd >= rehabOrderYmd and asOfYmd > periodLastYmd))",
+  "examples": [
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240110,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20231231,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20210110,
+        "orderGrantsImmediateDischarge": true,
+        "noFixedLastDay": true,
+        "periodLastYmd": 0,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20210109,
+        "orderGrantsImmediateDischarge": true,
+        "noFixedLastDay": true,
+        "periodLastYmd": 0,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": false,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": true,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20210110,
+        "orderGrantsImmediateDischarge": true,
+        "noFixedLastDay": true,
+        "periodLastYmd": 0,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": true,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": false,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190915,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190914,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": false,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": true,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 20240110,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20240110,
+        "deathOrFurtherOrderYmd": 20240111,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20210110,
+        "orderGrantsImmediateDischarge": true,
+        "noFixedLastDay": true,
+        "periodLastYmd": 0,
+        "deathOrFurtherOrderYmd": 20210110,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20210111,
+        "orderGrantsImmediateDischarge": true,
+        "noFixedLastDay": true,
+        "periodLastYmd": 0,
+        "deathOrFurtherOrderYmd": 20210111,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20210110,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 0,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20200301,
+        "isTheIndividual": true,
+        "rehabOrderGiven": true,
+        "rehabOrderYmd": 20210110,
+        "asOfYmd": 20240111,
+        "orderGrantsImmediateDischarge": false,
+        "noFixedLastDay": false,
+        "periodLastYmd": 20210110,
+        "deathOrFurtherOrderYmd": 0,
+        "pastDebtEstateCannotPay": true,
+        "keptOutBySection175": false,
+        "openingOrderOrDischargeCancelled": false
+      },
+      "supports": true
+    }
+  ]
+}
