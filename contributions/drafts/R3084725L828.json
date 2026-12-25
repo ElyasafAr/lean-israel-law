@@ -1,0 +1,103 @@
+{
+  "source": "R3084725L828:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "נושה שאינו מיוצג רשאי להגיש תביעת חוב שלא באופן מקוון, במשרדי הממונה במחוז שבו מתנהל ההליך, או בלשכת ההוצאה לפועל, לפי העניין, במסירה אישית או בדואר רשום עם אישור מסירה.",
+  "effect": "This offline way of filing the debt claim is permitted under the unrepresented-creditor alternative in §120.",
+  "limits": "Covers only the offline alternative for a debt claim (תביעת חוב). The offline clause does not mention a request to extend the filing deadline, so this draft does not support offline filing of such a request; it does not decide whether another source permits it. Reads 'לפי העניין' as matching the office to the body handling the proceeding: the Commissioner's (הממונה) office in the district where the proceeding is conducted, or otherwise the Execution Office bureau (לשכת ההוצאה לפועל). Which of the two applies is an external input, and the passage does not identify which Execution Office bureau. Reads personal delivery and registered mail with delivery confirmation as applying to both offices. Whether the creditor is represented, and whether delivery was properly made or confirmed, are external judgments. Does not address online filing, timeliness, the form, contents, affidavit, attachments or fee (§§121-122), or whether the claim is accepted. A false result does not mean the filing is invalid on other grounds.",
+  "facts": {
+    "filingIsDebtClaim": "Bool",
+    "creditorIsRepresented": "Bool",
+    "proceedingHandledByCommissioner": "Bool",
+    "filedAtCommissionerOfficeInProceedingDistrict": "Bool",
+    "filedAtExecutionOfficeBureau": "Bool",
+    "deliveredInPerson": "Bool",
+    "sentByRegisteredMailWithDeliveryConfirmation": "Bool"
+  },
+  "when": "filingIsDebtClaim and not creditorIsRepresented and ((proceedingHandledByCommissioner and filedAtCommissionerOfficeInProceedingDistrict) or (not proceedingHandledByCommissioner and filedAtExecutionOfficeBureau)) and (deliveredInPerson or sentByRegisteredMailWithDeliveryConfirmation)",
+  "requires": "filingIsDebtClaim and not creditorIsRepresented",
+  "examples": [
+    {
+      "input": {
+        "filingIsDebtClaim": true,
+        "creditorIsRepresented": false,
+        "proceedingHandledByCommissioner": true,
+        "filedAtCommissionerOfficeInProceedingDistrict": true,
+        "filedAtExecutionOfficeBureau": false,
+        "deliveredInPerson": true,
+        "sentByRegisteredMailWithDeliveryConfirmation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingIsDebtClaim": true,
+        "creditorIsRepresented": false,
+        "proceedingHandledByCommissioner": false,
+        "filedAtCommissionerOfficeInProceedingDistrict": false,
+        "filedAtExecutionOfficeBureau": true,
+        "deliveredInPerson": false,
+        "sentByRegisteredMailWithDeliveryConfirmation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingIsDebtClaim": true,
+        "creditorIsRepresented": true,
+        "proceedingHandledByCommissioner": true,
+        "filedAtCommissionerOfficeInProceedingDistrict": true,
+        "filedAtExecutionOfficeBureau": false,
+        "deliveredInPerson": true,
+        "sentByRegisteredMailWithDeliveryConfirmation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingIsDebtClaim": false,
+        "creditorIsRepresented": false,
+        "proceedingHandledByCommissioner": true,
+        "filedAtCommissionerOfficeInProceedingDistrict": true,
+        "filedAtExecutionOfficeBureau": false,
+        "deliveredInPerson": true,
+        "sentByRegisteredMailWithDeliveryConfirmation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingIsDebtClaim": true,
+        "creditorIsRepresented": false,
+        "proceedingHandledByCommissioner": true,
+        "filedAtCommissionerOfficeInProceedingDistrict": false,
+        "filedAtExecutionOfficeBureau": true,
+        "deliveredInPerson": true,
+        "sentByRegisteredMailWithDeliveryConfirmation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingIsDebtClaim": true,
+        "creditorIsRepresented": false,
+        "proceedingHandledByCommissioner": false,
+        "filedAtCommissionerOfficeInProceedingDistrict": true,
+        "filedAtExecutionOfficeBureau": false,
+        "deliveredInPerson": true,
+        "sentByRegisteredMailWithDeliveryConfirmation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingIsDebtClaim": true,
+        "creditorIsRepresented": false,
+        "proceedingHandledByCommissioner": true,
+        "filedAtCommissionerOfficeInProceedingDistrict": true,
+        "filedAtExecutionOfficeBureau": false,
+        "deliveredInPerson": false,
+        "sentByRegisteredMailWithDeliveryConfirmation": false
+      },
+      "supports": false
+    }
+  ]
+}
