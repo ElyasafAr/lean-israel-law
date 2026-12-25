@@ -1,0 +1,79 @@
+{
+  "source": "R3099041L440:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "החלטות ועדות המשנה יישלחו לכל חברי הועדה המחוזית, תוך עשרה ימים מקבלתן.",
+  "effect": "The sending requirement of §11ג is met for this district-committee subcommittee decision.",
+  "limits": "Reads 'מקבלתן' as counted from the day the subcommittee adopted the decision, not from the day anyone received it; this reading is an interpretive choice. daysUntilLastSending is a whole-day count supplied externally, up to the day the last member was sent the decision; statutory rules for computing periods (first day, rest days, holidays) are not modeled. It measures dispatch, not arrival. Whether a body is a district-committee subcommittee, who counts as a member, and what method of sending is valid are external judgments. membersSent counts distinct current members. The section states no consequence for late or missing sending, and the model draws none: it says nothing about the validity of the decision, or about the separate period in §11ד for demanding a plenary hearing.",
+  "facts": {
+    "isDistrictSubcommitteeDecision": "Bool",
+    "districtMembers": "Nat",
+    "membersSent": "Nat",
+    "daysUntilLastSending": "Nat"
+  },
+  "when": "isDistrictSubcommitteeDecision and districtMembers > 0 and membersSent == districtMembers and daysUntilLastSending <= 10",
+  "requires": "membersSent == districtMembers",
+  "examples": [
+    {
+      "input": {
+        "isDistrictSubcommitteeDecision": true,
+        "districtMembers": 15,
+        "membersSent": 15,
+        "daysUntilLastSending": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDistrictSubcommitteeDecision": true,
+        "districtMembers": 15,
+        "membersSent": 15,
+        "daysUntilLastSending": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDistrictSubcommitteeDecision": true,
+        "districtMembers": 15,
+        "membersSent": 15,
+        "daysUntilLastSending": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDistrictSubcommitteeDecision": true,
+        "districtMembers": 15,
+        "membersSent": 14,
+        "daysUntilLastSending": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDistrictSubcommitteeDecision": true,
+        "districtMembers": 15,
+        "membersSent": 5,
+        "daysUntilLastSending": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDistrictSubcommitteeDecision": false,
+        "districtMembers": 15,
+        "membersSent": 15,
+        "daysUntilLastSending": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDistrictSubcommitteeDecision": true,
+        "districtMembers": 0,
+        "membersSent": 0,
+        "daysUntilLastSending": 0
+      },
+      "supports": false
+    }
+  ]
+}
