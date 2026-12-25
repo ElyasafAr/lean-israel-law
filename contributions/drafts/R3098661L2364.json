@@ -1,0 +1,127 @@
+{
+  "source": "R3098661L2364:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "המתזים יכול שיחוברו למערכת אספקת המים העירונית או המקומית, ובלבד שספיקת המים במתזים לא תפחת מ-6 ליטרים לדקה לכל מטר רבוע של שטח הבניין שחובה להתקין בו מתזים כאמור",
+  "effect": "The building's sprinklers may be connected to the municipal or local water supply system under the small-installation relaxation of item 3.4.3.4.",
+  "limits": "Covers only the permission in paragraph (1) to connect to the municipal or local supply. It does not decide whether sprinklers are mandatory, how many TI 1596 requires, or which area must be sprinklered; these are external inputs. Paragraph (2), which allows flow and pressure not to meet TI 1596, is not formalized. The paragraph (3) confirmation is treated conservatively as part of this sufficient condition, although the text does not expressly make paragraph (1) depend on it. The TI 1928 permit qualification is read as applying to the installer only, not to the approved laboratory. The content and correctness of the confirmation are not examined. 'At most 6 sprinklers' is read as 1 to 6. Flow is the total in whole liters per minute, compared with 6 times the area in whole square meters; how flow is measured or distributed among sprinklers is not addressed. Other water-supply, plumbing or authority requirements are omitted. A failed test does not show that connection is prohibited on other grounds.",
+  "facts": {
+    "sprinklersInstalled": "Bool",
+    "requiredSprinklerCount": "Nat",
+    "flowLitersPerMinute": "Nat",
+    "requiredSprinklerAreaSqm": "Nat",
+    "installerHasTi1928Permit": "Bool",
+    "installerConfirmed": "Bool",
+    "approvedTi1596LabConfirmed": "Bool"
+  },
+  "when": "sprinklersInstalled and requiredSprinklerCount > 0 and requiredSprinklerCount <= 6 and requiredSprinklerAreaSqm > 0 and flowLitersPerMinute >= requiredSprinklerAreaSqm * 6 and ((installerHasTi1928Permit and installerConfirmed) or approvedTi1596LabConfirmed)",
+  "requires": "sprinklersInstalled and requiredSprinklerCount <= 6 and flowLitersPerMinute >= requiredSprinklerAreaSqm * 6",
+  "examples": [
+    {
+      "input": {
+        "sprinklersInstalled": true,
+        "requiredSprinklerCount": 6,
+        "flowLitersPerMinute": 600,
+        "requiredSprinklerAreaSqm": 100,
+        "installerHasTi1928Permit": true,
+        "installerConfirmed": true,
+        "approvedTi1596LabConfirmed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sprinklersInstalled": true,
+        "requiredSprinklerCount": 7,
+        "flowLitersPerMinute": 600,
+        "requiredSprinklerAreaSqm": 100,
+        "installerHasTi1928Permit": true,
+        "installerConfirmed": true,
+        "approvedTi1596LabConfirmed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sprinklersInstalled": true,
+        "requiredSprinklerCount": 4,
+        "flowLitersPerMinute": 599,
+        "requiredSprinklerAreaSqm": 100,
+        "installerHasTi1928Permit": true,
+        "installerConfirmed": true,
+        "approvedTi1596LabConfirmed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sprinklersInstalled": true,
+        "requiredSprinklerCount": 4,
+        "flowLitersPerMinute": 300,
+        "requiredSprinklerAreaSqm": 50,
+        "installerHasTi1928Permit": false,
+        "installerConfirmed": false,
+        "approvedTi1596LabConfirmed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sprinklersInstalled": true,
+        "requiredSprinklerCount": 4,
+        "flowLitersPerMinute": 300,
+        "requiredSprinklerAreaSqm": 50,
+        "installerHasTi1928Permit": false,
+        "installerConfirmed": true,
+        "approvedTi1596LabConfirmed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sprinklersInstalled": true,
+        "requiredSprinklerCount": 4,
+        "flowLitersPerMinute": 300,
+        "requiredSprinklerAreaSqm": 50,
+        "installerHasTi1928Permit": true,
+        "installerConfirmed": false,
+        "approvedTi1596LabConfirmed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sprinklersInstalled": false,
+        "requiredSprinklerCount": 4,
+        "flowLitersPerMinute": 300,
+        "requiredSprinklerAreaSqm": 50,
+        "installerHasTi1928Permit": true,
+        "installerConfirmed": true,
+        "approvedTi1596LabConfirmed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sprinklersInstalled": true,
+        "requiredSprinklerCount": 0,
+        "flowLitersPerMinute": 300,
+        "requiredSprinklerAreaSqm": 50,
+        "installerHasTi1928Permit": true,
+        "installerConfirmed": true,
+        "approvedTi1596LabConfirmed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sprinklersInstalled": true,
+        "requiredSprinklerCount": 1,
+        "flowLitersPerMinute": 0,
+        "requiredSprinklerAreaSqm": 0,
+        "installerHasTi1928Permit": true,
+        "installerConfirmed": true,
+        "approvedTi1596LabConfirmed": false
+      },
+      "supports": false
+    }
+  ]
+}
