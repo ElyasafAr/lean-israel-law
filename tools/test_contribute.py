@@ -183,6 +183,24 @@ class DraftTests(unittest.TestCase):
         self.assertEqual([packets[k]["context"] for k in (first, other)], ["sch2", "sch5"])
         self.assertEqual(packets[first]["path"][0], "תוספת שניה")
 
+    def test_traffic_schedules_keep_their_own_headings(self):
+        # Item 1 occurs in the body and several schedules. A schedule's internal
+        # sequence number can differ from the printed number after schedule 14A.
+        body, first, tenth, last = (self.sources[f"R3102746L{line}"]
+                                   for line in (19, 6245, 7875, 8021))
+        self.assertEqual([item["label"] for item in (body, first, tenth, last)], ["1"] * 4)
+        self.assertEqual(body["context"], "body")
+        self.assertEqual(len({item["context"] for item in (body, first, tenth, last)}), 4)
+        self.assertEqual([item["path"][0] for item in (first, tenth, last)],
+                         ["תוספת ראשונה", "תוספת עשירית", "תוספת חמש עשרה"])
+        self.assertTrue(first["path"][1].startswith("חלק א"))
+
+    def test_traffic_ordinance_alternative_wording(self):
+        keys = ["R3099039L1386", "R3099039L1394"]
+        self.assertEqual(queue.candidates({k: self.sources[k] for k in keys}, set(), {}), keys)
+        self.assertEqual(queue.batch_labels(self.sources, keys), "69א (L1386), 69א (L1394)")
+        self.assertIn("החל מיום תחילתן", self.sources[keys[1]]["text"])
+
 
 class BatchTests(unittest.TestCase):
     @classmethod

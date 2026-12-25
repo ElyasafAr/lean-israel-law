@@ -187,7 +187,8 @@ drafts. The first six laws cover 172 numbered sections. The second wave adds
 557 across 16 employment laws. The [third wave](#third-wave--december-2026) adds
 880 across 17 laws. The [fourth wave](#fourth-wave--december-2026) adds 819 across
 eight instruments. The [fifth wave](#fifth-wave--december-2026) adds 2,286 across
-four instruments, bringing the total to 4,714 numbered entries in 51 sources.
+four instruments. The [sixth wave](#sixth-wave--december-2026) adds 2,180 across
+17 instruments, bringing the total to 6,894 numbered entries in 68 sources.
 Only staged sources enter automatic selection. All other legislation remains
 searchable. No separate download is needed.
 
@@ -304,6 +305,52 @@ the same level as the schedule heading. HTML comments may contain earlier wordin
 | [תקנות התכנון והבנייה (רישוי בנייה)](sources/3024042.txt) | 324242 | [3024042](https://he.wikisource.org/w/index.php?oldid=3024042) | 187 | 185 |
 | [חוק המקרקעין](sources/2962156.txt) | 6231 | [2962156](https://he.wikisource.org/w/index.php?oldid=2962156) | 243 | 239 |
 | **Total** | | | **2,286** | **1,966** |
+
+### Sixth wave · December 2026
+
+The 17 texts below add 2,001 selectable tasks on road use, accessible travel,
+public transport, vehicle services, insurance and compensation. This includes
+203 schedule entries and excludes 179 notices. Before drafts or reservations,
+there are 992 possible groups of five and 428 groups of ten. These groups
+overlap, so taking a section can remove several choices.
+
+- For a short assignment, compare [the parking conditions](sources/2961370.txt#L22)
+  with [the exceptions](sources/2961370.txt#L30).
+- The Traffic Ordinance contains [two versions](sources/3099039.txt#L1386)
+  of §69א. Read the [commencement note](sources/3099039.txt#L1394) before
+  choosing the facts for a rule. Keep the line number in the citation.
+- For schedule items, use the Hebrew heading in `path`. The `context` field
+  counts schedules in source order. In the Traffic Regulations, a separate
+  [schedule 14A](sources/3102746.txt#L7925) means that
+  [schedule 15](sources/3102746.txt#L8017) has the internal key `sch16`.
+
+To reproduce the wave from the matching snapshot, run
+
+```sh
+python3 tools/contribute.py stage 286439 286539 1720285 326163 316974 358272 318924 294834 457634 \
+  317727 322721 266599 322502 325008 317233 286274 294933
+```
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [פקודת התעבורה](sources/3099039.txt) | 286439 | [3099039](https://he.wikisource.org/w/index.php?oldid=3099039) | 272 | 257 |
+| [תקנות התעבורה](sources/3102746.txt) | 286539 | [3102746](https://he.wikisource.org/w/index.php?oldid=3102746) | 1,038 | 918 |
+| [חוק הפרות תעבורה מינהליות](sources/3079192.txt) | 1720285 | [3079192](https://he.wikisource.org/w/index.php?oldid=3079192) | 64 | 55 |
+| [חוק לייעול הפיקוח והאכיפה העירוניים ברשויות המקומיות (תעבורה)](sources/2984883.txt) | 326163 | [2984883](https://he.wikisource.org/w/index.php?oldid=2984883) | 27 | 25 |
+| [חוק חניה לנכים](sources/2961370.txt) | 316974 | [2961370](https://he.wikisource.org/w/index.php?oldid=2961370) | 13 | 12 |
+| [חוק הסעה בטיחותית לילדים ולפעוטות עם מוגבלות](sources/2934226.txt) | 358272 | [2934226](https://he.wikisource.org/w/index.php?oldid=2934226) | 10 | 10 |
+| [חוק תעריפי התחבורה הציבורית](sources/2934456.txt) | 318924 | [2934456](https://he.wikisource.org/w/index.php?oldid=2934456) | 4 | 4 |
+| [פקודת מסילות הברזל](sources/3082725.txt) | 294834 | [3082725](https://he.wikisource.org/w/index.php?oldid=3082725) | 150 | 141 |
+| [חוק רכבת תחתית (מטרו)](sources/3099001.txt) | 457634 | [3099001](https://he.wikisource.org/w/index.php?oldid=3099001) | 125 | 125 |
+| [פקודת ביטוח רכב מנועי](sources/2968540.txt) | 317727 | [2968540](https://he.wikisource.org/w/index.php?oldid=2968540) | 61 | 53 |
+| [חוק פיצויים לנפגעי תאונות דרכים](sources/2968536.txt) | 322721 | [2968536](https://he.wikisource.org/w/index.php?oldid=2968536) | 46 | 40 |
+| [חוק נפגעי תאונות דרכים (סיוע לבני משפחה)](sources/2934248.txt) | 266599 | [2934248](https://he.wikisource.org/w/index.php?oldid=2934248) | 9 | 9 |
+| [חוק מכירת רכב משומש (זכאות למידע וגילוי נאות)](sources/2934418.txt) | 322502 | [2934418](https://he.wikisource.org/w/index.php?oldid=2934418) | 9 | 9 |
+| [חוק רישוי שירותים ומקצועות בענף הרכב](sources/3085783.txt) | 325008 | [3085783](https://he.wikisource.org/w/index.php?oldid=3085783) | 256 | 253 |
+| [חוק הרשות הלאומית לבטיחות בדרכים](sources/2953051.txt) | 317233 | [2953051](https://he.wikisource.org/w/index.php?oldid=2953051) | 46 | 42 |
+| [חוק כביש אגרה (כביש ארצי לישראל)](sources/2978932.txt) | 286274 | [2978932](https://he.wikisource.org/w/index.php?oldid=2978932) | 24 | 23 |
+| [חוק כבישי אגרה (מנהרות הכרמל)](sources/2935710.txt) | 294933 | [2935710](https://he.wikisource.org/w/index.php?oldid=2935710) | 26 | 25 |
+| **Total** | | | **2,180** | **2,001** |
 
 ### Adding another wave
 
