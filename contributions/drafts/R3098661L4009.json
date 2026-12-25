@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L4009:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בתוך בניין מותר שימוש לפסטיבל, בתנאי שתפוסתו לא תעלה על 1,000 אנשים אלא אם כן אושר סקר בטיחות כמפורט [[$ פרק זה חלק זה לתוספת|בסימן ל\"ו]].",
+  "effect": "Festival use inside a building is permitted under item 3.9.18.3.",
+  "limits": "Covers only the permission in item 3.9.18.3 of the Second Schedule, not overall lawfulness: other fire safety, exit, permit and licensing requirements are not modeled. Whether the use is a festival, whether it is inside a building, and how occupancy is counted are external judgments. Whether a safety survey was validly approved as detailed in Siman 36 is an input; Siman 36 itself is not formalized. The text is read so that an approved survey lifts the 1,000-person cap under this item; it states no other ceiling, and any limit set by the survey or by other provisions is not modeled. A false result only means this item does not support the permission. Festivals outside a building are not addressed.",
+  "facts": {
+    "insideBuilding": "Bool",
+    "festivalUse": "Bool",
+    "occupancy": "Nat",
+    "safetySurveyApproved": "Bool"
+  },
+  "when": "insideBuilding and festivalUse and (occupancy <= 1000 or safetySurveyApproved)",
+  "requires": "occupancy <= 1000 or safetySurveyApproved",
+  "examples": [
+    {
+      "input": {
+        "insideBuilding": true,
+        "festivalUse": true,
+        "occupancy": 600,
+        "safetySurveyApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideBuilding": true,
+        "festivalUse": true,
+        "occupancy": 1000,
+        "safetySurveyApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideBuilding": true,
+        "festivalUse": true,
+        "occupancy": 1001,
+        "safetySurveyApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideBuilding": true,
+        "festivalUse": true,
+        "occupancy": 1001,
+        "safetySurveyApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideBuilding": true,
+        "festivalUse": true,
+        "occupancy": 2500,
+        "safetySurveyApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideBuilding": false,
+        "festivalUse": true,
+        "occupancy": 600,
+        "safetySurveyApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideBuilding": true,
+        "festivalUse": false,
+        "occupancy": 600,
+        "safetySurveyApproved": true
+      },
+      "supports": false
+    }
+  ]
+}
