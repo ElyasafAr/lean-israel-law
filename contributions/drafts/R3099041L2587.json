@@ -1,0 +1,330 @@
+{
+  "source": "R3099041L2587:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "מהנדס הוועדה המקומית יחליט בבקשה לאישור תחילת עבודה בתוך חמישה ימי עבודה מיום שהוגשה לה הבקשה, ובלבד שנמסרה לו הודעה כאמור בסעיף קטן (ב); לא החליט מהנדס הוועדה המקומית בתוך התקופה האמורה, יראו את הבקשה בתום חמישה ימי עבודה נוספים מתום התקופה כאישור תחילת עבודה, ובלבד שהתמלאו התנאים הנדרשים שנקבעו בחיקוק, במידע להיתר שנמסר לפי [[סעיף 145(א1)]] מאת גורם מאשר או בהיתר.",
+  "effect": "Tests whether a request for approval to start work under a permit, left undecided by the local committee engineer, is deemed to be a commencement approval once the first period and the additional period of working days have both ended.",
+  "limits": "Models only the deeming in subsection (c), with all facts about one request, its permit and its works. A false result does not say that work may not start. requestFiledUnderPermitInForce means that a request for commencement approval was filed for these works and that a permit for them is in force (subsection (a)). Subsection (c) does not say who files, and regulation 76(a) of the licensing regulations has the person responsible for execution control file the request, so the filer is not tested. Days are working days as defined in section 1, counted from the filing day as day 0. The effective last day of each period is an input. The text ties the deeming to no decision in the first period. Whether a decision or refusal given in the additional period stops it is open, so the rule then claims nothing. Whether a notice about the control institute given after filing moves the start of the count is open, so the rule then claims nothing. requiredConditionsMet covers the conditions set in law, in the permit information and in the permit, and also, as regulation 77(c) of the licensing regulations adds, the plan conditions and the attachments those regulations require with the request. Whether they were met, and at what time they are tested, is taken as given. exemptUnderSubsectionDOrE covers works under subsection (d) and work types exempted under subsection (e); the notice duty in (d) is not modeled. For a chapter H4 permit the authority to approve lies with the authorized person under (g1), which is not modeled. The rule also claims nothing for a security installation, whose permit section 160 gives to a separate committee, for a permit handled by a national licensing institution under chapter H5, or for a permit on the infrastructure committee route of section 6B(b). How subsection (c) applies to the last two is not decided. Commencement and transition dates of the amendments are not in this source and are not checked.",
+  "facts": {
+    "requestFiledUnderPermitInForce": "Bool",
+    "permitUnderChapterH4": "Bool",
+    "securityNationalOrInfrastructureRoute": "Bool",
+    "exemptUnderSubsectionDOrE": "Bool",
+    "executionControlDutySet": "Bool",
+    "instituteNoticeGivenByFiling": "Bool",
+    "requiredConditionsMet": "Bool",
+    "engineerDecided": "Bool",
+    "decisionWorkingDay": "Nat",
+    "firstPeriodEndWorkday": "Nat",
+    "addedPeriodEndWorkday": "Nat",
+    "observationWorkday": "Nat"
+  },
+  "when": "requestFiledUnderPermitInForce and not permitUnderChapterH4 and not securityNationalOrInfrastructureRoute and not exemptUnderSubsectionDOrE and (not executionControlDutySet or instituteNoticeGivenByFiling) and requiredConditionsMet and (not engineerDecided or decisionWorkingDay > addedPeriodEndWorkday) and firstPeriodEndWorkday >= 5 and addedPeriodEndWorkday >= firstPeriodEndWorkday + 5 and observationWorkday > addedPeriodEndWorkday",
+  "requires": "requiredConditionsMet and observationWorkday > 10",
+  "examples": [
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": true,
+        "decisionWorkingDay": 3,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": true,
+        "decisionWorkingDay": 7,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": true,
+        "decisionWorkingDay": 10,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": true,
+        "decisionWorkingDay": 11,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": false,
+        "instituteNoticeGivenByFiling": false,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": false,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": false,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": true,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": true,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": false,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": true,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 7,
+        "addedPeriodEndWorkday": 12,
+        "observationWorkday": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 7,
+        "addedPeriodEndWorkday": 12,
+        "observationWorkday": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 4,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 0,
+        "firstPeriodEndWorkday": 7,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiledUnderPermitInForce": true,
+        "permitUnderChapterH4": false,
+        "securityNationalOrInfrastructureRoute": false,
+        "exemptUnderSubsectionDOrE": false,
+        "executionControlDutySet": true,
+        "instituteNoticeGivenByFiling": true,
+        "requiredConditionsMet": true,
+        "engineerDecided": false,
+        "decisionWorkingDay": 3,
+        "firstPeriodEndWorkday": 5,
+        "addedPeriodEndWorkday": 10,
+        "observationWorkday": 11
+      },
+      "supports": true
+    }
+  ]
+}
