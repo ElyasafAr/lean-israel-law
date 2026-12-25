@@ -1,0 +1,79 @@
+{
+  "source": "R3084725L926:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "תוקנה תביעת חוב לפי [[תקנה 134ב]] לאחר שהנושה המובטח השתתף בחלוקה כמשמעותה [[בסעיף 238 לחוק]], יחזיר הנושה לנאמן את הסכום העודף",
+  "effect": "The secured creditor must return the excess amount to the trustee.",
+  "limits": "Covers only the creditor-to-trustee direction of §134ג(a). The trustee's duty to pay a shortfall to the creditor, and §134ג(b) (the amendment does not delay or prevent a distribution whose notice was published before the claim was amended), are not modeled. Whether the claim was validly amended under §134ב, and whether the creditor participated in a distribution within the meaning of §238 of the Law, are external judgments. The amount received and the amount due under the amended claim are inputs in the same whole monetary unit, and their calculation is not modeled. Reads 'excess amount' as the amount received in the distribution minus the amount due under the amended claim. Interest, linkage, timing of repayment and set-off are not addressed. A false result does not exclude a repayment duty from another source.",
+  "facts": {
+    "claimAmendedUnder134B": "Bool",
+    "participatedInDistributionBeforeAmendment": "Bool",
+    "receivedInDistribution": "Nat",
+    "dueUnderAmendedClaim": "Nat"
+  },
+  "when": "claimAmendedUnder134B and participatedInDistributionBeforeAmendment and receivedInDistribution > dueUnderAmendedClaim",
+  "requires": "receivedInDistribution > dueUnderAmendedClaim",
+  "examples": [
+    {
+      "input": {
+        "claimAmendedUnder134B": true,
+        "participatedInDistributionBeforeAmendment": true,
+        "receivedInDistribution": 1000,
+        "dueUnderAmendedClaim": 800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimAmendedUnder134B": true,
+        "participatedInDistributionBeforeAmendment": true,
+        "receivedInDistribution": 801,
+        "dueUnderAmendedClaim": 800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimAmendedUnder134B": true,
+        "participatedInDistributionBeforeAmendment": true,
+        "receivedInDistribution": 800,
+        "dueUnderAmendedClaim": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimAmendedUnder134B": true,
+        "participatedInDistributionBeforeAmendment": true,
+        "receivedInDistribution": 600,
+        "dueUnderAmendedClaim": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimAmendedUnder134B": true,
+        "participatedInDistributionBeforeAmendment": false,
+        "receivedInDistribution": 1000,
+        "dueUnderAmendedClaim": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimAmendedUnder134B": false,
+        "participatedInDistributionBeforeAmendment": true,
+        "receivedInDistribution": 1000,
+        "dueUnderAmendedClaim": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimAmendedUnder134B": true,
+        "participatedInDistributionBeforeAmendment": true,
+        "receivedInDistribution": 500,
+        "dueUnderAmendedClaim": 0
+      },
+      "supports": true
+    }
+  ]
+}
