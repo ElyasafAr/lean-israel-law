@@ -1,0 +1,217 @@
+{
+  "source": "R3099041L2079:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תקנות לפי [[פרק י״א]] – כוחן יפה מכוחה של תכנית, אם לא נאמר אחרת בתקנות; אולם אין בכוחן כדי לפגוע בתכנית שאושרה כדין לפני התקנתן.",
+  "effect": "Tests whether a provision in force in regulations made under Chapter 11 prevails over an approved plan it conflicts with. This does not hold if the regulations say otherwise, or against a plan that was lawfully approved before that provision was made.",
+  "limits": "True means only that §132 gives the regulation priority over this plan; a failed test leaves other grounds open. regulationUnderChapter11 covers regulations made under Chapter 11 (for example §265). Regulations made under other chapters are outside the rule, including the protected-space permit conditions whose own clause says they prevail even over an earlier lawfully approved plan. §265(31א) authorises regulations that change area calculation rules in approved plans; the rule claims nothing about their effect on an earlier lawfully approved plan. planIsChapter3Plan follows the §1 definition, which includes a change, suspension or cancellation of a plan; planApprovalDay is the approval day of the plan or change that holds the conflicting provision. A plan that was never approved is left out. Days are calendar day numbers on one scale. conflictingProvisionInForce means that, on the day the question is asked, the conflicting provision has commenced and has not been repealed or expired. conflictingProvisionMadeDay is the day that provision was made in its conflicting form: if an amending regulation added or changed the conflicting rule, it is the day of that amendment, not of the original regulations. The text says 'לפני התקנתן' without saying which day a regulation is made (signing or publication); the day is taken as given, and a lawful approval on that same day claims nothing. Whether there is a conflict and whether the approval was lawful are external judgments. 'לפגוע' is read as covering priority in a conflict; other ways a regulation might affect an earlier plan are not resolved. Validity and commencement of the regulation (beyond the in-force input), whether the plan is still in force, plans and regulations carried over from the pre-1965 Ordinance, and priority between plans (§§129–131) are not modeled.",
+  "facts": {
+    "regulationUnderChapter11": "Bool",
+    "conflictingProvisionInForce": "Bool",
+    "planIsChapter3Plan": "Bool",
+    "planApproved": "Bool",
+    "regulationConflictsWithPlan": "Bool",
+    "regulationsSayOtherwise": "Bool",
+    "planApprovalLawful": "Bool",
+    "planApprovalDay": "Nat",
+    "conflictingProvisionMadeDay": "Nat"
+  },
+  "when": "regulationUnderChapter11 and conflictingProvisionInForce and planIsChapter3Plan and planApproved and regulationConflictsWithPlan and not regulationsSayOtherwise and (not planApprovalLawful or planApprovalDay > conflictingProvisionMadeDay)",
+  "requires": "conflictingProvisionInForce and (not planApprovalLawful or planApprovalDay > conflictingProvisionMadeDay)",
+  "examples": [
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 200,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 101,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 100,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 99,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 40,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": false,
+        "planApprovalDay": 40,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": true,
+        "planApprovalLawful": true,
+        "planApprovalDay": 200,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": true,
+        "planApprovalLawful": false,
+        "planApprovalDay": 40,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": false,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 200,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": false,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 200,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": false,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 200,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": true,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": false,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 200,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": false,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": true,
+        "planApprovalDay": 200,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationUnderChapter11": true,
+        "conflictingProvisionInForce": false,
+        "planIsChapter3Plan": true,
+        "planApproved": true,
+        "regulationConflictsWithPlan": true,
+        "regulationsSayOtherwise": false,
+        "planApprovalLawful": false,
+        "planApprovalDay": 40,
+        "conflictingProvisionMadeDay": 100
+      },
+      "supports": false
+    }
+  ]
+}
