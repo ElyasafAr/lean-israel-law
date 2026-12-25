@@ -1,0 +1,87 @@
+{
+  "source": "R3084725L1274:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "יחיד שהגיש את הבקשה לאחר שניתן לגביו צו לפתיחת הליכים, פטור מצירוף הדוח האמור לבקשתו",
+  "effect": "The individual is exempt from attaching the report on their economic situation (Form 5, parts A to G) to their debt-arrangement application.",
+  "limits": "Covers only the exemption from the report in reg. 159יד1(a)(1). The proposed arrangement under (a)(2) and any other requirement are not addressed. Timing is modelled as whole day numbers on a common scale, and filing must be on a strictly later day than the order. A filing on the same day as the order, where the hour could decide, is not supported by this rule and is left unresolved. When no order was given, orderDay is ignored. Whether an order that was later cancelled or ended still grants the exemption is not decided. Whether the person is an individual, the application is a debt-arrangement application under this chapter, and the order is an order to open proceedings concerning that individual are external legal judgments. A false result does not exclude an exemption from another source.",
+  "facts": {
+    "applicantIsIndividual": "Bool",
+    "filedDebtArrangementRequest": "Bool",
+    "openingOrderGiven": "Bool",
+    "orderDay": "Nat",
+    "filingDay": "Nat"
+  },
+  "when": "applicantIsIndividual and filedDebtArrangementRequest and openingOrderGiven and filingDay > orderDay",
+  "requires": "openingOrderGiven and filedDebtArrangementRequest",
+  "examples": [
+    {
+      "input": {
+        "applicantIsIndividual": true,
+        "filedDebtArrangementRequest": true,
+        "openingOrderGiven": true,
+        "orderDay": 10,
+        "filingDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsIndividual": true,
+        "filedDebtArrangementRequest": true,
+        "openingOrderGiven": true,
+        "orderDay": 10,
+        "filingDay": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsIndividual": true,
+        "filedDebtArrangementRequest": true,
+        "openingOrderGiven": true,
+        "orderDay": 10,
+        "filingDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsIndividual": true,
+        "filedDebtArrangementRequest": true,
+        "openingOrderGiven": true,
+        "orderDay": 40,
+        "filingDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsIndividual": true,
+        "filedDebtArrangementRequest": true,
+        "openingOrderGiven": false,
+        "orderDay": 10,
+        "filingDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsIndividual": false,
+        "filedDebtArrangementRequest": true,
+        "openingOrderGiven": true,
+        "orderDay": 10,
+        "filingDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsIndividual": true,
+        "filedDebtArrangementRequest": false,
+        "openingOrderGiven": true,
+        "orderDay": 10,
+        "filingDay": 40
+      },
+      "supports": false
+    }
+  ]
+}
