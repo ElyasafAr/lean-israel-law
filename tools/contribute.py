@@ -68,6 +68,11 @@ def packets(rev, text, row):
         context, path = section["ctx"], section["path"]
         if context == "body" and schedule:
             context, path = schedule["schedule_ctx"], [schedule["text"], *path]
+        if schedule and schedule["text"] in path:
+            # The Traffic Regulations nest schedule headings below the final
+            # body part in the markup. Start the packet at the schedule itself.
+            path = path[path.index(schedule["text"]):]
+            path[0] = path[0].replace("__NOTOC__", "").strip()
         end = boundaries[bisect_right(boundaries, start)]
         key = f"R{rev}L{start}"
         dotted = DOTTED_HEAD.match(lines[start-1])

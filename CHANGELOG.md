@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added 2,001 volunteer tasks from 17 texts on transport, accessibility, vehicle insurance and accident compensation. Traffic schedules now display their own headings in the volunteer workspace.
+- נוספו 2,001 משימות להתנדבות מ־17 מקורות בנושאי תחבורה, נגישות, ביטוח רכב ופיצויים לנפגעי תאונות דרכים. במרחב ההתנדבות, פריטי התוספות לתקנות התעבורה מוצגים כעת תחת כותרת התוספת המתאימה.
+
 - Added an optional bilingual volunteer workspace and API for reservations, Lean checks, submissions, corrections and human feedback. Includes a local preview that cannot publish.
 - נוסף מרחב התנדבות דו־לשוני עם API לבחירת סעיפים, בדיקות Lean, הגשת טיוטות, תיקונים ומשוב אנושי. אפשר להתנסות מקומית בלי לפרסם דבר.
 
