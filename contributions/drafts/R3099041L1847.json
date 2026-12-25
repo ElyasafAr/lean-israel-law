@@ -1,0 +1,95 @@
+{
+  "source": "R3099041L1847:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יראו את התכנית כמאושרת על ידי מוסד התכנון המוסמך לאשרה, בתום שלושים ימים מתום המועד להגשת התנגדויות",
+  "effect": "Under section 108(ג), a deposited plan with no timely objection is treated as approved by the institution thirty days after the objection period ends, unless it decided otherwise within them or the plan still awaits the Minister's required approval.",
+  "limits": "Days are counted after the period ends; day 30 is still inside it. Planning-institution time limits and section 109 deadlines are not modeled.",
+  "facts": {
+    "planDeposited": "Bool",
+    "timelyObjectionFiled": "Bool",
+    "daysAfterObjectionDeadline": "Nat",
+    "decidedOtherwiseWithin30": "Bool",
+    "needsMinisterApproval": "Bool",
+    "ministerApproved": "Bool"
+  },
+  "when": "planDeposited and not timelyObjectionFiled and daysAfterObjectionDeadline > 30 and not decidedOtherwiseWithin30 and (not needsMinisterApproval or ministerApproved)",
+  "requires": "not timelyObjectionFiled",
+  "examples": [
+    {
+      "input": {
+        "planDeposited": true,
+        "timelyObjectionFiled": false,
+        "daysAfterObjectionDeadline": 31,
+        "decidedOtherwiseWithin30": false,
+        "needsMinisterApproval": false,
+        "ministerApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planDeposited": true,
+        "timelyObjectionFiled": false,
+        "daysAfterObjectionDeadline": 31,
+        "decidedOtherwiseWithin30": false,
+        "needsMinisterApproval": true,
+        "ministerApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planDeposited": true,
+        "timelyObjectionFiled": false,
+        "daysAfterObjectionDeadline": 30,
+        "decidedOtherwiseWithin30": false,
+        "needsMinisterApproval": false,
+        "ministerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDeposited": true,
+        "timelyObjectionFiled": true,
+        "daysAfterObjectionDeadline": 31,
+        "decidedOtherwiseWithin30": false,
+        "needsMinisterApproval": false,
+        "ministerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDeposited": true,
+        "timelyObjectionFiled": false,
+        "daysAfterObjectionDeadline": 31,
+        "decidedOtherwiseWithin30": true,
+        "needsMinisterApproval": false,
+        "ministerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDeposited": true,
+        "timelyObjectionFiled": false,
+        "daysAfterObjectionDeadline": 31,
+        "decidedOtherwiseWithin30": false,
+        "needsMinisterApproval": true,
+        "ministerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planDeposited": false,
+        "timelyObjectionFiled": false,
+        "daysAfterObjectionDeadline": 31,
+        "decidedOtherwiseWithin30": false,
+        "needsMinisterApproval": false,
+        "ministerApproved": false
+      },
+      "supports": false
+    }
+  ]
+}
