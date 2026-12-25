@@ -1,0 +1,63 @@
+{
+  "source": "R3099035L1227:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "הגשת בקשה לצו לפתיחת הליכים לרשם ההוצאה לפועל, ובלבד שסך חובותיו עולה על 50,000 שקלים חדשים",
+  "effect": "An individual with low-amount debts may open insolvency proceedings by the route in §187(a)(2): filing an application for an opening order with the execution registrar.",
+  "limits": "Uses the 2026 indexed threshold of 58,794.37 NIS (stated in agorot as 5879437), taken from the editorial note in the pinned Wikisource text and not independently verified against the official notice. The rule supports nothing when that figure is not the one in force. Whether the person is a low-amount debtor under §186 (debt ceiling, insolvency or prevention of insolvency) is an external input, as is how total debt is calculated. Does not model the notice route in §187(a)(1), the registrar's discretion in §187(b) to give an order at or below the threshold for special reasons, or the filing office and documents in §187(c). Availability of the route does not mean an opening order will be given. A failed test leaves other routes open.",
+  "facts": {
+    "isLowDebtIndividual": "Bool",
+    "threshold2026InForce": "Bool",
+    "totalDebtAgorot": "Nat"
+  },
+  "when": "isLowDebtIndividual and threshold2026InForce and totalDebtAgorot > 5879437",
+  "requires": "totalDebtAgorot > 5879437",
+  "examples": [
+    {
+      "input": {
+        "isLowDebtIndividual": true,
+        "threshold2026InForce": true,
+        "totalDebtAgorot": 10000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLowDebtIndividual": true,
+        "threshold2026InForce": true,
+        "totalDebtAgorot": 5879438
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLowDebtIndividual": true,
+        "threshold2026InForce": true,
+        "totalDebtAgorot": 5879437
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLowDebtIndividual": true,
+        "threshold2026InForce": true,
+        "totalDebtAgorot": 3000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLowDebtIndividual": false,
+        "threshold2026InForce": true,
+        "totalDebtAgorot": 10000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLowDebtIndividual": true,
+        "threshold2026InForce": false,
+        "totalDebtAgorot": 10000000
+      },
+      "supports": false
+    }
+  ]
+}
