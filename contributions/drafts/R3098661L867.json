@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L867:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בעבור שני שלישים לפחות משטח התקרה של כל חדר או חלל, גובה מזקף הראש יהיה 2.20 מטרים לפחות ושארית גובה התקרה יהיה 2 מטרים לפחות",
+  "effect": "The ceiling headroom of this room or space in an egress route satisfies the two-thirds allowance of item (2).",
+  "limits": "Covers only the ceiling headroom test of item (2) for one room or space; it is not a finding of compliance with the whole section, the regulations or fire safety. Whether the space is part of an egress route, how headroom and ceiling area are measured, and rounding are external judgments. Both areas must use the same unit. highHeadroomArea is the ceiling area with headroom of at least 220 cm, and lowestHeadroomCm is the lowest headroom anywhere under the assessed ceiling, including under mechanical elements. Reads item (2) as a two-thirds-or-more share at 2.20 m with all of the remainder at least 2.00 m. The interaction with item (1) (mechanical systems down to 2.00 m), in particular whether such elements count against the two-thirds share, is not resolved; here any area below 220 cm counts against it. Headroom above stairs (item (3), detail 3.2.2.4) is excluded. The additional rules for dwelling units (item (4), detail 3.8.2.2) and door frame height (item (5), detail 3.2.1.4) are not modelled. A failed test does not by itself establish a violation.",
+  "facts": {
+    "inEgressRoute": "Bool",
+    "aboveStairs": "Bool",
+    "ceilingArea": "Nat",
+    "highHeadroomArea": "Nat",
+    "lowestHeadroomCm": "Nat"
+  },
+  "when": "inEgressRoute and not aboveStairs and ceilingArea > 0 and highHeadroomArea <= ceilingArea and highHeadroomArea * 3 >= ceilingArea * 2 and lowestHeadroomCm >= 200",
+  "requires": "lowestHeadroomCm >= 200",
+  "examples": [
+    {
+      "input": {
+        "inEgressRoute": true,
+        "aboveStairs": false,
+        "ceilingArea": 30,
+        "highHeadroomArea": 20,
+        "lowestHeadroomCm": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inEgressRoute": true,
+        "aboveStairs": false,
+        "ceilingArea": 30,
+        "highHeadroomArea": 19,
+        "lowestHeadroomCm": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEgressRoute": true,
+        "aboveStairs": false,
+        "ceilingArea": 30,
+        "highHeadroomArea": 25,
+        "lowestHeadroomCm": 199
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEgressRoute": true,
+        "aboveStairs": false,
+        "ceilingArea": 30,
+        "highHeadroomArea": 30,
+        "lowestHeadroomCm": 240
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inEgressRoute": true,
+        "aboveStairs": true,
+        "ceilingArea": 30,
+        "highHeadroomArea": 30,
+        "lowestHeadroomCm": 240
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEgressRoute": false,
+        "aboveStairs": false,
+        "ceilingArea": 30,
+        "highHeadroomArea": 30,
+        "lowestHeadroomCm": 240
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEgressRoute": true,
+        "aboveStairs": false,
+        "ceilingArea": 0,
+        "highHeadroomArea": 0,
+        "lowestHeadroomCm": 220
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEgressRoute": true,
+        "aboveStairs": false,
+        "ceilingArea": 30,
+        "highHeadroomArea": 31,
+        "lowestHeadroomCm": 220
+      },
+      "supports": false
+    }
+  ]
+}
