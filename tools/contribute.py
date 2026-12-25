@@ -73,6 +73,11 @@ def packets(rev, text, row):
             # body part in the markup. Start the packet at the schedule itself.
             path = path[path.index(schedule["text"]):]
             path[0] = path[0].replace("__NOTOC__", "").strip()
+        if context == "body" and path and path[0].startswith("לוח "):
+            # National Insurance tables restart numbering independently of
+            # the main sections. Keep the printed table and part together.
+            path = [re.sub(r"__NOTOC__|<עוגן [^>]+>", "", name).strip() for name in path]
+            context = path[0]
         end = boundaries[bisect_right(boundaries, start)]
         key = f"R{rev}L{start}"
         dotted = DOTTED_HEAD.match(lines[start-1])
@@ -195,7 +200,10 @@ def reserve(keys, queue, who):
 def candidates(queue, existing, taken):
     # Strip only the leading label and metadata. A later sentence may end in a note.
     label = re.compile(r"^@[^.\n]*\.")
-    notice = re.compile(r"\s*(?:<עוגן [^>\n]+>\s*)?(?:\(תיקון[^)]*\)\s*)?:?\s*\(\(")
+    # Some consolidations put the former section number (e.g. [127מז(ב)])
+    # before the amendment date. Do not consume a Wikisource link [[...]].
+    notice = re.compile(r"\s*(?:<עוגן [^>\n]+>\s*)?(?:\[\d+[א-ת]*(?:\([א-ת]+\))?\]\s*)?"
+                        r"(?:\(תיקון[^)]*\)\s*)?:?\s*\(\(")
 
     def is_notice(text):
         text = COMMENT.sub("", text)
