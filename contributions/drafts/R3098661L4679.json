@@ -1,0 +1,367 @@
+{
+  "source": "R3098661L4679:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "לגבי בניין או חלק ממנו שבוצע בו אחד או יותר מהשינויים המפורטים להלן לאחר תחילתן של תקנות התכנון והבנייה (בקשה להיתר, תנאיו ואגרות) (תיקון), התשפ\"א-2021 (((ביום 23.5.2021))), לא יחול הפרט הנוגע לעניין השינוי, כמפורט לצידו",
+  "effect": "Tests whether one relaxation item, 3.10.2.2 to 3.10.2.6, does not apply to a building or part converted to a hotel or student dormitory because the change listed beside that item was carried out there after the 2021 amendment took effect. Each change removes only its own item.",
+  "limits": "itemExamined is the last number of the item, 2 to 6. The five day inputs match paragraphs (1) to (5): narrowing the clear width of the stairwell exit door, narrowing the stairwell, installing a lift shaft in the protected stairwell space, cancelling an emergency lift or a stretcher lift, and moving a roof firefighting water tank off the roof. Each is the yyyymmdd day the change was carried out in the same building or part; 0 means not carried out. A change on 23 May 2021 itself is left unsupported, since 'after the commencement' may or may not include that day. permitApplicationDate is the filing day of the application for the permit under which the building or part was built; the later permit is one granted after that permit and changing the use (item 3.10.2.1). Which requirement governs once an item falls away, and the effect on item 3.10.2.2, which refers to item 3.10.2.3, when only the stairwell was narrowed, are not decided. A false result does not show that the item applies or is met.",
+  "facts": {
+    "builtUnderPermit": "Bool",
+    "permitApplicationDate": "Nat",
+    "laterPermitChangedUseToHotel": "Bool",
+    "laterPermitChangedUseToStudentDorms": "Bool",
+    "itemExamined": "Nat",
+    "exitDoorNarrowedDay": "Nat",
+    "stairNarrowedDay": "Nat",
+    "liftShaftInStairInstalledDay": "Nat",
+    "emergencyOrStretcherLiftCancelledDay": "Nat",
+    "roofTankMovedOffDay": "Nat"
+  },
+  "when": "builtUnderPermit and permitApplicationDate < 20090321 and (laterPermitChangedUseToHotel or laterPermitChangedUseToStudentDorms) and ((itemExamined == 2 and exitDoorNarrowedDay > 20210523) or (itemExamined == 3 and stairNarrowedDay > 20210523) or (itemExamined == 4 and liftShaftInStairInstalledDay > 20210523) or (itemExamined == 5 and emergencyOrStretcherLiftCancelledDay > 20210523) or (itemExamined == 6 and roofTankMovedOffDay > 20210523))",
+  "requires": "itemExamined >= 2 and itemExamined <= 6",
+  "examples": [
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 20210524,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 20210523,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 3,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 20210524,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 3,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 20210523,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 4,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 20210524,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 4,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 20210523,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 5,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 20210524,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 5,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 20210523,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 6,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 20210524
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 6,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 20210523
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 3,
+        "exitDoorNarrowedDay": 20220301,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 20220301,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 20220301,
+        "stairNarrowedDay": 20220301,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 1,
+        "exitDoorNarrowedDay": 20220301,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 20220301,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 3,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 20220301,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 4,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 20220301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 6,
+        "exitDoorNarrowedDay": 0,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 20190101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": false,
+        "laterPermitChangedUseToStudentDorms": true,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 20220301,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": false,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 20220301,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20090320,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 20220301,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "builtUnderPermit": true,
+        "permitApplicationDate": 20090321,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 20220301,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "builtUnderPermit": false,
+        "permitApplicationDate": 20080615,
+        "laterPermitChangedUseToHotel": true,
+        "laterPermitChangedUseToStudentDorms": false,
+        "itemExamined": 2,
+        "exitDoorNarrowedDay": 20220301,
+        "stairNarrowedDay": 0,
+        "liftShaftInStairInstalledDay": 0,
+        "emergencyOrStretcherLiftCancelledDay": 0,
+        "roofTankMovedOffDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
