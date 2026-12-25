@@ -1,0 +1,87 @@
+{
+  "source": "R3099041L967:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יראו את התוכנית כמאושרת על ידי הממשלה בתום 21 ימים ממועד שבו נשלחה התוכנית לחברי הממשלה כאמור, אלא אם כן ביקש חבר הממשלה, בתקופה האמורה, להביא את התוכנית לדיון בממשלה",
+  "effect": "The detailed national outline plan for national infrastructures is deemed approved by the Government under §53א(א).",
+  "limits": "Models only deemed approval by lapse of time under subsection (a). Whether the plan is a detailed national outline plan for national infrastructures as defined in §6ב(ב) is an external classification. daysSinceSentToMinisters counts days completed since the Government Secretary sent the plan to the ministers; 21 or more is treated as the end of the period, and legal rules for counting days (start day, rest days, holidays) are not modeled. ministerRequestedDiscussionInPeriod means a minister asked within that 21-day period to bring the plan to a Government discussion; the form and validity of the request are not modeled, and the effect of a later or withdrawn request is not decided. The deadlines for sending the plan (5, 7 and 14 days) are omitted, and the effect of missing them is left unresolved. Decisions after a request, under subsections (b) and (c), including the ministerial committee for preferred essential infrastructure projects, are not modeled. A false result does not mean the plan is not approved or cannot be approved on another ground.",
+  "facts": {
+    "isDetailedNationalInfrastructurePlan": "Bool",
+    "councilDecidedToSubmitToGovernment": "Bool",
+    "sentToMinisters": "Bool",
+    "daysSinceSentToMinisters": "Nat",
+    "ministerRequestedDiscussionInPeriod": "Bool"
+  },
+  "when": "isDetailedNationalInfrastructurePlan and councilDecidedToSubmitToGovernment and sentToMinisters and daysSinceSentToMinisters >= 21 and not ministerRequestedDiscussionInPeriod",
+  "requires": "daysSinceSentToMinisters >= 21 and not ministerRequestedDiscussionInPeriod",
+  "examples": [
+    {
+      "input": {
+        "isDetailedNationalInfrastructurePlan": true,
+        "councilDecidedToSubmitToGovernment": true,
+        "sentToMinisters": true,
+        "daysSinceSentToMinisters": 21,
+        "ministerRequestedDiscussionInPeriod": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDetailedNationalInfrastructurePlan": true,
+        "councilDecidedToSubmitToGovernment": true,
+        "sentToMinisters": true,
+        "daysSinceSentToMinisters": 20,
+        "ministerRequestedDiscussionInPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDetailedNationalInfrastructurePlan": true,
+        "councilDecidedToSubmitToGovernment": true,
+        "sentToMinisters": true,
+        "daysSinceSentToMinisters": 40,
+        "ministerRequestedDiscussionInPeriod": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDetailedNationalInfrastructurePlan": true,
+        "councilDecidedToSubmitToGovernment": true,
+        "sentToMinisters": true,
+        "daysSinceSentToMinisters": 30,
+        "ministerRequestedDiscussionInPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDetailedNationalInfrastructurePlan": false,
+        "councilDecidedToSubmitToGovernment": true,
+        "sentToMinisters": true,
+        "daysSinceSentToMinisters": 30,
+        "ministerRequestedDiscussionInPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDetailedNationalInfrastructurePlan": true,
+        "councilDecidedToSubmitToGovernment": false,
+        "sentToMinisters": true,
+        "daysSinceSentToMinisters": 30,
+        "ministerRequestedDiscussionInPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDetailedNationalInfrastructurePlan": true,
+        "councilDecidedToSubmitToGovernment": true,
+        "sentToMinisters": false,
+        "daysSinceSentToMinisters": 30,
+        "ministerRequestedDiscussionInPeriod": false
+      },
+      "supports": false
+    }
+  ]
+}
