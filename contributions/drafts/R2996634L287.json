@@ -1,0 +1,231 @@
+{
+  "source": "R2996634L287:7fc39a031d4d07b9f9b270e8d3c1fcb0176d8aab3796b795e2e4ec73ff97f5d0",
+  "quote": "תביעה לסכום כסף קצוב – [---] 2.5% מהסכום הנתבע כערכו בעת הגשת התובענה ו-1% מהסכום הנתבע בעבור כל סכום שמעל 20,000,000 שקלים חדשים (((מתואם לשנת 2007; בשנת 2026, 28,580,660 ש\"ח)))",
+  "effect": "For a 2026 District Court claim for a fixed sum not above NIS 28,580,660 that is not a bodily-injury, regulation 5A, regulation 3 or class-action matter and is not wholly exempt from the fee, the item 8 fee is 2.5% of the sum claimed, valued at filing.",
+  "limits": "The 2026 threshold comes from the editorial update note and was not checked against the official notice; other years stay open. Claims above it are left open: the line can be read as 1% replacing 2.5% on the excess, or as 1% added to 2.5%. claimedNis is in whole shekels and feeHalfAgorot is the exact arithmetic fee in half-agorot (1/200 NIS); rounding of the charge and sums with agorot are not addressed. reg5or5aClaim covers bodily-injury claims as regulation 1 defines them, including indemnity or reimbursement claims for pensions, benefits and expenses paid for bodily injury (item 9, or item 2 when following a criminal conviction, regulation 5(a)), and regulation 5A claims, including claims under the Prevention of Sexual Harassment Law (item 9A). reg3Matter covers matters listed in regulation 3, such as enforcing a foreign judgment or a land-taking claim (items 10 and 10A). classAction covers class actions, including a third-party notice in one (regulation 7A; items 11A, 11B and 22A). These classifications are judged externally. Jurisdiction, payment in two halves (regulation 6), deduction of an Execution Office payment (regulation 4), amendments, derivative claims, combined reliefs (regulation 2(b)), linkage and refunds are not modeled. feeExempt means a full exemption under regulations 14, 19 or 20, for example the State as claimant (19(א)(1)) or an exemplary-damages claim for an act of terror with no State defendant (20(32)); it is judged outside the model. A partial exemption under regulation 14(ג) is not modeled: the result is then the item fee, not the amount payable.",
+  "facts": {
+    "districtCourt": "Bool",
+    "fixedSumClaim": "Bool",
+    "reg5or5aClaim": "Bool",
+    "reg3Matter": "Bool",
+    "classAction": "Bool",
+    "tariffYear": "Nat",
+    "claimedNis": "Nat",
+    "feeHalfAgorot": "Nat",
+    "feeExempt": "Bool"
+  },
+  "when": "(districtCourt and fixedSumClaim and not reg5or5aClaim and not reg3Matter and not classAction and tariffYear == 2026 and claimedNis <= 28580660 and feeHalfAgorot == claimedNis * 5) and not feeExempt",
+  "requires": "claimedNis <= 28580660 and not reg5or5aClaim and not reg3Matter and not classAction",
+  "examples": [
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 20000000,
+        "feeExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 28580660,
+        "feeHalfAgorot": 142903300,
+        "feeExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 4000001,
+        "feeHalfAgorot": 20000005,
+        "feeExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 28580661,
+        "feeHalfAgorot": 142903305,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 19999999,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 20000001,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": false,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 20000000,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": false,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 20000000,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": true,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 20000000,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": true,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 20000000,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": true,
+        "tariffYear": 2026,
+        "claimedNis": 10000000,
+        "feeHalfAgorot": 50000000,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2025,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 20000000,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2027,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 20000000,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 40000000,
+        "feeHalfAgorot": 80000000,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "fixedSumClaim": true,
+        "reg5or5aClaim": false,
+        "reg3Matter": false,
+        "classAction": false,
+        "tariffYear": 2026,
+        "claimedNis": 4000000,
+        "feeHalfAgorot": 20000000,
+        "feeExempt": true
+      },
+      "supports": false
+    }
+  ]
+}
