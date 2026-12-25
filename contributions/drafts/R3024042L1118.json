@@ -1,0 +1,97 @@
+{
+  "source": "R3024042L1118:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": ": (א) מורשה להיתר ייתן אישור תחילת עבודות אם מצא שהתקיימו כל אלה:\n:: (1) חלפו 7 ימים מיום שמסר הודעה למהנדס על כוונתו לתת אישור תחילת עבודה כאמור [[בתקנה 119לד]];\n:: (2) בוצעו ההנחיות לתיאום תחילת עבודות שנתן המהנדס, אם הורתה לבצען כתנאי למתן אישור תחילת עבודות.",
+  "effect": "§119לו(a) directs the permit certifier to give work commencement approval.",
+  "limits": "Assumes the certifier made the findings, that the request and notice under §§119לג-119לד were valid, and that the other conditions in statute, permit, plan and certifier information are met, including §157ב(ג1) of the Planning and Building Law (a valid certifier-issued permit and, except for §158מח(2)(ב) requests, a control-institute engagement); none is tested. Days are working days (§1, applied by §119ב): fullWorkingDaysSinceNotice counts complete working days after the day the notice to the engineer was delivered, leaving out days excluded under §9. Unresolved: whether the §1 August recess exclusion, worded for the engineer and licensing authority, applies to this wait. The engineer condition means a coordination guideline validly given under §119לה whose performance was made a condition of approval. The feminine 'הורתה' does not agree with 'המהנדס' (possibly older wording about the licensing authority); the draft assumes the engineer, which needs human review. False does not decide that approval is barred on other grounds or allowed. certifierRoute means the licensing is handled through a licensed permit-giver, the only procedure to which §119א applies Part 12-1. The separate 7-day notice in §79א, for certain new residential buildings permitted by the licensing authority, is outside this rule.",
+  "facts": {
+    "certifierRoute": "Bool",
+    "noticeDelivered": "Bool",
+    "fullWorkingDaysSinceNotice": "Nat",
+    "engineerSetGuidelineCondition": "Bool",
+    "guidelinesPerformed": "Bool"
+  },
+  "when": "certifierRoute and noticeDelivered and fullWorkingDaysSinceNotice >= 7 and (not engineerSetGuidelineCondition or guidelinesPerformed)",
+  "requires": "fullWorkingDaysSinceNotice >= 7",
+  "examples": [
+    {
+      "input": {
+        "certifierRoute": true,
+        "noticeDelivered": true,
+        "fullWorkingDaysSinceNotice": 7,
+        "engineerSetGuidelineCondition": false,
+        "guidelinesPerformed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certifierRoute": true,
+        "noticeDelivered": true,
+        "fullWorkingDaysSinceNotice": 6,
+        "engineerSetGuidelineCondition": false,
+        "guidelinesPerformed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certifierRoute": true,
+        "noticeDelivered": true,
+        "fullWorkingDaysSinceNotice": 8,
+        "engineerSetGuidelineCondition": true,
+        "guidelinesPerformed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certifierRoute": true,
+        "noticeDelivered": true,
+        "fullWorkingDaysSinceNotice": 7,
+        "engineerSetGuidelineCondition": true,
+        "guidelinesPerformed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certifierRoute": true,
+        "noticeDelivered": false,
+        "fullWorkingDaysSinceNotice": 10,
+        "engineerSetGuidelineCondition": false,
+        "guidelinesPerformed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certifierRoute": true,
+        "noticeDelivered": true,
+        "fullWorkingDaysSinceNotice": 0,
+        "engineerSetGuidelineCondition": true,
+        "guidelinesPerformed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certifierRoute": true,
+        "noticeDelivered": true,
+        "fullWorkingDaysSinceNotice": 8,
+        "engineerSetGuidelineCondition": false,
+        "guidelinesPerformed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certifierRoute": false,
+        "noticeDelivered": true,
+        "fullWorkingDaysSinceNotice": 7,
+        "engineerSetGuidelineCondition": false,
+        "guidelinesPerformed": false
+      },
+      "supports": false
+    }
+  ]
+}
