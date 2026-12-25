@@ -1,0 +1,295 @@
+{
+  "source": "R3098661L6968:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": ": תיבת מכתבים תותקן לכל דירה בבנין שיש בו דירה, באחד מאופנים אלה:\n: (1) בכל כניסה ראשית;\n: (2) באין כניסה ראשית - סמוך לכניסות;\n: (3) סמוך למדרכה או לקו הרחוב, כאשר הכניסה הראשית או כניסות לבנין נמצאות במרחק העולה על 20 מטרים מהמדרכה או מקו הרחוב האמורים או כאשר ממפלס הרחוב אל מפלס הכניסה הראשית או כניסות הבנין ניתן להגיע רק באמצעות יותר מ-12 מדרגות;\n: (4) על אף האמור בפרטים (1), (2) ו-(3), אם נקבעה כתנאי להיתר חלוקת הדואר במרוכז, ניתן להתקין תיבת מכתבים אחת עבור כל הבנין או מקצתו.",
+  "effect": "Tests whether one apartment's mailbox arrangement is one that item 13.01 allows: its own mailbox at its main entrance, near the entrances where there is no main entrance, or near the sidewalk or street line where the entrance is more than 20 metres away or reachable from the street only by more than 12 steps. Where central mail distribution is a permit condition, one shared mailbox for the building or part of it is also allowed.",
+  "limits": "All inputs concern one unit, its building and that building's permit. unitIsRoomOrCellUnit is the positive part of the 13.00 definition of dwelling: a room, cell or system of them intended as a unit for residence or another purpose. The definition excludes a system of rooms intended for residence in a kibbutz as 13.00 defines it; the rule claims nothing for any unit intended for residence there. Main entrance follows 13.00: each building section has its own, and every entrance input refers to the unit's own section. Item (1) is read as the unit's own box at the main entrance of its own section; whether every main entrance must carry boxes is not tested. The three locations are read as alternatives, so a box at an entrance is not ruled out where item (3) is also open. Item (4) is read as permissive, so own boxes placed under items (1)-(3) stay allowed where central delivery is a condition. Near is an outside judgment. streetSideToEntranceCm runs from the same sidewalk or street line to the main entrance of the unit's own section, or to its nearest entrance where that section has none, in centimetres (2000 = 20 metres). fewestStepsStreetToEntrance counts the steps on the route with fewest steps from street level to that entrance level; a step-free route is 0. How the wording about the main entrance or entrances of the building applies to any other entrance is left open. servedByTheOneSharedMailbox means a single shared box, for the whole building or a part that includes this unit; whether several parts may each have one is left open, and no location is tested for it. Items 13.02 (standard) and 13.03 (rain) are not tested. Nor is item 8.291, which in a new residential building as item 8.250 defines it (6 or more units with a shared entrance or stair, permit after 1 November 2006) adds one accessible mailbox to the boxes of this part, the single shared box included, nor item 8.221 on accessible compartments in a mail collection facility. Nothing is claimed for a temporary mobile dwelling: item 19.02 puts SI 5412 part 1 first and applies this schedule only where that standard is silent, and the standard is not examined here. No commencement date for this part is stated, so application to older buildings or permits is not decided, and the second schedule heading cites regulation 17, shown as repealed. False does not establish a breach.",
+  "facts": {
+    "unitIsRoomOrCellUnit": "Bool",
+    "unitForResidenceInKibbutz": "Bool",
+    "temporaryMobileDwelling": "Bool",
+    "centralDeliveryIsPermitCondition": "Bool",
+    "servedByTheOneSharedMailbox": "Bool",
+    "ownBoxAtSectionMainEntrance": "Bool",
+    "sectionHasMainEntrance": "Bool",
+    "ownBoxNearEntrances": "Bool",
+    "ownBoxNearStreetSide": "Bool",
+    "streetSideToEntranceCm": "Nat",
+    "fewestStepsStreetToEntrance": "Nat"
+  },
+  "when": "unitIsRoomOrCellUnit and not unitForResidenceInKibbutz and not temporaryMobileDwelling and ((centralDeliveryIsPermitCondition and servedByTheOneSharedMailbox) or (sectionHasMainEntrance and ownBoxAtSectionMainEntrance) or (not sectionHasMainEntrance and ownBoxNearEntrances) or (ownBoxNearStreetSide and (streetSideToEntranceCm > 2000 or fewestStepsStreetToEntrance > 12)))",
+  "requires": "unitIsRoomOrCellUnit and not unitForResidenceInKibbutz and not temporaryMobileDwelling and (centralDeliveryIsPermitCondition or (sectionHasMainEntrance and ownBoxAtSectionMainEntrance) or ownBoxNearEntrances or ownBoxNearStreetSide)",
+  "examples": [
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": true,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": false,
+        "ownBoxNearEntrances": true,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": true,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": true,
+        "streetSideToEntranceCm": 2001,
+        "fewestStepsStreetToEntrance": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": true,
+        "streetSideToEntranceCm": 2000,
+        "fewestStepsStreetToEntrance": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": true,
+        "streetSideToEntranceCm": 500,
+        "fewestStepsStreetToEntrance": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": true,
+        "servedByTheOneSharedMailbox": true,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": true,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": true,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": true,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": true,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": true,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": true,
+        "servedByTheOneSharedMailbox": true,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": false,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": true,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": true,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": true,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": false,
+        "sectionHasMainEntrance": false,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 2001,
+        "fewestStepsStreetToEntrance": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": false,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": true,
+        "sectionHasMainEntrance": false,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitIsRoomOrCellUnit": true,
+        "unitForResidenceInKibbutz": false,
+        "temporaryMobileDwelling": true,
+        "centralDeliveryIsPermitCondition": false,
+        "servedByTheOneSharedMailbox": false,
+        "ownBoxAtSectionMainEntrance": true,
+        "sectionHasMainEntrance": true,
+        "ownBoxNearEntrances": false,
+        "ownBoxNearStreetSide": false,
+        "streetSideToEntranceCm": 800,
+        "fewestStepsStreetToEntrance": 3
+      },
+      "supports": false
+    }
+  ]
+}
