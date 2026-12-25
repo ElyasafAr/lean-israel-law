@@ -1,0 +1,117 @@
+{
+  "source": "R3098661L618:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "מספר החלפות אוויר בחדר שירות המאוור במאוור מיכני יהיה בהתאם להוראות המפורטות [[* $ לתוספת|בסעיף 2.61]].",
+  "effect": "The hourly air changes in this mechanically ventilated service room meet the minimum that §2.47 adopts from the §2.61 table.",
+  "limits": "The figures 3 (service room in a dwelling, other than a closet room) and 6 (service room in a building not intended for residence) come from the §2.61 table in the same pinned revision, not from the quoted sentence. Only these two table rows are modelled. A service room in a residential building but outside a dwelling, such as a shared one, is not classified here. An input marked both as inside a dwelling and as in a non-residential building is left unsupported, so mixed cases need separate legal judgment. A closet room in a dwelling is excluded from the row of 3; this draft does not decide whether another figure or no figure applies to it. Whether a space is a service room, and whether it is ventilated by a mechanical fan, are external judgments. The air-change value is the whole number of completed changes per hour (rounded down), taken as given; measurement method and continuity of operation are not modelled. Other requirements, including §2.61 rows for other spaces, the Israeli standard and the other ventilation provisions, are omitted. A result of not supported is not by itself a finding of a violation, and a supported result does not establish that the ventilation system or the permit application is lawful.",
+  "facts": {
+    "serviceRoom": "Bool",
+    "mechanicalFan": "Bool",
+    "inDwellingUnit": "Bool",
+    "inNonResidentialBuilding": "Bool",
+    "closetRoom": "Bool",
+    "airChangesPerHour": "Nat"
+  },
+  "when": "serviceRoom and mechanicalFan and ((inDwellingUnit and not inNonResidentialBuilding and not closetRoom and airChangesPerHour >= 3) or (inNonResidentialBuilding and not inDwellingUnit and airChangesPerHour >= 6))",
+  "requires": "serviceRoom and mechanicalFan and airChangesPerHour >= 3",
+  "examples": [
+    {
+      "input": {
+        "serviceRoom": true,
+        "mechanicalFan": true,
+        "inDwellingUnit": true,
+        "inNonResidentialBuilding": false,
+        "closetRoom": false,
+        "airChangesPerHour": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "mechanicalFan": true,
+        "inDwellingUnit": true,
+        "inNonResidentialBuilding": false,
+        "closetRoom": false,
+        "airChangesPerHour": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "mechanicalFan": true,
+        "inDwellingUnit": false,
+        "inNonResidentialBuilding": true,
+        "closetRoom": false,
+        "airChangesPerHour": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "mechanicalFan": true,
+        "inDwellingUnit": false,
+        "inNonResidentialBuilding": true,
+        "closetRoom": false,
+        "airChangesPerHour": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "mechanicalFan": true,
+        "inDwellingUnit": true,
+        "inNonResidentialBuilding": false,
+        "closetRoom": true,
+        "airChangesPerHour": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": false,
+        "mechanicalFan": true,
+        "inDwellingUnit": true,
+        "inNonResidentialBuilding": false,
+        "closetRoom": false,
+        "airChangesPerHour": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "mechanicalFan": false,
+        "inDwellingUnit": true,
+        "inNonResidentialBuilding": false,
+        "closetRoom": false,
+        "airChangesPerHour": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "mechanicalFan": true,
+        "inDwellingUnit": false,
+        "inNonResidentialBuilding": false,
+        "closetRoom": false,
+        "airChangesPerHour": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "mechanicalFan": true,
+        "inDwellingUnit": true,
+        "inNonResidentialBuilding": true,
+        "closetRoom": false,
+        "airChangesPerHour": 8
+      },
+      "supports": false
+    }
+  ]
+}
