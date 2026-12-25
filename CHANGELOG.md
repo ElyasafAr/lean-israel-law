@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added 2,101 volunteer tasks from 31 texts on benefits, health, accessibility, families and education. National Insurance tables retain their own numbering, and the picker skips repeal notices preceded by former section numbers.
+- נוספו 2,101 משימות להתנדבות מ־31 מקורות בנושאי קצבאות, בריאות, נגישות, משפחה וחינוך. פריטים בלוחות חוק הביטוח הלאומי שומרים על המספור הנפרד שלהם. כלי הבחירה מדלג גם על הודעות ביטול המופיעות אחרי מספר הסעיף הישן.
+
 - Added 2,001 volunteer tasks from 17 texts on transport, accessibility, vehicle insurance and accident compensation. Traffic schedules now display their own headings in the volunteer workspace.
 - נוספו 2,001 משימות להתנדבות מ־17 מקורות בנושאי תחבורה, נגישות, ביטוח רכב ופיצויים לנפגעי תאונות דרכים. במרחב ההתנדבות, פריטי התוספות לתקנות התעבורה מוצגים כעת תחת כותרת התוספת המתאימה.
 

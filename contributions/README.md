@@ -188,7 +188,8 @@ drafts. The first six laws cover 172 numbered sections. The second wave adds
 880 across 17 laws. The [fourth wave](#fourth-wave--december-2026) adds 819 across
 eight instruments. The [fifth wave](#fifth-wave--december-2026) adds 2,286 across
 four instruments. The [sixth wave](#sixth-wave--december-2026) adds 2,180 across
-17 instruments, bringing the total to 6,894 numbered entries in 68 sources.
+17 instruments. The [seventh wave](#seventh-wave--december-2026) adds 2,260 across
+31 instruments, bringing the total to 9,154 numbered entries in 99 sources.
 Only staged sources enter automatic selection. All other legislation remains
 searchable. No separate download is needed.
 
@@ -351,6 +352,83 @@ python3 tools/contribute.py stage 286439 286539 1720285 326163 316974 358272 318
 | [חוק כביש אגרה (כביש ארצי לישראל)](sources/2978932.txt) | 286274 | [2978932](https://he.wikisource.org/w/index.php?oldid=2978932) | 24 | 23 |
 | [חוק כבישי אגרה (מנהרות הכרמל)](sources/2935710.txt) | 294933 | [2935710](https://he.wikisource.org/w/index.php?oldid=2935710) | 26 | 25 |
 | **Total** | | | **2,180** | **2,001** |
+
+### Seventh wave · December 2026
+
+The [volunteer workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en)
+can offer 2,101 new sections from 31 complete texts. This includes 196 schedule
+items and 17 numbered table entries. The picker skips 159 notices. Before
+reservations or drafts, the same sections form 1,016 overlapping groups of five
+and 438 overlapping groups of ten. Each group stays under one heading.
+
+- **One section.** In [pupil rights §11](sources/2967323.txt#L69), identify
+  whose conduct the rule concerns. Keep it distinct from §10 on discipline.
+- **Related provisions.** Compare [income support eligibility](sources/3073764.txt#L56)
+  with [its exceptions](sources/3073764.txt#L83). State which route the draft covers.
+- **Source details.** Keep the table heading when reading
+  [National Insurance table XIV](sources/3103918.txt#L4676) or
+  [table XVIII](sources/3103918.txt#L4925). Both have an item 1.
+  Preserve the line number for repeated provisions such as
+  [§20 at line 88](sources/3024225.txt#L88) and
+  [§20 at line 96](sources/3024225.txt#L96). Check the applicable version
+  before modeling a case.
+
+To reproduce this wave from the matching snapshot, run
+
+```sh
+python3 tools/contribute.py stage 283836 461251 457127 459388 383946 405639 313885 464037 461158 318065 317567 \
+  248 6192 286206 337632 345027 468992 321122 317612 471589 \
+  5174 320187 284631 358636 359876 246944 281426 364305 328496 5535 286332
+```
+
+#### Benefits and income
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק הביטוח הלאומי](sources/3103918.txt) | 283836 | [3103918](https://he.wikisource.org/w/index.php?oldid=3103918) | 579 | 522 |
+| [תקנות הביטוח הלאומי (ביטוח מפני פגיעה בעבודה)](sources/2932409.txt) | 461251 | [2932409](https://he.wikisource.org/w/index.php?oldid=2932409) | 56 | 45 |
+| [תקנות הביטוח הלאומי (אמהות)](sources/2980497.txt) | 457127 | [2980497](https://he.wikisource.org/w/index.php?oldid=2980497) | 13 | 8 |
+| [תקנות הביטוח הלאומי (מענק למובטל שעובד בעבודה מועדפת)](sources/2980509.txt) | 459388 | [2980509](https://he.wikisource.org/w/index.php?oldid=2980509) | 14 | 12 |
+| [תקנות הביטוח הלאומי (ילד נכה)](sources/2931572.txt) | 383946 | [2931572](https://he.wikisource.org/w/index.php?oldid=2931572) | 14 | 13 |
+| [תקנות הביטוח הלאומי (שיקום מקצועי)](sources/2935001.txt) | 405639 | [2935001](https://he.wikisource.org/w/index.php?oldid=2935001) | 11 | 10 |
+| [חוק הבטחת הכנסה](sources/3073764.txt) | 313885 | [3073764](https://he.wikisource.org/w/index.php?oldid=3073764) | 54 | 51 |
+| [תקנות הבטחת הכנסה](sources/3073765.txt) | 464037 | [3073765](https://he.wikisource.org/w/index.php?oldid=3073765) | 27 | 27 |
+| [תקנות הבטחת הכנסה (כללי הזכאות והוראות ביצוע)](sources/2932354.txt) | 461158 | [2932354](https://he.wikisource.org/w/index.php?oldid=2932354) | 25 | 25 |
+| [חוק המזונות (הבטחת תשלום)](sources/2935512.txt) | 318065 | [2935512](https://he.wikisource.org/w/index.php?oldid=2935512) | 35 | 34 |
+| [חוק סיוע למשפחות שבראשן הורה עצמאי](sources/2969253.txt) | 317567 | [2969253](https://he.wikisource.org/w/index.php?oldid=2969253) | 8 | 6 |
+| **Total** | | | **836** | **753** |
+
+#### Health and access
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק ביטוח בריאות ממלכתי](sources/3081404.txt) | 248 | [3081404](https://he.wikisource.org/w/index.php?oldid=3081404) | 170 | 162 |
+| [חוק זכויות החולה](sources/2970208.txt) | 6192 | [2970208](https://he.wikisource.org/w/index.php?oldid=2970208) | 49 | 46 |
+| [חוק שוויון זכויות לאנשים עם מוגבלות](sources/3098664.txt) | 286206 | [3098664](https://he.wikisource.org/w/index.php?oldid=3098664) | 163 | 149 |
+| [תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות)](sources/3084941.txt) | 337632 | [3084941](https://he.wikisource.org/w/index.php?oldid=3084941) | 117 | 117 |
+| [תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירותי בריאות ולמקומות נתינתם)](sources/3102686.txt) | 345027 | [3102686](https://he.wikisource.org/w/index.php?oldid=3102686) | 86 | 86 |
+| [חוק שירותי רווחה לאנשים עם מוגבלות](sources/2931004.txt) | 468992 | [2931004](https://he.wikisource.org/w/index.php?oldid=2931004) | 45 | 43 |
+| [חוק שירותי הסעד](sources/2935537.txt) | 321122 | [2935537](https://he.wikisource.org/w/index.php?oldid=2935537) | 15 | 15 |
+| [חוק מעונות יום שיקומיים](sources/2934194.txt) | 317612 | [2934194](https://he.wikisource.org/w/index.php?oldid=2934194) | 19 | 19 |
+| [תקנות מעונות יום שיקומיים (רישוי, סל שירותים לפעוטות עם מוגבלות ותנאי טיפול בהם)](sources/2932109.txt) | 471589 | [2932109](https://he.wikisource.org/w/index.php?oldid=2932109) | 47 | 47 |
+| **Total** | | | **711** | **684** |
+
+#### Children and education
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק הכשרות המשפטית והאפוטרופסות](sources/3024225.txt) | 5174 | [3024225](https://he.wikisource.org/w/index.php?oldid=3024225) | 151 | 146 |
+| [חוק אומנה לילדים](sources/3079780.txt) | 320187 | [3079780](https://he.wikisource.org/w/index.php?oldid=3079780) | 111 | 94 |
+| [חוק אימוץ ילדים](sources/2996600.txt) | 284631 | [2996600](https://he.wikisource.org/w/index.php?oldid=2996600) | 88 | 87 |
+| [חוק הפיקוח על מעונות יום לפעוטות](sources/2933962.txt) | 358636 | [2933962](https://he.wikisource.org/w/index.php?oldid=2933962) | 79 | 71 |
+| [חוק התקנת מצלמות לשם הגנה על פעוטות במעונות יום לפעוטות](sources/2934082.txt) | 359876 | [2934082](https://he.wikisource.org/w/index.php?oldid=2934082) | 42 | 40 |
+| [חוק לימוד חובה](sources/3020664.txt) | 246944 | [3020664](https://he.wikisource.org/w/index.php?oldid=3020664) | 34 | 26 |
+| [חוק חינוך ממלכתי](sources/2992506.txt) | 281426 | [2992506](https://he.wikisource.org/w/index.php?oldid=2992506) | 43 | 42 |
+| [תקנות לימוד חובה וחינוך ממלכתי (רישום)](sources/2965464.txt) | 364305 | [2965464](https://he.wikisource.org/w/index.php?oldid=2965464) | 67 | 66 |
+| [חוק חינוך מיוחד](sources/2967452.txt) | 328496 | [2967452](https://he.wikisource.org/w/index.php?oldid=2967452) | 34 | 33 |
+| [חוק זכויות התלמיד](sources/2967323.txt) | 5535 | [2967323](https://he.wikisource.org/w/index.php?oldid=2967323) | 21 | 18 |
+| [חוק זכויות הסטודנט](sources/3037792.txt) | 286332 | [3037792](https://he.wikisource.org/w/index.php?oldid=3037792) | 43 | 41 |
+| **Total** | | | **713** | **664** |
 
 ### Adding another wave
 

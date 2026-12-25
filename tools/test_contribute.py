@@ -201,6 +201,36 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(queue.batch_labels(self.sources, keys), "69א (L1386), 69א (L1394)")
         self.assertIn("החל מיום תחילתן", self.sources[keys[1]]["text"])
 
+    def test_national_insurance_former_numbers_and_partial_repeal(self):
+        packets = {k: v for k, v in self.sources.items() if k.startswith("R3103918L")}
+        available = set(queue.candidates(packets, set(), {}))
+        self.assertEqual(len(available), 522)
+        self.assertTrue({"R3103918L422", "R3103918L1939"}.isdisjoint(available))
+        # Only subsection (a) of §165 is repealed. The rest is still a task.
+        self.assertIn("R3103918L1408", available)
+        self.assertIn(": (ב)", packets["R3103918L1408"]["text"])
+        linked = {self.key: dict(text="@ 1. [[217א]] : ((הערה))")}
+        self.assertEqual(queue.candidates(linked, set(), {}), [self.key])
+
+    def test_insurance_tables_have_separate_numbering(self):
+        keys = ["R3103918L4679", "R3103918L4688", "R3103918L4931"]
+        self.assertEqual(len({self.sources[k]["context"] for k in keys}), 3)
+        for key in keys:
+            item = self.sources[key]
+            self.assertEqual(item["label"], "1")
+            self.assertTrue(item["context"].startswith("לוח "))
+            self.assertNotRegex(" ".join(item["path"]), r"__NOTOC__|<עוגן")
+            self.assertEqual(queue.batch_labels(self.sources, [key]), "1")
+
+    def test_alternate_wordings_in_social_and_family_laws(self):
+        for rev, label, first, second in [(3103918, "283", 2638, 2641),
+                                          (3102686, "7ג", 146, 170),
+                                          (3024225, "20", 88, 96)]:
+            keys = [f"R{rev}L{n}" for n in (first, second)]
+            self.assertEqual(queue.batch_labels(self.sources, keys),
+                             f"{label} (L{first}), {label} (L{second})")
+            self.assertNotEqual(self.sources[keys[0]]["text"], self.sources[keys[1]]["text"])
+
 
 class BatchTests(unittest.TestCase):
     @classmethod
