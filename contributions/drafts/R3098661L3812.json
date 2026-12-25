@@ -1,0 +1,311 @@
+{
+  "source": "R3098661L3812:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "יחול לגבי מהלכי מדרגות במוצא בטוח ובפרוזדור בלבד",
+  "effect": "In a part used for assembly, the step-count rule of item 3.2.2.6(a) does not apply to a stepped aisle in an audience gallery or in bleachers, or to a stair flight inside the building that is in neither an exit nor a corridor.",
+  "limits": "Decides only that item 3.2.2.6(a) is switched off; it does not test any step count, riser or tread. A false result does not show that a given count is lawful or unlawful. The quote shows subsection (א) only; the stepped-aisle branch comes from subsection (ב), \"לא יחול לגבי מעבר מדורג ביציע הקהל או בטריבונה\". The stair branch is limited to flights inside the building, which item 3.2.2.6(a) names (\"בתוך הבניין\"). Nothing is claimed for a stair flight outside it: item 3.9.29.1(א) applies siman 19 of chapter B to the outside of the building, and item 3.2.19.1(ג) has outdoor stairs built under item 3.2.2.6. How item 3.9.6.2(א) fits with item 3.2.19.1(ג) is not resolved. Exit, corridor, stepped aisle, audience gallery and bleachers are classified outside the rule. Subsection (ב) is unqualified, so it is applied even to a gallery or bleacher aisle that also lies in an exit or corridor. Assumes the flight serves the assembly use; whether another use still binds a shared flight outside an exit or corridor is open. Item 3.9.20.7, on gallery aisles, is not modelled. Chapter I scope follows items 3.9.2.1 and 3.9.3.2. The commencement date of the 2008 amendment is not in the text, and the Second Schedule heading cites a repealed regulation.",
+  "facts": {
+    "partUsedForAssembly": "Bool",
+    "inPlaceExcludedByItem3921b": "Bool",
+    "roomOrPartOccupancy": "Nat",
+    "roomOrPartServesMainUse": "Bool",
+    "isSteppedAisle": "Bool",
+    "inAudienceGallery": "Bool",
+    "inBleachers": "Bool",
+    "isStairFlight": "Bool",
+    "flightInsideBuilding": "Bool",
+    "flightInExit": "Bool",
+    "flightInCorridor": "Bool"
+  },
+  "when": "partUsedForAssembly and not inPlaceExcludedByItem3921b and not (roomOrPartOccupancy < 50 and roomOrPartServesMainUse) and ((isSteppedAisle and (inAudienceGallery or inBleachers)) or (isStairFlight and flightInsideBuilding and not flightInExit and not flightInCorridor))",
+  "requires": "(isSteppedAisle and (inAudienceGallery or inBleachers)) or (flightInsideBuilding and not flightInExit and not flightInCorridor)",
+  "examples": [
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": true,
+        "flightInCorridor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": true,
+        "inAudienceGallery": true,
+        "inBleachers": false,
+        "isStairFlight": false,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": true,
+        "inAudienceGallery": false,
+        "inBleachers": true,
+        "isStairFlight": false,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": true,
+        "inAudienceGallery": true,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": true,
+        "inAudienceGallery": false,
+        "inBleachers": true,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": true,
+        "flightInCorridor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": true,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": true,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": true,
+        "flightInCorridor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": true,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": true,
+        "flightInCorridor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": false,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": false,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": true,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 49,
+        "roomOrPartServesMainUse": true,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 50,
+        "roomOrPartServesMainUse": true,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 49,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": true,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": false,
+        "inAudienceGallery": false,
+        "inBleachers": false,
+        "isStairFlight": true,
+        "flightInsideBuilding": false,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 400,
+        "roomOrPartServesMainUse": false,
+        "isSteppedAisle": true,
+        "inAudienceGallery": false,
+        "inBleachers": true,
+        "isStairFlight": false,
+        "flightInsideBuilding": false,
+        "flightInExit": false,
+        "flightInCorridor": false
+      },
+      "supports": true
+    }
+  ]
+}
