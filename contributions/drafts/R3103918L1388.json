@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L1388:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "מחלה או תאונה - שישה חודשים",
+  "effect": "Up to six months missed due to illness or accident are disregarded in the 18-month count.",
+  "limits": "Covers only clause (2) of §162(a): illness or accident. It does not cover training (clause 1), maternity-leave absence (clause 3), other absence (clause 4), adjustment-benefit absence (clause 5), or §162(b). The fact missingMonths is assumed to be the number of months already attributed to illness or accident; the rule does not say how to attribute mixed-cause months, so this draft does not model them. The rule treats any part of a calendar month as a full month unless that month is already counted in the qualifying period under this law; monthCountedByLaw stands for that exception. The draft does not compute the 18-month replacement period in §161 or the qualifying period itself. Assumes the qualifying period is incomplete (qualifyingPeriodIncomplete). A failed test leaves other grounds open, and this draft does not address whether an illness was certified or how §163(c) interacts with it.",
+  "facts": {
+    "qualifyingPeriodIncomplete": "Bool",
+    "illnessOrAccident": "Bool",
+    "missingMonths": "Nat",
+    "monthCountedByLaw": "Bool"
+  },
+  "when": "qualifyingPeriodIncomplete and illnessOrAccident and missingMonths > 0 and missingMonths <= 6 and not monthCountedByLaw",
+  "requires": "qualifyingPeriodIncomplete",
+  "examples": [
+    {
+      "input": {
+        "qualifyingPeriodIncomplete": true,
+        "illnessOrAccident": true,
+        "missingMonths": 4,
+        "monthCountedByLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "qualifyingPeriodIncomplete": true,
+        "illnessOrAccident": true,
+        "missingMonths": 7,
+        "monthCountedByLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingPeriodIncomplete": true,
+        "illnessOrAccident": true,
+        "missingMonths": 6,
+        "monthCountedByLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "qualifyingPeriodIncomplete": true,
+        "illnessOrAccident": true,
+        "missingMonths": 0,
+        "monthCountedByLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingPeriodIncomplete": true,
+        "illnessOrAccident": false,
+        "missingMonths": 4,
+        "monthCountedByLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingPeriodIncomplete": true,
+        "illnessOrAccident": true,
+        "missingMonths": 4,
+        "monthCountedByLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "qualifyingPeriodIncomplete": false,
+        "illnessOrAccident": true,
+        "missingMonths": 2,
+        "monthCountedByLaw": false
+      },
+      "supports": false
+    }
+  ]
+}
