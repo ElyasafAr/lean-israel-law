@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L3483:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא תועבר לראשונה, בעלות ברכב שיובא בידי נציג או נציגות של מדינת חוץ, אם חלפו 12 שנים ממועד עליית הרכב לכביש כמשמעותו [[בתקנה 282(א)(4)]]",
+  "effect": "A first transfer of ownership is barred for a vehicle imported by a foreign-state representative or mission once 12 years have passed since the vehicle went on the road.",
+  "limits": "Covers only the foreign-state clause (12 years). The separate UN-representative clause (5 years) is omitted, so the draft says nothing about vehicles imported by UN representatives; a 'supports: false' result there does not mean the transfer is allowed. The exception for transfers between foreign-state representatives, or between UN representatives, is modeled as excluding the case, and it is assumed to cover first transfers too. 'Went on the road' (עליית הרכב לכביש) is defined in regulation 282(a)(4), which is not formalized; yearsOnRoad is taken as given and assumed to be whole years. 'First transfer' is assumed to mean the first transfer of ownership after import. Other rules (regulation 284 and others) are not modeled, and failing this test does not establish that a transfer is permitted. Examples are fictional.",
+  "facts": {
+    "importedByForeignStateMission": "Bool",
+    "firstTransfer": "Bool",
+    "transferBetweenRepresentatives": "Bool",
+    "yearsOnRoad": "Nat"
+  },
+  "when": "importedByForeignStateMission and firstTransfer and not transferBetweenRepresentatives and yearsOnRoad >= 12",
+  "requires": "firstTransfer",
+  "examples": [
+    {
+      "input": {
+        "importedByForeignStateMission": true,
+        "firstTransfer": true,
+        "transferBetweenRepresentatives": false,
+        "yearsOnRoad": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "importedByForeignStateMission": true,
+        "firstTransfer": true,
+        "transferBetweenRepresentatives": false,
+        "yearsOnRoad": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "importedByForeignStateMission": true,
+        "firstTransfer": true,
+        "transferBetweenRepresentatives": false,
+        "yearsOnRoad": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "importedByForeignStateMission": false,
+        "firstTransfer": true,
+        "transferBetweenRepresentatives": false,
+        "yearsOnRoad": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "importedByForeignStateMission": true,
+        "firstTransfer": false,
+        "transferBetweenRepresentatives": false,
+        "yearsOnRoad": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "importedByForeignStateMission": true,
+        "firstTransfer": true,
+        "transferBetweenRepresentatives": true,
+        "yearsOnRoad": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "importedByForeignStateMission": true,
+        "firstTransfer": true,
+        "transferBetweenRepresentatives": false,
+        "yearsOnRoad": 0
+      },
+      "supports": false
+    }
+  ]
+}
