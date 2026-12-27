@@ -1,0 +1,106 @@
+{
+  "source": "R3079780L524:1164a173d3ac6d2df593980fd36539e3429954cc6f0b15d87166915bb66e61a9",
+  "quote": "לא יחזיק אדם ילד בביתו אם אינו הורהו לתקופה העולה על שלושה חודשים",
+  "effect": "Keeping a non-parent's child in the home for more than three months breaches the §64(a) ceiling for children under 14.",
+  "limits": "Covers only a child under 14 who is not disabled, and a non-parent holder. Does not cover the six-month ceiling for children aged 14 or older, or the 14-day ceiling for disabled children. Assumes monthsInHome counts whole months from arrival and that more than three months means strictly more than 3. placementDecision is read as a decision of the competent authority placing the child with this person. socialWorkerExempt is a bare flag standing in for the social worker's view under §64(d); its conditions are not modelled. Does not address the notice duty in §64(b), the social worker's check in §64(c), or the penalties in §66. Parent is read as הורהו. Examples are fictional.",
+  "facts": {
+    "isParent": "Bool",
+    "childAge": "Nat",
+    "disabled": "Bool",
+    "monthsInHome": "Nat",
+    "placementDecision": "Bool",
+    "socialWorkerExempt": "Bool"
+  },
+  "when": "not isParent and childAge < 14 and not disabled and monthsInHome > 3 and not placementDecision and not socialWorkerExempt",
+  "requires": "not isParent",
+  "examples": [
+    {
+      "input": {
+        "isParent": true,
+        "childAge": 5,
+        "disabled": false,
+        "monthsInHome": 6,
+        "placementDecision": false,
+        "socialWorkerExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": false,
+        "childAge": 5,
+        "disabled": false,
+        "monthsInHome": 4,
+        "placementDecision": false,
+        "socialWorkerExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isParent": false,
+        "childAge": 5,
+        "disabled": false,
+        "monthsInHome": 3,
+        "placementDecision": false,
+        "socialWorkerExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": false,
+        "childAge": 5,
+        "disabled": false,
+        "monthsInHome": 4,
+        "placementDecision": true,
+        "socialWorkerExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": false,
+        "childAge": 5,
+        "disabled": false,
+        "monthsInHome": 4,
+        "placementDecision": false,
+        "socialWorkerExempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": false,
+        "childAge": 14,
+        "disabled": false,
+        "monthsInHome": 7,
+        "placementDecision": false,
+        "socialWorkerExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": false,
+        "childAge": 5,
+        "disabled": true,
+        "monthsInHome": 4,
+        "placementDecision": false,
+        "socialWorkerExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isParent": false,
+        "childAge": 13,
+        "disabled": false,
+        "monthsInHome": 4,
+        "placementDecision": false,
+        "socialWorkerExempt": false
+      },
+      "supports": true
+    }
+  ]
+}
