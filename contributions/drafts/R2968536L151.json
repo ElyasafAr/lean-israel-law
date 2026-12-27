@@ -1,0 +1,71 @@
+{
+  "source": "R2968536L151:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "מי שאין לו ביטוח לפי [[פקודת הביטוח]] או שהביטוח שיש לו אינו מכסה את החבות הנדונה, למעט מי שהיה לו ביטוח שנתי שתקפו פג תוך 30 יום לפני התאונה",
+  "effect": "The payer may recover from the other person when that person's insurance does not cover the liability and no annual policy expired within 30 days before the accident (§9(a)(2)).",
+  "limits": "Covers only the recourse ground in §9(a)(2). Does not model §9(a)(1) (person not entitled under §7) or §9(a)(3) (owner or holder under §7A), so those grounds remain open and are not negated. Assumes the payment was made under this law and that the target is the liable person. Does not decide what counts as covering the liability (the 'החבות הנדונה' test), the scope of the Insurance Ordinance, or what 'annual insurance' means. Boundary of '30 days before' (whether day 30 and the accident day itself count) is unresolved; the draft treats hadRecentAnnualPolicy as a single Bool. The liability measure under §9(b) and §9(c) is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "paidUnderLaw": "Bool",
+    "uninsuredOrNotCovering": "Bool",
+    "hadRecentAnnualPolicy": "Bool"
+  },
+  "when": "paidUnderLaw and uninsuredOrNotCovering and not hadRecentAnnualPolicy",
+  "requires": "uninsuredOrNotCovering",
+  "examples": [
+    {
+      "input": {
+        "paidUnderLaw": true,
+        "uninsuredOrNotCovering": true,
+        "hadRecentAnnualPolicy": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidUnderLaw": true,
+        "uninsuredOrNotCovering": true,
+        "hadRecentAnnualPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidUnderLaw": false,
+        "uninsuredOrNotCovering": true,
+        "hadRecentAnnualPolicy": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidUnderLaw": true,
+        "uninsuredOrNotCovering": false,
+        "hadRecentAnnualPolicy": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidUnderLaw": true,
+        "uninsuredOrNotCovering": false,
+        "hadRecentAnnualPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidUnderLaw": false,
+        "uninsuredOrNotCovering": false,
+        "hadRecentAnnualPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidUnderLaw": true,
+        "uninsuredOrNotCovering": true,
+        "hadRecentAnnualPolicy": false
+      },
+      "supports": true
+    }
+  ]
+}
