@@ -1,0 +1,71 @@
+{
+  "source": "R2932109L290:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "כל עובד במעון יעבור קורס החייאה בסיסי, במימון משרד הבריאות, בשנה הראשונה לעבודתו במעון.",
+  "effect": "The employee is past the first-year deadline for the basic CPR course without having completed it.",
+  "limits": "Models the first-year duty as a deadline: the employee has worked at least 12 months and has not completed the course. The text does not say whether 'in the first year' means the course must be finished by the end of month 12 or that the year is only the window for taking it; this draft takes the stricter deadline reading. Assumes 'employee' (עובד במעון) covers the people the regulations treat as daycare staff; scope of 'עובד' is not defined in this section and is not modeled. Assumes months are the unit of 'first year'. Does not model the Ministry of Health funding (במימון משרד הבריאות), the content or standard of a 'basic' resuscitation course, equivalent prior certifications, leaves of absence, or how completion is documented. Does not model any sanction or enforcement. A failed test leaves other grounds open, and other rules in the regulations may bind staff.",
+  "facts": {
+    "daycareEmployee": "Bool",
+    "monthsAtDaycare": "Nat",
+    "basicCprCompleted": "Bool"
+  },
+  "when": "daycareEmployee and monthsAtDaycare >= 12 and not basicCprCompleted",
+  "requires": "monthsAtDaycare >= 12",
+  "examples": [
+    {
+      "input": {
+        "daycareEmployee": true,
+        "monthsAtDaycare": 12,
+        "basicCprCompleted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daycareEmployee": true,
+        "monthsAtDaycare": 11,
+        "basicCprCompleted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daycareEmployee": true,
+        "monthsAtDaycare": 12,
+        "basicCprCompleted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daycareEmployee": true,
+        "monthsAtDaycare": 6,
+        "basicCprCompleted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daycareEmployee": false,
+        "monthsAtDaycare": 15,
+        "basicCprCompleted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daycareEmployee": true,
+        "monthsAtDaycare": 24,
+        "basicCprCompleted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daycareEmployee": true,
+        "monthsAtDaycare": 0,
+        "basicCprCompleted": false
+      },
+      "supports": false
+    }
+  ]
+}
