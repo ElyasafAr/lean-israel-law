@@ -1,0 +1,79 @@
+{
+  "source": "R2934082L144:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "מפר שנמסרה לו הודעה על כוונת חיוב לפי הוראות [[סעיף 7ח]], רשאי לטעון את טענותיו, בכתב, לפני הממונה, לעניין הכוונה להטיל עליו עיצום כספי ולעניין סכומו, בתוך 45 ימים ממועד מסירת ההודעה; הממונה רשאי להאריך את התקופה האמורה בתקופה נוספת שלא תעלה על 45 ימים, בהחלטה מנומקת.",
+  "effect": "The violator may submit written arguments to the commissioner on the intended fine and its amount within the time limit.",
+  "limits": "Assumes the notice was a notice of intent under §7ח and was validly delivered; §7ח and delivery rules are not formalized. Day counting (start day, calendar vs. other days) is not specified here; the Interpretation Act may apply. The right covers only whether the fine is intended and its amount, not whether a violation occurred (§7ז) or other grounds. The passage does not say when an extension must be requested or decided; the draft treats an extension as granted only if it is granted within the window. The 90-day cap assumes a single extension of at most 45 days, as stated. Written form only; no oral hearing is implied. Consequences of not arguing (§7י(ד)) are not formalized. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "daysSinceDelivery": "Nat",
+    "extensionGranted": "Bool"
+  },
+  "when": "noticeDelivered and (daysSinceDelivery <= 45 or (extensionGranted and daysSinceDelivery <= 90))",
+  "requires": "daysSinceDelivery <= 90",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 0,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 45,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 46,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 60,
+        "extensionGranted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 90,
+        "extensionGranted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 91,
+        "extensionGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "daysSinceDelivery": 30,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "daysSinceDelivery": 10,
+        "extensionGranted": false
+      },
+      "supports": false
+    }
+  ]
+}
