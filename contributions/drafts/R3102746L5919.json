@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L5919:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נשאר רכב פרטי בישראל לאחר שעברה שנה מיום כניסתו לישראל, יירשם הרכב בהתאם [[לפקודה]] אלא אם התירה רשות הרישוי הפעלתו ללא רישום כאמור בתנאים או ללא תנאים, ובלבד שתשולם לגביו האגרה כאמור [[בתקנה 575]].",
+  "effect": "A private vehicle that remains in Israel more than a year after entry must be registered under the Ordinance, unless the licensing authority permitted operation without registration and the fee is paid.",
+  "limits": "Treats 'a year' as 365 days; leap-year handling and the exact start date of 'entry' are unresolved. 'Remains in Israel' is read as physical presence, not defined by the rule. The Ordinance's registration requirements, the licensing authority's permit conditions, and the fee amount under §575 are not modeled. The proviso 'ובלבד שתשולם' is read as attaching to the permit (exemption needs permit and fee), so a permit without fee does not exempt. Commercial vehicles and buses are outside this rule (§577). Assumes the vehicle is not covered by a separate exemption in Part 9 or Part 9A. A failed test leaves other registration grounds open.",
+  "facts": {
+    "privateVehicle": "Bool",
+    "stayingInIsrael": "Bool",
+    "daysSinceEntry": "Nat",
+    "licensingPermit": "Bool",
+    "feePaid": "Bool"
+  },
+  "when": "privateVehicle and stayingInIsrael and daysSinceEntry >= 365 and not (licensingPermit and feePaid)",
+  "requires": "privateVehicle",
+  "examples": [
+    {
+      "input": {
+        "privateVehicle": true,
+        "stayingInIsrael": true,
+        "daysSinceEntry": 400,
+        "licensingPermit": false,
+        "feePaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "stayingInIsrael": true,
+        "daysSinceEntry": 364,
+        "licensingPermit": false,
+        "feePaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "stayingInIsrael": true,
+        "daysSinceEntry": 365,
+        "licensingPermit": false,
+        "feePaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "stayingInIsrael": false,
+        "daysSinceEntry": 400,
+        "licensingPermit": false,
+        "feePaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": false,
+        "stayingInIsrael": true,
+        "daysSinceEntry": 400,
+        "licensingPermit": false,
+        "feePaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "stayingInIsrael": true,
+        "daysSinceEntry": 400,
+        "licensingPermit": true,
+        "feePaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "stayingInIsrael": true,
+        "daysSinceEntry": 400,
+        "licensingPermit": true,
+        "feePaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "stayingInIsrael": true,
+        "daysSinceEntry": 400,
+        "licensingPermit": false,
+        "feePaid": true
+      },
+      "supports": true
+    }
+  ]
+}
