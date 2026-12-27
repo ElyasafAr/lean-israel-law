@@ -1,0 +1,87 @@
+{
+  "source": "R3098664L1276:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הגיש המפר לממונה כתב התחייבות והפקיד עירבון לפי [[סימן זה]] בתוך 30 ימים מיום מסירת ההודעה כאמור [[בסעיף 26כא]], לא יוטל עליו עיצום כספי בשל אותה הפרה",
+  "effect": "No monetary sanction is imposed for the same violation when the violator filed the undertaking and deposited the bond within the period after notice.",
+  "limits": "Covers only the first limb of §26כג(א): no monetary sanction for the same violation when the undertaking and bond are filed within 30 days of delivery of the notice under §26כא. The period counts from delivery, which the text ties to 'מסירת ההודעה', but the delivery rules are not modeled. Assumes the notice under §26כא was served. Extensions are a discretionary commissioner decision under §26כג(ב) for recorded special reasons; extensionGranted is treated as a Bool that the period was extended, and the rule is assumed to cover filings within the extended period. The late-filing branch (notice of intent to charge under §26ח) is not modeled. Later breach of the undertaking under §26כד, forfeiture, the bond amount under §26כב, the one-sanction rule of §26כו, and appeal rights under §26כז are all omitted. The rule does not decide whether the underlying violation or the notice was valid.",
+  "facts": {
+    "noticeServed": "Bool",
+    "undertakingFiled": "Bool",
+    "bondDeposited": "Bool",
+    "daysElapsed": "Nat",
+    "extensionGranted": "Bool"
+  },
+  "when": "noticeServed and undertakingFiled and bondDeposited and (daysElapsed <= 30 or extensionGranted)",
+  "requires": "noticeServed",
+  "examples": [
+    {
+      "input": {
+        "noticeServed": true,
+        "undertakingFiled": true,
+        "bondDeposited": true,
+        "daysElapsed": 10,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "undertakingFiled": true,
+        "bondDeposited": true,
+        "daysElapsed": 30,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "undertakingFiled": true,
+        "bondDeposited": true,
+        "daysElapsed": 31,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "undertakingFiled": true,
+        "bondDeposited": true,
+        "daysElapsed": 31,
+        "extensionGranted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "undertakingFiled": true,
+        "bondDeposited": false,
+        "daysElapsed": 5,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "undertakingFiled": false,
+        "bondDeposited": true,
+        "daysElapsed": 5,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": false,
+        "undertakingFiled": true,
+        "bondDeposited": true,
+        "daysElapsed": 5,
+        "extensionGranted": false
+      },
+      "supports": false
+    }
+  ]
+}
