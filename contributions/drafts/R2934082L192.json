@@ -1,0 +1,70 @@
+{
+  "source": "R2934082L192:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "המעשה שביצע המפר, המפורט בהתראה, אינו מהווה הפרה.",
+  "effect": "The violator may ask the supervisor in writing to cancel the warning on the ground that the act described in it is not a violation.",
+  "limits": "Covers only ground (2) of section 7כ(א), that the described act is not a violation. Ground (1), that the violator did not commit the act, is not modeled. The effect states a right to file the request, not that the supervisor must grant it; under 7כ(ב) the supervisor may cancel or reject. Assumes the request is filed within 30 days counted from delivery of the warning, with the 30th day included. The text does not say how delivery is proven or how days are counted, so daysSinceDelivery is an external input. Appeals under 7כב and the amended 2025 wording are not modeled. Assumes the warning was validly delivered under section 7יט or the general delivery rules, which are not part of this draft.",
+  "facts": {
+    "warningDelivered": "Bool",
+    "requestInWriting": "Bool",
+    "daysSinceDelivery": "Nat",
+    "actNotViolation": "Bool"
+  },
+  "when": "warningDelivered and requestInWriting and daysSinceDelivery <= 30 and actNotViolation",
+  "requires": "warningDelivered",
+  "examples": [
+    {
+      "input": {
+        "warningDelivered": true,
+        "requestInWriting": true,
+        "daysSinceDelivery": 10,
+        "actNotViolation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDelivered": true,
+        "requestInWriting": true,
+        "daysSinceDelivery": 30,
+        "actNotViolation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDelivered": true,
+        "requestInWriting": true,
+        "daysSinceDelivery": 31,
+        "actNotViolation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDelivered": true,
+        "requestInWriting": false,
+        "daysSinceDelivery": 10,
+        "actNotViolation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDelivered": true,
+        "requestInWriting": true,
+        "daysSinceDelivery": 10,
+        "actNotViolation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDelivered": false,
+        "requestInWriting": true,
+        "daysSinceDelivery": 5,
+        "actNotViolation": true
+      },
+      "supports": false
+    }
+  ]
+}
