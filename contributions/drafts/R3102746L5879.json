@@ -1,0 +1,128 @@
+{
+  "source": "R3102746L5879:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "יראו אותו כבעל רישיון נהיגה בר-תוקף בישראל",
+  "effect": "The foreign licence is treated as valid in Israel for one year from the last entry.",
+  "limits": "Models only the main clause of §567א. Not modeled: the conditions of paragraphs (1) and (1א) of §567(א), which the clause incorporates by reference; the rule that the licence covers only vehicles matching the foreign licence class; and the residency definition of 'תושב ישראל'. The visa exception in §567ב is modeled as lastEntryWithVisa, but its text is not in this quote, so the combined reading is an assumption. 'One continuous year' is approximated as 365 days, with no leap-year handling. continuousAbroadDays is assumed to be measured as the longest continuous stay abroad within the two years before the last entry. 'Last entry' is taken from the 14-consecutive-day definition in the same section. The text is a Wikisource transcription at revision 3102746, which may not match the current official Reshumot text.",
+  "facts": {
+    "residentOfIsrael": "Bool",
+    "foreignLicenseValid": "Bool",
+    "continuousAbroadDays": "Nat",
+    "precedingAbroadDays": "Nat",
+    "lastEntryWithVisa": "Bool",
+    "daysSinceLastEntry": "Nat"
+  },
+  "when": "residentOfIsrael and foreignLicenseValid and continuousAbroadDays >= 365 and precedingAbroadDays >= 14 and lastEntryWithVisa and daysSinceLastEntry < 365",
+  "requires": "precedingAbroadDays >= 14",
+  "examples": [
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "foreignLicenseValid": true,
+        "continuousAbroadDays": 400,
+        "precedingAbroadDays": 20,
+        "lastEntryWithVisa": true,
+        "daysSinceLastEntry": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "foreignLicenseValid": true,
+        "continuousAbroadDays": 300,
+        "precedingAbroadDays": 20,
+        "lastEntryWithVisa": true,
+        "daysSinceLastEntry": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "foreignLicenseValid": true,
+        "continuousAbroadDays": 365,
+        "precedingAbroadDays": 20,
+        "lastEntryWithVisa": true,
+        "daysSinceLastEntry": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "foreignLicenseValid": true,
+        "continuousAbroadDays": 400,
+        "precedingAbroadDays": 13,
+        "lastEntryWithVisa": true,
+        "daysSinceLastEntry": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "foreignLicenseValid": true,
+        "continuousAbroadDays": 400,
+        "precedingAbroadDays": 14,
+        "lastEntryWithVisa": true,
+        "daysSinceLastEntry": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "foreignLicenseValid": true,
+        "continuousAbroadDays": 400,
+        "precedingAbroadDays": 20,
+        "lastEntryWithVisa": true,
+        "daysSinceLastEntry": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "foreignLicenseValid": true,
+        "continuousAbroadDays": 400,
+        "precedingAbroadDays": 20,
+        "lastEntryWithVisa": true,
+        "daysSinceLastEntry": 364
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "foreignLicenseValid": true,
+        "continuousAbroadDays": 400,
+        "precedingAbroadDays": 20,
+        "lastEntryWithVisa": false,
+        "daysSinceLastEntry": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": false,
+        "foreignLicenseValid": true,
+        "continuousAbroadDays": 400,
+        "precedingAbroadDays": 20,
+        "lastEntryWithVisa": true,
+        "daysSinceLastEntry": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfIsrael": true,
+        "foreignLicenseValid": false,
+        "continuousAbroadDays": 400,
+        "precedingAbroadDays": 20,
+        "lastEntryWithVisa": true,
+        "daysSinceLastEntry": 100
+      },
+      "supports": false
+    }
+  ]
+}
