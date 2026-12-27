@@ -1,0 +1,71 @@
+{
+  "source": "R3037792L131:bf79a0798284b2ce91aa1a3522eb8f8a08bcc280bb76d9fb8eb10a4e84dc070a",
+  "quote": "מוסד יקבע בדרך האמורה באותו סעיף קטן הוראות בדבר התאמות נוספות לסטודנטים המשרתים שירות מילואים בנסיבות חירום, במצב מיוחד או בהתראה קצרה, בתקופה של יותר מ-30 ימים אף אם אינם רצופים",
+  "effect": "The institution must set additional accommodation provisions for this student.",
+  "limits": "Covers the additional-provisions duty in §19א(ג) only, not the general duty in (א) or the list in (ב). The parent limb (student whose spouse or co-parent serves in reserve duty) is folded into servesReserve, which is a simplification. The 'reserve service' definition comes from the Reserve Service Law, which is not checked here. The duty is to set general provisions, not an individual entitlement, and the content of those provisions is left to the rules, regulations, or instructions (the list in (ב) is non-exhaustive, 'בין השאר'). The phrase 'emergency, special situation, or short notice' is undefined, so emergencyOrShortNotice is a single Bool that assumes the case already falls in one of these categories. The counting of the 30-day period is not specified; reserveDays is assumed to be the total across non-consecutive stints ('אף אם אינם רצופים'). Under (א), accommodations at institutions covered by paragraph (5) of the 'מוסד' definition are set by a different ministry's regulations; this rule does not model that routing. A failed test would leave the general duty in (א) and other grounds open.",
+  "facts": {
+    "servesReserve": "Bool",
+    "emergencyOrShortNotice": "Bool",
+    "reserveDays": "Nat"
+  },
+  "when": "servesReserve and emergencyOrShortNotice and reserveDays > 30",
+  "requires": "servesReserve",
+  "examples": [
+    {
+      "input": {
+        "servesReserve": true,
+        "emergencyOrShortNotice": true,
+        "reserveDays": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servesReserve": true,
+        "emergencyOrShortNotice": true,
+        "reserveDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesReserve": true,
+        "emergencyOrShortNotice": true,
+        "reserveDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servesReserve": true,
+        "emergencyOrShortNotice": false,
+        "reserveDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesReserve": false,
+        "emergencyOrShortNotice": true,
+        "reserveDays": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesReserve": true,
+        "emergencyOrShortNotice": true,
+        "reserveDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servesReserve": true,
+        "emergencyOrShortNotice": false,
+        "reserveDays": 10
+      },
+      "supports": false
+    }
+  ]
+}
