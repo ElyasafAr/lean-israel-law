@@ -1,0 +1,79 @@
+{
+  "source": "R3099001L985:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "גוף תשתית יערוך הליך להשלמת איתור ומיפוי של התשתית שהוא מחזיק או מפעיל בשטח תוכנית המטרו או בשטח הסמוך לה, ככל הנדרש, כך שעד תום ארבעה חודשים מיום תחילתו של",
+  "effect": "A holder or operator of infrastructure in or next to the Metro plan area must hold complete information on that infrastructure within four months of the amending law's commencement.",
+  "limits": "Covers only the duty to run a process and hold complete information within four months of the amending law's commencement. No sanction, no standard of completeness, and no rule after the window are modeled. 'As needed' (ככל הנדרש) is not modeled: the draft treats mapping as needed for every covered asset. 'Adjacent area' is defined by section 74, which is not in this passage, so it is taken as an input flag. The commencement date (the 2024 amendment, no. 4) is not stated in this passage; monthsElapsed is assumed to count whole months from that date. Outside the window the draft is silent, so supports=false there does not mean no duty exists. infraBody is an input defined elsewhere in the law and is assumed to be determined.",
+  "facts": {
+    "infraBody": "Bool",
+    "holdsOrOperates": "Bool",
+    "inMetroOrAdjacent": "Bool",
+    "monthsElapsed": "Nat"
+  },
+  "when": "infraBody and holdsOrOperates and inMetroOrAdjacent and monthsElapsed <= 4",
+  "requires": "infraBody",
+  "examples": [
+    {
+      "input": {
+        "infraBody": true,
+        "holdsOrOperates": true,
+        "inMetroOrAdjacent": true,
+        "monthsElapsed": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "infraBody": true,
+        "holdsOrOperates": true,
+        "inMetroOrAdjacent": true,
+        "monthsElapsed": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "infraBody": true,
+        "holdsOrOperates": true,
+        "inMetroOrAdjacent": true,
+        "monthsElapsed": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infraBody": true,
+        "holdsOrOperates": true,
+        "inMetroOrAdjacent": true,
+        "monthsElapsed": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "infraBody": true,
+        "holdsOrOperates": true,
+        "inMetroOrAdjacent": false,
+        "monthsElapsed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infraBody": true,
+        "holdsOrOperates": false,
+        "inMetroOrAdjacent": true,
+        "monthsElapsed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "infraBody": false,
+        "holdsOrOperates": true,
+        "inMetroOrAdjacent": true,
+        "monthsElapsed": 1
+      },
+      "supports": false
+    }
+  ]
+}
