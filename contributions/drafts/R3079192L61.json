@@ -1,0 +1,79 @@
+{
+  "source": "R3079192L61:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "בוצעה הפרת תעבורה, למעט הפרת חניה, ברכב הרשום על שם תאגיד",
+  "effect": "The fine for this traffic violation is four times its base amount.",
+  "limits": "Assumes the base amount is set under §3(א) or §3(ד)(2); the multiplier is the only output, and no amount is computed. corporateRegistered stands for a vehicle registered to a corporation, including the case where §27ב proves another corporation is the holder; that extension is assumed, not modelled. corporateLiabilityExcluded stands for the case where responsibility does not attach to the corporation under §27ב; the content of §27ב is not in this passage. violationNotParking is an input; the definition of parking violation in §3(ה) is not formalized. autonomousSelfDriving is the §3(ב)(2) exception with the autonomous-system definition taken by reference to §16ד. Not modelled: §3(ג) repeat-offence doubling and any stacking with it, §3(ג)(2) rental-company exclusion (which applies only to §3(ג)), §3(ד) ministerial orders, and any other basis of liability. A failed test leaves other grounds open.",
+  "facts": {
+    "violationNotParking": "Bool",
+    "corporateRegistered": "Bool",
+    "corporateLiabilityExcluded": "Bool",
+    "autonomousSelfDriving": "Bool"
+  },
+  "when": "violationNotParking and corporateRegistered and not corporateLiabilityExcluded and not autonomousSelfDriving",
+  "requires": "violationNotParking",
+  "examples": [
+    {
+      "input": {
+        "violationNotParking": true,
+        "corporateRegistered": true,
+        "corporateLiabilityExcluded": false,
+        "autonomousSelfDriving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violationNotParking": false,
+        "corporateRegistered": true,
+        "corporateLiabilityExcluded": false,
+        "autonomousSelfDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violationNotParking": true,
+        "corporateRegistered": false,
+        "corporateLiabilityExcluded": false,
+        "autonomousSelfDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violationNotParking": true,
+        "corporateRegistered": true,
+        "corporateLiabilityExcluded": true,
+        "autonomousSelfDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violationNotParking": true,
+        "corporateRegistered": true,
+        "corporateLiabilityExcluded": false,
+        "autonomousSelfDriving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violationNotParking": true,
+        "corporateRegistered": true,
+        "corporateLiabilityExcluded": true,
+        "autonomousSelfDriving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violationNotParking": false,
+        "corporateRegistered": false,
+        "corporateLiabilityExcluded": false,
+        "autonomousSelfDriving": false
+      },
+      "supports": false
+    }
+  ]
+}
