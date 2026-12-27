@@ -1,0 +1,63 @@
+{
+  "source": "R2931572L131:323430bda959526c75128ba4981dbd95124f83cb5ac3ca6a64a36ac1e2200ac9",
+  "quote": "מי שערב יום התחילה השתלמה לו גמלה לפי התקנות הקודמות, לא תפקע זכותו לגמלה לפי התקנות הקודמות, כל עוד מתקיימים בו תנאים שהיו מזכים בגמלה לפי התקנות הקודמות ובלבד שטרם חלפו 48 חודשים מיום התחילה",
+  "effect": "A person who received a benefit under the previous regulations before the effective date keeps the right to it under those regulations, notwithstanding §12, while the old conditions still hold and fewer than 48 months have passed since the effective date.",
+  "limits": "Models only the first clause of §13(א). Does not model §13(ב), which extends the same protection to people who filed a claim before the effective date but may not have received a benefit. Does not model the 51-month period in §13(א) for people to whom old regulation 6(ב) applies at the end of the 48-month period, so this draft does not support that longer window. The old conditions are defined in the previous regulations, which are not part of this section, so oldConditionsMet is an external input. Assumes the effective date is known and that months are counted from it; the counting method (full months or partial months) is not stated and is treated as an input. Assumes 'received' means actually paid and not merely entitled. A failed test leaves the other grounds of entitlement under the new regulations open.",
+  "facts": {
+    "receivedBeforeStart": "Bool",
+    "oldConditionsMet": "Bool",
+    "monthsSinceStart": "Nat"
+  },
+  "when": "receivedBeforeStart and oldConditionsMet and monthsSinceStart < 48",
+  "requires": "oldConditionsMet",
+  "examples": [
+    {
+      "input": {
+        "receivedBeforeStart": true,
+        "oldConditionsMet": true,
+        "monthsSinceStart": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedBeforeStart": true,
+        "oldConditionsMet": true,
+        "monthsSinceStart": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedBeforeStart": true,
+        "oldConditionsMet": true,
+        "monthsSinceStart": 47
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedBeforeStart": true,
+        "oldConditionsMet": true,
+        "monthsSinceStart": 48
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedBeforeStart": false,
+        "oldConditionsMet": true,
+        "monthsSinceStart": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedBeforeStart": true,
+        "oldConditionsMet": false,
+        "monthsSinceStart": 10
+      },
+      "supports": false
+    }
+  ]
+}
