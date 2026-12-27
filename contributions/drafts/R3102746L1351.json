@@ -1,0 +1,55 @@
+{
+  "source": "R3102746L1351:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "המפקח על רכב תפעולי רשאי לתת היתר להפעלת רכב תפעולי שתוקפו לא יעלה על שנה אחת ובתנאי שהרכב התפעולי נבדק על ידו ונמצא כשיר לתנועה או להפעלה.",
+  "effect": "The supervisor of utility vehicles is empowered to grant an operating permit for this utility vehicle.",
+  "limits": "The power is discretionary (\"רשאי\"), so the rule does not oblige the supervisor to grant a permit even when the conditions are met. Validity is modelled in whole months and the one-year cap is treated as 12 months. The text gives no minimum validity, so a zero-month permit is not modelled. 'Fit for traffic or operation' is an unspecified standard and is taken as a Bool fact decided by the supervisor. The rule does not model §95ג(ב) revocation or variation, the conditions a supervisor may attach under §95ה, or the separate requirements in §95ד (use area, driver licence, insurance). Assumes the supervisor's inspection is the one described in the clause. A failed test leaves other grounds open.",
+  "facts": {
+    "inspectedBySupervisor": "Bool",
+    "foundFit": "Bool",
+    "validityMonths": "Nat"
+  },
+  "when": "inspectedBySupervisor and foundFit and validityMonths <= 12",
+  "requires": "foundFit",
+  "examples": [
+    {
+      "input": {
+        "inspectedBySupervisor": true,
+        "foundFit": true,
+        "validityMonths": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectedBySupervisor": true,
+        "foundFit": true,
+        "validityMonths": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectedBySupervisor": true,
+        "foundFit": true,
+        "validityMonths": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectedBySupervisor": true,
+        "foundFit": false,
+        "validityMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectedBySupervisor": false,
+        "foundFit": true,
+        "validityMonths": 6
+      },
+      "supports": false
+    }
+  ]
+}
