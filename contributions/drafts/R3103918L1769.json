@@ -1,0 +1,176 @@
+{
+  "source": "R3103918L1769:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "- \"נכה\" - מבוטח, למעט עקרת בית, שכתוצאה מליקוי מתקיימים בו כל אלה:\n:: (1) (((נמחקה);))\n:: (2) אין לו כושר להשתכר מעבודה או ממשלח יד, או שכושרו להשתכר כאמור צומצם עקב הליקוי, בין בבת אחת ובין בהדרגה, ב-50% או יותר (לאי-כושר או להפחתת הכושר כאמור ייקרא בחוק זה - אי-כושר להשתכר); לעניין [[פרק זה]] יראו כנכה גם מי שהיה עובד קטין בתכוף לפני שנגרם לו אי-הכושר להשתכר;\n:: (3) אין לו הכנסה בפועל מעבודה או ממשלח יד או שהכנסתו כאמור אינה עולה על 60% מהשכר הממוצע לתקופה של 90 ימים רצופים לפחות מהתאריך הקובע;",
+  "effect": "האדם עונה להגדרת \"נכה\" שבפרק.",
+  "limits": "נבדקת רק ההגדרה של \"נכה\", במסלול הרגיל. insuredPerson מציין מבוטח כהגדרתו בפרק. notHousewife מציין שאינו עקרת בית כהגדרתה בפרק. dueToImpairment מציין שהתנאים מתקיימים כתוצאה מליקוי גופני, שכלי או נפשי כהגדרתו. capacityReduction הוא הצמצום בכושר להשתכר, באחוזים; נדרשים 50 לפחות, ו-100 הוא היעדר כושר. monthlyIncome היא ההכנסה בפועל מעבודה או ממשלח יד, 0 אם אין, ו-averageWage השכר הממוצע, באותה יחידת כסף; ההכנסה אינה עולה על 60% ממנו. lastsNinetyDays מציין שמצב ההכנסה נמשך 90 ימים רצופים לפחות מהתאריך הקובע. כללי השר והזכאות לקצבה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredPerson": "Bool",
+    "notHousewife": "Bool",
+    "dueToImpairment": "Bool",
+    "lastsNinetyDays": "Bool",
+    "capacityReduction": "Nat",
+    "monthlyIncome": "Nat",
+    "averageWage": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredPerson and notHousewife and dueToImpairment and lastsNinetyDays and capacityReduction >= 50 and capacityReduction <= 100 and monthlyIncome * 5 <= averageWage * 3) and not otherArrangement",
+  "requires": "insuredPerson and dueToImpairment",
+  "examples": [
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 50,
+        "monthlyIncome": 6000,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredPerson": false,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 50,
+        "monthlyIncome": 6000,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": false,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 50,
+        "monthlyIncome": 6000,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": false,
+        "lastsNinetyDays": true,
+        "capacityReduction": 50,
+        "monthlyIncome": 6000,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": false,
+        "capacityReduction": 50,
+        "monthlyIncome": 6000,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 49,
+        "monthlyIncome": 6000,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 100,
+        "monthlyIncome": 6000,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 101,
+        "monthlyIncome": 6000,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 50,
+        "monthlyIncome": 6001,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 50,
+        "monthlyIncome": 0,
+        "averageWage": 10000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 50,
+        "monthlyIncome": 6000,
+        "averageWage": 9999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredPerson": true,
+        "notHousewife": true,
+        "dueToImpairment": true,
+        "lastsNinetyDays": true,
+        "capacityReduction": 50,
+        "monthlyIncome": 6000,
+        "averageWage": 10000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
