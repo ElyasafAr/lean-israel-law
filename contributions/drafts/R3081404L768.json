@@ -1,0 +1,127 @@
+{
+  "source": "R3081404L768:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "הוגשה בקשה ורכש המבוטח את שירותי הבריאות, יורה המנהל למוסד על ביצוע החזר למבוטח בעד הרכישה",
+  "effect": "The Director shall order the HMO to refund the insured for the purchase.",
+  "limits": "Assumes the Commissioner decided the complaint was justified and the HMO did not act on that decision. Counts the 21 days as running through day 21 inclusive, so the HMO is late only after day 21; the text does not settle day 21 itself. Treats the purchase as made after the application, which the text implies but does not state outright. Models the stay in §46א(ג)(2) as a lawsuit filed before the application; a lawsuit filed later is not modeled. Omits §46א(ג)(1) notice duties and any other exceptions. The amount is set by the Director under the text ('בסכום שיקבע'), so the rule gives no amount. Relies on §46א(ב) for the Director's procedure, which is not modeled. Subsection (ד) is partly modeled through purchasedAfterDecision. A failed test leaves other grounds open.",
+  "facts": {
+    "commissionerJustified": "Bool",
+    "hmoActed": "Bool",
+    "daysSinceDecision": "Nat",
+    "applicationFiled": "Bool",
+    "servicesPurchased": "Bool",
+    "purchasedAfterDecision": "Bool",
+    "lawsuitFiledBeforeApplication": "Bool"
+  },
+  "when": "commissionerJustified and not hmoActed and daysSinceDecision > 21 and applicationFiled and servicesPurchased and purchasedAfterDecision and not lawsuitFiledBeforeApplication",
+  "requires": "commissionerJustified",
+  "examples": [
+    {
+      "input": {
+        "commissionerJustified": true,
+        "hmoActed": false,
+        "daysSinceDecision": 22,
+        "applicationFiled": true,
+        "servicesPurchased": true,
+        "purchasedAfterDecision": true,
+        "lawsuitFiledBeforeApplication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commissionerJustified": true,
+        "hmoActed": false,
+        "daysSinceDecision": 21,
+        "applicationFiled": true,
+        "servicesPurchased": true,
+        "purchasedAfterDecision": true,
+        "lawsuitFiledBeforeApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerJustified": true,
+        "hmoActed": false,
+        "daysSinceDecision": 60,
+        "applicationFiled": true,
+        "servicesPurchased": true,
+        "purchasedAfterDecision": true,
+        "lawsuitFiledBeforeApplication": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commissionerJustified": true,
+        "hmoActed": true,
+        "daysSinceDecision": 30,
+        "applicationFiled": true,
+        "servicesPurchased": true,
+        "purchasedAfterDecision": true,
+        "lawsuitFiledBeforeApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerJustified": true,
+        "hmoActed": false,
+        "daysSinceDecision": 30,
+        "applicationFiled": true,
+        "servicesPurchased": true,
+        "purchasedAfterDecision": false,
+        "lawsuitFiledBeforeApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerJustified": true,
+        "hmoActed": false,
+        "daysSinceDecision": 30,
+        "applicationFiled": true,
+        "servicesPurchased": true,
+        "purchasedAfterDecision": true,
+        "lawsuitFiledBeforeApplication": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerJustified": true,
+        "hmoActed": false,
+        "daysSinceDecision": 30,
+        "applicationFiled": false,
+        "servicesPurchased": true,
+        "purchasedAfterDecision": true,
+        "lawsuitFiledBeforeApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerJustified": false,
+        "hmoActed": false,
+        "daysSinceDecision": 30,
+        "applicationFiled": true,
+        "servicesPurchased": true,
+        "purchasedAfterDecision": true,
+        "lawsuitFiledBeforeApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerJustified": true,
+        "hmoActed": false,
+        "daysSinceDecision": 30,
+        "applicationFiled": true,
+        "servicesPurchased": false,
+        "purchasedAfterDecision": true,
+        "lawsuitFiledBeforeApplication": false
+      },
+      "supports": false
+    }
+  ]
+}
