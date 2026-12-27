@@ -1,0 +1,79 @@
+{
+  "source": "R3082725L327:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "הנוסע ללא כרטיס, או שאינו מציג או מוסר את כרטיסו כאמור [[בסעיף 16]], חייב לשלם את דמי הנסיעה בעד המרחק שנסע",
+  "effect": "A passenger without a ticket, or who does not show or hand over a ticket, owes the fare for the distance travelled.",
+  "limits": "Covers only the fare obligation in §17(א). Excludes the compensation amount (פיצוי כספי), its cap, the penalty (קנס), the demand and enforcement mechanics in §17(ג)-(ח), and interest under §17(ד)(3). Assumes the 'ticket' and 'show or hand over' conditions are those of §16, which is not formalized here. The exemption models §16(ד), under which an operator permit or voucher counts as a ticket; §17(א) also lets the minister set exemption circumstances by regulation, which are not modelled. The distance-zero requirement is an inference from 'בעד המרחק שנסע' and is not stated explicitly. The origin-of-trip dispute in §17(ב) is not modelled. The Hebrew 'או' is read as inclusive. Based on the he.wikisource revision 3082725, which may not match the current consolidated text.",
+  "facts": {
+    "noTicket": "Bool",
+    "ticketNotShown": "Bool",
+    "exemptionPermit": "Bool",
+    "distanceKm": "Nat"
+  },
+  "when": "(noTicket or ticketNotShown) and not exemptionPermit and distanceKm > 0",
+  "requires": "distanceKm > 0",
+  "examples": [
+    {
+      "input": {
+        "noTicket": true,
+        "ticketNotShown": false,
+        "exemptionPermit": false,
+        "distanceKm": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noTicket": false,
+        "ticketNotShown": true,
+        "exemptionPermit": false,
+        "distanceKm": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noTicket": false,
+        "ticketNotShown": false,
+        "exemptionPermit": false,
+        "distanceKm": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noTicket": true,
+        "ticketNotShown": false,
+        "exemptionPermit": true,
+        "distanceKm": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noTicket": true,
+        "ticketNotShown": false,
+        "exemptionPermit": false,
+        "distanceKm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noTicket": false,
+        "ticketNotShown": true,
+        "exemptionPermit": true,
+        "distanceKm": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noTicket": true,
+        "ticketNotShown": true,
+        "exemptionPermit": false,
+        "distanceKm": 12
+      },
+      "supports": true
+    }
+  ]
+}
