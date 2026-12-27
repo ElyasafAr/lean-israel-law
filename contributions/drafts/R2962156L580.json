@@ -1,0 +1,65 @@
+{
+  "source": "R2962156L580:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "שכירות לתקופה שאינה עולה על חמש שנים אינה טעונה רישום",
+  "effect": "A lease of land that stays within five years is exempt from the registration requirement of section 7(a).",
+  "limits": "Models only the registration exemption of 79(a) with the exclusions of 79(b). It does not model the exemption from a written document for an undertaking to lease, which has the same conditions. Terms are in whole months, and any started month counts as a full month. The five-year limit is 60 months. The facts must be consistent: the extended term is at least the term, and it is read only when an extension option exists. The text does not say who holds the option, so any option to extend counts. It also does not say whether an extended period that starts more than five years after the contract is concluded falls under the delayed-term exclusion. The draft takes the cautious reading and counts it, so a lease with such an option is not supported here. A reading that ignores the extension for the delay test would support the exemption in that case. A false result means only that this passage alone does not establish the exemption. Another provision may still apply. Subsection 79(c) lets the parties ask to register an exempt lease anyway. This changes nothing here, because the effect is only that registration is not required. Assumes the transaction is a lease of land, including a sublease, as defined in section 1. Gratuitous holding (section 83), protected tenancy laws (section 84), the priority between competing short leases (section 80) and the effect of non-registration on third parties are not modeled.",
+  "facts": {
+    "landLease": "Bool",
+    "termMonths": "Nat",
+    "hasExtensionOption": "Bool",
+    "extendedTermMonths": "Nat",
+    "startDelayMonths": "Nat"
+  },
+  "when": "landLease and termMonths <= 60 and startDelayMonths + termMonths <= 60 and (not hasExtensionOption or (extendedTermMonths <= 60 and startDelayMonths + extendedTermMonths <= 60))",
+  "requires": "startDelayMonths + termMonths <= 60",
+  "examples": [
+    {
+      "input": {"landLease": true, "termMonths": 36, "hasExtensionOption": false, "extendedTermMonths": 36, "startDelayMonths": 0},
+      "supports": true
+    },
+    {
+      "input": {"landLease": true, "termMonths": 60, "hasExtensionOption": false, "extendedTermMonths": 60, "startDelayMonths": 0},
+      "supports": true
+    },
+    {
+      "input": {"landLease": true, "termMonths": 61, "hasExtensionOption": false, "extendedTermMonths": 61, "startDelayMonths": 0},
+      "supports": false
+    },
+    {
+      "input": {"landLease": true, "termMonths": 36, "hasExtensionOption": true, "extendedTermMonths": 72, "startDelayMonths": 0},
+      "supports": false
+    },
+    {
+      "input": {"landLease": true, "termMonths": 36, "hasExtensionOption": true, "extendedTermMonths": 60, "startDelayMonths": 0},
+      "supports": true
+    },
+    {
+      "input": {"landLease": true, "termMonths": 24, "hasExtensionOption": false, "extendedTermMonths": 24, "startDelayMonths": 48},
+      "supports": false
+    },
+    {
+      "input": {"landLease": true, "termMonths": 24, "hasExtensionOption": false, "extendedTermMonths": 24, "startDelayMonths": 36},
+      "supports": true
+    },
+    {
+      "input": {"landLease": true, "termMonths": 12, "hasExtensionOption": false, "extendedTermMonths": 12, "startDelayMonths": 49},
+      "supports": false
+    },
+    {
+      "input": {"landLease": false, "termMonths": 12, "hasExtensionOption": false, "extendedTermMonths": 12, "startDelayMonths": 0},
+      "supports": false
+    },
+    {
+      "input": {"landLease": true, "termMonths": 12, "hasExtensionOption": false, "extendedTermMonths": 120, "startDelayMonths": 0},
+      "supports": true
+    },
+    {
+      "input": {"landLease": true, "termMonths": 24, "hasExtensionOption": true, "extendedTermMonths": 48, "startDelayMonths": 24},
+      "supports": false
+    },
+    {
+      "input": {"landLease": true, "termMonths": 24, "hasExtensionOption": true, "extendedTermMonths": 36, "startDelayMonths": 24},
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source": "R3084725L109:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "ותיאור התקשרויות מהותיות של התאגיד עם לקוחות שהיקף המכירות עמם עולה על 10% מסך כל המכירות בשנה שקדמה למועד הגשת הבקשה; ניתן לתאר את ההתקשרויות בלי לציין את שמות הלקוחות",
+  "effect": "A corporation's request to be operated for rehabilitation must describe this material customer engagement, because sales with the customer in the year before filing exceed 10% of all sales.",
+  "limits": "Covers only the sales-share item in regulation 14(4)(b). Sales are those of the year before filing, in one unit, with the customer's sales included in the total. Reads the 10% test per customer; whether sales to several customers are aggregated is left open. Materiality is judged outside the rule and required in addition to the 10% test; reading the 10% test as itself defining materiality is left open. Customer names may be omitted. courtVariedThisDetail means a regulation 15 order excused, replaced or deferred this item. Other regulation 13 and 14 items are not modeled.",
+  "facts": {
+    "corporationAsksOperation": "Bool",
+    "materialEngagement": "Bool",
+    "customerSales": "Nat",
+    "totalSales": "Nat",
+    "courtVariedThisDetail": "Bool"
+  },
+  "when": "corporationAsksOperation and materialEngagement and customerSales * 10 > totalSales and not courtVariedThisDetail",
+  "requires": "corporationAsksOperation and customerSales * 10 > totalSales",
+  "examples": [
+    {
+      "input": {
+        "corporationAsksOperation": true,
+        "materialEngagement": true,
+        "customerSales": 101,
+        "totalSales": 1000,
+        "courtVariedThisDetail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationAsksOperation": true,
+        "materialEngagement": true,
+        "customerSales": 100,
+        "totalSales": 1000,
+        "courtVariedThisDetail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationAsksOperation": true,
+        "materialEngagement": true,
+        "customerSales": 400,
+        "totalSales": 1000,
+        "courtVariedThisDetail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationAsksOperation": true,
+        "materialEngagement": false,
+        "customerSales": 400,
+        "totalSales": 1000,
+        "courtVariedThisDetail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationAsksOperation": false,
+        "materialEngagement": true,
+        "customerSales": 400,
+        "totalSales": 1000,
+        "courtVariedThisDetail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationAsksOperation": true,
+        "materialEngagement": true,
+        "customerSales": 400,
+        "totalSales": 1000,
+        "courtVariedThisDetail": true
+      },
+      "supports": false
+    }
+  ]
+}

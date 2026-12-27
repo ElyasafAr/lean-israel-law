@@ -2,20 +2,22 @@
   "source": "R2934136L248:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "המשלם רשאי, בכל עת, לבקש מנותן שירותי התשלום שהנפיק למשלם או שהעמיד לרשותו במסגרת שירות ייזום מתקדם את אמצעי התשלום להקפיא את השימוש באמצעי התשלום; ביקש המשלם כאמור, יקפיא נותן שירותי התשלום את השימוש באמצעי התשלום באופן מיידי לתקופה שביקש המשלם ושלא תעלה על 14 ימים, אלא אם כן איפשר נותן שירותי התשלום תקופה ארוכה יותר.",
   "effect": "The provider freezes use of the payment instrument immediately for the requested period.",
-  "limits": "Covers §22. A false result for a longer period does not address freezing for the first 14 days.",
+  "limits": "Covers §22. A false result for a longer period does not address freezing for the first 14 days. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "payerRequestedFreezeFromIssuingProvider": "Bool",
     "requestedDays": "Nat",
-    "providerAllowsLongerPeriod": "Bool"
+    "providerAllowsLongerPeriod": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "payerRequestedFreezeFromIssuingProvider and (requestedDays <= 14 or providerAllowsLongerPeriod)",
+  "when": "(payerRequestedFreezeFromIssuingProvider and (requestedDays <= 14 or providerAllowsLongerPeriod)) and not (excludedOrExemptedBySection48)",
   "requires": "payerRequestedFreezeFromIssuingProvider",
   "examples": [
     {
       "input": {
         "payerRequestedFreezeFromIssuingProvider": true,
         "requestedDays": 14,
-        "providerAllowsLongerPeriod": false
+        "providerAllowsLongerPeriod": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -23,7 +25,8 @@
       "input": {
         "payerRequestedFreezeFromIssuingProvider": true,
         "requestedDays": 15,
-        "providerAllowsLongerPeriod": false
+        "providerAllowsLongerPeriod": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -31,7 +34,8 @@
       "input": {
         "payerRequestedFreezeFromIssuingProvider": true,
         "requestedDays": 30,
-        "providerAllowsLongerPeriod": true
+        "providerAllowsLongerPeriod": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -39,7 +43,17 @@
       "input": {
         "payerRequestedFreezeFromIssuingProvider": false,
         "requestedDays": 14,
-        "providerAllowsLongerPeriod": false
+        "providerAllowsLongerPeriod": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerRequestedFreezeFromIssuingProvider": true,
+        "requestedDays": 14,
+        "providerAllowsLongerPeriod": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

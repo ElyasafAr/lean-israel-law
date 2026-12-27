@@ -2,14 +2,15 @@
   "source": "R2934136L251:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "נותן שירותי תשלום למשלם רשאי להקפיא את השימוש באמצעי התשלום, אם הדבר נדרש בהתאם להוראות כל דין",
   "effect": "A payer's provider may freeze the instrument when law requires it, or when the contract allows and there are reasonable grounds.",
-  "limits": "Permission to freeze only. Notice duties in (ב)-(ד) and lifting under (ה) are not modeled; reasonableness is external.",
+  "limits": "Permission to freeze only. Notice duties in (ב)-(ד) and lifting under (ה) are not modeled; reasonableness is external. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "payerProvider": "Bool",
     "requiredByLaw": "Bool",
     "agreedInContract": "Bool",
-    "reasonableGrounds": "Bool"
+    "reasonableGrounds": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "payerProvider and (requiredByLaw or (agreedInContract and reasonableGrounds))",
+  "when": "(payerProvider and (requiredByLaw or (agreedInContract and reasonableGrounds))) and not (excludedOrExemptedBySection48)",
   "requires": "requiredByLaw or agreedInContract",
   "examples": [
     {
@@ -17,7 +18,8 @@
         "payerProvider": true,
         "requiredByLaw": true,
         "agreedInContract": false,
-        "reasonableGrounds": false
+        "reasonableGrounds": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -26,7 +28,8 @@
         "payerProvider": true,
         "requiredByLaw": false,
         "agreedInContract": true,
-        "reasonableGrounds": true
+        "reasonableGrounds": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -35,7 +38,8 @@
         "payerProvider": true,
         "requiredByLaw": false,
         "agreedInContract": true,
-        "reasonableGrounds": false
+        "reasonableGrounds": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -44,7 +48,8 @@
         "payerProvider": true,
         "requiredByLaw": false,
         "agreedInContract": false,
-        "reasonableGrounds": true
+        "reasonableGrounds": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -53,7 +58,18 @@
         "payerProvider": false,
         "requiredByLaw": true,
         "agreedInContract": true,
-        "reasonableGrounds": true
+        "reasonableGrounds": true,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerProvider": true,
+        "requiredByLaw": true,
+        "agreedInContract": false,
+        "reasonableGrounds": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

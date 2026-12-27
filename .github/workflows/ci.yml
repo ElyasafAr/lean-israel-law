@@ -5,6 +5,37 @@ permissions:
   contents: read
 
 jobs:
+  rule-review:
+    name: Rule review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: incoming
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Test changed drafts against the base branch's cases
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git -C incoming diff --name-only "$BASE" "$GITHUB_SHA" -- contributions/drafts > changed
+          if [[ ! -s changed ]]; then
+            echo 'No draft changes.'
+            exit 0
+          fi
+          # The PR supplies only data. Run the base commit's checker, inputs and dependency pin.
+          mkdir trusted
+          git -C incoming archive "$BASE" tools contributions/sources contributions/review-cases.json \
+            docs/data/laws.json docs/data/search/manifest.json | tar -x -C trusted
+          cd trusted
+          python3 -m venv "$RUNNER_TEMP/rules"
+          "$RUNNER_TEMP/rules/bin/python" -m pip install --only-binary=:all: --no-deps -r tools/requirements-discovery.txt
+          "$RUNNER_TEMP/rules/bin/python" tools/review_drafts.py --github --repo ../incoming --diff "$BASE" "$GITHUB_SHA"
+
   checks:
     name: Lean, decoder, site and calculators
     runs-on: ubuntu-24.04
@@ -21,8 +52,11 @@ jobs:
           build-args: '--wfail'
       - name: Replay the checked-in calculator statements
         run: lake env lean -DwarningAsError=true docs/data/CalculatorChecks.lean
-      - name: Run decoder, record and snapshot tests
-        run: python3 -m unittest discover -s tools -p 'test_*.py' -v
+      - name: Run decoder, record, solver and snapshot tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/checks"
+          "$RUNNER_TEMP/checks/bin/python" -m pip install --only-binary=:all: --no-deps -r tools/requirements-discovery.txt
+          "$RUNNER_TEMP/checks/bin/python" -m unittest discover -s tools -p 'test_*.py' -v
       - name: Check that a clean rebuild matches Git
         run: |
           python3 tools/make-site.py --ui-only
@@ -56,3 +90,29 @@ jobs:
           name: pension-previews
           path: ${{ runner.temp }}/pension-previews
           retention-days: 7
+
+  volunteer:
+    name: Deploy volunteer workspace
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'matanpaul/lean-israel-law'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: volunteer-production
+      url: https://volunteer-production-9d45eae4.up.railway.app/
+    concurrency:
+      group: volunteer-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Package committed inputs and install the pinned Railway CLI
+        run: |
+          echo "BUNDLE=$(bash intake/bundle.sh "$GITHUB_SHA")" >> "$GITHUB_ENV"
+          npm install --prefix "$RUNNER_TEMP/railway" --no-audit --no-fund @railway/cli@5.91.2
+          echo "$RUNNER_TEMP/railway/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Deploy changed inputs and verify Railway health
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: bash intake/deploy.sh

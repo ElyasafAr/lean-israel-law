@@ -2,20 +2,22 @@
   "source": "R2934136L102:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "יפריד בחוזה ההתקשרות עם הלקוח בין שירותי התשלום ובין השירותים הנוספים",
   "effect": "A provider giving additional non-payment services must separate them in the contract; not doing so breaches §3(א).",
-  "limits": "What counts as sufficient separation is an external judgment. Consequences of breach are not modeled.",
+  "limits": "What counts as sufficient separation is an external judgment. Consequences of breach are not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "provider": "Bool",
     "additionalServices": "Bool",
-    "separatedInContract": "Bool"
+    "separatedInContract": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "provider and additionalServices and not separatedInContract",
+  "when": "(provider and additionalServices and not separatedInContract) and not (excludedOrExemptedBySection48)",
   "requires": "additionalServices",
   "examples": [
     {
       "input": {
         "provider": true,
         "additionalServices": true,
-        "separatedInContract": false
+        "separatedInContract": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -23,7 +25,8 @@
       "input": {
         "provider": true,
         "additionalServices": true,
-        "separatedInContract": true
+        "separatedInContract": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -31,7 +34,8 @@
       "input": {
         "provider": true,
         "additionalServices": false,
-        "separatedInContract": false
+        "separatedInContract": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -39,7 +43,17 @@
       "input": {
         "provider": false,
         "additionalServices": true,
-        "separatedInContract": false
+        "separatedInContract": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provider": true,
+        "additionalServices": true,
+        "separatedInContract": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

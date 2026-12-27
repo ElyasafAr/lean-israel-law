@@ -9,6 +9,8 @@ import re
 
 from validation import require
 
+MAX_EXAMPLES = 24
+
 
 def unique_fields(pairs):
     result = dict(pairs)
@@ -89,7 +91,8 @@ def compile_rule(key, packet, record):
              "  simp only [supports, decide_eq_true_eq]",
              "  grind"]
     examples = record["examples"]
-    require(isinstance(examples, list) and 2 <= len(examples) <= 20, "Supply 2–20 examples")
+    require(isinstance(examples, list) and 2 <= len(examples) <= MAX_EXAMPLES,
+            f"Supply 2–{MAX_EXAMPLES} examples")
     outcomes = set()
     for example in examples:
         require(isinstance(example, dict) and example.keys() == {"input", "supports"} and

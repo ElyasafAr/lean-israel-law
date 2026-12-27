@@ -1,0 +1,115 @@
+{
+  "source": "R3099035L1578:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "החוב המובטח יכלול הפרשי הצמדה, ריבית ותוספת פיגורים שנוספו עד לפירעונו, למעט תוספת פיגורים שנוספה ממועד מתן הצו לפתיחת הליכים.",
+  "effect": "The accrued component (linkage differentials, interest or arrears surcharge) is included in the secured debt.",
+  "limits": "Assumes the principal debt is already a secured debt (§243(a) is not modelled) and that the component was validly added under the applicable contract or law; its classification as linkage, interest or arrears surcharge is an external judgment. Days are abstract day numbers. 'From the time the order was given' is read as including the order day itself; intraday timing is not modelled. 'Until its repayment' is read as including the repayment day. Only linkage differentials, interest and arrears surcharge are covered; a false result does not decide whether another item (e.g. principal or expenses) is part of the secured debt. Inclusion does not mean the amount will actually be recovered: it is subject to the value of the pledged asset, the order of payment, the floating charge cap in §244 and other provisions of the chapter.",
+  "facts": {
+    "isLinkageDifferential": "Bool",
+    "isInterest": "Bool",
+    "isArrearsSurcharge": "Bool",
+    "openingOrderGiven": "Bool",
+    "accrualDay": "Nat",
+    "orderDay": "Nat",
+    "repaymentDay": "Nat"
+  },
+  "when": "(isLinkageDifferential or isInterest or isArrearsSurcharge) and accrualDay <= repaymentDay and not (isArrearsSurcharge and openingOrderGiven and accrualDay >= orderDay)",
+  "requires": "accrualDay <= repaymentDay",
+  "examples": [
+    {
+      "input": {
+        "isLinkageDifferential": false,
+        "isInterest": true,
+        "isArrearsSurcharge": false,
+        "openingOrderGiven": true,
+        "accrualDay": 150,
+        "orderDay": 100,
+        "repaymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLinkageDifferential": true,
+        "isInterest": false,
+        "isArrearsSurcharge": false,
+        "openingOrderGiven": true,
+        "accrualDay": 200,
+        "orderDay": 100,
+        "repaymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLinkageDifferential": false,
+        "isInterest": false,
+        "isArrearsSurcharge": true,
+        "openingOrderGiven": true,
+        "accrualDay": 99,
+        "orderDay": 100,
+        "repaymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLinkageDifferential": false,
+        "isInterest": false,
+        "isArrearsSurcharge": true,
+        "openingOrderGiven": true,
+        "accrualDay": 100,
+        "orderDay": 100,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLinkageDifferential": false,
+        "isInterest": false,
+        "isArrearsSurcharge": true,
+        "openingOrderGiven": true,
+        "accrualDay": 150,
+        "orderDay": 100,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLinkageDifferential": false,
+        "isInterest": false,
+        "isArrearsSurcharge": true,
+        "openingOrderGiven": false,
+        "accrualDay": 150,
+        "orderDay": 100,
+        "repaymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLinkageDifferential": false,
+        "isInterest": true,
+        "isArrearsSurcharge": false,
+        "openingOrderGiven": true,
+        "accrualDay": 201,
+        "orderDay": 100,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLinkageDifferential": false,
+        "isInterest": false,
+        "isArrearsSurcharge": false,
+        "openingOrderGiven": false,
+        "accrualDay": 50,
+        "orderDay": 100,
+        "repaymentDay": 200
+      },
+      "supports": false
+    }
+  ]
+}

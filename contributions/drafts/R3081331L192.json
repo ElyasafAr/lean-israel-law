@@ -2,32 +2,58 @@
   "source": "R3081331L192:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "תרופות המבטח לפי [[סעיפים 7]], [[15]], [[18]], [[24]] [[ו־25]] מוציאות בענינים הנדונים בהם את תרופותיו לפי דין אחר.",
   "effect": "The insurer's remedy under other law is excluded.",
-  "limits": "Covers §38. The content of the listed remedies is not modeled.",
+  "limits": "Covers §38. The content of the listed remedies is not modeled. Section 72(a) excludes reinsurance and marine or aviation insurance for this provision. The preserved provisions (§62 or §§62 and 69) are separate. Assume no displacing order or special law.",
   "facts": {
     "matterDealtWithBySections7_15_18_24_25": "Bool",
-    "insurerSeeksRemedyUnderOtherLaw": "Bool"
+    "insurerSeeksRemedyUnderOtherLaw": "Bool",
+    "reinsuranceContract": "Bool",
+    "marineOrAviationInsurance": "Bool"
   },
-  "when": "matterDealtWithBySections7_15_18_24_25 and insurerSeeksRemedyUnderOtherLaw",
+  "when": "(matterDealtWithBySections7_15_18_24_25 and insurerSeeksRemedyUnderOtherLaw) and not (reinsuranceContract or marineOrAviationInsurance)",
   "requires": "insurerSeeksRemedyUnderOtherLaw",
   "examples": [
     {
       "input": {
         "matterDealtWithBySections7_15_18_24_25": true,
-        "insurerSeeksRemedyUnderOtherLaw": true
+        "insurerSeeksRemedyUnderOtherLaw": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
     {
       "input": {
         "matterDealtWithBySections7_15_18_24_25": false,
-        "insurerSeeksRemedyUnderOtherLaw": true
+        "insurerSeeksRemedyUnderOtherLaw": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": false
     },
     {
       "input": {
         "matterDealtWithBySections7_15_18_24_25": true,
-        "insurerSeeksRemedyUnderOtherLaw": false
+        "insurerSeeksRemedyUnderOtherLaw": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "matterDealtWithBySections7_15_18_24_25": true,
+        "insurerSeeksRemedyUnderOtherLaw": true,
+        "reinsuranceContract": true,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "matterDealtWithBySections7_15_18_24_25": true,
+        "insurerSeeksRemedyUnderOtherLaw": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": true
       },
       "supports": false
     }

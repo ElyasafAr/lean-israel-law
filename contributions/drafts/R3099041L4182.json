@@ -1,0 +1,364 @@
+{
+  "source": "R3099041L4182:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "רשאי מנהל היחידה הארצית לאכיפה או מי שהוא הסמיך לכך, לבצע את הסקר או את העדכון כאמור ולהטיל על הוועדה המקומית או על הרשות המקומית המוסמכת לאכיפה, לפי העניין, לשאת בתשלום בסך כפל ההוצאות שהוצאו לעריכת הסקר או עדכונו",
+  "effect": "Tests whether section 254טז(ג) allows the national enforcement unit director, or a person he authorised, who carried out a building-offence survey or update that a body failed to do in time, to charge that body exactly double the expenses incurred.",
+  "limits": "All inputs concern one body, its own area and one survey or update of prohibited work or prohibited use offences as defined in subsection (ד). A true result is a power, not a duty. Days are counted from the commencement of Amendment 116 (day 0), whose date the pinned text does not give. The effective last day for the body is supplied; calendar months, rest days and extensions are not computed. The floors of 545 and 1825 days are the shortest 18 calendar months and five years, each less one day. The text does not say from which event each five-year update period runs, so that start day is supplied and is read only for an update. The rule claims nothing if the body carried the survey or update out on or before the day the director or authorisee started, even if late. Whether a survey that ignores the published instructions under subsection (ב), or one not submitted as subsection (א) requires, counts as not carried out is open, and the rule treats it as carried out. Each body-status input means the body held that status from the start of that survey or update period until the charge is imposed, so it is false for an authority authorised only during or after the period. noPowersRemovedFromBodyUnder254yd means that no power of this body was taken from it under section 254יד, wholly or in part, during that time. Whether subsection (ג) reaches a body that fails either condition is open, and the rule claims nothing for it. What counts as expenses, the currency unit, collection and any hearing are not decided. Whether a smaller charge is possible is not decided. A false result does not exclude action under another provision.",
+  "facts": {
+    "bodyWasLocalCommitteeFromPeriodStartToCharge": "Bool",
+    "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": "Bool",
+    "noPowersRemovedFromBodyUnder254yd": "Bool",
+    "directorOrHisAuthoriseeCarriedItOut": "Bool",
+    "dutyIsUpdate": "Bool",
+    "updatePeriodStartDay": "Nat",
+    "dutyLastDay": "Nat",
+    "bodyCarriedItOut": "Bool",
+    "bodyCarriedOutDay": "Nat",
+    "actorStartDay": "Nat",
+    "expensesIncurred": "Nat",
+    "chargeImposed": "Nat"
+  },
+  "when": "(bodyWasLocalCommitteeFromPeriodStartToCharge or bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge) and noPowersRemovedFromBodyUnder254yd and directorOrHisAuthoriseeCarriedItOut and ((not dutyIsUpdate and dutyLastDay >= 545) or (dutyIsUpdate and dutyLastDay >= updatePeriodStartDay + 1825)) and actorStartDay > dutyLastDay and (not bodyCarriedItOut or bodyCarriedOutDay > actorStartDay) and expensesIncurred > 0 and chargeImposed == expensesIncurred * 2",
+  "requires": "actorStartDay > dutyLastDay and chargeImposed == expensesIncurred * 2",
+  "examples": [
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": false,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": true,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 547,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 1999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 545,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 546,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 544,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 546,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": true,
+        "updatePeriodStartDay": 600,
+        "dutyLastDay": 2425,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 2426,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": true,
+        "updatePeriodStartDay": 600,
+        "dutyLastDay": 2424,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 2426,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": true,
+        "updatePeriodStartDay": 600,
+        "dutyLastDay": 2425,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 2425,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": true,
+        "bodyCarriedOutDay": 500,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": true,
+        "bodyCarriedOutDay": 547,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": true,
+        "bodyCarriedOutDay": 548,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": true,
+        "bodyCarriedOutDay": 600,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": false,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": false,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 548,
+        "expensesIncurred": 0,
+        "chargeImposed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": false,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": true,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 1001,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyWasLocalCommitteeFromPeriodStartToCharge": true,
+        "bodyWasAuthorisedLocalAuthorityFromPeriodStartToCharge": false,
+        "noPowersRemovedFromBodyUnder254yd": false,
+        "directorOrHisAuthoriseeCarriedItOut": true,
+        "dutyIsUpdate": false,
+        "updatePeriodStartDay": 0,
+        "dutyLastDay": 547,
+        "bodyCarriedItOut": false,
+        "bodyCarriedOutDay": 0,
+        "actorStartDay": 548,
+        "expensesIncurred": 1000,
+        "chargeImposed": 2000
+      },
+      "supports": false
+    }
+  ]
+}

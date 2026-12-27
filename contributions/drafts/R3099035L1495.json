@@ -1,0 +1,267 @@
+{
+  "source": "R3099035L1495:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": חובות החייב והוצאות הליכי חדלות הפירעון ייפרעו מנכסי קופת הנשייה בסדר עדיפות זה:\n: (1) חובות מובטחים - לפי הוראות [[פרק ו סימן א|סימן א': נושה מובטח, לפרק ו']];\n: (2) הוצאות הליכי חדלות הפירעון - לפי הוראות [[סעיף 233]];\n: (3) חובות בדין קדימה - לפי הוראות [[סעיף 234]];\n: (4) חובות שלהבטחת פירעונם שועבד נכס בשעבוד צף - לפי הוראות [[פרק ו סימן א|סימן א': נושה מובטח, לפרק ו']];\n: (5) חובות כלליים - לפי הוראות [[סעיף 235]];\n: (6) ריבית נוספת - לפי הוראות [[סעיף 236]];\n: (7) חובות דחויים - לפי הוראות [[סעיף 237]].",
+  "effect": "נבדק אם מאותם נכסי קופה שאינם משועבדים, חוב או הוצאה בדרגה הראשונה נפרעים לפני אלה שבדרגה השנייה, לפי מספרי הפסקאות בסעיף 231. מבין הדרגות 2, 3, 5, 6 ו-7, דרגה שמספרה נמוך קודמת לדרגה שמספרה גבוה.",
+  "limits": "כל העובדות מתייחסות לאותו חייב, אותו הליך ואותם נכסים. סיווג כל חוב לדרגה נתון לפי 233 עד 237, ולגבי דין קדימה בתאגיד שחל עליו סעיף 374 לפי סעיף 354 לפקודת החברות. תאגיד כהגדרתו בסעיף 4: חברה, למעט חברה לתועלת הציבור, או שותפות. openingOrderCancelledOrSuspended מציין שביטול הצו נכנס לתוקף (סעיפים 108, 183, 185(ב) או 286) או שתוקפו או תוצאותיו הנוגעות לחלוקה הותלו (סעיף 108(ב)). קדימת חוב מובטח (1) וחוב בשעבוד צף (4) קשורה לנכס המשועבד ולהוראות פרק ו, לרבות הוצאות מימוש, תקרת 75 האחוזים והוראות המעבר, ואינה נבדקת. לדרגה 4 אין מקום בין הנכסים שאינם משועבדים; יתרת חוב שלא נפרעה מהנכס המשועבד דינה כדין חוב שאינו מובטח (סעיפים 243(ה) ו-244(א)(2)(א)) ומסווגת בהתאם. גם פירעון הוצאות ודין קדימה מנכסי שעבוד צף (סעיפים 233(ג) ו-234(ב)) אינו נבדק. אין בדיקה של הסדר הפנימי באותה דרגה או של סכומים. תאריך תחילת ההליך ניתן כתאריך קיים בצורת YYYYMMDD, ויום התחילה לפי 373(א) חושב כ-15.9.2019. כשאושרה תכנית לתאגיד החלוקה לפי התכנית לפי סעיף 230. תוצאה שלילית אינה קובעת קדימה הפוכה.",
+  "facts": {
+    "openingOrderGiven": "Bool",
+    "openingOrderCancelledOrSuspended": "Bool",
+    "proceedingStartYmd": "Nat",
+    "debtorIsCorporation": "Bool",
+    "rehabPlanApproved": "Bool",
+    "sameUnchargedEstateAssets": "Bool",
+    "firstClass": "Nat",
+    "secondClass": "Nat"
+  },
+  "when": "openingOrderGiven and not openingOrderCancelledOrSuspended and proceedingStartYmd >= 20190915 and not (debtorIsCorporation and rehabPlanApproved) and sameUnchargedEstateAssets and firstClass >= 2 and firstClass != 4 and secondClass != 4 and firstClass < secondClass and secondClass <= 7",
+  "requires": "firstClass < secondClass",
+  "examples": [
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 2,
+        "secondClass": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": false,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 3,
+        "secondClass": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 3,
+        "secondClass": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 5,
+        "secondClass": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 6,
+        "secondClass": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 5,
+        "secondClass": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 5,
+        "secondClass": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 1,
+        "secondClass": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 4,
+        "secondClass": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 6,
+        "secondClass": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": false,
+        "firstClass": 2,
+        "secondClass": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": true,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 2,
+        "secondClass": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": false,
+        "rehabPlanApproved": true,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 2,
+        "secondClass": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": false,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 2,
+        "secondClass": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20190915,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 2,
+        "secondClass": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20190914,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 2,
+        "secondClass": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 2,
+        "secondClass": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": false,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 2,
+        "secondClass": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "openingOrderCancelledOrSuspended": true,
+        "proceedingStartYmd": 20200101,
+        "debtorIsCorporation": true,
+        "rehabPlanApproved": false,
+        "sameUnchargedEstateAssets": true,
+        "firstClass": 2,
+        "secondClass": 3
+      },
+      "supports": false
+    }
+  ]
+}

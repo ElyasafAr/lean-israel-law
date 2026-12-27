@@ -1,0 +1,330 @@
+{
+  "source": "R3081331L78:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
+  "quote": "רשאי המבטח להודיע למבוטח בכתב כי החוזה יתבטל כעבור 21 ימים נוספים אם הסכום שבפיגור לא יסולק לפני כן",
+  "effect": "The insurance contract is cancelled for non-payment of premiums.",
+  "limits": "premiumUnpaid means the premium was overdue and remained unpaid through the initial demand period. demandDeadlinePassedBeforeNotice requires the adjusted last day for payment after the written demand to have passed before the cancellation notice was given. A day 16 notice fails when day 16 was still available, even if more than 21 days have since elapsed. writtenCancellationNotice includes the required warning. cancellationDeadlinePassed refers to the effective end of the further 21 days. arrearsUnpaidAtExpiry requires continuing nonpayment through the relevant deadlines. For an irrevocable beneficiary other than the insured, beneficiaryNotifiedAndDeadlinePassed requires written notice of arrears, delivery and expiry of the effective beneficiary period without payment. The day counts are minima. The caller checks extensions, delivery and any more favourable terms. Conversion, surrender and policies outside §15 are outside this test.",
+  "facts": {
+    "premiumUnpaid": "Bool",
+    "writtenDemand": "Bool",
+    "daysFromDemandToNotice": "Nat",
+    "writtenCancellationNotice": "Bool",
+    "daysSinceNotice": "Nat",
+    "cancellationDeadlinePassed": "Bool",
+    "arrearsUnpaidAtExpiry": "Bool",
+    "irrevocableBeneficiary": "Bool",
+    "daysSinceBeneficiaryNotice": "Nat",
+    "beneficiaryNotifiedAndDeadlinePassed": "Bool",
+    "excludedClass": "Bool",
+    "demandDeadlinePassedBeforeNotice": "Bool"
+  },
+  "when": "premiumUnpaid and writtenDemand and daysFromDemandToNotice > 15 and demandDeadlinePassedBeforeNotice and writtenCancellationNotice and daysSinceNotice > 21 and cancellationDeadlinePassed and arrearsUnpaidAtExpiry and (not irrevocableBeneficiary or (daysSinceBeneficiaryNotice > 15 and beneficiaryNotifiedAndDeadlinePassed)) and not excludedClass",
+  "requires": "premiumUnpaid and writtenDemand and daysSinceNotice > 21",
+  "examples": [
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 15,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 21,
+        "cancellationDeadlinePassed": false,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": false,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": false,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": false,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": false,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": false,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": true,
+        "daysSinceBeneficiaryNotice": 16,
+        "beneficiaryNotifiedAndDeadlinePassed": true,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": true,
+        "daysSinceBeneficiaryNotice": 15,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": true,
+        "daysSinceBeneficiaryNotice": 16,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": true,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": true,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 17,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 15,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 0,
+        "beneficiaryNotifiedAndDeadlinePassed": false,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 22,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": true,
+        "daysSinceBeneficiaryNotice": 15,
+        "beneficiaryNotifiedAndDeadlinePassed": true,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumUnpaid": true,
+        "writtenDemand": true,
+        "daysFromDemandToNotice": 16,
+        "writtenCancellationNotice": true,
+        "daysSinceNotice": 21,
+        "cancellationDeadlinePassed": true,
+        "arrearsUnpaidAtExpiry": true,
+        "irrevocableBeneficiary": false,
+        "daysSinceBeneficiaryNotice": 16,
+        "beneficiaryNotifiedAndDeadlinePassed": true,
+        "excludedClass": false,
+        "demandDeadlinePassedBeforeNotice": true
+      },
+      "supports": false
+    }
+  ]
+}

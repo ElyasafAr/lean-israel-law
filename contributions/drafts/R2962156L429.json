@@ -1,0 +1,117 @@
+{
+  "source": "R2962156L429:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "(א) נהרס בית משותף, כולו או מקצתו, מכל סיבה שהיא, ובעלי הדירות ששלושה רבעים לפחות מהרכוש המשותף צמודים לדירותיהם (להלן - המשקמים) החליטו להקים את הבית מחדש או לתקנו, ישא כל בעל דירה בהוצאות הכרוכות בכך לגבי דירתו, ובעלי כל הדירות ישתתפו בהוצאות הכרוכות בכך לגבי הרכוש המשותף, כל אחד לפי החלק ברכוש המשותף הצמוד לדירתו.",
+  "effect": "All apartment owners share the costs of rebuilding or repairing the common property, each according to the common-property share attached to their apartment (section 60(a)).",
+  "limits": "Models only the common-property limb; the passage's other limb, that each owner bears the costs for their own apartment, is not modelled. Shares are common-property shares (section 57) in any one unit, not a head count or number of apartments. External: the building was destroyed wholly or partly, and the restorers, holding at least three quarters, decided to rebuild or repair; the passage sets no decision procedure. Does not compute amounts, address insurance or urban renewal laws, or model the supervisor's powers against a refusing owner (60(b)-(e)). registeredSharedHouse means a building that section 52 treats as a shared house: two or more apartments, entered in the shared-houses register, before it was destroyed. Section 77B does not apply section 60 to unregistered Chapter F1 houses. A false result does not mean that no owner bears any cost under another rule, bylaw or agreement.",
+  "facts": {
+    "registeredSharedHouse": "Bool",
+    "destroyedWhollyOrPartly": "Bool",
+    "decidedToRebuildOrRepair": "Bool",
+    "totalShare": "Nat",
+    "restorersShare": "Nat"
+  },
+  "when": "registeredSharedHouse and destroyedWhollyOrPartly and decidedToRebuildOrRepair and totalShare > 0 and restorersShare <= totalShare and restorersShare * 4 >= totalShare * 3",
+  "requires": "decidedToRebuildOrRepair and restorersShare * 2 > totalShare",
+  "examples": [
+    {
+      "input": {
+        "registeredSharedHouse": true,
+        "destroyedWhollyOrPartly": true,
+        "decidedToRebuildOrRepair": true,
+        "totalShare": 100,
+        "restorersShare": 75
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredSharedHouse": true,
+        "destroyedWhollyOrPartly": true,
+        "decidedToRebuildOrRepair": true,
+        "totalShare": 100,
+        "restorersShare": 74
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredSharedHouse": true,
+        "destroyedWhollyOrPartly": true,
+        "decidedToRebuildOrRepair": true,
+        "totalShare": 12,
+        "restorersShare": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredSharedHouse": true,
+        "destroyedWhollyOrPartly": true,
+        "decidedToRebuildOrRepair": true,
+        "totalShare": 12,
+        "restorersShare": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredSharedHouse": true,
+        "destroyedWhollyOrPartly": true,
+        "decidedToRebuildOrRepair": true,
+        "totalShare": 100,
+        "restorersShare": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredSharedHouse": true,
+        "destroyedWhollyOrPartly": true,
+        "decidedToRebuildOrRepair": true,
+        "totalShare": 100,
+        "restorersShare": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredSharedHouse": true,
+        "destroyedWhollyOrPartly": true,
+        "decidedToRebuildOrRepair": true,
+        "totalShare": 0,
+        "restorersShare": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredSharedHouse": true,
+        "destroyedWhollyOrPartly": false,
+        "decidedToRebuildOrRepair": true,
+        "totalShare": 100,
+        "restorersShare": 75
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredSharedHouse": true,
+        "destroyedWhollyOrPartly": true,
+        "decidedToRebuildOrRepair": false,
+        "totalShare": 100,
+        "restorersShare": 75
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredSharedHouse": false,
+        "destroyedWhollyOrPartly": true,
+        "decidedToRebuildOrRepair": true,
+        "totalShare": 100,
+        "restorersShare": 75
+      },
+      "supports": false
+    }
+  ]
+}

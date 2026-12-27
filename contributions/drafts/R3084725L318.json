@@ -1,0 +1,79 @@
+{
+  "source": "R3084725L318:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "פנייה לבית המשפט בידי מי שנפגע מפעולת הנאמן כאמור [[בסעיף 54 לחוק]] תיעשה בתוך 45 ימים מיום שנודע לו על כך.",
+  "effect": "A court application by a person harmed by the trustee's act is within the 45-day period of reg. 53.",
+  "limits": "Scope is Part B (corporations); reg. 101 for individuals is not modeled. Section 54 of the Law is not reproduced; whether it applies is external. harmedByTrusteeActUnderSection54 covers only a person already harmed by an act the trustee did. Law s.54 also covers persons likely to be harmed, decisions, intended acts and omissions; unresolved whether the 45 days apply to those, and they are not modeled. daysFromKnowledgeToApplication counts days after the day the person learned, up to the day the application is made, assuming the first day is excluded. Rest days, recess and court extension for special reasons (reg. 163) are not modeled. specialPeriodElsewhere means these regulations set a separate period for this person to go to court over that decision, so this rule does not affirm the 45 days: a creditor on voting power or voting right (regs. 59ז(a), 136טז(a): 15 days), a creditor refused more time to file a debt claim (reg. 122(c): 15 days), a person refused the correction or reconsideration of a claim decision that they requested (reg. 130(e): 15 days) and a creditor appealing the decision on the creditor's own debt claim (reg. 131(a): 45 days), each counted from service. Appeals against debt claim decisions under Law s.215 are a separate route and outside this rule, also where these regulations set no period for that appellant. Unresolved whether knowledge of the act or of the harm starts the period. Says nothing on merits. Temporary trustees (Law ss.20(a)(2), 34) are not covered; unresolved whether this regulation applies to them, given that Law s.4 defines a trustee as one appointed under s.33 or s.125.",
+  "facts": {
+    "corporateProceeding": "Bool",
+    "harmedByTrusteeActUnderSection54": "Bool",
+    "daysFromKnowledgeToApplication": "Nat",
+    "specialPeriodElsewhere": "Bool"
+  },
+  "when": "corporateProceeding and harmedByTrusteeActUnderSection54 and daysFromKnowledgeToApplication <= 45 and not specialPeriodElsewhere",
+  "requires": "daysFromKnowledgeToApplication <= 45",
+  "examples": [
+    {
+      "input": {
+        "corporateProceeding": true,
+        "harmedByTrusteeActUnderSection54": true,
+        "daysFromKnowledgeToApplication": 0,
+        "specialPeriodElsewhere": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "harmedByTrusteeActUnderSection54": true,
+        "daysFromKnowledgeToApplication": 20,
+        "specialPeriodElsewhere": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "harmedByTrusteeActUnderSection54": true,
+        "daysFromKnowledgeToApplication": 45,
+        "specialPeriodElsewhere": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "harmedByTrusteeActUnderSection54": true,
+        "daysFromKnowledgeToApplication": 46,
+        "specialPeriodElsewhere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "harmedByTrusteeActUnderSection54": false,
+        "daysFromKnowledgeToApplication": 10,
+        "specialPeriodElsewhere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateProceeding": false,
+        "harmedByTrusteeActUnderSection54": true,
+        "daysFromKnowledgeToApplication": 10,
+        "specialPeriodElsewhere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "harmedByTrusteeActUnderSection54": true,
+        "daysFromKnowledgeToApplication": 30,
+        "specialPeriodElsewhere": true
+      },
+      "supports": false
+    }
+  ]
+}

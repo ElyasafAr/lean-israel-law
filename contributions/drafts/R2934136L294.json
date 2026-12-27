@@ -2,20 +2,22 @@
   "source": "R2934136L294:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "משלם ימסור, לבקשת נותן שירותי תשלום למשלם, פרטים על נסיבות גניבה או אבדן של רכיב חיוני כאמור [[בסעיף 24]], או על פעולות תשלום שנעשו תוך שימוש לרעה באמצעי תשלום כאמור [[בפרק זה]].",
   "effect": "The payer must give details of the circumstances.",
-  "limits": "Covers §30(א). Effects on the liability exemption under §30(ב) are not modeled.",
+  "limits": "Covers §30(א). Effects on the liability exemption under §30(ב) are not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "providerRequestedDetails": "Bool",
     "essentialComponentStolenOrLost": "Bool",
-    "paymentInstrumentMisused": "Bool"
+    "paymentInstrumentMisused": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "providerRequestedDetails and (essentialComponentStolenOrLost or paymentInstrumentMisused)",
+  "when": "(providerRequestedDetails and (essentialComponentStolenOrLost or paymentInstrumentMisused)) and not (excludedOrExemptedBySection48)",
   "requires": "providerRequestedDetails",
   "examples": [
     {
       "input": {
         "providerRequestedDetails": true,
         "essentialComponentStolenOrLost": true,
-        "paymentInstrumentMisused": false
+        "paymentInstrumentMisused": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -23,7 +25,8 @@
       "input": {
         "providerRequestedDetails": true,
         "essentialComponentStolenOrLost": false,
-        "paymentInstrumentMisused": true
+        "paymentInstrumentMisused": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -31,7 +34,8 @@
       "input": {
         "providerRequestedDetails": true,
         "essentialComponentStolenOrLost": false,
-        "paymentInstrumentMisused": false
+        "paymentInstrumentMisused": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -39,7 +43,17 @@
       "input": {
         "providerRequestedDetails": false,
         "essentialComponentStolenOrLost": true,
-        "paymentInstrumentMisused": false
+        "paymentInstrumentMisused": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerRequestedDetails": true,
+        "essentialComponentStolenOrLost": true,
+        "paymentInstrumentMisused": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

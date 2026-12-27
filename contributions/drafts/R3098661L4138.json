@@ -1,0 +1,70 @@
+{
+  "source": "R3098661L4138:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "מקום שבו מושבים שאינם מקובעים, נמצאים בין שולחן לבין הגישה למעבר, או בין שולחן למעבר, מדידת רוחב הגישה למעבר הדרוש כתוצאה מחישובי תפוסה, תתבצע מנקודה המרוחקת 50 סנטימטרים מן השולחן; מרחק זה נמדד בניצב למישור שפת השולחן",
+  "effect": "The required aisle-accessway width is measured from a point 50 cm from the table, with that distance taken perpendicular to the plane of the table edge.",
+  "limits": "Covers only where the width measurement starts. It does not compute the required width from occupancy, or decide whether a given accessway complies. Whether seats are fixed, whether they lie between the table and the accessway or aisle, and whether occupancy calculations require a width are external inputs. Assumes the Second Schedule provisions on assembly occupancies apply. Exemptions from width requirements, such as 3.9.22.1(c), are not modeled and must be reflected in the input on whether a width is required. Drawing 3.9.22.2 was not analyzed. The case of seats between a table and the aisle itself is read as still concerning the accessway width, as the text says. Seating at a bar or other fixed furniture is not addressed; the statement about it in 3.9.23.2 is limited to that item. A false result does not say how the width is to be measured.",
+  "facts": {
+    "seatsAreFixed": "Bool",
+    "seatsBetweenTableAndAccessway": "Bool",
+    "seatsBetweenTableAndAisle": "Bool",
+    "widthRequiredByOccupancyCalculation": "Bool"
+  },
+  "when": "not seatsAreFixed and (seatsBetweenTableAndAccessway or seatsBetweenTableAndAisle) and widthRequiredByOccupancyCalculation",
+  "requires": "not seatsAreFixed and (seatsBetweenTableAndAccessway or seatsBetweenTableAndAisle)",
+  "examples": [
+    {
+      "input": {
+        "seatsAreFixed": false,
+        "seatsBetweenTableAndAccessway": true,
+        "seatsBetweenTableAndAisle": false,
+        "widthRequiredByOccupancyCalculation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seatsAreFixed": false,
+        "seatsBetweenTableAndAccessway": false,
+        "seatsBetweenTableAndAisle": true,
+        "widthRequiredByOccupancyCalculation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seatsAreFixed": false,
+        "seatsBetweenTableAndAccessway": true,
+        "seatsBetweenTableAndAisle": true,
+        "widthRequiredByOccupancyCalculation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seatsAreFixed": true,
+        "seatsBetweenTableAndAccessway": true,
+        "seatsBetweenTableAndAisle": false,
+        "widthRequiredByOccupancyCalculation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatsAreFixed": false,
+        "seatsBetweenTableAndAccessway": false,
+        "seatsBetweenTableAndAisle": false,
+        "widthRequiredByOccupancyCalculation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatsAreFixed": false,
+        "seatsBetweenTableAndAccessway": true,
+        "seatsBetweenTableAndAisle": false,
+        "widthRequiredByOccupancyCalculation": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "source": "R3099035L2039:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "תאגיד שאין לגביו צו לפתיחת הליכים רשאי להגיש לבית המשפט בקשה לצו עיכוב הליכים זמני לפי [[סימן זה]] לשם גיבוש הסדר חוב עם בעלי העניין בו ואישורו, ובלבד שבמהלך 12 החודשים שקדמו למועד הגשת הבקשה לא ניתן בעניינו צו עיכוב הליכים זמני.",
+  "effect": "The corporation may file this application with the court for a temporary stay order, in order to form a debt arrangement with its interested parties and have it approved.",
+  "limits": "All inputs concern one corporation and one application. The corporation categories follow section 4; a body added by an order under section 354 is not modelled. oldLawCasePending is a winding-up, stayed arrangement or bankruptcy proceeding that section 373(b) leaves under prior law; excluding it is a cautious reading. priorStayGiven and priorStayDay describe the latest temporary stay order given in this corporation's matter before the filing, and the day is ignored when none was given; counting orders under earlier versions of the chapter is a cautious reading. windowStartDay is the first day of the 12 calendar months before the filing date, worked out outside the rule on the same day numbering; an order on that day counts as within them, a reading left open. contentsPerSubsectionB is a judgment that all that subsection (b) requires is included, including the sections 8 and 12 material, financial statements only if they exist and stakeholder positions only if known. amendedTextApplies assumes the 2026 wording governs; its commencement rules are not in the source. Grant of the order, fees, service and interim restrictions are not tested.",
+  "facts": {
+    "amendedTextApplies": "Bool",
+    "companyNotPublicBenefit": "Bool",
+    "partnership": "Bool",
+    "openingOrderExists": "Bool",
+    "oldLawCasePending": "Bool",
+    "forArrangementAndApproval": "Bool",
+    "priorStayGiven": "Bool",
+    "priorStayDay": "Nat",
+    "windowStartDay": "Nat",
+    "filingDay": "Nat",
+    "contentsPerSubsectionB": "Bool",
+    "affidavitPerSubsectionC": "Bool"
+  },
+  "when": "amendedTextApplies and (companyNotPublicBenefit or partnership) and not openingOrderExists and not oldLawCasePending and forArrangementAndApproval and (not priorStayGiven or (priorStayDay < windowStartDay and windowStartDay + 365 <= filingDay)) and contentsPerSubsectionB and affidavitPerSubsectionC",
+  "requires": "not openingOrderExists and (not priorStayGiven or priorStayDay + 365 < filingDay)",
+  "examples": [
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": false,
+        "priorStayDay": 0,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": false,
+        "partnership": true,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": false,
+        "priorStayDay": 0,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": false,
+        "priorStayDay": 1200,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": false,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": false,
+        "priorStayDay": 0,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": true,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": false,
+        "priorStayDay": 0,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": true,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": false,
+        "priorStayDay": 0,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": false,
+        "priorStayGiven": false,
+        "priorStayDay": 0,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedTextApplies": false,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": false,
+        "priorStayDay": 0,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": false,
+        "priorStayDay": 0,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": false,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": false,
+        "priorStayDay": 0,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": true,
+        "priorStayDay": 999,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": true,
+        "priorStayDay": 1000,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": true,
+        "priorStayDay": 1200,
+        "windowStartDay": 1000,
+        "filingDay": 1365,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": true,
+        "priorStayDay": 999,
+        "windowStartDay": 1000,
+        "filingDay": 1366,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedTextApplies": true,
+        "companyNotPublicBenefit": true,
+        "partnership": false,
+        "openingOrderExists": false,
+        "oldLawCasePending": false,
+        "forArrangementAndApproval": true,
+        "priorStayGiven": true,
+        "priorStayDay": 999,
+        "windowStartDay": 1000,
+        "filingDay": 1364,
+        "contentsPerSubsectionB": true,
+        "affidavitPerSubsectionC": true
+      },
+      "supports": false
+    }
+  ]
+}

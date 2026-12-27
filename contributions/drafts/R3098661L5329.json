@@ -1,0 +1,167 @@
+{
+  "source": "R3098661L5329:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "\"בנין ג'\" - מבנה אשר גובה המפלס של רצפת קומתו העליונה מעל המפלס הקובע עולה על 13 מטרים, אך איננו עולה על 29 מטרים",
+  "effect": "Tests whether a steel-skeleton, mainly residential building with dwellings above one another is a class C building (בנין ג') under the appendix to item 7.43.00(d): the top floor of the whole building, including any permitted addition, is more than 13 m and at most 29 m above the determining level.",
+  "limits": "Only class C is tested, not classes A, B or D, nor the fire-resistance times in items 2 and 3 of the appendix. The appendix serves item 7.43.00(d): a steel skeleton in a building that the permit makes mainly residential. 7.43.00(d)(2) lifts the limits of item 7.30.00(b), so they are not inputs. steelSkeleton uses the wider meaning that 7.43.00(d)(3) gives to \"skeleton\" (שלד) for this subsection: it includes parts of the building of steel construction, with their protective covering, that do not carry and transfer loads of any kind to the ground bearing the building but are needed for its stability. Class A (no part of one dwelling above another) is defined by layout at any height and the text does not say whether it displaces the height classes, so class C is claimed only where part of one dwelling lies above another, judged for the whole building including any addition (dwellingsStacked). The appendix takes 'dwelling' from section 2.01, where that definition is marked deleted; what is a dwelling is judged outside. Heights are whole centimetres. wholeBuildingTopAboveEntranceCm is the floor level of the top storey of the whole building as permitted, above the determining entrance. Item 1(b) of the appendix classifies an existing building with a permitted addition by the whole building, so an added storey counts. residentialDepthCm is how far below that entrance the lowest floor meant for residential use lies, anywhere in the whole building including any addition, and 0 if there is none: the determining level is that floor. Identifying the entrance, top floor and residential floors is external. How the appendix fits with item 7.47.00 and Part C fire resistance is not decided. The text states no commencement date for the 2008 amendment, and the schedule heading cites repealed regulation 17. A false result leaves other classes and requirements open.",
+  "facts": {
+    "permitMainlyResidential": "Bool",
+    "steelSkeleton": "Bool",
+    "dwellingsStacked": "Bool",
+    "wholeBuildingTopAboveEntranceCm": "Nat",
+    "residentialDepthCm": "Nat"
+  },
+  "when": "permitMainlyResidential and steelSkeleton and dwellingsStacked and wholeBuildingTopAboveEntranceCm + residentialDepthCm > 1300 and wholeBuildingTopAboveEntranceCm + residentialDepthCm <= 2900",
+  "requires": "wholeBuildingTopAboveEntranceCm <= 2900",
+  "examples": [
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 2000,
+        "residentialDepthCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 1300,
+        "residentialDepthCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 1301,
+        "residentialDepthCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 2900,
+        "residentialDepthCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 2901,
+        "residentialDepthCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 3100,
+        "residentialDepthCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitMainlyResidential": false,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 2000,
+        "residentialDepthCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": false,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 2000,
+        "residentialDepthCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": false,
+        "wholeBuildingTopAboveEntranceCm": 2000,
+        "residentialDepthCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 1100,
+        "residentialDepthCm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 1100,
+        "residentialDepthCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 1000,
+        "residentialDepthCm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 1001,
+        "residentialDepthCm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 2600,
+        "residentialDepthCm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitMainlyResidential": true,
+        "steelSkeleton": true,
+        "dwellingsStacked": true,
+        "wholeBuildingTopAboveEntranceCm": 2601,
+        "residentialDepthCm": 300
+      },
+      "supports": false
+    }
+  ]
+}

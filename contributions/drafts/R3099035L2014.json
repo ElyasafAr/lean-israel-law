@@ -1,0 +1,117 @@
+{
+  "source": "R3099035L2014:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "הוראות [[חלק זה]] יחולו -\n: (1) לעניין תאגיד - על הסדר חוב שנעשה באין צו לפתיחת הליכים;\n: (2) לעניין יחיד - על הסדר חוב, בין שנעשה באין צו לפתיחת הליכים ובין שנעשה לאחר מתן צו כאמור.",
+  "effect": "בודקים אם הוראות חלק י' חלות על הסדר חוב. לגבי יחיד הן חלות בין שההסדר נעשה באין צו לפתיחת הליכים ובין שנעשה אחריו, ולגבי תאגיד רק כשנעשה באין צו כאמור.",
+  "limits": "כל העובדות מתייחסות לאותו חייב ולאותו הסדר. debtArrangement הוא הסדר חוב כהגדרתו בסעיף 318: בין החייב לבעלי העניין בהסדר או סוג שלהם, לשינוי תנאי הפירעון של חוב. debtorIsCorporation הוא תאגיד כהגדרתו בסעיף 4 (חברה למעט חברה לתועלת הציבור, או שותפות); גוף שהוחל עליו החוק בצו לפי סעיף 354 לא נבדק. openingOrderWhileBeingMade אמת אם צו לפתיחת הליכים היה בתוקף לגבי החייב בשלב כלשהו מההצעה ועד האישור; אין הכרעה מהו המועד שבו ההסדר 'נעשה'. proceedingStartYmd הוא יום תחילת ההליך להסדר (YYYYMMDD); החוק חל מיום 15.9.2019, 18 חודשים מפרסומו ביום 15.3.2018 (סעיף 373(א)), והכלל אינו טוען דבר על הליך שהחל קודם. oldLawPendingProceeding הוא הסדר בגדר הליך פירוק לפי פקודת החברות, פשרה או הסדר לפי חוק החברות שניתן בהם צו הקפאת הליכים, או פשיטת רגל, שהיה תלוי ועומד ערב יום התחילה (סעיף 373(ב)). תנאים נוספים של פרקי החלק (עיכוב הליכים זמני, אישור ההסדר, אג\"ח, משא ומתן מוגן והוראת השעה שלו) לא נבדקים. תשובה שלילית אינה קובעת שאין דרך אחרת להסדר.",
+  "facts": {
+    "debtArrangement": "Bool",
+    "debtorIsIndividual": "Bool",
+    "debtorIsCorporation": "Bool",
+    "openingOrderWhileBeingMade": "Bool",
+    "proceedingStartYmd": "Nat",
+    "oldLawPendingProceeding": "Bool"
+  },
+  "when": "debtArrangement and proceedingStartYmd >= 20190915 and not oldLawPendingProceeding and (debtorIsIndividual or (debtorIsCorporation and not openingOrderWhileBeingMade))",
+  "requires": "debtorIsIndividual or (debtorIsCorporation and not openingOrderWhileBeingMade)",
+  "examples": [
+    {
+      "input": {
+        "debtArrangement": true,
+        "debtorIsIndividual": false,
+        "debtorIsCorporation": true,
+        "openingOrderWhileBeingMade": false,
+        "proceedingStartYmd": 20220301,
+        "oldLawPendingProceeding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtArrangement": true,
+        "debtorIsIndividual": false,
+        "debtorIsCorporation": true,
+        "openingOrderWhileBeingMade": true,
+        "proceedingStartYmd": 20220301,
+        "oldLawPendingProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtArrangement": true,
+        "debtorIsIndividual": true,
+        "debtorIsCorporation": false,
+        "openingOrderWhileBeingMade": false,
+        "proceedingStartYmd": 20220301,
+        "oldLawPendingProceeding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtArrangement": true,
+        "debtorIsIndividual": true,
+        "debtorIsCorporation": false,
+        "openingOrderWhileBeingMade": true,
+        "proceedingStartYmd": 20220301,
+        "oldLawPendingProceeding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtArrangement": true,
+        "debtorIsIndividual": false,
+        "debtorIsCorporation": false,
+        "openingOrderWhileBeingMade": false,
+        "proceedingStartYmd": 20220301,
+        "oldLawPendingProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtArrangement": false,
+        "debtorIsIndividual": true,
+        "debtorIsCorporation": false,
+        "openingOrderWhileBeingMade": false,
+        "proceedingStartYmd": 20220301,
+        "oldLawPendingProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtArrangement": true,
+        "debtorIsIndividual": true,
+        "debtorIsCorporation": false,
+        "openingOrderWhileBeingMade": false,
+        "proceedingStartYmd": 20190915,
+        "oldLawPendingProceeding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtArrangement": true,
+        "debtorIsIndividual": true,
+        "debtorIsCorporation": false,
+        "openingOrderWhileBeingMade": false,
+        "proceedingStartYmd": 20190914,
+        "oldLawPendingProceeding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtArrangement": true,
+        "debtorIsIndividual": true,
+        "debtorIsCorporation": false,
+        "openingOrderWhileBeingMade": true,
+        "proceedingStartYmd": 20200101,
+        "oldLawPendingProceeding": true
+      },
+      "supports": false
+    }
+  ]
+}

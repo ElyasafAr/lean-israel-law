@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L522:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "רוחב החצר האמורה בבנין שגבהו עד 11.00 מ', לא יפחת מ-3.00 מ'; בבנין שגבהו עד 17.00 מ' - לא יפחת מ-4.00 מ'; בבנין שגבהו עולה על 17.00 מ' - לא יפחת מ-5.00 מ';",
+  "effect": "Item 2.24(5) bars a living-room window onto an inner yard that is too narrow for the building's height.",
+  "limits": "Only the width condition: at least 3 m for a building up to 11 m high, 4 m up to 17 m, and 5 m above 17 m. Passing it does not permit the window: conditions (1)-(4), (6), (7) and item 2.23 are omitted. Inner yard and building height are not defined for this item; the user classifies and measures both. A window includes, as item 2.01 defines it, a hatch, glazed door or similar opening onto a yard, so those are barred too. yardWidthCm is taken as the minimum width in the sense of item 2.01 (minimum distance between building parts, measured by a perpendicular); applying that definition to a yard is assumed. Item 2.60 artificial ventilation is not read as permitting a barred window. Kitchens and service rooms fall under item 2.25 and are not modeled. Current application needs human review: regulation 17, which anchored this schedule, is marked repealed, and permit date or earlier versions may matter.",
+  "facts": {
+    "isLivingRoom": "Bool",
+    "windowFacesInnerYard": "Bool",
+    "buildingHeightCm": "Nat",
+    "yardWidthCm": "Nat"
+  },
+  "when": "isLivingRoom and windowFacesInnerYard and (yardWidthCm < 300 or (buildingHeightCm > 1100 and yardWidthCm < 400) or (buildingHeightCm > 1700 and yardWidthCm < 500))",
+  "requires": "yardWidthCm < 500",
+  "examples": [
+    {
+      "input": {
+        "isLivingRoom": true,
+        "windowFacesInnerYard": true,
+        "buildingHeightCm": 900,
+        "yardWidthCm": 299
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLivingRoom": true,
+        "windowFacesInnerYard": true,
+        "buildingHeightCm": 900,
+        "yardWidthCm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLivingRoom": true,
+        "windowFacesInnerYard": true,
+        "buildingHeightCm": 1100,
+        "yardWidthCm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLivingRoom": true,
+        "windowFacesInnerYard": true,
+        "buildingHeightCm": 1101,
+        "yardWidthCm": 399
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLivingRoom": true,
+        "windowFacesInnerYard": true,
+        "buildingHeightCm": 1101,
+        "yardWidthCm": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLivingRoom": true,
+        "windowFacesInnerYard": true,
+        "buildingHeightCm": 1700,
+        "yardWidthCm": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLivingRoom": true,
+        "windowFacesInnerYard": true,
+        "buildingHeightCm": 1701,
+        "yardWidthCm": 499
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLivingRoom": true,
+        "windowFacesInnerYard": true,
+        "buildingHeightCm": 1701,
+        "yardWidthCm": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLivingRoom": true,
+        "windowFacesInnerYard": false,
+        "buildingHeightCm": 900,
+        "yardWidthCm": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLivingRoom": false,
+        "windowFacesInnerYard": true,
+        "buildingHeightCm": 900,
+        "yardWidthCm": 200
+      },
+      "supports": false
+    }
+  ]
+}

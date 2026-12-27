@@ -1,0 +1,279 @@
+{
+  "source": "R3098661L2150:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בגישה מקומת שטחי שירות לחדר מדרגות מוגן או למעלית, תותקן מבואה המופרדת מקומת שטחי השירות באמצעות קירות עמידי אש למשך שעתיים לפחות והגישה למבואות אלה תהיה דרך דלת אש",
+  "effect": "Tests whether one access from a service-area floor to a protected stairwell or an elevator meets sub-item (ב): that access passes through a lobby separated from the floor by walls with at least 120 minutes of fire resistance and enters it through a fire door. Sub-item (ג) and item 3.3.1.4 are applied as exclusions.",
+  "limits": "Only sub-item (b) is modelled. Meeting it does not show that the fire and smoke separation of sub-item (a) is met. All inputs concern the same access, the stairwell or elevator it leads to and the lobby it passes through. A lobby elsewhere on the floor that this access bypasses does not count. The wall rating is the lowest among the walls separating that lobby from the service floor, and the fire door is the one through which this access enters it. The item 3.3.1.4 input is true where this access is from or serves a building part, such as a parking cashier's place or an office in a storeroom, meant to provide ancillary services to service-area uses. Service-area floor is not defined in Part C, so classifying the floor is an input. Fire door has the meaning in item 3.1.1.1, and the door ratings listed in sub-item (a) are not read into (b). Sub-item (c) is read as requiring both conditions (the stairwell ends in an exit directly outside and serves service floors only) and as lifting the duty toward that stairwell only, not toward an elevator reached by the same access. Item 3.8.2.3 removes the residential separation siman from one- and two-family houses; whether Part C still reaches them is not decided, so nothing is claimed for them. Item 3.8.30.6(13) separately requires fire doors between stairwell and parking or storage in certain additions to existing residential buildings, and its relation to (b) is not decided. Commencement of amendment תשס\"ח-5 is not stated, and the second schedule cites regulation 17, shown as repealed, so whether Part C applies is an input. A false result can also mean that the duty does not apply, and does not by itself establish a breach.",
+  "facts": {
+    "partCApplies": "Bool",
+    "oneOrTwoFamilyHouse": "Bool",
+    "accessStartsOnServiceAreaFloor": "Bool",
+    "accessLeadsToProtectedStairwell": "Bool",
+    "accessLeadsToElevator": "Bool",
+    "stairwellEndsInExitDirectlyOutside": "Bool",
+    "stairwellServesServiceFloorsOnly": "Bool",
+    "accessFromOrServingAncillaryPartUnderItem3314": "Bool",
+    "accessPassesThroughLobby": "Bool",
+    "lobbyWallFireResistanceMinutes": "Nat",
+    "lobbyEnteredThroughFireDoor": "Bool"
+  },
+  "when": "partCApplies and not oneOrTwoFamilyHouse and accessStartsOnServiceAreaFloor and not accessFromOrServingAncillaryPartUnderItem3314 and (accessLeadsToElevator or (accessLeadsToProtectedStairwell and not (stairwellEndsInExitDirectlyOutside and stairwellServesServiceFloorsOnly))) and accessPassesThroughLobby and lobbyWallFireResistanceMinutes >= 120 and lobbyEnteredThroughFireDoor",
+  "requires": "accessPassesThroughLobby and lobbyWallFireResistanceMinutes >= 120 and lobbyEnteredThroughFireDoor",
+  "examples": [
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": false,
+        "accessLeadsToElevator": true,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 180,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 119,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": false,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": true,
+        "stairwellServesServiceFloorsOnly": true,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": true,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": true,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": true,
+        "stairwellEndsInExitDirectlyOutside": true,
+        "stairwellServesServiceFloorsOnly": true,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": false,
+        "accessLeadsToElevator": true,
+        "stairwellEndsInExitDirectlyOutside": true,
+        "stairwellServesServiceFloorsOnly": true,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": false,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": false,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": true,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "oneOrTwoFamilyHouse": true,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": false,
+        "oneOrTwoFamilyHouse": false,
+        "accessStartsOnServiceAreaFloor": true,
+        "accessLeadsToProtectedStairwell": true,
+        "accessLeadsToElevator": false,
+        "stairwellEndsInExitDirectlyOutside": false,
+        "stairwellServesServiceFloorsOnly": false,
+        "accessFromOrServingAncillaryPartUnderItem3314": false,
+        "accessPassesThroughLobby": true,
+        "lobbyWallFireResistanceMinutes": 120,
+        "lobbyEnteredThroughFireDoor": true
+      },
+      "supports": false
+    }
+  ]
+}

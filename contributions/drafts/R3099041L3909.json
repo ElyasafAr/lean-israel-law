@@ -1,0 +1,330 @@
+{
+  "source": "R3099041L3909:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ראה מנהל היחידה הארצית לאכיפה או מהנדס הוועדה, על יסוד דין וחשבון בכתב שהגיש לו מפקח כאמור בסעיף קטן (ב), כי בוצעה עבודה או שנעשה שימוש בניגוד לצו שיפוטי למניעת פעולות, רשאי הוא לצוות על מי שניתן לו צו מניעת הפעולות להרוס את העבודה שבוצעה בניגוד לצו או להפסיק את השימוש שנעשה בניגוד לצו, ובלבד שאם חלפה יותר משנה מיום שניתן הצו לא יורה כן אלא באישור בית המשפט המוסמך כהגדרתו [[בסעיף 234(ג)]].",
+  "effect": "Tests whether the national enforcement unit director or a committee engineer may, under §235(א)-(ג), order the person given a judicial prevention order to demolish work, or stop a use, that breached it. A prior written inspector report and a complete order are needed, and also the competent court's approval when more than a year has passed since the prevention order.",
+  "limits": "All facts concern one prevention order under §234, one breach and one order under §235(א). Input meanings. issuerIsDirectorOrUnbarredEngineer: the director, or a committee engineer (with the officers added by the §203 definition, for their own area) who is not barred by a matter withheld under §254יג or a power taken under §254יד without the prior written approval it allows. inspectorReportComplete: an inspector gave the issuer a written report stating, from the inspector's own examination, the breach, the details of the work or use, and that a year has not passed since the prevention order. aimedAtAddresseeAndBreach: the order is addressed to the person given the prevention order and covers demolishing the breaching work or stopping the breaching use. allFiveParticulars: the order contains §235(ג)(1)-(5). courtApproved and approvalDay: the court competent under §234(ג) approved giving this order, and the day it did. unheardStateAddressee: the addressee is the State and the approving court gave the Attorney General or a representative no hearing. Days are day numbers on one scale. yearEndDay is the last day on which not more than a year has passed since the prevention order was given; it is supplied, at least 365 days after that order, and calendar counting and any extension are not computed. §235(ב) requires the report to say that a year has not passed, while §235(א) allows a later order with court approval. The draft reads them together: the report is dated within the year and the order may be later. A report written after the year supports nothing here, which is a cautious reading of an open point. A delegate under §232, applied by §235(ו), is not covered. §259(ג) speaks of an order a court gives against the State; reading it to cover a court approval under §235(א) is a cautious assumption. Whether §259(א) keeps the State outside the lists used by §234 is left open; the draft takes a prevention order against the State as given. For a secret security facility the inspector is the one §213 or §214 allows, and the other security-system reservations of siman 3 are not modelled. Whether the prevention order was in force and was breached, and whether the report and order are accurate, are outside judgments. Service (§226(א) as applied by §235(ו)), the 21 days to perform and enforcement after them (§235(ד)-(ה)), cancellation (§238) and stays (§254ח, §254ט) are not tested. Commencement and transition provisions of Amendment 116 are not in the pinned source; the draft assumes the current Chapter 10 applies. A failed test is not a finding that an order is void.",
+  "facts": {
+    "issuerIsDirectorOrUnbarredEngineer": "Bool",
+    "inspectorReportComplete": "Bool",
+    "breachFoundOnReport": "Bool",
+    "aimedAtAddresseeAndBreach": "Bool",
+    "allFiveParticulars": "Bool",
+    "preventionDay": "Nat",
+    "reportDay": "Nat",
+    "yearEndDay": "Nat",
+    "orderDay": "Nat",
+    "courtApproved": "Bool",
+    "approvalDay": "Nat",
+    "unheardStateAddressee": "Bool"
+  },
+  "when": "issuerIsDirectorOrUnbarredEngineer and inspectorReportComplete and breachFoundOnReport and aimedAtAddresseeAndBreach and allFiveParticulars and yearEndDay >= preventionDay + 365 and reportDay >= preventionDay and reportDay <= yearEndDay and reportDay <= orderDay and (orderDay <= yearEndDay or (courtApproved and approvalDay <= orderDay and not unheardStateAddressee))",
+  "requires": "orderDay <= yearEndDay or (courtApproved and approvalDay <= orderDay)",
+  "examples": [
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 465,
+        "yearEndDay": 465,
+        "orderDay": 465,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 100,
+        "yearEndDay": 465,
+        "orderDay": 100,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": false,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": false,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": false,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": false,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": false,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 99,
+        "yearEndDay": 465,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 161,
+        "yearEndDay": 465,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 466,
+        "yearEndDay": 465,
+        "orderDay": 470,
+        "courtApproved": true,
+        "approvalDay": 460,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 464,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 466,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 466,
+        "courtApproved": true,
+        "approvalDay": 460,
+        "unheardStateAddressee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 466,
+        "courtApproved": true,
+        "approvalDay": 466,
+        "unheardStateAddressee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 466,
+        "courtApproved": true,
+        "approvalDay": 467,
+        "unheardStateAddressee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 466,
+        "courtApproved": true,
+        "approvalDay": 460,
+        "unheardStateAddressee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsDirectorOrUnbarredEngineer": true,
+        "inspectorReportComplete": true,
+        "breachFoundOnReport": true,
+        "aimedAtAddresseeAndBreach": true,
+        "allFiveParticulars": true,
+        "preventionDay": 100,
+        "reportDay": 150,
+        "yearEndDay": 465,
+        "orderDay": 160,
+        "courtApproved": false,
+        "approvalDay": 0,
+        "unheardStateAddressee": true
+      },
+      "supports": true
+    }
+  ]
+}

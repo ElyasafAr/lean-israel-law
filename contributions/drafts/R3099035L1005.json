@@ -1,0 +1,262 @@
+{
+  "source": "R3099035L1005:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "(א) הממונה יגיש לבית המשפט, בתוך 60 ימים מהמועד שמסר לו הנאמן את דוח ממצאי הבדיקה, הצעת תכנית לשיקומו הכלכלי של היחיד ([[בסימן זה]] - הצעת הממונה).",
+  "effect": "Tests whether the Commissioner missed the section 154(a) filing time: the period counted from the day the trustee gave him the examination report has ended, and no rehabilitation plan proposal for the individual was filed with the court by its last day.",
+  "limits": "All facts concern the same individual proceeding and the same section 153 report. The day the trustee gave the report to the Commissioner is day 0; filingDay and daysSinceReport count from it, filingDay is ignored when nothing was filed, and daysSinceReport is the day being checked. lastDay is the effective last day and is at least 60: it can be later, for example when the 60th day is a rest, recess or holiday day (Interpretation Law section 10). The calendar is not checked. Section 154 states no extension power; whether other law allows one is not decided, and any valid extension must be reflected in lastDay. The section states no consequence for lateness, so nothing is said about the validity or effect of a late proposal. Only the filing time is tested, not the contents under subsection (b) or delivery, notice and inspection under subsection (c); whether a filed document is the required proposal is given. Section 203(b) excludes this chapter part for a low-debt proceeding before the execution registrar (lowDebtBeforeRegistrar); that fact is false once management has moved to the Commissioner under section 208. After management moves to the court (sections 181 and 207), whether the duty continues is left open and the rule claims nothing. It also claims nothing if the opening order was cancelled (for example under section 183, 185(b) or 286) or the individual died (section 178) by the last day. openingOrderUnderThisLaw is false for a bankruptcy left under the old law by section 373(b). A false result does not mean the duty was met. Fictional examples.",
+  "facts": {
+    "openingOrderUnderThisLaw": "Bool",
+    "lowDebtBeforeRegistrar": "Bool",
+    "movedToCourtByLastDay": "Bool",
+    "orderCancelledByLastDay": "Bool",
+    "individualDiedByLastDay": "Bool",
+    "reportGivenToCommissioner": "Bool",
+    "proposalFiledInCourt": "Bool",
+    "filingDay": "Nat",
+    "daysSinceReport": "Nat",
+    "lastDay": "Nat"
+  },
+  "when": "openingOrderUnderThisLaw and not lowDebtBeforeRegistrar and not movedToCourtByLastDay and not orderCancelledByLastDay and not individualDiedByLastDay and reportGivenToCommissioner and lastDay >= 60 and daysSinceReport > lastDay and not (proposalFiledInCourt and filingDay <= lastDay)",
+  "requires": "daysSinceReport > 60 and (not proposalFiledInCourt or filingDay > 60)",
+  "examples": [
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 61,
+        "lastDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 60,
+        "lastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": true,
+        "filingDay": 60,
+        "daysSinceReport": 90,
+        "lastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": true,
+        "filingDay": 61,
+        "daysSinceReport": 90,
+        "lastDay": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": true,
+        "filingDay": 0,
+        "daysSinceReport": 90,
+        "lastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": true,
+        "filingDay": 62,
+        "daysSinceReport": 90,
+        "lastDay": 62
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": true,
+        "filingDay": 63,
+        "daysSinceReport": 90,
+        "lastDay": 62
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 62,
+        "lastDay": 62
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 63,
+        "lastDay": 62
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 61,
+        "lastDay": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": false,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 61,
+        "lastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": true,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 61,
+        "lastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": true,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 61,
+        "lastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": true,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 61,
+        "lastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": true,
+        "reportGivenToCommissioner": true,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 61,
+        "lastDay": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "lowDebtBeforeRegistrar": false,
+        "movedToCourtByLastDay": false,
+        "orderCancelledByLastDay": false,
+        "individualDiedByLastDay": false,
+        "reportGivenToCommissioner": false,
+        "proposalFiledInCourt": false,
+        "filingDay": 0,
+        "daysSinceReport": 61,
+        "lastDay": 60
+      },
+      "supports": false
+    }
+  ]
+}

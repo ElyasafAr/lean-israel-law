@@ -1,0 +1,150 @@
+{
+  "source": "R3099035L1465:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": משיכת כספים המגיעים לחייב שהוא יחיד מקופת גמל כהגדרתה [[בחוק הפיקוח על שירותים פיננסיים (קופות גמל), התשס\"ה-2005]], טעונה אישור של בית המשפט; בית המשפט רשאי להורות על משיכת הכספים האמורים, כולם או חלקם, למעט כספים המיועדים למטרת קצבה שטרם הגיע המועד לתשלומם כקצבה.",
+  "effect": "בית המשפט רשאי להורות על משיכת כספים המגיעים מקופת גמל לחייב יחיד שהליכיו אינם מתנהלים אצל רשם ההוצאה לפועל. הרשות אינה חלה על כספים המיועדים למטרת קצבה שטרם הגיע המועד לתשלומם כקצבה.",
+  "limits": "כל העובדות מתייחסות לאותו חייב, אותו הליך ואותו חלק מהכספים; כספים מעורבים נבחנים כל חלק בנפרד. ההגבלה להליך שנפתח בצו לפי חוק זה (ראו סעיף 373) היא הנחה שמקורה בהקשר הפרק ואינה כתובה בסעיף. openingOrderCancelledOrSuspended מציין שביטול הצו נכנס לתוקף (סעיפים 108, 183, 185(ב) או 286) או שתוקפו או תוצאותיו הנוגעות לכספים הותלו (סעיף 108(ב)). proceedingsBeforeExecutionRegistrar מציין שבמועד ההוראה הליכיו של יחיד בעל חובות בסכום נמוך מתנהלים אצל רשם ההוצאה לפועל, ואז הסמכות נתונה לרשם (סעיפים 201 ו-204(7)), וסמכותו אינה נבדקת כאן. לאחר העברת ההליכים לבית המשפט (סעיף 207) או לממונה (סעיף 208) הנתון שקרי. הגדרת קופת גמל לפי חוק הפיקוח על שירותים פיננסיים (קופות גמל), ייעוד הכספים והמועד לתשלום כקצבה נתונים. הימים נמנים באותה סדרה, ויום הגעת המועד עצמו אינו נחשב לפני המועד. זו רשות שבשיקול דעת, והכלל אינו קובע שיש להורות על משיכה או איזה חלק. משיכה טעונה אישור, והכלל אינו קובע שניתן. אין בדיקה של שייכות הכספים לקופת הנשייה, של דינים אחרים, של אישור לפי סעיף 159 למימוש בידי הנאמן או של עיזבון יחיד שנפטר.",
+  "facts": {
+    "openingOrderUnderThisLaw": "Bool",
+    "openingOrderCancelledOrSuspended": "Bool",
+    "debtorIsIndividual": "Bool",
+    "proceedingsBeforeExecutionRegistrar": "Bool",
+    "providentFundMoneyDueToDebtor": "Bool",
+    "designatedForAnnuity": "Bool",
+    "courtRulingDay": "Nat",
+    "annuityPayableFromDay": "Nat"
+  },
+  "when": "openingOrderUnderThisLaw and not openingOrderCancelledOrSuspended and debtorIsIndividual and not proceedingsBeforeExecutionRegistrar and providentFundMoneyDueToDebtor and (not designatedForAnnuity or courtRulingDay >= annuityPayableFromDay)",
+  "requires": "not designatedForAnnuity or courtRulingDay >= annuityPayableFromDay",
+  "examples": [
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorIsIndividual": true,
+        "proceedingsBeforeExecutionRegistrar": false,
+        "providentFundMoneyDueToDebtor": true,
+        "designatedForAnnuity": false,
+        "courtRulingDay": 100,
+        "annuityPayableFromDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorIsIndividual": true,
+        "proceedingsBeforeExecutionRegistrar": false,
+        "providentFundMoneyDueToDebtor": true,
+        "designatedForAnnuity": true,
+        "courtRulingDay": 100,
+        "annuityPayableFromDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorIsIndividual": true,
+        "proceedingsBeforeExecutionRegistrar": false,
+        "providentFundMoneyDueToDebtor": true,
+        "designatedForAnnuity": true,
+        "courtRulingDay": 499,
+        "annuityPayableFromDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorIsIndividual": true,
+        "proceedingsBeforeExecutionRegistrar": false,
+        "providentFundMoneyDueToDebtor": true,
+        "designatedForAnnuity": true,
+        "courtRulingDay": 500,
+        "annuityPayableFromDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorIsIndividual": true,
+        "proceedingsBeforeExecutionRegistrar": false,
+        "providentFundMoneyDueToDebtor": true,
+        "designatedForAnnuity": true,
+        "courtRulingDay": 501,
+        "annuityPayableFromDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": false,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorIsIndividual": true,
+        "proceedingsBeforeExecutionRegistrar": false,
+        "providentFundMoneyDueToDebtor": true,
+        "designatedForAnnuity": false,
+        "courtRulingDay": 100,
+        "annuityPayableFromDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorIsIndividual": false,
+        "proceedingsBeforeExecutionRegistrar": false,
+        "providentFundMoneyDueToDebtor": true,
+        "designatedForAnnuity": false,
+        "courtRulingDay": 100,
+        "annuityPayableFromDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorIsIndividual": true,
+        "proceedingsBeforeExecutionRegistrar": false,
+        "providentFundMoneyDueToDebtor": false,
+        "designatedForAnnuity": false,
+        "courtRulingDay": 100,
+        "annuityPayableFromDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": false,
+        "debtorIsIndividual": true,
+        "proceedingsBeforeExecutionRegistrar": true,
+        "providentFundMoneyDueToDebtor": true,
+        "designatedForAnnuity": false,
+        "courtRulingDay": 100,
+        "annuityPayableFromDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "openingOrderCancelledOrSuspended": true,
+        "debtorIsIndividual": true,
+        "proceedingsBeforeExecutionRegistrar": false,
+        "providentFundMoneyDueToDebtor": true,
+        "designatedForAnnuity": false,
+        "courtRulingDay": 100,
+        "annuityPayableFromDay": 500
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "source": "R3098661L4131:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "רוחב הגישה למעבר המשרת ישיבה ליד שולחנות לא יפחת מ-30 סנטימטרים, ויורחב בהתאם לאורכו כנדרש בפרט משנה (ב)",
+  "effect": "Tests whether an access aisle serving seats at tables in an assembly place, or a stretch of it, passes the width requirement of item 3.9.22.1. It passes if its narrowest width is at least 30 cm plus 1.3 cm for each started 30 cm of access aisle length beyond 3.6 m, or, whatever its width, if it is the whole access aisle or its far end part, serves at most 4 people and is at most 1.8 m long.",
+  "limits": "The stretch is the whole access aisle or the part of it being tested: stretchPeople is everyone who uses it, stretchCm its length and stretchWidthMm its narrowest width. aisleToFarthestChairCm is the length of the whole access aisle from the aisle to the centre of the farthest chair, and extraLengthUnits is the number of started 30 cm units of that length beyond 3.6 m; in the width test a count that does not match the length is not accepted, and the exemption does not use it. stretchIsWholeAisleOrItsFarEndPart is true only for the whole access aisle or for its single end part farthest from the aisle it leads to. Table seating excludes writing-surface chairs (3.9.19.3(ב)); whether bar seating counts is not decided. The room inputs describe the room or part of a building that holds the aisle. Widths are whole millimetres rounded down and lengths whole centimetres rounded up. Where loose seats stand between a table and the access aisle, the width input is the width already measured under item 3.9.22.2. The text states the chair-centre measurement for 3.9.22.1(ב) only and does not say how the 1.8 m length is measured. The full widening is applied to the narrowest point of the stretch, although a graduated reading might allow less near the aisle. Subsection (ג) also speaks of a part of the access aisle. Only the far end part is treated as such a part, because slicing an aisle into short lengths would otherwise exempt all of it; whether any other part is exempt is not decided. The Hebrew verb agrees with the access aisle, so a narrower reading that exempts no part is possible. Reads the exemption as lifting the widening too. Smoke-protected areas are left out because 3.9.16.4(ג) sends their exit widths to Part IX sign 37 and it is open whether this item still applies. assemblyUsePartNotExcludedBy3921b means the building, part or outside area is used for assembly (item 3.9.2.1(א) and regulation 1: a permit designation for 50 or more persons for a Part C purpose) and is not a place listed in 3.9.2.1(ב). Item 3.9.3.2 is applied through the room inputs. The staged source states no commencement or transition rule for the current text of Part C, so that is an input. The second schedule's heading cites a repealed regulation; what now gives it effect is not decided. Does not test the occupancy-based widths in 3.9.16.5, the aisle widths in sign 23, the length limit in 3.9.22.3 or any other rule. A failed test leaves other grounds open.",
+  "facts": {
+    "currentPartCApplies": "Bool",
+    "assemblyUsePartNotExcludedBy3921b": "Bool",
+    "roomOccupancy": "Nat",
+    "roomServesMainUse": "Bool",
+    "smokeProtected": "Bool",
+    "servesTableSeats": "Bool",
+    "aisleToFarthestChairCm": "Nat",
+    "extraLengthUnits": "Nat",
+    "stretchIsWholeAisleOrItsFarEndPart": "Bool",
+    "stretchPeople": "Nat",
+    "stretchCm": "Nat",
+    "stretchWidthMm": "Nat"
+  },
+  "when": "currentPartCApplies and assemblyUsePartNotExcludedBy3921b and not (roomOccupancy < 50 and roomServesMainUse) and not smokeProtected and servesTableSeats and ((stretchIsWholeAisleOrItsFarEndPart and stretchPeople <= 4 and stretchCm <= 180) or (stretchWidthMm >= 300 + extraLengthUnits * 13 and aisleToFarthestChairCm <= 360 + extraLengthUnits * 30 and (extraLengthUnits == 0 or aisleToFarthestChairCm + 30 > 360 + extraLengthUnits * 30)))",
+  "requires": "(stretchIsWholeAisleOrItsFarEndPart and stretchPeople <= 4 and stretchCm <= 180) or stretchWidthMm >= 300",
+  "examples": [
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 300,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 300,
+        "stretchWidthMm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 300,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 300,
+        "stretchWidthMm": 299
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 360,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 360,
+        "stretchWidthMm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 361,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 361,
+        "stretchWidthMm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 361,
+        "extraLengthUnits": 1,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 361,
+        "stretchWidthMm": 313
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 361,
+        "extraLengthUnits": 1,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 361,
+        "stretchWidthMm": 312
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 390,
+        "extraLengthUnits": 1,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 390,
+        "stretchWidthMm": 313
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 391,
+        "extraLengthUnits": 1,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 391,
+        "stretchWidthMm": 313
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 391,
+        "extraLengthUnits": 2,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 391,
+        "stretchWidthMm": 326
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 391,
+        "extraLengthUnits": 2,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 391,
+        "stretchWidthMm": 325
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 360,
+        "extraLengthUnits": 1,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 360,
+        "stretchWidthMm": 313
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 180,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 4,
+        "stretchCm": 180,
+        "stretchWidthMm": 250
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 181,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 4,
+        "stretchCm": 181,
+        "stretchWidthMm": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 180,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 5,
+        "stretchCm": 180,
+        "stretchWidthMm": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 500,
+        "extraLengthUnits": 5,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 4,
+        "stretchCm": 150,
+        "stretchWidthMm": 250
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": false,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 300,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 300,
+        "stretchWidthMm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": false,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 300,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 300,
+        "stretchWidthMm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 49,
+        "roomServesMainUse": true,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 300,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 300,
+        "stretchWidthMm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 50,
+        "roomServesMainUse": true,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 300,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 300,
+        "stretchWidthMm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 49,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 300,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 300,
+        "stretchWidthMm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": true,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 300,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 300,
+        "stretchWidthMm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": false,
+        "aisleToFarthestChairCm": 300,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 6,
+        "stretchCm": 300,
+        "stretchWidthMm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 360,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": false,
+        "stretchPeople": 4,
+        "stretchCm": 180,
+        "stretchWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "assemblyUsePartNotExcludedBy3921b": true,
+        "roomOccupancy": 200,
+        "roomServesMainUse": false,
+        "smokeProtected": false,
+        "servesTableSeats": true,
+        "aisleToFarthestChairCm": 360,
+        "extraLengthUnits": 0,
+        "stretchIsWholeAisleOrItsFarEndPart": true,
+        "stretchPeople": 4,
+        "stretchCm": 180,
+        "stretchWidthMm": 0
+      },
+      "supports": true
+    }
+  ]
+}

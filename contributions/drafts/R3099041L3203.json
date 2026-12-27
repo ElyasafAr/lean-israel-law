@@ -1,0 +1,106 @@
+{
+  "source": "R3099041L3203:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא מסר מוסד הרישוי המקומי למוסד הרישוי הארצי את פירוט החיובים כאמור בסעיף קטן (ב), כולם או חלקם, עד למועד האחרון, רשאי מוסד הרישוי הארצי לתת את ההיתר אף אם לא שולמו החיובים כאמור.",
+  "effect": "Non-payment of this particular charge does not prevent the national licensing institution from issuing the permit (a discretionary power, not a duty).",
+  "limits": "Evaluates one unpaid charge at a time. Conservative reading: covers only a charge whose details were not delivered by the deadline; whether a partial failure also allows issuing the permit despite unpaid charges that were detailed in time is left unresolved. Betterment levy due because of the permit is excluded, since §158סב(ז) sets a separate regime that applies notwithstanding (ד); this draft does not model that regime or decide when a permit may issue under it. Other betterment levies are not separately analyzed. Building fees are excluded because the request under (ב) does not cover them. Workdays are counted from the national institution's request and supplied as input; how workdays are counted and whether the request was complete with all required documents are external judgments. Assumes a request made under (ב) is what starts the 45-workday period. Does not decide that the permit must or should be issued, or that other permit conditions are met. The debtor remains liable for the charge under (ו). A false result does not mean a permit is barred on every other ground.",
+  "facts": {
+    "nationalTrackApplication": "Bool",
+    "detailsRequestedFromLocal": "Bool",
+    "workdaysSinceRequest": "Nat",
+    "chargeDetailsDeliveredByDeadline": "Bool",
+    "chargeIsPermitBettermentLevy": "Bool",
+    "chargeIsBuildingFee": "Bool"
+  },
+  "when": "nationalTrackApplication and detailsRequestedFromLocal and workdaysSinceRequest > 45 and not chargeDetailsDeliveredByDeadline and not chargeIsPermitBettermentLevy and not chargeIsBuildingFee",
+  "requires": "detailsRequestedFromLocal and workdaysSinceRequest > 45 and not chargeDetailsDeliveredByDeadline",
+  "examples": [
+    {
+      "input": {
+        "nationalTrackApplication": true,
+        "detailsRequestedFromLocal": true,
+        "workdaysSinceRequest": 46,
+        "chargeDetailsDeliveredByDeadline": false,
+        "chargeIsPermitBettermentLevy": false,
+        "chargeIsBuildingFee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nationalTrackApplication": true,
+        "detailsRequestedFromLocal": true,
+        "workdaysSinceRequest": 45,
+        "chargeDetailsDeliveredByDeadline": false,
+        "chargeIsPermitBettermentLevy": false,
+        "chargeIsBuildingFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nationalTrackApplication": true,
+        "detailsRequestedFromLocal": true,
+        "workdaysSinceRequest": 60,
+        "chargeDetailsDeliveredByDeadline": true,
+        "chargeIsPermitBettermentLevy": false,
+        "chargeIsBuildingFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nationalTrackApplication": true,
+        "detailsRequestedFromLocal": true,
+        "workdaysSinceRequest": 60,
+        "chargeDetailsDeliveredByDeadline": false,
+        "chargeIsPermitBettermentLevy": true,
+        "chargeIsBuildingFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nationalTrackApplication": true,
+        "detailsRequestedFromLocal": true,
+        "workdaysSinceRequest": 60,
+        "chargeDetailsDeliveredByDeadline": false,
+        "chargeIsPermitBettermentLevy": false,
+        "chargeIsBuildingFee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nationalTrackApplication": false,
+        "detailsRequestedFromLocal": true,
+        "workdaysSinceRequest": 60,
+        "chargeDetailsDeliveredByDeadline": false,
+        "chargeIsPermitBettermentLevy": false,
+        "chargeIsBuildingFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nationalTrackApplication": true,
+        "detailsRequestedFromLocal": false,
+        "workdaysSinceRequest": 60,
+        "chargeDetailsDeliveredByDeadline": false,
+        "chargeIsPermitBettermentLevy": false,
+        "chargeIsBuildingFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nationalTrackApplication": true,
+        "detailsRequestedFromLocal": true,
+        "workdaysSinceRequest": 90,
+        "chargeDetailsDeliveredByDeadline": false,
+        "chargeIsPermitBettermentLevy": false,
+        "chargeIsBuildingFee": false
+      },
+      "supports": true
+    }
+  ]
+}

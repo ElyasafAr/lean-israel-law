@@ -1,0 +1,332 @@
+{
+  "source": "R3098661L3745:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "המיקום הקומתי והתפוסה של חלק מבניין או בניין המשמשים להתקהלות יעמדו בדרישות טבלה 3.9.4.6 שלהלן.",
+  "effect": "The frame-type row of Table 3.9.4.6 does not allow a room or building part used for assembly, with this occupancy, at this floor position, so the location and occupancy requirement of item 3.9.4.2 is not met.",
+  "limits": "All inputs describe one room or one building part (or the whole building) used for assembly on one floor, and the building that holds it. Separate rooms are tested one at a time. usedForAssembly means it belongs to a place of assembly under regulation 1: a building or yard that the permit designates, wholly or partly, for 50 people or more for a listed purpose. frameII111III211IV2HHV111 means the building frame is of class II-111, III-211, IV-2HH or V-111, whose two table rows have the same cells. frameIsIII200OrV000 means class III-200 or V-000. A frame has one class, so the rule claims nothing if both are true. It also claims nothing if both are false, which includes I-442 and I-332, whose row has no ban or cap. The table also prints III-222 and III-000, but table 3.3.2.1 note d lists III only as III-211 or III-200 and lists II-222, II-111 and II-000. The rule claims nothing for III-222, III-000, II-222 or II-000. Only the flat bans, the caps of 1,000 and 300 people and the limit of one level below the entrance are tested. Note 4 sprinkler conditions, other table notes, chapter D detection and extinguishing, and item 3.9.4.1 are not tested. noListedExclusion means it is not a place listed in item 3.9.2.1(ב) and not an audience stand exempt under item 3.9.4.4 or 3.9.4.5. A room or part that serves the building's main use and holds fewer than 50 people goes to chapter B under item 3.9.3.2. At most one of floorsAbove and levelsBelow is above zero, and both zero is the entrance floor. Occupancies of separate rooms or parts are not added together, and whether a cap counts several rooms, parts or floors together is not decided. Floor position is taken as already determined from the determining entrance, including the entrance-plaza option in item 3.9.13.3. Assumes the Second Schedule and chapter 9 in their current text govern the application. The text gives no commencement date for this chapter, and the schedule heading cites a repealed regulation. A failed test does not show that the requirement is met.",
+  "facts": {
+    "usedForAssembly": "Bool",
+    "noListedExclusion": "Bool",
+    "roomOrPartServesMainUse": "Bool",
+    "frameII111III211IV2HHV111": "Bool",
+    "frameIsIII200OrV000": "Bool",
+    "floorsAbove": "Nat",
+    "levelsBelow": "Nat",
+    "roomOrPartOccupancy": "Nat"
+  },
+  "when": "usedForAssembly and noListedExclusion and not (roomOrPartServesMainUse and roomOrPartOccupancy < 50) and (floorsAbove == 0 or levelsBelow == 0) and not (frameII111III211IV2HHV111 and frameIsIII200OrV000) and (frameII111III211IV2HHV111 or frameIsIII200OrV000) and (levelsBelow > 1 or floorsAbove > 3 or frameII111III211IV2HHV111 and floorsAbove == 3 and roomOrPartOccupancy > 1000 or frameIsIII200OrV000 and (floorsAbove > 1 or roomOrPartOccupancy > 1000 or floorsAbove == 1 and roomOrPartOccupancy > 300))",
+  "requires": "levelsBelow > 1 or floorsAbove > 0 or roomOrPartOccupancy > 1000",
+  "examples": [
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": true,
+        "frameIsIII200OrV000": false,
+        "floorsAbove": 4,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": true,
+        "frameIsIII200OrV000": false,
+        "floorsAbove": 3,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": true,
+        "frameIsIII200OrV000": false,
+        "floorsAbove": 3,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 1001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": true,
+        "frameIsIII200OrV000": false,
+        "floorsAbove": 2,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": true,
+        "frameIsIII200OrV000": false,
+        "floorsAbove": 0,
+        "levelsBelow": 1,
+        "roomOrPartOccupancy": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": true,
+        "frameIsIII200OrV000": false,
+        "floorsAbove": 0,
+        "levelsBelow": 2,
+        "roomOrPartOccupancy": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 1,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 1,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 2,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 0,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 0,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 1001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 0,
+        "levelsBelow": 1,
+        "roomOrPartOccupancy": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 0,
+        "levelsBelow": 1,
+        "roomOrPartOccupancy": 1001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 0,
+        "levelsBelow": 2,
+        "roomOrPartOccupancy": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": false,
+        "floorsAbove": 6,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": true,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 4,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": false,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 2,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": false,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 2,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": true,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 2,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": true,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 2,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 2,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 2,
+        "levelsBelow": 1,
+        "roomOrPartOccupancy": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": false,
+        "frameII111III211IV2HHV111": true,
+        "frameIsIII200OrV000": false,
+        "floorsAbove": 2,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForAssembly": true,
+        "noListedExclusion": true,
+        "roomOrPartServesMainUse": true,
+        "frameII111III211IV2HHV111": false,
+        "frameIsIII200OrV000": true,
+        "floorsAbove": 2,
+        "levelsBelow": 0,
+        "roomOrPartOccupancy": 30
+      },
+      "supports": false
+    }
+  ]
+}

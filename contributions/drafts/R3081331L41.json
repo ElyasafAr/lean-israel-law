@@ -2,16 +2,17 @@
   "source": "R3081331L41:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "המבטח אינו זכאי לתרופות האמורות",
   "effect": "One of the §8 grounds applies and the incomplete answer was not fraudulent, so the insurer may not use the §7 non-disclosure remedies.",
-  "limits": "section7Applies means a material question got an answer that was not full and honest, so §7 remedies would otherwise be open. fraudIntent means the answer was given with intent to defraud, which keeps the remedies. insurerKnew means the insurer knew or should have known the truth when the contract was made; insurerCaused means the insurer caused the answer to be incomplete (§8(1)). factCeased means the fact stopped existing before the insured event; noEffect means it did not affect the event, the insurer's liability or its scope (§8(2)). Does not model the §7 remedies themselves, the 30-day cancellation window or proportional reduction.",
+  "limits": "section7Applies means a material question got an answer that was not full and honest, so §7 remedies would otherwise be open. fraudIntent means the answer was given with intent to defraud, which keeps the remedies. insurerKnew means the insurer knew or should have known the truth when the contract was made; insurerCaused means the insurer caused the answer to be incomplete (§8(1)). factCeased means the fact stopped existing before the insured event; noEffect means it did not affect the event, the insurer's liability or its scope (§8(2)). outsideLawScope means the law or this rule does not reach the contract: it is reinsurance, marine or aviation insurance (§72(a)) or a transaction excluded by order under §72(b); the Motor Vehicle Insurance Ordinance or another law has a special provision on the matter (§73, §40); or the contract was made before 1 January 1982 and not renewed since (§75(b)). Same fact as companion draft R3081331L34 (§7(a)). Does not model the §7 remedies themselves, the 30-day cancellation window or proportional reduction.",
   "facts": {
     "section7Applies": "Bool",
     "fraudIntent": "Bool",
     "insurerKnew": "Bool",
     "insurerCaused": "Bool",
     "factCeased": "Bool",
-    "noEffect": "Bool"
+    "noEffect": "Bool",
+    "outsideLawScope": "Bool"
   },
-  "when": "section7Applies and not fraudIntent and (insurerKnew or insurerCaused or factCeased or noEffect)",
+  "when": "section7Applies and not fraudIntent and (insurerKnew or insurerCaused or factCeased or noEffect) and not outsideLawScope",
   "requires": "not fraudIntent",
   "examples": [
     {
@@ -21,7 +22,8 @@
         "insurerKnew": true,
         "insurerCaused": false,
         "factCeased": false,
-        "noEffect": false
+        "noEffect": false,
+        "outsideLawScope": false
       },
       "supports": true
     },
@@ -32,7 +34,8 @@
         "insurerKnew": true,
         "insurerCaused": false,
         "factCeased": false,
-        "noEffect": false
+        "noEffect": false,
+        "outsideLawScope": false
       },
       "supports": false
     },
@@ -43,7 +46,8 @@
         "insurerKnew": false,
         "insurerCaused": false,
         "factCeased": false,
-        "noEffect": true
+        "noEffect": true,
+        "outsideLawScope": false
       },
       "supports": true
     },
@@ -54,7 +58,8 @@
         "insurerKnew": false,
         "insurerCaused": false,
         "factCeased": false,
-        "noEffect": false
+        "noEffect": false,
+        "outsideLawScope": false
       },
       "supports": false
     },
@@ -65,7 +70,8 @@
         "insurerKnew": true,
         "insurerCaused": false,
         "factCeased": false,
-        "noEffect": false
+        "noEffect": false,
+        "outsideLawScope": false
       },
       "supports": false
     },
@@ -76,7 +82,8 @@
         "insurerKnew": false,
         "insurerCaused": true,
         "factCeased": false,
-        "noEffect": false
+        "noEffect": false,
+        "outsideLawScope": false
       },
       "supports": true
     },
@@ -87,9 +94,22 @@
         "insurerKnew": false,
         "insurerCaused": false,
         "factCeased": true,
-        "noEffect": false
+        "noEffect": false,
+        "outsideLawScope": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "section7Applies": true,
+        "fraudIntent": false,
+        "insurerKnew": true,
+        "insurerCaused": false,
+        "factCeased": false,
+        "noEffect": false,
+        "outsideLawScope": true
+      },
+      "supports": false
     }
   ]
 }

@@ -1,0 +1,211 @@
+{
+  "source": "R3099035L294:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "הממונה ימליץ לבית המשפט על כמה מועמדים לתפקיד הנאמן, שמספרם לא יפחת משלושה ולא יעלה על חמישה, מתוך רשימת הנאמנים",
+  "effect": "Tests whether the Commissioner's recommendation of trustee candidates for a corporation meets the number and source requirement of §33(c): at least three and no more than five candidates, all from the trustees' list.",
+  "limits": "Only the number and list parts of §33(c). Not checked: the equal, published selection criteria; extra candidates proposed by the corporation or a creditor, which do not count toward the three to five; the court's duty to address the appointment of a non-recommended trustee; the conflict bar in §33(d); and the validity of any appointment, including one under §35 or §36. Corporate debtors only (Part B); individuals fall under §125. corporateDebtor means a \"תאגיד\" as defined in §4: a company other than a public benefit company (חברה לתועלת הציבור), or a partnership (שותפות); an association (עמותה) or a public benefit company is outside it. Dates are YYYYMMDD calendar dates. proceedingStartYmd is the day the insolvency proceedings began (the filing of the application for an opening order, §4, or the day deemed to be that under §319כח), and recommendationYmd is a recommendation made in that same proceeding; a date before the start is not supported. Proceedings begun before 15.9.2019 (computed from §373(a)) are left outside, following §373(b). Recommendations dated up to and including 1.1.2022 are left outside: under the temporary provision in §376א the words requiring the trustees' list were not read. formerRecommendedManager means the recommendation is for the later appointment as trustee of an arrangement manager of the same corporation who had been appointed from the Commissioner's recommended candidates; under §319כט(b)(1) the §33(c) recommendation is then given only if the court so directs. recommendedCount counts distinct people the Commissioner recommends for this appointment; recommendedFromList counts how many of them are on the list compiled under §37. A false result is not a finding that the recommendation or an appointment is invalid.",
+  "facts": {
+    "corporateDebtor": "Bool",
+    "proceedingStartYmd": "Nat",
+    "recommendationYmd": "Nat",
+    "formerRecommendedManager": "Bool",
+    "courtDirectedRecommendation": "Bool",
+    "recommendedCount": "Nat",
+    "recommendedFromList": "Nat"
+  },
+  "when": "corporateDebtor and proceedingStartYmd >= 20190915 and recommendationYmd > 20220101 and recommendationYmd >= proceedingStartYmd and (not formerRecommendedManager or courtDirectedRecommendation) and recommendedCount >= 3 and recommendedCount <= 5 and recommendedFromList == recommendedCount",
+  "requires": "recommendedCount >= 3 and recommendedCount <= 5",
+  "examples": [
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 5,
+        "recommendedFromList": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 2,
+        "recommendedFromList": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 6,
+        "recommendedFromList": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 4,
+        "recommendedFromList": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateDebtor": false,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20190915,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20190914,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20211201,
+        "recommendationYmd": 20220102,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20211201,
+        "recommendationYmd": 20220101,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": true,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": true,
+        "courtDirectedRecommendation": true,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230201,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": true,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230109,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateDebtor": true,
+        "proceedingStartYmd": 20230110,
+        "recommendationYmd": 20230110,
+        "formerRecommendedManager": false,
+        "courtDirectedRecommendation": false,
+        "recommendedCount": 3,
+        "recommendedFromList": 3
+      },
+      "supports": true
+    }
+  ]
+}

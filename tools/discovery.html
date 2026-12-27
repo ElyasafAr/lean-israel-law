@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rule discovery · Lean Israel Law</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#142f31;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1060px;margin:auto;padding:28px 5%}header{background:#10393a;color:#fff}
+h1{font:normal clamp(34px,5vw,53px)/1.1 Georgia,serif;letter-spacing:-1px;margin:16px 0}
+h2{font-size:21px;margin:0}p{margin:8px 0;max-width:78ch}a{color:#136664}
+header p{color:#d5e4de}small,.tag{font-size:13px}.tag{font-weight:650;letter-spacing:.13em;color:#b9e7cb}
+#counts,.controls,nav{display:flex;gap:12px;flex-wrap:wrap}#counts{margin:24px 0 4px;gap:22px 38px}
+#counts span{font-size:14px;color:#d3e6df}strong{display:block;font-size:28px;color:#fff;font-weight:550}
+nav{border-bottom:1px solid #b8c9c6;padding-bottom:16px;margin:0 0 15px}
+button,input,select{font:inherit;border-radius:6px;border:1px solid #a5b9b4;background:white;color:inherit;padding:9px 12px;min-width:0}
+input{flex:1 1 240px}button,summary{cursor:pointer}button[aria-pressed=true],button:hover{background:#145857;color:white}
+summary{padding:15px 18px;font-weight:600}summary:hover{background:#f8fdfa}summary small{float:right;font-weight:500;color:#346460}
+details{border:1px solid #cedad3;background:#fff;border-radius:8px;margin:9px 0;overflow-wrap:anywhere}
+section{padding:0 18px 16px}article{border-top:1px solid #d8e0dc;margin-top:16px;padding-top:14px}
+code{white-space:pre-wrap;display:block;background:#eff4f1;border-radius:5px;padding:10px;margin:6px 0 12px;font:14px/1.55 ui-monospace,monospace}
+mark{background:#ffe3ac;border-radius:3px;padding:2px}#note{margin:0 0 20px}#total{margin:15px 0;color:#456764}
+footer{margin:28px 0;color:#456764;font-size:14px}bdi{margin-inline-end:6px}
+@media(max-width:650px){summary small{float:none;display:block;margin:4px 0}#counts span{width:42%}select{width:100%}nav{gap:6px}}
+</style>
+<header><div>
+<div class="tag">LEAN ISRAEL LAW &nbsp; / &nbsp; DISCOVERY</div>
+<h1>Which tests are missing?</h1>
+<p id="intro"></p>
+<div id="counts"></div>
+</div></header>
+<main>
+<nav><button id="rules" aria-pressed="true">Rule review</button><button id="linked" aria-pressed="false">Linked scenarios</button>
+<button id="method" aria-pressed="false">How to read this</button></nav>
+<div id="note"></div>
+<div class="controls" id="controls">
+<input id="query" type="search" aria-label="Find a rule" placeholder="Search in Hebrew or English, by ID or fact…">
+<select id="filter" aria-label="Review group">
+<option value="verified">Gaps confirmed by Lean</option>
+<option value="variant_rejected">Caught by the proof</option>
+<option value="inactive">Inputs with no effect</option>
+<option value="requirement">Requirement review</option>
+<option value="all">All drafts</option>
+</select></div>
+<p id="total" role="status"></p><div id="cards"></div>
+<button id="more" hidden>Show more</button>
+<footer><p id="footer"></p>
+Hebrew excerpts by contributors to the <a href="https://he.wikisource.org/wiki/ספר_החוקים_הפתוח">Open Law Book</a>.
+Derived draft data by <a href="https://github.com/matanpaul/lean-israel-law">Lean Israel Law</a> contributors ·
+<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+</footer>
+</main>
+<script id="data" type="application/json">__REPORT__</script>
+<script>
+const data=JSON.parse(document.getElementById("data").textContent), s=data.summary;
+const $=id=>document.getElementById(id);
+function add(parent,tag,text){
+  const n=document.createElement(tag); n.textContent=text;parent.append(n);return n;
+}
+function count(x){return (x||0).toLocaleString("en-US")}
+function facts(obj){return Object.entries(obj).map(([k,v])=>k+" = "+v).join("  ·  ")}
+function source(body,key){
+  const [rev,line]=key.slice(1).split("L");
+  const link=add(body,"a",key+" · source line "+line);
+  link.href="https://he.wikisource.org/w/index.php?oldid="+rev;link.target="_blank";link.rel="noreferrer";
+}
+$("intro").textContent="Z3 changed one inequality at a time. In "+count(s.affected)+" drafts, a change altered the outcome while still passing the existing examples and Lean proof.";
+for(const [n,label] of [[s.drafts,"drafts scanned"],[s.inequalities,"changes tested"],[s.replay.verified,"changes missed"],[s.proposed,"suggested examples"]]){
+  const el=add($("counts"),"span","");add(el,"strong",count(n));el.append(label);
+}
+$("footer").textContent="Z3 "+data.z3+"  ·  "+data.lean.split(",")[0]+"  ·  "+s.revisions+" source revisions  ·  "+s.unknown+" unresolved checks. Drafts remain subject to interpretation review.";
+let tab="rules",limit=40;
+function variant(parent,before,after){
+  const code=add(parent,"code","");
+  const ops=t=>t.match(/[<>]=?/g)||[], old=ops(before), matches=[...after.matchAll(/[<>]=?/g)];
+  const diff=matches.find((m,i)=>old[i]!==m[0]);
+  if(!diff){code.textContent=after;return}
+  code.append(after.slice(0,diff.index));add(code,"mark",diff[0]);code.append(after.slice(diff.index+diff[0].length));
+}
+function draw(key,r){
+  const d=add($("cards"),"details",""), head=add(d,"summary","");
+  const w=r.mutations.filter(m=>m.status==="witness");
+  add(head,"small",key+" · "+(w.length?w.length+(w.length===1?" difference":" differences"):r.inactive.length?"Independent input":r.requirement_kind!=="weaker"?r.requirement_kind:r.examples+" examples"));
+  add(head,"bdi",r.title);add(head,"bdi"," §"+r.section);
+  const body=add(d,"section","");
+  add(body,"p",r.effect).dir="auto";source(body,key);
+  const scope=add(body,"details","");add(scope,"summary","Hebrew excerpt and assumptions");
+  const info=add(scope,"section","");add(info,"p",r.quote).dir="rtl";add(info,"p",r.limits).dir="auto";
+  add(body,"p","Original condition");add(body,"code",r.when);
+  add(body,"p","Required condition · "+r.requirement_kind);add(body,"code",r.requires);
+  if(s.over_limit.includes(key))add(body,"p",`Adding all proposed examples would exceed the ${s.example_limit}-example draft limit. Keep the additional checks in the separate Lean replay.`);
+  if(r.inactive.length)add(body,"p","Lean proved that changing this input alone never changes support — "+r.inactive.join(", "));
+  if(r.counterexample)add(body,"code",facts(r.counterexample));
+  if(r.unknown_facts.length)add(body,"p","Unresolved inputs · "+r.unknown_facts.join(", "));
+  for(const m of w){
+    const a=add(body,"article","");
+    add(a,"b","Case "+m.case+" · "+(m.lean==="verified"?"Both proofs passed":"Variant proof failed"));
+    variant(a,r.when,m.variant);
+    add(a,"p","Original "+m.original+" → variant "+!m.original);
+    add(a,"code",facts(m.input));
+  }
+  if(r.mutations.length>w.length){
+    const rest=add(body,"details","");
+    add(rest,"summary","Other changes ("+(r.mutations.length-w.length)+")");
+    const box=add(rest,"section","");
+    for(const m of r.mutations.filter(m=>m.status!=="witness")){
+      add(box,"small",m.reason||m.status);variant(box,r.when,m.variant);
+    }
+  }
+}
+function render(){
+  for(const id of ["rules","linked","method"])$(id).setAttribute("aria-pressed",String(tab===id));
+  $("cards").replaceChildren();$("note").replaceChildren();$("total").textContent="";
+  $("controls").style.display=tab==="rules"?"flex":"none";$("more").hidden=true;
+  if(tab==="method"){
+    for(const [title,text] of [
+      ["What was tested?",count(s.examples)+" supplied examples and "+count(s.facts)+" inputs in the contribution drafts. Each <, ≤, > or ≥ in the condition was switched between strict and inclusive. The scan covers "+count(s.numeric_drafts)+" drafts with these comparisons. It excludes standalone Lean calculators."],
+      ["What happened?",count(s.mutations.covered)+" changes failed existing examples. "+count(s.mutations.equivalent)+" were logically equivalent over the encoded domain. "+count(s.mutations.witness)+" changed an output without failing an example. Lean rejected "+count(s.replay.variant_rejected)+" of their proofs."],
+      ["What is an example?", "Each case shows a fictional input that produces opposite support values. A false value leaves other grounds open. A solver may produce inputs that violate assumptions in prose. Check the source and the draft limits before adopting a test."],
+      ["Why fewer examples?", "One input can distinguish several changes. Z3 tests increasing numbers of inputs per draft. The smallest successful group covers every change that preserved the required implication and passed Lean. Lean checks the outputs. Minimality is computed by Z3."],
+      ["How strong is the requirement?", "Weaker means the original condition implies the requirement, but the reverse can fail. Equivalent means both imply each other. An input with no effect may express an intentional exception. No test verifies the legal interpretation."]]){
+      const a=add($("cards"),"article","");add(a,"h2",title);add(a,"p",text);
+    }
+    return;
+  }
+  if(tab==="linked"){
+    add($("note"),"p","Only rules with explicit shared facts are combined. An impossible combination concerns the assumptions in that scenario.");
+    for(const q of data.interactions){
+      const item=add($("cards"),"details","");
+      add(item,"summary",q.name+" · "+({sat:"Possible",unsat:"Impossible",unknown:"Unresolved"})[q.status]);
+      const b=add(item,"section","");add(b,"p",q.description);
+      if(q.input){add(b,"code",facts(q.input));add(b,"b","Outputs");add(b,"code",facts(q.outputs))}
+      if(q.core)add(b,"p","Conflicting assumptions · "+q.core.join(" + "));
+      for(const key of q.keys){source(b,key);b.append("  ")}
+    }
+    return;
+  }
+  add($("note"),"p","Open a draft to compare both versions on the same input. Each change is hypothetical. Review the source and assumptions before adding a test.");
+  const term=$("query").value.trim().toLowerCase(),f=$("filter").value;
+  const rows=Object.entries(data.rules).filter(([key,r])=>
+    (f==="all" || (f==="inactive"&&r.inactive.length) || (f==="requirement"&&r.requirement_kind!=="weaker") ||
+     r.mutations.some(m=>m.lean===f)) && (!term || (key+" "+r.title+" "+r.effect+" "+r.when+" "+r.quote).toLowerCase().includes(term)));
+  $("total").textContent=count(rows.length)+(rows.length===1?" matching draft":" matching drafts");
+  rows.slice(0,limit).forEach(([key,r])=>draw(key,r));$("more").hidden=rows.length<=limit;
+}
+for(const id of ["rules","linked","method"])$(id).onclick=()=>{tab=id;render()};
+$("filter").onchange=$("query").oninput=()=>{limit=40;render()};
+$("more").onclick=()=>{limit+=40;render()};
+render();
+</script>
+</html>

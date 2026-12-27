@@ -1,0 +1,88 @@
+{
+  "source": "R3084725L400:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "נושה שהגיש תביעת חוב וכן כל מי שרשאי להגיש תביעה כאמור, רשאי לפנות לבית המשפט בבקשה לבטל או לשנות את ההחלטה בעניין כוח ההצבעה; הבקשה תוגש בתוך 15 ימים מיום שהומצאה לו ההחלטה.",
+  "effect": "The person may apply to the court, within the period set by reg. 59Z(a), to cancel or change the decision on voting power.",
+  "limits": "Covers only reg. 59Z(a). Whether a person filed a debt claim or is entitled to file one is an external legal judgment. 'The decision' is read as the trustee's decision on voting power under the preceding regulation. daysSinceService counts days from the day the decision was served on the applicant, with 0 as the service day and day 15 treated as inside the period. General rules on computing periods (rest days, recesses) are not modeled. Any court power to extend the period is not modeled, so a failed test does not show that a late application is barred. The text does not say whether an application may be filed before service, or how the period runs for an entitled person who was never served. The draft does not support either case and does not decide them. Reg. 59Z(b) (no postponement of meetings unless the court orders otherwise) and 59Z(c) (the court's further orders) are omitted. Nothing is said about the merits of the application.",
+  "facts": {
+    "filedDebtClaim": "Bool",
+    "entitledToFileDebtClaim": "Bool",
+    "votingPowerDecisionServed": "Bool",
+    "daysSinceService": "Nat"
+  },
+  "when": "(filedDebtClaim or entitledToFileDebtClaim) and votingPowerDecisionServed and daysSinceService <= 15",
+  "requires": "daysSinceService <= 15",
+  "examples": [
+    {
+      "input": {
+        "filedDebtClaim": true,
+        "entitledToFileDebtClaim": false,
+        "votingPowerDecisionServed": true,
+        "daysSinceService": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filedDebtClaim": false,
+        "entitledToFileDebtClaim": true,
+        "votingPowerDecisionServed": true,
+        "daysSinceService": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filedDebtClaim": true,
+        "entitledToFileDebtClaim": true,
+        "votingPowerDecisionServed": true,
+        "daysSinceService": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filedDebtClaim": true,
+        "entitledToFileDebtClaim": false,
+        "votingPowerDecisionServed": true,
+        "daysSinceService": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filedDebtClaim": true,
+        "entitledToFileDebtClaim": false,
+        "votingPowerDecisionServed": true,
+        "daysSinceService": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filedDebtClaim": false,
+        "entitledToFileDebtClaim": false,
+        "votingPowerDecisionServed": true,
+        "daysSinceService": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filedDebtClaim": true,
+        "entitledToFileDebtClaim": false,
+        "votingPowerDecisionServed": false,
+        "daysSinceService": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filedDebtClaim": false,
+        "entitledToFileDebtClaim": true,
+        "votingPowerDecisionServed": true,
+        "daysSinceService": 30
+      },
+      "supports": false
+    }
+  ]
+}

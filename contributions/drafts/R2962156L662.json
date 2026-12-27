@@ -1,0 +1,127 @@
+{
+  "source": "R2962156L662:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "בשנתיים הראשונות לאחר מתן צו הירושה או צו אישור הצוואה, יראו כל יורש כבעל זכות קדימה לגבי חלקו של יורש אחר; מכאן ואילך יראו כבעל זכות קדימה רק יורש שרשם תוך השנתיים הראשונות זכות קדימה לעצמו לגבי חלקו של יורש אחר",
+  "effect": "An heir counts as holder of a right of first refusal over another heir's share of a jointly inherited farm only in the first two years after the order, or later if the heir registered that right within those two years.",
+  "limits": "Models only who counts as holder under §100(ב). Assumes the land is a farm under §114 of the Succession Law and passed by inheritance to several heirs jointly (§100(א)). Months are completed months since the inheritance order or will-confirmation order. Whether the day of the second anniversary is inside the period is not decided, so month 24 is treated as outside. Where both orders exist, which date counts is open. A failed test leaves other grounds open, such as an agreed right under §99 or the spouse rule in §101. This rule does not model the offer procedure, the price or later transfers.",
+  "facts": {
+    "landIsFarmPerSuccessionLaw114": "Bool",
+    "landPassedByInheritance": "Bool",
+    "jointHeirs": "Nat",
+    "completedMonthsSinceOrder": "Nat",
+    "heirRegisteredRightWithinFirstTwoYears": "Bool"
+  },
+  "when": "landIsFarmPerSuccessionLaw114 and landPassedByInheritance and jointHeirs >= 2 and (completedMonthsSinceOrder < 24 or heirRegisteredRightWithinFirstTwoYears)",
+  "requires": "completedMonthsSinceOrder < 24 or heirRegisteredRightWithinFirstTwoYears",
+  "examples": [
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": true,
+        "jointHeirs": 3,
+        "completedMonthsSinceOrder": 0,
+        "heirRegisteredRightWithinFirstTwoYears": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": true,
+        "jointHeirs": 2,
+        "completedMonthsSinceOrder": 23,
+        "heirRegisteredRightWithinFirstTwoYears": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": true,
+        "jointHeirs": 2,
+        "completedMonthsSinceOrder": 24,
+        "heirRegisteredRightWithinFirstTwoYears": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": true,
+        "jointHeirs": 2,
+        "completedMonthsSinceOrder": 25,
+        "heirRegisteredRightWithinFirstTwoYears": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": true,
+        "jointHeirs": 4,
+        "completedMonthsSinceOrder": 24,
+        "heirRegisteredRightWithinFirstTwoYears": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": true,
+        "jointHeirs": 3,
+        "completedMonthsSinceOrder": 60,
+        "heirRegisteredRightWithinFirstTwoYears": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": true,
+        "jointHeirs": 3,
+        "completedMonthsSinceOrder": 60,
+        "heirRegisteredRightWithinFirstTwoYears": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": true,
+        "jointHeirs": 2,
+        "completedMonthsSinceOrder": 6,
+        "heirRegisteredRightWithinFirstTwoYears": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": false,
+        "landPassedByInheritance": true,
+        "jointHeirs": 3,
+        "completedMonthsSinceOrder": 6,
+        "heirRegisteredRightWithinFirstTwoYears": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": false,
+        "jointHeirs": 3,
+        "completedMonthsSinceOrder": 6,
+        "heirRegisteredRightWithinFirstTwoYears": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landIsFarmPerSuccessionLaw114": true,
+        "landPassedByInheritance": true,
+        "jointHeirs": 1,
+        "completedMonthsSinceOrder": 6,
+        "heirRegisteredRightWithinFirstTwoYears": false
+      },
+      "supports": false
+    }
+  ]
+}

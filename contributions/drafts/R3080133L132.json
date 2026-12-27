@@ -2,147 +2,160 @@
   "source": "R3080133L132:8851506d60944febb24b17367cd0f06ca09f8ed2bd952a62459da5cbb80ecab5",
   "quote": "יצרף לכתב התביעה או לבקשה העתק של חוזה ההלוואה וכן העתק של פסק הדין או את השטר, לפי העניין",
   "effect": "The lender's court claim or execution application on a loan contract lacks the attachments §8(a) requires, so it does not comply with §8(a).",
-  "limits": "lenderFiled means a lender filed a court claim against a borrower, or an application to the execution office to enforce a judgment, a bill or a fixed-sum claim. onLoanContract means the filing concerns a loan contract under §1 with a borrower as defined there. attachedContract means a copy of the loan contract is attached. institutionalLender means a lender listed in the §1 definition. attachedRecordWith3b means the institutional lender attached, instead of the contract, an institutional record under §35 of the Evidence Ordinance that complies with the law and includes every detail §3(b) requires. needsJudgmentOrBill means the application enforces a judgment or a bill; attachedJudgmentOrBill means the judgment copy or the bill is attached. excludedWholeLaw means §15(e) or §15(f) or regulations under the §1 definition of loan take the transaction out of the whole law; §15(a) and §15(d) do not exclude §8. Does not model the §8(b) particulars or what the court or registrar does about a missing attachment.",
+  "limits": "lenderFiled means a lender filed a court claim against a borrower, or an application to the execution office to enforce a judgment, a bill or a fixed-sum claim. attachedContract means a copy of the loan contract is attached. institutionalLender means a lender listed in the §1 definition. attachedRecordWith3b means the institutional lender attached, instead of the contract, an institutional record under §35 of the Evidence Ordinance that complies with the law and includes every detail §3(b) requires. needsJudgmentOrBill means the application enforces a judgment or a bill; attachedJudgmentOrBill means the judgment copy or the bill is attached. Does not model the §8(b) particulars or what the court or registrar does about a missing attachment. thisLawAppliesToLoan (as in R3080133L147, R3080133L155 and R3080133L161, here for §8): the filing is in connection with a loan contract (חוזה הלוואה), and, under this Law and its regulations as in force when the contract was made, the credit is a הלוואה (§1) given by a מלווה (§1) to a לווה (§1), that is an individual or a corporation of a type designated under §15ג for a part of this Law that includes §8; §15ג does not deem it not a loan; no regulation under the definition of הלוואה excludes its type wholly or as to §8; §15(e) and (f) do not exclude it; and for a contract made before this Law came into force, §19(b) (line 281) applies §§7 to 14 to it, which it does only where the contract's cost of credit or late interest exceeds double the maximum under §5 or §6. For a contract made after this Law came into force, partial exclusions that omit §8 (§15(a), (b) and (d), item (4) of the First Schedule) do not make it false. For a contract made before, thisLawAppliesToLoan covers the tests above, including the §19(b) double-rate test, but not §19(b)'s words ושלא חלות לגביו הוראות סעיף 15; that is the separate input earlierContractWithSection15Exception: the contract was made before this Law came into force and some part of §15 applies to it, in its 1993 text or in the pinned text (lines 167-175), including a partial exception that omits §8, such as §15(a) for a lender who did not lend by way of business or §15(b). Following the narrower approach of R3080133L279, such a contract gets no support; whether §8 applies to it on the reading that only the sections an exception names stay out is not decided. The input is false for every contract made after this Law came into force. Expected inputs: (i) an ordinary loan made after commencement (for example in 2021 by a non-bank lender to an individual, even one that §15(a) or (b) partly covers): thisLawAppliesToLoan true, earlierContractWithSection15Exception false, so a claim with no contract attached gets support (example 1); (ii) a loan made in 1992 by a moneylender lending by way of business at above double the maximum rate with no §15 exception: thisLawAppliesToLoan true, earlierContractWithSection15Exception false (example 10, support); (iii) the same 1992 loan at above double the rate but subject to a §15 exception, for example an order under חוק הריבית (§15(b)(2)) or a loan of more than the §15(b)(1) amount: thisLawAppliesToLoan true, earlierContractWithSection15Exception true, so no support (example 11). It is false for a contract made before this Law came into force whose rates do not exceed that double (example 8, a 1992 contract at one and a half times the maximum, with no contract attached: no support), and for a loan with nothing to pay beyond the amount received (§15(e)). This input replaces the earlier onLoanContract and excludedWholeLaw inputs and keeps both of their tests. The pinned wording of §8 is applied; whether the 1993 text of §8 governs a contract made before 25.8.2019 is not decided here (see R3080133L161).",
   "facts": {
     "lenderFiled": "Bool",
-    "onLoanContract": "Bool",
-    "excludedWholeLaw": "Bool",
+    "thisLawAppliesToLoan": "Bool",
     "attachedContract": "Bool",
     "institutionalLender": "Bool",
     "attachedRecordWith3b": "Bool",
     "needsJudgmentOrBill": "Bool",
-    "attachedJudgmentOrBill": "Bool"
+    "attachedJudgmentOrBill": "Bool",
+    "earlierContractWithSection15Exception": "Bool"
   },
-  "when": "lenderFiled and onLoanContract and not excludedWholeLaw and ((not attachedContract and not (institutionalLender and attachedRecordWith3b)) or (needsJudgmentOrBill and not attachedJudgmentOrBill))",
+  "when": "lenderFiled and thisLawAppliesToLoan and not earlierContractWithSection15Exception and ((not attachedContract and not (institutionalLender and attachedRecordWith3b)) or (needsJudgmentOrBill and not attachedJudgmentOrBill))",
   "requires": "not attachedContract or (needsJudgmentOrBill and not attachedJudgmentOrBill)",
   "examples": [
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
         "needsJudgmentOrBill": false,
-        "attachedJudgmentOrBill": false
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": false
       },
       "supports": true
     },
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": true,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
         "needsJudgmentOrBill": false,
-        "attachedJudgmentOrBill": false
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": false
       },
       "supports": false
     },
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": true,
         "attachedRecordWith3b": true,
         "needsJudgmentOrBill": false,
-        "attachedJudgmentOrBill": false
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": false
       },
       "supports": false
     },
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": false,
         "attachedRecordWith3b": true,
         "needsJudgmentOrBill": false,
-        "attachedJudgmentOrBill": false
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": false
       },
       "supports": true
     },
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": true,
         "attachedRecordWith3b": false,
         "needsJudgmentOrBill": false,
-        "attachedJudgmentOrBill": false
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": false
       },
       "supports": true
     },
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": true,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
         "needsJudgmentOrBill": true,
-        "attachedJudgmentOrBill": false
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": false
       },
       "supports": true
     },
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": true,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
         "needsJudgmentOrBill": true,
-        "attachedJudgmentOrBill": true
+        "attachedJudgmentOrBill": true,
+        "earlierContractWithSection15Exception": false
       },
       "supports": false
     },
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": false,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": false,
         "attachedContract": false,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
         "needsJudgmentOrBill": false,
-        "attachedJudgmentOrBill": false
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": false
       },
       "supports": false
     },
     {
       "input": {
         "lenderFiled": false,
-        "onLoanContract": true,
-        "excludedWholeLaw": false,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
         "needsJudgmentOrBill": false,
-        "attachedJudgmentOrBill": false
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": false
       },
       "supports": false
     },
     {
       "input": {
         "lenderFiled": true,
-        "onLoanContract": true,
-        "excludedWholeLaw": true,
+        "thisLawAppliesToLoan": true,
         "attachedContract": false,
         "institutionalLender": false,
         "attachedRecordWith3b": false,
         "needsJudgmentOrBill": false,
-        "attachedJudgmentOrBill": false
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lenderFiled": true,
+        "thisLawAppliesToLoan": true,
+        "attachedContract": false,
+        "institutionalLender": false,
+        "attachedRecordWith3b": false,
+        "needsJudgmentOrBill": false,
+        "attachedJudgmentOrBill": false,
+        "earlierContractWithSection15Exception": true
       },
       "supports": false
     }

@@ -1,0 +1,63 @@
+{
+  "source": "R3024042L765:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "שלחה רשות הרישוי הודעה כאמור [[בתקנה 96(א)]], לא תינתן תעודת גמר אלא לאחר ששולמו החיובים כאמור",
+  "effect": "A completion certificate (teudat gmar) is not to be given yet, because the charges in the licensing authority's notice under regulation 96(a) have not been paid in full.",
+  "limits": "Covers only the payment bar in regulation 98(a). Whether a notice was validly sent under regulation 96(a) is an external input. Regulations 96 and 97 are not modeled. 'Paid' is simplified to comparing the total amount paid with the total amount in the notice, in whole currency units. It assumes payments are credited to those charges. Disputes, appeals, changes to the amount, instalment arrangements, guarantees in place of payment and exemptions are not modeled. A false result does not mean the certificate must be given, since other conditions may still block it. Regulation 98(b), on the certificate counting as approval under section 157A of the Law, is not modeled.",
+  "facts": {
+    "noticeSentUnder96a": "Bool",
+    "amountNotified": "Nat",
+    "amountPaid": "Nat"
+  },
+  "when": "noticeSentUnder96a and amountPaid < amountNotified",
+  "requires": "noticeSentUnder96a",
+  "examples": [
+    {
+      "input": {
+        "noticeSentUnder96a": true,
+        "amountNotified": 5000,
+        "amountPaid": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeSentUnder96a": true,
+        "amountNotified": 5000,
+        "amountPaid": 4999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeSentUnder96a": true,
+        "amountNotified": 5000,
+        "amountPaid": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSentUnder96a": true,
+        "amountNotified": 5000,
+        "amountPaid": 5200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSentUnder96a": false,
+        "amountNotified": 5000,
+        "amountPaid": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSentUnder96a": true,
+        "amountNotified": 0,
+        "amountPaid": 0
+      },
+      "supports": false
+    }
+  ]
+}

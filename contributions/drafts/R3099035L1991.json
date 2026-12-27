@@ -1,0 +1,79 @@
+{
+  "source": "R3099035L1991:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (א) נושה שחלק מחובו נפרע במסגרת הליך זר, לא יהיה זכאי לקבל תשלום בשל אותו חוב במסגרת חלוקה בהליכי חדלות פירעון לגבי אותו חייב, כל עוד שיעור החוב שנפרע לנושים אחרים באותה דרגה בסדר הפירעון קטן משיעור החוב שנפרע לאותו נושה במסגרת ההליך הזר.\n: (ב) אין בהוראות סעיף קטן (א) כדי לגרוע מזכויותיו של נושה בעל זכויות פירעון מיוחדות או נושה בעל זכות קניינית.",
+  "effect": "נושה רגיל שקיבל פירעון חלקי בהליך זר אינו זכאי לתשלום מקומי נוסף כל עוד שיעור הפירעון לבני דרגתו נמוך משיעורו בהליך הזר.",
+  "limits": "השיעורים נתונים בנקודות בסיס מדויקות לאותו חוב וחייב ובהשוואה לנושים באותה דרגה. שוויון אינו מבטיח תשלום. זכויות מיוחדות וקנייניות נשמרות.",
+  "facts": {
+    "sameDebtAndDebtor": "Bool",
+    "specialOrPropertyRights": "Bool",
+    "foreignBasisPoints": "Nat",
+    "peersBasisPoints": "Nat"
+  },
+  "when": "sameDebtAndDebtor and not specialOrPropertyRights and peersBasisPoints < foreignBasisPoints and foreignBasisPoints < 10000",
+  "requires": "peersBasisPoints < foreignBasisPoints",
+  "examples": [
+    {
+      "input": {
+        "sameDebtAndDebtor": true,
+        "specialOrPropertyRights": false,
+        "foreignBasisPoints": 3000,
+        "peersBasisPoints": 2999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameDebtAndDebtor": true,
+        "specialOrPropertyRights": false,
+        "foreignBasisPoints": 3000,
+        "peersBasisPoints": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDebtAndDebtor": true,
+        "specialOrPropertyRights": false,
+        "foreignBasisPoints": 3000,
+        "peersBasisPoints": 3001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDebtAndDebtor": true,
+        "specialOrPropertyRights": true,
+        "foreignBasisPoints": 3000,
+        "peersBasisPoints": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDebtAndDebtor": false,
+        "specialOrPropertyRights": false,
+        "foreignBasisPoints": 3000,
+        "peersBasisPoints": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDebtAndDebtor": true,
+        "specialOrPropertyRights": false,
+        "foreignBasisPoints": 10000,
+        "peersBasisPoints": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDebtAndDebtor": true,
+        "specialOrPropertyRights": false,
+        "foreignBasisPoints": 0,
+        "peersBasisPoints": 0
+      },
+      "supports": false
+    }
+  ]
+}

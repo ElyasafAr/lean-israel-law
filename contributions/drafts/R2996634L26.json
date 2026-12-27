@@ -1,0 +1,163 @@
+{
+  "source": "R2996634L26:7fc39a031d4d07b9f9b270e8d3c1fcb0176d8aab3796b795e2e4ec73ff97f5d0",
+  "quote": "לא שולמה האגרה בתוך עשרים ימים מיום המצאת הדרישה או פרק זמן ארוך יותר שנקבע בה, ולא ניתנה החלטה המסיימת את ההליך, רשאי בית המשפט למחוק את ההליך",
+  "effect": "Under regulation 2(ו), the court may (it is not required to) strike a proceeding it has already taken up when a demand was served to pay a fee, or part of a fee, that was already due and unpaid, it was not paid within 20 days of service or within a longer period set in the demand, and no decision ending the proceeding has been given.",
+  "limits": "Covers only the 2(ו) power to strike, not the bar on registration or on taking up a case in 2(ג)-(ד). dueFeeFoundUnpaid means that an applicable fee, wholly or partly, has already fallen due and is unpaid; it is decided outside the model and is false for a filer exempt from the fee. A part not yet payable, such as a later stage under regulations 5, 6, 7א or 8 or an instalment the court allowed under 14(ז), does not count, and those staging and instalment rules are not modeled. daysSinceService counts days after the day of service (service day is 0); holiday and other time-computation rules are not modeled. statedPeriodDays is the period written in the demand, or 0 if none; a shorter period than 20 days is assumed not to shorten the statutory 20. Read literally, paying after the period has run does not by itself remove the power; whether late payment before the court acts should prevent striking is unresolved. The court's discretion, the non-refund of sums already paid, enforcement under 2(ז), emergency relief rules under 2(ה) and pending exemption requests are not decided here.",
+  "facts": {
+    "courtTookUpProceeding": "Bool",
+    "dueFeeFoundUnpaid": "Bool",
+    "paymentDemandServed": "Bool",
+    "statedPeriodDays": "Nat",
+    "daysSinceService": "Nat",
+    "paidInFullWithinPeriod": "Bool",
+    "endingDecisionGiven": "Bool"
+  },
+  "when": "courtTookUpProceeding and dueFeeFoundUnpaid and paymentDemandServed and not paidInFullWithinPeriod and daysSinceService > 20 and daysSinceService > statedPeriodDays and not endingDecisionGiven",
+  "requires": "daysSinceService > 20 and not endingDecisionGiven",
+  "examples": [
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 0,
+        "daysSinceService": 21,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 0,
+        "daysSinceService": 20,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 45,
+        "daysSinceService": 30,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 45,
+        "daysSinceService": 45,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 45,
+        "daysSinceService": 46,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 10,
+        "daysSinceService": 15,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 10,
+        "daysSinceService": 21,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 0,
+        "daysSinceService": 60,
+        "paidInFullWithinPeriod": true,
+        "endingDecisionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 0,
+        "daysSinceService": 60,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": false,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 0,
+        "daysSinceService": 60,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": false,
+        "paymentDemandServed": true,
+        "statedPeriodDays": 0,
+        "daysSinceService": 60,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtTookUpProceeding": true,
+        "dueFeeFoundUnpaid": true,
+        "paymentDemandServed": false,
+        "statedPeriodDays": 0,
+        "daysSinceService": 60,
+        "paidInFullWithinPeriod": false,
+        "endingDecisionGiven": false
+      },
+      "supports": false
+    }
+  ]
+}

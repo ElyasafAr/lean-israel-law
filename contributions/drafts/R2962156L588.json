@@ -1,0 +1,45 @@
+{
+  "source": "R2962156L588:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "שכירות שנרשמה, רשאי השוכר, בכפוף למוסכם בתנאי השכירות, לשעבדה במשכנתה בלי הסכמת המשכיר",
+  "effect": "Subject to the lease terms, the tenant under a registered lease may mortgage that lease without the landlord's consent.",
+  "limits": "Covers §81(a) only. Charging a registered lease with an easement under §81(b) is not modeled. mortgagedByTenant means the act is a mortgage of that lease by the tenant. leaseTermsRestrictThisMortgage is true whenever the lease terms do not permit this mortgage on the facts: they forbid it, or make it depend on the landlord's consent (even one already given) or on another condition not yet met. Whether a clause, such as a general ban on transfer, does so is read from the lease. The mortgage rules applied with the necessary changes (registration, the Pledges Law under §91, realization under §90) are not modeled. Also not modeled: the extension to gratuitous rights under §83, tenant protection laws preserved by §84(b) and special provisions in other laws (§163). mortgageMadeBeforeLawBegan marks a mortgage, or the undertaking to make it, from before 1 January 1970 (§169), which §166(a) leaves to the earlier law. The text does not settle whether this reaches a mortgage made after that date under an earlier undertaking; the draft abstains there. A later mortgage of a lease that predates the Law is not excluded, reading §166(b). unapprovedMortgageOnDesignatedLand is true when the leased land is designated land (§107) and neither the mortgage nor the undertaking behind it was approved by the Government or the minister it appointed; §111 then leaves the mortgage without validity. A lease includes a sub-lease (§1). A false result does not mean that mortgaging is forbidden. The landlord may consent, and another rule may apply.",
+  "facts": {
+    "leaseRegistered": "Bool",
+    "mortgagedByTenant": "Bool",
+    "leaseTermsRestrictThisMortgage": "Bool",
+    "mortgageMadeBeforeLawBegan": "Bool",
+    "unapprovedMortgageOnDesignatedLand": "Bool"
+  },
+  "when": "leaseRegistered and mortgagedByTenant and not leaseTermsRestrictThisMortgage and not mortgageMadeBeforeLawBegan and not unapprovedMortgageOnDesignatedLand",
+  "requires": "leaseRegistered",
+  "examples": [
+    {
+      "input": {"leaseRegistered": true, "mortgagedByTenant": true, "leaseTermsRestrictThisMortgage": false, "mortgageMadeBeforeLawBegan": false, "unapprovedMortgageOnDesignatedLand": false},
+      "supports": true
+    },
+    {
+      "input": {"leaseRegistered": false, "mortgagedByTenant": true, "leaseTermsRestrictThisMortgage": false, "mortgageMadeBeforeLawBegan": false, "unapprovedMortgageOnDesignatedLand": false},
+      "supports": false
+    },
+    {
+      "input": {"leaseRegistered": true, "mortgagedByTenant": true, "leaseTermsRestrictThisMortgage": true, "mortgageMadeBeforeLawBegan": false, "unapprovedMortgageOnDesignatedLand": false},
+      "supports": false
+    },
+    {
+      "input": {"leaseRegistered": true, "mortgagedByTenant": false, "leaseTermsRestrictThisMortgage": false, "mortgageMadeBeforeLawBegan": false, "unapprovedMortgageOnDesignatedLand": false},
+      "supports": false
+    },
+    {
+      "input": {"leaseRegistered": false, "mortgagedByTenant": true, "leaseTermsRestrictThisMortgage": true, "mortgageMadeBeforeLawBegan": false, "unapprovedMortgageOnDesignatedLand": false},
+      "supports": false
+    },
+    {
+      "input": {"leaseRegistered": true, "mortgagedByTenant": true, "leaseTermsRestrictThisMortgage": false, "mortgageMadeBeforeLawBegan": true, "unapprovedMortgageOnDesignatedLand": false},
+      "supports": false
+    },
+    {
+      "input": {"leaseRegistered": true, "mortgagedByTenant": true, "leaseTermsRestrictThisMortgage": false, "mortgageMadeBeforeLawBegan": false, "unapprovedMortgageOnDesignatedLand": true},
+      "supports": false
+    }
+  ]
+}

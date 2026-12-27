@@ -1,0 +1,88 @@
+{
+  "source": "R3099041L5110:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יוחזרו הסכומים ששולמו מעבר למגיע",
+  "effect": "Amounts paid beyond what is due must be refunded after a levy was reduced or cancelled in proceedings under the Third Schedule.",
+  "limits": "Assumes the decision was made in proceedings under the Third Schedule itself and that amountDue is the amount owed after the reduction or cancellation. Does not compute the refund amount, the arrears payments added under the Indexation Law, or the exclusion of section 6 of that law; the added arrears payments and the section 6 exclusion are omitted. Does not address who must refund, deadlines, or set-off against other debts. Failure of the condition leaves other grounds for refund open. Whether a decision is final or stayed pending appeal is an unresolved reading.",
+  "facts": {
+    "decidedInScheduleProceedings": "Bool",
+    "decisionReducesOrCancelsLevy": "Bool",
+    "amountPaid": "Nat",
+    "amountDue": "Nat"
+  },
+  "when": "decidedInScheduleProceedings and decisionReducesOrCancelsLevy and amountPaid > amountDue",
+  "requires": "amountPaid > 0",
+  "examples": [
+    {
+      "input": {
+        "decidedInScheduleProceedings": true,
+        "decisionReducesOrCancelsLevy": true,
+        "amountPaid": 100,
+        "amountDue": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedInScheduleProceedings": true,
+        "decisionReducesOrCancelsLevy": true,
+        "amountPaid": 100,
+        "amountDue": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedInScheduleProceedings": true,
+        "decisionReducesOrCancelsLevy": true,
+        "amountPaid": 100,
+        "amountDue": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedInScheduleProceedings": false,
+        "decisionReducesOrCancelsLevy": true,
+        "amountPaid": 100,
+        "amountDue": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedInScheduleProceedings": true,
+        "decisionReducesOrCancelsLevy": false,
+        "amountPaid": 100,
+        "amountDue": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedInScheduleProceedings": true,
+        "decisionReducesOrCancelsLevy": true,
+        "amountPaid": 100,
+        "amountDue": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedInScheduleProceedings": true,
+        "decisionReducesOrCancelsLevy": true,
+        "amountPaid": 0,
+        "amountDue": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedInScheduleProceedings": true,
+        "decisionReducesOrCancelsLevy": true,
+        "amountPaid": 101,
+        "amountDue": 100
+      },
+      "supports": true
+    }
+  ]
+}

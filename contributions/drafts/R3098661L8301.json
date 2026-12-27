@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L8301:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "לא יינתן היתר למקום אסיפות באתר הנמצא במרחק של פחות מ-30 מטרים ממקום המשמש לאחסנה או לייצור של חומרים רעילים, מתלקחים, רדיואקטיביים מסוכנים וכדומה, אלא אם כן התקבל על כך אישור מנציג השר להגנת הסביבה בוועדה המחוזית לתכנון ולבניה שבמרחבה מצוי האתר.",
+  "effect": "Item 5.06(b) bars granting a permit for the place of assembly.",
+  "limits": "Covers only item 5.06(b); the fire separation, visitor exclusion and safety arrangements of 5.06(a) are omitted. Whether something is a place of assembly on a site, and whether the nearby place is used for storing or producing toxic, flammable, dangerous radioactive or similar materials, are external judgments; the scope of 'and the like' is not resolved. The distance is entered in whole meters rounded down, so values below 30 mean less than 30 meters. The text does not say how or between which points the distance is measured, and it can be read as measuring from the site or from the place of assembly; the input takes the legally relevant distance as given. The approval input means approval for this matter from the representative of the Minister of Environmental Protection on the District Planning and Building Committee whose area includes the site. A false result does not mean a permit must or may be granted: other requirements and grounds for refusal remain open.",
+  "facts": {
+    "permitIsForPlaceOfAssembly": "Bool",
+    "distanceToHazardPlaceMeters": "Nat",
+    "nearbyPlaceStoresOrProducesHazardousMaterials": "Bool",
+    "environmentRepresentativeApproved": "Bool"
+  },
+  "when": "permitIsForPlaceOfAssembly and nearbyPlaceStoresOrProducesHazardousMaterials and distanceToHazardPlaceMeters < 30 and not environmentRepresentativeApproved",
+  "requires": "not environmentRepresentativeApproved",
+  "examples": [
+    {
+      "input": {
+        "permitIsForPlaceOfAssembly": true,
+        "distanceToHazardPlaceMeters": 10,
+        "nearbyPlaceStoresOrProducesHazardousMaterials": true,
+        "environmentRepresentativeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitIsForPlaceOfAssembly": true,
+        "distanceToHazardPlaceMeters": 29,
+        "nearbyPlaceStoresOrProducesHazardousMaterials": true,
+        "environmentRepresentativeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitIsForPlaceOfAssembly": true,
+        "distanceToHazardPlaceMeters": 30,
+        "nearbyPlaceStoresOrProducesHazardousMaterials": true,
+        "environmentRepresentativeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitIsForPlaceOfAssembly": true,
+        "distanceToHazardPlaceMeters": 10,
+        "nearbyPlaceStoresOrProducesHazardousMaterials": true,
+        "environmentRepresentativeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitIsForPlaceOfAssembly": true,
+        "distanceToHazardPlaceMeters": 10,
+        "nearbyPlaceStoresOrProducesHazardousMaterials": false,
+        "environmentRepresentativeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitIsForPlaceOfAssembly": false,
+        "distanceToHazardPlaceMeters": 10,
+        "nearbyPlaceStoresOrProducesHazardousMaterials": true,
+        "environmentRepresentativeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitIsForPlaceOfAssembly": true,
+        "distanceToHazardPlaceMeters": 0,
+        "nearbyPlaceStoresOrProducesHazardousMaterials": true,
+        "environmentRepresentativeApproved": false
+      },
+      "supports": true
+    }
+  ]
+}

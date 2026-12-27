@@ -1,0 +1,87 @@
+{
+  "source": "R3084725L184:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "בית המשפט לא יקיים דיון בבקשה לצו לפתיחת הליכים, אלא אם כן שוכנע כי הבקשה הומצאה ופורסמה כדין והוצג אישור הממונה בדבר קבלת העתק מהבקשה.",
+  "effect": "The court may not hold the hearing on the request for an order opening proceedings.",
+  "limits": "Covers a request for an order opening proceedings regarding a corporation, whether filed by the corporation itself or by another: Part B applies only to corporations (regulation 8). 'Corporation' is assumed to carry the definition in section 4 of the Law: a company other than a public-benefit company, or a partnership, so requestConcernsCorporation is true for a partnership. An individual's case is outside this rule (regulation 88 separately governs hearing a creditor's request about an individual, not modeled), so false for an individual says nothing about that hearing. Whether service and publication were lawful is the court's assessment; courtSatisfiedServed and courtSatisfiedPublished record that the court is satisfied on each. How service (regulations 22 and 23) and publication (regulation 21(a)) work when an ex parte temporary relief request suspends them is unresolved. Hearings on temporary relief are outside the rule. False does not mean a hearing must be held.",
+  "facts": {
+    "openingRequest": "Bool",
+    "requestConcernsCorporation": "Bool",
+    "courtSatisfiedServed": "Bool",
+    "courtSatisfiedPublished": "Bool",
+    "commissionerReceiptShown": "Bool"
+  },
+  "when": "openingRequest and requestConcernsCorporation and (not courtSatisfiedServed or not courtSatisfiedPublished or not commissionerReceiptShown)",
+  "requires": "not courtSatisfiedServed or not courtSatisfiedPublished or not commissionerReceiptShown",
+  "examples": [
+    {
+      "input": {
+        "openingRequest": true,
+        "requestConcernsCorporation": true,
+        "courtSatisfiedServed": true,
+        "courtSatisfiedPublished": true,
+        "commissionerReceiptShown": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingRequest": true,
+        "requestConcernsCorporation": true,
+        "courtSatisfiedServed": false,
+        "courtSatisfiedPublished": true,
+        "commissionerReceiptShown": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingRequest": true,
+        "requestConcernsCorporation": true,
+        "courtSatisfiedServed": true,
+        "courtSatisfiedPublished": false,
+        "commissionerReceiptShown": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingRequest": true,
+        "requestConcernsCorporation": true,
+        "courtSatisfiedServed": true,
+        "courtSatisfiedPublished": true,
+        "commissionerReceiptShown": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingRequest": true,
+        "requestConcernsCorporation": true,
+        "courtSatisfiedServed": false,
+        "courtSatisfiedPublished": false,
+        "commissionerReceiptShown": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingRequest": true,
+        "requestConcernsCorporation": false,
+        "courtSatisfiedServed": false,
+        "courtSatisfiedPublished": false,
+        "commissionerReceiptShown": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingRequest": false,
+        "requestConcernsCorporation": true,
+        "courtSatisfiedServed": false,
+        "courtSatisfiedPublished": false,
+        "commissionerReceiptShown": false
+      },
+      "supports": false
+    }
+  ]
+}

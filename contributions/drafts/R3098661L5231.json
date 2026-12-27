@@ -1,0 +1,313 @@
+{
+  "source": "R3098661L5231:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": ": בכפוף [[חלק ט\"ו לתוספת זאת|לתקנות התכנון והבניה (חישובים סטטיים ותכניות קונסטרוקציה), תשכ\"ח-1968]], יכללו החישובים הסטטיים של בנין כאמור [[* $ לתוספת|בסעיף 7.30.00(ב)]] את כל העמסים והכוחות הפועלים על הבנין ועל חלק מחלקיו, הכל בהתאם לייעוד הבנין.",
+  "effect": "Tests whether the static calculations of a building covered by item 7.30.00(b) fall short of item 7.31.00 because they leave out a load or force that acts on the building or on one of its parts, having regard to the building's designated use.",
+  "limits": "One load or force at a time, for one building and its own calculations. Whether it acts, given the designated use, is an outside engineering judgment. The provision is subject to the 1968 static-calculation regulations (linked in the source to Part 15 of the schedule); their content is not modelled, and the rule claims nothing where they provide otherwise for this load. It also claims nothing where the engineer exempted the applicant from submitting calculations under item 15.00(c). Multi-storey and tall are the regulation 1 categories, classified outside the rule, with height for classification measured as item 3.7.1.1 directs. uncountedRoofAdditionOnly is a judgment under items 3.8.30.3 to 3.8.30.5 about the same building: true only where one of those items says the building is not to be treated as high, or as bound by the high-building requirements, solely because of a residential roof addition. It affects limb (2) only. Where such an addition raises the top dwelling entrance above 29 m, 3.8.30.3(2) has the building treated as multi-storey for every matter other than fire safety, so multiStorey is then true. The flag is not applied to the ratio in limb (3). For limb (2) either height, measured from the lowest floor or from the lowest adjacent ground, exceeding 20 m is read as enough. For limb (3) the text does not say how height or average width is measured; both are supplied in centimetres and a zero width claims nothing. temporaryDwellingMatterProvidedByStandard5412 is true only for a temporary residential mobile building on a matter that ת\"י 5412 part 1 itself provides for: item 19.02 puts that standard ahead of the second schedule, so the rule then claims nothing. It does not ask whether the building follows the standard; the standard is not in the source, so what it provides for is an outside judgment. A negative result does not show that the calculations are complete or correct. The second schedule's heading cites regulation 17, shown as repealed; the text does not say what now gives the schedule effect, and current or transitional applicability is not decided.",
+  "facts": {
+    "temporaryDwellingMatterProvidedByStandard5412": "Bool",
+    "multiStorey": "Bool",
+    "tall": "Bool",
+    "uncountedRoofAdditionOnly": "Bool",
+    "aboveLowestFloorCm": "Nat",
+    "aboveLowestGroundCm": "Nat",
+    "ratioHeightCm": "Nat",
+    "averageWidthCm": "Nat",
+    "loadActsGivenUse": "Bool",
+    "includedInCalculations": "Bool",
+    "submissionExempted": "Bool",
+    "rules1968Otherwise": "Bool"
+  },
+  "when": "not temporaryDwellingMatterProvidedByStandard5412 and (multiStorey or (tall and not uncountedRoofAdditionOnly and (aboveLowestFloorCm > 2000 or aboveLowestGroundCm > 2000)) or (averageWidthCm > 0 and ratioHeightCm > averageWidthCm * 2)) and loadActsGivenUse and not includedInCalculations and not submissionExempted and not rules1968Otherwise",
+  "requires": "loadActsGivenUse and not includedInCalculations",
+  "examples": [
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": true,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 3500,
+        "aboveLowestGroundCm": 3400,
+        "ratioHeightCm": 3500,
+        "averageWidthCm": 2500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": true,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 3500,
+        "aboveLowestGroundCm": 3400,
+        "ratioHeightCm": 3500,
+        "averageWidthCm": 2500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": true,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": true,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 3500,
+        "aboveLowestGroundCm": 3400,
+        "ratioHeightCm": 3500,
+        "averageWidthCm": 2500,
+        "loadActsGivenUse": false,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": true,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 3500,
+        "aboveLowestGroundCm": 3400,
+        "ratioHeightCm": 3500,
+        "averageWidthCm": 2500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": true,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": true,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 3500,
+        "aboveLowestGroundCm": 3400,
+        "ratioHeightCm": 3500,
+        "averageWidthCm": 2500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": true,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 2001,
+        "aboveLowestGroundCm": 1900,
+        "ratioHeightCm": 2001,
+        "averageWidthCm": 1500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": true,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 1900,
+        "aboveLowestGroundCm": 2001,
+        "ratioHeightCm": 2001,
+        "averageWidthCm": 1500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": true,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 2000,
+        "aboveLowestGroundCm": 2000,
+        "ratioHeightCm": 2000,
+        "averageWidthCm": 1500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 2500,
+        "aboveLowestGroundCm": 1500,
+        "ratioHeightCm": 1500,
+        "averageWidthCm": 1200,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 1200,
+        "aboveLowestGroundCm": 1200,
+        "ratioHeightCm": 1200,
+        "averageWidthCm": 599,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 1200,
+        "aboveLowestGroundCm": 1200,
+        "ratioHeightCm": 1200,
+        "averageWidthCm": 600,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 900,
+        "aboveLowestGroundCm": 900,
+        "ratioHeightCm": 900,
+        "averageWidthCm": 1000,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": true,
+        "uncountedRoofAdditionOnly": true,
+        "aboveLowestFloorCm": 2001,
+        "aboveLowestGroundCm": 1900,
+        "ratioHeightCm": 2001,
+        "averageWidthCm": 1500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": true,
+        "tall": false,
+        "uncountedRoofAdditionOnly": true,
+        "aboveLowestFloorCm": 3500,
+        "aboveLowestGroundCm": 3400,
+        "ratioHeightCm": 3500,
+        "averageWidthCm": 2500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": true,
+        "uncountedRoofAdditionOnly": true,
+        "aboveLowestFloorCm": 2001,
+        "aboveLowestGroundCm": 1900,
+        "ratioHeightCm": 2001,
+        "averageWidthCm": 900,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": false,
+        "multiStorey": false,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 2001,
+        "aboveLowestGroundCm": 1900,
+        "ratioHeightCm": 2001,
+        "averageWidthCm": 0,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryDwellingMatterProvidedByStandard5412": true,
+        "multiStorey": true,
+        "tall": false,
+        "uncountedRoofAdditionOnly": false,
+        "aboveLowestFloorCm": 3500,
+        "aboveLowestGroundCm": 3400,
+        "ratioHeightCm": 3500,
+        "averageWidthCm": 2500,
+        "loadActsGivenUse": true,
+        "includedInCalculations": false,
+        "submissionExempted": false,
+        "rules1968Otherwise": false
+      },
+      "supports": false
+    }
+  ]
+}

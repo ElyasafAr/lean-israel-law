@@ -26,29 +26,112 @@
     document.dispatchEvent(new Event("langchange"));
   }
 
+  // The guest workspace and Pages use different origins and cannot share a preference.
+  const requestedLanguage = document.getElementById("report-history") && new URLSearchParams(location.search).get("lang");
+  if (requestedLanguage === "en" || requestedLanguage === "he") language(requestedLanguage);
+  else {
+    try {
+      if (localStorage.getItem("lil-lang") === "en") language("en");
+    } catch {}
+  }
   toggle.addEventListener("click", () => {
     language(root.lang === "he" ? "en" : "he");
+    if (requestedLanguage) {
+      const url = new URL(location.href);
+      url.searchParams.set("lang", root.lang);
+      history.replaceState(null, "", url);
+    }
     try { localStorage.setItem("lil-lang", root.lang); } catch {}
   });
-  try {
-    if (localStorage.getItem("lil-lang") === "en") language("en");
-  } catch {}
+
+  // Only the count is readable here. The workspace session is first-party only.
+  const inbox = document.querySelector("#report-history, [data-history]");
+  if (inbox && location.origin === "https://matanpaul.github.io") {
+    if (!inbox.dataset.he) inbox.dataset.he = inbox.textContent;
+    const endpoint = new URL("/reply-count", inbox.href);
+    const badge = document.createElement("span");
+    badge.className = "reply-count";
+    badge.setAttribute("role", "status");
+    let count = 0, timer, pending;
+    function paintCount() {
+      if (!count) { badge.remove(); return; }
+      const he = root.lang === "he";
+      const label = count === 1 ? (he ? "תגובה חדשה" : "1 new reply") :
+        count + (he ? " תגובות חדשות" : " new replies");
+      if (badge.title !== label) {
+        badge.title = label;
+        badge.setAttribute("aria-label", label);
+        badge.textContent = count > 99 ? "99+" : count;
+      }
+      // Translating a link replaces its previous text and children.
+      if (!badge.isConnected) inbox.append(badge);
+    }
+    async function checkCount() {
+      clearTimeout(timer);
+      pending?.abort();
+      if (document.hidden) return;
+      const controller = pending = new AbortController();
+      try {
+        const response = await fetch(endpoint, {credentials:"include", redirect:"error",
+          referrerPolicy:"no-referrer", cache:"no-store",
+          signal:AbortSignal.any([controller.signal, AbortSignal.timeout(12000)])});
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!controller.signal.aborted && Number.isSafeInteger(data.count) && data.count >= 0) {
+          count = data.count;
+          paintCount();
+        }
+      } catch {
+        // The link still works when the workspace is offline or cookies are blocked.
+      } finally {
+        if (!controller.signal.aborted) timer = setTimeout(checkCount, 30000);
+      }
+    }
+    document.addEventListener("langchange", paintCount);
+    document.addEventListener("visibilitychange", checkCount);
+    window.addEventListener("pageshow", event => { if (event.persisted) checkCount(); });
+    checkCount();
+  }
 
   const invite = document.getElementById("contribute");
   if (invite) {
     const button = invite.querySelector("[data-copy-task]");
     const status = invite.querySelector(".task-feedback");
     const repo = "https://github.com/matanpaul/lean-israel-law";
-    const task = () => root.lang === "he"
-      ? `עזרו לי לתרום סעיף אחד לפרויקט ${repo}. פתחו עותק נקי, קראו את AGENTS.md ובצעו את משימת ההתנדבות. השתמשו רק בכלים ובמינוי הקיימים שלי. הציגו לי בעברית את הטיוטה ומה נבדק. בקשו אישור לפני כל פרסום ב־GitHub. אם אין גישה, החזירו לי את קובץ הטיוטה.`
-      : `Help me contribute one section to ${repo}. Open a clean checkout, read AGENTS.md and follow the volunteer task. Use only my existing tools and subscription. Show me the draft and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft file.`;
-    document.addEventListener("langchange", () => status.replaceChildren());
+    const sizes = invite.querySelector(".task-size");
+    const workspace = invite.querySelector("[data-workspace]");
+    function updateWorkspace() {
+      const url = new URL(workspace.href);
+      url.searchParams.set("lang", root.lang);
+      url.searchParams.set("size", sizes.querySelector("input:checked").value);
+      workspace.href = url.href;
+      const historyLink = document.querySelector("[data-history]");
+      if (historyLink) historyLink.href = workspace.origin + "/?lang=" + root.lang + "#history";
+    }
+    updateWorkspace();
+    document.addEventListener("langchange", updateWorkspace);
+    sizes.addEventListener("change", updateWorkspace);
+    function task() {
+      const size = sizes.querySelector("input:checked").value;
+      const single = size === "1";
+      if (root.lang === "he") {
+        const scope = single ? "סעיף אחד" : `${size} סעיפים קשורים מאותו חוק`;
+        const batch = single ? "" : ` בשלב בחירת הסעיפים הריצו python3 tools/contribute.py start --size ${size} והכינו טיוטה נפרדת לכל סעיף להגשה יחד בבקשת משיכה אחת.`;
+        return `עזרו לי לתרום ${scope} לפרויקט ${repo}. פתחו עותק נקי, קראו את AGENTS.md ובצעו את משימת ההתנדבות.${batch} השתמשו רק בכלים ובמינוי הקיימים שלי. הציגו לי בעברית את ${single ? "הטיוטה" : "כל הטיוטות"} ומה נבדק. בקשו אישור לפני כל פרסום ב־GitHub. אם אין גישה, החזירו לי את ${single ? "קובץ הטיוטה" : "קובצי הטיוטות"}.`;
+      }
+      const scope = single ? "one section" : `${size} related sections from the same law`;
+      const batch = single ? "" : ` For the selection step, run python3 tools/contribute.py start --size ${size} and prepare one draft per section for a single pull request.`;
+      return `Help me contribute ${scope} to ${repo}. Open a clean checkout, read AGENTS.md and follow the volunteer task.${batch} Use only my existing tools and subscription. Show me ${single ? "the draft" : "each draft"} and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft ${single ? "file" : "files"}.`;
+    }
+    const clearFeedback = () => status.replaceChildren();
+    document.addEventListener("langchange", clearFeedback);
+    sizes.addEventListener("change", clearFeedback);
     button.addEventListener("click", async () => {
       const text = task();
       try {
         await navigator.clipboard.writeText(text);
         if (text === task()) status.textContent = root.lang === "he"
-          ? "המשימה הועתקה. עכשיו הדביקו אותה בשיחה חדשה עם העוזר."
+          ? "ההנחיה הועתקה. עכשיו הדביקו אותה בשיחה חדשה עם העוזר."
           : "Copied. Paste it into a new chat with your coding assistant.";
       } catch {
         if (text !== task()) return;
@@ -56,7 +139,7 @@
         field.readOnly = true;
         field.rows = 5;
         field.value = text;
-        field.setAttribute("aria-label", button.textContent);
+        field.setAttribute("aria-label", button.textContent.trim());
         status.replaceChildren(root.lang === "he" ? "בחרו ״העתקה״ והדביקו את הטקסט בשיחה עם העוזר."
           : "Copy the selected text and paste it into your coding assistant.", field);
         field.focus();

@@ -1,0 +1,63 @@
+{
+  "source": "R3098661L7924:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "יש לגג שיפוע אחד או צורה של מישור, יימדד גובה הקומה העליונה עד הקו הגבוה ביותר שבו נפגש מישור הגג עם מישור הקירות או הקורות החיצוניים של הבנין.",
+  "effect": "For the building volume calculation, the top floor's height is measured up to the highest line where the roof plane meets the plane of the building's external walls or beams.",
+  "limits": "Covers only item 1.00.5(d) of the Third Schedule, and only the upper endpoint of the top-floor height. It does not compute the height, floor area, volume or fee, or fix the lower endpoint. The absence of a flat ceiling is not stated in (d) itself. It is read from the structure of the item: (b) measures to a flat ceiling even under a sloped roof, and (c) addresses a building without a flat ceiling. Whether a roof has a single slope or a planar shape is an external factual and engineering judgment. A level planar roof with no flat ceiling and mixed cases where only part of the top floor has a flat ceiling or a roof are not resolved. Item (e), covering parts with no flat ceiling or roof, or not enclosed by walls and unroofed, is not formalized. A false result does not say how the height is measured.",
+  "facts": {
+    "isTopFloor": "Bool",
+    "hasFlatCeiling": "Bool",
+    "roofIsSingleSlopeOrPlane": "Bool"
+  },
+  "when": "isTopFloor and not hasFlatCeiling and roofIsSingleSlopeOrPlane",
+  "requires": "not hasFlatCeiling",
+  "examples": [
+    {
+      "input": {
+        "isTopFloor": true,
+        "hasFlatCeiling": false,
+        "roofIsSingleSlopeOrPlane": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTopFloor": true,
+        "hasFlatCeiling": true,
+        "roofIsSingleSlopeOrPlane": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTopFloor": true,
+        "hasFlatCeiling": false,
+        "roofIsSingleSlopeOrPlane": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTopFloor": false,
+        "hasFlatCeiling": false,
+        "roofIsSingleSlopeOrPlane": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTopFloor": true,
+        "hasFlatCeiling": true,
+        "roofIsSingleSlopeOrPlane": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTopFloor": false,
+        "hasFlatCeiling": true,
+        "roofIsSingleSlopeOrPlane": false
+      },
+      "supports": false
+    }
+  ]
+}

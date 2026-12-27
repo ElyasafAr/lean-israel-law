@@ -1,0 +1,175 @@
+{
+  "source": "R3098661L1167:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "כל מדרגה, משטח ביניים או כבש בבניין יהיו מחומרים לא דליקים למעט חיפוי לרכיבים אלה שעוביו אינו עולה על 16 מ\"מ ולמעט שלח, רום, פודסט או כבש עשויים עץ שהעובי שלהם הוא 4.5 סנטימטרים לפחות.",
+  "effect": "החומר של המדרגה, משטח הביניים או הכבש עומד בדרישת פרט 3.2.2.9.",
+  "limits": "בודק רכיב אחד בכל פעם. העוביים במילימטרים שלמים. baseNonCombustible מציין שהרכיב עצמו, בלי החיפוי, עשוי חומר לא דליק כמשמעותו בת\"י 755; הסיווג נקבע מחוץ למודל. listedWoodPart מציין שלח, רום, פודסט או כבש עשויים עץ. combustibleCladding מציין חיפוי שאינו מחומר לא דליק. כשאין חיפוי כזה או רכיב עץ, ערך העובי המתאים אינו משפיע. שאלה פתוחה: הנוסח אינו אומר אם אפשר לצרף את שני החריגים, כלומר חיפוי דליק דק על רכיב עץ עבה. הכלל אינו מכריע במצב זה. stricterRuleApplies מציין הוראה מחמירה או מיוחדת על החומר, למשל מעטפת ורכיבים של חדר מדרגות מוגן (3.2.3.1(ב)), מערכת מדרגות חיצונית (3.2.4.6) או חדר מדרגות המשמש מוצא בטוח (3.6.1.2); גם אז הכלל אינו מכריע. הנחה: לפי פרט 3.2.2.1 הדרישה נבחנת כאן רק לגבי דרך מוצא, אף שלשון הפרט היא 'בבניין'. האם המדרגות הן חלק מדרך מוצא, והאם חלק ג' לתוספת חל על הבניין, הן קביעות חיצוניות. תוצאה שלילית אינה מוכיחה הפרה, כי ייתכן שהוראה אחרת חלה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "partOfExitRoute": "Bool",
+    "stricterRuleApplies": "Bool",
+    "baseNonCombustible": "Bool",
+    "combustibleCladding": "Bool",
+    "claddingMm": "Nat",
+    "listedWoodPart": "Bool",
+    "woodMm": "Nat"
+  },
+  "when": "partOfExitRoute and not stricterRuleApplies and ((baseNonCombustible and (not combustibleCladding or claddingMm <= 16)) or (listedWoodPart and woodMm >= 45 and not combustibleCladding))",
+  "requires": "baseNonCombustible or woodMm >= 45",
+  "examples": [
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": true,
+        "combustibleCladding": false,
+        "claddingMm": 0,
+        "listedWoodPart": false,
+        "woodMm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": true,
+        "combustibleCladding": true,
+        "claddingMm": 16,
+        "listedWoodPart": false,
+        "woodMm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": true,
+        "combustibleCladding": true,
+        "claddingMm": 17,
+        "listedWoodPart": false,
+        "woodMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": false,
+        "combustibleCladding": false,
+        "claddingMm": 0,
+        "listedWoodPart": true,
+        "woodMm": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": false,
+        "combustibleCladding": false,
+        "claddingMm": 0,
+        "listedWoodPart": true,
+        "woodMm": 44
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": false,
+        "combustibleCladding": false,
+        "claddingMm": 0,
+        "listedWoodPart": false,
+        "woodMm": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": false,
+        "combustibleCladding": true,
+        "claddingMm": 10,
+        "listedWoodPart": true,
+        "woodMm": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": false,
+        "combustibleCladding": true,
+        "claddingMm": 10,
+        "listedWoodPart": false,
+        "woodMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": false,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": true,
+        "combustibleCladding": false,
+        "claddingMm": 0,
+        "listedWoodPart": false,
+        "woodMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": true,
+        "baseNonCombustible": true,
+        "combustibleCladding": false,
+        "claddingMm": 0,
+        "listedWoodPart": false,
+        "woodMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": true,
+        "combustibleCladding": false,
+        "claddingMm": 20,
+        "listedWoodPart": false,
+        "woodMm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partOfExitRoute": true,
+        "stricterRuleApplies": true,
+        "baseNonCombustible": false,
+        "combustibleCladding": false,
+        "claddingMm": 0,
+        "listedWoodPart": true,
+        "woodMm": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partOfExitRoute": false,
+        "stricterRuleApplies": false,
+        "baseNonCombustible": false,
+        "combustibleCladding": false,
+        "claddingMm": 0,
+        "listedWoodPart": true,
+        "woodMm": 45
+      },
+      "supports": false
+    }
+  ]
+}

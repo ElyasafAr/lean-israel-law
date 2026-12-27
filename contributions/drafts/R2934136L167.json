@@ -2,32 +2,44 @@
   "source": "R2934136L167:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "נותן שירותי תשלום יעביר את מלוא הכספים שלגביהם ניתנה הוראת תשלום, ולא ינכה מהם עמלה או כל חיוב אחר.",
   "effect": "The payment service provider must transfer the full funds without deducting a fee or other charge.",
-  "limits": "Covers §14(א). The agreement allowed by §14(ב) between the payee's provider and the payee is supplied as a fact, with its reporting duty not modeled.",
+  "limits": "Covers §14(א). The agreement allowed by §14(ב) between the payee's provider and the payee is supplied as a fact, with its reporting duty not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient. For example, check regulation 1 of the 2022 Exemption Regulations for qualifying SWIFT transfers, including the exception for direct charges chosen by the payer.",
   "facts": {
     "fundsSubjectToPaymentInstruction": "Bool",
-    "payeeAgreementVariesRule": "Bool"
+    "payeeAgreementVariesRule": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "fundsSubjectToPaymentInstruction and not payeeAgreementVariesRule",
+  "when": "(fundsSubjectToPaymentInstruction and not payeeAgreementVariesRule) and not (excludedOrExemptedBySection48)",
   "requires": "fundsSubjectToPaymentInstruction",
   "examples": [
     {
       "input": {
         "fundsSubjectToPaymentInstruction": true,
-        "payeeAgreementVariesRule": false
+        "payeeAgreementVariesRule": false,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
     {
       "input": {
         "fundsSubjectToPaymentInstruction": true,
-        "payeeAgreementVariesRule": true
+        "payeeAgreementVariesRule": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
     {
       "input": {
         "fundsSubjectToPaymentInstruction": false,
-        "payeeAgreementVariesRule": false
+        "payeeAgreementVariesRule": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsSubjectToPaymentInstruction": true,
+        "payeeAgreementVariesRule": false,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

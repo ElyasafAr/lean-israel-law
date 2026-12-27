@@ -1,0 +1,217 @@
+{
+  "source": "R3099035L551:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": דין התמורה בעד הספקת שירותי תשתית או שירות או מצרך חיוני לפי [[סימן משנה זה]] כדין הוצאות הליכי חדלות פירעון.",
+  "effect": "נבדק אם תמורה בעד אספקה שניתנה לאחר הצו לפתיחת הליכים, של שירותי תשתית לפי סעיף 77 או של שירות או מצרך חיוני לפי צו לפי סעיף 78, דינה כדין הוצאות הליכי חדלות פירעון.",
+  "limits": "כל העובדות מתייחסות לאותם ספק, אספקה, תאגיד והליך. operationOrderedUnder57a: ניתן צו לפתיחת הליכים ובית המשפט הורה על הפעלת התאגיד לפי 57(א). infrastructureSupplyUnder77b: אספקת שירותי תשתית (חשמל, מים או שירות תשתית אחר שקבע השר) בידי ספק תשתיות מכוח החובה בסעיף 77(ב). courtReleasedInfrastructureSupplierBeforeSupply: בית המשפט התיר לו לפני האספקה שלא לספק לפי 77(ד) או (ה). essentialSupplyUnderCourtOrder78a: אספקת שירות או מצרך חיוני מכוח צו לפי 78(א) שניתן לאותו ספק לפני האספקה. essentialOrderLastYmd: היום האחרון של התקופה שהורה בית המשפט, לרבות הארכות לפי 78(ג); תוקף הצו ותקרת 60 הימים אינם נבדקים. תאריכים בצורת YYYYMMDD; יום התחילה 15.9.2019 חושב לפי 373(א). אספקה ביום מתן הצו לפתיחת הליכים עצמו אינה מוכרעת. כשקדם לצו סעד זמני של הקפאת הליכים לפי סעיף 20(א)(3), openingOrderYmd הוא מועד מתן הסעד, הנחשב מועד מתן הצו (20(א)(3)(ג)). תמורה בעד אספקה שקדמה לצו אינה נתמכת (לעניין תשתית, 77(ג)). לא נבדקים: גובה התמורה ותנאיה, מועד התשלום ומקורו (233(ב) ו-(ג)), הוצאות לפי חוזה קיים (סעיפים 73 ו-74), הפעלה זמנית (24 ו-57(ב)), הפעלה בפירוק (97(ב)), הפעלת עסקו של יחיד (157(ג)) ואספקה בתקופת צו עיכוב הליכים זמני (319יא(5)). תשובה שלילית אינה קובעת שהתשלום אינו הוצאות הליכים לפי הוראה אחרת.",
+  "facts": {
+    "proceedingStartYmd": "Nat",
+    "operationOrderedUnder57a": "Bool",
+    "openingOrderYmd": "Nat",
+    "supplyYmd": "Nat",
+    "amountIsConsiderationForThatSupply": "Bool",
+    "infrastructureSupplyUnder77b": "Bool",
+    "courtReleasedInfrastructureSupplierBeforeSupply": "Bool",
+    "essentialSupplyUnderCourtOrder78a": "Bool",
+    "essentialOrderLastYmd": "Nat"
+  },
+  "when": "proceedingStartYmd >= 20190915 and operationOrderedUnder57a and amountIsConsiderationForThatSupply and supplyYmd > openingOrderYmd and ((infrastructureSupplyUnder77b and not courtReleasedInfrastructureSupplierBeforeSupply) or (essentialSupplyUnderCourtOrder78a and supplyYmd <= essentialOrderLastYmd))",
+  "requires": "supplyYmd > openingOrderYmd and amountIsConsiderationForThatSupply and (infrastructureSupplyUnder77b or essentialSupplyUnderCourtOrder78a)",
+  "examples": [
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220310,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": true,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220310,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": false,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": true,
+        "essentialOrderLastYmd": 20220430
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220430,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": false,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": true,
+        "essentialOrderLastYmd": 20220430
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220501,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": false,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": true,
+        "essentialOrderLastYmd": 20220430
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220228,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": true,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220301,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": true,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220302,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": true,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220310,
+        "amountIsConsiderationForThatSupply": false,
+        "infrastructureSupplyUnder77b": true,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220310,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": true,
+        "courtReleasedInfrastructureSupplierBeforeSupply": true,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220310,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": false,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220310,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": false,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 20220430
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20220201,
+        "operationOrderedUnder57a": false,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220310,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": true,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190914,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220310,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": true,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190915,
+        "operationOrderedUnder57a": true,
+        "openingOrderYmd": 20220301,
+        "supplyYmd": 20220310,
+        "amountIsConsiderationForThatSupply": true,
+        "infrastructureSupplyUnder77b": true,
+        "courtReleasedInfrastructureSupplierBeforeSupply": false,
+        "essentialSupplyUnderCourtOrder78a": false,
+        "essentialOrderLastYmd": 0
+      },
+      "supports": true
+    }
+  ]
+}

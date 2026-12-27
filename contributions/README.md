@@ -1,8 +1,67 @@
-# One rule at a time
+# Contribute one section or a batch
+
+[Open the workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en) to reserve a task, submit drafts
+and follow feedback in the same browser. Anyone can start. See the
+[workspace guide](../intake/README.md) for session and API details.
+The instructions below cover the existing local workflow.
 
 [Copy a task for your assistant](https://matanpaul.github.io/lean-israel-law/#contribute)
 or use the [message in the README](../README.md#help-with-one-section).
 [AGENTS.md](../AGENTS.md) is the common entry point for coding assistants.
+
+## Choose an assignment
+
+Run one command in a fresh checkout of the latest main branch.
+
+```sh
+python3 tools/contribute.py start           # One section (also --size 1)
+python3 tools/contribute.py start --size 5
+python3 tools/contribute.py start --size 10
+```
+
+Each batch covers consecutive numbered entries in the same source revision,
+body or schedule, and heading path. Existing files, active reservations and
+skipped notices interrupt a run. If no complete group fits, choose a smaller
+size. The picker never fills gaps with another law. Add `--offline` to skip
+GitHub or `--claim` to open or resume one public reservation with consent.
+Repeating `start --claim` with the same size resumes your active reservation,
+preserves edits and recreates any missing templates. Both `start --claim` and
+`claim` check upstream main first. If even one section has already landed or
+the check cannot finish, the command stops without opening an issue.
+
+Read the passages together. Check shared definitions and exceptions, then
+write a separate JSON file for each section. Keep unresolved interpretations
+visible. Run the printed `check` command with every key in order. You can
+also check an individual file by passing just its key.
+
+### Publish one pull request
+
+After the contributor approves publication, refresh main and confirm that
+none of the drafts have landed. In these commands replace `KEYS` with the
+space-separated keys printed by `start`, in source order.
+
+1. Run `python3 tools/contribute.py claim KEYS` to open or confirm one public
+   reservation covering all keys. Stop on a conflict.
+2. Commit just the draft files on `codex/rule-FIRSTKEY`, substituting the first
+   key. Push this branch to your own GitHub fork (or the project as owner).
+3. For completed work run `python3 tools/contribute.py submit KEYS`. This
+   reruns Lean, checks ownership and compares the pushed branch to current main.
+   The branch must be up to date and add exactly the checked files. The command
+   opens one public PR, with a section-by-section summary and one closing link.
+   It never commits, pushes or merges. For a requested draft PR, use GitHub's
+   draft option instead. Update an existing PR on the same branch.
+
+Reviewers can comment on each file separately. GitHub merges the entire PR
+together. Resolve outstanding feedback or move unfinished files out of the PR
+before merging. A merged draft still needs human interpretation review.
+
+[Local MCP tools](../mcp/README.md#local-contribution-tools) follow the same workflow.
+
+Use `python3 tools/contribute.py status --pr NUMBER` to read the discussion,
+the current head's `ruleReview` checks and annotations, review summaries and
+inline threads, including their location and resolution
+state. For threads longer than 100 comments, `moreRepliesAt` links to the
+files view for the remaining replies.
 
 ## Draft format
 
@@ -24,8 +83,8 @@ The revision and line distinguish numbered items even when numbering restarts.
 - Use `and`, `or`, `not`, parentheses and natural-number comparisons
   (`== != < > <= >=`). Addition and multiplication by a constant on the right
   are supported. No function calls, user Lean or arbitrary Python are executed.
-- Each `examples` entry contains a complete `input` object and a boolean
-  `supports`. Include both outcomes. Try equality, just over the boundary,
+- Supply 2–24 examples covering both outcomes. Each `examples` entry contains
+  a complete `input` object and a boolean `supports`. Try equality, just over the boundary,
   an exception and a plausible competing reading.
 
 Run `python3 tools/contribute.py check R2934042L109` or omit the key for all drafts.
@@ -33,6 +92,55 @@ The command emits inspectable Lean under `build/`. Lean checks the implication a
 replays the examples. It cannot establish correspondence with the Hebrew, the
 completeness of a section or whether a law applies today. Every draft is provisional.
 The separate [human review process](../CONTRIBUTING.md) remains unchanged.
+
+## Rule review
+
+On pull requests, **CI / Rule review** tests added and edited draft JSON against
+the base branch's sources, checker and [reviewer cases](review-cases.json).
+Run it locally in a virtual environment with the same keys as the Lean check.
+
+```sh
+python3 -m venv build/review-env
+build/review-env/bin/python -m pip install -r tools/requirements-discovery.txt
+build/review-env/bin/python tools/review_drafts.py --json R2934042L109
+```
+
+Omit `--json` for text. To review a branch from a trusted checkout, use
+`--diff BASE HEAD` with two commits in the same repository. Use the merge base
+for BASE or compare the PR merge commit with its first parent. The checker reads
+committed blobs. It exits with status 1 for errors. Warnings invite human review.
+
+- **Assertion or reviewer case.** Replay the reported input. Compare `expected`
+  with `actual` and reread the cited passage and the draft's limits. Correct
+  the rule or explain the disputed assumption to the reviewer.
+- **Coverage.** A changed rule still passes every submitted example. For
+  example, tests at ages 17 and 19 cannot distinguish `age >= 18` from
+  `age > 18`. The check also tries ignoring each Boolean fact or comparison,
+  reversing Boolean facts and changing logical operators. The two outputs describe how the formulas
+  behave. Decide the expected result from the source before adding a test.
+- **Inactive fact or vacuous requirement.** Explain why an input can never
+  affect the answer, or fix the condition. A requirement that is always true
+  needs a meaningful replacement.
+
+Rerun both checks and update the existing PR. The command above and
+`contribute.py status --pr NUMBER` expose failures to agents without posting
+a comment. An empty `ruleReview` list means no matching check was found.
+Use the job summary for the full report. Passing still leaves interpretation,
+omitted exceptions and assumptions to human reviewers.
+
+Reviewers can add a case in a separate change using the pinned `source`, a
+`given` object, a Boolean `supports` and a short `reason`. An omitted input
+means the expectation must hold for **every** value of that fact. Use complete
+inputs when only a single example is justified. Missing or retyped inputs
+require a reviewer to check the mapping. A scope change may require changing
+the case. Never change a case just to make a submission pass.
+
+## Discover missing examples
+
+The optional [Z3 discovery scan](DISCOVERY.md) searches for boundary changes
+that existing examples miss. Lean replays the proposed cases. The scan also
+checks for inputs that never affect support and explores the linked scenarios
+below. It leaves all drafts unchanged.
 
 ## Testing how sections interact
 
@@ -63,7 +171,10 @@ Use `start --offline` without GitHub. No AI service, API key or account is
 needed for local drafting or checking. Lean uses the repository’s pinned toolchain.
 
 A public `[Lean] KEY` issue reserves a task for seven days from creation.
-The earliest open claim wins on collision. Close an abandoned reservation to
+A batch uses one issue with all five or ten keys separated by single spaces
+after `[Lean] `. Update older checkouts before selecting work so they recognize
+these titles. The earliest live issue wins. A later overlapping batch reserves
+none of its keys while the earlier reservation is active. Close an abandoned reservation to
 release it early. Recheck your reservation before publishing. Local drafts are
 never overwritten. Drafts merged at the same path leave the queue automatically.
 These reservations are advisory. Multiple offline volunteers can pick the same
@@ -74,7 +185,11 @@ task. Review overlapping approaches together rather than counting both.
 `python3 tools/contribute.py status` counts staged numbered sections and local
 drafts. The first six laws cover 172 numbered sections. The second wave adds
 557 across 16 employment laws. The [third wave](#third-wave--december-2026) adds
-880 across 17 laws, bringing the total to 1,609 numbered entries in 39 laws.
+880 across 17 laws. The [fourth wave](#fourth-wave--december-2026) adds 819 across
+eight instruments. The [fifth wave](#fifth-wave--december-2026) adds 2,286 across
+four instruments. The [sixth wave](#sixth-wave--december-2026) adds 2,180 across
+17 instruments. The [seventh wave](#seventh-wave--december-2026) adds 2,260 across
+31 instruments, bringing the total to 9,154 numbered entries in 99 sources.
 Only staged sources enter automatic selection. All other legislation remains
 searchable. No separate download is needed.
 
@@ -142,6 +257,178 @@ Try reviewing a question from one of these groups.
 | [חוק הערבות](sources/2935261.txt) | 283102 | [2935261](https://he.wikisource.org/w/index.php?oldid=2935261) | 34 | 34 |
 | [חוק חוזה הביטוח](sources/3081331.txt) | 321111 | [3081331](https://he.wikisource.org/w/index.php?oldid=3081331) | 79 | 79 |
 | **Total** | | | **880** | **821** |
+
+### Fourth wave · December 2026
+
+The Insolvency and Economic Rehabilitation Law and its five named implementing
+texts contribute 720 tasks. Two related texts add 79. The court fee regulations
+cite §356(3) of the law in their preamble. The employee insurance regulations
+are issued under the National Insurance Law and deal with insolvency claims.
+Each file is complete, including the court fee rules for other proceedings.
+
+The picker offers 799 tasks before drafts and reservations. It skips 14
+consolidation notes in [§§359–372](sources/3099035.txt#L2512) and six repealed,
+expired or deleted entries. The court fee schedule contributes 49 tasks.
+Tables and other material without a recognized section label remain in the
+source for context. Check the path and line when labels repeat.
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק חדלות פירעון ושיקום כלכלי](sources/3099035.txt) | 348321 | [3099035](https://he.wikisource.org/w/index.php?oldid=3099035) | 412 | 398 |
+| [תקנות חדלות פירעון ושיקום כלכלי](sources/3084725.txt) | 367590 | [3084725](https://he.wikisource.org/w/index.php?oldid=3084725) | 265 | 265 |
+| [תקנות חדלות פירעון ושיקום כלכלי (אגרות)](sources/2981485.txt) | 367312 | [2981485](https://he.wikisource.org/w/index.php?oldid=2981485) | 10 | 9 |
+| [תקנות חדלות פירעון ושיקום כלכלי (כללים לעניין גיבוש רשימת נאמנים)](sources/2930855.txt) | 385126 | [2930855](https://he.wikisource.org/w/index.php?oldid=2930855) | 34 | 34 |
+| [תקנות חדלות פירעון ושיקום כלכלי (הכשרה להתנהלות כלכלית נכונה)](sources/2930773.txt) | 1706583 | [2930773](https://he.wikisource.org/w/index.php?oldid=2930773) | 6 | 6 |
+| [כללי חדלות פירעון ושיקום כלכלי (נהלים לעניין ישיבות גיבוש הסדרי תשלומים שמנהל נציג רשם בהליכי חדלות פירעון)](sources/2934562.txt) | 1714202 | [2934562](https://he.wikisource.org/w/index.php?oldid=2934562) | 8 | 8 |
+| [תקנות בתי המשפט (אגרות)](sources/2996634.txt) | 296166 | [2996634](https://he.wikisource.org/w/index.php?oldid=2996634) | 79 | 74 |
+| [תקנות הביטוח הלאומי (ביטוח זכויות עובדים בהליכי חדלות פירעון)](sources/3085068.txt) | 1755716 | [3085068](https://he.wikisource.org/w/index.php?oldid=3085068) | 5 | 5 |
+| **Total** | | | **819** | **799** |
+
+### Fifth wave · December 2026
+
+Four complete texts on planning, building permits and land add 1,966 tasks
+before drafts and reservations. The picker skips 320 repeal, deletion,
+expiry and consolidation notices. To stage the same texts from the matching
+snapshot, run `python3 tools/contribute.py stage 6199 286483 324242 6231`.
+
+The permit regulations use dotted numbers such as
+[3.2.1.17](sources/3098661.txt#L1058). The packet keeps the full number.
+Check the heading path and source line as well. Item 2.01 appears in both
+the [second schedule](sources/3098661.txt#L376) and the
+[fifth schedule](sources/3098661.txt#L8065). The picker keeps the parts of
+the second schedule together under `sch2` even where their headings are at
+the same level as the schedule heading. HTML comments may contain earlier wording.
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק התכנון והבניה](sources/3099041.txt) | 6199 | [3099041](https://he.wikisource.org/w/index.php?oldid=3099041) | 651 | 606 |
+| [תקנות התכנון והבניה (בקשה להיתר, תנאיו ואגרות)](sources/3098661.txt) | 286483 | [3098661](https://he.wikisource.org/w/index.php?oldid=3098661) | 1,205 | 936 |
+| [תקנות התכנון והבנייה (רישוי בנייה)](sources/3024042.txt) | 324242 | [3024042](https://he.wikisource.org/w/index.php?oldid=3024042) | 187 | 185 |
+| [חוק המקרקעין](sources/2962156.txt) | 6231 | [2962156](https://he.wikisource.org/w/index.php?oldid=2962156) | 243 | 239 |
+| **Total** | | | **2,286** | **1,966** |
+
+### Sixth wave · December 2026
+
+The 17 texts below add 2,001 selectable tasks on road use, accessible travel,
+public transport, vehicle services, insurance and compensation. This includes
+203 schedule entries and excludes 179 notices. Before drafts or reservations,
+there are 992 possible groups of five and 428 groups of ten. These groups
+overlap, so taking a section can remove several choices.
+
+- For a short assignment, compare [the parking conditions](sources/2961370.txt#L22)
+  with [the exceptions](sources/2961370.txt#L30).
+- The Traffic Ordinance contains [two versions](sources/3099039.txt#L1386)
+  of §69א. Read the [commencement note](sources/3099039.txt#L1394) before
+  choosing the facts for a rule. Keep the line number in the citation.
+- For schedule items, use the Hebrew heading in `path`. The `context` field
+  counts schedules in source order. In the Traffic Regulations, a separate
+  [schedule 14A](sources/3102746.txt#L7925) means that
+  [schedule 15](sources/3102746.txt#L8017) has the internal key `sch16`.
+
+To reproduce the wave from the matching snapshot, run
+
+```sh
+python3 tools/contribute.py stage 286439 286539 1720285 326163 316974 358272 318924 294834 457634 \
+  317727 322721 266599 322502 325008 317233 286274 294933
+```
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [פקודת התעבורה](sources/3099039.txt) | 286439 | [3099039](https://he.wikisource.org/w/index.php?oldid=3099039) | 272 | 257 |
+| [תקנות התעבורה](sources/3102746.txt) | 286539 | [3102746](https://he.wikisource.org/w/index.php?oldid=3102746) | 1,038 | 918 |
+| [חוק הפרות תעבורה מינהליות](sources/3079192.txt) | 1720285 | [3079192](https://he.wikisource.org/w/index.php?oldid=3079192) | 64 | 55 |
+| [חוק לייעול הפיקוח והאכיפה העירוניים ברשויות המקומיות (תעבורה)](sources/2984883.txt) | 326163 | [2984883](https://he.wikisource.org/w/index.php?oldid=2984883) | 27 | 25 |
+| [חוק חניה לנכים](sources/2961370.txt) | 316974 | [2961370](https://he.wikisource.org/w/index.php?oldid=2961370) | 13 | 12 |
+| [חוק הסעה בטיחותית לילדים ולפעוטות עם מוגבלות](sources/2934226.txt) | 358272 | [2934226](https://he.wikisource.org/w/index.php?oldid=2934226) | 10 | 10 |
+| [חוק תעריפי התחבורה הציבורית](sources/2934456.txt) | 318924 | [2934456](https://he.wikisource.org/w/index.php?oldid=2934456) | 4 | 4 |
+| [פקודת מסילות הברזל](sources/3082725.txt) | 294834 | [3082725](https://he.wikisource.org/w/index.php?oldid=3082725) | 150 | 141 |
+| [חוק רכבת תחתית (מטרו)](sources/3099001.txt) | 457634 | [3099001](https://he.wikisource.org/w/index.php?oldid=3099001) | 125 | 125 |
+| [פקודת ביטוח רכב מנועי](sources/2968540.txt) | 317727 | [2968540](https://he.wikisource.org/w/index.php?oldid=2968540) | 61 | 53 |
+| [חוק פיצויים לנפגעי תאונות דרכים](sources/2968536.txt) | 322721 | [2968536](https://he.wikisource.org/w/index.php?oldid=2968536) | 46 | 40 |
+| [חוק נפגעי תאונות דרכים (סיוע לבני משפחה)](sources/2934248.txt) | 266599 | [2934248](https://he.wikisource.org/w/index.php?oldid=2934248) | 9 | 9 |
+| [חוק מכירת רכב משומש (זכאות למידע וגילוי נאות)](sources/2934418.txt) | 322502 | [2934418](https://he.wikisource.org/w/index.php?oldid=2934418) | 9 | 9 |
+| [חוק רישוי שירותים ומקצועות בענף הרכב](sources/3085783.txt) | 325008 | [3085783](https://he.wikisource.org/w/index.php?oldid=3085783) | 256 | 253 |
+| [חוק הרשות הלאומית לבטיחות בדרכים](sources/2953051.txt) | 317233 | [2953051](https://he.wikisource.org/w/index.php?oldid=2953051) | 46 | 42 |
+| [חוק כביש אגרה (כביש ארצי לישראל)](sources/2978932.txt) | 286274 | [2978932](https://he.wikisource.org/w/index.php?oldid=2978932) | 24 | 23 |
+| [חוק כבישי אגרה (מנהרות הכרמל)](sources/2935710.txt) | 294933 | [2935710](https://he.wikisource.org/w/index.php?oldid=2935710) | 26 | 25 |
+| **Total** | | | **2,180** | **2,001** |
+
+### Seventh wave · December 2026
+
+The [volunteer workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en)
+can offer 2,101 new sections from 31 complete texts. This includes 196 schedule
+items and 17 numbered table entries. The picker skips 159 notices. Before
+reservations or drafts, the same sections form 1,016 overlapping groups of five
+and 438 overlapping groups of ten. Each group stays under one heading.
+
+- **One section.** In [pupil rights §11](sources/2967323.txt#L69), identify
+  whose conduct the rule concerns. Keep it distinct from §10 on discipline.
+- **Related provisions.** Compare [income support eligibility](sources/3073764.txt#L56)
+  with [its exceptions](sources/3073764.txt#L83). State which route the draft covers.
+- **Source details.** Keep the table heading when reading
+  [National Insurance table XIV](sources/3103918.txt#L4676) or
+  [table XVIII](sources/3103918.txt#L4925). Both have an item 1.
+  Preserve the line number for repeated provisions such as
+  [§20 at line 88](sources/3024225.txt#L88) and
+  [§20 at line 96](sources/3024225.txt#L96). Check the applicable version
+  before modeling a case.
+
+To reproduce this wave from the matching snapshot, run
+
+```sh
+python3 tools/contribute.py stage 283836 461251 457127 459388 383946 405639 313885 464037 461158 318065 317567 \
+  248 6192 286206 337632 345027 468992 321122 317612 471589 \
+  5174 320187 284631 358636 359876 246944 281426 364305 328496 5535 286332
+```
+
+#### Benefits and income
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק הביטוח הלאומי](sources/3103918.txt) | 283836 | [3103918](https://he.wikisource.org/w/index.php?oldid=3103918) | 579 | 522 |
+| [תקנות הביטוח הלאומי (ביטוח מפני פגיעה בעבודה)](sources/2932409.txt) | 461251 | [2932409](https://he.wikisource.org/w/index.php?oldid=2932409) | 56 | 45 |
+| [תקנות הביטוח הלאומי (אמהות)](sources/2980497.txt) | 457127 | [2980497](https://he.wikisource.org/w/index.php?oldid=2980497) | 13 | 8 |
+| [תקנות הביטוח הלאומי (מענק למובטל שעובד בעבודה מועדפת)](sources/2980509.txt) | 459388 | [2980509](https://he.wikisource.org/w/index.php?oldid=2980509) | 14 | 12 |
+| [תקנות הביטוח הלאומי (ילד נכה)](sources/2931572.txt) | 383946 | [2931572](https://he.wikisource.org/w/index.php?oldid=2931572) | 14 | 13 |
+| [תקנות הביטוח הלאומי (שיקום מקצועי)](sources/2935001.txt) | 405639 | [2935001](https://he.wikisource.org/w/index.php?oldid=2935001) | 11 | 10 |
+| [חוק הבטחת הכנסה](sources/3073764.txt) | 313885 | [3073764](https://he.wikisource.org/w/index.php?oldid=3073764) | 54 | 51 |
+| [תקנות הבטחת הכנסה](sources/3073765.txt) | 464037 | [3073765](https://he.wikisource.org/w/index.php?oldid=3073765) | 27 | 27 |
+| [תקנות הבטחת הכנסה (כללי הזכאות והוראות ביצוע)](sources/2932354.txt) | 461158 | [2932354](https://he.wikisource.org/w/index.php?oldid=2932354) | 25 | 25 |
+| [חוק המזונות (הבטחת תשלום)](sources/2935512.txt) | 318065 | [2935512](https://he.wikisource.org/w/index.php?oldid=2935512) | 35 | 34 |
+| [חוק סיוע למשפחות שבראשן הורה עצמאי](sources/2969253.txt) | 317567 | [2969253](https://he.wikisource.org/w/index.php?oldid=2969253) | 8 | 6 |
+| **Total** | | | **836** | **753** |
+
+#### Health and access
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק ביטוח בריאות ממלכתי](sources/3081404.txt) | 248 | [3081404](https://he.wikisource.org/w/index.php?oldid=3081404) | 170 | 162 |
+| [חוק זכויות החולה](sources/2970208.txt) | 6192 | [2970208](https://he.wikisource.org/w/index.php?oldid=2970208) | 49 | 46 |
+| [חוק שוויון זכויות לאנשים עם מוגבלות](sources/3098664.txt) | 286206 | [3098664](https://he.wikisource.org/w/index.php?oldid=3098664) | 163 | 149 |
+| [תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות)](sources/3084941.txt) | 337632 | [3084941](https://he.wikisource.org/w/index.php?oldid=3084941) | 117 | 117 |
+| [תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירותי בריאות ולמקומות נתינתם)](sources/3102686.txt) | 345027 | [3102686](https://he.wikisource.org/w/index.php?oldid=3102686) | 86 | 86 |
+| [חוק שירותי רווחה לאנשים עם מוגבלות](sources/2931004.txt) | 468992 | [2931004](https://he.wikisource.org/w/index.php?oldid=2931004) | 45 | 43 |
+| [חוק שירותי הסעד](sources/2935537.txt) | 321122 | [2935537](https://he.wikisource.org/w/index.php?oldid=2935537) | 15 | 15 |
+| [חוק מעונות יום שיקומיים](sources/2934194.txt) | 317612 | [2934194](https://he.wikisource.org/w/index.php?oldid=2934194) | 19 | 19 |
+| [תקנות מעונות יום שיקומיים (רישוי, סל שירותים לפעוטות עם מוגבלות ותנאי טיפול בהם)](sources/2932109.txt) | 471589 | [2932109](https://he.wikisource.org/w/index.php?oldid=2932109) | 47 | 47 |
+| **Total** | | | **711** | **684** |
+
+#### Children and education
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק הכשרות המשפטית והאפוטרופסות](sources/3024225.txt) | 5174 | [3024225](https://he.wikisource.org/w/index.php?oldid=3024225) | 151 | 146 |
+| [חוק אומנה לילדים](sources/3079780.txt) | 320187 | [3079780](https://he.wikisource.org/w/index.php?oldid=3079780) | 111 | 94 |
+| [חוק אימוץ ילדים](sources/2996600.txt) | 284631 | [2996600](https://he.wikisource.org/w/index.php?oldid=2996600) | 88 | 87 |
+| [חוק הפיקוח על מעונות יום לפעוטות](sources/2933962.txt) | 358636 | [2933962](https://he.wikisource.org/w/index.php?oldid=2933962) | 79 | 71 |
+| [חוק התקנת מצלמות לשם הגנה על פעוטות במעונות יום לפעוטות](sources/2934082.txt) | 359876 | [2934082](https://he.wikisource.org/w/index.php?oldid=2934082) | 42 | 40 |
+| [חוק לימוד חובה](sources/3020664.txt) | 246944 | [3020664](https://he.wikisource.org/w/index.php?oldid=3020664) | 34 | 26 |
+| [חוק חינוך ממלכתי](sources/2992506.txt) | 281426 | [2992506](https://he.wikisource.org/w/index.php?oldid=2992506) | 43 | 42 |
+| [תקנות לימוד חובה וחינוך ממלכתי (רישום)](sources/2965464.txt) | 364305 | [2965464](https://he.wikisource.org/w/index.php?oldid=2965464) | 67 | 66 |
+| [חוק חינוך מיוחד](sources/2967452.txt) | 328496 | [2967452](https://he.wikisource.org/w/index.php?oldid=2967452) | 34 | 33 |
+| [חוק זכויות התלמיד](sources/2967323.txt) | 5535 | [2967323](https://he.wikisource.org/w/index.php?oldid=2967323) | 21 | 18 |
+| [חוק זכויות הסטודנט](sources/3037792.txt) | 286332 | [3037792](https://he.wikisource.org/w/index.php?oldid=3037792) | 43 | 41 |
+| **Total** | | | **713** | **664** |
 
 ### Adding another wave
 

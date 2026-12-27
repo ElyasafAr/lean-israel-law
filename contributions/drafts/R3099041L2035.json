@@ -1,0 +1,176 @@
+{
+  "source": "R3099041L2035:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא היתה אפשרות לשמור על מלוא היחסיות כאמור, יהיה מקבל ההקצאה, ששווי מגרשו החדש נמוך ביחס משוויו של מגרשו הקודם, זכאי לקבל מהועדה המקומית תשלום ההפרש",
+  "effect": "Tests whether an allotment recipient in a new division that not all concerned owners agreed to, and whose plot is not mortgaged, is entitled to payment of the difference from the local committee. This is supported when full proportionality could not be kept and the recipient's new plot has a lower relative value than the previous one.",
+  "limits": "Covers only the receiving side of section 122(3). The reverse duty of a recipient whose relative value rose to pay the committee is not modeled, nor are paragraphs (1), (2) and (5). The two shares are each plot's value relative to the total value of all previous plots and of all new plots, given in parts per million from an outside valuation; differences lost in rounding are not seen, and the amount payable is not computed. fullProportionalityImpossible is the decision of the planning institution that may approve the plan, or of the arbitrator if the question was referred to one under paragraph (4); it is not inferred from the shares. The test is whether all concerned owners consented, so a recipient who personally agreed is still covered when another concerned owner did not. Requiring the new division to be in force (section 124) is a cautious assumption; section 122 does not say when payment falls due. Whether a three-dimensional-lot division under section 121(3) counts is for the person classifying isNewDivisionUnderPlan. recipientPlotMortgaged is true if a mortgage is on the recipient's previous plot or on the plot allotted instead (section 126(a) moves it there) when the payment is due. Section 128 then has the committee deposit the sum in the District Court, which decides who receives it in view of the rights of the owner and the mortgagee, so the rule claims nothing about what the recipient gets. Interest and linkage under section 265A, limitation and transition provisions of later amendments are not modeled or reviewed. A failed test leaves other grounds open.",
+  "facts": {
+    "isNewDivisionUnderPlan": "Bool",
+    "newDivisionInForce": "Bool",
+    "allConcernedOwnersConsented": "Bool",
+    "isAllotmentRecipient": "Bool",
+    "recipientPlotMortgaged": "Bool",
+    "fullProportionalityImpossible": "Bool",
+    "previousSharePerMillion": "Nat",
+    "newSharePerMillion": "Nat"
+  },
+  "when": "isNewDivisionUnderPlan and newDivisionInForce and not allConcernedOwnersConsented and isAllotmentRecipient and not recipientPlotMortgaged and fullProportionalityImpossible and newSharePerMillion < previousSharePerMillion",
+  "requires": "not allConcernedOwnersConsented and not recipientPlotMortgaged and newSharePerMillion < previousSharePerMillion",
+  "examples": [
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 90000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 99999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 100001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 140000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": true,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 90000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": false,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 90000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": false,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 90000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": false,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 90000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": false,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 90000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": false,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 1,
+        "newSharePerMillion": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNewDivisionUnderPlan": true,
+        "newDivisionInForce": true,
+        "allConcernedOwnersConsented": false,
+        "isAllotmentRecipient": true,
+        "recipientPlotMortgaged": true,
+        "fullProportionalityImpossible": true,
+        "previousSharePerMillion": 100000,
+        "newSharePerMillion": 90000
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "source": "R2962156L718:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "במידה שלפי חוק זה חלה התיישנות במקרקעי ציבור שאינם מקרקעי יעוד, לא תתחיל תקופת ההתיישנות לפני היום שנרשמו על שם בעליהם.",
+  "effect": "§113(b) bars the proposed start of a prescription period on non-designated public land because it is before registration in the owners' name.",
+  "limits": "Days are whole numbers on one calendar; registrationDay is ignored when the land is not registered in the owners' name. Treats never-registered land as not yet reaching the start day, an inference from the wording. §162(2) says this Law does not cancel or change the law on prescription in unsettled land that existed before it took effect; priorUnsettledLandLawGoverns marks that case, and the rule then concludes nothing. How §162(2) and §113(b) interact is unresolved. Never-registered land is ordinarily unsettled (§1), so the unregistered branch applies only where that earlier law is judged not to govern. Prescription claims already available before 1 January 1970 (§159(b)) and periods starting before then are not addressed. Whether prescription otherwise applies under this Law, public and designated status, and which registration counts are judged outside the rule. Designated land is outside §113(b): §113(a) excludes prescription there altogether, so a false result is not permission to run time. §113(c) (no §94 easement on public land) is not modeled. A false result does not set the actual start day.",
+  "facts": {
+    "publicLand": "Bool",
+    "designatedLand": "Bool",
+    "prescriptionOtherwiseApplies": "Bool",
+    "priorUnsettledLandLawGoverns": "Bool",
+    "registeredInOwnersName": "Bool",
+    "registrationDay": "Nat",
+    "proposedStartDay": "Nat"
+  },
+  "when": "publicLand and not designatedLand and prescriptionOtherwiseApplies and not priorUnsettledLandLawGoverns and (not registeredInOwnersName or proposedStartDay < registrationDay)",
+  "requires": "publicLand and not designatedLand and (not registeredInOwnersName or proposedStartDay < registrationDay)",
+  "examples": [
+    {
+      "input": {
+        "publicLand": true,
+        "designatedLand": false,
+        "prescriptionOtherwiseApplies": true,
+        "priorUnsettledLandLawGoverns": false,
+        "registeredInOwnersName": true,
+        "registrationDay": 1000,
+        "proposedStartDay": 999
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicLand": true,
+        "designatedLand": false,
+        "prescriptionOtherwiseApplies": true,
+        "priorUnsettledLandLawGoverns": false,
+        "registeredInOwnersName": true,
+        "registrationDay": 1000,
+        "proposedStartDay": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicLand": true,
+        "designatedLand": false,
+        "prescriptionOtherwiseApplies": true,
+        "priorUnsettledLandLawGoverns": false,
+        "registeredInOwnersName": true,
+        "registrationDay": 1000,
+        "proposedStartDay": 1001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicLand": true,
+        "designatedLand": false,
+        "prescriptionOtherwiseApplies": true,
+        "priorUnsettledLandLawGoverns": false,
+        "registeredInOwnersName": false,
+        "registrationDay": 0,
+        "proposedStartDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicLand": true,
+        "designatedLand": true,
+        "prescriptionOtherwiseApplies": true,
+        "priorUnsettledLandLawGoverns": false,
+        "registeredInOwnersName": true,
+        "registrationDay": 1000,
+        "proposedStartDay": 999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicLand": false,
+        "designatedLand": false,
+        "prescriptionOtherwiseApplies": true,
+        "priorUnsettledLandLawGoverns": false,
+        "registeredInOwnersName": true,
+        "registrationDay": 1000,
+        "proposedStartDay": 999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicLand": true,
+        "designatedLand": false,
+        "prescriptionOtherwiseApplies": false,
+        "priorUnsettledLandLawGoverns": false,
+        "registeredInOwnersName": true,
+        "registrationDay": 1000,
+        "proposedStartDay": 999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicLand": true,
+        "designatedLand": false,
+        "prescriptionOtherwiseApplies": true,
+        "priorUnsettledLandLawGoverns": true,
+        "registeredInOwnersName": false,
+        "registrationDay": 0,
+        "proposedStartDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicLand": true,
+        "designatedLand": false,
+        "prescriptionOtherwiseApplies": true,
+        "priorUnsettledLandLawGoverns": true,
+        "registeredInOwnersName": true,
+        "registrationDay": 1000,
+        "proposedStartDay": 999
+      },
+      "supports": false
+    }
+  ]
+}

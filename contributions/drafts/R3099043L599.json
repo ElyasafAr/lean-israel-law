@@ -2,20 +2,22 @@
   "source": "R3099043L599:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "עוסק או מי מטעמו לא יפנה בפנייה שיווקית לצרכן שמספר הטלפון שלו רשום במאגר, לרבות במטרה לשכנעו להסיר את מספר הטלפון שלו מהמאגר.",
   "effect": "The dealer must not make the marketing approach.",
-  "limits": "Covers §16ג(א). The exceptions in the Sixth Schedule are supplied as one fact. Sanctions and attribution to a principal are not modeled.",
+  "limits": "Covers §16ג(א). The exceptions in the Sixth Schedule are supplied as one fact. Sanctions and attribution to a principal are not modeled. Assume the marketing concerns an excluded service under §39, such as a service by a banking corporation. The flag requires classification of this service and provider. It does not exempt every offer by a bank or address duties under other laws.",
   "facts": {
     "marketingApproachByDealerOrOnBehalf": "Bool",
     "numberListedInDatabase": "Bool",
-    "sixthScheduleException": "Bool"
+    "sixthScheduleException": "Bool",
+    "excludedServiceUnder39": "Bool"
   },
-  "when": "marketingApproachByDealerOrOnBehalf and numberListedInDatabase and not sixthScheduleException",
+  "when": "(marketingApproachByDealerOrOnBehalf and numberListedInDatabase and not sixthScheduleException) and not (excludedServiceUnder39)",
   "requires": "numberListedInDatabase",
   "examples": [
     {
       "input": {
         "marketingApproachByDealerOrOnBehalf": true,
         "numberListedInDatabase": true,
-        "sixthScheduleException": false
+        "sixthScheduleException": false,
+        "excludedServiceUnder39": false
       },
       "supports": true
     },
@@ -23,7 +25,8 @@
       "input": {
         "marketingApproachByDealerOrOnBehalf": true,
         "numberListedInDatabase": true,
-        "sixthScheduleException": true
+        "sixthScheduleException": true,
+        "excludedServiceUnder39": false
       },
       "supports": false
     },
@@ -31,7 +34,8 @@
       "input": {
         "marketingApproachByDealerOrOnBehalf": true,
         "numberListedInDatabase": false,
-        "sixthScheduleException": false
+        "sixthScheduleException": false,
+        "excludedServiceUnder39": false
       },
       "supports": false
     },
@@ -39,7 +43,17 @@
       "input": {
         "marketingApproachByDealerOrOnBehalf": false,
         "numberListedInDatabase": true,
-        "sixthScheduleException": false
+        "sixthScheduleException": false,
+        "excludedServiceUnder39": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marketingApproachByDealerOrOnBehalf": true,
+        "numberListedInDatabase": true,
+        "sixthScheduleException": false,
+        "excludedServiceUnder39": true
       },
       "supports": false
     }

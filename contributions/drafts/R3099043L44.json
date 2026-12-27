@@ -2,20 +2,32 @@
   "source": "R3099043L44:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": ": (א) לא יעשה עוסק דבר – במעשה או במחדל, בכתב או בעל פה או בכל דרך אחרת לרבות לאחר מועד ההתקשרות בעסקה – העלול להטעות צרכן בכל ענין מהותי בעסקה (להלן – הטעיה);",
   "effect": "The dealer's act or omission is prohibited deception.",
-  "limits": "Covers the general rule in §2(a). The listed matters deemed material are not modeled, so materiality is an input.",
+  "limits": "Covers the general rule in §2(a). The listed matters deemed material are not modeled, so materiality is an input. Section 29 requires a qualifying sale by a court, execution office, other statutory authority or on behalf of the state, with the required disclosure and both warnings about unknown characteristics and lack of responsibility. A sale by itself is insufficient. Under §39 the four provider categories take their statutory meanings and exclude services only.",
   "facts": {
     "isDealer": "Bool",
     "likelyToMisleadConsumer": "Bool",
-    "concernsMaterialMatterOfTransaction": "Bool"
+    "concernsMaterialMatterOfTransaction": "Bool",
+    "isService": "Bool",
+    "bankingCorporation": "Bool",
+    "insurerOrAgent": "Bool",
+    "financialServicesProvider": "Bool",
+    "paymentCompany": "Bool",
+    "exemptSaleUnder29": "Bool"
   },
-  "when": "isDealer and likelyToMisleadConsumer and concernsMaterialMatterOfTransaction",
+  "when": "(isDealer and likelyToMisleadConsumer and concernsMaterialMatterOfTransaction) and (not (isService and (bankingCorporation or insurerOrAgent or financialServicesProvider or paymentCompany))) and not exemptSaleUnder29",
   "requires": "isDealer",
   "examples": [
     {
       "input": {
         "isDealer": true,
         "likelyToMisleadConsumer": true,
-        "concernsMaterialMatterOfTransaction": true
+        "concernsMaterialMatterOfTransaction": true,
+        "isService": true,
+        "bankingCorporation": false,
+        "insurerOrAgent": false,
+        "financialServicesProvider": false,
+        "paymentCompany": false,
+        "exemptSaleUnder29": false
       },
       "supports": true
     },
@@ -23,7 +35,13 @@
       "input": {
         "isDealer": true,
         "likelyToMisleadConsumer": false,
-        "concernsMaterialMatterOfTransaction": true
+        "concernsMaterialMatterOfTransaction": true,
+        "isService": true,
+        "bankingCorporation": false,
+        "insurerOrAgent": false,
+        "financialServicesProvider": false,
+        "paymentCompany": false,
+        "exemptSaleUnder29": false
       },
       "supports": false
     },
@@ -31,7 +49,13 @@
       "input": {
         "isDealer": true,
         "likelyToMisleadConsumer": true,
-        "concernsMaterialMatterOfTransaction": false
+        "concernsMaterialMatterOfTransaction": false,
+        "isService": true,
+        "bankingCorporation": false,
+        "insurerOrAgent": false,
+        "financialServicesProvider": false,
+        "paymentCompany": false,
+        "exemptSaleUnder29": false
       },
       "supports": false
     },
@@ -39,7 +63,97 @@
       "input": {
         "isDealer": false,
         "likelyToMisleadConsumer": true,
-        "concernsMaterialMatterOfTransaction": true
+        "concernsMaterialMatterOfTransaction": true,
+        "isService": true,
+        "bankingCorporation": false,
+        "insurerOrAgent": false,
+        "financialServicesProvider": false,
+        "paymentCompany": false,
+        "exemptSaleUnder29": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDealer": true,
+        "likelyToMisleadConsumer": true,
+        "concernsMaterialMatterOfTransaction": true,
+        "isService": true,
+        "bankingCorporation": true,
+        "insurerOrAgent": false,
+        "financialServicesProvider": false,
+        "paymentCompany": false,
+        "exemptSaleUnder29": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDealer": true,
+        "likelyToMisleadConsumer": true,
+        "concernsMaterialMatterOfTransaction": true,
+        "isService": true,
+        "bankingCorporation": false,
+        "insurerOrAgent": true,
+        "financialServicesProvider": false,
+        "paymentCompany": false,
+        "exemptSaleUnder29": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDealer": true,
+        "likelyToMisleadConsumer": true,
+        "concernsMaterialMatterOfTransaction": true,
+        "isService": true,
+        "bankingCorporation": false,
+        "insurerOrAgent": false,
+        "financialServicesProvider": true,
+        "paymentCompany": false,
+        "exemptSaleUnder29": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDealer": true,
+        "likelyToMisleadConsumer": true,
+        "concernsMaterialMatterOfTransaction": true,
+        "isService": true,
+        "bankingCorporation": false,
+        "insurerOrAgent": false,
+        "financialServicesProvider": false,
+        "paymentCompany": true,
+        "exemptSaleUnder29": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDealer": true,
+        "likelyToMisleadConsumer": true,
+        "concernsMaterialMatterOfTransaction": true,
+        "isService": false,
+        "bankingCorporation": true,
+        "insurerOrAgent": false,
+        "financialServicesProvider": false,
+        "paymentCompany": false,
+        "exemptSaleUnder29": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDealer": true,
+        "likelyToMisleadConsumer": true,
+        "concernsMaterialMatterOfTransaction": true,
+        "isService": false,
+        "bankingCorporation": false,
+        "insurerOrAgent": false,
+        "financialServicesProvider": false,
+        "paymentCompany": false,
+        "exemptSaleUnder29": true
       },
       "supports": false
     }

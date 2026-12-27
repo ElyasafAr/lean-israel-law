@@ -1,0 +1,106 @@
+{
+  "source": "R3099041L328:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ואולם חבר הוועדה שתקופת כהונתו תמה יוסיף לכהן עד למינוי חבר אחר במקומו או עד למינויו מחדש, ובלבד שלא חלפו יותר משישה חודשים מעת שתמה תקופת כהונתו.",
+  "effect": "A District Committee member whose term has ended continues to serve under the holdover clause of §9(a)(1).",
+  "limits": "Covers only the holdover clause, not service within the original term or under a new appointment. Excludes the district planner and local authority representatives under §7(a)(11)-(12), whose term §9(a)(2) ties to their office; whether any holdover applies to them is not decided here. monthsSinceEndRoundedUp is an external calendar calculation that counts any part of a month as a whole month, so exactly six months is 6 and six months and one day is 7. When the term ended is an external input. Other ways service may stop (for example resignation, loss of eligibility or removal under other provisions) are not modeled. Reappointment limits under §9(a)(1), minister replacement under §9(b) and temporary substitutes under §9(c) are not formalized. A false result leaves other grounds for serving open.",
+  "facts": {
+    "wasDistrictCommitteeMember": "Bool",
+    "termEnded": "Bool",
+    "termTiedToOffice": "Bool",
+    "replacementAppointed": "Bool",
+    "reappointed": "Bool",
+    "monthsSinceEndRoundedUp": "Nat"
+  },
+  "when": "wasDistrictCommitteeMember and termEnded and not termTiedToOffice and not replacementAppointed and not reappointed and monthsSinceEndRoundedUp <= 6",
+  "requires": "termEnded and not replacementAppointed and monthsSinceEndRoundedUp <= 6",
+  "examples": [
+    {
+      "input": {
+        "wasDistrictCommitteeMember": true,
+        "termEnded": true,
+        "termTiedToOffice": false,
+        "replacementAppointed": false,
+        "reappointed": false,
+        "monthsSinceEndRoundedUp": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasDistrictCommitteeMember": true,
+        "termEnded": true,
+        "termTiedToOffice": false,
+        "replacementAppointed": false,
+        "reappointed": false,
+        "monthsSinceEndRoundedUp": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasDistrictCommitteeMember": true,
+        "termEnded": true,
+        "termTiedToOffice": false,
+        "replacementAppointed": false,
+        "reappointed": false,
+        "monthsSinceEndRoundedUp": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasDistrictCommitteeMember": true,
+        "termEnded": true,
+        "termTiedToOffice": false,
+        "replacementAppointed": true,
+        "reappointed": false,
+        "monthsSinceEndRoundedUp": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasDistrictCommitteeMember": true,
+        "termEnded": true,
+        "termTiedToOffice": false,
+        "replacementAppointed": false,
+        "reappointed": true,
+        "monthsSinceEndRoundedUp": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasDistrictCommitteeMember": true,
+        "termEnded": true,
+        "termTiedToOffice": true,
+        "replacementAppointed": false,
+        "reappointed": false,
+        "monthsSinceEndRoundedUp": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasDistrictCommitteeMember": true,
+        "termEnded": false,
+        "termTiedToOffice": false,
+        "replacementAppointed": false,
+        "reappointed": false,
+        "monthsSinceEndRoundedUp": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasDistrictCommitteeMember": false,
+        "termEnded": true,
+        "termTiedToOffice": false,
+        "replacementAppointed": false,
+        "reappointed": false,
+        "monthsSinceEndRoundedUp": 2
+      },
+      "supports": false
+    }
+  ]
+}

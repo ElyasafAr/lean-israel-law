@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L3055:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "יקבעו באופן שיאפשר ספיקה שוות ערך ל-6 החלפות אוויר לשעה מהחלל שהפיר משרת",
+  "effect": "For a smoke-release shaft with mechanical suction, sub-item (א) of item 3.5.1.5 is satisfied as to capacity when the shaft design allows an extraction flow of at least six air changes per hour of the space it serves.",
+  "limits": "Covers only the capacity sentence in (א), not the knee or motorised fire damper in (ב) or the roof termination and fan in (ג). Reads 'equivalent to 6 air changes' as a minimum, as item 3.5.1.6(ג) says 'at least 6'. A reading of exactly six is a competing reading and is not modelled. Assumes one served space with a known volume and a design flow in cubic metres per hour. Does not decide which spaces need a shaft (see 3.5.2.1), how the flow is measured or approved, or whether a rule elsewhere in these regulations sets another rate. A failed test leaves other grounds open.",
+  "facts": {
+    "hasMechanicalSuction": "Bool",
+    "servedSpaceVolumeM3": "Nat",
+    "shaftDesignFlowM3PerHour": "Nat"
+  },
+  "when": "hasMechanicalSuction and servedSpaceVolumeM3 > 0 and shaftDesignFlowM3PerHour >= servedSpaceVolumeM3 * 6",
+  "requires": "shaftDesignFlowM3PerHour > 0",
+  "examples": [
+    {
+      "input": {
+        "hasMechanicalSuction": true,
+        "servedSpaceVolumeM3": 420,
+        "shaftDesignFlowM3PerHour": 2520
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasMechanicalSuction": true,
+        "servedSpaceVolumeM3": 420,
+        "shaftDesignFlowM3PerHour": 2519
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasMechanicalSuction": true,
+        "servedSpaceVolumeM3": 420,
+        "shaftDesignFlowM3PerHour": 4200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasMechanicalSuction": true,
+        "servedSpaceVolumeM3": 1800,
+        "shaftDesignFlowM3PerHour": 10800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasMechanicalSuction": true,
+        "servedSpaceVolumeM3": 1800,
+        "shaftDesignFlowM3PerHour": 9000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasMechanicalSuction": false,
+        "servedSpaceVolumeM3": 420,
+        "shaftDesignFlowM3PerHour": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasMechanicalSuction": true,
+        "servedSpaceVolumeM3": 0,
+        "shaftDesignFlowM3PerHour": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasMechanicalSuction": true,
+        "servedSpaceVolumeM3": 420,
+        "shaftDesignFlowM3PerHour": 0
+      },
+      "supports": false
+    }
+  ]
+}

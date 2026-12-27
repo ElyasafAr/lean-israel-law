@@ -1,0 +1,163 @@
+{
+  "source": "R3099041L1506:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא תאושר אלא לאחר התייעצות עם המועצה הארצית",
+  "effect": "Supports that approval of an outline plan (תכנית מיתאר) prepared by a special committee is barred on the tested day: the plan is for a new settlement or has an objection of the §100 kind, and the National Council was not consulted before that day.",
+  "limits": "Models only the consultation condition in the last clause of §72. It does not model the other requirement of §72, the Interior Minister's approval on the recommendation of the Minister of Construction and Housing, and it does not model §109 powers or §75 (a special committee plan is treated like a district committee plan). True means only that this clause bars approval on approvalDay; it does not say the plan can be approved on any other day or by any other route. False means this passage alone does not establish the bar; another rule may still apply. The clause covers an outline plan ('תכנית מיתאר כאמור'), so a detailed plan (תכנית מפורטת) prepared by a special committee is outside it (example 7); isOutlinePlan is a legal classification given as a fact. A plan prepared by a district or local committee is outside this clause (example 8). forNewSettlement is true if the plan is for a new settlement (ישוב חדש), a term the law does not define in §72; the case of an area without a settlement meant for one (§34(א)(1)) is not read into it. objectionFiledUnderSection100 is true if a person or body entitled under §100 filed an objection to the plan; whether an objection under §73, which goes to the special committee, counts as one 'כאמור בסעיף 100', and whether it must have been filed on time, are unresolved and given as a fact. The days are whole days on one common calendar. The consultation counts only if held in full on a day before the approval day. 'לאחר' is read as strictly after, so a consultation on the same day as the approval is unresolved and is not supported (example 5). The text does not say what form the consultation takes, whether the National Council must reach a view, or whether a consultation that took place before the plan changed in a material way still counts. nationalCouncilConsulted is true only if the National Council, as a body or through its authorised committee, was consulted about this plan; consultationDay has no meaning when it is false. The law gives no remedy for an approval given in breach of the clause, so the effect on the validity of such an approval is not modelled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "preparedBySpecialCommittee": "Bool",
+    "isOutlinePlan": "Bool",
+    "forNewSettlement": "Bool",
+    "objectionFiledUnderSection100": "Bool",
+    "nationalCouncilConsulted": "Bool",
+    "consultationDay": "Nat",
+    "approvalDay": "Nat"
+  },
+  "when": "preparedBySpecialCommittee and isOutlinePlan and (forNewSettlement or objectionFiledUnderSection100) and (not nationalCouncilConsulted or approvalDay < consultationDay)",
+  "requires": "preparedBySpecialCommittee and (forNewSettlement or objectionFiledUnderSection100)",
+  "examples": [
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": true,
+        "objectionFiledUnderSection100": false,
+        "nationalCouncilConsulted": false,
+        "consultationDay": 0,
+        "approvalDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": false,
+        "objectionFiledUnderSection100": true,
+        "nationalCouncilConsulted": false,
+        "consultationDay": 0,
+        "approvalDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": true,
+        "objectionFiledUnderSection100": false,
+        "nationalCouncilConsulted": true,
+        "consultationDay": 5,
+        "approvalDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": false,
+        "objectionFiledUnderSection100": true,
+        "nationalCouncilConsulted": true,
+        "consultationDay": 12,
+        "approvalDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": false,
+        "objectionFiledUnderSection100": true,
+        "nationalCouncilConsulted": true,
+        "consultationDay": 10,
+        "approvalDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": false,
+        "objectionFiledUnderSection100": false,
+        "nationalCouncilConsulted": false,
+        "consultationDay": 0,
+        "approvalDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": false,
+        "forNewSettlement": true,
+        "objectionFiledUnderSection100": false,
+        "nationalCouncilConsulted": false,
+        "consultationDay": 0,
+        "approvalDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": false,
+        "isOutlinePlan": true,
+        "forNewSettlement": false,
+        "objectionFiledUnderSection100": true,
+        "nationalCouncilConsulted": false,
+        "consultationDay": 0,
+        "approvalDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": true,
+        "objectionFiledUnderSection100": true,
+        "nationalCouncilConsulted": true,
+        "consultationDay": 9,
+        "approvalDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": true,
+        "objectionFiledUnderSection100": true,
+        "nationalCouncilConsulted": true,
+        "consultationDay": 1,
+        "approvalDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": false,
+        "objectionFiledUnderSection100": true,
+        "nationalCouncilConsulted": true,
+        "consultationDay": 10,
+        "approvalDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preparedBySpecialCommittee": true,
+        "isOutlinePlan": true,
+        "forNewSettlement": false,
+        "objectionFiledUnderSection100": false,
+        "nationalCouncilConsulted": true,
+        "consultationDay": 12,
+        "approvalDay": 10
+      },
+      "supports": false
+    }
+  ]
+}

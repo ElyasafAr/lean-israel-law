@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L5181:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "גגו של בנין גבוה או רב-קומות יהיה שטוח או בעל שיפוע קל שאינו עולה על 10%.",
+  "effect": "The roof's slope does not comply with the roof-shape requirement of item 7.00.80(a).",
+  "limits": "Whether the building is a tall (גבוה) or multi-storey (רב-קומות) building is decided by definitions outside this passage. Whether a roof belongs to a tower, or to a structure permitted above roof level under item 7.00.81, is an external input. The 25% area cap and the local committee's view on roof shape in 7.00.81(b) are not modelled, nor are the residential construction provisions referred to in 7.00.81(c) and 7.00.83. Subsection (b) is read as exempting tower roofs and the roofs of structures permitted above roof level. The wording 'גגות מגדלים או בנינים' leaves room for other readings, including what 'towers' covers. Slope is given in whole per mille (100 = 10%), so finer fractions are not represented, and how slope is measured on a roof with several planes is not addressed. A flat roof is slope 0. A result of 'not supported' does not mean the roof or the building is approved. Other provisions, later amendments, relief or variances, and transitional rules are not considered.",
+  "facts": {
+    "isTallOrMultiStoreyBuilding": "Bool",
+    "isTowerRoof": "Bool",
+    "isRoofOfStructurePermittedAboveRoofLevel": "Bool",
+    "roofSlopePerMille": "Nat"
+  },
+  "when": "isTallOrMultiStoreyBuilding and not isTowerRoof and not isRoofOfStructurePermittedAboveRoofLevel and roofSlopePerMille > 100",
+  "requires": "isTallOrMultiStoreyBuilding and roofSlopePerMille > 0",
+  "examples": [
+    {
+      "input": {
+        "isTallOrMultiStoreyBuilding": true,
+        "isTowerRoof": false,
+        "isRoofOfStructurePermittedAboveRoofLevel": false,
+        "roofSlopePerMille": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTallOrMultiStoreyBuilding": true,
+        "isTowerRoof": false,
+        "isRoofOfStructurePermittedAboveRoofLevel": false,
+        "roofSlopePerMille": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTallOrMultiStoreyBuilding": true,
+        "isTowerRoof": false,
+        "isRoofOfStructurePermittedAboveRoofLevel": false,
+        "roofSlopePerMille": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTallOrMultiStoreyBuilding": true,
+        "isTowerRoof": false,
+        "isRoofOfStructurePermittedAboveRoofLevel": false,
+        "roofSlopePerMille": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTallOrMultiStoreyBuilding": false,
+        "isTowerRoof": false,
+        "isRoofOfStructurePermittedAboveRoofLevel": false,
+        "roofSlopePerMille": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTallOrMultiStoreyBuilding": true,
+        "isTowerRoof": true,
+        "isRoofOfStructurePermittedAboveRoofLevel": false,
+        "roofSlopePerMille": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTallOrMultiStoreyBuilding": true,
+        "isTowerRoof": false,
+        "isRoofOfStructurePermittedAboveRoofLevel": true,
+        "roofSlopePerMille": 300
+      },
+      "supports": false
+    }
+  ]
+}

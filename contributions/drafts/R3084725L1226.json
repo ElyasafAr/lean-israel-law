@@ -1,0 +1,79 @@
+{
+  "source": "R3084725L1226:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "(א) תאגיד יגיש את תגובתו לבקשת הנושה או חבר התאגיד להסדר חוב בתוך 14 ימים לכל היותר מיום שבו הומצאה לו הבקשה.\n: (ב) הנושה או חבר התאגיד שהגיש את הבקשה להסדר חוב, יגיש את תשובתו לתגובת התאגיד בתוך 7 ימים לכל היותר מיום שהומצאה לו תגובת התאגיד.\n: (ג) (((בוטלה).))\n: (ד) הורה בית המשפט על דיון בבקשה להסדר חוב במועד מוקדם מהמועד האמור בתקנת משנה (א) או (ב), יגיש התאגיד את תגובתו לא יאוחר מ-48 שעות לפני מועד הדיון, והנושה או חבר התאגיד יגיש את תשובתו לא יאוחר מ-24 שעות לפני מועד הדיון.",
+  "effect": "A corporation's response to a creditor's or member's arrangement application is filed in time: within 14 days from service on the corporation and, if the court set an earlier hearing under sub-regulation (d), also no later than 48 hours before that hearing.",
+  "limits": "Covers only the corporation's response, not the applicant's reply (7 days, or 24 hours before an early hearing), and not the affidavit, supporting documents or copies required by (e) and (f). Whether the court set a hearing under (d), meaning earlier than the date in (a) or in (b), is an input: earlyHearingOrdered also covers a hearing after day 14 but before the applicant's reply would fall due under (b). How days and hours are counted is an external rule. The 14 days are read as an outer limit that the 48-hour rule can only shorten. A hearing leaving less than 48 hours from service is unresolved. With no early hearing the hours value is ignored. An extension (e.g. reg 163) is not modeled.",
+  "facts": {
+    "creditorOrMemberApplied": "Bool",
+    "earlyHearingOrdered": "Bool",
+    "daysFromServiceToFiling": "Nat",
+    "hoursFromFilingToHearing": "Nat"
+  },
+  "when": "creditorOrMemberApplied and daysFromServiceToFiling <= 14 and (not earlyHearingOrdered or hoursFromFilingToHearing >= 48)",
+  "requires": "creditorOrMemberApplied and daysFromServiceToFiling <= 14",
+  "examples": [
+    {
+      "input": {
+        "creditorOrMemberApplied": true,
+        "earlyHearingOrdered": false,
+        "daysFromServiceToFiling": 14,
+        "hoursFromFilingToHearing": 240
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOrMemberApplied": true,
+        "earlyHearingOrdered": false,
+        "daysFromServiceToFiling": 15,
+        "hoursFromFilingToHearing": 240
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorOrMemberApplied": true,
+        "earlyHearingOrdered": false,
+        "daysFromServiceToFiling": 6,
+        "hoursFromFilingToHearing": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOrMemberApplied": true,
+        "earlyHearingOrdered": true,
+        "daysFromServiceToFiling": 8,
+        "hoursFromFilingToHearing": 48
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOrMemberApplied": true,
+        "earlyHearingOrdered": true,
+        "daysFromServiceToFiling": 8,
+        "hoursFromFilingToHearing": 47
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorOrMemberApplied": true,
+        "earlyHearingOrdered": true,
+        "daysFromServiceToFiling": 15,
+        "hoursFromFilingToHearing": 48
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorOrMemberApplied": false,
+        "earlyHearingOrdered": false,
+        "daysFromServiceToFiling": 5,
+        "hoursFromFilingToHearing": 240
+      },
+      "supports": false
+    }
+  ]
+}

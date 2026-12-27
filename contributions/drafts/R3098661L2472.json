@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L2472:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "מערכת התרעת האש תופעל בקרות אחד מאלה, או לפי משטר ההפעלה שקבע עורך הבקשה:",
+  "effect": "The fire alarm system is required to activate on the occurrence of a listed trigger event, where the application preparer has not set an activation regime.",
+  "limits": "Assumes item 3.4.7.2 of the Second Schedule applies to the building and its fire alarm system; applicability, transitional provisions and other parts of the regulations are not modelled. The text allows activation on a listed event 'or according to the activation regime set by the application preparer'. It is unresolved whether such a regime replaces the listed events or adds to them, so this rule draws no conclusion when a regime has been set. It does not model what any regime requires. Whether each event occurred (manual button pressed through a manual activation device, fire detection system activated, alert received from a flow sensor, alert received from another fire suppression system) is an external factual and technical judgment. A failed test does not mean the system must not activate. Control of other equipment (3.4.7.3) and panel alerts and detection zones (3.4.7.4) are omitted.",
+  "facts": {
+    "itemApplies": "Bool",
+    "preparerSetActivationRegime": "Bool",
+    "manualAlarmButtonActivated": "Bool",
+    "fireDetectionSystemActivated": "Bool",
+    "flowSensorAlertReceived": "Bool",
+    "otherSuppressionSystemAlertReceived": "Bool"
+  },
+  "when": "itemApplies and not preparerSetActivationRegime and (manualAlarmButtonActivated or fireDetectionSystemActivated or flowSensorAlertReceived or otherSuppressionSystemAlertReceived)",
+  "requires": "manualAlarmButtonActivated or fireDetectionSystemActivated or flowSensorAlertReceived or otherSuppressionSystemAlertReceived",
+  "examples": [
+    {
+      "input": {
+        "itemApplies": true,
+        "preparerSetActivationRegime": false,
+        "manualAlarmButtonActivated": true,
+        "fireDetectionSystemActivated": false,
+        "flowSensorAlertReceived": false,
+        "otherSuppressionSystemAlertReceived": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "preparerSetActivationRegime": false,
+        "manualAlarmButtonActivated": false,
+        "fireDetectionSystemActivated": true,
+        "flowSensorAlertReceived": false,
+        "otherSuppressionSystemAlertReceived": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "preparerSetActivationRegime": false,
+        "manualAlarmButtonActivated": false,
+        "fireDetectionSystemActivated": false,
+        "flowSensorAlertReceived": true,
+        "otherSuppressionSystemAlertReceived": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "preparerSetActivationRegime": false,
+        "manualAlarmButtonActivated": false,
+        "fireDetectionSystemActivated": false,
+        "flowSensorAlertReceived": false,
+        "otherSuppressionSystemAlertReceived": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "preparerSetActivationRegime": false,
+        "manualAlarmButtonActivated": false,
+        "fireDetectionSystemActivated": false,
+        "flowSensorAlertReceived": false,
+        "otherSuppressionSystemAlertReceived": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "preparerSetActivationRegime": true,
+        "manualAlarmButtonActivated": true,
+        "fireDetectionSystemActivated": false,
+        "flowSensorAlertReceived": false,
+        "otherSuppressionSystemAlertReceived": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": false,
+        "preparerSetActivationRegime": false,
+        "manualAlarmButtonActivated": false,
+        "fireDetectionSystemActivated": true,
+        "flowSensorAlertReceived": false,
+        "otherSuppressionSystemAlertReceived": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "preparerSetActivationRegime": false,
+        "manualAlarmButtonActivated": true,
+        "fireDetectionSystemActivated": true,
+        "flowSensorAlertReceived": true,
+        "otherSuppressionSystemAlertReceived": true
+      },
+      "supports": true
+    }
+  ]
+}

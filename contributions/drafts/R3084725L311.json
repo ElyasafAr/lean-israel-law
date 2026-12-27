@@ -1,0 +1,79 @@
+{
+  "source": "R3084725L311:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "צד לבקשה יגיש את תגובתו לבקשה למתן הוראות בתוך 14 ימים לכל היותר מיום שבו הומצאה לו הבקשה",
+  "effect": "A party's response to the trustee's request for instructions meets the general 14-day deadline of §52(a).",
+  "limits": "Covers only the §52(a) deadline for a party's response. Does not model the trustee's reply in §52(b), the 48-hour rule in §52(c) when the court orders an earlier hearing, the attachments and affidavit in §52(d), or service in §52(e). Day counting, court recess and any extension by the court are outside this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "isPartyToRequest": "Bool",
+    "earlierHearingOrdered": "Bool",
+    "daysFromServiceToResponse": "Nat"
+  },
+  "when": "isPartyToRequest and not earlierHearingOrdered and daysFromServiceToResponse <= 14",
+  "requires": "daysFromServiceToResponse <= 14",
+  "examples": [
+    {
+      "input": {
+        "isPartyToRequest": true,
+        "earlierHearingOrdered": false,
+        "daysFromServiceToResponse": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPartyToRequest": true,
+        "earlierHearingOrdered": false,
+        "daysFromServiceToResponse": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPartyToRequest": true,
+        "earlierHearingOrdered": false,
+        "daysFromServiceToResponse": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPartyToRequest": true,
+        "earlierHearingOrdered": false,
+        "daysFromServiceToResponse": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPartyToRequest": true,
+        "earlierHearingOrdered": false,
+        "daysFromServiceToResponse": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPartyToRequest": false,
+        "earlierHearingOrdered": false,
+        "daysFromServiceToResponse": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPartyToRequest": true,
+        "earlierHearingOrdered": true,
+        "daysFromServiceToResponse": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPartyToRequest": true,
+        "earlierHearingOrdered": true,
+        "daysFromServiceToResponse": 20
+      },
+      "supports": false
+    }
+  ]
+}

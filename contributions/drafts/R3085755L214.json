@@ -2,20 +2,22 @@
   "source": "R3085755L214:1ac49b2bd563ea3adf12d81133a2e5cc906b19f562867e2566f9bc56137f97ec",
   "quote": "היתה למשכיר ברירה להארכת תקופת השכירות לפי חוזה השכירות למגורים, יודיע לשוכר, לא יאוחר מ-90 ימים לפני תום תקופת השכירות, אם ברצונו לקיים את הברירה, ורשאי המשכיר לקיים את הברירה רק אם נקבעו בחוזה, מראש, תנאים לעניין תקופת ההארכה, ובכפוף לאותם תנאים.",
   "effect": "The landlord may exercise the option to extend, subject to the extension conditions.",
-  "limits": "Covers §25יב(ב). Days are counted before the end of the lease period.",
+  "limits": "Covers §25יב(ב). Days are counted before the end of the lease period. The extension option in §25יב(b) presupposes an in-scope residential tenancy. A student dormitory is excluded under §25טו(a)(1)(d). This does not decide contractual rights. Exercise remains subject to the agreed terms.",
   "facts": {
     "landlordHasExtensionOption": "Bool",
     "noticeDaysBeforeEnd": "Nat",
-    "extensionConditionsSetInAdvance": "Bool"
+    "extensionConditionsSetInAdvance": "Bool",
+    "excludedUnder25TetVav": "Bool"
   },
-  "when": "landlordHasExtensionOption and noticeDaysBeforeEnd >= 90 and extensionConditionsSetInAdvance",
+  "when": "(landlordHasExtensionOption and noticeDaysBeforeEnd >= 90 and extensionConditionsSetInAdvance) and not (excludedUnder25TetVav)",
   "requires": "noticeDaysBeforeEnd >= 90",
   "examples": [
     {
       "input": {
         "landlordHasExtensionOption": true,
         "noticeDaysBeforeEnd": 90,
-        "extensionConditionsSetInAdvance": true
+        "extensionConditionsSetInAdvance": true,
+        "excludedUnder25TetVav": false
       },
       "supports": true
     },
@@ -23,7 +25,8 @@
       "input": {
         "landlordHasExtensionOption": true,
         "noticeDaysBeforeEnd": 89,
-        "extensionConditionsSetInAdvance": true
+        "extensionConditionsSetInAdvance": true,
+        "excludedUnder25TetVav": false
       },
       "supports": false
     },
@@ -31,7 +34,8 @@
       "input": {
         "landlordHasExtensionOption": true,
         "noticeDaysBeforeEnd": 90,
-        "extensionConditionsSetInAdvance": false
+        "extensionConditionsSetInAdvance": false,
+        "excludedUnder25TetVav": false
       },
       "supports": false
     },
@@ -39,7 +43,17 @@
       "input": {
         "landlordHasExtensionOption": false,
         "noticeDaysBeforeEnd": 90,
-        "extensionConditionsSetInAdvance": true
+        "extensionConditionsSetInAdvance": true,
+        "excludedUnder25TetVav": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landlordHasExtensionOption": true,
+        "noticeDaysBeforeEnd": 90,
+        "extensionConditionsSetInAdvance": true,
+        "excludedUnder25TetVav": true
       },
       "supports": false
     }

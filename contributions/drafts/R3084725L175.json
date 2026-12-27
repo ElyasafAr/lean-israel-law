@@ -1,0 +1,88 @@
+{
+  "source": "R3084725L175:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "התנגדות תוגש לבית המשפט בתוך 14 ימים ממועד פרסום ההודעה על הגשת הבקשה לצו לפתיחת הליכים.\n: (ג) מגיש הבקשה לצו לפתיחת הליכים יגיש תשובה להתנגדות בתוך 7 ימים מיום שהומצאה לו ההתנגדות.\n: (ד) הורה בית המשפט על דיון בבקשה לצו לפתיחת הליכים במועד מוקדם מהמועד האמור בתקנת משנה (ב) או (ג), תוגש ההתנגדות לא יאוחר מ-48 שעות לפני מועד הדיון, והתשובה לא יאוחר מ-24 שעות לפני מועד הדיון.",
+  "effect": "The objection to the request for an order opening proceedings against a corporation was filed in time.",
+  "limits": "Corporations only (Part B, regulation 8); objections concerning individuals fall under regulation 82, which counts from the objector's knowledge of the filing. Assumes an objection under section 14 of the Law; standing is not checked. Time only; form, affidavit and service are not checked. daysAfterPublication counts from publication of the filing notice on the Ministry of Justice website (regulation 21(a)), which regulation 6 makes decisive where the notice is also published another way, for example under regulation 7; day-counting, holidays and filing before publication are not modeled. earlierHearing means the court ordered a hearing earlier than the date in subsection (b) or (c); then 48 hours before it is also required. Keeps the 14-day limit in that case, leaving open whether subsection (d) could ever allow later filing. Court extensions and cases with no publication are omitted.",
+  "facts": {
+    "corporationProceeding": "Bool",
+    "daysAfterPublication": "Nat",
+    "earlierHearing": "Bool",
+    "hoursBeforeHearing": "Nat"
+  },
+  "when": "corporationProceeding and daysAfterPublication <= 14 and (not earlierHearing or hoursBeforeHearing >= 48)",
+  "requires": "corporationProceeding and daysAfterPublication <= 14",
+  "examples": [
+    {
+      "input": {
+        "corporationProceeding": true,
+        "daysAfterPublication": 14,
+        "earlierHearing": false,
+        "hoursBeforeHearing": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationProceeding": true,
+        "daysAfterPublication": 15,
+        "earlierHearing": false,
+        "hoursBeforeHearing": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationProceeding": true,
+        "daysAfterPublication": 0,
+        "earlierHearing": false,
+        "hoursBeforeHearing": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationProceeding": true,
+        "daysAfterPublication": 5,
+        "earlierHearing": true,
+        "hoursBeforeHearing": 48
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporationProceeding": true,
+        "daysAfterPublication": 5,
+        "earlierHearing": true,
+        "hoursBeforeHearing": 47
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationProceeding": true,
+        "daysAfterPublication": 10,
+        "earlierHearing": true,
+        "hoursBeforeHearing": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationProceeding": true,
+        "daysAfterPublication": 15,
+        "earlierHearing": true,
+        "hoursBeforeHearing": 72
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporationProceeding": false,
+        "daysAfterPublication": 5,
+        "earlierHearing": false,
+        "hoursBeforeHearing": 0
+      },
+      "supports": false
+    }
+  ]
+}

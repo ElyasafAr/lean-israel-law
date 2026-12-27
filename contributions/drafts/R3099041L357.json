@@ -1,0 +1,381 @@
+{
+  "source": "R3099041L357:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "החליטה ועדת משנה לרישום שיכונים ציבוריים על הפקדת תכנית לשיכון ציבורי, לא תחליט ועדה מקומית, בתוך חמש שנים ממועד ההחלטה האמורה, על הפקדת תכנית אחרת החלה, כולה או חלקה, בתחום התכנית לשיכון ציבורי, שיש בה כדי לסתור את התכנית לשיכון ציבורי, עד שתאושר התכנית לשיכון ציבורי או עד שתתקבל החלטה שלא לאשרה",
+  "effect": "Tests whether section 11a1(h)(1) bars a local committee, on a given day, from deciding to deposit another plan that overlaps and would contradict a public-housing plan which the public-housing sub-committee has decided to deposit, while that decision still stands.",
+  "limits": "Models only subsection (h)(1) with the definitions in (a). The mirror bar on the sub-committee in (h)(2) is not modelled. A false result does not mean the local committee may deposit the other plan; other provisions may still stop it. Days are whole numbers on one calendar. fiveYearLastDay is the last day of the five years from the sub-committee decision, worked out outside this rule, including any extension that the rules for counting periods give. The rule only refuses a value less than 1826 days after the decision, the shortest five calendar years, and does not check the value further. A local decision on the same day as the sub-committee decision is left open. approvalOrRefusalDay is the day the public-housing plan was approved or a decision not to approve it was taken, and 0 means neither has happened. The bar is read as ending at the earlier of that day and the end of the five years; a local decision on that very day is left open. depositVoidOrCancelledDay is the day the sub-committee decision to deposit ceased to stand, and 0 means it still stands. It covers cancellation and also lapse without any act of cancellation: under section 86(b) and (d), if deposit conditions or changes are not met in time and the planning institution does not decide to carry them out itself, the decision is deemed void at the end of the 30 days, and for this lapse the day is the last of those 30 days. Whether and when that happened, including extensions under section 86(e), is worked out outside this rule. For a cancellation that reaches back to the start, enter the decision day. A local decision on that day is left open, and one taken before it is treated as made while the sub-committee decision stood. fitsPublicHousingPlanDefinition stands for the rest of the definition in (a): a local outline or detailed plan over land that the Minister of Construction and Housing approved as public housing under section 1a of the 1964 registration law, holding only the detailed-plan provisions needed to register the subdivision. That judgment, whether the other plan would contradict the public-housing plan and what counts as a cooperative settlement under the Local Councils Ordinance are external. A district committee, including one acting for a district planning area under section 12, and a special planning committee are not treated as a local committee here. The effect of a decision taken despite the bar is not modelled. Commencement and transition provisions of the amendments were not checked.",
+  "facts": {
+    "subcommitteeDecidedToDeposit": "Bool",
+    "fitsPublicHousingPlanDefinition": "Bool",
+    "localAuthorities": "Nat",
+    "inCooperativeSettlement": "Bool",
+    "deciderIsLocalCommittee": "Bool",
+    "otherPlanOverlapsArea": "Bool",
+    "otherPlanWouldContradict": "Bool",
+    "subcommitteeDecisionDay": "Nat",
+    "fiveYearLastDay": "Nat",
+    "localDecisionDay": "Nat",
+    "approvalOrRefusalDay": "Nat",
+    "depositVoidOrCancelledDay": "Nat"
+  },
+  "when": "subcommitteeDecidedToDeposit and fitsPublicHousingPlanDefinition and localAuthorities == 1 and not inCooperativeSettlement and deciderIsLocalCommittee and otherPlanOverlapsArea and otherPlanWouldContradict and fiveYearLastDay >= subcommitteeDecisionDay + 1826 and localDecisionDay > subcommitteeDecisionDay and localDecisionDay <= fiveYearLastDay and (approvalOrRefusalDay == 0 or localDecisionDay < approvalOrRefusalDay) and (depositVoidOrCancelledDay == 0 or localDecisionDay < depositVoidOrCancelledDay)",
+  "requires": "localDecisionDay > subcommitteeDecisionDay and localDecisionDay <= fiveYearLastDay and (approvalOrRefusalDay == 0 or localDecisionDay < approvalOrRefusalDay) and (depositVoidOrCancelledDay == 0 or localDecisionDay < depositVoidOrCancelledDay)",
+  "examples": [
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 101,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 100,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 1926,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 1927,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1928,
+        "localDecisionDay": 1928,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1925,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 501,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 500,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 300,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": false,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": false,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": false,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": false,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": true,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 2,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 0,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": false,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subcommitteeDecidedToDeposit": true,
+        "fitsPublicHousingPlanDefinition": true,
+        "localAuthorities": 1,
+        "inCooperativeSettlement": false,
+        "deciderIsLocalCommittee": true,
+        "otherPlanOverlapsArea": true,
+        "otherPlanWouldContradict": true,
+        "subcommitteeDecisionDay": 100,
+        "fiveYearLastDay": 1926,
+        "localDecisionDay": 500,
+        "approvalOrRefusalDay": 0,
+        "depositVoidOrCancelledDay": 501
+      },
+      "supports": true
+    }
+  ]
+}

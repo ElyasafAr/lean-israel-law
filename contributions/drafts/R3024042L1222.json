@@ -1,0 +1,70 @@
+{
+  "source": "R3024042L1222:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "והן יחולו על בקשה למידע להיתר שהוגשה במועד תחילתן של תקנות אלה (להלן - יום התחילה) או לאחריו, ועל בקשה להיתר שתוגש על פי מידע כאמור.",
+  "effect": "The regulations apply to a permit application filed on the basis of permit information whose information request was submitted on or after the commencement day.",
+  "limits": "Covers only the permit-application branch of §121(a); direct application to the information request itself is not modeled. Days are counted from one common starting point. The commencement day is an input: §121(a) sets it at two months after publication, and that date calculation is not modeled. Whether an application was filed on the basis of particular information is an external judgment. §122 is not modeled, including early application from the publication day at the applicant's request (§122(a)), website display of all permits (§122(d)) and the continued rule for new building methods of certain government companies (§122(e)). Later amendments may have their own commencement provisions. A false result does not mean the regulations cannot apply on another ground.",
+  "facts": {
+    "isPermitApplication": "Bool",
+    "filedOnBasisOfThatInformation": "Bool",
+    "informationRequestDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "isPermitApplication and filedOnBasisOfThatInformation and informationRequestDay >= commencementDay",
+  "requires": "informationRequestDay >= commencementDay",
+  "examples": [
+    {
+      "input": {
+        "isPermitApplication": true,
+        "filedOnBasisOfThatInformation": true,
+        "informationRequestDay": 120,
+        "commencementDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "filedOnBasisOfThatInformation": true,
+        "informationRequestDay": 100,
+        "commencementDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "filedOnBasisOfThatInformation": true,
+        "informationRequestDay": 99,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "filedOnBasisOfThatInformation": false,
+        "informationRequestDay": 120,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": false,
+        "filedOnBasisOfThatInformation": true,
+        "informationRequestDay": 120,
+        "commencementDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPermitApplication": true,
+        "filedOnBasisOfThatInformation": true,
+        "informationRequestDay": 120,
+        "commencementDay": 150
+      },
+      "supports": false
+    }
+  ]
+}

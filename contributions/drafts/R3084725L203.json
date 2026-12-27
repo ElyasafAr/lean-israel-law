@@ -1,0 +1,97 @@
+{
+  "source": "R3084725L203:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "ניתן סעד זמני לפי [[סעיף 20(א)(3) לחוק]], ימציא הנאמן הזמני, בלא דיחוי, הודעה על מתן הסעד הזמני לממונה, לשם פרסומה בידי הממונה; ההודעה תהיה ערוכה לפי [[טופס 2א שבתוספת]].",
+  "effect": "The delivery of the notice that temporary relief was granted meets the sender, recipient, timing and form requirements of reg 29A(a).",
+  "limits": "Uses reg 1's without delay (at most 24 hours), assumed to run from the grant; hours round up. Hours run to legally deemed delivery, an external input: under reg 144(1) an online send after 17:00 Sunday to Thursday, on Friday or on a rest day counts as delivered the next business day (the hour within that day is unresolved). Reg 144(2) non-receipt affidavits are not modeled. A court extension under reg 163 is not modeled; false for late delivery does not decide whether one was granted. Relief type under s.20(a)(3) of the Law and completion of form 2A are external. Delivery method (regs 10(b), 139) and publication (reg 29A(b)) are not modeled.",
+  "facts": {
+    "reliefUnderSection20a3": "Bool",
+    "deliveredByTemporaryTrustee": "Bool",
+    "deliveredToCommissioner": "Bool",
+    "hoursFromGrantToDeemedDelivery": "Nat",
+    "usesForm2A": "Bool"
+  },
+  "when": "reliefUnderSection20a3 and deliveredByTemporaryTrustee and deliveredToCommissioner and hoursFromGrantToDeemedDelivery <= 24 and usesForm2A",
+  "requires": "hoursFromGrantToDeemedDelivery <= 24",
+  "examples": [
+    {
+      "input": {
+        "reliefUnderSection20a3": true,
+        "deliveredByTemporaryTrustee": true,
+        "deliveredToCommissioner": true,
+        "hoursFromGrantToDeemedDelivery": 0,
+        "usesForm2A": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reliefUnderSection20a3": true,
+        "deliveredByTemporaryTrustee": true,
+        "deliveredToCommissioner": true,
+        "hoursFromGrantToDeemedDelivery": 24,
+        "usesForm2A": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reliefUnderSection20a3": true,
+        "deliveredByTemporaryTrustee": true,
+        "deliveredToCommissioner": true,
+        "hoursFromGrantToDeemedDelivery": 25,
+        "usesForm2A": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefUnderSection20a3": true,
+        "deliveredByTemporaryTrustee": true,
+        "deliveredToCommissioner": true,
+        "hoursFromGrantToDeemedDelivery": 60,
+        "usesForm2A": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefUnderSection20a3": false,
+        "deliveredByTemporaryTrustee": true,
+        "deliveredToCommissioner": true,
+        "hoursFromGrantToDeemedDelivery": 2,
+        "usesForm2A": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefUnderSection20a3": true,
+        "deliveredByTemporaryTrustee": false,
+        "deliveredToCommissioner": true,
+        "hoursFromGrantToDeemedDelivery": 2,
+        "usesForm2A": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefUnderSection20a3": true,
+        "deliveredByTemporaryTrustee": true,
+        "deliveredToCommissioner": false,
+        "hoursFromGrantToDeemedDelivery": 2,
+        "usesForm2A": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reliefUnderSection20a3": true,
+        "deliveredByTemporaryTrustee": true,
+        "deliveredToCommissioner": true,
+        "hoursFromGrantToDeemedDelivery": 2,
+        "usesForm2A": false
+      },
+      "supports": false
+    }
+  ]
+}

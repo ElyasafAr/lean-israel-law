@@ -1,0 +1,117 @@
+{
+  "source": "R3024042L217:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא הודיע המהנדס כי חסרים מסמכים פרטים או צרופות, יראו אותם כמסמכים שנקלטו בתום אותה תקופה",
+  "effect": "Supports that the additional data and documents the engineer demanded for individual spatial guidelines count as received (נקלטו) at the end of the five-day period after they were submitted, because the engineer did not give notice of missing details or attachments within that period.",
+  "limits": "True means only that §21(ג) deems the documents received when the five counted days after submission have ended without a notice from the engineer. It does not say that the documents are complete or sufficient, and an actually incomplete submission gets the same result if no notice was sent. It does not compute the 30-day period of §21(ד) for fixing the guidelines, which runs from receipt; that is a separate rule. False does not mean the documents were not received; other routes, such as an earlier acceptance, are not modeled. Binding: all facts concern one set of additional documents that one applicant's editor submitted in answer to one demand under §21(ב). localCommitteeSetIndividualGuidelines is true if the local committee determined that individual spatial guidelines will be set by the licensing authority at the stage of delivering the permit information (§21(א), citing §145ד(ד) of the Law); that determination is a given fact and is not checked. engineerDemandedAdditionalDocuments is true if the engineer demanded further data and documents under §21(ב) and gave notice of the demand when delivering the information under §20(א)(10). submissionConfirmed is true if the documents were submitted online, passed the technical receipt check (§7(ב)) and the system issued a confirmation of submission (§7(א)); a document that failed the technical check or was rejected for a virus (§8) is not treated as submitted (example 7). countedDaysAfterSubmission is the number of full counted days that ended after the day of submission. 'יום' in §1 means a working day and, for the engineer and the licensing authority, excludes the summer recess of 1 to 31 August; the source text of §1 is garbled ('החל ביום באוגוסט') and is read as 1 August. Days that §9 removes from the count (system faults, a software update, an approved event) are also left out. These adjustments are made by the user before entering the number. Counting the day of submission itself is assumed not to happen (the usual rule of the Interpretation Law is assumed, not modeled); if it were counted, the boundary would move by one day. noticeSentWithinFiveDays is true if the engineer sent the applicant's editor a notice listing missing details or attachments within those five days. §21(ג) says 'ישלח', so sending is read as enough and delivery is not required. Unresolved: whether a notice sent after the five days undoes the deemed receipt. The text does not say so, and the model cannot tell a late notice from no notice, because both set the flag to false. A fresh submission after a timely notice starts a new count and is not modeled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "localCommitteeSetIndividualGuidelines": "Bool",
+    "engineerDemandedAdditionalDocuments": "Bool",
+    "submissionConfirmed": "Bool",
+    "countedDaysAfterSubmission": "Nat",
+    "noticeSentWithinFiveDays": "Bool"
+  },
+  "when": "localCommitteeSetIndividualGuidelines and engineerDemandedAdditionalDocuments and submissionConfirmed and countedDaysAfterSubmission >= 5 and not noticeSentWithinFiveDays",
+  "requires": "countedDaysAfterSubmission >= 5 and not noticeSentWithinFiveDays",
+  "examples": [
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": true,
+        "engineerDemandedAdditionalDocuments": true,
+        "submissionConfirmed": true,
+        "countedDaysAfterSubmission": 5,
+        "noticeSentWithinFiveDays": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": true,
+        "engineerDemandedAdditionalDocuments": true,
+        "submissionConfirmed": true,
+        "countedDaysAfterSubmission": 4,
+        "noticeSentWithinFiveDays": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": true,
+        "engineerDemandedAdditionalDocuments": true,
+        "submissionConfirmed": true,
+        "countedDaysAfterSubmission": 9,
+        "noticeSentWithinFiveDays": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": true,
+        "engineerDemandedAdditionalDocuments": true,
+        "submissionConfirmed": true,
+        "countedDaysAfterSubmission": 5,
+        "noticeSentWithinFiveDays": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": true,
+        "engineerDemandedAdditionalDocuments": true,
+        "submissionConfirmed": true,
+        "countedDaysAfterSubmission": 8,
+        "noticeSentWithinFiveDays": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": false,
+        "engineerDemandedAdditionalDocuments": true,
+        "submissionConfirmed": true,
+        "countedDaysAfterSubmission": 5,
+        "noticeSentWithinFiveDays": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": true,
+        "engineerDemandedAdditionalDocuments": true,
+        "submissionConfirmed": false,
+        "countedDaysAfterSubmission": 7,
+        "noticeSentWithinFiveDays": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": true,
+        "engineerDemandedAdditionalDocuments": false,
+        "submissionConfirmed": true,
+        "countedDaysAfterSubmission": 5,
+        "noticeSentWithinFiveDays": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": true,
+        "engineerDemandedAdditionalDocuments": true,
+        "submissionConfirmed": true,
+        "countedDaysAfterSubmission": 6,
+        "noticeSentWithinFiveDays": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localCommitteeSetIndividualGuidelines": true,
+        "engineerDemandedAdditionalDocuments": true,
+        "submissionConfirmed": true,
+        "countedDaysAfterSubmission": 0,
+        "noticeSentWithinFiveDays": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "applicant.pay_court_fee": {
+    "conditions": [
+      "not (R2996634L148_fullExemptionUnder14 and R2996634L148_additionalFee and R2996634L148_sameProceeding and R2996634L148_sameInstance) or not R2996634L99_feeDue",
+      "not (R2996634L178_localAuthoritySocialWorker and R2996634L178_bringsProceeding and R2996634L178_inOfficialRole) or not R2996634L99_feeDue",
+      "not (R2996634L199_oralRequest and R2996634L199_beforeCourt and not R2996634L199_opensProceeding and not R2996634L199_expressOverride) or not R2996634L99_feeDue"
+    ],
+    "reason": "One applicant and one payment. Regulation 7 assumes a fee due after exemptions. The three waiver tests constrain that input only for the identical charge."
+  },
+  "minister.issue_extension_order": {
+    "conditions": [
+      "R3001693L108_generalAgreement",
+      "R3001693L111_orderProposed",
+      "R3001693L130_orderProposed"
+    ],
+    "reason": "One proposed extension order for the same general collective agreement. Notice, consultation and ministerial opinion are distinct facts."
+  },
+  "minister.regulate_severance": {
+    "conditions": [
+      "R3008074L198_laborMinisterRegulation",
+      "R3008074L201_actorIsLaborMinister",
+      "R3008074L201_formIsRegulation",
+      "R3008074L201_concernsImplementation",
+      "R3008074L198_concernedEmployerOrgsConsultedBefore <= R3008074L198_concernedEmployerOrgs"
+    ],
+    "reason": "One implementation regulation made by the labour minister. The general consultation requirement remains separate from subject-specific approvals."
+  },
+  "service_recipient.civil_defense_available": {
+    "conditions": [
+      "R3011349L189_civilActionUnder25",
+      "R3011349L195_serviceRecipient",
+      "R3011349L195_workerEmployedAtRecipient",
+      "R3011349L189_hourlyValueAgorot > 0",
+      "(R3011349L195_missingWrittenTerms and (R3011349L189_contractTermsIncomplete)) or (not R3011349L195_missingWrittenTerms and not (R3011349L189_contractTermsIncomplete))",
+      "(R3011349L195_minimumCostBelowHourValue and (R3011349L189_statedMinWageCostAgorot < R3011349L189_hourlyValueAgorot)) or (not R3011349L195_minimumCostBelowHourValue and not (R3011349L189_statedMinWageCostAgorot < R3011349L189_hourlyValueAgorot))",
+      "(R3011349L195_paidBelowHourValue and (R3011349L189_actualPaidAgorot < R3011349L189_hourlyValueAgorot)) or (not R3011349L195_paidBelowHourValue and not (R3011349L189_actualPaidAgorot < R3011349L189_hourlyValueAgorot))"
+    ],
+    "reason": "One civil claim by the same contractor worker against the same recipient. Derive the three contract defects from its terms and hourly amounts in agorot."
+  },
+  "treatment.employment_discrimination": {
+    "conditions": [
+      "not ((R3023928L42_inEnactment or R3023928L42_inCollectiveAgreement or R3023928L42_inEmploymentContract) and R3023928L42_concernsListedMatter and not R3023928L42_adverseToProtectedPerson) or R3023928L19_protectedBySection3"
+    ],
+    "reason": "The treatment consists of applying this very provision. A qualifying §3(a) provision supplies the protectedBySection3 flag. Other §3 grounds remain possible."
+  },
+  "employee.statutory_leave_length_applies": {
+    "conditions": [
+      "not R3037789L24_coveredEmployee or R3037789L40_lawApplies",
+      "not (R3037789L40_lawApplies and R3037789L40_wageEmployee and R3037789L40_sameEmployerOrWorkplace and R3037789L40_workYearsSpanned >= 1 and R3037789L40_workYearsSpanned <= 2 and R3037789L40_consecutiveWorkDays >= 1 and R3037789L40_consecutiveWorkDays < 75) or not R3037789L24_coveredEmployee"
+    ],
+    "reason": "Same employee, workplace and work year. The §3 draft expressly excludes §4 temporary workers from coveredEmployee. Annual totals and consecutive days measure different periods."
+  },
+  "employee.vacation_pay": {
+    "conditions": [
+      "R3037789L82_annualLeaveDaysTaken == 1",
+      "R3037789L92_grantedDays == 1",
+      "R3037789L92_vacationDays",
+      "R3037789L92_workedDays <= R3037789L92_grantedDays",
+      "(R3037789L82_lostUnderSection12 and (R3037789L92_regularPaidWork and R3037789L92_workedDays > 0)) or (not R3037789L82_lostUnderSection12 and not (R3037789L92_regularPaidWork and R3037789L92_workedDays > 0))"
+    ],
+    "reason": "A single granted vacation day was taken. Any paid work tested is on that day, avoiding assumptions about forfeiture on other days."
+  },
+  "annual_leave_law.applies": {
+    "conditions": [
+      "R3037789L200_stateEmployee",
+      "not (R3037789L206_agriculturalWorker and R3037789L206_totalPay > 0 and R3037789L206_cropSharePay + R3037789L206_servicesPay + R3037789L206_inKindPay == R3037789L206_totalPay) or R3037789L200_excludedUnderSection35"
+    ],
+    "reason": "The same state worker and remuneration. The agricultural exclusion supplies one possible §35 guard, without excluding other guards."
+  },
+  "minister.exercise_leave_power": {
+    "conditions": [
+      "R3037789L213_actorIsMinisterOfLabor",
+      "R3037789L213_matterRelatesToExecution",
+      "R3037789L217_regulations",
+      "not R3037789L217_under26a",
+      "not R3037789L217_listedPower"
+    ],
+    "reason": "One implementation regulation under §36 outside §26(a). Restrict the wider consultation draft to the regulation branch."
+  },
+  "customer.change_housing_repayment_date": {
+    "conditions": [
+      "R3079892L364_housingLoan",
+      "R3079892L373_housingLoan",
+      "R3079892L373_customerRequestsMonthlyDateChangeUnder9C"
+    ],
+    "reason": "One application under §9ג for the same housing loan. Whether all tranches are covered is independent of date, written form and arrears."
+  },
+  "bank.collect_fee": {
+    "conditions": [
+      "R3079892L376_additionalLoanCount == 1",
+      "R3079892L376_severalHousingLoansAtSameBank",
+      "R3079892L376_requestChangesMoreThanOneDueDate",
+      "R3079892L427_bankingCorporation",
+      "not R3079892L427_auxiliaryTypeExcludedUnderSection9",
+      "R3079892L430_isBankingCorporation",
+      "R3079892L433_isBankingCorporation",
+      "not R3079892L427_exemptUnder19b",
+      "not R3079892L430_exemptedUnderSection19b",
+      "not R3079892L433_exemptedUnderSection19b",
+      "R3079892L433_chargeIsFee",
+      "R3079892L433_collectedFromCustomer",
+      "R3079892L427_chargedFee > 0",
+      "R3079892L427_chargedFee == R3079892L430_chargedFeeAgorot",
+      "R3079892L427_tariffFee == R3079892L430_tariffFeeAgorot",
+      "not R3079892L430_agreementCoversThisCharge or R3079892L430_feeAgreedWithCustomer",
+      "not R3079892L473_orderSetsProvisionForService or R3079892L473_supervisedService"
+    ],
+    "reason": "One additional loan and one positive charge collected in agorot by the same bank. Assume no exemption orders. A request does not establish performance or a supervision order."
+  },
+  "insurer.cancel_for_nondisclosure": {
+    "conditions": [
+      "not R3081331L34_outsideLawScope",
+      "not R3081331L41_outsideLawScope",
+      "not R3081331L34_lastDayShiftedByRestDay",
+      "(R3081331L41_section7Applies and (R3081331L34_answerDutyApplied and R3081331L34_answerNotFullHonest)) or (not R3081331L41_section7Applies and not (R3081331L34_answerDutyApplied and R3081331L34_answerNotFullHonest))",
+      "(R3081331L34_fraudulentAnswer and (R3081331L41_fraudIntent)) or (not R3081331L34_fraudulentAnswer and not (R3081331L41_fraudIntent))",
+      "(R3081331L34_insurerKnewOrCaused and (R3081331L41_insurerKnew or R3081331L41_insurerCaused)) or (not R3081331L34_insurerKnewOrCaused and not (R3081331L41_insurerKnew or R3081331L41_insurerCaused))",
+      "(R3081331L34_factCeasedOrIrrelevant and (R3081331L41_factCeased or R3081331L41_noEffect)) or (not R3081331L34_factCeasedOrIrrelevant and not (R3081331L41_factCeased or R3081331L41_noEffect))",
+      "(R3081331L34_lifeInsurance and (R3081331L211_coveredLifePolicy)) or (not R3081331L34_lifeInsurance and not (R3081331L211_coveredLifePolicy))",
+      "(R3081331L211_sectionSevenRemedy and (R3081331L41_section7Applies)) or (not R3081331L211_sectionSevenRemedy and not (R3081331L41_section7Applies))",
+      "(R3081331L34_threeYearsSinceContract and (R3081331L211_completedYears >= 3)) or (not R3081331L34_threeYearsSinceContract and not (R3081331L211_completedYears >= 3))",
+      "(R3081331L34_lifeFraud and (R3081331L211_policyholderFraudIntent or R3081331L211_insuredLifeFraudIntent)) or (not R3081331L34_lifeFraud and not (R3081331L211_policyholderFraudIntent or R3081331L211_insuredLifeFraudIntent))",
+      "not (R3081331L34_lifeInsurance and R3081331L34_fraudulentAnswer) or R3081331L34_lifeFraud"
+    ],
+    "reason": "One written answer on one policy. Match knowledge, irrelevance, fraud and completed years. Use an ordinary anniversary with no rest-day extension, as the §43 draft has no calendar flag."
+  },
+  "insurer.cancel_for_increased_risk": {
+    "conditions": [
+      "not R3081331L95_lifeOrPersonalInsurance",
+      "not R3081331L102_lifeOrPersonalInsurance",
+      "not R3081331L95_outsideLawScope",
+      "not R3081331L102_excludedClass",
+      "not R3081331L102_specialProvisionElsewhere",
+      "R3081331L102_madeOrRenewedFrom1982",
+      "(R3081331L95_materialChange and (R3081331L102_section18Applies)) or (not R3081331L95_materialChange and not (R3081331L102_section18Applies))",
+      "(R3081331L95_changeCeasedOrNoEffect and (R3081331L102_changeCeased or R3081331L102_noEffect)) or (not R3081331L95_changeCeasedOrNoEffect and not (R3081331L102_changeCeased or R3081331L102_noEffect))",
+      "(R3081331L95_measureWithInsurerConsent and (R3081331L102_insurerConsentedMeasure)) or (not R3081331L95_measureWithInsurerConsent and not (R3081331L102_insurerConsentedMeasure))",
+      "(R3081331L95_emergencyMeasureNotified and (R3081331L102_emergencyMeasure and R3081331L102_notifiedInWriting)) or (not R3081331L95_emergencyMeasureNotified and not (R3081331L102_emergencyMeasure and R3081331L102_notifiedInWriting))"
+    ],
+    "reason": "One risk-increasing change under a covered non-life, non-personal contract. Match the three §19 exceptions to the combined flags in the cancellation rule."
+  },
+  "insurer.pay_benefits": {
+    "conditions": [
+      "not (R3081331L129_fraudulentIntent and (R3081331L129_breachedSection22Or23B or R3081331L129_actUnderSection24B or ((R3081331L129_gaveFalseFacts or R3081331L129_concealedFacts) and R3081331L129_actorIsInsuredOrBeneficiary and R3081331L129_directedToInsurer and R3081331L129_concernsEventOrLiability))) or not R3081331L153_otherwiseLiable",
+      "not ((R3081331L132_causedByInsured or R3081331L132_causedByBeneficiary) and R3081331L132_causedIntentionally and R3081331L153_priorOccurrenceInPeriod) or not R3081331L153_otherwiseLiable",
+      "not R3081331L250_insuredLifeCommittedSuicide or (R3081331L132_causedByInsured and not R3081331L132_causedByBeneficiary and not R3081331L153_priorOccurrenceInPeriod)"
+    ],
+    "reason": "One claim. Section 30 assumes liability apart from recurrence, including defenses. For suicide compare the policyholder’s own death, with no separate beneficiary causation or previous death. Intent remains a distinct input."
+  },
+  "claim.time_barred": {
+    "conditions": [
+      "R3081331L156_liabilityInsurance",
+      "R3081331L337_liabilityInsurance",
+      "not R3081331L156_longPeriodClass",
+      "not R3081331L156_excludedClass",
+      "not R3081331L337_excludedUnderSection72a",
+      "(R3081331L156_thirdPartyClaimAlive and (not R3081331L337_thirdPartyClaimAgainstInsuredTimeBarred)) or (not R3081331L156_thirdPartyClaimAlive and not (not R3081331L337_thirdPartyClaimAgainstInsuredTimeBarred))"
+    ],
+    "reason": "Same insurance claim, third-party claim and assessment date. Use one liability policy within statutory scope. The third-party limitation flags have opposite polarity."
+  },
+  "insurance_contract_law.applies": {
+    "conditions": [
+      "not (R3081331L346_reinsuranceContract and not R3081331L346_provisionIsSection62) or not R3081331L351_otherwiseInScope"
+    ],
+    "reason": "One provision of the same contract. The §73 draft defines otherwiseInScope as already checking §72."
+  },
+  "creditor.vote_at_class_meeting": {
+    "conditions": [
+      "R3084725L407_classMeeting",
+      "R3084725L407_creditor",
+      "R3084725L410_votesInPerson",
+      "not R3084725L410_eligibleClassCreditor or R3084725L407_votingPowerSet"
+    ],
+    "reason": "One creditor attempting an in-person vote at the same class meeting. Eligibility presupposes assigned voting power under regulation 59ח."
+  }
+}

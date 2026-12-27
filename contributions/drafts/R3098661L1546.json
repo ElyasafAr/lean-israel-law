@@ -1,0 +1,87 @@
+{
+  "source": "R3098661L1546:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "קומה או חלק מקומה המשמש רק בעבור אחסון, אזור למשלוח או קבלת סחורה ואשר איננו פתוח לקהל || 30 || נטו",
+  "effect": "Row 46 of Table 3.2.12.2 gives this floor or part of a floor an occupancy coefficient of 30 square metres of net area per person.",
+  "limits": "One row of the table only (row 46, under the commerce heading). Whether the area falls under that heading is an external classification, as is what counts as storage, shipping or receiving goods, or being open to the public. The words 'only for' are read as allowing any mix of storage, goods shipping and goods receiving, but no other use. Net area measurement, the occupancy calculation itself, rounding, §3.2.12.1 (including simultaneous uses in one hall), and the relation to the mall row (47) and the storage hall row (42) are not modelled. A false result does not mean that 30 cannot apply under another row or provision.",
+  "facts": {
+    "inCommerceCategory": "Bool",
+    "usedForStorage": "Bool",
+    "usedForGoodsShippingOrReceiving": "Bool",
+    "hasOtherUse": "Bool",
+    "openToPublic": "Bool"
+  },
+  "when": "inCommerceCategory and (usedForStorage or usedForGoodsShippingOrReceiving) and not hasOtherUse and not openToPublic",
+  "requires": "not openToPublic and not hasOtherUse",
+  "examples": [
+    {
+      "input": {
+        "inCommerceCategory": true,
+        "usedForStorage": true,
+        "usedForGoodsShippingOrReceiving": false,
+        "hasOtherUse": false,
+        "openToPublic": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inCommerceCategory": true,
+        "usedForStorage": false,
+        "usedForGoodsShippingOrReceiving": true,
+        "hasOtherUse": false,
+        "openToPublic": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inCommerceCategory": true,
+        "usedForStorage": true,
+        "usedForGoodsShippingOrReceiving": true,
+        "hasOtherUse": false,
+        "openToPublic": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inCommerceCategory": true,
+        "usedForStorage": true,
+        "usedForGoodsShippingOrReceiving": false,
+        "hasOtherUse": false,
+        "openToPublic": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inCommerceCategory": true,
+        "usedForStorage": true,
+        "usedForGoodsShippingOrReceiving": false,
+        "hasOtherUse": true,
+        "openToPublic": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inCommerceCategory": true,
+        "usedForStorage": false,
+        "usedForGoodsShippingOrReceiving": false,
+        "hasOtherUse": false,
+        "openToPublic": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inCommerceCategory": false,
+        "usedForStorage": true,
+        "usedForGoodsShippingOrReceiving": false,
+        "hasOtherUse": false,
+        "openToPublic": false
+      },
+      "supports": false
+    }
+  ]
+}

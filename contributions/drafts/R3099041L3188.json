@@ -1,0 +1,364 @@
+{
+  "source": "R3099041L3188:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "(ב) על אף האמור [[בפרק ה']], מבקש רשאי להגיש או לבקש להעביר, לפי העניין, בקשה להיתר הכוללת בנייה של 80 יחידות דיור לפחות למוסד רישוי ארצי, ולעניין מתן היתר יראו את רשות הרישוי הארצית, את ועדת המשנה ואת מהנדס מוסד הרישוי הארצי כרשות רישוי מקומית, ועדה מקומית או מהנדס הוועדה המקומית, בהתאמה ולפי העניין; ואולם, לא תוגש בקשה לפי סעיף קטן זה למוסד רישוי ארצי אלא אם כן התקיים האמור בפסקה (1) או (2), לפי העניין:\n:: (1)(א) חלפו שישה חודשים מהמועד שבו הוגשה הבקשה לרשות הרישוי המקומית, או תשעה חודשים - אם הבקשה טעונה אישור מוסד תכנון שאינו רשות רישוי לפני מתן ההיתר וטרם ניתנה החלטה על מתן היתר או החלטה שעניינה סירוב לבקשה להיתר;\n::: (ב) על אף האמור [[בסעיף 157]], אם לא החליט מוסד רישוי מקומי בבקשה לתת היתר בתוך התקופה האמורה [[באותו סעיף]], לא יראו זאת, לעניין פסקה זו, כסירוב לבקשה להיתר, כל עוד לא הגיש המבקש ערר בהתאם להוראות [[סעיף 157]];\n:: (2) שר הפנים הורה בצו על הסמכת מוסד הרישוי הארצי לפעול בתחום מרחב התכנון של רשות הרישוי המקומית, כאמור [[בסעיף 158סג]].",
+  "effect": "Tests whether section 158סא(ב) lets an applicant take a permit application with at least 80 dwelling units to a national licensing institution. Either an application filed with the local licensing authority is asked to be moved after six months (nine where a planning institution that is not a licensing authority must approve first) with no grant or refusal and no section 157 appeal, or an application not yet filed locally is filed while the Interior Minister's order covers that area.",
+  "limits": "All facts describe one applicant, application and area. byApplicant: the person using the option is the applicant for this permit. filedLocally: the application was already filed with the local licensing authority. needsOtherApproval: before a permit it needs approval from a planning institution that is not a licensing authority. decided: a decision granting the permit or refusing it has been given. sentBack: the national institution already returned it under subsection (ג)(2). Days are whole days counted from the day the application was filed with the local licensing authority (day 0); moveDay is the day the move is asked for, and the decision and appeal facts are as of that day. Months are read as Gregorian calendar months, so six are at least 181 days and nine at least 273. lastDay is the last day of the applicable period after any rest days or lawful extension; it is supplied, not computed, the exact calendar length is not checked beyond those minimums, and the move must be asked for after it. Both day numbers are unused for a fresh filing under an order. A section 157 deemed refusal does not count while no appeal is filed; once any section 157 appeal is filed the rule claims nothing. Paragraph (1) is read as the route for moving a pending application and paragraph (2) for a new filing (compare subsection (ד) and section 158סב(א)); moving a pending application on the strength of an order is left open. orderInForce means an order under section 158סג covering that local authority's area is in force on the filing day. defenceOrInfraRoute means a defence facility permit (section 160) or a permit licensed through the national infrastructure committee (section 6ב). districtOrProRoute means a district planning area (section 12(ג) already puts the national bodies in place of the local ones) or an application run by a licensing professional under chapter ה'4. The rule claims nothing for these, or for an application the national institution already sent back; the licensing professional and sent-back cases are cautions, as the text does not address them. How dwelling units are counted and whether outside approval is needed are inputs. Commencement and transition of chapter ה'5 and its later amendments are not checked. The preliminary hearing, return of the application, decision times, charges and appeal are not modelled. A false result means only that this rule does not show the option. All examples are fictional.",
+  "facts": {
+    "byApplicant": "Bool",
+    "dwellingUnits": "Nat",
+    "defenceOrInfraRoute": "Bool",
+    "districtOrProRoute": "Bool",
+    "filedLocally": "Bool",
+    "needsOtherApproval": "Bool",
+    "lastDay": "Nat",
+    "moveDay": "Nat",
+    "decided": "Bool",
+    "appealed157": "Bool",
+    "sentBack": "Bool",
+    "orderInForce": "Bool"
+  },
+  "when": "byApplicant and dwellingUnits >= 80 and not defenceOrInfraRoute and not districtOrProRoute and ((filedLocally and ((not needsOtherApproval and lastDay >= 181) or (needsOtherApproval and lastDay >= 273)) and moveDay > lastDay and not decided and not appealed157 and not sentBack) or (not filedLocally and orderInForce))",
+  "requires": "dwellingUnits >= 80 and (moveDay > 181 or orderInForce)",
+  "examples": [
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 182,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 80,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 182,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 79,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 182,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 181,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 180,
+        "moveDay": 200,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 185,
+        "moveDay": 186,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": true,
+        "lastDay": 181,
+        "moveDay": 200,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": true,
+        "lastDay": 273,
+        "moveDay": 274,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": true,
+        "lastDay": 273,
+        "moveDay": 273,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": true,
+        "lastDay": 272,
+        "moveDay": 300,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 182,
+        "decided": true,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 182,
+        "decided": false,
+        "appealed157": true,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 182,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": true,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": false,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 182,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": true,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 182,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": true,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 182,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": false,
+        "needsOtherApproval": false,
+        "lastDay": 0,
+        "moveDay": 0,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": false,
+        "needsOtherApproval": false,
+        "lastDay": 0,
+        "moveDay": 0,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 79,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": false,
+        "needsOtherApproval": false,
+        "lastDay": 0,
+        "moveDay": 0,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byApplicant": true,
+        "dwellingUnits": 100,
+        "defenceOrInfraRoute": false,
+        "districtOrProRoute": false,
+        "filedLocally": true,
+        "needsOtherApproval": false,
+        "lastDay": 181,
+        "moveDay": 100,
+        "decided": false,
+        "appealed157": false,
+        "sentBack": false,
+        "orderInForce": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "source": "R3099041L4673:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תכנית שאושרה על ידי אגף התכנון של משרד הפנים, או על ידי ועדת תיאום של אגפי התכנון של משרדי הפנים והשיכון, לפני תחילתו של חוק זה, והודעה על הפקדתה במשרדים האמורים פורסמה ברשומות על ידי שר הפנים ושר השיכון תוך חדשיים מיום תחילתו של [[6:209778|חוק התכנון והבניה (תיקון), תשכ״ז-1966]].",
+  "effect": "Tests whether a plan is a \"state plan\" (תכנית ממלכתית) for Chapter 12. It must have been approved before this Law began by one of the two named bodies, and a notice of its deposit in the ministries must have been published in Reshumot by both the Interior and Housing Ministers within two months from the start of the 1966 amendment.",
+  "limits": "All inputs concern the same plan and the same deposit notice. Days are counted on one calendar; the start days of this Law and of the 1966 amendment are inputs because the section does not state them. \"Before this Law began\" is read as covering both approval routes, and approval on the start day is not before it. lastDayOfTwoMonths is the effective last day of the two-month period, including any lawful extension such as for a rest day; the rule only requires it to be at least 59 days after the amendment began, the shortest two calendar months, and does not compute or cap it. A notice on the amendment start day is counted as inside the period and an earlier notice is not claimed. The definition is limited to Chapter 12. It only classifies the plan: objections, cancellation by the ministers, later approval and the permit exemption in sections 277א to 277ו are not decided. A false result only means this definition is not shown to be met. All examples are fictional.",
+  "facts": {
+    "termReadInChapter12": "Bool",
+    "approvedByInteriorPlanningDivision": "Bool",
+    "approvedByJointCoordinationCommittee": "Bool",
+    "approvalDay": "Nat",
+    "lawStartDay": "Nat",
+    "depositNoticeInReshumot": "Bool",
+    "noticeByInteriorMinister": "Bool",
+    "noticeByHousingMinister": "Bool",
+    "noticeDay": "Nat",
+    "amendment1966StartDay": "Nat",
+    "lastDayOfTwoMonths": "Nat"
+  },
+  "when": "termReadInChapter12 and (approvedByInteriorPlanningDivision or approvedByJointCoordinationCommittee) and approvalDay < lawStartDay and depositNoticeInReshumot and noticeByInteriorMinister and noticeByHousingMinister and noticeDay >= amendment1966StartDay and noticeDay <= lastDayOfTwoMonths and lastDayOfTwoMonths >= amendment1966StartDay + 59",
+  "requires": "approvalDay < lawStartDay and noticeDay <= lastDayOfTwoMonths",
+  "examples": [
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 430,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": false,
+        "approvedByJointCoordinationCommittee": true,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 430,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": false,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 430,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 99,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 430,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 100,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 430,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 461,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 462,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 400,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 399,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 459,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 459
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 458,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 458
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 464,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 464
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": false,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 430,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": false,
+        "noticeDay": 430,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInChapter12": true,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": false,
+        "noticeByHousingMinister": true,
+        "noticeDay": 430,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInChapter12": false,
+        "approvedByInteriorPlanningDivision": true,
+        "approvedByJointCoordinationCommittee": false,
+        "approvalDay": 60,
+        "lawStartDay": 100,
+        "depositNoticeInReshumot": true,
+        "noticeByInteriorMinister": true,
+        "noticeByHousingMinister": true,
+        "noticeDay": 430,
+        "amendment1966StartDay": 400,
+        "lastDayOfTwoMonths": 461
+      },
+      "supports": false
+    }
+  ]
+}

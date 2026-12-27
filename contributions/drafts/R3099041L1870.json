@@ -1,0 +1,432 @@
+{
+  "source": "R3099041L1870:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הערר יוגש בתוך שלושים ימים מהיום שבו הומצאה לעורר החלטת הועדה המחוזית, או הרשות לערור, לפי הענין",
+  "effect": "Tests whether an appeal to the National Council against a district committee's approval or rejection of a plan is within §110. Three or more district committee members together, or a concerned local committee or authority, appeal of right with time running from delivery of the decision; the plan submitter, a rejected objector or a §106(ב) arguer needs the district chair's leave, asked for in time, and time then runs from delivery of the leave.",
+  "limits": "Inputs: districtPlanDecision is a district committee decision approving or rejecting a plan; decisionKeptFromAppeal is true if that same decision is any of three: a §109א(א)(3) subcommittee decision on a §86א compressed plan moved from the local committee; a decision on an appeal under §111, which §111(ג) makes final; or the plenary's decision after a §11ד demand, which §11ד calls final; membersTogether counts its members filing together; concernedBody is a local committee or local authority concerned; needsLeaveClass is the plan submitter, a person whose objection was rejected or a person who made arguments under §106(ב); a rejected flight-safety objection under §101 is not counted, as §101(ב) gives it its own appeal to the ministers' committee. All inputs concern one filer, one plan and one decision, on one shared day count. requestLastDay and fileLastDay are the effective last days, at least 15 and 30 days after their start, fileLastDay counting from delivery of the decision for an appeal of right and from delivery of leave otherwise; rest days, other law and emergency extensions that may move them are worked out outside the rule. A leave request or appeal made before the delivery that starts its period gives no support, though it may be good. A group of members is assumed to have one delivery day. 'Three members' is read as three or more. A concerned local committee or authority is treated as appealing of right, on the decision's clock, even if it also submitted the plan or objected. Whether it is concerned is judged outside. leaveGiven is leave from the district committee chair or the delegate of subsection (ג), and leaveDay is the day it was delivered to the filer; the chair's 15 days to answer are not tested. Whether the finality in §11ד also closes a §110 appeal is an open reading, so the rule claims nothing for such a decision. Not modelled: the ministers' appeal under §261(ג), how a §11ד demand itself is made, the flight-safety route in §101(ב), the Council's decision times, and the merits. Commencement and transition of amendments are not checked. A false result leaves other grounds open.",
+  "facts": {
+    "districtPlanDecision": "Bool",
+    "decisionKeptFromAppeal": "Bool",
+    "membersTogether": "Nat",
+    "concernedBody": "Bool",
+    "needsLeaveClass": "Bool",
+    "leaveGiven": "Bool",
+    "deliveredDay": "Nat",
+    "requestDay": "Nat",
+    "requestLastDay": "Nat",
+    "leaveDay": "Nat",
+    "filedDay": "Nat",
+    "fileLastDay": "Nat"
+  },
+  "when": "districtPlanDecision and not decisionKeptFromAppeal and filedDay <= fileLastDay and (((membersTogether >= 3 or concernedBody) and deliveredDay <= filedDay and fileLastDay >= deliveredDay + 30) or (membersTogether < 3 and not concernedBody and needsLeaveClass and leaveGiven and deliveredDay <= requestDay and requestDay <= requestLastDay and requestLastDay >= deliveredDay + 15 and requestDay <= leaveDay and leaveDay <= filedDay and fileLastDay >= leaveDay + 30))",
+  "requires": "filedDay <= fileLastDay and (membersTogether >= 3 or concernedBody or leaveGiven)",
+  "examples": [
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": false,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 100,
+        "requestLastDay": 115,
+        "leaveDay": 100,
+        "filedDay": 120,
+        "fileLastDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 156,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": true,
+        "needsLeaveClass": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 0,
+        "requestLastDay": 0,
+        "leaveDay": 0,
+        "filedDay": 130,
+        "fileLastDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": true,
+        "needsLeaveClass": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 0,
+        "requestLastDay": 0,
+        "leaveDay": 0,
+        "filedDay": 132,
+        "fileLastDay": 132
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 3,
+        "concernedBody": false,
+        "needsLeaveClass": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 0,
+        "requestLastDay": 0,
+        "leaveDay": 0,
+        "filedDay": 100,
+        "fileLastDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 2,
+        "concernedBody": false,
+        "needsLeaveClass": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 0,
+        "requestLastDay": 0,
+        "leaveDay": 0,
+        "filedDay": 130,
+        "fileLastDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": true,
+        "needsLeaveClass": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 0,
+        "requestLastDay": 0,
+        "leaveDay": 0,
+        "filedDay": 99,
+        "fileLastDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": true,
+        "needsLeaveClass": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 0,
+        "requestLastDay": 0,
+        "leaveDay": 0,
+        "filedDay": 120,
+        "fileLastDay": 129
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": false,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": true,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 115,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 155
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 116,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 99,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 114,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 109,
+        "filedDay": 150,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 124,
+        "fileLastDay": 155
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 125,
+        "fileLastDay": 155
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": false,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 154
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": true,
+        "needsLeaveClass": true,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 130,
+        "fileLastDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": false,
+        "membersTogether": 0,
+        "concernedBody": true,
+        "needsLeaveClass": true,
+        "leaveGiven": true,
+        "deliveredDay": 100,
+        "requestDay": 110,
+        "requestLastDay": 115,
+        "leaveDay": 125,
+        "filedDay": 150,
+        "fileLastDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": true,
+        "membersTogether": 0,
+        "concernedBody": true,
+        "needsLeaveClass": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 0,
+        "requestLastDay": 0,
+        "leaveDay": 0,
+        "filedDay": 120,
+        "fileLastDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtPlanDecision": true,
+        "decisionKeptFromAppeal": true,
+        "membersTogether": 3,
+        "concernedBody": false,
+        "needsLeaveClass": false,
+        "leaveGiven": false,
+        "deliveredDay": 100,
+        "requestDay": 0,
+        "requestLastDay": 0,
+        "leaveDay": 0,
+        "filedDay": 120,
+        "fileLastDay": 130
+      },
+      "supports": false
+    }
+  ]
+}

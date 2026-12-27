@@ -2,20 +2,24 @@
   "source": "R3081331L132:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "נגרם מקרה הביטוח בידי המבוטח או בידי המוטב במתכוון, פטור המבטח מחבותו.",
   "effect": "The insurer is exempt from liability.",
-  "limits": "Covers §26. Intent is supplied as a fact. Life insurance special provisions are not modeled.",
+  "limits": "Covers §26. Intent is supplied as a fact. Life insurance special provisions are not modeled. Section 72(a) excludes reinsurance and marine or aviation insurance for this provision. The preserved provisions (§62 or §§62 and 69) are separate. Assume no displacing order or special law.",
   "facts": {
     "causedByInsured": "Bool",
     "causedByBeneficiary": "Bool",
-    "causedIntentionally": "Bool"
+    "causedIntentionally": "Bool",
+    "reinsuranceContract": "Bool",
+    "marineOrAviationInsurance": "Bool"
   },
-  "when": "(causedByInsured or causedByBeneficiary) and causedIntentionally",
+  "when": "((causedByInsured or causedByBeneficiary) and causedIntentionally) and not (reinsuranceContract or marineOrAviationInsurance)",
   "requires": "causedIntentionally",
   "examples": [
     {
       "input": {
         "causedByInsured": true,
         "causedByBeneficiary": false,
-        "causedIntentionally": true
+        "causedIntentionally": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
@@ -23,7 +27,9 @@
       "input": {
         "causedByInsured": false,
         "causedByBeneficiary": true,
-        "causedIntentionally": true
+        "causedIntentionally": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
@@ -31,7 +37,9 @@
       "input": {
         "causedByInsured": false,
         "causedByBeneficiary": false,
-        "causedIntentionally": true
+        "causedIntentionally": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": false
     },
@@ -39,7 +47,29 @@
       "input": {
         "causedByInsured": true,
         "causedByBeneficiary": false,
-        "causedIntentionally": false
+        "causedIntentionally": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "causedByInsured": true,
+        "causedByBeneficiary": false,
+        "causedIntentionally": true,
+        "reinsuranceContract": true,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "causedByInsured": true,
+        "causedByBeneficiary": false,
+        "causedIntentionally": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": true
       },
       "supports": false
     }

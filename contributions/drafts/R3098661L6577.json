@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L6577:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "\"בניין מגורים חדש\" - בניין או חלק מבניין, שיש בו 6 יחידות דיור או יותר, שלהן כניסה משותפת או חדר מדרגות משותף, והיתר לבנייתו או לשימוש בו ניתן אחרי יום י' בחשוון התשס\"ז (1 בנובמבר 2006);",
+  "effect": "The building or building part is a \"new residential building\" for the purposes of this chapter (residential building accessibility).",
+  "limits": "Definition only, for this chapter; it imposes no accessibility duty by itself. Dates are encoded as YYYYMMDD numbers, with 0 meaning no such permit was given; the input is assumed to be a valid date. \"After\" 1 November 2006 is read as strictly later, so a permit given on that day does not count. Either a construction permit or a use permit given after the date is read as enough, even if the other was given earlier. The unit counts are of dwelling units that share one entrance, or one stairwell, within the assessed building or part; how to delimit a building part, and what counts as a dwelling unit, shared entrance or shared stairwell, are external judgments. Item 8.252 (exclusion of certain changes during construction from this chapter) is not modeled. A failed test says nothing about duties under other provisions.",
+  "facts": {
+    "unitsSharingEntrance": "Nat",
+    "unitsSharingStairwell": "Nat",
+    "constructionPermitDate": "Nat",
+    "usePermitDate": "Nat"
+  },
+  "when": "(unitsSharingEntrance >= 6 or unitsSharingStairwell >= 6) and (constructionPermitDate > 20061101 or usePermitDate > 20061101)",
+  "requires": "unitsSharingEntrance >= 6 or unitsSharingStairwell >= 6",
+  "examples": [
+    {
+      "input": {
+        "unitsSharingEntrance": 6,
+        "unitsSharingStairwell": 0,
+        "constructionPermitDate": 20100315,
+        "usePermitDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntrance": 0,
+        "unitsSharingStairwell": 6,
+        "constructionPermitDate": 20100315,
+        "usePermitDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntrance": 5,
+        "unitsSharingStairwell": 5,
+        "constructionPermitDate": 20100315,
+        "usePermitDate": 20120101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntrance": 8,
+        "unitsSharingStairwell": 8,
+        "constructionPermitDate": 20061101,
+        "usePermitDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntrance": 8,
+        "unitsSharingStairwell": 8,
+        "constructionPermitDate": 20061102,
+        "usePermitDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntrance": 12,
+        "unitsSharingStairwell": 12,
+        "constructionPermitDate": 20040510,
+        "usePermitDate": 20070220
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unitsSharingEntrance": 12,
+        "unitsSharingStairwell": 12,
+        "constructionPermitDate": 20040510,
+        "usePermitDate": 20061101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unitsSharingEntrance": 10,
+        "unitsSharingStairwell": 0,
+        "constructionPermitDate": 0,
+        "usePermitDate": 20150701
+      },
+      "supports": true
+    }
+  ]
+}

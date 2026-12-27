@@ -2,14 +2,15 @@
   "source": "R2934136L237:dd1c6d206a50ca64578dde174f76382f2174dbe52823dcb5f924bf9818a66759",
   "quote": "חייב כל אחד מנותני שירותי התשלום בנפרד כלפי הלקוח לקיים את החיובים כאמור",
   "effect": "Where several providers served the same customer in one payment operation, each owes the §19 duties for the whole operation separately.",
-  "limits": "Allocation between providers and the content of §19 are not modeled.",
+  "limits": "Allocation between providers and the content of §19 are not modeled. The §48 input is specific to the tested provision and transaction. It requires an applicable §48(a) exclusion or a valid §48(b) exemption with all its conditions met. An exemption for a different section is insufficient.",
   "facts": {
     "providers": "Nat",
     "sameCustomer": "Bool",
     "sameOperation": "Bool",
-    "isOneOfThem": "Bool"
+    "isOneOfThem": "Bool",
+    "excludedOrExemptedBySection48": "Bool"
   },
-  "when": "providers >= 2 and sameCustomer and sameOperation and isOneOfThem",
+  "when": "(providers >= 2 and sameCustomer and sameOperation and isOneOfThem) and not (excludedOrExemptedBySection48)",
   "requires": "sameOperation",
   "examples": [
     {
@@ -17,7 +18,8 @@
         "providers": 2,
         "sameCustomer": true,
         "sameOperation": true,
-        "isOneOfThem": true
+        "isOneOfThem": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": true
     },
@@ -26,7 +28,8 @@
         "providers": 1,
         "sameCustomer": true,
         "sameOperation": true,
-        "isOneOfThem": true
+        "isOneOfThem": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -35,7 +38,8 @@
         "providers": 3,
         "sameCustomer": false,
         "sameOperation": true,
-        "isOneOfThem": true
+        "isOneOfThem": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -44,7 +48,8 @@
         "providers": 3,
         "sameCustomer": true,
         "sameOperation": false,
-        "isOneOfThem": true
+        "isOneOfThem": true,
+        "excludedOrExemptedBySection48": false
       },
       "supports": false
     },
@@ -53,7 +58,18 @@
         "providers": 3,
         "sameCustomer": true,
         "sameOperation": true,
-        "isOneOfThem": false
+        "isOneOfThem": false,
+        "excludedOrExemptedBySection48": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providers": 2,
+        "sameCustomer": true,
+        "sameOperation": true,
+        "isOneOfThem": true,
+        "excludedOrExemptedBySection48": true
       },
       "supports": false
     }

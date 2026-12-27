@@ -1,0 +1,175 @@
+{
+  "source": "R3084725L866:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "נושה מובטח שלא ויתר על בטוחתו ובטוחתו לא מומשה זכאי לקבל את חלקו היחסי בכל חלוקת ביניים בעד חלקו העולה על אומדן השווי שהגיש, לאחר שתביעת החוב שלו אושרה בידי הנאמן.",
+  "effect": "A secured creditor who has not waived the security, and whose security has not been realized, is entitled to a proportionate share in an interim distribution for the part of the approved claim above the value estimate they submitted.",
+  "limits": "Establishes entitlement only; the share is not calculated. Amounts are whole shekels, and the approved claim amount is assumed to be the figure compared with the estimate. submittedEstimateShekels is assumed to be the estimate in force for the distribution, including a correction under regulation 134B or a late first filing under 134D. The return of an excess or payment of a difference after a distribution (134C), and a correction made after a distribution notice was published, are not modelled. Partial realization, an estimate set by the court (section 248(a)(3) of the Law), a creditor who submitted no estimate, final distributions, priority rules and whether funds are available are not covered. Regulation 136(c) lets the Commissioner leave a payment below 30 shekels (indexed under regulation 170; the source notes 33 for 2026) out of a distribution if the creditor has not given an up-to-date bank account; such a decision is entered as leftOutUnderRegulation136c, and its conditions are not checked. A creditor who waived the security is dealt with in regulation 126.",
+  "facts": {
+    "securedCreditor": "Bool",
+    "waivedSecurity": "Bool",
+    "securityRealized": "Bool",
+    "submittedValueEstimate": "Bool",
+    "claimApprovedByTrustee": "Bool",
+    "interimDistribution": "Bool",
+    "approvedClaimShekels": "Nat",
+    "submittedEstimateShekels": "Nat",
+    "leftOutUnderRegulation136c": "Bool"
+  },
+  "when": "securedCreditor and not waivedSecurity and not securityRealized and submittedValueEstimate and claimApprovedByTrustee and interimDistribution and approvedClaimShekels > submittedEstimateShekels and not leftOutUnderRegulation136c",
+  "requires": "claimApprovedByTrustee and approvedClaimShekels > submittedEstimateShekels",
+  "examples": [
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": false,
+        "securityRealized": false,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": true,
+        "approvedClaimShekels": 100000,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": false,
+        "securityRealized": false,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": true,
+        "approvedClaimShekels": 60001,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": false,
+        "securityRealized": false,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": true,
+        "approvedClaimShekels": 60000,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": false,
+        "securityRealized": false,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": true,
+        "approvedClaimShekels": 50000,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": true,
+        "securityRealized": false,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": true,
+        "approvedClaimShekels": 100000,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": false,
+        "securityRealized": true,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": true,
+        "approvedClaimShekels": 100000,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": false,
+        "securityRealized": false,
+        "submittedValueEstimate": false,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": true,
+        "approvedClaimShekels": 100000,
+        "submittedEstimateShekels": 0,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": false,
+        "securityRealized": false,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": false,
+        "interimDistribution": true,
+        "approvedClaimShekels": 100000,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": false,
+        "securityRealized": false,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": false,
+        "approvedClaimShekels": 100000,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securedCreditor": false,
+        "waivedSecurity": false,
+        "securityRealized": false,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": true,
+        "approvedClaimShekels": 100000,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securedCreditor": true,
+        "waivedSecurity": false,
+        "securityRealized": false,
+        "submittedValueEstimate": true,
+        "claimApprovedByTrustee": true,
+        "interimDistribution": true,
+        "approvedClaimShekels": 60001,
+        "submittedEstimateShekels": 60000,
+        "leftOutUnderRegulation136c": true
+      },
+      "supports": false
+    }
+  ]
+}

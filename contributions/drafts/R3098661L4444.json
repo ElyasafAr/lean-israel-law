@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L4444:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "היה החלל בין רצפת המשטח המוגבה לבין רצפת הבניין משמש לאחסון או לכל שימוש אחר, למעט העברת כבלי חשמל ותקשורת לציוד או לצנרת מים, רצפת המשטח המוגבה תהיה בעלת עמידות אש של 90 דקות לפחות.",
+  "effect": "The raised platform floor fails the fire-resistance requirement of item 3.9.38.1(3).",
+  "limits": "Covers only paragraph (3) of item 3.9.38.1. Paragraph (1) says no use of the under-floor space is permitted except passing electricity and communication cables, while paragraph (3) contemplates storage or other use and also excepts water pipes. This tension is not resolved, and meeting the 90-minute rating does not mean that the use is permitted. Whether the structure is a raised platform under this item (assembly occupancy), whether a use falls within the cable or water-pipe exception, and the tested fire-resistance rating are external judgments. A space used only for the excepted purposes does not trigger this rule. Material requirements in paragraphs (1) and (2), including the wood-floor allowance, the drawings, transitional provisions and other exemptions are not modeled. A false result does not establish compliance.",
+  "facts": {
+    "isRaisedPlatformUnderItem": "Bool",
+    "spaceUsedForStorage": "Bool",
+    "spaceHasUseOtherThanStorageCablesOrWaterPipes": "Bool",
+    "floorFireResistanceMinutes": "Nat"
+  },
+  "when": "isRaisedPlatformUnderItem and (spaceUsedForStorage or spaceHasUseOtherThanStorageCablesOrWaterPipes) and floorFireResistanceMinutes < 90",
+  "requires": "floorFireResistanceMinutes < 90",
+  "examples": [
+    {
+      "input": {
+        "isRaisedPlatformUnderItem": true,
+        "spaceUsedForStorage": true,
+        "spaceHasUseOtherThanStorageCablesOrWaterPipes": false,
+        "floorFireResistanceMinutes": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRaisedPlatformUnderItem": true,
+        "spaceUsedForStorage": true,
+        "spaceHasUseOtherThanStorageCablesOrWaterPipes": false,
+        "floorFireResistanceMinutes": 89
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRaisedPlatformUnderItem": true,
+        "spaceUsedForStorage": true,
+        "spaceHasUseOtherThanStorageCablesOrWaterPipes": false,
+        "floorFireResistanceMinutes": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRaisedPlatformUnderItem": true,
+        "spaceUsedForStorage": false,
+        "spaceHasUseOtherThanStorageCablesOrWaterPipes": true,
+        "floorFireResistanceMinutes": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRaisedPlatformUnderItem": true,
+        "spaceUsedForStorage": false,
+        "spaceHasUseOtherThanStorageCablesOrWaterPipes": false,
+        "floorFireResistanceMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRaisedPlatformUnderItem": false,
+        "spaceUsedForStorage": true,
+        "spaceHasUseOtherThanStorageCablesOrWaterPipes": false,
+        "floorFireResistanceMinutes": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRaisedPlatformUnderItem": true,
+        "spaceUsedForStorage": true,
+        "spaceHasUseOtherThanStorageCablesOrWaterPipes": true,
+        "floorFireResistanceMinutes": 120
+      },
+      "supports": false
+    }
+  ]
+}

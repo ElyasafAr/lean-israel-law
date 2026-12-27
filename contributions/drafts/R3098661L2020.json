@@ -1,0 +1,175 @@
+{
+  "source": "R3098661L2020:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) בפרוזדורים, במעברים המשרתים יותר מ-6 אנשים או שאורכם עולה על 15 מטרים ובחדרי מדרגות תותקן תאורה מלאכותית שעוצמתה במקום החשוך ביותר על הרצפה 10 לוקס לפחות.",
+  "effect": "Tests whether artificial lighting in an egress corridor, stairwell or qualifying egress passage reaches the 10 lux minimum of item 3.2.16.1(a) at the darkest point on the floor.",
+  "limits": "Reads 'serving more than 6 people' and 'longer than 15 metres' as limiting passages only, not corridors or stairwells. Treats the item as covering spaces on an egress route, following the siman heading. The inside of a residential dwelling is excluded (item 3.8.19.2). Lux is from the artificial lighting, in whole lux rounded down. Passage length is in whole centimetres rounded up, so any length over 15 metres counts. Does not test the switches in item 3.2.16.1(b), emergency lighting (siman 17), or other lighting duties in these regulations. Classification of the space, and whether this Part applies by date, are taken as given. A failed test leaves other grounds open.",
+  "facts": {
+    "fireSafetyPartApplies": "Bool",
+    "onEgressRoute": "Bool",
+    "insideResidentialDwelling": "Bool",
+    "corridor": "Bool",
+    "stairwell": "Bool",
+    "passage": "Bool",
+    "passagePersonsServed": "Nat",
+    "passageLengthCm": "Nat",
+    "darkestFloorArtificialLux": "Nat"
+  },
+  "when": "fireSafetyPartApplies and onEgressRoute and not insideResidentialDwelling and (corridor or stairwell or (passage and (passagePersonsServed > 6 or passageLengthCm > 1500))) and darkestFloorArtificialLux >= 10",
+  "requires": "not insideResidentialDwelling and darkestFloorArtificialLux >= 10",
+  "examples": [
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": false,
+        "corridor": true,
+        "stairwell": false,
+        "passage": false,
+        "passagePersonsServed": 0,
+        "passageLengthCm": 0,
+        "darkestFloorArtificialLux": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": false,
+        "corridor": true,
+        "stairwell": false,
+        "passage": false,
+        "passagePersonsServed": 0,
+        "passageLengthCm": 0,
+        "darkestFloorArtificialLux": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": false,
+        "corridor": false,
+        "stairwell": true,
+        "passage": false,
+        "passagePersonsServed": 0,
+        "passageLengthCm": 0,
+        "darkestFloorArtificialLux": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": false,
+        "corridor": false,
+        "stairwell": false,
+        "passage": true,
+        "passagePersonsServed": 7,
+        "passageLengthCm": 1000,
+        "darkestFloorArtificialLux": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": false,
+        "corridor": false,
+        "stairwell": false,
+        "passage": true,
+        "passagePersonsServed": 6,
+        "passageLengthCm": 1500,
+        "darkestFloorArtificialLux": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": false,
+        "corridor": false,
+        "stairwell": false,
+        "passage": true,
+        "passagePersonsServed": 6,
+        "passageLengthCm": 1501,
+        "darkestFloorArtificialLux": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": false,
+        "corridor": false,
+        "stairwell": false,
+        "passage": true,
+        "passagePersonsServed": 7,
+        "passageLengthCm": 1000,
+        "darkestFloorArtificialLux": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": false,
+        "corridor": false,
+        "stairwell": false,
+        "passage": false,
+        "passagePersonsServed": 20,
+        "passageLengthCm": 2000,
+        "darkestFloorArtificialLux": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": true,
+        "corridor": true,
+        "stairwell": false,
+        "passage": false,
+        "passagePersonsServed": 0,
+        "passageLengthCm": 0,
+        "darkestFloorArtificialLux": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": true,
+        "onEgressRoute": false,
+        "insideResidentialDwelling": false,
+        "corridor": true,
+        "stairwell": false,
+        "passage": false,
+        "passagePersonsServed": 0,
+        "passageLengthCm": 0,
+        "darkestFloorArtificialLux": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fireSafetyPartApplies": false,
+        "onEgressRoute": true,
+        "insideResidentialDwelling": false,
+        "corridor": true,
+        "stairwell": false,
+        "passage": false,
+        "passagePersonsServed": 0,
+        "passageLengthCm": 0,
+        "darkestFloorArtificialLux": 10
+      },
+      "supports": false
+    }
+  ]
+}

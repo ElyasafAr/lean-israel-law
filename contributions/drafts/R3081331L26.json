@@ -2,20 +2,24 @@
   "source": "R3081331L26:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "המבטח חייב למסור למבוטח ולמוטב, לפי דרישתו של המבוטח ועל חשבונו, העתקים מן הפוליסה ומן המצורפות אליה.",
   "effect": "The insurer must hand over copies of the policy and its attachments.",
-  "limits": "Covers §5. Copies are at the insured's expense; the fee is not modeled.",
+  "limits": "Covers §5. Copies are at the insured's expense; the fee is not modeled. Section 72(a) excludes reinsurance and marine or aviation insurance for this provision. The preserved provisions (§62 or §§62 and 69) are separate. Assume no displacing order or special law.",
   "facts": {
     "insuredDemandedCopies": "Bool",
     "copiesForInsured": "Bool",
-    "copiesForBeneficiary": "Bool"
+    "copiesForBeneficiary": "Bool",
+    "reinsuranceContract": "Bool",
+    "marineOrAviationInsurance": "Bool"
   },
-  "when": "insuredDemandedCopies and (copiesForInsured or copiesForBeneficiary)",
+  "when": "(insuredDemandedCopies and (copiesForInsured or copiesForBeneficiary)) and not (reinsuranceContract or marineOrAviationInsurance)",
   "requires": "insuredDemandedCopies",
   "examples": [
     {
       "input": {
         "insuredDemandedCopies": true,
         "copiesForInsured": true,
-        "copiesForBeneficiary": false
+        "copiesForBeneficiary": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
@@ -23,7 +27,9 @@
       "input": {
         "insuredDemandedCopies": true,
         "copiesForInsured": false,
-        "copiesForBeneficiary": true
+        "copiesForBeneficiary": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
@@ -31,7 +37,9 @@
       "input": {
         "insuredDemandedCopies": true,
         "copiesForInsured": false,
-        "copiesForBeneficiary": false
+        "copiesForBeneficiary": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": false
     },
@@ -39,7 +47,29 @@
       "input": {
         "insuredDemandedCopies": false,
         "copiesForInsured": true,
-        "copiesForBeneficiary": false
+        "copiesForBeneficiary": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredDemandedCopies": true,
+        "copiesForInsured": true,
+        "copiesForBeneficiary": false,
+        "reinsuranceContract": true,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredDemandedCopies": true,
+        "copiesForInsured": true,
+        "copiesForBeneficiary": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": true
       },
       "supports": false
     }

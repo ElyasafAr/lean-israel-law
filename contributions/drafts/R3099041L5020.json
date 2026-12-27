@@ -1,0 +1,295 @@
+{
+  "source": "R3099041L5020:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יועברו לרשות המקומית או לישוב הנמצא בתחום מרחב התכנון האמור ואינו רשות מקומית, הסכומים שייגבו כהיטל בשל מקרקעין שבתחומם, לאחר ניכוי המגיע מהם לועדה המקומית",
+  "effect": "In a local planning area with more than one local authority, levy collected on land in the territory of a local authority, or of a settlement that is not one, goes to that body after deducting what it owes the local committee under section 24. The rule tests whether a given sum falls within the money to be transferred to that body.",
+  "limits": "Third Schedule §12 only. It supports a sum that is certainly within the transfer and does not fix the exact total. §12 names only the section 24 deduction, but §13(a) also speaks of netting collection and appeal expenses; whether those come off before the transfer is left open, so they are subtracted here and the part equal to them is not decided. Land that lies in a non-authority settlement is not attributed to a surrounding local authority (for example a regional council); the settlement branch follows the words that name such a settlement, and that overlap is for a reviewer. Who counts as a local authority or settlement, territorial boundaries, the section 24 amount and the expense figure are taken as given. Payments under the §21 Israel lands agreement are not a levy. The purposes of §13, later use of the money, timing, interest and refunds under §17 are not tested. Commencement and transition of amendments were not checked. Whole shekels. A negative result leaves other grounds open.",
+  "facts": {
+    "localAuthoritiesInPlanningArea": "Nat",
+    "bodyInPlanningArea": "Bool",
+    "bodyIsLocalAuthority": "Bool",
+    "bodyIsSettlement": "Bool",
+    "landInBodyTerritory": "Bool",
+    "landInNonAuthoritySettlement": "Bool",
+    "section21PaymentsInsteadOfLevy": "Bool",
+    "collectedOnThatLandNis": "Nat",
+    "bodyOwesCommitteeSection24Nis": "Nat",
+    "collectionAndAppealExpensesNis": "Nat",
+    "sumToBodyNis": "Nat"
+  },
+  "when": "localAuthoritiesInPlanningArea > 1 and bodyInPlanningArea and landInBodyTerritory and not section21PaymentsInsteadOfLevy and ((bodyIsLocalAuthority and not landInNonAuthoritySettlement) or (bodyIsSettlement and not bodyIsLocalAuthority)) and sumToBodyNis > 0 and sumToBodyNis + bodyOwesCommitteeSection24Nis + collectionAndAppealExpensesNis <= collectedOnThatLandNis",
+  "requires": "localAuthoritiesInPlanningArea > 1 and sumToBodyNis + bodyOwesCommitteeSection24Nis <= collectedOnThatLandNis",
+  "examples": [
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 1,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 6,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": false,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": false,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": true,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": true,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": false,
+        "bodyIsSettlement": true,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": true,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 0,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": false,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": true,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": true,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": true,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 80000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 5000,
+        "sumToBodyNis": 75000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 20000,
+        "collectionAndAppealExpensesNis": 5000,
+        "sumToBodyNis": 75001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthoritiesInPlanningArea": 2,
+        "bodyInPlanningArea": true,
+        "bodyIsLocalAuthority": true,
+        "bodyIsSettlement": false,
+        "landInBodyTerritory": true,
+        "landInNonAuthoritySettlement": false,
+        "section21PaymentsInsteadOfLevy": false,
+        "collectedOnThatLandNis": 100000,
+        "bodyOwesCommitteeSection24Nis": 120000,
+        "collectionAndAppealExpensesNis": 0,
+        "sumToBodyNis": 1
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "source": "R3099041L2046:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תחילת תקפה של חלוקה חדשה היא ביום תחילת תקפה של התכנית שבה נכללה החלוקה.",
+  "effect": "A new division included in a plan is treated as having started on or after the day the plan itself started, and never before it.",
+  "limits": "Takes the plan's commencement day as given. It is set by other provisions, such as the publication notice in section 119(a), and varies by plan type. Models only the 'new division' of section 121(2). Whether a three-dimensional-lot division under section 121(3) counts is left open. Deposit, approval and land registry steps are not treated as the start. Section 125 deadlines are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "isNewDivision": "Bool",
+    "includedInPlan": "Bool",
+    "planCommencementDay": "Nat",
+    "checkDay": "Nat"
+  },
+  "when": "isNewDivision and includedInPlan and checkDay >= planCommencementDay",
+  "requires": "checkDay >= planCommencementDay",
+  "examples": [
+    {
+      "input": {
+        "isNewDivision": true,
+        "includedInPlan": true,
+        "planCommencementDay": 100,
+        "checkDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNewDivision": true,
+        "includedInPlan": true,
+        "planCommencementDay": 100,
+        "checkDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNewDivision": true,
+        "includedInPlan": true,
+        "planCommencementDay": 100,
+        "checkDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivision": true,
+        "includedInPlan": true,
+        "planCommencementDay": 100,
+        "checkDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivision": true,
+        "includedInPlan": true,
+        "planCommencementDay": 365,
+        "checkDay": 700
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNewDivision": false,
+        "includedInPlan": true,
+        "planCommencementDay": 100,
+        "checkDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivision": true,
+        "includedInPlan": false,
+        "planCommencementDay": 100,
+        "checkDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivision": false,
+        "includedInPlan": false,
+        "planCommencementDay": 100,
+        "checkDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDivision": true,
+        "includedInPlan": true,
+        "planCommencementDay": 0,
+        "checkDay": 0
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "source": "R3099041L3414:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": ": (ב) הועדה המקומית רשאית להיכנס לאותו חלק של מקרקעין שמותר לה להפקיע ללא תשלום פיצויים ולקנות חזקה בו, לאחר שנתנה לבעל המקרקעין הודעה בכתב שלושים יום מראש; ההודעה תינתן בדרך שתיראה לועדה המקומית, לרבות פרסום בעתון יומי, ורואים אותה כאילו נתקבלה ביום נתינתה או ביום הפרסום; זכות הכניסה וקבלת החזקה אינה מותנית בצו של בית המשפט.",
+  "effect": "Tests whether the local committee may enter and take possession, without a court order, of the part of land it may expropriate without compensation, after written notice to the owner at least thirty days ahead. If this would evacuate a protected resident from a house the plan marks for demolition, section 194's rehousing condition must also be met.",
+  "limits": "Only section 190(ב), read with section 194. All inputs concern one part of land, its owner, one written notice and one entry. Whether the committee may expropriate that part without compensation is an input; it depends on section 189, section 190(א)(1) (including the bar where the rest of the plot would lose value) and section 20 of the 1943 Ordinance, which are not modelled. A protected resident means one who lived in the house by legal or equitable right when the notice of intention to acquire was published. The resident inputs describe one such resident; where there are several, the condition must be met for each. Reads a resident's choice of compensation as binding, so providing housing does not then suffice. A reading of the two as free alternatives would support more, and the rule claims nothing there. Days are numbered consecutively. noticeDay is the day the notice was given or published, when it counts as received. requiredNoticeDays is the effective gap between that day and the earliest entry day. It is at least thirty and is supplied larger if the applicable counting rules, such as clear days or a rest day or holiday at the end of the period, require it. The method of notice is left to the committee, and whether the section 1א and 1ב publication rules apply to a newspaper notice is not decided. Amendment transition provisions are not checked. Compensation for any other part is outside this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "actorIsLocalCommittee": "Bool",
+    "partMayBeExpropriatedWithoutCompensation": "Bool",
+    "writtenNoticeGivenToOwner": "Bool",
+    "noticeDay": "Nat",
+    "requiredNoticeDays": "Nat",
+    "entryDay": "Nat",
+    "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": "Bool",
+    "thatResidentChoseCompensation": "Bool",
+    "reasonableAlternativeHousingProvidedToThatResident": "Bool",
+    "compensationToObtainReasonableHousingPaidForThatResident": "Bool"
+  },
+  "when": "actorIsLocalCommittee and partMayBeExpropriatedWithoutCompensation and writtenNoticeGivenToOwner and requiredNoticeDays >= 30 and noticeDay + requiredNoticeDays <= entryDay and (not entryEvacuatesProtectedResidentFromHouseMarkedForDemolition or (thatResidentChoseCompensation and compensationToObtainReasonableHousingPaidForThatResident) or (not thatResidentChoseCompensation and reasonableAlternativeHousingProvidedToThatResident))",
+  "requires": "entryDay >= noticeDay + 30",
+  "examples": [
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 39,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 100,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 50,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 31,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 31,
+        "entryDay": 41,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 29,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": false,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": false,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": false,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": false,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": true,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": true,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": true,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": true,
+        "thatResidentChoseCompensation": true,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": true,
+        "thatResidentChoseCompensation": true,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": true,
+        "thatResidentChoseCompensation": true,
+        "reasonableAlternativeHousingProvidedToThatResident": true,
+        "compensationToObtainReasonableHousingPaidForThatResident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLocalCommittee": true,
+        "partMayBeExpropriatedWithoutCompensation": true,
+        "writtenNoticeGivenToOwner": true,
+        "noticeDay": 10,
+        "requiredNoticeDays": 30,
+        "entryDay": 40,
+        "entryEvacuatesProtectedResidentFromHouseMarkedForDemolition": true,
+        "thatResidentChoseCompensation": false,
+        "reasonableAlternativeHousingProvidedToThatResident": false,
+        "compensationToObtainReasonableHousingPaidForThatResident": true
+      },
+      "supports": false
+    }
+  ]
+}

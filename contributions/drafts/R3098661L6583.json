@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L6583:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "היתר להקמת בניין מגורים חדש יינתן רק אם מולאו התנאים המפורטים",
+  "effect": "This item bars a permit to erect a new residential building while at least one accessibility condition of the chapter is unmet.",
+  "limits": "Models only the bar on an erection permit, not any duty to grant one. A new residential building is read from item 8.250: 6 or more dwelling units with a shared entrance or stairwell and a permit given after 1 Nov 2006. The count of unmet conditions comes from a human check of the plans against the chapter and is an external judgment. Item 8.252 (changes during construction) is outside this model. Exemptions, such as item 8.239 or a separate planning approval, and the split into wings under item 8.260(d) are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "permitToErect": "Bool",
+    "dwellingUnits": "Nat",
+    "sharedEntrance": "Bool",
+    "sharedStairwell": "Bool",
+    "permitAfterNov2006": "Bool",
+    "unmetChapterConditions": "Nat"
+  },
+  "when": "permitToErect and dwellingUnits >= 6 and (sharedEntrance or sharedStairwell) and permitAfterNov2006 and unmetChapterConditions > 0",
+  "requires": "dwellingUnits >= 6 and unmetChapterConditions > 0",
+  "examples": [
+    {
+      "input": {
+        "permitToErect": true,
+        "dwellingUnits": 12,
+        "sharedEntrance": true,
+        "sharedStairwell": true,
+        "permitAfterNov2006": true,
+        "unmetChapterConditions": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitToErect": true,
+        "dwellingUnits": 6,
+        "sharedEntrance": true,
+        "sharedStairwell": false,
+        "permitAfterNov2006": true,
+        "unmetChapterConditions": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitToErect": true,
+        "dwellingUnits": 8,
+        "sharedEntrance": false,
+        "sharedStairwell": true,
+        "permitAfterNov2006": true,
+        "unmetChapterConditions": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitToErect": true,
+        "dwellingUnits": 6,
+        "sharedEntrance": true,
+        "sharedStairwell": true,
+        "permitAfterNov2006": true,
+        "unmetChapterConditions": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToErect": true,
+        "dwellingUnits": 5,
+        "sharedEntrance": true,
+        "sharedStairwell": true,
+        "permitAfterNov2006": true,
+        "unmetChapterConditions": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToErect": true,
+        "dwellingUnits": 8,
+        "sharedEntrance": false,
+        "sharedStairwell": false,
+        "permitAfterNov2006": true,
+        "unmetChapterConditions": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToErect": true,
+        "dwellingUnits": 10,
+        "sharedEntrance": true,
+        "sharedStairwell": true,
+        "permitAfterNov2006": false,
+        "unmetChapterConditions": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToErect": false,
+        "dwellingUnits": 10,
+        "sharedEntrance": true,
+        "sharedStairwell": true,
+        "permitAfterNov2006": true,
+        "unmetChapterConditions": 1
+      },
+      "supports": false
+    }
+  ]
+}

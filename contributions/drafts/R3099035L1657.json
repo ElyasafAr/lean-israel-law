@@ -1,0 +1,217 @@
+{
+  "source": "R3099035L1657:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "נושה בעל זכות קיזוז יודיע לנאמן על קיום הזכות או ביצועה בתוך 30 ימים מהמועד שבו נודע לו על מתן הצו לפתיחת הליכים",
+  "effect": "Tests whether a creditor with a set-off right missed the section 256 notice duty: the period counted from the day it learned of the opening order has ended without notice of the right or of its exercise to the trustee, or to the registrar where the registrar fills the trustee's role under section 205.",
+  "limits": "True means only that no notice was given in time. The section states no consequence, so nothing is said about losing the set-off right. noticeToTrusteeRoleHolderGiven means notice to whoever fills the trustee's role in this proceeding: the trustee, or the Execution Office registrar who decided under section 205 not to appoint one (section 201 applies the general rules to small-debt proceedings). Where the opening order is deemed given on the day of an earlier temporary relief or temporary stay order (sections 20(a), 119(a) and 319כח(b)(1)), it is open whether the 30 days run from learning of the earlier order or of the actual opening order, and notice may already have gone to the arrangement manager while sections 319ט or 319כ applied section 256; orderDateDeemedFromEarlierOrder marks these cases and nothing is claimed for them. The day the creditor learned of the order is day 0 (Interpretation Law section 10(a)); noticeDay and daysSinceLearned count from it, and noticeDay is ignored when no notice was given. daysSinceLearned is the day being checked, and it must be after the last day. lastDay is the effective last day and is at least 30: enter 30 unless that day is a rest, recess or holiday day (Interpretation Law section 10(c)), otherwise the later day on which the period ends. The calendar is not checked, and whether the period can be extended is not decided. Whether and when the creditor learned of the order are given; knowledge inferred from publication is not decided. The set-off right under section 255 is a given judgment; a court order under section 219(c) denying it to an assignee removes the case. The details and documents set by the Minister (regulation 134א of the 2019 regulations) are not modelled, and whether a defective notice counts is the reader's judgment. Proceedings left under the old law by section 373(b), and temporary stay orders themselves (sections 319ט and 319כ), are not covered. A false result does not mean the notice was timely. Fictional examples.",
+  "facts": {
+    "openingOrderUnderThisLaw": "Bool",
+    "orderDateDeemedFromEarlierOrder": "Bool",
+    "creditorHasSetOffRight": "Bool",
+    "courtWithheldSetOffFromAssignee219c": "Bool",
+    "creditorLearnedOfOrder": "Bool",
+    "noticeToTrusteeRoleHolderGiven": "Bool",
+    "noticeDay": "Nat",
+    "daysSinceLearned": "Nat",
+    "lastDay": "Nat"
+  },
+  "when": "openingOrderUnderThisLaw and not orderDateDeemedFromEarlierOrder and creditorHasSetOffRight and not courtWithheldSetOffFromAssignee219c and creditorLearnedOfOrder and lastDay >= 30 and daysSinceLearned > lastDay and not (noticeToTrusteeRoleHolderGiven and noticeDay <= lastDay)",
+  "requires": "daysSinceLearned > 30 and (not noticeToTrusteeRoleHolderGiven or noticeDay > 30)",
+  "examples": [
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 31,
+        "lastDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 30,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": true,
+        "noticeDay": 30,
+        "daysSinceLearned": 40,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": true,
+        "noticeDay": 31,
+        "daysSinceLearned": 40,
+        "lastDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": true,
+        "noticeDay": 0,
+        "daysSinceLearned": 31,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": true,
+        "noticeDay": 32,
+        "daysSinceLearned": 40,
+        "lastDay": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 32,
+        "lastDay": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 33,
+        "lastDay": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 30,
+        "lastDay": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": false,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 31,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": false,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 31,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": true,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 31,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": false,
+        "orderDateDeemedFromEarlierOrder": false,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 31,
+        "lastDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderUnderThisLaw": true,
+        "orderDateDeemedFromEarlierOrder": true,
+        "creditorHasSetOffRight": true,
+        "courtWithheldSetOffFromAssignee219c": false,
+        "creditorLearnedOfOrder": true,
+        "noticeToTrusteeRoleHolderGiven": false,
+        "noticeDay": 0,
+        "daysSinceLearned": 31,
+        "lastDay": 30
+      },
+      "supports": false
+    }
+  ]
+}

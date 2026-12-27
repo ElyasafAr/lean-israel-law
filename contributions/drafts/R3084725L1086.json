@@ -1,0 +1,95 @@
+{
+  "source": "R3084725L1086:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "אם בעל העניין בהליכי חדלות פירעון אינו מיוצג, רשאי הוא להמציא מסמכים לממונה או לנאמן, באמצעות הממונה, בדואר רשום או במסירה אישית במשרדי הממונה",
+  "effect": "Regulation 143(b) permits this offline delivery of a document to the Commissioner or the trustee by an unrepresented party to insolvency proceedings.",
+  "limits": "Models only the offline routes in 143(b). Whether a person is a party with an interest in insolvency proceedings and whether they are represented are external judgments. Reads 'through the Commissioner' as requiring that registered mail go via the Commissioner, including when the trustee is the addressee, and treats hand delivery at the Commissioner's offices as inherently through the Commissioner. Does not decide when delivery takes effect or whether it was completed. Does not model the online default in 143(a), other regulations that provide otherwise, or the additional submission of court-filed printed copies under 143(c). A false result does not mean the delivery is invalid, since online delivery or another provision may apply.",
+  "facts": {
+    "isInterestedParty": "Bool",
+    "isRepresented": "Bool",
+    "addresseeIsCommissionerOrTrustee": "Bool",
+    "sentByRegisteredMail": "Bool",
+    "mailRoutedViaCommissioner": "Bool",
+    "handDeliveredAtCommissionerOffices": "Bool"
+  },
+  "when": "isInterestedParty and not isRepresented and addresseeIsCommissionerOrTrustee and ((sentByRegisteredMail and mailRoutedViaCommissioner) or handDeliveredAtCommissionerOffices)",
+  "requires": "not isRepresented and (sentByRegisteredMail or handDeliveredAtCommissionerOffices)",
+  "examples": [
+    {
+      "input": {
+        "isInterestedParty": true,
+        "isRepresented": false,
+        "addresseeIsCommissionerOrTrustee": true,
+        "sentByRegisteredMail": true,
+        "mailRoutedViaCommissioner": true,
+        "handDeliveredAtCommissionerOffices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInterestedParty": true,
+        "isRepresented": false,
+        "addresseeIsCommissionerOrTrustee": true,
+        "sentByRegisteredMail": false,
+        "mailRoutedViaCommissioner": false,
+        "handDeliveredAtCommissionerOffices": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInterestedParty": true,
+        "isRepresented": true,
+        "addresseeIsCommissionerOrTrustee": true,
+        "sentByRegisteredMail": true,
+        "mailRoutedViaCommissioner": true,
+        "handDeliveredAtCommissionerOffices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterestedParty": false,
+        "isRepresented": false,
+        "addresseeIsCommissionerOrTrustee": true,
+        "sentByRegisteredMail": false,
+        "mailRoutedViaCommissioner": false,
+        "handDeliveredAtCommissionerOffices": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterestedParty": true,
+        "isRepresented": false,
+        "addresseeIsCommissionerOrTrustee": false,
+        "sentByRegisteredMail": false,
+        "mailRoutedViaCommissioner": false,
+        "handDeliveredAtCommissionerOffices": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterestedParty": true,
+        "isRepresented": false,
+        "addresseeIsCommissionerOrTrustee": true,
+        "sentByRegisteredMail": true,
+        "mailRoutedViaCommissioner": false,
+        "handDeliveredAtCommissionerOffices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterestedParty": true,
+        "isRepresented": false,
+        "addresseeIsCommissionerOrTrustee": true,
+        "sentByRegisteredMail": false,
+        "mailRoutedViaCommissioner": true,
+        "handDeliveredAtCommissionerOffices": false
+      },
+      "supports": false
+    }
+  ]
+}

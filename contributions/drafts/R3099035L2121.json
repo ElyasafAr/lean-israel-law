@@ -1,0 +1,231 @@
+{
+  "source": "R3099035L2121:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (א) מינה בית המשפט מנהל הסדר ונוספו לו סמכויות כאמור [[בסעיף 319יג]], יחולו הוראות אלה:\n:: (1) התאגיד ימסור למנהל ההסדר, זמן סביר לפני קבלת החלטה לגבי פעולה או עסקה המחייבת את אישור בית המשפט לפי הוראות [[פרק זה]] או לפי החלטת בית המשפט, את כל המידע הנוגע לאותו עניין, ובטרם יפנה לבית המשפט בבקשה לאישור כאמור - יפנה למנהל ההסדר לקבלת עמדתו, ויצרף אותה לבקשה;",
+  "effect": "נבדק אם תאגיד פנה לבית המשפט בבקשה לאישור פעולה או עסקה בלי לקיים את הצעד שבסעיף 319יד(א)(1): לפנות קודם למנהל ההסדר לקבלת עמדתו ולצרף אותה לבקשה.",
+  "limits": "אין מסקנה על תוקף הבקשה, על דחייתה או על סעד. לא נבדקים מסירת המידע זמן סביר לפני ההחלטה, פסקאות (2) עד (5) וסעיף קטן (ב). הכלל אינו קובע הפרה כשהעמדה צורפה לבקשה, כשהתבקשה לפני יום ההגשה ולא ניתנה לפניו, וכשהתבקשה ביום ההגשה (הסדר בתוך היום אינו ידוע). requestDay הוא יום הפנייה הראשונה בעניין, ו-positionDay יום מתן העמדה. corporationUnderStayWithoutOpeningOrder: תאגיד כהגדרתו בסעיף 4 (או לפי הרחבת תחולה), צו עיכוב הליכים זמני בתוקף ביום ההגשה ואין צו לפתיחת הליכים (סעיף 319(1)). managerAppointedWithAddedPowers: מינוי ונוספו סמכויות כאמור בסעיף 319יג; משמעות התנאי כשבית המשפט צמצם סמכות לפי 319יג(ב) לא הוכרעה. approvalRequiredByChapterOrCourtDecision נקבע מחוץ לכלל. כל הקלטים לאותו תאגיד, הליך ובקשה. תחילת תיקון תשפ\"ו והוראות המעבר שלו אינן בקובץ המקור.",
+  "facts": {
+    "currentChapterAppliesToProceeding": "Bool",
+    "corporationUnderStayWithoutOpeningOrder": "Bool",
+    "managerAppointedWithAddedPowers": "Bool",
+    "approvalRequiredByChapterOrCourtDecision": "Bool",
+    "approvalApplicationFiled": "Bool",
+    "applicationDay": "Nat",
+    "positionRequested": "Bool",
+    "requestDay": "Nat",
+    "positionGiven": "Bool",
+    "positionDay": "Nat",
+    "positionAttachedAtFiling": "Bool"
+  },
+  "when": "currentChapterAppliesToProceeding and corporationUnderStayWithoutOpeningOrder and managerAppointedWithAddedPowers and approvalRequiredByChapterOrCourtDecision and approvalApplicationFiled and not positionAttachedAtFiling and (not positionRequested or requestDay > applicationDay or (positionGiven and positionDay < applicationDay))",
+  "requires": "approvalApplicationFiled and not positionAttachedAtFiling",
+  "examples": [
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": false,
+        "requestDay": 0,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": false,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": false,
+        "requestDay": 0,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": true,
+        "requestDay": 5,
+        "positionGiven": true,
+        "positionDay": 7,
+        "positionAttachedAtFiling": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": true,
+        "requestDay": 5,
+        "positionGiven": true,
+        "positionDay": 9,
+        "positionAttachedAtFiling": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": true,
+        "requestDay": 5,
+        "positionGiven": true,
+        "positionDay": 10,
+        "positionAttachedAtFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": true,
+        "requestDay": 5,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": true,
+        "requestDay": 11,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": true,
+        "requestDay": 10,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": false,
+        "requestDay": 0,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": false,
+        "applicationDay": 10,
+        "positionRequested": false,
+        "requestDay": 0,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": false,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": false,
+        "requestDay": 0,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": true,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": false,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": false,
+        "requestDay": 0,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterAppliesToProceeding": false,
+        "corporationUnderStayWithoutOpeningOrder": true,
+        "managerAppointedWithAddedPowers": true,
+        "approvalRequiredByChapterOrCourtDecision": true,
+        "approvalApplicationFiled": true,
+        "applicationDay": 10,
+        "positionRequested": false,
+        "requestDay": 0,
+        "positionGiven": false,
+        "positionDay": 0,
+        "positionAttachedAtFiling": false
+      },
+      "supports": false
+    }
+  ]
+}

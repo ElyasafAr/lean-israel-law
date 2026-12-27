@@ -1,0 +1,398 @@
+{
+  "source": "R3098661L8334:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במקומות המיועדים לביקורי קהל יש להעמיד לרשות הקהל קבועות, ברזי רחצה ומיתקני שתיה בכמות ובמיקום הקבועים בהל\"ת או בכמות או במיקום אחרים כפי שתורה הוועדה המקומית לאחר שקיבלה חוות דעת ממהנדס למיתקני תברואה.",
+  "effect": "Tests whether one kind of sanitary fixture, washing tap or drinking facility provided for the public at a visitor place in an archaeological site or historic structure falls short of item 8.02 in number or location. It does when the number or location set in the Sanitation Facilities Instructions (HALAT) is unmet, so is any different one that the Local Committee directed after receiving a sanitary facilities engineer's opinion, and no permitted departure covers it.",
+  "limits": "Models only item 8.02 of the Fifth Schedule. The schedule heading cites regulation 17A, which appears as repealed in this revision, so its current application is a given input. No commencement or transition date is stated. All inputs concern one place, one kind of facility and the committee direction and permit about them. What the sanitation instructions (HALAT) require there, whether a unit is available to the public and whether a location requirement is met are external judgments. Each location input is about where units stand, not how many there are: it is true when the units that make up the required number, as far as they have been provided, stand at the locations set by that source (the HALAT or the committee direction). Surplus units elsewhere do not count against it, and missing units are left to the count test. directedOtherLocationMet is true only when the committee directed a different location and that requirement is met. directedAfterEngineerOpinion is false when there is no direction, no such opinion, or the direction came first. Open reading: the text joins the HALAT standard and the committee direction with \"or\", so where the HALAT number or location is met but a stricter or different directed one is not, this rule claims nothing. The location test applies only when at least one unit is provided. Regulation 57(c) of the Planning and Building (Building Licensing) Regulations (revision 3024042), outside this source, lets the licensing authority permit works at such a site, other than erecting a new building, that depart from the Fifth Schedule, on two stated opinions. permitAllowsDepartureReg57c means such a permit is valid and allows departing from item 8.02 for this kind of facility at this place; its validity and conditions are not tested. Installation standards under item 8.01 and the Second Schedule are not tested. A false result does not mean the provision complies.",
+  "facts": {
+    "fifthScheduleApplies": "Bool",
+    "isArchaeologicalOrHistoricSite": "Bool",
+    "placeForPublicVisits": "Bool",
+    "isFixtureWashTapOrDrinking": "Bool",
+    "countAvailableToPublic": "Nat",
+    "countSetByHalat": "Nat",
+    "halatLocationMet": "Bool",
+    "directedAfterEngineerOpinion": "Bool",
+    "committeeDirectedOtherCount": "Bool",
+    "directedCount": "Nat",
+    "directedOtherLocationMet": "Bool",
+    "permitAllowsDepartureReg57c": "Bool"
+  },
+  "when": "fifthScheduleApplies and isArchaeologicalOrHistoricSite and placeForPublicVisits and isFixtureWashTapOrDrinking and not permitAllowsDepartureReg57c and ((countAvailableToPublic < countSetByHalat and not (committeeDirectedOtherCount and directedAfterEngineerOpinion and countAvailableToPublic >= directedCount)) or (countAvailableToPublic > 0 and not halatLocationMet and not (directedAfterEngineerOpinion and directedOtherLocationMet)))",
+  "requires": "countAvailableToPublic < countSetByHalat or not halatLocationMet",
+  "examples": [
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 10,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 9,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 10,
+        "countSetByHalat": 10,
+        "halatLocationMet": false,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": false,
+        "countAvailableToPublic": 9,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": false,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 9,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": false,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 9,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": false,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 9,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 6,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": true,
+        "committeeDirectedOtherCount": true,
+        "directedCount": 6,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 7,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": true,
+        "committeeDirectedOtherCount": true,
+        "directedCount": 6,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 5,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": true,
+        "committeeDirectedOtherCount": true,
+        "directedCount": 6,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 6,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": true,
+        "directedCount": 6,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 6,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": true,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 6,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 10,
+        "countSetByHalat": 10,
+        "halatLocationMet": false,
+        "directedAfterEngineerOpinion": true,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": true,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 10,
+        "countSetByHalat": 10,
+        "halatLocationMet": false,
+        "directedAfterEngineerOpinion": true,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 10,
+        "countSetByHalat": 10,
+        "halatLocationMet": false,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": true,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 9,
+        "countSetByHalat": 10,
+        "halatLocationMet": false,
+        "directedAfterEngineerOpinion": true,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": true,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 6,
+        "countSetByHalat": 10,
+        "halatLocationMet": false,
+        "directedAfterEngineerOpinion": true,
+        "committeeDirectedOtherCount": true,
+        "directedCount": 6,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 0,
+        "countSetByHalat": 0,
+        "halatLocationMet": false,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 0,
+        "countSetByHalat": 4,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 10,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": true,
+        "committeeDirectedOtherCount": true,
+        "directedCount": 15,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 9,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalOrHistoricSite": true,
+        "placeForPublicVisits": true,
+        "isFixtureWashTapOrDrinking": true,
+        "countAvailableToPublic": 12,
+        "countSetByHalat": 10,
+        "halatLocationMet": true,
+        "directedAfterEngineerOpinion": false,
+        "committeeDirectedOtherCount": false,
+        "directedCount": 0,
+        "directedOtherLocationMet": false,
+        "permitAllowsDepartureReg57c": false
+      },
+      "supports": false
+    }
+  ]
+}

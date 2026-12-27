@@ -1,0 +1,161 @@
+{
+  "source": "R3098661L7919:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "על אף האמור [[* $ לתוספת|בפרט 1.00.2]], שטחו של מיתקן העשוי קונסטרוקציות הוא מספר המ\"ר הכולל -\n: (1) של שטח ההיטל האופקי על פני הקרקע של חתך המיתקן, התחום בקו דמיוני המחבר את העמודים החיצוניים של שלד המיתקן;\n: (2) של שטח ההיטל אופקי של חתך יחידות ציוד המותקנות באותו מיתקן, ככל שהן מותקנות מחוץ לשטח ההיטל האופקי של המיתקן כאמור בפסקה (1); לענין זה, \"יחידות ציוד\" - לרבות מכלים, ריאקטורים, תנורים, צינורות והחללים שביניהם.",
+  "effect": "Tests whether a proposed figure is the fee area of a facility made of constructions, in place of item 1.00.2: the ground projection bounded by the line joining the outer columns of its frame, plus only the part of the installed equipment projection that lies outside it.",
+  "limits": "All figures concern the same facility and use one whole-number unit. The equipment figure is the horizontal projection of the equipment units installed in that facility, including tanks, reactors, furnaces, pipes and the spaces between them; the inside figure is the part of that same projection within the frame line. The text does not define a facility made of constructions or say how to measure overlapping units or a frame without outer columns. Does not decide whether a facility is charged by area or by volume (see items 4(a) and 4(c) of the fee table), does not compute the fee, and does not check when this wording took effect. A false result does not establish some other area.",
+  "facts": {
+    "forThirdScheduleFee": "Bool",
+    "facilityMadeOfConstructions": "Bool",
+    "frameProjectionArea": "Nat",
+    "installedEquipmentProjectionArea": "Nat",
+    "equipmentProjectionInsideFrame": "Nat",
+    "proposedFacilityArea": "Nat"
+  },
+  "when": "forThirdScheduleFee and facilityMadeOfConstructions and equipmentProjectionInsideFrame <= installedEquipmentProjectionArea and equipmentProjectionInsideFrame <= frameProjectionArea and proposedFacilityArea + equipmentProjectionInsideFrame == frameProjectionArea + installedEquipmentProjectionArea",
+  "requires": "proposedFacilityArea >= frameProjectionArea and proposedFacilityArea <= frameProjectionArea + installedEquipmentProjectionArea",
+  "examples": [
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 230
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 250
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 229
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 50,
+        "proposedFacilityArea": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 0,
+        "proposedFacilityArea": 250
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 0,
+        "equipmentProjectionInsideFrame": 0,
+        "proposedFacilityArea": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 20,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": false,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 230
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": false,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 230
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 200,
+        "installedEquipmentProjectionArea": 10,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 190
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forThirdScheduleFee": true,
+        "facilityMadeOfConstructions": true,
+        "frameProjectionArea": 10,
+        "installedEquipmentProjectionArea": 50,
+        "equipmentProjectionInsideFrame": 20,
+        "proposedFacilityArea": 40
+      },
+      "supports": false
+    }
+  ]
+}

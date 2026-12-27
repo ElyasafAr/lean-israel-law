@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L2145:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "חדר מדרגות בבניין גבוה או בבניין רב-קומות, המשמש מוצא בטוח יופרד משאר חלקי הבניין על ידי אלמנטים בעלי עמידות אש למשך 120 דקות לפחות.",
+  "effect": "The separation of this safe-exit staircase from the rest of the building falls short of the minimum fire resistance required by item 3.3.1.2(a).",
+  "limits": "Covers only item 3.3.1.2(a) of the Second Schedule. Whether the building is a high building (בניין גבוה) or a multi-storey building (בניין רב-קומות), and whether the staircase serves as a safe exit (מוצא בטוח), are external classifications defined elsewhere. separationResistanceMinutes is the assessed fire resistance, in whole minutes, of the weakest element separating the staircase from the rest of the building. How it is tested or measured is not modelled, and fractions of a minute are not represented. The 60-minute rule for other buildings (item (b)) and the 30-minute fire-door rule under Israeli Standard 1212 (item (c)) are omitted. The text does not say how the door rule in (c) interacts with the 120-minute rule for separating elements; this draft assumes fire doors are not counted among the elements measured here. Transitional provisions, existing buildings, exemptions and other fire-safety requirements are not modelled. A false result does not mean the staircase complies with the regulations.",
+  "facts": {
+    "isHighBuilding": "Bool",
+    "isMultiStoreyBuilding": "Bool",
+    "servesAsSafeExit": "Bool",
+    "separationResistanceMinutes": "Nat"
+  },
+  "when": "(isHighBuilding or isMultiStoreyBuilding) and servesAsSafeExit and separationResistanceMinutes < 120",
+  "requires": "servesAsSafeExit and separationResistanceMinutes < 120",
+  "examples": [
+    {
+      "input": {
+        "isHighBuilding": true,
+        "isMultiStoreyBuilding": false,
+        "servesAsSafeExit": true,
+        "separationResistanceMinutes": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHighBuilding": false,
+        "isMultiStoreyBuilding": true,
+        "servesAsSafeExit": true,
+        "separationResistanceMinutes": 119
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHighBuilding": true,
+        "isMultiStoreyBuilding": false,
+        "servesAsSafeExit": true,
+        "separationResistanceMinutes": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHighBuilding": false,
+        "isMultiStoreyBuilding": true,
+        "servesAsSafeExit": true,
+        "separationResistanceMinutes": 180
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHighBuilding": false,
+        "isMultiStoreyBuilding": false,
+        "servesAsSafeExit": true,
+        "separationResistanceMinutes": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHighBuilding": true,
+        "isMultiStoreyBuilding": false,
+        "servesAsSafeExit": false,
+        "separationResistanceMinutes": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHighBuilding": true,
+        "isMultiStoreyBuilding": true,
+        "servesAsSafeExit": true,
+        "separationResistanceMinutes": 0
+      },
+      "supports": true
+    }
+  ]
+}

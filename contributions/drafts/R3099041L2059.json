@@ -1,0 +1,277 @@
+{
+  "source": "R3099041L2059:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "זכאי בעל מגרש שלא הסכים לאיחוד לתבוע מהועדה המקומית שתרכוש את חלקו במגרשים המאוחדים או המשותפים",
+  "effect": "Tests whether someone who owned one of the consolidated plots and did not consent to their consolidation under a plan may, on the day of claiming, claim that the local committee buy the owner's share in the consolidated or shared plots. It applies the bar on late claims after a period the committee set for that owner by notice.",
+  "limits": "Covers section 127(a) and (b) only. True means the claim may be made; it does not decide the price, the terms or that a purchase has happened. ownerOwnedAConsolidatedPlotAtConsolidation means that this same claimant owned one of the plots when they were consolidated; whether someone who acquired a plot or share only afterwards, by purchase, inheritance or otherwise, may claim is left open and the rule claims nothing for them. ownerHasShareInConsolidatedOrSharedPlot refers to this owner's share in a plot left consolidated or in a shared plot. Where some land was redivided into separate plots, none into shared plots, and some stayed consolidated, the wording of (a) is open and this rule claims nothing. claimDay is the day the claim is submitted to the local committee. setPeriodLastDay is the effective last day of the period in the committee's notice to this owner, and sixMonthPeriodLastDay is the effective last day of a six-month period counted from that notice; both come from outside date and rest-day rules on one shared day count, and are ignored when no notice was given. A notice giving less than six months is not treated as a bar within those six months; what happens after them under such a notice is left open and the rule claims nothing. Service and validity of the notice, limitation under other law, sections 127(c)-(d) and 128, and transition provisions of later amendments are not modeled or reviewed. A failed test leaves other grounds open.",
+  "facts": {
+    "consolidatedUnderPlan": "Bool",
+    "ownerOwnedAConsolidatedPlotAtConsolidation": "Bool",
+    "ownerConsentedToConsolidation": "Bool",
+    "someRedividedIntoSeparatePlots": "Bool",
+    "someDividedIntoSharedPlots": "Bool",
+    "ownerHasShareInConsolidatedOrSharedPlot": "Bool",
+    "committeeSetPeriodByNotice": "Bool",
+    "setPeriodLastDay": "Nat",
+    "sixMonthPeriodLastDay": "Nat",
+    "claimDay": "Nat"
+  },
+  "when": "consolidatedUnderPlan and ownerOwnedAConsolidatedPlotAtConsolidation and not ownerConsentedToConsolidation and (not someRedividedIntoSeparatePlots or someDividedIntoSharedPlots) and ownerHasShareInConsolidatedOrSharedPlot and (not committeeSetPeriodByNotice or claimDay <= setPeriodLastDay or claimDay <= sixMonthPeriodLastDay)",
+  "requires": "ownerOwnedAConsolidatedPlotAtConsolidation and not ownerConsentedToConsolidation and (not committeeSetPeriodByNotice or claimDay <= setPeriodLastDay or claimDay <= sixMonthPeriodLastDay)",
+  "examples": [
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": false,
+        "setPeriodLastDay": 0,
+        "sixMonthPeriodLastDay": 0,
+        "claimDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": false,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": false,
+        "setPeriodLastDay": 0,
+        "sixMonthPeriodLastDay": 0,
+        "claimDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": true,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": false,
+        "setPeriodLastDay": 0,
+        "sixMonthPeriodLastDay": 0,
+        "claimDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": false,
+        "committeeSetPeriodByNotice": false,
+        "setPeriodLastDay": 0,
+        "sixMonthPeriodLastDay": 0,
+        "claimDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": true,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": false,
+        "setPeriodLastDay": 0,
+        "sixMonthPeriodLastDay": 0,
+        "claimDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": true,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": false,
+        "setPeriodLastDay": 0,
+        "sixMonthPeriodLastDay": 0,
+        "claimDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": true,
+        "someDividedIntoSharedPlots": true,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": false,
+        "setPeriodLastDay": 0,
+        "sixMonthPeriodLastDay": 0,
+        "claimDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": true,
+        "someDividedIntoSharedPlots": true,
+        "ownerHasShareInConsolidatedOrSharedPlot": false,
+        "committeeSetPeriodByNotice": false,
+        "setPeriodLastDay": 0,
+        "sixMonthPeriodLastDay": 0,
+        "claimDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": true,
+        "setPeriodLastDay": 250,
+        "sixMonthPeriodLastDay": 184,
+        "claimDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": true,
+        "setPeriodLastDay": 250,
+        "sixMonthPeriodLastDay": 184,
+        "claimDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": true,
+        "setPeriodLastDay": 250,
+        "sixMonthPeriodLastDay": 184,
+        "claimDay": 250
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": true,
+        "setPeriodLastDay": 250,
+        "sixMonthPeriodLastDay": 184,
+        "claimDay": 251
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": true,
+        "setPeriodLastDay": 184,
+        "sixMonthPeriodLastDay": 184,
+        "claimDay": 184
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": true,
+        "setPeriodLastDay": 184,
+        "sixMonthPeriodLastDay": 184,
+        "claimDay": 185
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": true,
+        "setPeriodLastDay": 90,
+        "sixMonthPeriodLastDay": 184,
+        "claimDay": 184
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": true,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": true,
+        "setPeriodLastDay": 90,
+        "sixMonthPeriodLastDay": 184,
+        "claimDay": 185
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidatedUnderPlan": true,
+        "ownerOwnedAConsolidatedPlotAtConsolidation": false,
+        "ownerConsentedToConsolidation": false,
+        "someRedividedIntoSeparatePlots": false,
+        "someDividedIntoSharedPlots": false,
+        "ownerHasShareInConsolidatedOrSharedPlot": true,
+        "committeeSetPeriodByNotice": false,
+        "setPeriodLastDay": 0,
+        "sixMonthPeriodLastDay": 0,
+        "claimDay": 500
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "source": "R3098661L2504:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) ההזנה החשמלית למערכת התרעת האש תבטיח את פעולתה של המערכת בעת הפסקת חשמל למשך הזמן הדרוש לפי ת\"י 1220 חלק 3.\n: (ב) מערכת התרעת האש תחובר לגנרטור חירום, אם נדרש להתקינו בבניין לפי [[סעיף 158א לחוק]] או [[חלק זה]].",
+  "effect": "גיבוי החשמל למערכת התרעת האש עומד בדרישות פרט 3.4.7.6.",
+  "limits": "backupMinutes הוא משך הפעולה המובטח בהפסקת חשמל, בדקות שלמות מעוגלות כלפי מטה, ו-requiredMinutes המשך הדרוש לפי ת\"י 1220 חלק 3, מעוגל כלפי מעלה; הוא נקבע מחוץ למודל, והפרט אינו נוקב במספר. generatorRequired מציין שנדרש גנרטור חירום לפי סעיף 158א לחוק או לפי חלק ג', ו-connectedToGenerator שהמערכת מחוברת אליו. alarmSystemInstalled מציין שבבניין הותקנה מערכת התרעת אש; החובה להתקין אותה (פרט 3.4.7.1) אינה נבדקת. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, לא נמצאה הוראה המשנה את הפרט הזה בחיפוש בסימן י\"א לפרק ד' ובשאר התוספת, והעובדה נשמרת למקרה שקיימת. אז הכלל אינו מכריע. המדידות, האישורים והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אינה מוכיחה הפרה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "alarmSystemInstalled": "Bool",
+    "otherArrangement": "Bool",
+    "backupMinutes": "Nat",
+    "requiredMinutes": "Nat",
+    "generatorRequired": "Bool",
+    "connectedToGenerator": "Bool"
+  },
+  "when": "alarmSystemInstalled and not otherArrangement and backupMinutes >= requiredMinutes and (not generatorRequired or connectedToGenerator)",
+  "requires": "backupMinutes >= requiredMinutes",
+  "examples": [
+    {
+      "input": {
+        "alarmSystemInstalled": true,
+        "otherArrangement": false,
+        "backupMinutes": 100,
+        "requiredMinutes": 90,
+        "generatorRequired": true,
+        "connectedToGenerator": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "alarmSystemInstalled": false,
+        "otherArrangement": false,
+        "backupMinutes": 100,
+        "requiredMinutes": 90,
+        "generatorRequired": true,
+        "connectedToGenerator": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alarmSystemInstalled": true,
+        "otherArrangement": true,
+        "backupMinutes": 100,
+        "requiredMinutes": 90,
+        "generatorRequired": true,
+        "connectedToGenerator": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alarmSystemInstalled": true,
+        "otherArrangement": false,
+        "backupMinutes": 100,
+        "requiredMinutes": 100,
+        "generatorRequired": true,
+        "connectedToGenerator": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "alarmSystemInstalled": true,
+        "otherArrangement": false,
+        "backupMinutes": 100,
+        "requiredMinutes": 101,
+        "generatorRequired": true,
+        "connectedToGenerator": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alarmSystemInstalled": true,
+        "otherArrangement": false,
+        "backupMinutes": 100,
+        "requiredMinutes": 90,
+        "generatorRequired": true,
+        "connectedToGenerator": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alarmSystemInstalled": true,
+        "otherArrangement": false,
+        "backupMinutes": 100,
+        "requiredMinutes": 90,
+        "generatorRequired": false,
+        "connectedToGenerator": false
+      },
+      "supports": true
+    }
+  ]
+}

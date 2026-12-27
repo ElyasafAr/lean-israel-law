@@ -1,0 +1,177 @@
+{
+  "source": "R3099041L1689:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יחליט, בתוך ששים ימים מיום שהוגשה לו, להפקיד את התכנית, לדחותה או להתנות תנאים להפקדתה; יושב ראש מוסד התכנון, רשאי להאריך את תקופת ששים הימים בשלושים ימים נוספים, ולגבי תכנית החלה על כל שטח מרחב התכנון המקומי או על חלק משמעותי ממנו – בתשעים ימים נוספים",
+  "effect": "A decision to deposit, reject or condition a plan meets the time limit of §85(b)(1): 60 days, or 90 days after a chair extension, or 150 days after an extension for a plan that covers the whole local area or a significant part.",
+  "limits": "Only the decision deadline of §85(b)(1) for a body competent to approve a local outline plan or a detailed plan. National outline plans (§85(a)) and the content of the decision are excluded. The clock start is an input: the days count from submission, or from the later submission of accompanying documents or of the corrected plan under §85(b)(2); this draft does not decide which of those applies. The section does not say when or how the chair must decide to extend, so the extension is assumed valid. It does not say how a whole-area or significant-part plan is measured, so that is an input. The extension for such a plan is read as replacing the 30 days, not adding to them. It does not state a consequence for a missed deadline, so a false result here means only that this rule does not show the deadline was met. Day counting rules and other deadlines in the law (for example §109a) are outside this draft.",
+  "facts": {
+    "competentForLocalOrDetailedPlan": "Bool",
+    "decisionMade": "Bool",
+    "daysFromClockStart": "Nat",
+    "chairExtended": "Bool",
+    "coversWholeAreaOrSignificantPart": "Bool"
+  },
+  "when": "competentForLocalOrDetailedPlan and decisionMade and (daysFromClockStart <= 60 or (chairExtended and daysFromClockStart <= 90) or (chairExtended and coversWholeAreaOrSignificantPart and daysFromClockStart <= 150))",
+  "requires": "daysFromClockStart <= 150",
+  "examples": [
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 45,
+        "chairExtended": false,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 60,
+        "chairExtended": false,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 61,
+        "chairExtended": false,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 61,
+        "chairExtended": true,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 90,
+        "chairExtended": true,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 91,
+        "chairExtended": true,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 91,
+        "chairExtended": true,
+        "coversWholeAreaOrSignificantPart": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 150,
+        "chairExtended": true,
+        "coversWholeAreaOrSignificantPart": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 151,
+        "chairExtended": true,
+        "coversWholeAreaOrSignificantPart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 90,
+        "chairExtended": false,
+        "coversWholeAreaOrSignificantPart": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 100,
+        "chairExtended": true,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 60,
+        "chairExtended": true,
+        "coversWholeAreaOrSignificantPart": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": false,
+        "decisionMade": true,
+        "daysFromClockStart": 30,
+        "chairExtended": false,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": false,
+        "daysFromClockStart": 30,
+        "chairExtended": false,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 0,
+        "chairExtended": false,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "competentForLocalOrDetailedPlan": true,
+        "decisionMade": true,
+        "daysFromClockStart": 150,
+        "chairExtended": true,
+        "coversWholeAreaOrSignificantPart": false
+      },
+      "supports": false
+    }
+  ]
+}

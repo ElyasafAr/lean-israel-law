@@ -1,0 +1,79 @@
+{
+  "source": "R3024042L1026:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא הודיע המהנדס כי חסרים פרטים, יראו את הפנייה לקבלת פירוט החיובים ככוללת את כל הפרטים הנדרשים לשם חישוב החיובים",
+  "effect": "The request for the breakdown of charges is deemed to include all the details required to calculate the charges, because the engineer gave no missing-details notice within the 5-day period.",
+  "limits": "Covers only the deeming rule in regulation 119יט(ב) toward the licensing authority. Assumes the request is one made with a permit application under regulation 119יח. Days are a single count from the day the permit application was submitted. The text does not say here whether these are calendar or working days, and that count is an external judgment. Reads a notice sent after day 5 as not preventing the deeming, and reads the deeming as arising only after day 5 has passed. Assumes a counted notice says that details are missing; the effect of a notice that does not list the missing details, as the regulation requires, is not resolved. Whether the details were actually complete is not tested. Omits the 45-day delivery duty in (א), the water supplier's procedure and the adapted application of (ב) to it in (ג)-(ד), and the payment rule in (ה). A false result does not mean the request is incomplete.",
+  "facts": {
+    "breakdownRequestFiled": "Bool",
+    "daysSinceApplication": "Nat",
+    "missingNoticeSent": "Bool",
+    "missingNoticeDay": "Nat"
+  },
+  "when": "breakdownRequestFiled and daysSinceApplication > 5 and not (missingNoticeSent and missingNoticeDay <= 5)",
+  "requires": "daysSinceApplication > 5",
+  "examples": [
+    {
+      "input": {
+        "breakdownRequestFiled": true,
+        "daysSinceApplication": 6,
+        "missingNoticeSent": false,
+        "missingNoticeDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breakdownRequestFiled": true,
+        "daysSinceApplication": 5,
+        "missingNoticeSent": false,
+        "missingNoticeDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breakdownRequestFiled": true,
+        "daysSinceApplication": 10,
+        "missingNoticeSent": true,
+        "missingNoticeDay": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breakdownRequestFiled": true,
+        "daysSinceApplication": 10,
+        "missingNoticeSent": true,
+        "missingNoticeDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breakdownRequestFiled": true,
+        "daysSinceApplication": 10,
+        "missingNoticeSent": true,
+        "missingNoticeDay": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "breakdownRequestFiled": false,
+        "daysSinceApplication": 10,
+        "missingNoticeSent": false,
+        "missingNoticeDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "breakdownRequestFiled": true,
+        "daysSinceApplication": 30,
+        "missingNoticeSent": false,
+        "missingNoticeDay": 2
+      },
+      "supports": true
+    }
+  ]
+}

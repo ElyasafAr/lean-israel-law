@@ -1,0 +1,279 @@
+{
+  "source": "R3099041L5054:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא הגיש הגזבר אישור כאמור או חוות דעת כי לא מתקיימים התנאים האמורים, בתוך 30 ימים מיום שראש הרשות המקומית פנה אליו לקבלת אישור כאמור, יראו כאילו אישר כי אין גירעון כאמור וכי אין בשימוש בכספים כדי להביא לגירעון כאמור",
+  "effect": "A local authority treasurer who submitted neither the deficit certificate nor an opinion that its conditions are not met, within 30 days after the mayor asked for the certificate, is deemed to have certified that there is no such deficit and that using the levy-balance money will not cause one.",
+  "limits": "Tests only the deemed certificate in Third Schedule §13ב(ב)(1), not whether money may be transferred: the 5% and updated ceiling caps, both council majorities, the fund-account conditions and the per-asset allocation are not tested. Facts refer to one request, one treasurer and one public asset. 'ownedPublicAsset' means a public asset as defined in §13ב(ה) that the authority owns. Scope under §13ב(ג) is read narrowly: construction funding approved in the irregular budget in 2024 or later and that budget first allocated in 2024 or later; the ten-year route is not modelled, and whether the closing proviso also limits the first route is open. The staged text gives no commencement date for §13ב (amendment תשפ\"ה-4), so only requests from 2026 are claimed. Days are counted from the mayor's request. periodLastDay is the effective last day of the 30 days, which may fall later (for example an extension under §20 of the schedule, if that applies). Whether a late opinion, or a deficit that in fact exists, displaces the deemed certificate is not decided. A failed test does not show that no certificate was given.",
+  "facts": {
+    "mayorAskedTreasurer": "Bool",
+    "requestYear": "Nat",
+    "ownedPublicAsset": "Bool",
+    "fundingApprovedYear": "Nat",
+    "budgetFirstAllocatedYear": "Nat",
+    "certificateSubmitted": "Bool",
+    "certificateDay": "Nat",
+    "contraryOpinionSubmitted": "Bool",
+    "opinionDay": "Nat",
+    "periodLastDay": "Nat",
+    "daysSinceRequest": "Nat"
+  },
+  "when": "mayorAskedTreasurer and requestYear >= 2026 and ownedPublicAsset and fundingApprovedYear >= 2024 and budgetFirstAllocatedYear >= 2024 and periodLastDay >= 30 and daysSinceRequest > periodLastDay and not (certificateSubmitted and certificateDay <= periodLastDay) and not (contraryOpinionSubmitted and opinionDay <= periodLastDay)",
+  "requires": "periodLastDay >= 30 and daysSinceRequest > periodLastDay",
+  "examples": [
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 29,
+        "daysSinceRequest": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 33,
+        "daysSinceRequest": 33
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 33,
+        "daysSinceRequest": 34
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": true,
+        "certificateDay": 30,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": true,
+        "certificateDay": 31,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 5,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 5,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": true,
+        "opinionDay": 30,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": true,
+        "opinionDay": 31,
+        "periodLastDay": 30,
+        "daysSinceRequest": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": false,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2025,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": false,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2023,
+        "budgetFirstAllocatedYear": 2024,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2026,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2024,
+        "budgetFirstAllocatedYear": 2023,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayorAskedTreasurer": true,
+        "requestYear": 2027,
+        "ownedPublicAsset": true,
+        "fundingApprovedYear": 2025,
+        "budgetFirstAllocatedYear": 2025,
+        "certificateSubmitted": false,
+        "certificateDay": 0,
+        "contraryOpinionSubmitted": false,
+        "opinionDay": 0,
+        "periodLastDay": 30,
+        "daysSinceRequest": 31
+      },
+      "supports": true
+    }
+  ]
+}

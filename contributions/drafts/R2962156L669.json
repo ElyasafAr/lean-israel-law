@@ -1,0 +1,161 @@
+{
+  "source": "R2962156L669:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "תוך שלושים יום מיום קבלת ההצעה רשאי בעל זכות הקדימה לשלם את המחיר הנדרש, בצירוף כל מס או תשלום חובה אחר המגיע ממנו בקשר לרכישה, או להפקידם בידי הרשם, ומשעשה כן, יראו את הצדדים כאילו נעשה ביניהם הסכם להעברת המקרקעין במחיר הנקוב בהצעה",
+  "effect": "The offeror and the sole holder of the right of first refusal are deemed to have made an agreement to transfer the land at the price stated in the offer.",
+  "limits": "Assumes a right of first refusal under this chapter exists and the duty to offer applies (transfers without consideration are excluded by §104). Covers only a sole right holder; two or more holders are governed by §102(d), which is not modelled. daysAfterReceipt is the day on which the qualifying payment or deposit was completed, counted from receipt of the offer; rules for counting days, holidays and proof of receipt are external. The amount of tax or other mandatory payment due from the holder is an external input. The full sum must be either paid to the offeror or deposited with the registrar; whether a part payment combined with a part deposit suffices is unresolved, and the rule does not support it. The requirement in §102(a) to send a copy of the offer to the registrar is not treated as a condition, and the effect of omitting it is unresolved. Release of a deposited price on completion, deemed refusal under §102(c) and later transfer under §103 are omitted. Good faith, waiver, extension of time and other defences are not considered. A failed test leaves other grounds for an agreement open.",
+  "facts": {
+    "offerInWriting": "Bool",
+    "sentByRegisteredMail": "Bool",
+    "offerStatesPrice": "Bool",
+    "rightHolders": "Nat",
+    "daysAfterReceipt": "Nat",
+    "price": "Nat",
+    "mandatoryCharges": "Nat",
+    "paidToOfferor": "Nat",
+    "depositedWithRegistrar": "Nat"
+  },
+  "when": "offerInWriting and sentByRegisteredMail and offerStatesPrice and rightHolders == 1 and price > 0 and daysAfterReceipt <= 30 and (paidToOfferor >= price + mandatoryCharges or depositedWithRegistrar >= price + mandatoryCharges)",
+  "requires": "daysAfterReceipt <= 30",
+  "examples": [
+    {
+      "input": {
+        "offerInWriting": true,
+        "sentByRegisteredMail": true,
+        "offerStatesPrice": true,
+        "rightHolders": 1,
+        "daysAfterReceipt": 30,
+        "price": 1000,
+        "mandatoryCharges": 50,
+        "paidToOfferor": 1050,
+        "depositedWithRegistrar": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerInWriting": true,
+        "sentByRegisteredMail": true,
+        "offerStatesPrice": true,
+        "rightHolders": 1,
+        "daysAfterReceipt": 10,
+        "price": 1000,
+        "mandatoryCharges": 50,
+        "paidToOfferor": 0,
+        "depositedWithRegistrar": 1050
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerInWriting": true,
+        "sentByRegisteredMail": true,
+        "offerStatesPrice": true,
+        "rightHolders": 1,
+        "daysAfterReceipt": 31,
+        "price": 1000,
+        "mandatoryCharges": 50,
+        "paidToOfferor": 1050,
+        "depositedWithRegistrar": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerInWriting": true,
+        "sentByRegisteredMail": true,
+        "offerStatesPrice": true,
+        "rightHolders": 1,
+        "daysAfterReceipt": 10,
+        "price": 1000,
+        "mandatoryCharges": 50,
+        "paidToOfferor": 1000,
+        "depositedWithRegistrar": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerInWriting": true,
+        "sentByRegisteredMail": true,
+        "offerStatesPrice": true,
+        "rightHolders": 1,
+        "daysAfterReceipt": 10,
+        "price": 1200,
+        "mandatoryCharges": 0,
+        "paidToOfferor": 0,
+        "depositedWithRegistrar": 1100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerInWriting": false,
+        "sentByRegisteredMail": true,
+        "offerStatesPrice": true,
+        "rightHolders": 1,
+        "daysAfterReceipt": 10,
+        "price": 1000,
+        "mandatoryCharges": 50,
+        "paidToOfferor": 1050,
+        "depositedWithRegistrar": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerInWriting": true,
+        "sentByRegisteredMail": false,
+        "offerStatesPrice": true,
+        "rightHolders": 1,
+        "daysAfterReceipt": 10,
+        "price": 1000,
+        "mandatoryCharges": 50,
+        "paidToOfferor": 1050,
+        "depositedWithRegistrar": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerInWriting": true,
+        "sentByRegisteredMail": true,
+        "offerStatesPrice": false,
+        "rightHolders": 1,
+        "daysAfterReceipt": 10,
+        "price": 1000,
+        "mandatoryCharges": 50,
+        "paidToOfferor": 1050,
+        "depositedWithRegistrar": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerInWriting": true,
+        "sentByRegisteredMail": true,
+        "offerStatesPrice": true,
+        "rightHolders": 2,
+        "daysAfterReceipt": 10,
+        "price": 1000,
+        "mandatoryCharges": 50,
+        "paidToOfferor": 1050,
+        "depositedWithRegistrar": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerInWriting": true,
+        "sentByRegisteredMail": true,
+        "offerStatesPrice": true,
+        "rightHolders": 1,
+        "daysAfterReceipt": 10,
+        "price": 0,
+        "mandatoryCharges": 0,
+        "paidToOfferor": 0,
+        "depositedWithRegistrar": 0
+      },
+      "supports": false
+    }
+  ]
+}

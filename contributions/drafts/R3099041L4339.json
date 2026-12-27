@@ -1,0 +1,115 @@
+{
+  "source": "R3099041L4339:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא החליטו מתכנן המחוז ומהנדס הועדה המקומית בבקשה להרשאה בתוך התקופה האמורה בפסקה (3), יראו את הבקשה כמאושרת",
+  "effect": "Under section 261(ה)(4), a request for authorization to build a road structure is treated as approved when the 30 days in paragraph (3) passed without a decision and any required control institute approval was given.",
+  "limits": "Models only paragraph (4) on the ordinary track. Assumes a complete request by a body listed in subsection (ד), filed as paragraph (2) requires. Days are full days after filing, so day 30 is still inside the period. Control institute approval means confirmation that the design check was done and its results were in order (paragraph 3א). Requests by a local authority or its wholly owned corporation are excluded because paragraph (7) displaces paragraphs (2) to (5). Disputes sent to the district committee chair under paragraph (5) are excluded as an interpretation; the text does not say how (4) and (5) interact. National infrastructure plans follow the changes in section 6ב(ד) and are not modeled. Later invalidity of a deemed approval is not decided.",
+  "facts": {
+    "isRoadStructureRequest": "Bool",
+    "isLocalAuthorityTrack": "Bool",
+    "daysSinceFiling": "Nat",
+    "decidedWithinPeriod": "Bool",
+    "disputeSentToDistrictChair": "Bool",
+    "controlApprovalRequired": "Bool",
+    "controlApprovalGiven": "Bool"
+  },
+  "when": "isRoadStructureRequest and not isLocalAuthorityTrack and daysSinceFiling > 30 and not decidedWithinPeriod and not disputeSentToDistrictChair and (not controlApprovalRequired or controlApprovalGiven)",
+  "requires": "daysSinceFiling > 30 and not decidedWithinPeriod",
+  "examples": [
+    {
+      "input": {
+        "isRoadStructureRequest": true,
+        "isLocalAuthorityTrack": false,
+        "daysSinceFiling": 31,
+        "decidedWithinPeriod": false,
+        "disputeSentToDistrictChair": false,
+        "controlApprovalRequired": false,
+        "controlApprovalGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRoadStructureRequest": true,
+        "isLocalAuthorityTrack": false,
+        "daysSinceFiling": 31,
+        "decidedWithinPeriod": false,
+        "disputeSentToDistrictChair": false,
+        "controlApprovalRequired": true,
+        "controlApprovalGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRoadStructureRequest": true,
+        "isLocalAuthorityTrack": false,
+        "daysSinceFiling": 30,
+        "decidedWithinPeriod": false,
+        "disputeSentToDistrictChair": false,
+        "controlApprovalRequired": false,
+        "controlApprovalGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRoadStructureRequest": true,
+        "isLocalAuthorityTrack": false,
+        "daysSinceFiling": 31,
+        "decidedWithinPeriod": false,
+        "disputeSentToDistrictChair": false,
+        "controlApprovalRequired": true,
+        "controlApprovalGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRoadStructureRequest": true,
+        "isLocalAuthorityTrack": false,
+        "daysSinceFiling": 31,
+        "decidedWithinPeriod": true,
+        "disputeSentToDistrictChair": false,
+        "controlApprovalRequired": false,
+        "controlApprovalGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRoadStructureRequest": true,
+        "isLocalAuthorityTrack": false,
+        "daysSinceFiling": 31,
+        "decidedWithinPeriod": false,
+        "disputeSentToDistrictChair": true,
+        "controlApprovalRequired": false,
+        "controlApprovalGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRoadStructureRequest": true,
+        "isLocalAuthorityTrack": true,
+        "daysSinceFiling": 31,
+        "decidedWithinPeriod": false,
+        "disputeSentToDistrictChair": false,
+        "controlApprovalRequired": false,
+        "controlApprovalGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRoadStructureRequest": false,
+        "isLocalAuthorityTrack": false,
+        "daysSinceFiling": 31,
+        "decidedWithinPeriod": false,
+        "disputeSentToDistrictChair": false,
+        "controlApprovalRequired": false,
+        "controlApprovalGiven": false
+      },
+      "supports": false
+    }
+  ]
+}

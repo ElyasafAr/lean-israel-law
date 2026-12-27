@@ -1,0 +1,327 @@
+{
+  "source": "R3099041L1492:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא יחולו אם במועד הגשת התכנית לעמידות מבנים מפני רעידת אדמה",
+  "effect": "Tests whether §70ח takes Sub-chapter ד (earthquake-resistance plans) out of play for a plan: on the day it was submitted, a TAMA 38 detailed plan with a pre-Amendment-139 deposit decision applied to the building's plot, or the building had a listed preservation status outside the stated exception.",
+  "limits": "True means only that Sub-chapter ד does not apply to this plan on one of these two grounds. It does not decide whether the plan can be advanced by another route. False means this passage alone does not establish the exclusion. All facts concern the same plan, building and plot, and are taken as they stood on submissionDay; a status that arose or ended later is not tested. isSeismicResistancePlan means a plan in one of the four tracks defined in §70א for a 'מבנה הטעון חיזוק'; the building conditions of that definition are not checked. amendment139StartDay is the day Amendment 139 (2022) commenced. The source does not state it, so it is an input on one common day count with the other days. Transition provisions of that amendment are not modelled, and a plan submitted before that day is left unsupported. tama38DetailedPlanAppliesToPlot is true if a detailed plan prepared under TAMA 38 applies to the plot; whether a plan that is only deposited already 'applies' (חלה) is unresolved and given as a fact. tama38PlanDepositDecisionDay is the day it was decided to deposit that plan and has no meaning otherwise; a decision on the commencement day is not 'before' it. The three preservation facts follow paragraph (2): a preservation site in an approved or deposited plan, inclusion in a list approved under the Fourth Schedule, or designation in a published §77 notice or in §78 conditions. Whether a designation of the plot, and not of the building, is enough is unresolved. The exception in paragraph (2) does not reach paragraph (1). It needs the strengthening-with-another-plot track, no increase of the total permitted building area on the building's plot, and no provision for the building that contradicts the preservation plan, the list details or the §77 or §78 conditions. planIncreasesTotalAreaOnBuildingPlot and planContradictsPreservationProvisions are external judgments; whether an increase only for public uses counts is unresolved. All examples are fictional.",
+  "facts": {
+    "isSeismicResistancePlan": "Bool",
+    "amendment139StartDay": "Nat",
+    "submissionDay": "Nat",
+    "tama38DetailedPlanAppliesToPlot": "Bool",
+    "tama38PlanDepositDecisionDay": "Nat",
+    "buildingIsPreservationSiteInApprovedOrDepositedPlan": "Bool",
+    "buildingInApprovedFourthScheduleList": "Bool",
+    "buildingMarkedForPreservationUnder77Or78": "Bool",
+    "planIsStrengthenAndAddOnOtherPlotTrack": "Bool",
+    "planIncreasesTotalAreaOnBuildingPlot": "Bool",
+    "planContradictsPreservationProvisions": "Bool"
+  },
+  "when": "isSeismicResistancePlan and amendment139StartDay <= submissionDay and ((tama38DetailedPlanAppliesToPlot and tama38PlanDepositDecisionDay < amendment139StartDay) or ((buildingIsPreservationSiteInApprovedOrDepositedPlan or buildingInApprovedFourthScheduleList or buildingMarkedForPreservationUnder77Or78) and not (planIsStrengthenAndAddOnOtherPlotTrack and not planIncreasesTotalAreaOnBuildingPlot and not planContradictsPreservationProvisions)))",
+  "requires": "tama38DetailedPlanAppliesToPlot or buildingIsPreservationSiteInApprovedOrDepositedPlan or buildingInApprovedFourthScheduleList or buildingMarkedForPreservationUnder77Or78",
+  "examples": [
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": true,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": true,
+        "tama38PlanDepositDecisionDay": 999,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": true,
+        "tama38PlanDepositDecisionDay": 1000,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": true,
+        "tama38PlanDepositDecisionDay": 1001,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": true,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": true,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": true,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": true,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": true,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": true,
+        "buildingMarkedForPreservationUnder77Or78": true,
+        "planIsStrengthenAndAddOnOtherPlotTrack": true,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": true,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": true,
+        "planIncreasesTotalAreaOnBuildingPlot": true,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": true,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": true,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": true,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": true,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": true,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": true,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": true,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": true,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": false,
+        "amendment139StartDay": 1000,
+        "submissionDay": 2000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": true,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 999,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": true,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 1000,
+        "tama38DetailedPlanAppliesToPlot": false,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": true,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSeismicResistancePlan": true,
+        "amendment139StartDay": 1000,
+        "submissionDay": 999,
+        "tama38DetailedPlanAppliesToPlot": true,
+        "tama38PlanDepositDecisionDay": 500,
+        "buildingIsPreservationSiteInApprovedOrDepositedPlan": false,
+        "buildingInApprovedFourthScheduleList": false,
+        "buildingMarkedForPreservationUnder77Or78": false,
+        "planIsStrengthenAndAddOnOtherPlotTrack": false,
+        "planIncreasesTotalAreaOnBuildingPlot": false,
+        "planContradictsPreservationProvisions": false
+      },
+      "supports": false
+    }
+  ]
+}

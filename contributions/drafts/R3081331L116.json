@@ -2,20 +2,24 @@
   "source": "R3081331L116:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "קרה מקרה הביטוח, על המבוטח להודיע על כך למבטח מיד לאחר שנודע לו, ועל המוטב להודיע למבטח, מיד לאחר שנודע לו, על קרות המקרה ועל זכותו לתגמולי הביטוח; מתן הודעה מאת אחד מאלה משחרר את השני מחובתו.",
   "effect": "Notice by one of the insured or the beneficiary releases the other from the duty to notify.",
-  "limits": "Covers the release clause of §22. Timing of the notice and the consequences of not notifying are not modeled.",
+  "limits": "Covers the release clause of §22. Timing of the notice and the consequences of not notifying are not modeled. Section 72(a) excludes reinsurance and marine or aviation insurance for this provision. The preserved provisions (§62 or §§62 and 69) are separate. Assume no displacing order or special law.",
   "facts": {
     "insuranceEventOccurred": "Bool",
     "insuredGaveNotice": "Bool",
-    "beneficiaryGaveNotice": "Bool"
+    "beneficiaryGaveNotice": "Bool",
+    "reinsuranceContract": "Bool",
+    "marineOrAviationInsurance": "Bool"
   },
-  "when": "insuranceEventOccurred and (insuredGaveNotice or beneficiaryGaveNotice)",
+  "when": "(insuranceEventOccurred and (insuredGaveNotice or beneficiaryGaveNotice)) and not (reinsuranceContract or marineOrAviationInsurance)",
   "requires": "insuranceEventOccurred",
   "examples": [
     {
       "input": {
         "insuranceEventOccurred": true,
         "insuredGaveNotice": true,
-        "beneficiaryGaveNotice": false
+        "beneficiaryGaveNotice": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
@@ -23,7 +27,9 @@
       "input": {
         "insuranceEventOccurred": true,
         "insuredGaveNotice": false,
-        "beneficiaryGaveNotice": true
+        "beneficiaryGaveNotice": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
@@ -31,7 +37,9 @@
       "input": {
         "insuranceEventOccurred": true,
         "insuredGaveNotice": false,
-        "beneficiaryGaveNotice": false
+        "beneficiaryGaveNotice": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": false
     },
@@ -39,7 +47,29 @@
       "input": {
         "insuranceEventOccurred": false,
         "insuredGaveNotice": true,
-        "beneficiaryGaveNotice": false
+        "beneficiaryGaveNotice": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuranceEventOccurred": true,
+        "insuredGaveNotice": true,
+        "beneficiaryGaveNotice": false,
+        "reinsuranceContract": true,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuranceEventOccurred": true,
+        "insuredGaveNotice": true,
+        "beneficiaryGaveNotice": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": true
       },
       "supports": false
     }

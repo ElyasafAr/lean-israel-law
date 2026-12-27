@@ -1,0 +1,79 @@
+{
+  "source": "R3099041L2008:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "אם הוגשה בקשה להיתר בהתאם לתקנות כאמור, ורשות הרישוי למיתקני גז טבעי לא נתנה את החלטתה בתוך 60 ימים מיום הגשת הבקשה, יראו כאילו ניתן היתר להקמת מיתקן הגז בהתאם לבקשה",
+  "effect": "A permit to construct the gas facility, in accordance with the application, is deemed to have been granted.",
+  "limits": "Covers only the deemed permit under the proviso in §119ו(ב), not an express permit. Whether something is a gas facility under the Natural Gas Sector Law, and whether §119ה (very low pressure) applies to it, are external inputs. Excluding §119ה facilities from the deemed permit is a reading of the carve-out in subsection (א). Whether the application was filed in accordance with the licensing regulations is an external judgment; the regulations are not modelled, including any rules on completeness, suspension or extension of time. The day count is supplied as an input: the filing day is day 0 and day 60 is treated as still within the period. Calendar computation, excluded days and any other law on time periods are not modelled. Any decision given within the 60 days, whether approval or refusal, prevents this route. Later challenge, revocation, permit conditions and other approvals needed before construction are not addressed. A false result does not mean that no permit exists.",
+  "facts": {
+    "isNaturalGasFacility": "Bool",
+    "section119HeApplies": "Bool",
+    "applicationFiledPerRegulations": "Bool",
+    "daysFromFilingUntilDecisionOrNow": "Nat"
+  },
+  "when": "isNaturalGasFacility and not section119HeApplies and applicationFiledPerRegulations and daysFromFilingUntilDecisionOrNow > 60",
+  "requires": "applicationFiledPerRegulations and daysFromFilingUntilDecisionOrNow > 60",
+  "examples": [
+    {
+      "input": {
+        "isNaturalGasFacility": true,
+        "section119HeApplies": false,
+        "applicationFiledPerRegulations": true,
+        "daysFromFilingUntilDecisionOrNow": 61
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNaturalGasFacility": true,
+        "section119HeApplies": false,
+        "applicationFiledPerRegulations": true,
+        "daysFromFilingUntilDecisionOrNow": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNaturalGasFacility": true,
+        "section119HeApplies": false,
+        "applicationFiledPerRegulations": true,
+        "daysFromFilingUntilDecisionOrNow": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNaturalGasFacility": true,
+        "section119HeApplies": false,
+        "applicationFiledPerRegulations": true,
+        "daysFromFilingUntilDecisionOrNow": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNaturalGasFacility": true,
+        "section119HeApplies": true,
+        "applicationFiledPerRegulations": true,
+        "daysFromFilingUntilDecisionOrNow": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNaturalGasFacility": true,
+        "section119HeApplies": false,
+        "applicationFiledPerRegulations": false,
+        "daysFromFilingUntilDecisionOrNow": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNaturalGasFacility": false,
+        "section119HeApplies": false,
+        "applicationFiledPerRegulations": true,
+        "daysFromFilingUntilDecisionOrNow": 90
+      },
+      "supports": false
+    }
+  ]
+}

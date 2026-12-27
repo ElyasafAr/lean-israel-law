@@ -1,0 +1,95 @@
+{
+  "source": "R3099041L2424:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "בהיתר הניתן מכוחה של תכנית שהופקדה לפני יום י׳ בכסלו התשס״ז (1 בדצמבר 2006), תוספת שטחי שירות המתחייבת לצורך התאמות נגישות הנדרשות לפי הוראות שלפי [[פרק ה׳1 לחוק שוויון זכויות לאנשים עם מוגבלות]] או לפי הוראות שלפי [[פרק ה׳1א לחוק זה]] – לא תיחשב כסטיה מתכנית.",
+  "effect": "Under §151(c1), the service-area addition is not considered a deviation from the plan.",
+  "limits": "planDepositDate is the deposit date of the plan under which the permit is given, encoded as YYYYMMDD; it must be earlier than 1 December 2006 (20061201). Whether an area is a service area, whether an accessibility adaptation is required under the provisions made under either cited chapter, and whether the addition is necessary for that adaptation are external judgments. Those cited provisions are not modeled. A true result does not mean that a permit must be granted, and other permit conditions still apply. A false result does not mean the addition is a deviation: other parts of §151, including (b1) for accessibility adaptations that are not mandatory (subject to a 5% cap), or (c) and regulations, may apply. This passage states no area cap, and none is modeled. Its interaction with §151(e) (changes to plan provisions on mature trees or tree planting count as a significant deviation) is not resolved or modeled.",
+  "facts": {
+    "permitGivenUnderThePlan": "Bool",
+    "planDepositDate": "Nat",
+    "additionIsServiceArea": "Bool",
+    "additionNecessaryForAdaptation": "Bool",
+    "adaptationRequiredByEqualRightsRules": "Bool",
+    "adaptationRequiredByPlanningLawRules": "Bool"
+  },
+  "when": "permitGivenUnderThePlan and planDepositDate < 20061201 and additionIsServiceArea and additionNecessaryForAdaptation and (adaptationRequiredByEqualRightsRules or adaptationRequiredByPlanningLawRules)",
+  "requires": "additionIsServiceArea and planDepositDate < 20061201",
+  "examples": [
+    {
+      "input": {
+        "permitGivenUnderThePlan": true,
+        "planDepositDate": 20050315,
+        "additionIsServiceArea": true,
+        "additionNecessaryForAdaptation": true,
+        "adaptationRequiredByEqualRightsRules": true,
+        "adaptationRequiredByPlanningLawRules": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGivenUnderThePlan": true,
+        "planDepositDate": 20061130,
+        "additionIsServiceArea": true,
+        "additionNecessaryForAdaptation": true,
+        "adaptationRequiredByEqualRightsRules": false,
+        "adaptationRequiredByPlanningLawRules": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitGivenUnderThePlan": true,
+        "planDepositDate": 20061201,
+        "additionIsServiceArea": true,
+        "additionNecessaryForAdaptation": true,
+        "adaptationRequiredByEqualRightsRules": true,
+        "adaptationRequiredByPlanningLawRules": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGivenUnderThePlan": false,
+        "planDepositDate": 20050315,
+        "additionIsServiceArea": true,
+        "additionNecessaryForAdaptation": true,
+        "adaptationRequiredByEqualRightsRules": true,
+        "adaptationRequiredByPlanningLawRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGivenUnderThePlan": true,
+        "planDepositDate": 20050315,
+        "additionIsServiceArea": false,
+        "additionNecessaryForAdaptation": true,
+        "adaptationRequiredByEqualRightsRules": true,
+        "adaptationRequiredByPlanningLawRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGivenUnderThePlan": true,
+        "planDepositDate": 20050315,
+        "additionIsServiceArea": true,
+        "additionNecessaryForAdaptation": false,
+        "adaptationRequiredByEqualRightsRules": true,
+        "adaptationRequiredByPlanningLawRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitGivenUnderThePlan": true,
+        "planDepositDate": 20050315,
+        "additionIsServiceArea": true,
+        "additionNecessaryForAdaptation": true,
+        "adaptationRequiredByEqualRightsRules": false,
+        "adaptationRequiredByPlanningLawRules": false
+      },
+      "supports": false
+    }
+  ]
+}

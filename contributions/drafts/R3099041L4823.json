@@ -1,0 +1,277 @@
+{
+  "source": "R3099041L4823:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תוך תקופה של שנתיים מיום תחילת חוק זה לא ייקבע ייעודה של קרקע שטרם נקבע לה ייעוד, ולא ישונה ייעודה החקלאי של קרקע שנקבע בתכנית מאושרת, אלא באישור הועדה.",
+  "effect": "Tests whether First Schedule section 16 bars a designation step taken in the two years from the Law's commencement without the committee's approval. The step is either setting a designation for land that had none, or changing the agricultural designation that an approved plan gave the land.",
+  "limits": "Historical transition rule: it says nothing about steps after the two years, and supports = true means only that section 16 bars the step. All facts concern the same land and the same step. Days are numbers on one common day count. commencementDay is the day the Law came into force (section 279: six months after publication in Reshumot; the date is not in this source and is supplied). periodLastDay is the effective last day of the two years; on the assumption of Gregorian years, a value below commencementDay + 729 or above commencementDay + 731 is rejected, so that a supplied last day cannot stretch the stated two years. Section 10(ג) of the Interpretation Law (sources/2934042.txt) may run a period on past rest days or holidays that are its last days; whether it extends this prohibition is unresolved. A last day moved past commencementDay + 731 on that ground is left unsupported, so a false result there does not show that section 16 had stopped applying. Whether the commencement day is counted in the two years is an open reading; it is treated as inside. stepDay is the day the designation is set or changed; whether deposit, approval or taking effect of a plan is that day is not decided. The committee is the one under section 1 of this schedule. committeeApproved means it approved this step; approvedOnAppeal means approval was given on appeal under section 12 (sections 12(b) and 12(d), or the Government under section 14(a) for a state appellant). Any such approval defeats the claim, even a late one; whether approval had to come first is not decided. The wording of sections 12 and 14 in force during the window was not checked, as both carry later amendment tags. defenceFacility follows section 164, which takes defence facilities out of this schedule, as defined in section 159 at the time. The exclusion of national infrastructure plans in section 76ג(11) is not an input: that plan type was added decades after the window. Land with no designation is read as the words say, not limited to declared agricultural land, although section 156(a) and section 11 of the schedule allow a narrower reading. Whether a pre-Law plan counts as an approved plan (see section 273) is decided by whoever sets the fact. The effect of a step taken in breach is not modelled. A false result does not permit the step: sections 6 to 8 of the schedule and other law may still restrict it.",
+  "facts": {
+    "commencementDay": "Nat",
+    "periodLastDay": "Nat",
+    "stepDay": "Nat",
+    "landHadNoDesignation": "Bool",
+    "stepSetsDesignation": "Bool",
+    "approvedPlanMakesLandAgricultural": "Bool",
+    "stepChangesAgriculturalDesignation": "Bool",
+    "committeeApproved": "Bool",
+    "approvedOnAppeal": "Bool",
+    "defenceFacility": "Bool"
+  },
+  "when": "periodLastDay >= commencementDay + 729 and periodLastDay <= commencementDay + 731 and stepDay >= commencementDay and stepDay <= periodLastDay and ((landHadNoDesignation and stepSetsDesignation) or (approvedPlanMakesLandAgricultural and stepChangesAgriculturalDesignation)) and not committeeApproved and not approvedOnAppeal and not defenceFacility",
+  "requires": "stepDay >= commencementDay and stepDay <= periodLastDay and stepDay <= commencementDay + 731 and not committeeApproved and not approvedOnAppeal",
+  "examples": [
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1100,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1100,
+        "landHadNoDesignation": false,
+        "stepSetsDesignation": false,
+        "approvedPlanMakesLandAgricultural": true,
+        "stepChangesAgriculturalDesignation": true,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1100,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": true,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1100,
+        "landHadNoDesignation": false,
+        "stepSetsDesignation": false,
+        "approvedPlanMakesLandAgricultural": true,
+        "stepChangesAgriculturalDesignation": true,
+        "committeeApproved": false,
+        "approvedOnAppeal": true,
+        "defenceFacility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1000,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 999,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1729,
+        "landHadNoDesignation": false,
+        "stepSetsDesignation": false,
+        "approvedPlanMakesLandAgricultural": true,
+        "stepChangesAgriculturalDesignation": true,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1730,
+        "landHadNoDesignation": false,
+        "stepSetsDesignation": false,
+        "approvedPlanMakesLandAgricultural": true,
+        "stepChangesAgriculturalDesignation": true,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1730,
+        "stepDay": 1730,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1728,
+        "stepDay": 1100,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1100,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1100,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": false,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1100,
+        "landHadNoDesignation": false,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1100,
+        "landHadNoDesignation": false,
+        "stepSetsDesignation": false,
+        "approvedPlanMakesLandAgricultural": true,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1729,
+        "stepDay": 1100,
+        "landHadNoDesignation": false,
+        "stepSetsDesignation": false,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": true,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1731,
+        "stepDay": 1731,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commencementDay": 1000,
+        "periodLastDay": 1732,
+        "stepDay": 1732,
+        "landHadNoDesignation": true,
+        "stepSetsDesignation": true,
+        "approvedPlanMakesLandAgricultural": false,
+        "stepChangesAgriculturalDesignation": false,
+        "committeeApproved": false,
+        "approvedOnAppeal": false,
+        "defenceFacility": false
+      },
+      "supports": false
+    }
+  ]
+}

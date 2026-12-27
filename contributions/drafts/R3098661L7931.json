@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L7931:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "המרחק האנכי במ\"א המהווה את ההפרש בין גובה שהוא ממוצע אריתמטי של הגבהים האבסולוטיים הקיימים בשטח המגרש האמור לפני תחילת ביצוע אחת העבודות המפורטות בפרט משנה (א) והמסומנים בתכנית הבניה, לבין גובה המהווה ממוצע אריתמטי של הגבהים האבסולוטיים שיהיו בשטח המגרש האמור לאחר תום העבודה כאמור והמסומנים בתכנית הבניה",
+  "effect": "The stated figure is the 'height' of the excavation, hewing or fill: the vertical difference between the mean existing elevation and the mean post-work elevation marked on the building plan.",
+  "limits": "Covers only the height definition in item 1.00.6(b)(1), not the volume product in 1.00.6(a) (area times height) or any fee. Elevations and height are whole centimetres for modelling, while the source states the height in metres; rounding is not addressed. The arithmetic means are inputs: which points are sampled and how the mean is computed are not modelled. The difference is read as unsigned, so it applies in either direction; the text does not say how to treat a lot with both cut and fill, where the means may offset each other. The requirement that both means use the same reference (sea level or one fixed local point, per (b)(2)) is an explicit assumption needed for a meaningful difference. Whether the work is excavation, hewing or fill, and whether the elevations are properly marked on the plan, are external judgments. A false result only means this rule does not support the figure.",
+  "facts": {
+    "isExcavationHewingOrFill": "Bool",
+    "elevationsMarkedOnPlan": "Bool",
+    "sameReferenceDatum": "Bool",
+    "meanBeforeCm": "Nat",
+    "meanAfterCm": "Nat",
+    "statedHeightCm": "Nat"
+  },
+  "when": "isExcavationHewingOrFill and elevationsMarkedOnPlan and sameReferenceDatum and (meanBeforeCm == meanAfterCm + statedHeightCm or meanAfterCm == meanBeforeCm + statedHeightCm)",
+  "requires": "meanBeforeCm + statedHeightCm >= meanAfterCm and meanAfterCm + statedHeightCm >= meanBeforeCm",
+  "examples": [
+    {
+      "input": {
+        "isExcavationHewingOrFill": true,
+        "elevationsMarkedOnPlan": true,
+        "sameReferenceDatum": true,
+        "meanBeforeCm": 12500,
+        "meanAfterCm": 12200,
+        "statedHeightCm": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isExcavationHewingOrFill": true,
+        "elevationsMarkedOnPlan": true,
+        "sameReferenceDatum": true,
+        "meanBeforeCm": 4000,
+        "meanAfterCm": 4150,
+        "statedHeightCm": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isExcavationHewingOrFill": true,
+        "elevationsMarkedOnPlan": true,
+        "sameReferenceDatum": true,
+        "meanBeforeCm": 5000,
+        "meanAfterCm": 5000,
+        "statedHeightCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isExcavationHewingOrFill": true,
+        "elevationsMarkedOnPlan": true,
+        "sameReferenceDatum": true,
+        "meanBeforeCm": 12500,
+        "meanAfterCm": 12200,
+        "statedHeightCm": 301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isExcavationHewingOrFill": true,
+        "elevationsMarkedOnPlan": true,
+        "sameReferenceDatum": true,
+        "meanBeforeCm": 4000,
+        "meanAfterCm": 4150,
+        "statedHeightCm": 149
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isExcavationHewingOrFill": false,
+        "elevationsMarkedOnPlan": true,
+        "sameReferenceDatum": true,
+        "meanBeforeCm": 12500,
+        "meanAfterCm": 12200,
+        "statedHeightCm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isExcavationHewingOrFill": true,
+        "elevationsMarkedOnPlan": false,
+        "sameReferenceDatum": true,
+        "meanBeforeCm": 12500,
+        "meanAfterCm": 12200,
+        "statedHeightCm": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isExcavationHewingOrFill": true,
+        "elevationsMarkedOnPlan": true,
+        "sameReferenceDatum": false,
+        "meanBeforeCm": 12500,
+        "meanAfterCm": 12200,
+        "statedHeightCm": 300
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lean Israel Law · התנדבות</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/intake.css">
+  <script defer src="/intake.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="https://matanpaul.github.io/lean-israel-law/" target="_blank" rel="noopener">
+      <img alt="" src="/mark.svg" width="33" height="33"><bdi>Lean Israel Law</bdi>
+    </a>
+    <div class="row"><button type="button" id="inbox" class="secondary" hidden><span data-en="My submissions">ההגשות שלי</span></button>
+      <button type="button" id="lang">English</button>
+      <button type="button" id="logout" data-en="Sign out" hidden>יציאה</button></div>
+  </div></header>
+  <main class="wrap">
+    <p id="preview" hidden data-en="Local preview · Section drafts run through Lean. Nothing is published or sent for review.">תצוגה מקומית · טיוטות סעיפים נבדקות ב־Lean. שום דבר לא יפורסם או יישלח לבדיקה אנושית.</p>
+    <div id="message" role="alert" tabindex="-1" hidden></div>
+    <p id="syncError" role="status" hidden data-en="Updates paused. We’ll try again automatically.">העדכונים נעצרו זמנית. ננסה שוב באופן אוטומטי.</p>
+    <div id="start">
+      <section class="banner">
+        <p class="kicker" data-en="Volunteer workspace">מרחב התנדבות</p>
+        <h1 data-en="Put a law to the test">מעמידים את החוק למבחן</h1>
+        <p data-en="Test a section with examples or check a finding against the source. Follow both reviews here.">אפשר לנסח כלל לסעיף בחוק או לבדוק ממצא מול המקור. כאן אפשר לעקוב אחרי שתי הבדיקות.</p>
+      </section>
+      <form class="panel" id="login" hidden>
+        <h2 data-en="Open your workspace">כניסה למרחב האישי</h2>
+        <p data-en="Use the personal key from the project team. Keep it private. You’ll need it to return to your submissions.">נכנסים עם הקוד האישי שקיבלתם מצוות הפרויקט. שמרו אותו לעצמכם כדי לחזור להגשות שלכם.</p>
+        <label for="key" data-en="Personal access key">קוד גישה אישי</label>
+        <div class="row"><input id="key" type="password" required autocomplete="off" dir="ltr">
+        <button class="primary" data-en="Continue">כניסה</button>
+        <button type="button" id="cancelLogin" hidden data-en="Back">חזרה</button></div>
+      </form>
+      <div class="columns" id="workspace" hidden>
+        <section class="panel">
+          <h2 data-en="Choose an assignment">בחירת משימה</h2>
+          <p data-en="How many consecutive sections would you like to work on?">על כמה סעיפים רצופים תרצו לעבוד?</p>
+          <div class="row sizes" id="sizes">
+            <button value="1" aria-pressed="true" data-en="1 section">סעיף אחד</button>
+            <button value="5" aria-pressed="false" data-en="5 sections">5 סעיפים</button>
+            <button value="10" aria-pressed="false" data-en="10 sections">10 סעיפים</button>
+          </div>
+          <button id="pick" class="primary" data-en="Find a task">איתור משימה</button>
+          <div id="offer" hidden>
+            <h3 dir="auto" id="offerTitle"></h3>
+            <div id="sample"></div>
+            <p id="claimInfo" data-en="Reserving publicly lists these section IDs for seven days. Your identity stays private.">מזהי הסעיפים יפורסמו ברשומה ציבורית לשבעה ימים. הזהות שלכם תישאר פרטית.</p>
+            <button class="primary" id="claim" data-en="Reserve for 7 days">שמירה לשבעה ימים</button>
+          </div>
+          <div class="finding-start">
+            <h2 data-en="Report a finding">דיווח על ממצא</h2>
+            <p data-en="Choose a finding and select “Open report form”. You can report it and track replies without a GitHub account or a section reservation.">בחרו ממצא ולחצו על ״פתיחת טופס דיווח״. אפשר לדווח ולעקוב אחרי התגובות בלי חשבון GitHub ובלי לשמור משימה.</p>
+            <a id="findings" href="https://matanpaul.github.io/lean-israel-law/findings.html" data-en="Browse findings →">לבחירת ממצא ←</a>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="bar"><h2 id="mySubmissions" tabindex="-1"><span data-en="My submissions">ההגשות שלי</span></h2><button id="refresh" data-en="Refresh">רענון</button></div>
+          <p id="historySync" class="hint" hidden data-en="Status and replies update automatically while this tab is visible, usually within a minute.">מצב ההגשות ותגובות הצוות מתעדכנים אוטומטית כשהלשונית מוצגת, בדרך כלל תוך דקה.</p>
+          <div id="history" aria-live="polite"></div>
+          <div id="browserInfo" hidden>
+            <p data-en="No GitHub account or access key needed. Return in the same browser for up to 90 days. Clearing cookies or closing a private window ends access.">אין צורך בחשבון GitHub או בקוד גישה. אפשר לחזור להגשות באותו דפדפן עד 90 יום. מחיקת עוגיות או סגירת חלון גלישה פרטית תנתק את הגישה.</p>
+            <button type="button" id="signin" data-en="I already have a personal key">כבר יש לי קוד אישי</button>
+            <button type="button" id="forget" hidden data-en="Forget this browser">ניתוק הדפדפן</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <article id="work" hidden>
+      <div class="bar"><button id="back"><span data-en="My submissions">ההגשות שלי</span></button>
+        <button id="update" data-en="Check status">בדיקת מצב</button></div>
+      <h1 id="title" dir="auto" tabindex="-1"></h1>
+      <div class="status" role="status">
+        <strong id="state"></strong><span dir="auto" id="detail"></span>
+        <small id="expiry"></small>
+      </div>
+      <div id="feedback"></div>
+      <details id="submitted" hidden>
+        <summary data-en="View saved draft">צפייה בטיוטה שנשמרה</summary>
+        <pre dir="ltr" id="saved"></pre>
+      </details>
+      <div class="columns" id="sectionPanels">
+        <section class="panel">
+          <div class="bar"><h2 data-en="Source text">נוסח המקור</h2>
+            <a id="source" target="_blank" rel="noopener" data-en="Full text ↗">לנוסח המלא ↖</a></div>
+          <div id="passages"></div>
+        </section>
+        <section class="panel" id="edit">
+          <h2 data-en="Prepare your draft">הכנת הטיוטה</h2>
+          <p data-en="Copy the instructions into your assistant. Read its answer, check the quotes and paste the JSON below. Use fictional examples only.">העתיקו את ההנחיות לעוזר הבינה המלאכותית שלכם. קראו את התשובה, בדקו את הציטוטים והדביקו את ה־JSON למטה. השתמשו בדוגמאות בדויות בלבד.</p>
+          <div class="row"><button id="copy" class="secondary" data-en="Copy task for AI">העתקת המשימה לעוזר</button>
+            <button id="template" data-en="Show template">הצגת תבנית</button></div>
+          <textarea hidden id="brief" rows="7" readonly dir="ltr" aria-label="Instructions"></textarea>
+          <form id="submit">
+            <p id="correction" hidden data-en="You can paste just the corrected sections with their IDs. The others will be kept.">אפשר להדביק רק את הסעיפים שתוקנו עם המזהים שלהם. שאר הסעיפים יישמרו.</p>
+            <label for="drafts" data-en="Drafts · JSON">טיוטות · JSON</label>
+            <textarea dir="ltr" id="drafts" rows="12" spellcheck="false" required></textarea>
+            <label id="creditBox" hidden><input type="checkbox" id="credit"> <span data-en="Credit me publicly as">קרדיט פומבי בשם</span> <bdi id="creditName"></bdi></label>
+            <label id="consentBox"><input type="checkbox" id="consent" required>
+              <span data-en="I agree to publish these drafts and send them for human review once the checks pass.">אני מסכים/ה לפרסום הטיוטות האלה ולהעברתן לבדיקה אנושית לאחר שהבדיקות יעברו.</span>
+            </label>
+            <button class="primary" id="send" data-en="Check and submit">בדיקה והגשה</button>
+          </form>
+        </section>
+      </div>
+      <div class="columns" id="findingPanels" hidden>
+        <section class="panel">
+          <p id="category" class="kicker"></p>
+          <h2 id="law" dir="auto"></h2>
+          <dl id="context"></dl>
+          <a id="original" target="_blank" rel="noopener"></a>
+          <p class="hint" data-en="Compare the text with the official version in force on the relevant date. A flag alone does not establish an error.">השוו את הטקסט לנוסח הרשמי במועד הרלוונטי. סימון הממצא לבדו אינו מעיד על טעות.</p>
+          <details><summary data-en="Finding ID">מזהה הממצא</summary><code id="recordId" dir="ltr"></code></details>
+        </section>
+        <section class="panel">
+          <h2 data-en="Your review">הבדיקה שלך</h2>
+          <p id="reportAccess" class="hint" hidden data-en="No GitHub account needed. The form already includes the finding. Add your explanation and source below.">אין צורך בחשבון GitHub. פרטי הממצא כבר בטופס. הוסיפו הסבר ומקור.</p>
+          <form id="reportForm">
+            <label for="observations" data-en="What did you find?">מה מצאת?</label>
+            <p class="hint" id="observationHint" data-en="Explain what you checked and what remains uncertain. If you used AI, say what you verified yourself.">הסבירו מה בדקתם ומה עדיין לא ברור. אם נעזרתם בבינה מלאכותית, ציינו מה אימתתם בעצמכם.</p>
+            <textarea id="observations" dir="auto" rows="5" required minlength="5" maxlength="3000" aria-describedby="observationHint"></textarea>
+            <label for="reference" data-en="Official source, section and effective date">מקור רשמי, סעיף ותאריך תחולה</label>
+            <textarea id="reference" dir="auto" rows="2" required minlength="5" maxlength="600"></textarea>
+            <div id="nameBox">
+              <label><input id="nameConsent" type="checkbox"> <span data-en="Include a public name for credit (optional)">הוספת שם לקרדיט פומבי (רשות)</span></label>
+              <input type="text" id="byline" maxlength="60" dir="auto" hidden aria-label="שם לתצוגה / Display name">
+            </div>
+            <label id="publication"><input id="agree" type="checkbox" required>
+              <span data-en="I agree that the project account will post my report publicly on GitHub when I submit it. The team must review and approve any change to the site. I left out private information.">אני מסכים/ה שעם השליחה הדיווח יפורסם בפומבי ב־GitHub דרך חשבון הפרויקט. תוכן האתר ישתנה רק לאחר בדיקה ואישור של הצוות. לא כללתי מידע פרטי.</span>
+            </label>
+            <button id="reportSend" class="primary" type="submit"></button>
+          </form>
+          <div id="tracking" hidden>
+            <p class="hint" data-en="After submitting, open “My submissions” in this same browser to check the status, read replies or send a correction. Clearing cookies or closing a private window ends access.">אחרי השליחה חזרו ל״ההגשות שלי״ באותו דפדפן כדי לבדוק את מצב הדיווח, לקרוא תגובות או לשלוח תיקון. מחיקת עוגיות או סגירת חלון גלישה פרטית תנתק את הגישה.</p>
+            <button type="button" class="secondary" id="trackReport" hidden><span data-en="View my submissions">לצפייה בהגשות שלי</span></button>
+          </div>
+        </section>
+      </div>
+    </article>
+    <p id="busy" role="status" hidden data-en="Working…">בתהליך…</p>
+  </main>
+  <footer class="wrap"><span data-en="Lean checks the conditions and examples. Interpretation requires human review.">Lean בודק את התנאים והדוגמאות. הפרשנות דורשת בדיקה אנושית.</span>
+    <a href="https://he.wikisource.org/wiki/ספר_החוקים_הפתוח" target="_blank" rel="noopener" data-en="Wikisource · CC BY-SA 4.0">ויקיטקסט · CC BY-SA 4.0</a>
+  </footer>
+</body></html>

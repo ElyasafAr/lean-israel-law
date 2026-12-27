@@ -1,0 +1,313 @@
+{
+  "source": "R3099041L3970:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "קנס נוסף על עבירה נמשכת לכל יום שבו נמשכת העבירה מיום שהומצאה לנאשם התראה בכתב על ביצוע אותה עבירה, מיום שהומצא לו צו לפי [[פרק זה]] או מיום הגשת כתב האישום, לפי המוקדם",
+  "effect": "A day of continuing prohibited use counts toward the additional continuing-offence fine if it falls after the earliest of a written warning about that offence served on the accused, a Chapter 10 order served on the accused, or the filing of the indictment. The present section 243 must govern that use on that day, and the accused must be one who may be charged under section 243(f), not someone renting the land to live in it, and not the State.",
+  "limits": "Covers only the counting of a day under section 243(d) or (e), for listed and other land alike. The rule assumes that an indictment against this accused for this use has been filed, since the fine can follow only on conviction, and indictmentFilingDay is the day it was in fact filed. It says nothing about a case with no such indictment, which must not be entered with a placeholder day. Does not decide guilt, the fine amount (section 242 distinguishes residential from other use) or whether the court imposes it. All days are day numbers on one calendar count. A warning or order service day is read only when its own input says that the document was served. Whether the day of service or filing itself counts is left open, so only later days are supported. Assumes the warning and order were validly served, concern the same use and were not cancelled. The five categories of section 243(f), including its rules on owners and co-owners, are one input. Use under a permit that does not conform to a plan is left to section 244(b). Section 259(a) keeps the offences siman from applying to the State. The commencement and transition provisions of Amendment 116 are not in the pinned source; currentSection243GovernsThatUseOnThatDay means that the present text of section 243 applies to that use on that day, and is supplied.",
+  "facts": {
+    "currentSection243GovernsThatUseOnThatDay": "Bool",
+    "prohibitedUseContinuedOnDay": "Bool",
+    "useUnderPermitNotConformingToPlan": "Bool",
+    "accusedInSubsectionFCategory": "Bool",
+    "accusedRentsLandForOwnResidence": "Bool",
+    "accusedIsState": "Bool",
+    "warningAboutThatUseServedOnAccused": "Bool",
+    "warningServiceDay": "Nat",
+    "chapterTenOrderForThatUseServedOnAccused": "Bool",
+    "orderServiceDay": "Nat",
+    "indictmentFilingDay": "Nat",
+    "day": "Nat"
+  },
+  "when": "currentSection243GovernsThatUseOnThatDay and prohibitedUseContinuedOnDay and not useUnderPermitNotConformingToPlan and accusedInSubsectionFCategory and not accusedRentsLandForOwnResidence and not accusedIsState and (day > indictmentFilingDay or (warningAboutThatUseServedOnAccused and day > warningServiceDay) or (chapterTenOrderForThatUseServedOnAccused and day > orderServiceDay))",
+  "requires": "prohibitedUseContinuedOnDay",
+  "examples": [
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": false,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": true,
+        "orderServiceDay": 20,
+        "indictmentFilingDay": 100,
+        "day": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": false,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": true,
+        "orderServiceDay": 20,
+        "indictmentFilingDay": 100,
+        "day": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": false,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": false,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": false,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 60,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 10,
+        "indictmentFilingDay": 100,
+        "day": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 60,
+        "chapterTenOrderForThatUseServedOnAccused": true,
+        "orderServiceDay": 30,
+        "indictmentFilingDay": 100,
+        "day": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 60,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 30,
+        "day": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": false,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": true,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": false,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": true,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": true,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": true,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": false,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": true,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentSection243GovernsThatUseOnThatDay": false,
+        "prohibitedUseContinuedOnDay": true,
+        "useUnderPermitNotConformingToPlan": false,
+        "accusedInSubsectionFCategory": true,
+        "accusedRentsLandForOwnResidence": false,
+        "accusedIsState": false,
+        "warningAboutThatUseServedOnAccused": false,
+        "warningServiceDay": 10,
+        "chapterTenOrderForThatUseServedOnAccused": false,
+        "orderServiceDay": 0,
+        "indictmentFilingDay": 100,
+        "day": 101
+      },
+      "supports": false
+    }
+  ]
+}

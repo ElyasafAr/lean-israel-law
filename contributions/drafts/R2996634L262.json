@@ -1,0 +1,71 @@
+{
+  "source": "R2996634L262:7fc39a031d4d07b9f9b270e8d3c1fcb0176d8aab3796b795e2e4ec73ff97f5d0",
+  "quote": "על הליכים שהסתיימו לפני יום התחילה יחולו התקנות האמורות",
+  "effect": "For a proceeding that ended before the commencement day, the repealed fee regulations (those referred to in regulation 21(1) and (2)) continue to apply, not the new regulations.",
+  "limits": "Only the transitional rule of regulation 23(1) is formalized. Which regulations are the repealed ones is determined by regulation 21, which is not modeled. The commencement day is taken as an input date (30 days after publication, regulation 22). Whether and when a proceeding 'ended' is an external legal judgment; it is modeled as a Bool plus a day number. Pending proceedings (23(2)), the special start date of regulation 15 for certain High Court petitions, and any refund or exemption rules are not covered. A failed test leaves other grounds open.",
+  "facts": {
+    "proceedingEnded": "Bool",
+    "endDay": "Nat",
+    "commencementDay": "Nat"
+  },
+  "when": "proceedingEnded and endDay < commencementDay",
+  "requires": "commencementDay > 0",
+  "examples": [
+    {
+      "input": {
+        "proceedingEnded": true,
+        "endDay": 100,
+        "commencementDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingEnded": true,
+        "endDay": 199,
+        "commencementDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingEnded": true,
+        "endDay": 200,
+        "commencementDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingEnded": true,
+        "endDay": 300,
+        "commencementDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingEnded": false,
+        "endDay": 100,
+        "commencementDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingEnded": false,
+        "endDay": 300,
+        "commencementDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingEnded": true,
+        "endDay": 0,
+        "commencementDay": 1
+      },
+      "supports": true
+    }
+  ]
+}

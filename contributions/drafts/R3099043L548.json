@@ -2,32 +2,44 @@
   "source": "R3099043L548:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "עוסק שהודיע ברבים, למעט במקום העסק, על מכירה מיוחדת של טובין או שירותים, יכלול בפרסום את המספר המזערי של הפריטים המוצעים באותה מכירה מיוחדת, ואת המספר המזערי של הפריטים המוצעים בה בהנחה המרבית;",
   "effect": "The advertisement must state the minimum number of items offered and of items at the maximum discount.",
-  "limits": "Covers §15(ב1). Ministerial changes to the threshold are not modeled.",
+  "limits": "Covers §15(ב1). Ministerial changes to the threshold are not modeled. A valid class exemption under §15(b1) blocks this route. Its existence is an external fact. Assume an otherwise covered sale at the ordinary statutory threshold.",
   "facts": {
     "specialSaleAnnouncedOutsideBusinessPremises": "Bool",
-    "salePriceShekels": "Nat"
+    "salePriceShekels": "Nat",
+    "validClassExemptionApplies": "Bool"
   },
-  "when": "specialSaleAnnouncedOutsideBusinessPremises and salePriceShekels > 50",
+  "when": "(specialSaleAnnouncedOutsideBusinessPremises and salePriceShekels > 50) and (not validClassExemptionApplies)",
   "requires": "salePriceShekels > 50",
   "examples": [
     {
       "input": {
         "specialSaleAnnouncedOutsideBusinessPremises": true,
-        "salePriceShekels": 51
+        "salePriceShekels": 51,
+        "validClassExemptionApplies": false
       },
       "supports": true
     },
     {
       "input": {
         "specialSaleAnnouncedOutsideBusinessPremises": true,
-        "salePriceShekels": 50
+        "salePriceShekels": 50,
+        "validClassExemptionApplies": false
       },
       "supports": false
     },
     {
       "input": {
         "specialSaleAnnouncedOutsideBusinessPremises": false,
-        "salePriceShekels": 51
+        "salePriceShekels": 51,
+        "validClassExemptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialSaleAnnouncedOutsideBusinessPremises": true,
+        "salePriceShekels": 51,
+        "validClassExemptionApplies": true
       },
       "supports": false
     }

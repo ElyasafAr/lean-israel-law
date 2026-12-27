@@ -8,6 +8,8 @@ and English. Most source texts are in Hebrew.
 [Browse legislation](https://matanpaul.github.io/lean-israel-law/laws.html) ·
 [Compare definitions](https://matanpaul.github.io/lean-israel-law/definitions.html) ·
 [Explore findings](https://matanpaul.github.io/lean-israel-law/findings.html) ·
+[Rule conflicts and priorities](https://matanpaul.github.io/lean-israel-law/consequences.html) ·
+[Z3 discovery report](https://matanpaul.github.io/lean-israel-law/discovery.html) ·
 [Use the calculators](https://matanpaul.github.io/lean-israel-law/rules.html) ·
 [Review a law](https://matanpaul.github.io/lean-israel-law/review.html#new-law) ·
 [Changelog](CHANGELOG.md) ·
@@ -21,16 +23,23 @@ See [credit preferences](CONTRIBUTING.md#homepage-credit) to opt out.
 
 ## Help with one section
 
-[Copy a task for your AI assistant](https://matanpaul.github.io/lean-israel-law/#contribute)
-and paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
+[Open the volunteer workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en)
+to pick sections, submit drafts and follow reviewer feedback in the same
+browser. Anyone can start without an invitation or a GitHub account.
+
+Prefer a coding assistant? [Choose 1, 5 or 10 sections and copy the prompt](https://matanpaul.github.io/lean-israel-law/#contribute).
+Paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
 You can also copy this message directly.
 
 ```text
 Help me contribute one section to https://github.com/matanpaul/lean-israel-law. Open a clean checkout, read AGENTS.md and follow the volunteer task. Use only my existing tools and subscription. Show me the draft and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft file.
 ```
 
-The assistant picks one task and prepares the changes. You choose whether
-to share them. You can also [review the wording yourself](https://matanpaul.github.io/lean-israel-law/review.html#help).
+One section is the default. For a larger assignment, replace “one section”
+with “5 related sections in one PR” or “10 related sections in one PR”.
+The [CLI](contributions/README.md#choose-an-assignment) groups consecutive
+sections from the same law. You choose whether to share the drafts.
+You can also [review the wording yourself](https://matanpaul.github.io/lean-israel-law/review.html#help).
 [How drafts are checked](contributions/README.md).
 
 **Independent research.** The collection draws on the volunteer-maintained
@@ -289,8 +298,12 @@ A transition clause may deliberately cite an earlier law.
 Choose **View evidence** on a [finding](https://matanpaul.github.io/lean-israel-law/findings.html?type=ambiguous).
 The panel identifies the source revision when known, the CSV line, the
 machine result and its limits. A grouped title opens individual citations.
-The draft link prepares a review for you to check before posting. Site
-credit is optional.
+Choose **Open report form**, describe your check and cite the official source.
+Choose **Publish report for review** to post the report publicly on GitHub
+through the project account. Changes to the site require team review and approval.
+Public credit is optional. Return to [My submissions](https://volunteer-production-9d45eae4.up.railway.app/?lang=en#history)
+in the same browser to read feedback or correct your report. You can do
+this without a GitHub account.
 
 Use `python3 tools/finding_evidence.py` to export the [local evidence
 file](tools/FINDING_REVIEW.md) for every CSV row, including records outside

@@ -1,0 +1,194 @@
+{
+  "source": "R3098661L1819:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) לא יפחת משניים מספר פתחי יציאה מחדר או מחלק בניין המופרד באמצעות קירות ודלתות, שנתקיימו לגביו אחד או יותר מהתנאים האלה:\n:: (1) הוא מיועד להכיל 50 איש או יותר;\n:: (2) הוא מיועד לאחסון חומרים מסוכנים, לייצורם או לשימוש בהם וגודלו עולה על 20 מ\"ר.\n: (ב) לא יפחת משלושה מספר פתחי יציאה מחדר או אולם המיועד להכיל למעלה מ-500 איש אך לא יותר מ-1,000 איש.\n: (ג) לא יפחת מארבעה מספר פתחי יציאה מחדר או אולם המיועד להכיל למעלה מ-1,000 איש.",
+  "effect": "מספר פתחי היציאה מהחדר או מהאולם עומד בדרישת פרט 3.2.13.2.",
+  "limits": "separatedRoom מציין חדר או אולם המופרד בקירות ודלתות; חלק בניין שאינו חדר או אולם אינו מוכרע. people הוא מספר האנשים שהוא מיועד להכיל. hazardousUse מציין אחסון, ייצור או שימוש בחומרים מסוכנים, ו-areaDm2 הוא שטחו ביחידות של מאית מ\"ר, מעוגל כלפי מעלה. exitOpenings הוא מספר פתחי היציאה. הנחה: כשאין דרישה לשניים, הכלל דורש לפחות פתח אחד, אף שהנוסח אינו אומר זאת במפורש. מיקום הפתחים ורוחבם אינם נבדקים. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, למשל פרט 3.9.17.1(ב), שמוציא מסימן י\"ג אזור מגודר של פסטיבל מחוץ לבניין. אז הכלל אינו מכריע. המדידות, האישורים והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אינה מוכיחה הפרה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "otherArrangement": "Bool",
+    "separatedRoom": "Bool",
+    "people": "Nat",
+    "hazardousUse": "Bool",
+    "areaDm2": "Nat",
+    "exitOpenings": "Nat"
+  },
+  "when": "not otherArrangement and separatedRoom and exitOpenings >= 1 and (exitOpenings >= 2 or (people < 50 and (not hazardousUse or areaDm2 <= 2000))) and (people <= 500 or exitOpenings >= 3) and (people <= 1000 or exitOpenings >= 4)",
+  "requires": "exitOpenings >= 1 and (people < 50 or exitOpenings >= 2) and (people <= 1000 or exitOpenings >= 4)",
+  "examples": [
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 30,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": true,
+        "separatedRoom": true,
+        "people": 30,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 30,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 49,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 50,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 50,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 30,
+        "hazardousUse": true,
+        "areaDm2": 3000,
+        "exitOpenings": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 30,
+        "hazardousUse": true,
+        "areaDm2": 2000,
+        "exitOpenings": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 30,
+        "hazardousUse": true,
+        "areaDm2": 3000,
+        "exitOpenings": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 500,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 501,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 501,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 1000,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 1001,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": true,
+        "people": 1001,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherArrangement": false,
+        "separatedRoom": false,
+        "people": 30,
+        "hazardousUse": false,
+        "areaDm2": 3000,
+        "exitOpenings": 1
+      },
+      "supports": false
+    }
+  ]
+}

@@ -124,29 +124,70 @@ for (const language of ["he", "en"]) {
   test(language + " copy a volunteer task with a manual clipboard fallback", async t => {
     const page = await open(t, language, "");
     const button = page.locator("[data-copy-task]");
+    const group = page.getByRole("group", { name: language === "he" ? "מספר סעיפים" : "Number of sections" });
+    const option = size => group.getByRole("radio", { name: String(size), exact: true });
+    const feedback = page.locator("#contribute .task-feedback");
+    const field = feedback.locator("textarea");
+    const tasks = new Map();
+    const workspace = page.locator("#contribute [data-workspace]");
+    async function checkLink(lang, size) {
+      assert.ok(await workspace.isVisible());
+      const url = new URL(await workspace.getAttribute("href"));
+      assert.equal(url.origin, "https://volunteer-production-9d45eae4.up.railway.app");
+      assert.equal(url.pathname, "/");
+      assert.deepEqual([...url.searchParams], [["lang", lang], ["size", String(size)]]);
+    }
+    assert.ok(await option(1).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       configurable: true, value: { writeText: async value => { window.copiedTask = value; } }
     }));
-    await button.click();
-    const task = await page.evaluate(() => window.copiedTask);
-    assert.ok(task.includes("https://github.com/matanpaul/lean-israel-law"));
-    assert.ok(task.includes("AGENTS.md"));
-    assert.match(task, language === "he" ? /בקשו אישור/ : /Ask before posting/);
-    await page.locator(".task-feedback").getByText(/Copied|הועתקה/).waitFor();
+    for (const size of [1, 5, 10]) {
+      await option(size).check();
+      await checkLink(language, size);
+      assert.equal(await feedback.textContent(), "");
+      await button.click();
+      await feedback.getByText(/Copied|הועתקה/).waitFor();
+      const task = await page.evaluate(() => window.copiedTask);
+      tasks.set(size, task);
+      assert.ok(task.includes("https://github.com/matanpaul/lean-israel-law"));
+      assert.ok(task.includes("AGENTS.md"));
+      assert.match(task, language === "he" ? /בקשו אישור/ : /Ask before posting/);
+      if (size === 1) {
+        assert.match(task, language === "he" ? /סעיף אחד/ : /one section/);
+        assert.doesNotMatch(task, /--size/);
+      } else {
+        assert.ok(task.includes("python3 tools/contribute.py start --size " + size));
+        assert.ok(task.includes(language === "he" ? size + " סעיפים קשורים מאותו חוק"
+          : size + " related sections from the same law"));
+        assert.match(task, language === "he" ? /בקשת משיכה אחת/ : /single pull request/);
+      }
+    }
     await checkLayout(page);
     await page.goto(base+"review.html#contribute");
+    assert.equal(await page.getAttribute("[data-history]","href"),
+      "https://volunteer-production-9d45eae4.up.railway.app/?lang="+language+"#history");
+    assert.ok(await option(1).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       value: { writeText: async () => { throw Error("denied"); } }
     }));
-    await button.click();
-    const field = page.locator("#contribute textarea");
-    assert.equal(await field.inputValue(), task);
-    assert.equal(await field.evaluate(el => el.selectionEnd - el.selectionStart), task.length);
+    await page.setViewportSize({width:320, height:850});
+    for (const [size, task] of tasks) {
+      await option(size).check();
+      await checkLink(language, size);
+      assert.equal(await field.count(), 0);
+      await button.click();
+      assert.equal(await field.inputValue(), task);
+      assert.equal(await field.evaluate(el => el.selectionEnd - el.selectionStart), task.length);
+    }
     await checkLayout(page);
     await page.click("#lang");
     assert.equal(await field.count(), 0);
+    assert.ok(await page.getByRole("radio", { name: "10" }).isChecked());
+    await checkLink(language === "he" ? "en" : "he", 10);
     await button.click();
-    assert.notEqual(await field.inputValue(), task);
+    const switched = await field.inputValue();
+    assert.match(switched, language === "he" ? /10 related sections/ : /10 סעיפים קשורים/);
+    assert.match(switched, /--size 10/);
   });
 
   test(language + " community review keeps answers separate and asks for credit consent", async t => {
@@ -313,12 +354,16 @@ for (const language of ["he", "en"]) {
       assert.ok(fs.existsSync(path.join(site, "../results", labels.csv)));
       assert.equal(await page.locator("tbody tr").count(), Math.min(25, report.total));
       if (report.total) {
-        const link = page.locator(".evidence-link").first();
-        const draft = new URL(await link.getAttribute("href"));
-        assert.equal(draft.pathname, "/matanpaul/lean-israel-law/issues/new");
-        assert.ok(draft.searchParams.get("title").startsWith("[finding-" + type + "]"));
-        assert.ok(draft.searchParams.get("body").includes(results.counts.latest_revision));
-        assert.ok(draft.searchParams.get("body").includes(String(report.rows[0][0])));
+        assert.ok(await page.locator(".evidence-link").first().isVisible());
+        assert.equal(await page.locator('a[href*="/issues/new"]').count(),0);
+        assert.ok(await page.isVisible("#report-history"));
+        const guide = await page.innerText(".report-guide");
+        assert.match(guide, language === "he" ? /בלי חשבון GitHub/ : /without a GitHub account/);
+        assert.match(guide, language === "he" ? /פתיחת טופס דיווח/ : /Open report form/);
+        assert.match(guide, language === "he" ? /באותו דפדפן/ : /same browser/);
+        assert.match(await page.innerText("#raw-report"), /GitHub/);
+        const history = new URL(await page.getAttribute("#report-history","href"));
+        assert.equal(history.href, "https://volunteer-production-9d45eae4.up.railway.app/?lang="+language+"#history");
       }
       if (type === "internal") {
         assert.match(await page.getAttribute("#scope a", "href"), /internal-unchecked[.]csv$/);
@@ -361,37 +406,64 @@ for (const language of ["he", "en"]) {
     assert.ok(await page.locator(".help-instructions summary").evaluate(node => node === document.activeElement));
     await page.keyboard.press("Enter");
     assert.ok(await page.locator(".help-instructions").evaluate(node => node.open));
+    assert.match(await page.innerText(".help-instructions"), language === "he" ?
+      /בפומבי ב־GitHub.*אישור הצוות/ : /publicly on GitHub.*team’s approval/);
   });
 }
 
 for (const language of ["he", "en"]) {
+  test(language + " submit the exact finding without a GitHub login or an implicit write", async t => {
+    const page = await open(t, language, "findings.html?type=external");
+    const workspace = "https://volunteer-production-9d45eae4.up.railway.app/";
+    const visits = [];
+    await page.route(workspace+"**", route => {
+      visits.push(route.request().method());
+      return route.fulfill({contentType:"text/html",body:"<main>Review form</main>"});
+    });
+    await page.locator(".evidence-link").first().click();
+    const items = JSON.parse(read("data/evidence/external-0.json")).groups[0];
+    await page.locator(".evidence-pager button").last().click();
+    assert.deepEqual(visits,[]);
+    const openForm = language === "he" ? "פתיחת טופס דיווח" : "Open report form";
+    assert.equal(await page.innerText(".evidence-draft"),openForm);
+    assert.match(await page.innerText(".evidence-review p"),language === "he" ? /ההגשות שלי/ : /My submissions/);
+    await page.click(".evidence-draft");
+    await page.waitForURL(workspace+"?lang="+language+"&finding="+items[1].id);
+    const duplicates = JSON.parse(read("data/evidence/duplicates-0.json"));
+    await page.goto(base+"findings.html?type=duplicates");
+    assert.equal(await page.locator(".evidence-link").nth(1).innerText(),openForm);
+    await page.locator(".evidence-link").nth(1).click();
+    await page.waitForURL(workspace+"?lang="+language+"&finding="+duplicates.groups[1][0].id);
+    await page.goto(base+"findings.html?lang="+language);
+    await page.click("#report-history");
+    await page.waitForURL(workspace+"?lang="+language+"#history");
+    assert.deepEqual(visits,["GET","GET","GET"]);
+  });
+
   test(language + " inspect a pinned finding without losing the filter or posting a review", async t => {
     const page = await open(t, language, "findings.html?type=external");
     const dialog = page.locator("#evidence");
     const trigger = page.locator(".view-evidence").first();
     const draft = async () => new URL(await dialog.locator(".evidence-draft").getAttribute("href"));
-    const details = async () => (await draft()).searchParams.get("body");
     const verifyItem = async (meta, item) => {
       await dialog.locator(".finding-id").waitFor();
       assert.equal(await dialog.locator(".finding-id").textContent(), item.id);
       const url = await draft();
-      assert.equal(url.origin + url.pathname, "https://github.com/matanpaul/lean-israel-law/issues/new");
-      const body = url.searchParams.get("body");
-      assert.ok(body.includes(item.id));
+      assert.equal(url.origin + url.pathname, "https://volunteer-production-9d45eae4.up.railway.app/");
+      assert.deepEqual([...url.searchParams], [["lang",language],["finding",item.id]]);
+      assert.equal(url.hash, "");
+      assert.equal(await dialog.locator('a[href*="/issues/new"]').count(),0);
       const csv = await dialog.locator(".evidence-csv").getAttribute("href");
       assert.ok(csv.includes("/blob/" + (meta.csv_commit || "main") + "/results/"));
       assert.ok(csv.endsWith("#L" + item.line));
-      assert.ok(body.includes(csv));
       if (item.revision) {
         const source = "https://he.wikisource.org/w/index.php?oldid=" + item.revision;
         assert.equal(await dialog.locator(".pinned-source").getAttribute("href"), source);
-        assert.ok(body.includes(source));
       } else {
         assert.equal(await dialog.locator(".pinned-source").count(), 0);
       }
       for (const name of item.candidates) {
         assert.ok((await dialog.locator(".evidence-candidates").textContent()).includes(name));
-        assert.ok(body.includes(name));
       }
     };
     const preview = async type => {
@@ -415,15 +487,10 @@ for (const language of ["he", "en"]) {
     assert.ok(await dialog.locator(".evidence-head button").evaluate(node => node === document.activeElement));
     if (results.verified) assert.ok((await dialog.innerText()).includes(external.proof_digest.slice(0,12)));
     await preview("external");
-    const credit = dialog.locator("input[type=checkbox]");
-    assert.equal(await credit.isChecked(), false);
-    assert.match(await details(), /No site credit requested|ללא קרדיט באתר/);
-    await credit.check();
-    assert.match(await details(), /I would like site credit|ארצה קרדיט באתר/);
+    assert.equal(await dialog.locator("input[type=checkbox]").count(),0);
     await dialog.locator(".evidence-pager button").last().click();
     await verifyItem(external, items[1]);
-    assert.ok(!(await details()).includes(items[0].id));
-    assert.equal(await credit.isChecked(), false);
+    assert.ok(!(await draft()).href.includes(items[0].id));
     await dialog.locator("select").selectOption(String(items.length - 1));
     await verifyItem(external, items.at(-1));
     await page.keyboard.press("Escape");
@@ -482,6 +549,19 @@ for (const language of ["he", "en"]) {
     }
   });
 }
+
+test("workspace language reaches findings and follows a later language switch", async t => {
+  const page = await open(t,"he","findings.html");
+  await page.goto(base+"findings.html?lang=en&type=duplicates");
+  await page.waitForSelector(".evidence-link");
+  assert.equal(await page.getAttribute("html","lang"),"en");
+  assert.match(await page.getAttribute("#report-history","href"),/lang=en#history$/);
+  await page.click("#lang");
+  await page.reload();
+  await page.waitForSelector(".evidence-link");
+  assert.equal(await page.getAttribute("html","lang"),"he");
+  assert.match(await page.getAttribute("#report-history","href"),/lang=he#history$/);
+});
 
 test("Hebrew law aliases resolve to parent laws and preserve ambiguous names", async t => {
   const page = await open(t, "he", "laws.html?q=" + encodeURIComponent("חוק הלאום"));
@@ -1257,3 +1337,171 @@ test("search works without the areas file", async t => {
   assert.equal(await page.locator("#area").isVisible(), false);
   assert.match(await page.textContent(".result-line"), /6,239/);
 });
+
+for (const language of ["he", "en"]) {
+  test(language + " Z3 report connects the original gaps to the added examples", async t => {
+    const p = await open(t, language, "discovery.html");
+    await p.waitForSelector("#dc-report:not([hidden])");
+    await checkLayout(p);
+    const rules = p.locator("#dc-rules details");
+    assert.equal(await rules.count(), 54);
+    assert.equal(await p.locator("#dc-rules .dc-case").count(), 67);
+    assert.equal(await p.locator("#dc-rules mark").count(), 80);
+    assert.equal(await p.locator("#dc-interactions details").count(), 9);
+    assert.deepEqual(await p.locator("#dc-comparison tbody tr:last-child td").allTextContents(), ["80", "0"]);
+    assert.match(await p.getAttribute("a.dc-download", "href"), /^discovery-evidence\.zip/);
+    await p.fill("#dc-query", "R2934042L109");
+    assert.equal(await rules.count(), 1);
+    await p.click("#dc-rules summary");
+    assert.match(await p.innerText("#dc-rules .dc-case"), /acting = 2/);
+    for (const width of [360, 900, 1280]) {
+      await p.setViewportSize({width, height: 820});
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await p.click("#lang");
+    assert.ok(await p.isVisible("#dc-rules .dc-case"));
+    await p.click("#dc-clear");
+    await p.selectOption("#dc-filter", "inactive");
+    assert.equal(await rules.count(), 2);
+    await p.selectOption("#dc-filter", "equivalent");
+    assert.equal(await rules.count(), 1);
+  });
+}
+
+for (const language of ["he", "en"]) {
+  test(language + " consequence audit traces conflicts to evidence and source drafts", async t => {
+    const p = await open(t, language, "consequences.html");
+    await p.waitForSelector("#audit-results:not([hidden])");
+    const report = JSON.parse(read("consequences-data.json"));
+    const rows = p.locator("#audit-list details");
+    assert.equal(await rows.count(), report.summary.baseline.open);
+    await p.click("#audit-scoped");
+    assert.equal(await rows.count(), report.summary.firstReview.open);
+    assert.equal(report.summary.results.open, 0);
+    for (const [id,proof] of [[14,"noticeAndKnowledge"],[76,"grossAndPayable"]]) {
+      const pair = p.locator("#pair-" + id);
+      await pair.locator(":scope > summary").click();
+      await pair.locator(".audit-review li").first().waitFor();
+      assert.equal(await pair.locator(".audit-review li").count(), 4);
+      assert.ok((await pair.innerText()).includes(proof));
+      assert.ok((await pair.innerText()).includes("FirstReview.effective" + id));
+      await checkLayout(p);
+    }
+    await p.selectOption("#audit-filter", "separate");
+    assert.equal(await rows.count(), 2);
+    await rows.first().locator("summary").click();
+    await p.waitForSelector(".audit-review a");
+    assert.match(await p.innerText(".audit-review"), /voucher_channel_satisfied/);
+    await p.click("#audit-list details details summary");
+    assert.match(await p.innerText("#audit-list details details"), /paidByProjectVoucher/);
+    await p.click("#audit-reviewed");
+    await p.fill("#audit-search","8068/11");
+    assert.equal(await rows.count(), 1);
+    await rows.first().locator("summary").click();
+    await p.waitForSelector(".audit-review a");
+    assert.match(await p.innerText("#audit-list"), /control13/);
+    assert.equal(await p.locator(".audit-review a").count(), 2);
+    await checkLayout(p);
+    await p.click("#audit-new-pairs");
+    assert.equal(await rows.count(), report.update.pairs.length);
+    await p.click("#audit-new-rules");
+    assert.equal(await rows.count(), 30);
+    await p.fill("#audit-search","R2962156");
+    assert.equal(await rows.count(), 10);
+    await p.click("#audit-boundaries summary");
+    assert.match(await p.innerText("#audit-boundaries"), /panicThreshold/);
+    await p.locator("#audit-stories button").last().click();
+    await p.waitForSelector("#audit-list details[open] blockquote");
+    assert.match(await p.innerText("#audit-list details[open]"), /grossAndPayable/);
+    await p.click("#audit-new-pairs");
+    await p.click("#pair-77 > summary");
+    await p.waitForSelector("#audit-list details[open] blockquote");
+    assert.match(await p.innerText("#audit-list details[open]"), /effective\d+/);
+    assert.equal(await p.locator("#audit-list details[open] blockquote").count(), 2);
+    await p.click("#lang");
+    assert.match(await p.innerText("#audit-list details[open]"), /coveredPersonalInterest/);
+    await p.click("#audit-list details[open] a[href^='?pair=']");
+    await p.waitForSelector("#audit-list details[open] blockquote");
+    assert.match(await p.innerText("#audit-list details[open]"), /planning_member.cast_vote_on_matter/);
+    await p.click("#audit-reset");
+    await p.fill("#audit-search","R2935355L60");
+    await rows.first().locator("summary").click();
+    await p.waitForSelector("#audit-list details[open] blockquote");
+    assert.match(await p.innerText("#audit-list details[open]"), /buyerKnewOfNonConformityAtConclusion/);
+    await checkLayout(p);
+    await p.click("#audit-reset");
+    await p.selectOption("#audit-filter", "cross");
+    assert.equal(await rows.count(), report.summary.cross_revision);
+    await p.selectOption("#audit-filter", "rules");
+    await p.click("#audit-more");
+    assert.equal(await rows.count(), 80);
+    await p.fill("#audit-search","R3104344L122");
+    assert.equal(await rows.count(), 1);
+    await p.click("#audit-list summary");
+    await p.click("#audit-list details button");
+    assert.match(await p.innerText("#audit-list details[open]"), /employer.employ_overtime/);
+  });
+}
+
+async function checkTranslationRows(page) {
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 800, 801, 1190]) {
+    await page.setViewportSize({width, height:850});
+    const rows = await page.locator("#tx-cases > details > summary, #tx-list > details > summary")
+      .evaluateAll(summaries => summaries.map(summary => {
+        const centers = [...summary.querySelectorAll("span, small")].map(cell => {
+          const range = document.createRange();
+          range.selectNodeContents(cell.firstChild);
+          const {top, height} = range.getBoundingClientRect();
+          return top + height / 2;
+        });
+        return [summary.parentElement.id, ...centers];
+      }));
+    for (const [row, title, id, status] of rows) {
+      assert.ok(Math.abs(id - status) <= 1, row + " ID and status at " + width);
+      if (width > 800) assert.ok(Math.abs(id - title) <= 1, row + " ID and title at " + width);
+      else assert.ok(id > title, row + " metadata below title at " + width);
+    }
+  }
+}
+
+for (const language of ["he", "en"]) {
+  test(language + " translation audit separates source issues from mutation gaps", async t => {
+    const p = await open(t, language, "translation.html?case=R3023928L77");
+    await p.waitForSelector("#tx-cases details[open] blockquote");
+    assert.equal(await p.locator("#tx-cases details").count(), 48);
+    assert.equal(await p.locator("#tx-cases summary .scope").count(), 42);
+    assert.match(await p.innerText("#tx-cases details[open]"), /commissionDirections18YOr18YA/);
+    assert.equal(await p.locator(".tx-outcomes > div").count(), 2);
+    await checkTranslationRows(p);
+    await checkLayout(p);
+    await p.click("#lang");
+    assert.match(await p.innerText("#tx-cases details[open]"), /Readings.lean/);
+    await p.click('[data-kind="proposed"]');
+    assert.equal(await p.locator("#tx-cases details").count(), 4);
+    await p.click('[data-kind="all"]');
+    await p.click('#tx-metrics a[href="?filter=open#tx-explore"]');
+    await p.waitForSelector("#tx-list > details");
+    assert.equal(await p.inputValue("#tx-filter"), "open");
+    assert.equal(await p.locator("#tx-list > details").count(), 8);
+    await p.selectOption("#tx-filter", "adopted");
+    assert.equal(await p.locator("#tx-list > details").count(), 21);
+    await p.selectOption("#tx-filter","all");
+    await p.click("#tx-more");
+    assert.equal(await p.locator("#tx-list details").count(), 75);
+    await p.fill("#tx-query","R3008074L52");
+    await p.click("#tx-list summary");
+    await p.waitForSelector("#tx-list blockquote");
+    assert.match(await p.innerText("#tx-list"), /difference0/);
+    await checkLayout(p);
+    await p.click("#tx-list .tx-fact summary >> nth=0");
+    assert.match(await p.innerText("#tx-list .tx-fact[open]"), /change0_0/);
+    await p.click("#case-R3099043L44 summary");
+    await p.click('a[href="?rule=R3099043L1397"]');
+    await p.waitForSelector("#rule-R3099043L1397[open] blockquote");
+    assert.match(await p.innerText("#tx-list"),/bankingCorporation/);
+    await p.fill("#tx-query","");
+    await p.selectOption("#tx-filter","review");
+    assert.ok(await p.locator("#tx-list details").count() > 0);
+  });
+}

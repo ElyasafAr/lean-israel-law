@@ -1,0 +1,88 @@
+{
+  "source": "R3099041L5343:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא תועבר בעלות ביחידת דיור כאמור בסעיף קטן (ב), אלא אם כן הועברה, באותו מועד ולאותו אדם, הבעלות בכל יחידות הדיור במתחם מקרקעין רצוף שישמשו לדיור בהישג יד בתחום אותה תכנית.",
+  "effect": "Section 3(c) bars the proposed transfer of ownership in an affordable-housing unit, because not all such units in the same contiguous land complex under the same plan pass at the same time to the same person.",
+  "limits": "Covers only the all-units-together condition of §3(c). The caller must decide externally whether the unit is an affordable-housing unit under §3(b), what counts as a contiguous land complex and the same plan, and what counts as the same time and the same person. unitsPassingTogether counts distinct units of that complex, including the unit at issue, whose ownership passes at that time to that one recipient. unitsInComplex counts all affordable-housing units of the complex under that plan. Full ownership of each unit is assumed; transfers of shares or partial interests are not resolved. §3(d), which applies §3(c) with necessary changes to an undertaking to transfer ownership, is not modelled. The single-owner rule of §3(b), transfers by operation of law, transitional provisions and other laws are not modelled. A false result does not mean the transfer is lawful or valid.",
+  "facts": {
+    "isAffordableUnitInPlanComplex": "Bool",
+    "ownershipTransferProposed": "Bool",
+    "unitsInComplex": "Nat",
+    "unitsPassingTogether": "Nat"
+  },
+  "when": "isAffordableUnitInPlanComplex and ownershipTransferProposed and unitsPassingTogether >= 1 and unitsPassingTogether < unitsInComplex",
+  "requires": "unitsInComplex > 1",
+  "examples": [
+    {
+      "input": {
+        "isAffordableUnitInPlanComplex": true,
+        "ownershipTransferProposed": true,
+        "unitsInComplex": 40,
+        "unitsPassingTogether": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAffordableUnitInPlanComplex": true,
+        "ownershipTransferProposed": true,
+        "unitsInComplex": 40,
+        "unitsPassingTogether": 39
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAffordableUnitInPlanComplex": true,
+        "ownershipTransferProposed": true,
+        "unitsInComplex": 40,
+        "unitsPassingTogether": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAffordableUnitInPlanComplex": true,
+        "ownershipTransferProposed": true,
+        "unitsInComplex": 1,
+        "unitsPassingTogether": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAffordableUnitInPlanComplex": true,
+        "ownershipTransferProposed": true,
+        "unitsInComplex": 2,
+        "unitsPassingTogether": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAffordableUnitInPlanComplex": false,
+        "ownershipTransferProposed": true,
+        "unitsInComplex": 40,
+        "unitsPassingTogether": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAffordableUnitInPlanComplex": true,
+        "ownershipTransferProposed": false,
+        "unitsInComplex": 40,
+        "unitsPassingTogether": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAffordableUnitInPlanComplex": true,
+        "ownershipTransferProposed": true,
+        "unitsInComplex": 40,
+        "unitsPassingTogether": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "source": "R3099035L149:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (א) נושה של תאגיד רשאי להגיש בקשה לצו לפתיחת הליכים אם התאגיד נמצא בחדלות פירעון; הוכחת חדלות הפירעון של התאגיד יכול שתיעשה באמצעות חזקה מהחזקות [[שבסעיף 10]].\n: (ב) במסגרת בקשה לצו לפתיחת הליכים, רשאי נושה לציין את העדפתו לעניין פירוק התאגיד או שיקומו הכלכלי ולצרף את הצעתו לעניין זה.\n: (ג) נושה של חוב שטרם הגיע מועד פירעונו אינו רשאי להגיש בקשה לצו לפתיחת הליכים אלא בהתקיים אחד מאלה:\n:: (1) התאגיד פועל במטרה להונות את נושיו;\n:: (2) התאגיד פועל לגריעת נכס מנכסי התאגיד במטרה להבריחו מנושיו;\n:: (3) התאגיד לא יוכל לפרוע את החוב, ובלבד שמועד פירעון החוב חל בתוך שישה חודשים ממועד הגשת הבקשה.",
+  "effect": "נושה עומד בתנאי סעיף 9 להגשת בקשה לגבי תאגיד חדל פירעון, לרבות אחת החלופות המתירות הגשה לפני מועד הפירעון.",
+  "limits": "מניחים תחולת חלק ב׳. הכוונה להונות או לגרוע נכס לשם הברחה, חוסר היכולת הצפוי וקרבת מועד הפירעון להגשה נבדקים חיצונית. סעיף 10 הוא דרך הוכחה נפרדת.",
+  "facts": {
+    "corporateCreditor": "Bool",
+    "insolvent": "Bool",
+    "debtDue": "Bool",
+    "fraudPurpose": "Bool",
+    "concealmentPurpose": "Bool",
+    "cannotPayThisDebt": "Bool",
+    "dueWithinSixMonths": "Bool"
+  },
+  "when": "corporateCreditor and insolvent and (debtDue or fraudPurpose or concealmentPurpose or (cannotPayThisDebt and dueWithinSixMonths))",
+  "requires": "insolvent and (debtDue or fraudPurpose or concealmentPurpose or dueWithinSixMonths)",
+  "examples": [
+    {
+      "input": {
+        "corporateCreditor": true,
+        "insolvent": true,
+        "debtDue": true,
+        "fraudPurpose": false,
+        "concealmentPurpose": false,
+        "cannotPayThisDebt": false,
+        "dueWithinSixMonths": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateCreditor": true,
+        "insolvent": true,
+        "debtDue": false,
+        "fraudPurpose": true,
+        "concealmentPurpose": false,
+        "cannotPayThisDebt": false,
+        "dueWithinSixMonths": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateCreditor": true,
+        "insolvent": true,
+        "debtDue": false,
+        "fraudPurpose": false,
+        "concealmentPurpose": true,
+        "cannotPayThisDebt": false,
+        "dueWithinSixMonths": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateCreditor": true,
+        "insolvent": true,
+        "debtDue": false,
+        "fraudPurpose": false,
+        "concealmentPurpose": false,
+        "cannotPayThisDebt": true,
+        "dueWithinSixMonths": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateCreditor": true,
+        "insolvent": true,
+        "debtDue": false,
+        "fraudPurpose": false,
+        "concealmentPurpose": false,
+        "cannotPayThisDebt": true,
+        "dueWithinSixMonths": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateCreditor": true,
+        "insolvent": true,
+        "debtDue": false,
+        "fraudPurpose": false,
+        "concealmentPurpose": false,
+        "cannotPayThisDebt": false,
+        "dueWithinSixMonths": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateCreditor": true,
+        "insolvent": false,
+        "debtDue": false,
+        "fraudPurpose": false,
+        "concealmentPurpose": false,
+        "cannotPayThisDebt": true,
+        "dueWithinSixMonths": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateCreditor": false,
+        "insolvent": true,
+        "debtDue": false,
+        "fraudPurpose": true,
+        "concealmentPurpose": false,
+        "cannotPayThisDebt": false,
+        "dueWithinSixMonths": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3024042L997:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "הוגשו פרטים ומסמכים כאמור ולא הודיע המהנדס כי חסרים פרטים או מסמכים, יראו בתום אותה תקופה כאילו הוגשו כל הפרטים והמסמכים שנדרשו.",
+  "effect": "At the end of the notice period, all the additional details and documents that the engineer demanded for the clarification are deemed to have been submitted.",
+  "limits": "Covers only the deeming rule in the second part of §119טו(ד). Whether the engineer validly demanded details under sub-regulation (ג), including within the 10-day period of sub-regulation (ב), and whether a submission was made in response to that demand, are external judgments. 'That period' is read as the 5 days from submission of the documents. fullDaysSinceSubmission counts complete days already elapsed under the applicable rules for computing time, which are not modelled, including the treatment of rest days and holidays. missingNoticeSentWithinPeriod means a notice that items are missing was sent to the permit licensee within those 5 days. The effect of a late notice is read as not preventing the deeming. The required content of the notice (a list of the missing items) and disputes over a defective notice are not modelled. The reading that a partial submission can trigger the deeming when no notice is sent follows the text but is an interpretation. The deeming does not establish that the documents are actually complete or correct. The 5-day deadline for the engineer's answer under sub-regulation (ה) is not modelled. A false result does not mean that the details are incomplete.",
+  "facts": {
+    "additionalDetailsDemanded": "Bool",
+    "detailsSubmitted": "Bool",
+    "missingNoticeSentWithinPeriod": "Bool",
+    "fullDaysSinceSubmission": "Nat"
+  },
+  "when": "additionalDetailsDemanded and detailsSubmitted and not missingNoticeSentWithinPeriod and fullDaysSinceSubmission >= 5",
+  "requires": "detailsSubmitted and not missingNoticeSentWithinPeriod",
+  "examples": [
+    {
+      "input": {
+        "additionalDetailsDemanded": true,
+        "detailsSubmitted": true,
+        "missingNoticeSentWithinPeriod": false,
+        "fullDaysSinceSubmission": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionalDetailsDemanded": true,
+        "detailsSubmitted": true,
+        "missingNoticeSentWithinPeriod": false,
+        "fullDaysSinceSubmission": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalDetailsDemanded": true,
+        "detailsSubmitted": true,
+        "missingNoticeSentWithinPeriod": false,
+        "fullDaysSinceSubmission": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionalDetailsDemanded": true,
+        "detailsSubmitted": true,
+        "missingNoticeSentWithinPeriod": true,
+        "fullDaysSinceSubmission": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalDetailsDemanded": true,
+        "detailsSubmitted": false,
+        "missingNoticeSentWithinPeriod": false,
+        "fullDaysSinceSubmission": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalDetailsDemanded": false,
+        "detailsSubmitted": true,
+        "missingNoticeSentWithinPeriod": false,
+        "fullDaysSinceSubmission": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalDetailsDemanded": true,
+        "detailsSubmitted": true,
+        "missingNoticeSentWithinPeriod": false,
+        "fullDaysSinceSubmission": 0
+      },
+      "supports": false
+    }
+  ]
+}

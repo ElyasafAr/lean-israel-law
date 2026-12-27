@@ -1,0 +1,176 @@
+{
+  "payer.misuse_liability": {
+    "conditions": [
+      "R2934136L275_payer and R2934136L275_misuse and R2934136L298_paymentInstrumentMisused",
+      "R2934136L260_misuseTime == R2934136L271_misuseTime",
+      "((R2934136L260_payerFraud) and (R2934136L275_fraudulentIntent)) or (not (R2934136L260_payerFraud) and not (R2934136L275_fraudulentIntent))",
+      "((R2934136L271_payerFraud) and (R2934136L275_fraudulentIntent)) or (not (R2934136L271_payerFraud) and not (R2934136L275_fraudulentIntent))",
+      "not R2934136L275_fraudulentIntent or R2934136L298_liabilityUnderThisChapterApplies",
+      "not R2934136L271_isFrozen or R2934136L271_freezeStartTime <= R2934136L271_freezeEndTime"
+    ],
+    "reason": "One misuse of one payer’s instrument on one clock. A single fraud finding is shared across §§24–26 and §26 liability is among the liabilities reserved by §31."
+  },
+  "service.payment_services_law_applies": {
+    "conditions": [
+      "R2934136L519_sameProvider and R2934136L519_sameCustomer and R2934136L519_transferBetweenPaymentAndConsideration"
+    ],
+    "reason": "Test the cross-border provider’s scope only for this customer’s transfer between two accounts held with that provider."
+  },
+  "contract.standard_contract_law_applies": {
+    "conditions": [
+      "R2934206L118_usesStandardContract and R2934206L121_setsMonetaryConsideration"
+    ],
+    "reason": "The State uses the same standard contract containing this price term. The issue is application to that term alone."
+  },
+  "contract.previous_standard_contract_law_applies": {
+    "conditions": [
+      "R2934206L144_standardContractsAct and R2934206L144_citedYear == 1964 and not R2934206L147_tribunalDecision18b",
+      "((R2934206L144_formedFromStart) and (not R2934206L147_madeBeforeCommencement)) or (not (R2934206L144_formedFromStart) and not (not R2934206L147_madeBeforeCommencement))",
+      "((R2934206L144_renewedFromStart) and (R2934206L147_renewedAfterCommencement)) or (not (R2934206L144_renewedFromStart) and not (R2934206L147_renewedAfterCommencement))"
+    ],
+    "reason": "One contract and one commencement boundary for the 1964 Act transition, excluding the separate tribunal case. Treat renewal on or after commencement alike in both rules."
+  },
+  "guarantor.recourse_against_debtor": {
+    "conditions": [
+      "R2935261L48_guaranteeFulfilled",
+      "((R2935261L48_knownDefenceNotRaised) and (R2935261L51_debtorHadDefenceReducingThisPart and R2935261L51_defenceKnownToGuarantor and not R2935261L51_guarantorRaisedIt)) or (not (R2935261L48_knownDefenceNotRaised) and not (R2935261L51_debtorHadDefenceReducingThisPart and R2935261L51_defenceKnownToGuarantor and not R2935261L51_guarantorRaisedIt))",
+      "((R2935261L48_performedUnchanged) and (R2935261L51_performedUnchanged)) or (not (R2935261L48_performedUnchanged) and not (R2935261L51_performedUnchanged))",
+      "((R2935261L48_noticeAndReasonableTime) and (R2935261L51_noticeAndReasonableTime)) or (not (R2935261L48_noticeAndReasonableTime) and not (R2935261L51_noticeAndReasonableTime))"
+    ],
+    "reason": "One payment portion on a fulfilled guarantee. Match the unused defence, prior notice and unchanged-performance exceptions across §§9–10."
+  },
+  "employee.statutory_sick_pay": {
+    "conditions": [
+      "R2935343L17_coveredEmployee and R2935343L78_statutoryEmployee and R2935343L78_duringThisIllness and R2935343L17_absentDueToIllness",
+      "R2935343L17_absenceDay >= 1",
+      "not R2935343L81_statutoryPayment or R2935343L81_coversPeriod",
+      "not R2935343L32_committeeConsulted or R2935343L32_workersCommitteeExists"
+    ],
+    "reason": "One covered employee, absence and illness. Medical restrictions and qualifying payments, if present, concern the tested period. Actual outside work can coincide with absence from this employer."
+  },
+  "employer.pay_statutory_sick_pay": {
+    "conditions": [
+      "R2935343L17_coveredEmployee and R2935343L69_statutoryEmployee and R2935343L17_absentDueToIllness",
+      "R2935343L17_absenceDay >= 1"
+    ],
+    "reason": "The same covered employee and employer for the tested illness. Compare an insurance route covering the period, outside the uncovered-period issue of §4(c)."
+  },
+  "buyer.rely_on_defect": {
+    "conditions": [
+      "R2935355L60_nonConformityAsStatedInSection11 and R2935355L68_nonconformity and R2970213L51_nonConformity and not R2935355L68_saleBeforeCommencement",
+      "((R2935355L68_hiddenDefect) and (not R2970213L51_discoverableByReasonableInspection)) or (not (R2935355L68_hiddenDefect) and not (not R2970213L51_discoverableByReasonableInspection))",
+      "((R2935355L68_notifiedOnDiscovery) and (R2935355L75_noticeImmediatelyAfterDiscovery)) or (not (R2935355L68_notifiedOnDiscovery) and not (R2935355L75_noticeImmediatelyAfterDiscovery))",
+      "not R2935355L68_notifiedOnDiscovery or R2970213L51_noticeWithinReasonableTimeOfDiscovery",
+      "((R2935355L68_sellerConcealed) and ( (R2935355L75_sellerKnewAtContractFormation or R2935355L75_sellerShouldHaveKnownAtContractFormation) and R2935355L75_nonConformityStemsFromThoseFacts and not R2935355L75_sellerDisclosed)) or (not (R2935355L68_sellerConcealed) and not ( (R2935355L75_sellerKnewAtContractFormation or R2935355L75_sellerShouldHaveKnownAtContractFormation) and R2935355L75_nonConformityStemsFromThoseFacts and not R2935355L75_sellerDisclosed))",
+      "not R2935355L60_buyerKnewOfNonConformityAtConclusion or not R2935355L68_notifiedOnDiscovery or R2935355L68_promptNotice",
+      "not R2935355L60_contraryAgreement"
+    ],
+    "reason": "One qualifying apartment sale and the same defect for a direct buyer. Match concealment, discoverability and the notice event. The §4א timing route concerns this apartment only. Whether special law displaces the distinct prior-knowledge test is open."
+  },
+  "buyer.pay_price": {
+    "conditions": [
+      "R2935355L91_saleContract and R2935355L88_isBuyer and R2935355L88_payeeIsSeller and not R2935355L88_specialLawApplies and not R2935355L88_agreementImpliesOtherwise and not R2935355L88_saleBeforeCommencement"
+    ],
+    "reason": "One ordinary sale after commencement, testing the same buyer’s payment to the seller against pre-receipt casualty. No contrary contract or special law is assumed."
+  },
+  "injured_party.contract_enforcement": {
+    "conditions": [
+      "R2935473L25_contractAfterLawStart and R2935473L87_contractAfterLawStart",
+      "not (R2935473L25_frustration18) or (R2935473L87_breachFromCircumstances and (not R2935473L87_knewOrShouldHaveKnown or not R2935473L87_foresawOrShouldHaveForeseen) and not R2935473L87_couldHavePrevented and R2935473L87_impossibleOrFundamentallyDifferent)",
+      "not (R2935473L87_breachFromCircumstances and (not R2935473L87_knewOrShouldHaveKnown or not R2935473L87_foresawOrShouldHaveForeseen) and not R2935473L87_couldHavePrevented and R2935473L87_impossibleOrFundamentallyDifferent) or (R2935473L25_frustration18)"
+    ],
+    "reason": "One post-commencement contract, one breach and claimant. The frustration input denotes the same full §18(a) factual test. A proposed game or wager concerns that very contract."
+  },
+  "injured_party.breach_damages": {
+    "conditions": [
+      "R2935473L57_contractAfterLawStart and R2935473L87_contractAfterLawStart",
+      "not (R2935473L57_frustration18) or (R2935473L87_breachFromCircumstances and (not R2935473L87_knewOrShouldHaveKnown or not R2935473L87_foresawOrShouldHaveForeseen) and not R2935473L87_couldHavePrevented and R2935473L87_impossibleOrFundamentallyDifferent)",
+      "not (R2935473L87_breachFromCircumstances and (not R2935473L87_knewOrShouldHaveKnown or not R2935473L87_foresawOrShouldHaveForeseen) and not R2935473L87_couldHavePrevented and R2935473L87_impossibleOrFundamentallyDifferent) or (R2935473L57_frustration18)"
+    ],
+    "reason": "One post-commencement contract, one breach and claimant. The frustration input denotes the same full §18(a) factual test. A proposed game or wager concerns that very contract."
+  },
+  "employer.employ_child": {
+    "conditions": [
+      "R2963236L29_ageYears == R2963236L40_ageYears and R2963236L29_ageYears == R2963236L72_personAge and R2963236L29_ageYears < 16 and R2963236L66_isChild",
+      "R2963236L29_countsAsEmployment and R2963236L72_employedUnderSection1b",
+      "not (R2963236L40_ageYears >= 14 and R2963236L40_officialVacation and R2963236L40_lightWork and R2963236L40_safeForHealthAndDevelopment and R2963236L40_regulationsMet) or R2963236L29_otherPermit",
+      "not R2963236L72_byMinisterRegulation or R2963236L72_regulationMinAge > 0"
+    ],
+    "reason": "One child under 16, one employer, job and location. A qualifying vacation permit is included in the §2(b) other-permit input. The job and place designations are independent of the vacation-rule conditions."
+  },
+  "employer.differentiate_pay": {
+    "conditions": [
+      "R2967518L12_femaleAndMaleEmployees and R2967518L12_sameEmployer and R2967518L12_sameWorkplace and R2967518L27_payOrBenefitDiffers",
+      "not R2967518L12_provedJustifiedDifference or ((R2967518L27_dictatedByListedFactor or R2967518L27_dictatedByOtherNatureOfWork) and not R2967518L27_sexBasedDiscrimination)"
+    ],
+    "reason": "One salary differential for the same female and male employees at one workplace. A proved justification must meet §6(a). The factual §6(a) trigger alone does not establish that the employer discharged the separate burden of proof."
+  },
+  "employer.pay_missing_notice_compensation": {
+    "conditions": [
+      "R2967520L39_employerDismissed and R2967520L53_dismissedByEmployer",
+      "((R2967520L39_section10Exempt) and (R2967520L53_noSeveranceUnderSec16Or17 or (R2967520L53_disciplinaryTribunalDismissal and R2967520L53_withoutSeveranceInOrder and R2967520L53_statutoryDisciplinaryJurisdiction))) or (not (R2967520L39_section10Exempt) and not (R2967520L53_noSeveranceUnderSec16Or17 or (R2967520L53_disciplinaryTribunalDismissal and R2967520L53_withoutSeveranceInOrder and R2967520L53_statutoryDisciplinaryJurisdiction)))"
+    ],
+    "reason": "One employer dismissal and notice shortfall, using §10(2) as the source of the exemption flag in §7(a). Partial severance alone is not treated as total denial."
+  },
+  "broker.disclose_information": {
+    "conditions": [
+      "R2971162L74_brokerServesClientInTransaction and R2971162L95_informationFromClient and R2971162L74_informationInBrokersPossession",
+      "not (R2971162L74_informationOnMaterialMatter and R2971162L74_informationConcernsPropertyOfTransaction) or R2971162L95_disclosureRequiredByLaw"
+    ],
+    "reason": "One broker, property, transaction and disclosure to a client. Information supplied by another client is in the broker’s possession. The statutory-disclosure flag includes the §8(a) duty and may include other duties."
+  },
+  "broker.brokerage_fee": {
+    "conditions": [
+      "R2971162L98_brokerInTransaction",
+      "not (R2971162L104_preparedLegalDocs) or (R2971162L98_documentHasLegalCharacter and R2971162L98_documentConcernsRealEstateTransaction and (R2971162L98_draftedLegalDocument or R2971162L98_assistedDraftingLegalDocument or R2971162L98_representedClientInLegalNegotiationTowardDocument))",
+      "not (R2971162L98_documentHasLegalCharacter and R2971162L98_documentConcernsRealEstateTransaction and (R2971162L98_draftedLegalDocument or R2971162L98_assistedDraftingLegalDocument or R2971162L98_representedClientInLegalNegotiationTowardDocument)) or (R2971162L104_preparedLegalDocs)"
+    ],
+    "reason": "One broker and transaction. The combined §14 legal-work flag includes drafting, assistance and representation toward a legal document for this transaction."
+  },
+  "minister.appoint_disciplinary_member": {
+    "conditions": [
+      "R2971162L130_proposedForDisciplinaryCommittee and R2971162L120_isBroker",
+      "not R2971162L120_currentAdvisoryMember or not R2971162L120_formerAdvisoryMember"
+    ],
+    "reason": "One proposed appointment to the broker seat. Eligibility for the seat and disqualification concern the same candidate and date."
+  },
+  "contract.formed_on_original_offer": {
+    "conditions": [
+      "R2974734L22_offerMade and R2974734L22_acceptanceGiven and R2974734L22_noSpecialLaw and R2974734L22_contractAfterAug1973 and R2974734L12_chapterApplies and R2974734L12_assentToTerms and not R2974734L12_acceptanceRetracted",
+      "not (R2974734L22_lapsingEventOccurred and R2974734L22_eventDay < R2974734L22_acceptanceDay and not R2974734L22_offerProvidesSurvival) or not R2974734L12_liveOffer",
+      "not R2974734L12_timelyNotice or R2974734L37_acceptanceSentInTime"
+    ],
+    "reason": "One original offer and matching acceptance sent after commencement. A qualifying lapse before dispatch defeats the live-offer flag. The late-delivery draft tests dispatch timing separately from whether the offer was still alive."
+  },
+  "mistaken_party.rescind_for_error": {
+    "conditions": [
+      "not R2974734L65_contractedDueToMistake or (R2974734L59_mistake and R2974734L59_wouldNotHaveContracted)",
+      "not R2974734L65_mistakeResultOfMisleadingConduct or R2974734L59_mistake"
+    ],
+    "reason": "One party and one alleged error in the same contract. A mistake causing assent under §15 is a mistake under the factual description of §14. Whether an apparent transcription error also induced assent requires review."
+  },
+  "beneficiary.demand_performance": {
+    "conditions": [
+      "((R2974734L152_beneficiaryHasRight) and (R2974734L149_bindingObligation and R2974734L149_benefitsPerson and not R2974734L149_partyToContract and R2974734L149_intentToConferRight)) or (not (R2974734L152_beneficiaryHasRight) and not (R2974734L149_bindingObligation and R2974734L149_benefitsPerson and not R2974734L149_partyToContract and R2974734L149_intentToConferRight))",
+      "not R2974734L152_withinReasonableTime or R2974734L152_informedByParty"
+    ],
+    "reason": "One third-party beneficiary and obligation. The §35 rejection test starts with the right initially conferred under §34, before the effect of rejection is considered."
+  },
+  "debtor.recourse_against_codebtor": {
+    "conditions": [
+      "R2974734L230_jointDebtors",
+      "((R2974734L236_paidMoreThanShare) and (R2974734L230_paidToCreditor > R2974734L230_ownShare)) or (not (R2974734L236_paidMoreThanShare) and not (R2974734L230_paidToCreditor > R2974734L230_ownShare))",
+      "((R2974734L230_knownDefenceNotRaised) and (R2974734L236_defenseKnownToPayer and R2974734L236_payerDidNotRaiseDefense and R2974734L236_defenseWouldDischargeSomeLiability)) or (not (R2974734L230_knownDefenceNotRaised) and not (R2974734L236_defenseKnownToPayer and R2974734L236_payerDidNotRaiseDefense and R2974734L236_defenseWouldDischargeSomeLiability))"
+    ],
+    "reason": "The same two joint debtors and the portion paid above the payer’s share. The §56 defence flag is the known unused defence that could have discharged this portion under §57."
+  },
+  "passenger.flight_benefit": {
+    "conditions": [
+      "R2983589L99_ticketIssued and R2983589L103_ticketIssued",
+      "R2983589L99_delayMinutes == 0 or R2983589L103_minutesAdvanced == 0",
+      "((R2983589L99_foreignSameBenefit) and (R2983589L191_receivedUnderForeignLaw and R2983589L191_sameQualifyingCircumstances and R2983589L191_sameTypeOfBenefit)) or (not (R2983589L99_foreignSameBenefit) and not (R2983589L191_receivedUnderForeignLaw and R2983589L191_sameQualifyingCircumstances and R2983589L191_sameTypeOfBenefit))",
+      "not R2983589L103_eligibleUnderSection2 or not R2983589L99_excluded2b"
+    ],
+    "reason": "One ticket, one event and one requested option, either refund or replacement. Delayed and advanced departure are mutually exclusive. A foreign benefit counts only for the same circumstances and the selected option."
+  }
+}

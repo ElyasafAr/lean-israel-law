@@ -1,0 +1,115 @@
+{
+  "source": "R3024042L896:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "(א) אחראי לביקורת על הביצוע רשאי להתפטר מתפקידו על ידי מתן הודעה למהנדס ולבעל ההיתר, ובלבד שצורף להודעת ההתפטרות למהנדס דיווח על ביקורת באתר הבנייה כאמור [[בתקנה 89]], שערך לא יותר משישה ימים לפני מתן ההודעה.\n: (ב) תחילתה של הודעת ההתפטרות היא שבוע ימים לאחר מסירתה לידי המהנדס ולידי בעל ההיתר, זולת אם קבע המהנדס מועד מוקדם יותר, בהודעה לבעל ההיתר ולמתפטר.",
+  "effect": "התפטרותו של האחראי לביקורת על הביצוע נכנסה לתוקף.",
+  "limits": "נבדקות רק תקנות משנה (א) ו-(ב), והן חלות לפי (ז) גם על האחראי לביצוע שלד הבניין. notifiedEngineer ו-notifiedHolder מציינים שהודעת ההתפטרות נמסרה למהנדס, או למורשה להיתר בהליך באמצעותו (תקנה 119מו(א)), ולבעל ההיתר. inspectionReportAttached מציין שצורף להודעה למהנדס דיווח על ביקורת באתר לפי תקנה 89, ו-reportAgeWorkingDays את מספר ימי העבודה בין עריכתו למתן ההודעה. הנוסח אינו חד-משמעי אם ששת הימים נמדדים מהביקורת או מהדיווח; יש למדוד מהמוקדם. workingDaysSinceLastDelivery סופר ימי עבודה מהמסירה המאוחרת מבין השתיים, בלי יום המסירה. שאלה פתוחה: 'יום' מוגדר בתקנה 1 כיום עבודה, אבל 'שבוע ימים' יכול להתפרש גם כשבוע קלנדרי; הכלל דורש שבעה ימי עבודה, כדי שתוצאה חיובית תתקיים בשתי הקריאות. engineerEarlierDateArrived מציין שהמהנדס קבע מועד מוקדם יותר, בהודעה לבעל ההיתר ולמתפטר, והמועד הגיע. סיום תפקיד בשל מוות או פיטורים, מינוי המחליף ומעמד העבודה שבוצעה בינתיים אינם נבדקים. otherArrangement מציין הוראת חוק, הוראת מעבר, הוראת שעה או הסדר מיוחד אחר שמשנים את התוצאה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה, ואינה מוכיחה הפרה או היעדר זכות. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "notifiedEngineer": "Bool",
+    "notifiedHolder": "Bool",
+    "inspectionReportAttached": "Bool",
+    "reportAgeWorkingDays": "Nat",
+    "workingDaysSinceLastDelivery": "Nat",
+    "engineerEarlierDateArrived": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "notifiedEngineer and notifiedHolder and inspectionReportAttached and reportAgeWorkingDays <= 6 and (workingDaysSinceLastDelivery >= 7 or engineerEarlierDateArrived) and not otherArrangement",
+  "requires": "notifiedEngineer and notifiedHolder and inspectionReportAttached and reportAgeWorkingDays <= 6",
+  "examples": [
+    {
+      "input": {
+        "notifiedEngineer": true,
+        "notifiedHolder": true,
+        "inspectionReportAttached": true,
+        "reportAgeWorkingDays": 6,
+        "workingDaysSinceLastDelivery": 7,
+        "engineerEarlierDateArrived": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "notifiedEngineer": false,
+        "notifiedHolder": true,
+        "inspectionReportAttached": true,
+        "reportAgeWorkingDays": 6,
+        "workingDaysSinceLastDelivery": 7,
+        "engineerEarlierDateArrived": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notifiedEngineer": true,
+        "notifiedHolder": false,
+        "inspectionReportAttached": true,
+        "reportAgeWorkingDays": 6,
+        "workingDaysSinceLastDelivery": 7,
+        "engineerEarlierDateArrived": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notifiedEngineer": true,
+        "notifiedHolder": true,
+        "inspectionReportAttached": false,
+        "reportAgeWorkingDays": 6,
+        "workingDaysSinceLastDelivery": 7,
+        "engineerEarlierDateArrived": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notifiedEngineer": true,
+        "notifiedHolder": true,
+        "inspectionReportAttached": true,
+        "reportAgeWorkingDays": 6,
+        "workingDaysSinceLastDelivery": 7,
+        "engineerEarlierDateArrived": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notifiedEngineer": true,
+        "notifiedHolder": true,
+        "inspectionReportAttached": true,
+        "reportAgeWorkingDays": 7,
+        "workingDaysSinceLastDelivery": 7,
+        "engineerEarlierDateArrived": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notifiedEngineer": true,
+        "notifiedHolder": true,
+        "inspectionReportAttached": true,
+        "reportAgeWorkingDays": 6,
+        "workingDaysSinceLastDelivery": 6,
+        "engineerEarlierDateArrived": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notifiedEngineer": true,
+        "notifiedHolder": true,
+        "inspectionReportAttached": true,
+        "reportAgeWorkingDays": 6,
+        "workingDaysSinceLastDelivery": 2,
+        "engineerEarlierDateArrived": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

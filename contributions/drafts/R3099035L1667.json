@@ -1,0 +1,115 @@
+{
+  "source": "R3099035L1667:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "בהליכי חדלות פירעון של תאגיד, רשאי בית המשפט לאפשר לנושה לעיין במסמכי התאגיד או במסמך אחר שבידי הנאמן, אם מצא כי הדבר מוצדק בנסיבות העניין ולאחר שהביא בחשבון את הפגיעה בפרטיות של מי שמוזכר במסמך מגילוי פרטים אישיים הנוגעים לו",
+  "effect": "In a corporation's insolvency proceedings, section 258(a) empowers the court, in its discretion, to permit a creditor to inspect the document.",
+  "limits": "Covers only subsection (a), corporate proceedings; the Commissioner's power for individuals under (b) is omitted. The effect is a discretionary power, not a creditor's right to inspect or a duty to permit. Whether inspection is justified is the court's external judgment. Taking privacy harm into account is modelled as a yes/no input; the weight given to it is not modelled. 'Corporation document or another document held by the trustee' is read as two alternatives, so a corporation document is not separately required to be held by the trustee. The exclusion in (c) is modelled as an input saying the requested content is information given to the trustee by a banking corporation or the Tax Authority under section 50 or 150; partial disclosure or redaction of a mixed document is not addressed. Subsection (d) preserves sections 152(c) and 281(e) on records of examinations or inquiries held by the trustee; those sections are not modelled and may affect such records. Court-set conditions and restrictions on inspection and use are omitted. A false result does not exclude inspection on another legal ground.",
+  "facts": {
+    "corporateProceeding": "Bool",
+    "requesterIsCreditor": "Bool",
+    "corporationDocument": "Bool",
+    "otherDocumentHeldByTrustee": "Bool",
+    "courtFoundJustified": "Bool",
+    "courtConsideredPrivacyHarm": "Bool",
+    "bankOrTaxInfoUnderSection50Or150": "Bool"
+  },
+  "when": "corporateProceeding and requesterIsCreditor and (corporationDocument or otherDocumentHeldByTrustee) and courtFoundJustified and courtConsideredPrivacyHarm and not bankOrTaxInfoUnderSection50Or150",
+  "requires": "courtFoundJustified and courtConsideredPrivacyHarm and not bankOrTaxInfoUnderSection50Or150",
+  "examples": [
+    {
+      "input": {
+        "corporateProceeding": true,
+        "requesterIsCreditor": true,
+        "corporationDocument": true,
+        "otherDocumentHeldByTrustee": false,
+        "courtFoundJustified": true,
+        "courtConsideredPrivacyHarm": true,
+        "bankOrTaxInfoUnderSection50Or150": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "requesterIsCreditor": true,
+        "corporationDocument": false,
+        "otherDocumentHeldByTrustee": true,
+        "courtFoundJustified": true,
+        "courtConsideredPrivacyHarm": true,
+        "bankOrTaxInfoUnderSection50Or150": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "requesterIsCreditor": true,
+        "corporationDocument": false,
+        "otherDocumentHeldByTrustee": false,
+        "courtFoundJustified": true,
+        "courtConsideredPrivacyHarm": true,
+        "bankOrTaxInfoUnderSection50Or150": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateProceeding": false,
+        "requesterIsCreditor": true,
+        "corporationDocument": false,
+        "otherDocumentHeldByTrustee": true,
+        "courtFoundJustified": true,
+        "courtConsideredPrivacyHarm": true,
+        "bankOrTaxInfoUnderSection50Or150": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "requesterIsCreditor": false,
+        "corporationDocument": true,
+        "otherDocumentHeldByTrustee": false,
+        "courtFoundJustified": true,
+        "courtConsideredPrivacyHarm": true,
+        "bankOrTaxInfoUnderSection50Or150": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "requesterIsCreditor": true,
+        "corporationDocument": true,
+        "otherDocumentHeldByTrustee": false,
+        "courtFoundJustified": false,
+        "courtConsideredPrivacyHarm": true,
+        "bankOrTaxInfoUnderSection50Or150": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "requesterIsCreditor": true,
+        "corporationDocument": true,
+        "otherDocumentHeldByTrustee": false,
+        "courtFoundJustified": true,
+        "courtConsideredPrivacyHarm": false,
+        "bankOrTaxInfoUnderSection50Or150": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateProceeding": true,
+        "requesterIsCreditor": true,
+        "corporationDocument": false,
+        "otherDocumentHeldByTrustee": true,
+        "courtFoundJustified": true,
+        "courtConsideredPrivacyHarm": true,
+        "bankOrTaxInfoUnderSection50Or150": true
+      },
+      "supports": false
+    }
+  ]
+}

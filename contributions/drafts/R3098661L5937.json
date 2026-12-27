@@ -1,0 +1,127 @@
+{
+  "source": "R3098661L5937:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בבניין ציבורי שהוא מקום ציבורי חדש המיועד ליותר משימוש אחד, והשימושים בו מופרדים אחד מן האחר, יחולו הוראות [[$ לתוספת|חלק זה]] על כל חלק מן הבניין לפי שימושו.",
+  "effect": "Tests whether part H'1 is applied to a given part of a building according to that part's own use: the building is a public building and new public place, intended for more than one use, with the uses separated from one another.",
+  "limits": "The first input means a public building that is a First Schedule public place intended for public use. Newness is read as in reg. 1 (adopting s.158ו1(a) of the Planning and Building Law) and \"existing building\" in item 8.30: the earliest permit to build the building or use it as a public place is after the part took effect. The commencement day is not in this text; days are on one scale. A permit on the commencement day, or a newly permitted part of an older building, is not claimed. Changes during construction under an earlier permit are not claimed, including larger ones that item 8.43 may leave inside the part. \"Separated\" is undefined in the text and taken as given for all the uses. A part within an item 8.231 category is left unsupported unless item 8.230 bars that exemption. exemptionBarredByItem8230 means item 8.230(1), (3) or (4) applies: the place serves a public authority, is due to give a state health service, or is a public building mainly used by people with disabilities. Item 8.230(2), which keeps only duties that already applied before this part, is not claimed. Reduced duties and individual exemptions (items 8.232 to 8.239) are not decided, nor which provisions fit a use (see item 8.33). A false result does not show that the part is outside part H'1: one use or unseparated uses are not addressed here.",
+  "facts": {
+    "publicBuildingListedPublicPlace": "Bool",
+    "partStartDay": "Nat",
+    "firstPermitDay": "Nat",
+    "intendedUses": "Nat",
+    "usesSeparated": "Bool",
+    "partInItem8231Category": "Bool",
+    "exemptionBarredByItem8230": "Bool"
+  },
+  "when": "publicBuildingListedPublicPlace and firstPermitDay > partStartDay and intendedUses > 1 and usesSeparated and (not partInItem8231Category or exemptionBarredByItem8230)",
+  "requires": "intendedUses > 1 and usesSeparated",
+  "examples": [
+    {
+      "input": {
+        "publicBuildingListedPublicPlace": true,
+        "partStartDay": 100,
+        "firstPermitDay": 200,
+        "intendedUses": 2,
+        "usesSeparated": true,
+        "partInItem8231Category": false,
+        "exemptionBarredByItem8230": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingListedPublicPlace": true,
+        "partStartDay": 100,
+        "firstPermitDay": 101,
+        "intendedUses": 5,
+        "usesSeparated": true,
+        "partInItem8231Category": false,
+        "exemptionBarredByItem8230": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingListedPublicPlace": true,
+        "partStartDay": 100,
+        "firstPermitDay": 200,
+        "intendedUses": 1,
+        "usesSeparated": true,
+        "partInItem8231Category": false,
+        "exemptionBarredByItem8230": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingListedPublicPlace": true,
+        "partStartDay": 100,
+        "firstPermitDay": 200,
+        "intendedUses": 2,
+        "usesSeparated": false,
+        "partInItem8231Category": false,
+        "exemptionBarredByItem8230": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingListedPublicPlace": true,
+        "partStartDay": 100,
+        "firstPermitDay": 200,
+        "intendedUses": 2,
+        "usesSeparated": true,
+        "partInItem8231Category": true,
+        "exemptionBarredByItem8230": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingListedPublicPlace": true,
+        "partStartDay": 100,
+        "firstPermitDay": 200,
+        "intendedUses": 2,
+        "usesSeparated": true,
+        "partInItem8231Category": true,
+        "exemptionBarredByItem8230": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuildingListedPublicPlace": false,
+        "partStartDay": 100,
+        "firstPermitDay": 200,
+        "intendedUses": 2,
+        "usesSeparated": true,
+        "partInItem8231Category": false,
+        "exemptionBarredByItem8230": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingListedPublicPlace": true,
+        "partStartDay": 100,
+        "firstPermitDay": 100,
+        "intendedUses": 2,
+        "usesSeparated": true,
+        "partInItem8231Category": false,
+        "exemptionBarredByItem8230": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuildingListedPublicPlace": true,
+        "partStartDay": 100,
+        "firstPermitDay": 99,
+        "intendedUses": 3,
+        "usesSeparated": true,
+        "partInItem8231Category": false,
+        "exemptionBarredByItem8230": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3099041L3650:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא יוסמך מפקח כאמור בסעיף קטן (א) אלא אם כן מתקיימים בו כל אלה:\n:: (1) משטרת ישראל הודיעה, לא יאוחר משלושה חודשים מיום קבלת פרטי העובד, כי היא אינה מתנגדת למינויו מטעמים של ביטחון הציבור, לרבות בשל עברו הפלילי;\n:: (2) הוא קיבל הכשרה מתאימה בתחום הסמכויות שיהיו נתונות לו לפי חוק זה, כפי שהורה שר האוצר, בהסכמת השר לביטחון הפנים;\n:: (3) הוא עומד בתנאי כשירות נוספים כפי שהורה שר האוצר, לאחר התייעצות עם השר לביטחון הפנים.",
+  "effect": "Section 205(c) bars authorizing this candidate as an inspector under subsection (a).",
+  "limits": "Models only the bar in §205(c). When the bar does not apply, this does not mean the candidate must or may be authorized: the consents required by §205(a)(1)-(3), the eligible employee categories and the Minister of Finance's discretion are not modeled. policeNoObjectionGiven means Israel Police actually gave notice that it does not object on public security grounds, including criminal record. noticeMonths is the time from receipt of the employee's details to that notice, in months rounded up, and is ignored when no notice was given. Reads the text literally: silence by the police, or a no-objection notice given after three months, does not satisfy condition (1). Whether a late notice can be cured, for example by sending the details again, is unresolved. Whether training is suitable and as directed, and which additional qualifications were directed, are external judgments; if no additional qualifications were directed, meetsAdditionalQualifications is taken as true. Publication under §205(d) and cancellation or restriction under §205(e) are omitted.",
+  "facts": {
+    "candidateUnderSubsectionA": "Bool",
+    "policeNoObjectionGiven": "Bool",
+    "noticeMonths": "Nat",
+    "receivedRequiredTraining": "Bool",
+    "meetsAdditionalQualifications": "Bool"
+  },
+  "when": "candidateUnderSubsectionA and (not policeNoObjectionGiven or noticeMonths > 3 or not receivedRequiredTraining or not meetsAdditionalQualifications)",
+  "requires": "candidateUnderSubsectionA",
+  "examples": [
+    {
+      "input": {
+        "candidateUnderSubsectionA": true,
+        "policeNoObjectionGiven": true,
+        "noticeMonths": 2,
+        "receivedRequiredTraining": true,
+        "meetsAdditionalQualifications": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateUnderSubsectionA": true,
+        "policeNoObjectionGiven": true,
+        "noticeMonths": 3,
+        "receivedRequiredTraining": true,
+        "meetsAdditionalQualifications": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateUnderSubsectionA": true,
+        "policeNoObjectionGiven": true,
+        "noticeMonths": 4,
+        "receivedRequiredTraining": true,
+        "meetsAdditionalQualifications": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateUnderSubsectionA": true,
+        "policeNoObjectionGiven": false,
+        "noticeMonths": 0,
+        "receivedRequiredTraining": true,
+        "meetsAdditionalQualifications": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateUnderSubsectionA": true,
+        "policeNoObjectionGiven": true,
+        "noticeMonths": 1,
+        "receivedRequiredTraining": false,
+        "meetsAdditionalQualifications": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateUnderSubsectionA": true,
+        "policeNoObjectionGiven": true,
+        "noticeMonths": 1,
+        "receivedRequiredTraining": true,
+        "meetsAdditionalQualifications": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateUnderSubsectionA": false,
+        "policeNoObjectionGiven": false,
+        "noticeMonths": 0,
+        "receivedRequiredTraining": false,
+        "meetsAdditionalQualifications": false
+      },
+      "supports": false
+    }
+  ]
+}

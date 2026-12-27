@@ -1,0 +1,107 @@
+{
+  "source": "R3098661L398:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "על הגובה המינימלי שנקבע בסעיף קטן (א) לחלק של בנין, חייבים לשמור באותו חלק שאינו עודף על השטח המינימלי כפי שנקבע לאותו חלק של בנין [[* $ לתוספת|בסעיף 2.04]], ואילו את החלק העודף על השטח המינימלי, מותר לבנות בגובה נמוך יותר, אם קיומם או הקמתם של קורות, כוכים, ארובות אוויר וכיוצא באלה מצדיקים זאת.",
+  "effect": "The height of this part of an ordinary habitable room is permitted under item 2.03(a)(4) and (b): at least 250 cm, or lower only in justified area beyond the minimum floor area.",
+  "limits": "Applies only to a room used by people with no special height rule; 250 cm comes from row (4) of the table in (a). Height is as defined in item 2.01. The minimum area under item 2.04, and whether beams, niches, air ducts or the like justify a lower part, are external judgments. Item 2.04 sets no minimum area for many row (4) rooms, such as offices; for those the lower-height route is unresolved, and portionBeyondMinimumArea should be true only where 2.04 sets an area for the room. (b) itself states no floor for the excess part, but (c) also applies head-clearance and door rules (3.1.2.5, 3.2.2.4, 3.8.2.2, 3.2.1.4), not tested here. portableHomeStandardGoverns is true only for a temporary portable residential structure (Part 19) where SI 5412 part 1 has its own provision on this matter; item 19.02 then puts that standard first and this rule does not support the effect. The standard's content is not checked. Dates of amendments are not checked.",
+  "facts": {
+    "ordinaryHabitableRoom": "Bool",
+    "portionHeightCm": "Nat",
+    "portionBeyondMinimumArea": "Bool",
+    "lowerHeightJustified": "Bool",
+    "portableHomeStandardGoverns": "Bool"
+  },
+  "when": "ordinaryHabitableRoom and (portionHeightCm >= 250 or (portionBeyondMinimumArea and lowerHeightJustified)) and not portableHomeStandardGoverns",
+  "requires": "portionHeightCm >= 250 or portionBeyondMinimumArea",
+  "examples": [
+    {
+      "input": {
+        "ordinaryHabitableRoom": true,
+        "portionHeightCm": 250,
+        "portionBeyondMinimumArea": false,
+        "lowerHeightJustified": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ordinaryHabitableRoom": true,
+        "portionHeightCm": 249,
+        "portionBeyondMinimumArea": false,
+        "lowerHeightJustified": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ordinaryHabitableRoom": true,
+        "portionHeightCm": 251,
+        "portionBeyondMinimumArea": false,
+        "lowerHeightJustified": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ordinaryHabitableRoom": true,
+        "portionHeightCm": 230,
+        "portionBeyondMinimumArea": true,
+        "lowerHeightJustified": true,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ordinaryHabitableRoom": true,
+        "portionHeightCm": 249,
+        "portionBeyondMinimumArea": true,
+        "lowerHeightJustified": true,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ordinaryHabitableRoom": true,
+        "portionHeightCm": 230,
+        "portionBeyondMinimumArea": true,
+        "lowerHeightJustified": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ordinaryHabitableRoom": true,
+        "portionHeightCm": 230,
+        "portionBeyondMinimumArea": false,
+        "lowerHeightJustified": true,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ordinaryHabitableRoom": false,
+        "portionHeightCm": 270,
+        "portionBeyondMinimumArea": false,
+        "lowerHeightJustified": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ordinaryHabitableRoom": true,
+        "portionHeightCm": 250,
+        "portionBeyondMinimumArea": false,
+        "lowerHeightJustified": false,
+        "portableHomeStandardGoverns": true
+      },
+      "supports": false
+    }
+  ]
+}

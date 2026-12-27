@@ -1,0 +1,106 @@
+{
+  "source": "R3099041L4064:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "המורשע לא קיים את הצו וחלף המועד לביצוע הצו לפי [[סעיף 254ד]], ובלבד שהתובע הודיע למורשע, בכתב, 21 ימים מראש לפחות, על כוונת הרשות האוכפת לבצע את הצו",
+  "effect": "The enforcement authority may execute the section 254B order on the ground of the convicted person's non-compliance (section 254C(b)(1)).",
+  "limits": "Models only the non-compliance route in s.254C(b)(1). The separate route in s.254C(b)(2), where the court imposed execution on the authority at the prosecutor's prior request, is omitted, so a false result does not mean the authority may not execute. Whether the order is a s.254B order, who counts as the convicted person (s.254C(a)), whether that person complied, and whether the time under s.254D (including any court postponement) has passed are external inputs. The 21 days are read as measured from the notice to the intended execution; day counting and service of notice are not modeled. The passage does not expressly say whether notice may be given before the s.254D deadline passes, and the draft does not require either order. With several convicted persons, compliance and notice are assumed to be assessed for the relevant persons together. Stays of execution (Chapter J, Part H) and other legal barriers are not modeled. The extension to other orders under s.254G is omitted.",
+  "facts": {
+    "orderUnderSection254B": "Bool",
+    "convictedPersonComplied": "Bool",
+    "executionDeadlinePassed": "Bool",
+    "noticeGivenByProsecutor": "Bool",
+    "noticeInWriting": "Bool",
+    "noticeDaysBeforeExecution": "Nat"
+  },
+  "when": "orderUnderSection254B and not convictedPersonComplied and executionDeadlinePassed and noticeGivenByProsecutor and noticeInWriting and noticeDaysBeforeExecution >= 21",
+  "requires": "noticeGivenByProsecutor and noticeInWriting and noticeDaysBeforeExecution >= 21",
+  "examples": [
+    {
+      "input": {
+        "orderUnderSection254B": true,
+        "convictedPersonComplied": false,
+        "executionDeadlinePassed": true,
+        "noticeGivenByProsecutor": true,
+        "noticeInWriting": true,
+        "noticeDaysBeforeExecution": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderUnderSection254B": true,
+        "convictedPersonComplied": false,
+        "executionDeadlinePassed": true,
+        "noticeGivenByProsecutor": true,
+        "noticeInWriting": true,
+        "noticeDaysBeforeExecution": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderSection254B": true,
+        "convictedPersonComplied": false,
+        "executionDeadlinePassed": true,
+        "noticeGivenByProsecutor": true,
+        "noticeInWriting": true,
+        "noticeDaysBeforeExecution": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderUnderSection254B": true,
+        "convictedPersonComplied": true,
+        "executionDeadlinePassed": true,
+        "noticeGivenByProsecutor": true,
+        "noticeInWriting": true,
+        "noticeDaysBeforeExecution": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderSection254B": true,
+        "convictedPersonComplied": false,
+        "executionDeadlinePassed": false,
+        "noticeGivenByProsecutor": true,
+        "noticeInWriting": true,
+        "noticeDaysBeforeExecution": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderSection254B": true,
+        "convictedPersonComplied": false,
+        "executionDeadlinePassed": true,
+        "noticeGivenByProsecutor": false,
+        "noticeInWriting": true,
+        "noticeDaysBeforeExecution": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderSection254B": true,
+        "convictedPersonComplied": false,
+        "executionDeadlinePassed": true,
+        "noticeGivenByProsecutor": true,
+        "noticeInWriting": false,
+        "noticeDaysBeforeExecution": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderUnderSection254B": false,
+        "convictedPersonComplied": false,
+        "executionDeadlinePassed": true,
+        "noticeGivenByProsecutor": true,
+        "noticeInWriting": true,
+        "noticeDaysBeforeExecution": 30
+      },
+      "supports": false
+    }
+  ]
+}

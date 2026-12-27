@@ -1,0 +1,103 @@
+{
+  "source": "R3099035L926:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "(5) הגבלת היחיד מהקמה או מהשתתפות בהקמה של תאגיד חדש, אם מצא הנאמן כי בנסיבות העניין יש חשש כי הקמה או השתתפות בהקמה כאמור תביא לפגיעה בנושים או בצד שלישי.",
+  "effect": "During the interim period, the §142(5) restriction applies to the individual's establishing, or taking part in establishing, a new corporation.",
+  "limits": "Covers only paragraph (5) of §142, not the restrictions in paragraphs (1)-(4). The interim period is taken from the opening words of §142: from an order opening proceedings for an individual until an economic rehabilitation order. It is modeled by two Bool facts, so exact timing on the days the orders are given is not addressed. The trustee's finding of a concern of harm is an external input; its correctness, reasoning and procedure are not modeled. The finding is assumed to relate to the specific establishment or participation in question. Removal or partial application of the restriction by the Commissioner under §143, including temporary and conditional removal, is collapsed into one input saying whether the restriction is currently lifted for this act. What counts as a corporation, as new, or as participation in establishing is not defined here. Consequences of breaching the restriction are not modeled. A false result does not mean the act is lawful, since other restrictions or laws may apply.",
+  "facts": {
+    "openingOrderGiven": "Bool",
+    "rehabilitationOrderGiven": "Bool",
+    "establishesNewCorporation": "Bool",
+    "participatesInEstablishingNewCorporation": "Bool",
+    "trusteeFoundRiskToCreditors": "Bool",
+    "trusteeFoundRiskToThirdParty": "Bool",
+    "commissionerLiftedForThisAct": "Bool"
+  },
+  "when": "openingOrderGiven and not rehabilitationOrderGiven and (establishesNewCorporation or participatesInEstablishingNewCorporation) and (trusteeFoundRiskToCreditors or trusteeFoundRiskToThirdParty) and not commissionerLiftedForThisAct",
+  "requires": "trusteeFoundRiskToCreditors or trusteeFoundRiskToThirdParty",
+  "examples": [
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "rehabilitationOrderGiven": false,
+        "establishesNewCorporation": true,
+        "participatesInEstablishingNewCorporation": false,
+        "trusteeFoundRiskToCreditors": true,
+        "trusteeFoundRiskToThirdParty": false,
+        "commissionerLiftedForThisAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "rehabilitationOrderGiven": false,
+        "establishesNewCorporation": false,
+        "participatesInEstablishingNewCorporation": true,
+        "trusteeFoundRiskToCreditors": false,
+        "trusteeFoundRiskToThirdParty": true,
+        "commissionerLiftedForThisAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "rehabilitationOrderGiven": false,
+        "establishesNewCorporation": true,
+        "participatesInEstablishingNewCorporation": false,
+        "trusteeFoundRiskToCreditors": false,
+        "trusteeFoundRiskToThirdParty": false,
+        "commissionerLiftedForThisAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "rehabilitationOrderGiven": false,
+        "establishesNewCorporation": false,
+        "participatesInEstablishingNewCorporation": false,
+        "trusteeFoundRiskToCreditors": true,
+        "trusteeFoundRiskToThirdParty": true,
+        "commissionerLiftedForThisAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": false,
+        "rehabilitationOrderGiven": false,
+        "establishesNewCorporation": true,
+        "participatesInEstablishingNewCorporation": false,
+        "trusteeFoundRiskToCreditors": true,
+        "trusteeFoundRiskToThirdParty": false,
+        "commissionerLiftedForThisAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "rehabilitationOrderGiven": true,
+        "establishesNewCorporation": true,
+        "participatesInEstablishingNewCorporation": false,
+        "trusteeFoundRiskToCreditors": true,
+        "trusteeFoundRiskToThirdParty": false,
+        "commissionerLiftedForThisAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingOrderGiven": true,
+        "rehabilitationOrderGiven": false,
+        "establishesNewCorporation": true,
+        "participatesInEstablishingNewCorporation": false,
+        "trusteeFoundRiskToCreditors": true,
+        "trusteeFoundRiskToThirdParty": true,
+        "commissionerLiftedForThisAct": true
+      },
+      "supports": false
+    }
+  ]
+}

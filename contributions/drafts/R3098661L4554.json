@@ -1,0 +1,35 @@
+{
+  "source": "R3098661L4554:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) במיתקן ספורט תותקן קופה אחת לפחות לכל 2,000 צופים, זולת אם המיתקן נועד לכניסת צופים בלא תשלום באופן קבוע.\n: (ב) הקופה תותקן במרחק שלא יפחת מ-10 מטרים מפתח הכניסה.",
+  "effect": "Tests whether the ticket booths of a sports facility meet item 3.9.40.2: at least one booth for every 2,000 spectators, and no booth closer than 10 metres to any entrance opening of the facility.",
+  "limits": "Sports facility means a sports hall or sports field as defined in item 3.9.1.1. Chapter ט' reaches only places used for assembly (item 3.9.2.1(א)): permitDesignatesAssemblyFor50OrMore is the regulation 1 category, a permit designating the building or its yard, wholly or partly, for assembly of 50 or more persons for a purpose listed in Part C; actual use alone does not count. Spectators means the number the facility is intended for, although the text does not say how to count them. The text does not say whether a part group of 2,000 needs another booth. The rule supports compliance only on the stricter round-up reading, so a false result for a part group is not a finding of breach. nearestBoothToEntranceCm is the distance, in whole centimetres rounded down, from the closest booth to any entrance opening of the facility; the text does not say how to measure it. Whether only spectator entrances count is an open reading. The rule counts every entrance opening, so a false result caused only by a players', staff or other non-spectator entrance is not a finding of breach. A facility intended for permanent free admission gets no conclusion, also about the distance of a voluntary booth. The two exclusion inputs follow items 3.9.2.1(ב)(1) and 3.9.3.2. Assumes the second schedule applies. The text states no commencement date for this item (added by amendment תשס\"ח-5), so older permits and facilities need human review. Booth placement under item 3.9.40.1(ג) is not tested. A failed test leaves other grounds open.",
+  "facts": {
+    "isSportsFacility": "Bool",
+    "permitDesignatesAssemblyFor50OrMore": "Bool",
+    "licensedOpenAirEventPlace": "Bool",
+    "underFiftyRoomServingMainUse": "Bool",
+    "permanentFreeAdmission": "Bool",
+    "spectators": "Nat",
+    "ticketBooths": "Nat",
+    "nearestBoothToEntranceCm": "Nat"
+  },
+  "when": "isSportsFacility and permitDesignatesAssemblyFor50OrMore and not licensedOpenAirEventPlace and not underFiftyRoomServingMainUse and not permanentFreeAdmission and spectators > 0 and ticketBooths * 2000 >= spectators and nearestBoothToEntranceCm >= 1000",
+  "requires": "ticketBooths > 0 and nearestBoothToEntranceCm >= 1000",
+  "examples": [
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 4000, "ticketBooths": 2, "nearestBoothToEntranceCm": 1500}, "supports": true},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 2000, "ticketBooths": 1, "nearestBoothToEntranceCm": 1000}, "supports": true},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 4001, "ticketBooths": 2, "nearestBoothToEntranceCm": 1500}, "supports": false},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 4001, "ticketBooths": 3, "nearestBoothToEntranceCm": 1500}, "supports": true},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 4000, "ticketBooths": 1, "nearestBoothToEntranceCm": 1500}, "supports": false},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 4000, "ticketBooths": 2, "nearestBoothToEntranceCm": 999}, "supports": false},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 1, "ticketBooths": 1, "nearestBoothToEntranceCm": 1500}, "supports": true},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 1500, "ticketBooths": 0, "nearestBoothToEntranceCm": 1500}, "supports": false},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 0, "ticketBooths": 0, "nearestBoothToEntranceCm": 1500}, "supports": false},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 0, "ticketBooths": 1, "nearestBoothToEntranceCm": 1500}, "supports": false},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": true, "spectators": 4000, "ticketBooths": 2, "nearestBoothToEntranceCm": 1500}, "supports": false},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": true, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 4000, "ticketBooths": 2, "nearestBoothToEntranceCm": 1500}, "supports": false},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": true, "permanentFreeAdmission": false, "spectators": 30, "ticketBooths": 1, "nearestBoothToEntranceCm": 1500}, "supports": false},
+    {"input": {"isSportsFacility": false, "permitDesignatesAssemblyFor50OrMore": true, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 4000, "ticketBooths": 2, "nearestBoothToEntranceCm": 1500}, "supports": false},
+    {"input": {"isSportsFacility": true, "permitDesignatesAssemblyFor50OrMore": false, "licensedOpenAirEventPlace": false, "underFiftyRoomServingMainUse": false, "permanentFreeAdmission": false, "spectators": 40, "ticketBooths": 1, "nearestBoothToEntranceCm": 1500}, "supports": false}
+  ]
+}

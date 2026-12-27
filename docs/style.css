@@ -494,11 +494,39 @@ select:hover { border-color: var(--blue) }
 #contribute textarea { display:block; margin-top:.55rem; width:100%; padding:.75rem; border:1px solid var(--edge); background:var(--surface); color:var(--ink); border-radius:.5rem; font:inherit; resize:vertical }
 #contribute button { min-height:46px }
 #new-law #contribute { padding-bottom:1.3rem; margin-bottom:1.3rem; border-bottom:1px solid var(--line) }
-#new-law #contribute button { margin-top:.8rem }
+#new-law .task-controls { margin-top:.9rem }
+.task-controls { display:flex; align-items:flex-end; flex-wrap:wrap; gap:.8rem }
+.invite .task-controls { flex-direction:column; align-items:stretch }
+@media (max-width:480px) {
+  .invite-links { justify-content:center }
+  .task-controls { flex-direction:column; align-items:stretch; width:100% }
+}
+.task-size { display:flex; gap:.3rem; min-width:0; padding:0; margin:0; border:0 }
+.task-size legend { padding:0; margin-bottom:.35rem; font-weight:600; font-size:.93rem }
+.invite .task-size legend { text-align:center; width:100% }
+.task-size label { flex:1; position:relative; cursor:pointer }
+.task-size input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.task-size span { display:grid; place-items:center; min-width:46px; min-height:46px; border:1px solid #7d8ca4; border-radius:10px; font-weight:600 }
+.task-size input:hover + span { background:var(--ice) }
+.task-size input:checked + span { color:white; background:var(--blue); border-color:var(--blue); font-weight:750 }
+.invite .task-size span { border-color:#a9c4f6 }
+.invite .task-size input:hover + span { background:#ffffff25 }
+.invite .task-size input:checked + span { background:white; color:var(--link); border-color:white }
+.task-size input:focus-visible + span { outline:3px solid currentColor; outline-offset:2px }
+#new-law .task-size input:focus-visible + span { outline-color:var(--ink) }
+.invite .task-size input:focus-visible + span, .invite :focus-visible { outline-color:white }
+@media (forced-colors:active) {
+  .task-size input:checked + span { border:3px solid Highlight }
+}
 .rv-btn { display:inline-flex; justify-content:center; align-items:center; gap:.65rem; padding:.8rem 1.15rem; border-radius:10px; color:white; background:var(--blue); font-weight:620 }
 .rv-btn:hover { color:white; background:#113ecb }
 .invite .rv-btn { color:var(--link); background:white }
 .invite .rv-btn:hover { background:var(--ice) }
+.task-controls [data-workspace] { min-height:46px; text-decoration:none }
+.task-controls [data-workspace] svg { width:1.1rem; height:1.1rem; fill:none; stroke:currentColor }
+.task-controls [data-copy-task] { background:transparent; color:var(--link); font-size:.92rem; padding:.55rem .7rem; font-weight:550 }
+.invite .task-controls [data-copy-task] { color:white }
+.task-controls [data-copy-task]:hover { text-decoration:underline; text-underline-offset:4px }
 .invite .link { color:white; text-decoration:underline; text-underline-offset:4px }
 #review-rule { margin-bottom: .8rem }
 #rule-credits:not(:empty) { margin-bottom:.9rem; overflow-wrap:anywhere }
@@ -517,9 +545,27 @@ select:hover { border-color: var(--blue) }
   .invite { display:grid; gap:1rem }
   .invite-links { flex-direction:row; gap:1rem }
 }
-.help-instructions { margin-block:1rem; padding:.85rem 1rem; border:1px solid var(--edge); border-radius:10px; background:white }
-.help-instructions summary { color:var(--link); font-size:1rem }
-.tablebox a.evidence-link { display:block; margin-top:.5rem; font-size:.87rem; text-decoration:underline; text-underline-offset:3px }
+.report-meta { display:flex; flex-wrap:wrap; gap:0 1rem; align-items:baseline }
+.report-meta #scope { margin-block:0 }
+.report-guide { display:grid; grid-template-columns:minmax(0,1fr) 13rem; gap:1.2rem; align-items:start;
+  margin-block:1rem; padding:1rem 1.2rem; border:1px solid var(--line); border-radius:12px; background:var(--surface) }
+.report-guide h3 { font-size:1.1rem; line-height:1.35; letter-spacing:-.02em }
+.report-guide p { margin-top:.35rem; font-size:.94rem; line-height:1.5 }
+.report-guide .help-instructions { margin-top:.4rem; padding:0; border:0 }
+.help-instructions summary { width:fit-content; gap:.45rem; color:var(--link); font-size:.92rem }
+.help-instructions summary::after { font-size:1.2rem }
+.help-instructions p { margin-bottom:0 }
+.report-follow { border-inline-start:1px solid var(--line); padding-inline-start:1.2rem }
+.report-follow p { font-size:.88rem }
+#report-history { padding:.55rem 1rem; background:var(--ice); border-radius:8px; min-height:44px }
+#report-history:hover { background:var(--wash) }
+.reply-count { display:inline-flex; align-items:center; justify-content:center; min-width:1.45rem; height:1.45rem; padding:0 .38rem; border-radius:99px; background:var(--link); color:white; font-size:.82rem; font-weight:700; line-height:1; letter-spacing:0 }
+@media(max-width:740px) {
+  .report-guide { grid-template-columns:minmax(0,1fr); gap:.75rem; padding:1rem }
+  .report-follow { padding:.75rem 0 0; border-inline-start:0; border-top:1px solid var(--line) }
+}
+.tablebox .evidence-link { display:block; color:var(--link); min-height:44px; font-size:.9rem; text-align:start; text-decoration:underline; text-underline-offset:3px }
+.tablebox .evidence-link:hover { color:var(--ink) }
 
 /* Inspect one source record without losing the table's filters or position. */
 .tablebox .view-evidence { display: flex; margin-top: .55rem; padding: .35rem .65rem; min-height: 38px;
@@ -548,10 +594,8 @@ select:hover { border-color: var(--blue) }
 #evidence code { font-size: .81rem; direction: ltr; unicode-bidi: isolate }
 #evidence .evidence-sources { display: flex; flex-wrap: wrap; gap: .65rem 1.35rem; margin-block: 1rem }
 #evidence .evidence-sources a { font-size: .92rem; color: var(--link); text-decoration: underline; text-underline-offset: 3px }
-#evidence .evidence-review { border-top: 1px solid var(--line); padding-top: 1rem }
-.evidence-review label { display: flex; align-items: center; gap: .55rem; cursor: pointer;
-  font-size: .92rem; padding-block: .8rem }
-.evidence-review input { width: 1.1rem; height: 1.1rem; margin: 0; flex: none }
+#evidence .evidence-review { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.1rem; padding-block:1rem; border-bottom:1px solid var(--line) }
+#evidence .evidence-review p { flex:1 1 13rem; color:var(--muted) }
 #evidence .rv-btn { font-size: .95rem; text-align: center }
 @media (max-width: 480px) {
   #evidence dl { grid-template-columns: 1fr; gap: .06rem }

@@ -1,0 +1,292 @@
+{
+  "source": "R3098661L4153:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "רוחב המעבר המשרת ישיבה ליד שולחנות לתפוסה של עד 50 אנשים, לא יפחת מ-90 סנטימטרים.\n: (ב) רוחב המעבר המשרת ישיבה ליד שולחנות לתפוסה הגדולה מ-50 אנשים, לא יפחת מ-110 סנטימטרים",
+  "effect": "Tests whether an aisle serving seating at tables in an assembly place meets the minimum width of item 3.9.23.1: at least 90 cm when it serves up to 50 people, and at least 110 cm when it serves more than 50.",
+  "limits": "Tests only this minimum, for one aisle. A true result does not show that the aisle is wide enough overall: items 3.9.16.5 and 3.9.16.6 and other exit rules may ask more, and item 3.9.23.4 adds Sign 20 duties for some stepped or ramped aisles. The number compared with 50 is read as the people the aisle serves, counting every area it serves (item 3.9.16.6), not the total for the whole room or hall. An aisle said to serve more people than the room or part holds is not assessed. Width is the clear width in whole centimetres rounded down, measured as item 3.9.23.2 directs where non-fixed seats stand between the table and the aisle. Item 3.9.23.2 counts sitting at a bar or other fixed furniture as table seating for its own purpose; whether that carries into this item is open, so the input means tables. Chairs with a writing surface are not table seating (item 3.9.19.3(ב)); nothing is claimed for them even if a separate table is also there. Smoke-protected places (מהתמ\"ע) are left out. Item 3.9.16.4(ג) sends such an area to Sign 37, whose item 3.9.37.2(ד) sets its own minimum widths for exit components, an aisle among them; whether this minimum also applies there is open. A false result means only that this rule does not show the minimum is met. partUsedForAssembly means a building, part or outside area used for assembly (item 3.9.2.1(א) and regulation 1: a permit designation for 50 or more persons for a Part C purpose). Chapter ט' scope follows items 3.9.2.1 and 3.9.3.2. The staged source states no commencement or transition rule for the current text of Part C, so that is an input. The second schedule's heading cites a repealed regulation; what now gives it effect is not decided.",
+  "facts": {
+    "currentPartCApplies": "Bool",
+    "partUsedForAssembly": "Bool",
+    "inPlaceExcludedByItem3921b": "Bool",
+    "roomOrPartOccupancy": "Nat",
+    "roomOrPartServesMainUse": "Bool",
+    "smokeProtected": "Bool",
+    "aisleServesSeatingAtTables": "Bool",
+    "seatingIsChairsWithWritingSurface": "Bool",
+    "peopleServedByAisle": "Nat",
+    "aisleWidthCm": "Nat"
+  },
+  "when": "currentPartCApplies and partUsedForAssembly and not inPlaceExcludedByItem3921b and not (roomOrPartOccupancy < 50 and roomOrPartServesMainUse) and not smokeProtected and aisleServesSeatingAtTables and not seatingIsChairsWithWritingSurface and peopleServedByAisle <= roomOrPartOccupancy and ((peopleServedByAisle <= 50 and aisleWidthCm >= 90) or aisleWidthCm >= 110)",
+  "requires": "aisleWidthCm >= 90",
+  "examples": [
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 89
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 50,
+        "aisleWidthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 51,
+        "aisleWidthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 51,
+        "aisleWidthCm": 109
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 51,
+        "aisleWidthCm": 110
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 180,
+        "aisleWidthCm": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 49,
+        "roomOrPartServesMainUse": true,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 50,
+        "roomOrPartServesMainUse": true,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 49,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": false,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": false,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": true,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": false,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": true,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 40,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 40,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": false,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 41,
+        "aisleWidthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "partUsedForAssembly": true,
+        "inPlaceExcludedByItem3921b": false,
+        "roomOrPartOccupancy": 200,
+        "roomOrPartServesMainUse": false,
+        "smokeProtected": true,
+        "aisleServesSeatingAtTables": true,
+        "seatingIsChairsWithWritingSurface": false,
+        "peopleServedByAisle": 40,
+        "aisleWidthCm": 90
+      },
+      "supports": false
+    }
+  ]
+}

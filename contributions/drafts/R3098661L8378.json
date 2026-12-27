@@ -1,0 +1,95 @@
+{
+  "source": "R3098661L8378:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "\"ביקורי לילה\" - שהות קהל באתר מהשעה 16:00 עד השעה 06:00",
+  "effect": "A public presence at the site at this time of day counts as a \"night visit\" for the purposes of Part 11 of the Fifth Schedule.",
+  "limits": "Models one instant of presence, given as minutes after midnight (0-1439), in local clock time. Whether something is a \"site\" and whether those present are \"the public\" are external judgments. The definition applies only for Part 11 of the Fifth Schedule. The text does not say whether the endpoints are included: 16:00 is read as included, and exactly 06:00 is not treated as supported (left open). A visit that only partly overlaps the window is covered only for instants inside it; the classification of the whole visit is not decided. Daylight saving time and season are not addressed by the text. The conditions for night visits in item 11.02 and the exemptions in item 11.03 are not modeled. A false result does not by itself decide any permit question.",
+  "facts": {
+    "appliedForPartEleven": "Bool",
+    "publicPresentAtSite": "Bool",
+    "minuteOfDay": "Nat"
+  },
+  "when": "appliedForPartEleven and publicPresentAtSite and minuteOfDay < 1440 and (minuteOfDay >= 960 or minuteOfDay < 360)",
+  "requires": "publicPresentAtSite",
+  "examples": [
+    {
+      "input": {
+        "appliedForPartEleven": true,
+        "publicPresentAtSite": true,
+        "minuteOfDay": 1200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appliedForPartEleven": true,
+        "publicPresentAtSite": true,
+        "minuteOfDay": 960
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appliedForPartEleven": true,
+        "publicPresentAtSite": true,
+        "minuteOfDay": 959
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliedForPartEleven": true,
+        "publicPresentAtSite": true,
+        "minuteOfDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appliedForPartEleven": true,
+        "publicPresentAtSite": true,
+        "minuteOfDay": 359
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appliedForPartEleven": true,
+        "publicPresentAtSite": true,
+        "minuteOfDay": 360
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliedForPartEleven": true,
+        "publicPresentAtSite": true,
+        "minuteOfDay": 720
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliedForPartEleven": true,
+        "publicPresentAtSite": false,
+        "minuteOfDay": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliedForPartEleven": false,
+        "publicPresentAtSite": true,
+        "minuteOfDay": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appliedForPartEleven": true,
+        "publicPresentAtSite": true,
+        "minuteOfDay": 1440
+      },
+      "supports": false
+    }
+  ]
+}

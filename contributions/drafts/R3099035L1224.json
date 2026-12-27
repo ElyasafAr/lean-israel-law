@@ -1,0 +1,330 @@
+{
+  "source": "R3099035L1224:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "יחיד רשאי לפתוח בהליכי חדלות פירעון גם אם סך חובותיו אינו עולה על 150,000 שקלים חדשים (((מתואם לשנת 2019; בשנת 2026, 176,923.12 ש\"ח))), לפי הוראות [[פרק זה]], ובלבד שהוא נמצא בחדלות פירעון או שהצו יסייע כדי למנוע את חדלות פירעונו ([[בפרק זה]] - יחיד בעל חובות בסכום נמוך).",
+  "effect": "Tests whether an individual may open insolvency proceedings in the low-debt chapter before the execution registrar: total debts are not above the section 186 sum in force, the individual is insolvent or an order would help prevent insolvency, the opening follows a route that section 187 allows, and the filing does not rest on a past debt of an earlier proceeding.",
+  "limits": "All facts concern one individual and one filing. The two route facts are true only for a filing by that individual himself, not by a creditor, the Attorney General or an estate administrator. The life centre fact covers the filing day or an earlier time within the six months before it; the assets or business fact is at filing. Sums are in agorot and are inputs: supply the ones in force under section 352. The file gives 150,000 NIS (2019) and 176,923.12 NIS (2026) for the ceiling, and 50,000 NIS (2019) and 58,794.37 NIS (2026) for the section 187 floor; the index can move either way, so no minimum sum is assumed. Using the sums in force on the filing day is an assumption. restsOnPastDebtOfExistingProceeding is true when an opening order was already given for this individual and not cancelled, and at least one debt counted for this filing is a past debt in that proceeding: section 184(a) contemplates a further order only over other debts. Whether a filing that mixes the two, or one made after the earlier proceeding ended, can go ahead is open, and the rule claims nothing there. The debt total is all of the individual's debts; whether earlier past debts count toward it for a further order is open. Commencement on 15.9.2019 is computed from section 373(a). The territorial condition comes from section 101(b). At or below the floor, section 187(b) lets the registrar give the order only for special reasons; this draft treats that finding as opening the route. Insolvency (section 2), prevention of insolvency, the debt total and the registrar's special reasons are given. The section 7a2 notice is to the execution registrar under the Execution Law and concerns a judgment debt the individual cannot pay; that law's own conditions are not tested. Attaching the section 104(b) documents, the choice of execution office, the later arrangement stage, the opening order itself and transfer to the Commissioner (section 208) are not tested. A negative result does not rule out proceedings on another track, such as section 104.",
+  "facts": {
+    "filingYmd": "Nat",
+    "lifeCentreInIsrael": "Bool",
+    "assetsOrBusinessInIsrael": "Bool",
+    "insolvent": "Bool",
+    "orderWouldHelp": "Bool",
+    "restsOnPastDebtOfExistingProceeding": "Bool",
+    "debtAgorot": "Nat",
+    "ceilingAgorot": "Nat",
+    "floorAgorot": "Nat",
+    "individualFiledNoticeUnder7a2": "Bool",
+    "individualAppliedToRegistrar": "Bool",
+    "specialReasons": "Bool"
+  },
+  "when": "filingYmd >= 20190915 and (lifeCentreInIsrael or assetsOrBusinessInIsrael) and (insolvent or orderWouldHelp) and not restsOnPastDebtOfExistingProceeding and debtAgorot <= ceilingAgorot and (individualFiledNoticeUnder7a2 or (individualAppliedToRegistrar and (debtAgorot > floorAgorot or specialReasons)))",
+  "requires": "debtAgorot <= ceilingAgorot and (insolvent or orderWouldHelp)",
+  "examples": [
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 17692312,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 17692313,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 5879437,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 5879438,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 3000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 3000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": true,
+        "individualAppliedToRegistrar": false,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": false,
+        "orderWouldHelp": true,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": false,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": false,
+        "assetsOrBusinessInIsrael": true,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": false,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingYmd": 20190915,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 15000000,
+        "floorAgorot": 5000000,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20190914,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 15000000,
+        "floorAgorot": 5000000,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 3000000,
+        "ceilingAgorot": 14990000,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": true,
+        "individualAppliedToRegistrar": false,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 4999999,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": false,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": false,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": false,
+        "specialReasons": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filingYmd": 20260301,
+        "lifeCentreInIsrael": true,
+        "assetsOrBusinessInIsrael": false,
+        "insolvent": true,
+        "orderWouldHelp": false,
+        "restsOnPastDebtOfExistingProceeding": true,
+        "debtAgorot": 10000000,
+        "ceilingAgorot": 17692312,
+        "floorAgorot": 5879437,
+        "individualFiledNoticeUnder7a2": false,
+        "individualAppliedToRegistrar": true,
+        "specialReasons": false
+      },
+      "supports": false
+    }
+  ]
+}

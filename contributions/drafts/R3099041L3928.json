@@ -1,0 +1,106 @@
+{
+  "source": "R3099041L3928:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא בוצע צו שניתן לפי סעיף קטן (א) בתוך התקופה האמורה בסעיף קטן (ד), רשאית היחידה הארצית לאכיפה, הוועדה המקומית או הרשות המקומית המוסמכת לאכיפה, לפי העניין, להרוס את העבודה",
+  "effect": "Section 237(ה) supports giving the enforcement unit, the local committee or the authorised local authority power to demolish the work, or to take reasonable steps to stop the use, when a section 237(א) order was served and not performed within 21 days of service.",
+  "limits": "Models only the power to act after non-performance. Assumes the section 237(א) order was validly issued: a written inspector report, and court approval when over a year has passed since the judicial stop order. Does not model cancellation under section 238, whose effect on execution is not stated in this passage. Does not decide which of the three bodies is the competent one. Does not model the closure period in the second half of 237(ה). Counts the day of service as day 0, so day 21 is still within the period, which is an assumption. Failure of the test leaves other grounds open.",
+  "facts": {
+    "demolitionOrderIssued": "Bool",
+    "orderServed": "Bool",
+    "daysSinceService": "Nat",
+    "workDemolishedOrUseStopped": "Bool"
+  },
+  "when": "demolitionOrderIssued and orderServed and not workDemolishedOrUseStopped and daysSinceService > 21",
+  "requires": "orderServed",
+  "examples": [
+    {
+      "input": {
+        "demolitionOrderIssued": true,
+        "orderServed": true,
+        "daysSinceService": 22,
+        "workDemolishedOrUseStopped": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demolitionOrderIssued": true,
+        "orderServed": true,
+        "daysSinceService": 21,
+        "workDemolishedOrUseStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionOrderIssued": true,
+        "orderServed": true,
+        "daysSinceService": 20,
+        "workDemolishedOrUseStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionOrderIssued": true,
+        "orderServed": true,
+        "daysSinceService": 90,
+        "workDemolishedOrUseStopped": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demolitionOrderIssued": true,
+        "orderServed": true,
+        "daysSinceService": 60,
+        "workDemolishedOrUseStopped": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionOrderIssued": true,
+        "orderServed": true,
+        "daysSinceService": 0,
+        "workDemolishedOrUseStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionOrderIssued": true,
+        "orderServed": false,
+        "daysSinceService": 60,
+        "workDemolishedOrUseStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionOrderIssued": false,
+        "orderServed": true,
+        "daysSinceService": 60,
+        "workDemolishedOrUseStopped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionOrderIssued": true,
+        "orderServed": true,
+        "daysSinceService": 22,
+        "workDemolishedOrUseStopped": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionOrderIssued": true,
+        "orderServed": true,
+        "daysSinceService": 400,
+        "workDemolishedOrUseStopped": false
+      },
+      "supports": true
+    }
+  ]
+}

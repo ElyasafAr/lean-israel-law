@@ -1,0 +1,183 @@
+{
+  "source": "R3099041L5426:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "בסכום של 15,000 שקלים חדשים, ואם הוא תאגיד – בסכום של 30,000 שקלים חדשים",
+  "effect": "For an affordable-housing owner who did not report to the Director as §10(a) or (b) of the Sixth Schedule requires, the base financial sanction under §14(a)(3) is NIS 15,000, or NIS 30,000 if the owner is a corporation.",
+  "limits": "Covers only §14(a)(3), failure to report a permit or an ownership transfer under §10(a) or (b). The other violations in (a) and the higher amounts in (a1), such as rent overcharge in a reduced-price unit, are not modeled. The text says the Director \"may\" (רשאי) impose the sanction, so this is a discretionary power and not a duty. The facts say the duty to report arose and was not met; the Minister's rules on manner and time are not modeled. A person who has transferred ownership may no longer be an owner, so ownerOfAffordableUnits is assumed true when the violation happened. baseAmountNis is the amount written in the text before changes. Annual indexation (§158לח), reduction by regulation (§158לז), additions for a continuing or repeat violation (§158לו) and the notice, hearing and payment steps in §14(b) with §§158לג–158מו are outside this rule. A false result does not mean the owner is free of a sanction.",
+  "facts": {
+    "ownerOfAffordableUnits": "Bool",
+    "receivedPermitWithAffordableUnits": "Bool",
+    "transferredAffordableUnitOwnership": "Bool",
+    "reportedAsRequired": "Bool",
+    "isCorporation": "Bool",
+    "baseAmountNis": "Nat"
+  },
+  "when": "ownerOfAffordableUnits and (receivedPermitWithAffordableUnits or transferredAffordableUnitOwnership) and not reportedAsRequired and ((not isCorporation and baseAmountNis == 15000) or (isCorporation and baseAmountNis == 30000))",
+  "requires": "baseAmountNis > 0 and (isCorporation or baseAmountNis <= 15000)",
+  "examples": [
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": false,
+        "baseAmountNis": 15000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": false,
+        "transferredAffordableUnitOwnership": true,
+        "reportedAsRequired": false,
+        "isCorporation": false,
+        "baseAmountNis": 15000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": true,
+        "reportedAsRequired": false,
+        "isCorporation": false,
+        "baseAmountNis": 15000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": true,
+        "baseAmountNis": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": false,
+        "transferredAffordableUnitOwnership": true,
+        "reportedAsRequired": false,
+        "isCorporation": true,
+        "baseAmountNis": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": true,
+        "baseAmountNis": 15000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": false,
+        "baseAmountNis": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": false,
+        "baseAmountNis": 15001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": false,
+        "baseAmountNis": 14999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": true,
+        "baseAmountNis": 30001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": true,
+        "isCorporation": false,
+        "baseAmountNis": 15000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": true,
+        "reportedAsRequired": true,
+        "isCorporation": true,
+        "baseAmountNis": 30000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": false,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": false,
+        "baseAmountNis": 15000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": false,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": false,
+        "baseAmountNis": 15000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerOfAffordableUnits": true,
+        "receivedPermitWithAffordableUnits": true,
+        "transferredAffordableUnitOwnership": false,
+        "reportedAsRequired": false,
+        "isCorporation": false,
+        "baseAmountNis": 0
+      },
+      "supports": false
+    }
+  ]
+}

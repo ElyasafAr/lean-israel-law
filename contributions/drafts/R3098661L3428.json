@@ -1,0 +1,217 @@
+{
+  "source": "R3098661L3428:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "למרתף ששטחו גדול מ-100 מ\"ר, ומשמש חלק מדירת מגורים, נוסף על דרך המוצא מהבניין או מהדירה, תהיה יציאה אל חוץ הבניין שמתקיימים בה אחד מן התנאים האלה:\n: (1) דלת הנפתחת אל חוץ הבניין;\n: (2) חלון הנפתח אל חוץ הבניין שמתקיימים בו תנאים אלה:\n:: (א) הרוחב הפנוי בפתח אינו פחות מ-60 ס\"מ;\n:: (ב) הגובה הפנוי בפתח אינו פחות מ-60 ס\"מ;\n:: (ג) הפרש הגובה בין אדן החלון למפלס הרצפה הסמוכה אליו לא עולה על 110 ס\"מ;\n:: (ד) חלון ממ\"ד;",
+  "effect": "Tests whether a door, or a safe-room window at least 60 cm wide and high in the clear with its sill at most 110 cm from the floor, opening straight outside counts as the additional exit that item 3.8.16.2 requires for a basement over 100 square metres that is part of a dwelling.",
+  "limits": "Covers paragraphs (1) and (2) only. A door or window into an English court falls under paragraph (3), with its own conditions, and gets no support here. Condition (2)(d) says only 'a safe-room window' inside the list of conditions. It is read literally as one more condition that must be met. The other reading, that a safe-room window is an alternative or an example, stays open, so an ordinary window meeting (a) to (c) is left undecided. Paragraph (1) states no door size, and whether door rules elsewhere in the part (item 3.8.4.1) also apply is not tested. Whether the space is a basement that serves as part of a dwelling, how its area is measured, and whether the exit is in addition to the egress route from the building or dwelling are outside inputs. Area is in whole square decimetres (10000 is 100 square metres), rounded down. Lengths are in whole centimetres, with clear sizes rounded down and the sill difference rounded up. The second schedule cites regulation 17, shown as repealed. Commencement and transition of the 2008 amendment are not in this source. A false result does not establish a breach.",
+  "facts": {
+    "basementServesAsPartOfDwelling": "Bool",
+    "basementAreaSqDm": "Nat",
+    "exitAdditionalToEgressRoute": "Bool",
+    "opensOutsideBuilding": "Bool",
+    "opensIntoEnglishCourt": "Bool",
+    "openingIsDoor": "Bool",
+    "openingIsSafeRoomWindow": "Bool",
+    "windowClearWidthCm": "Nat",
+    "windowClearHeightCm": "Nat",
+    "sillAboveFloorCm": "Nat"
+  },
+  "when": "basementServesAsPartOfDwelling and basementAreaSqDm > 10000 and exitAdditionalToEgressRoute and opensOutsideBuilding and not opensIntoEnglishCourt and (openingIsDoor or (openingIsSafeRoomWindow and windowClearWidthCm >= 60 and windowClearHeightCm >= 60 and sillAboveFloorCm <= 110))",
+  "requires": "basementAreaSqDm > 10000 and not opensIntoEnglishCourt",
+  "examples": [
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 10001,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": true,
+        "openingIsSafeRoomWindow": false,
+        "windowClearWidthCm": 0,
+        "windowClearHeightCm": 0,
+        "sillAboveFloorCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": false,
+        "openingIsSafeRoomWindow": true,
+        "windowClearWidthCm": 60,
+        "windowClearHeightCm": 60,
+        "sillAboveFloorCm": 110
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 10000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": true,
+        "openingIsSafeRoomWindow": false,
+        "windowClearWidthCm": 0,
+        "windowClearHeightCm": 0,
+        "sillAboveFloorCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": false,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": true,
+        "openingIsSafeRoomWindow": false,
+        "windowClearWidthCm": 0,
+        "windowClearHeightCm": 0,
+        "sillAboveFloorCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": false,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": true,
+        "openingIsSafeRoomWindow": false,
+        "windowClearWidthCm": 0,
+        "windowClearHeightCm": 0,
+        "sillAboveFloorCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": false,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": true,
+        "openingIsSafeRoomWindow": false,
+        "windowClearWidthCm": 0,
+        "windowClearHeightCm": 0,
+        "sillAboveFloorCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": true,
+        "openingIsDoor": true,
+        "openingIsSafeRoomWindow": false,
+        "windowClearWidthCm": 0,
+        "windowClearHeightCm": 0,
+        "sillAboveFloorCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": false,
+        "openingIsSafeRoomWindow": false,
+        "windowClearWidthCm": 80,
+        "windowClearHeightCm": 80,
+        "sillAboveFloorCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": false,
+        "openingIsSafeRoomWindow": true,
+        "windowClearWidthCm": 59,
+        "windowClearHeightCm": 60,
+        "sillAboveFloorCm": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": false,
+        "openingIsSafeRoomWindow": true,
+        "windowClearWidthCm": 60,
+        "windowClearHeightCm": 59,
+        "sillAboveFloorCm": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": false,
+        "openingIsSafeRoomWindow": true,
+        "windowClearWidthCm": 60,
+        "windowClearHeightCm": 60,
+        "sillAboveFloorCm": 111
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 20000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": false,
+        "openingIsDoor": false,
+        "openingIsSafeRoomWindow": true,
+        "windowClearWidthCm": 100,
+        "windowClearHeightCm": 120,
+        "sillAboveFloorCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "basementServesAsPartOfDwelling": true,
+        "basementAreaSqDm": 15000,
+        "exitAdditionalToEgressRoute": true,
+        "opensOutsideBuilding": true,
+        "opensIntoEnglishCourt": true,
+        "openingIsDoor": false,
+        "openingIsSafeRoomWindow": true,
+        "windowClearWidthCm": 60,
+        "windowClearHeightCm": 60,
+        "sillAboveFloorCm": 110
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "source": "R3099041L1648:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הוגבלו זכויותיו של פלוני בקרקע מכוח [[סעיף 78]], רשאי שר האוצר לפטרו, פטור מלא או חלקי, מתשלום כל מס המגיע לאוצר המדינה בקשר לאותה קרקע, או לדחות את מועדי תשלומו, ורשאית רשות מקומית לתת פטור מלא או חלקי מתשלום כל ארנונה, מס או תשלום חובה אחר המגיעים לה מפלוני או לדחות את מועד תשלומם, הכל במידה שהדבר נוגע לתקופה שבה הוגבלו הזכויות ובשים לב לקיפוח ההנאה בקרקע מכוח ההגבלות האמורות.",
+  "effect": "Tests whether section 79 lets the Minister of Finance, or a local authority, exempt in full or in part, or defer, a charge of a person whose rights in land were restricted under section 78. The relieved part must fall within the restricted period and the loss of enjoyment of the land must be taken into account.",
+  "limits": "All facts concern the same person, land, charge and restriction. Support means the power is open, not that relief must or should be given, or how much. The rule is only about an exemption or a postponement of payment dates; refunds of sums already paid are not covered. The Minister's limb covers a tax owed to the State Treasury, not other compulsory payments. The local authority's limb covers arnona, tax or another compulsory payment owed to that authority. owedByThatPersonToGrantorSide means owed by that same person to the State Treasury (Minister) or to that authority. Only the Minister's limb says the tax must be connected with that land, so chargeTiedToThatLand is asked only there. The local limb speaks of a charge owed to the authority by that person, and the rule reads no land tie into it; the closing words (restricted period, regard to loss of enjoyment) apply to both limbs. Days are plain day numbers, both ends included. relievedFromDay to relievedToDay is the period that the relieved amount relates to. For a continuing restriction, restrictedToDay is the last day restricted so far; relief in advance for later days is not decided. A single unbroken restriction is assumed, and charges relating to no period are not decided. Whether and when rights were restricted under section 78, including how long its conditions stayed in force, is an external judgment; section 86א(א)(6) keeps section 78 off a compact plan (תכנית מצומצמת). Restrictions from other provisions are not covered. Procedure, delegation and commencement or transition of the 1995 amendment are not modelled.",
+  "facts": {
+    "rightsRestrictedUnderSection78": "Bool",
+    "grantorIsFinanceMinister": "Bool",
+    "grantorIsLocalAuthority": "Bool",
+    "chargeIsTax": "Bool",
+    "chargeIsArnonaOrOtherPayment": "Bool",
+    "owedByThatPersonToGrantorSide": "Bool",
+    "chargeTiedToThatLand": "Bool",
+    "lossOfEnjoymentConsidered": "Bool",
+    "restrictedFromDay": "Nat",
+    "restrictedToDay": "Nat",
+    "relievedFromDay": "Nat",
+    "relievedToDay": "Nat"
+  },
+  "when": "rightsRestrictedUnderSection78 and (grantorIsFinanceMinister and chargeIsTax and chargeTiedToThatLand or grantorIsLocalAuthority and (chargeIsTax or chargeIsArnonaOrOtherPayment)) and owedByThatPersonToGrantorSide and lossOfEnjoymentConsidered and restrictedFromDay <= relievedFromDay and relievedFromDay <= relievedToDay and relievedToDay <= restrictedToDay",
+  "requires": "rightsRestrictedUnderSection78 and restrictedFromDay <= relievedFromDay and relievedToDay <= restrictedToDay",
+  "examples": [
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": false,
+        "grantorIsLocalAuthority": true,
+        "chargeIsTax": false,
+        "chargeIsArnonaOrOtherPayment": true,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": false,
+        "grantorIsLocalAuthority": true,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": false,
+        "chargeIsArnonaOrOtherPayment": true,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": false,
+        "grantorIsLocalAuthority": true,
+        "chargeIsTax": false,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": false,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": false,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": false,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": false,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": false,
+        "grantorIsLocalAuthority": true,
+        "chargeIsTax": false,
+        "chargeIsArnonaOrOtherPayment": true,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": false,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": false,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 150,
+        "relievedToDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 100,
+        "relievedToDay": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 99,
+        "relievedToDay": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 100,
+        "relievedToDay": 401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 400,
+        "relievedToDay": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightsRestrictedUnderSection78": true,
+        "grantorIsFinanceMinister": true,
+        "grantorIsLocalAuthority": false,
+        "chargeIsTax": true,
+        "chargeIsArnonaOrOtherPayment": false,
+        "owedByThatPersonToGrantorSide": true,
+        "chargeTiedToThatLand": true,
+        "lossOfEnjoymentConsidered": true,
+        "restrictedFromDay": 100,
+        "restrictedToDay": 400,
+        "relievedFromDay": 300,
+        "relievedToDay": 150
+      },
+      "supports": false
+    }
+  ]
+}

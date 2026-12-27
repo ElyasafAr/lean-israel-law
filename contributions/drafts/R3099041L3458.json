@@ -1,0 +1,128 @@
+{
+  "source": "R3099041L3458:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הסמכות לדרוש הפקדת כתב שיפוי כאמור בסעיף קטן (א) תהיה נתונה גם לוועדה מקומית הדנה בבקשה למתן היתר מכוח תכנית שבה נדרש אישור מוסד תכנון שאינו רשות רישוי, לפי שיקול דעתו, כתנאי למתן ההיתר, ובלבד שנקבעה בתכנית הוראה המתירה זאת, והכול לגבי אותו חלק של הבקשה שנדרש לאישור כאמור; ואולם לעניין תכנית כאמור שאושרה לפני המועד הקובע, תהיה רשאית הוועדה המקומית לדרוש כתב שיפוי כאמור בסעיף קטן זה, אף אם לא נקבעה באותה תכנית הוראה המתירה זאת.",
+  "effect": "Tests whether §197א(ב) lets a local committee make an indemnity letter against §197 claims a condition of a permit under a plan that needs a non-licensing planning institution's approval, limited to the part needing it. The plan must either contain a provision permitting this or have been approved before 15 December 2016.",
+  "limits": "Covers only subsection (ב). The powers in (א)(1) (plan deposit or approval) and (א)(2) (permit, where a plan approved before 15 December 2016 has a permitting provision) are not modelled, and §202ב separately requires a letter for cellular facilities, so a false result does not show that no letter may be required. All inputs concern one permit application, its plan and the letter demanded; the letter may be full or partial. planRequiresOtherInstitutionApproval means the plan requires, for some part of this application, the approval at its discretion of a planning institution that is not a licensing authority. planApprovalDateYmd is the day that same plan was approved, a valid date as YYYYMMDD; the determining date itself is not before it. concessionaireInConcessionArea is the §255יב exclusion of chapter 9 for the Dead Sea concessionaire in the concession area. Reading 'local committee' to include a body holding its powers, such as a special committee, is an assumption. Whether the considerations listed in (א)(1) bind this discretion is open. The uniform form under (ג), the committee's choice whether to require a letter, and the amending law's commencement and transition for pending applications are not checked. Current force was not checked.",
+  "facts": {
+    "localCommitteeHearsApplication": "Bool",
+    "planRequiresOtherInstitutionApproval": "Bool",
+    "demandLimitedToPartNeedingApproval": "Bool",
+    "planHasPermittingProvision": "Bool",
+    "planApprovalDateYmd": "Nat",
+    "concessionaireInConcessionArea": "Bool"
+  },
+  "when": "localCommitteeHearsApplication and planRequiresOtherInstitutionApproval and demandLimitedToPartNeedingApproval and (planHasPermittingProvision or planApprovalDateYmd < 20161215) and not concessionaireInConcessionArea",
+  "requires": "planHasPermittingProvision or planApprovalDateYmd < 20161215",
+  "examples": [
+    {
+      "input": {
+        "localCommitteeHearsApplication": true,
+        "planRequiresOtherInstitutionApproval": true,
+        "demandLimitedToPartNeedingApproval": true,
+        "planHasPermittingProvision": true,
+        "planApprovalDateYmd": 20200101,
+        "concessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localCommitteeHearsApplication": true,
+        "planRequiresOtherInstitutionApproval": true,
+        "demandLimitedToPartNeedingApproval": true,
+        "planHasPermittingProvision": false,
+        "planApprovalDateYmd": 20200101,
+        "concessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeHearsApplication": true,
+        "planRequiresOtherInstitutionApproval": true,
+        "demandLimitedToPartNeedingApproval": true,
+        "planHasPermittingProvision": false,
+        "planApprovalDateYmd": 20161214,
+        "concessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localCommitteeHearsApplication": true,
+        "planRequiresOtherInstitutionApproval": true,
+        "demandLimitedToPartNeedingApproval": true,
+        "planHasPermittingProvision": false,
+        "planApprovalDateYmd": 20161215,
+        "concessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeHearsApplication": true,
+        "planRequiresOtherInstitutionApproval": true,
+        "demandLimitedToPartNeedingApproval": true,
+        "planHasPermittingProvision": true,
+        "planApprovalDateYmd": 20161215,
+        "concessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localCommitteeHearsApplication": true,
+        "planRequiresOtherInstitutionApproval": true,
+        "demandLimitedToPartNeedingApproval": true,
+        "planHasPermittingProvision": true,
+        "planApprovalDateYmd": 20100101,
+        "concessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localCommitteeHearsApplication": false,
+        "planRequiresOtherInstitutionApproval": true,
+        "demandLimitedToPartNeedingApproval": true,
+        "planHasPermittingProvision": true,
+        "planApprovalDateYmd": 20100101,
+        "concessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeHearsApplication": true,
+        "planRequiresOtherInstitutionApproval": false,
+        "demandLimitedToPartNeedingApproval": true,
+        "planHasPermittingProvision": true,
+        "planApprovalDateYmd": 20100101,
+        "concessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeHearsApplication": true,
+        "planRequiresOtherInstitutionApproval": true,
+        "demandLimitedToPartNeedingApproval": false,
+        "planHasPermittingProvision": true,
+        "planApprovalDateYmd": 20100101,
+        "concessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localCommitteeHearsApplication": true,
+        "planRequiresOtherInstitutionApproval": true,
+        "demandLimitedToPartNeedingApproval": true,
+        "planHasPermittingProvision": true,
+        "planApprovalDateYmd": 20100101,
+        "concessionaireInConcessionArea": true
+      },
+      "supports": false
+    }
+  ]
+}

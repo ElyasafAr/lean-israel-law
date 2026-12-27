@@ -1,0 +1,117 @@
+{
+  "source": "R3024042L457:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "רשות הרישוי תשלח בכל עת לאחר קבלת החלטה כאמור [[בתקנה 42]] ולא יאוחר מ-10 ימים מיום קבלת דוח עורך הבקשה כאמור [[בתקנה 52]] או מיום אישור המהנדס לפי [[תקנה 47(3)]], לפי העניין, את פירוט החיובים",
+  "effect": "Sending the breakdown of charges falls within regulation 54's time window: after the decision, and no later than 10 working days (regulation 1) from the editor's report (regulation 52) or from the engineer's approval (regulation 47(3)), as applicable.",
+  "limits": "Timing only, not the content of the charges under section 145(d) of the Law. Assumes the regulation 42 decision approves the application. noInstituteTrack is an external classification: true uses the regulation 47(3) approval, false the regulation 52 report; the other count is ignored. Both counts use regulation 1 days: working days, excluding the licensing authority's summer recess of 1-31 August (the pinned text omits the numeral 1), less days that regulation 9 removes. A count is 0 if the breakdown went on or before that event. licensedPermitGiverRoute: filed through a licensed permit-giver (Part 12b1). It is excluded because reg 119כה does not apply reg 54 there; reg 119יט sets a separate 45-day rule, although reg 119יח(c) treats filing as the regulation 42 decision. Does not cover the effect of late sending.",
+  "facts": {
+    "licensedPermitGiverRoute": "Bool",
+    "sentAfterDecision": "Bool",
+    "noInstituteTrack": "Bool",
+    "workDaysAfterReport": "Nat",
+    "workDaysAfterApproval": "Nat"
+  },
+  "when": "not licensedPermitGiverRoute and sentAfterDecision and ((not noInstituteTrack and workDaysAfterReport <= 10) or (noInstituteTrack and workDaysAfterApproval <= 10))",
+  "requires": "(noInstituteTrack or workDaysAfterReport <= 10) and (not noInstituteTrack or workDaysAfterApproval <= 10)",
+  "examples": [
+    {
+      "input": {
+        "licensedPermitGiverRoute": false,
+        "sentAfterDecision": true,
+        "noInstituteTrack": false,
+        "workDaysAfterReport": 10,
+        "workDaysAfterApproval": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedPermitGiverRoute": false,
+        "sentAfterDecision": true,
+        "noInstituteTrack": false,
+        "workDaysAfterReport": 11,
+        "workDaysAfterApproval": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedPermitGiverRoute": false,
+        "sentAfterDecision": true,
+        "noInstituteTrack": true,
+        "workDaysAfterReport": 0,
+        "workDaysAfterApproval": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedPermitGiverRoute": false,
+        "sentAfterDecision": true,
+        "noInstituteTrack": true,
+        "workDaysAfterReport": 0,
+        "workDaysAfterApproval": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedPermitGiverRoute": false,
+        "sentAfterDecision": true,
+        "noInstituteTrack": true,
+        "workDaysAfterReport": 30,
+        "workDaysAfterApproval": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedPermitGiverRoute": false,
+        "sentAfterDecision": true,
+        "noInstituteTrack": false,
+        "workDaysAfterReport": 12,
+        "workDaysAfterApproval": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedPermitGiverRoute": false,
+        "sentAfterDecision": true,
+        "noInstituteTrack": true,
+        "workDaysAfterReport": 2,
+        "workDaysAfterApproval": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedPermitGiverRoute": false,
+        "sentAfterDecision": false,
+        "noInstituteTrack": false,
+        "workDaysAfterReport": 0,
+        "workDaysAfterApproval": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensedPermitGiverRoute": false,
+        "sentAfterDecision": true,
+        "noInstituteTrack": false,
+        "workDaysAfterReport": 0,
+        "workDaysAfterApproval": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensedPermitGiverRoute": true,
+        "sentAfterDecision": true,
+        "noInstituteTrack": false,
+        "workDaysAfterReport": 10,
+        "workDaysAfterApproval": 0
+      },
+      "supports": false
+    }
+  ]
+}

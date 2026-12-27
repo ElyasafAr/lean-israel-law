@@ -1,0 +1,117 @@
+{
+  "source": "R2962156L40:43672b2844eca54d0caaabad9b76e43d1a60d10a71f61a20825cc9044c5522c3",
+  "quote": "עסקה במקרקעין טעונה רישום; העסקה נגמרת ברישום, ורואים את השעה שבה אישר הרשם את העסקה לרישום כשעת הרישום.\n: (ב) עסקה שלא נגמרה ברישום רואים אותה כהתחייבות לעשות עסקה",
+  "effect": "A land transaction that needs registration and is not yet completed by registration at the time asked about is treated as an undertaking to make a transaction.",
+  "limits": "Under §7(a) the time the registrar approved the transaction for registration counts as the time of registration. So a transaction not approved, or asked about before the approval time, is treated as not completed. At or after that time this draft does not support the effect. It does not decide the case of an approval that is later withdrawn or never entered in the register. Both times use one common clock, and the approval time is ignored when there was no approval. Exemption from registration is an external input, for example a short lease within §79(a) and (b), a short gratuitous loan of land (§83 applying §79) or a special law (§163). How §83 carries §79 over to a loan is an external judgment. Transactions made before the Law began on 1 January 1970 stay under the earlier law (§§166(a), 169). Whether the resulting undertaking meets the writing rule of §8, remedies and third-party priority (§§9, 10, 127) are not modeled.",
+  "facts": {
+    "isLandTransaction": "Bool",
+    "madeBeforeLawBegan": "Bool",
+    "exemptFromRegistration": "Bool",
+    "approvedForRegistration": "Bool",
+    "approvalTime": "Nat",
+    "askedTime": "Nat"
+  },
+  "when": "isLandTransaction and not madeBeforeLawBegan and not exemptFromRegistration and (not approvedForRegistration or askedTime < approvalTime)",
+  "requires": "not approvedForRegistration or askedTime < approvalTime",
+  "examples": [
+    {
+      "input": {
+        "isLandTransaction": true,
+        "madeBeforeLawBegan": false,
+        "exemptFromRegistration": false,
+        "approvedForRegistration": false,
+        "approvalTime": 0,
+        "askedTime": 700
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLandTransaction": true,
+        "madeBeforeLawBegan": false,
+        "exemptFromRegistration": false,
+        "approvedForRegistration": true,
+        "approvalTime": 600,
+        "askedTime": 599
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLandTransaction": true,
+        "madeBeforeLawBegan": false,
+        "exemptFromRegistration": false,
+        "approvedForRegistration": true,
+        "approvalTime": 600,
+        "askedTime": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandTransaction": true,
+        "madeBeforeLawBegan": false,
+        "exemptFromRegistration": false,
+        "approvedForRegistration": true,
+        "approvalTime": 600,
+        "askedTime": 601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandTransaction": true,
+        "madeBeforeLawBegan": false,
+        "exemptFromRegistration": true,
+        "approvedForRegistration": false,
+        "approvalTime": 0,
+        "askedTime": 700
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandTransaction": true,
+        "madeBeforeLawBegan": true,
+        "exemptFromRegistration": false,
+        "approvedForRegistration": false,
+        "approvalTime": 0,
+        "askedTime": 700
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandTransaction": false,
+        "madeBeforeLawBegan": false,
+        "exemptFromRegistration": false,
+        "approvedForRegistration": false,
+        "approvalTime": 0,
+        "askedTime": 700
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandTransaction": true,
+        "madeBeforeLawBegan": false,
+        "exemptFromRegistration": false,
+        "approvedForRegistration": false,
+        "approvalTime": 800,
+        "askedTime": 900
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLandTransaction": true,
+        "madeBeforeLawBegan": false,
+        "exemptFromRegistration": false,
+        "approvedForRegistration": false,
+        "approvalTime": 900,
+        "askedTime": 800
+      },
+      "supports": true
+    }
+  ]
+}

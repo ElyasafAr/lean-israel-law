@@ -2,39 +2,67 @@
   "source": "R3081331L74:663834502b00a2f131e3be7be899c06aee8fc75a587d9128ef2c0fc3b1355d38",
   "quote": "היה הביטוח למספר שנים ודמי הביטוח נקבעו בסכום כולל, ישולמו בשיעורים שנתיים שווים בראשית כל שנת ביטוח",
   "effect": "The premium is paid in equal annual instalments at the start of each insurance year.",
-  "limits": "Covers §14(ב). Payment at contract formation or for periodic premiums under §14(א), and any different agreement, are not modeled.",
+  "limits": "Covers §14(ב). Payment at contract formation or for periodic premiums under §14(א), and any different agreement, are not modeled. Section 72(a) excludes reinsurance and marine or aviation insurance for this provision. The preserved provisions (§62 or §§62 and 69) are separate. Assume no displacing order or special law.",
   "facts": {
     "insuranceYears": "Nat",
-    "premiumSetAsTotalSum": "Bool"
+    "premiumSetAsTotalSum": "Bool",
+    "reinsuranceContract": "Bool",
+    "marineOrAviationInsurance": "Bool"
   },
-  "when": "insuranceYears >= 2 and premiumSetAsTotalSum",
+  "when": "(insuranceYears >= 2 and premiumSetAsTotalSum) and not (reinsuranceContract or marineOrAviationInsurance)",
   "requires": "insuranceYears >= 2",
   "examples": [
     {
       "input": {
         "insuranceYears": 3,
-        "premiumSetAsTotalSum": true
+        "premiumSetAsTotalSum": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
     {
       "input": {
         "insuranceYears": 2,
-        "premiumSetAsTotalSum": true
+        "premiumSetAsTotalSum": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": true
     },
     {
       "input": {
         "insuranceYears": 1,
-        "premiumSetAsTotalSum": true
+        "premiumSetAsTotalSum": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
       },
       "supports": false
     },
     {
       "input": {
         "insuranceYears": 3,
-        "premiumSetAsTotalSum": false
+        "premiumSetAsTotalSum": false,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuranceYears": 3,
+        "premiumSetAsTotalSum": true,
+        "reinsuranceContract": true,
+        "marineOrAviationInsurance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuranceYears": 3,
+        "premiumSetAsTotalSum": true,
+        "reinsuranceContract": false,
+        "marineOrAviationInsurance": true
       },
       "supports": false
     }

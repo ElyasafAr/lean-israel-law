@@ -1,0 +1,124 @@
+{
+  "source": "R3098661L6648:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(ב) על אף האמור בפרט משנה (א), יכול שמקום חניה נגיש יהיה במידות של מקום חניה רגיל ובלבד שיתקיימו בו תנאים אלה:\n:: (1) מקום החניה צמוד ומקביל למיסעה או לדרך נגישה המצויה באותו מפלס;\n:: (2) היה למעבר המשמש חלק ממקום חניה נגיש, קטע משופע, יימצא קטע זה בצמוד למדרכה ואורכו לא יעלה על שליש מאורכו של מקום החניה",
+  "effect": "An accessible parking space in a new residential building may have the dimensions of a regular parking space under the exception in item 8.273(b).",
+  "limits": "Models only the exception in sub-item (b). A negative result does not mean the space is unlawful: it may still comply with the dimensions of Israeli Standard 1918 part 2 under sub-item (a), subject to item 8.274(a), neither of which is modeled. The new-residential-building scope is read from sub-item (a), to which (b) is an exception. Whether the space is adjacent and parallel to a roadway or accessible route on the same level, what counts as the passage that forms part of the space, its sloped segment and the sidewalk are external judgments. The one-third limit is read as applying to the length of the sloped segment compared with the length of the parking space, both measured in centimetres; exactly one third is allowed. Diagrams 8.273a and 8.273b, referred to by the text, are omitted from the pinned source and are not modeled. The maximum slope of the space in item 8.272 and other accessibility requirements are not addressed.",
+  "facts": {
+    "inNewResidentialBuilding": "Bool",
+    "adjacentToRoadwayOrAccessibleRoute": "Bool",
+    "parallelToRoadwayOrAccessibleRoute": "Bool",
+    "roadwayOrRouteOnSameLevel": "Bool",
+    "passageHasSlopedSegment": "Bool",
+    "slopedSegmentAdjacentToSidewalk": "Bool",
+    "slopedSegmentLengthCm": "Nat",
+    "parkingSpaceLengthCm": "Nat"
+  },
+  "when": "inNewResidentialBuilding and adjacentToRoadwayOrAccessibleRoute and parallelToRoadwayOrAccessibleRoute and roadwayOrRouteOnSameLevel and (not passageHasSlopedSegment or (slopedSegmentAdjacentToSidewalk and slopedSegmentLengthCm * 3 <= parkingSpaceLengthCm))",
+  "requires": "adjacentToRoadwayOrAccessibleRoute and parallelToRoadwayOrAccessibleRoute and roadwayOrRouteOnSameLevel",
+  "examples": [
+    {
+      "input": {
+        "inNewResidentialBuilding": true,
+        "adjacentToRoadwayOrAccessibleRoute": true,
+        "parallelToRoadwayOrAccessibleRoute": true,
+        "roadwayOrRouteOnSameLevel": true,
+        "passageHasSlopedSegment": false,
+        "slopedSegmentAdjacentToSidewalk": false,
+        "slopedSegmentLengthCm": 0,
+        "parkingSpaceLengthCm": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inNewResidentialBuilding": true,
+        "adjacentToRoadwayOrAccessibleRoute": true,
+        "parallelToRoadwayOrAccessibleRoute": true,
+        "roadwayOrRouteOnSameLevel": true,
+        "passageHasSlopedSegment": true,
+        "slopedSegmentAdjacentToSidewalk": true,
+        "slopedSegmentLengthCm": 200,
+        "parkingSpaceLengthCm": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inNewResidentialBuilding": true,
+        "adjacentToRoadwayOrAccessibleRoute": true,
+        "parallelToRoadwayOrAccessibleRoute": true,
+        "roadwayOrRouteOnSameLevel": true,
+        "passageHasSlopedSegment": true,
+        "slopedSegmentAdjacentToSidewalk": true,
+        "slopedSegmentLengthCm": 201,
+        "parkingSpaceLengthCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inNewResidentialBuilding": true,
+        "adjacentToRoadwayOrAccessibleRoute": true,
+        "parallelToRoadwayOrAccessibleRoute": true,
+        "roadwayOrRouteOnSameLevel": true,
+        "passageHasSlopedSegment": true,
+        "slopedSegmentAdjacentToSidewalk": false,
+        "slopedSegmentLengthCm": 100,
+        "parkingSpaceLengthCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inNewResidentialBuilding": true,
+        "adjacentToRoadwayOrAccessibleRoute": false,
+        "parallelToRoadwayOrAccessibleRoute": true,
+        "roadwayOrRouteOnSameLevel": true,
+        "passageHasSlopedSegment": false,
+        "slopedSegmentAdjacentToSidewalk": false,
+        "slopedSegmentLengthCm": 0,
+        "parkingSpaceLengthCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inNewResidentialBuilding": true,
+        "adjacentToRoadwayOrAccessibleRoute": true,
+        "parallelToRoadwayOrAccessibleRoute": false,
+        "roadwayOrRouteOnSameLevel": true,
+        "passageHasSlopedSegment": false,
+        "slopedSegmentAdjacentToSidewalk": false,
+        "slopedSegmentLengthCm": 0,
+        "parkingSpaceLengthCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inNewResidentialBuilding": true,
+        "adjacentToRoadwayOrAccessibleRoute": true,
+        "parallelToRoadwayOrAccessibleRoute": true,
+        "roadwayOrRouteOnSameLevel": false,
+        "passageHasSlopedSegment": false,
+        "slopedSegmentAdjacentToSidewalk": false,
+        "slopedSegmentLengthCm": 0,
+        "parkingSpaceLengthCm": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inNewResidentialBuilding": false,
+        "adjacentToRoadwayOrAccessibleRoute": true,
+        "parallelToRoadwayOrAccessibleRoute": true,
+        "roadwayOrRouteOnSameLevel": true,
+        "passageHasSlopedSegment": false,
+        "slopedSegmentAdjacentToSidewalk": false,
+        "slopedSegmentLengthCm": 0,
+        "parkingSpaceLengthCm": 600
+      },
+      "supports": false
+    }
+  ]
+}

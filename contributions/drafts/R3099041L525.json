@@ -1,0 +1,203 @@
+{
+  "source": "R3099041L525:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הוראות [[סעיפים 12א(ב1)]], [[12ב(ב), (ג) ו־(ד)(1)]], [[12ד]] [[ו־12ה(א)]] יחולו על ועדת הערר לפיצויים ולהיטל השבחה, בשינויים המחויבים.",
+  "effect": "Tests whether a non-chair member of a compensation and betterment levy appeals committee whose seven-year term has ended continues to serve under s.12a(b1), as applied by s.12h, because no replacement has yet been appointed. The s.44c bar on serving with a likely frequent conflict of interest is applied.",
+  "limits": "Models only the holdover clause of §12א(ב1), which §12ח applies to this committee with necessary changes, together with the bar in §44ג. All facts refer to one member of one district's committee on the observation day. Assumes the member was appointed for the single seven-year term; appointments predating that rule and the transition provisions of the amendments are not modelled. §44ג bars both starting and continuing to serve as a member of a planning institution for a person likely, directly or indirectly, to be frequently in a conflict of interest, personal or through a relative. Applying it assumes this committee is a planning institution (מוסד תכנון) as defined in s.1: any authority with power over plans or permits. Whether such a conflict is likely, including under circumstances set by the Interior Minister with the Justice Minister's consent, is an external judgment given as an input. Office ended on another ground means, for example, resignation, removal or lapse of membership; whether such a ground exists is decided outside the rule. Whether losing an appointment condition of §12ו after appointment ends service is not tested. On the day a successor is appointed the rule claims nothing. It does not decide reappointment, the validity of the committee's composition or of its decisions, or the other provisions that §12ח applies. A false result does not mean the person is out of office, for example while the term is still running.",
+  "facts": {
+    "levyAppealsCommitteeMember": "Bool",
+    "appointedForSevenYearTerm": "Bool",
+    "committeeChair": "Bool",
+    "officeEndedOnOtherGround": "Bool",
+    "likelyInFrequentConflictOfInterest": "Bool",
+    "termLastDay": "Nat",
+    "observationDay": "Nat",
+    "successorAppointed": "Bool",
+    "successorAppointmentDay": "Nat"
+  },
+  "when": "levyAppealsCommitteeMember and appointedForSevenYearTerm and not committeeChair and not officeEndedOnOtherGround and not likelyInFrequentConflictOfInterest and observationDay > termLastDay and (not successorAppointed or observationDay < successorAppointmentDay)",
+  "requires": "observationDay > termLastDay and not likelyInFrequentConflictOfInterest",
+  "examples": [
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": false,
+        "successorAppointmentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 101,
+        "successorAppointed": false,
+        "successorAppointmentDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 100,
+        "successorAppointed": false,
+        "successorAppointmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 60,
+        "successorAppointed": false,
+        "successorAppointmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": true,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": false,
+        "successorAppointmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": false,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": false,
+        "successorAppointmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": false,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": false,
+        "successorAppointmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": true,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": false,
+        "successorAppointmentDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": true,
+        "successorAppointmentDay": 131
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": true,
+        "successorAppointmentDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": true,
+        "successorAppointmentDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": true,
+        "successorAppointmentDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "levyAppealsCommitteeMember": true,
+        "appointedForSevenYearTerm": true,
+        "committeeChair": false,
+        "officeEndedOnOtherGround": false,
+        "likelyInFrequentConflictOfInterest": true,
+        "termLastDay": 100,
+        "observationDay": 130,
+        "successorAppointed": false,
+        "successorAppointmentDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

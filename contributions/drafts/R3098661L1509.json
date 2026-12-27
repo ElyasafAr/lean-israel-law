@@ -1,0 +1,189 @@
+{
+  "source": "R3098661L1509:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) בכל קומה נגישה לאנשים עם מוגבלויות יותקן אזור מחסה; שטח אזור מחסה בעבור תפוסה של כל 200 איש או חלק ממנה יהיה במידות של 120×80 סנטימטרים לפחות; שטח זה מיועד לאדם בכיסא גלגלים או אדם עם כל מוגבלות אחרת; השטח יהיה נוסף על הרוחב הנדרש לדרך המוצא כמתואר בתרשים 3.2.11.1 ב'.\n: (ב) פרט (א) לא יחול על קומה שהיציאה ממנה אל מחוץ לבניין איננה דורשת שימוש במדרגות.",
+  "effect": "שטח אזור המחסה בקומה עומד בדרישת פרט 3.2.11.6(א).",
+  "limits": "accessibleFloor מציין קומה נגישה לאנשים עם מוגבלויות. exitNeedsStairs מציין שהיציאה מהקומה אל מחוץ לבניין דורשת שימוש במדרגות; אחרת פרט משנה (ב) מוציא את הקומה מהדרישה, והכלל אינו מכריע לגביה. occupancy היא התפוסה שאזור המחסה נדרש לשרת בקומה. spaces סופר שטחים נפרדים שאינם חופפים, כל אחד במידות 120 על 80 סנטימטרים לפחות: אחד לכל 200 איש או חלק מהם. outsideRouteWidth מציין שכל השטחים הם נוסף על הרוחב הנדרש לדרך המוצא. dwellingAsRefuge מציין דירת מגורים המשמשת אזור מחסה, שפרט 3.8.14.2 פוטר מהפרט הזה; הכלל אינו מכריע לגביה. refugeArea מציין אזור מחסה כהגדרתו, המשמש חלק מדרך מוצא נגישה; סוג החלל לפי פרט 3.2.11.1 אינו נבדק. otherArrangement מציין הסדר מיוחד, פטור או הוראה אחרת שמשנים את הדרישה הנבדקת, לא נמצאה הוראה כזו בחיפוש בתוספת השנייה, והעובדה נשמרת למקרה שקיימת. אז הכלל אינו מכריע. המדידות, האישורים והסיווגים נקבעים מחוץ למודל. תוצאה שלילית אינה מוכיחה הפרה. לא נבחנו תחילה ותחולה בזמן.",
+  "facts": {
+    "refugeArea": "Bool",
+    "otherArrangement": "Bool",
+    "dwellingAsRefuge": "Bool",
+    "accessibleFloor": "Bool",
+    "exitNeedsStairs": "Bool",
+    "occupancy": "Nat",
+    "spaces": "Nat",
+    "outsideRouteWidth": "Bool"
+  },
+  "when": "refugeArea and not otherArrangement and not dwellingAsRefuge and accessibleFloor and exitNeedsStairs and occupancy > 0 and occupancy <= spaces * 200 and outsideRouteWidth",
+  "requires": "spaces > 0 and occupancy <= spaces * 200",
+  "examples": [
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 150,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refugeArea": false,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 150,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": true,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 150,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": true,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 150,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 200,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 201,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 201,
+        "spaces": 2,
+        "outsideRouteWidth": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 1,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 0,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 150,
+        "spaces": 0,
+        "outsideRouteWidth": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": false,
+        "exitNeedsStairs": true,
+        "occupancy": 150,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": false,
+        "occupancy": 150,
+        "spaces": 1,
+        "outsideRouteWidth": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refugeArea": true,
+        "otherArrangement": false,
+        "dwellingAsRefuge": false,
+        "accessibleFloor": true,
+        "exitNeedsStairs": true,
+        "occupancy": 150,
+        "spaces": 1,
+        "outsideRouteWidth": false
+      },
+      "supports": false
+    }
+  ]
+}

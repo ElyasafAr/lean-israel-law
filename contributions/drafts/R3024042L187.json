@@ -1,0 +1,142 @@
+{
+  "source": "R3024042L187:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "נקלטה בקשה לקבלת מידע להיתר, ימסור המהנדס את המידע להיתר על המקרקעין שלגביהם הוגשה הבקשה כמפורט להלן, לפי העניין, וככל שקיים בידיו, בתוך 30 ימים מיום קליטת הבקשה",
+  "effect": "The engineer missed the 30-day period of reg. 20(a) for delivering the permit information of an absorbed request. The model tests only the timing: the request was absorbed, the engineer holds information of the kinds listed in 20(a), and more than 30 counted days passed from absorption until all of that held information was delivered (or until today, if it was not yet delivered). Delivery on day 30 is still in time. Days that reg. 9 excludes from the count extend the period day for day. It does not decide the content of the information, a refund of the fee or the applicant's right to file without it.",
+  "limits": "Sufficient condition for a missed 20(a) period only. A false result means that this passage alone does not show a missed period; it does not show compliance. Quote: the opening of 20(a), up to the 30 days from the day of absorption. The list of items (1)-(21) is not tested, so the model cannot say whether any one listed item was held or delivered. engineerHoldsListedInfo is an external judgment that some information of the listed kinds was in the engineer's possession, because the text says 'וככל שקיים בידיו' and 'לפי העניין'. If the engineer holds no such information, this passage creates nothing to deliver in time. Partial delivery is not modelled: elapsedDays runs until all held information was delivered. requestAbsorbed must include a request that is deemed absorbed after five days of silence under reg. 15(c); that rule is outside the quote. A request found deficient under regs. 11 or 12 still triggers 20(a) once absorbed; 20(c) governs what is then delivered and is not modelled. elapsedDays counts whole days from the day of absorption. The text does not say whether the day of absorption itself is counted; the model counts day 30 as in time and day 31 as late. The text says 'ימים' without calendar or working days; the model assumes calendar days. notCountedDays is the number of days that reg. 9 excludes from the day count (long system outages, the three days after a software update, an approved major event). Reg. 9 is outside the quote and is taken as an external input. A competing reading counts 30 days from submission of the request, not from absorption; the model follows the quoted text (from absorption). Not modelled: the later periods of regs. 21(d) and 22(a), the effect of late delivery under reg. 24, the fee refund under reg. 25, the validity of the information under reg. 23 and whether these regulations apply to the land today (the text has many amendments). Another ground may still show that the period was missed.",
+  "facts": {
+    "requestAbsorbed": "Bool",
+    "engineerHoldsListedInfo": "Bool",
+    "elapsedDays": "Nat",
+    "notCountedDays": "Nat"
+  },
+  "when": "requestAbsorbed and engineerHoldsListedInfo and elapsedDays > 30 + notCountedDays",
+  "requires": "elapsedDays > 30",
+  "examples": [
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 31,
+        "notCountedDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 30,
+        "notCountedDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 29,
+        "notCountedDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 45,
+        "notCountedDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 45,
+        "notCountedDays": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 46,
+        "notCountedDays": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestAbsorbed": false,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 40,
+        "notCountedDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": false,
+        "elapsedDays": 40,
+        "notCountedDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 0,
+        "notCountedDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 31,
+        "notCountedDays": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 32,
+        "notCountedDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 100,
+        "notCountedDays": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 2,
+        "notCountedDays": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestAbsorbed": true,
+        "engineerHoldsListedInfo": true,
+        "elapsedDays": 60,
+        "notCountedDays": 0
+      },
+      "supports": true
+    }
+  ]
+}

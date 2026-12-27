@@ -153,7 +153,7 @@ def render(text, counts, special):
 def write_site(out, counts, special, verified, laws):
     rules, proofs = rule_data()
     data = findings(counts, verified)
-    shutil.copytree(SRC, out, ignore=shutil.ignore_patterns("layout.html"))
+    shutil.copytree(SRC, out, ignore=shutil.ignore_patterns("layout.html", "task-controls.html"))
     catalog = json.dumps(CATEGORIES, ensure_ascii=False, separators=(",", ":"))
     browse = out / "browse.js"
     browse.write_text(f"window.FINDING_CATEGORIES = {catalog};\n" + browse.read_text(encoding="utf-8"),
@@ -193,6 +193,12 @@ def write_site(out, counts, special, verified, laws):
             ("brief.css", "bills.js", "claims.js", "pension-links.js", "pension-model.js"))).hexdigest()[:10],
         "impact_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
             ("impact.js", "impact.css", "pension-model.js", "pension-links.js"))).hexdigest()[:10],
+        "translation_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
+            ("translation.js","translation.css","translation-data.json","translation-evidence.zip"))).hexdigest()[:10],
+        "consequences_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
+            ("consequences.js", "consequences.css", "consequences-data.json", "consequences-evidence.zip"))).hexdigest()[:10],
+        "discovery_version": hashlib.sha256(b"".join((SRC / name).read_bytes() for name in
+            ("discovery.js", "discovery.css", "discovery-data.json", "discovery-evidence.zip"))).hexdigest()[:10],
         "definitions_version": hashlib.sha256(b"".join(
             [(SRC / name).read_bytes() for name in ("definitions.js", "definitions-core.js", "definitions.css")] +
             [(SITE / "data/definitions/manifest.json").read_bytes()])).hexdigest()[:10],
@@ -201,6 +207,7 @@ def write_site(out, counts, special, verified, laws):
         "definition_missed": f'{defined["skipped"].get("marked line without a recognized pattern", 0):,}',
         "title_groups": f'{data["external"]["total"]:,}',
         "review_data": review_data,
+        "task_controls": (SRC / "task-controls.html").read_text(encoding="utf-8").strip(),
         "lean_version": escape(toolchain.removeprefix("leanprover/lean4:v")),
         "validation": progress(laws),
         "pension_catalog": json.dumps(read_json(SRC / "api/v1/pensions.json"),
@@ -225,13 +232,19 @@ def write_site(out, counts, special, verified, laws):
         page = path.stem
         content = path.read_text(encoding="utf-8")
         special["title"] = {"index": "", "claims": "Claim verification · ", "bills": "Legislative impact · ", "impact": "Pension simulator · ", "findings": "Findings · ", "laws": "Legislation · ", "definitions": "Definitions · ",
-                            "review": "Review · ", "rules": "Calculators · "}[page] + "Lean Israel Law"
+                            "translation": "Hebrew to Lean · ", "consequences": "Consequences and priorities · ", "discovery": "Z3 rule discovery · ", "review": "Review · ", "rules": "Calculators · "}[page] + "Lean Israel Law"
         special["page_css"] = (f'<link rel="stylesheet" href="{page}.css?v={special["assets"]}">'
                                if page in ("rules", "review") else "")
         if page in ("bills", "claims"):
             special["page_css"] = f'<link rel="stylesheet" href="brief.css?v={special["brief_version"]}">'
         if page == "definitions":
             special["page_css"] = f'<link rel="stylesheet" href="definitions.css?v={special["definitions_version"]}">'
+        if page == "translation":
+            special["page_css"] = f'<link rel="stylesheet" href="translation.css?v={special["translation_version"]}">'
+        if page == "consequences":
+            special["page_css"] = f'<link rel="stylesheet" href="consequences.css?v={special["consequences_version"]}">'
+        if page == "discovery":
+            special["page_css"] = f'<link rel="stylesheet" href="discovery.css?v={special["discovery_version"]}">'
         if page == "impact":
             special["page_css"] = f'<link rel="stylesheet" href="impact.css?v={special["impact_version"]}">'
         html = layout.replace("{{content}}", content).replace("{{page}}", page)

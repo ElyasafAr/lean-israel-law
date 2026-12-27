@@ -1,0 +1,124 @@
+{
+  "source": "R3084725L874:6ffcb254f3be3cb466926548d2171cde2e8e3578ff5f62072a0741da6cb00b45",
+  "quote": "הנאמן יכריע בתביעת חוב בתוך 90 ימים מיום שהוגשה לו, ולא יאוחר מ-30 ימים מתום התקופה להגשת תביעות חוב",
+  "effect": "The trustee's decision on a submitted debt claim meets both time limits of regulation 129(b).",
+  "limits": "Models only subsection (b). Reads the two limits as cumulative, so both must hold. A claim filed after the claims period ends may never meet the 30-day limit, and the text does not settle that case. An extension under subsection (d), a corrected claim under regulation 123, a late-claim extension under regulation 122 and the prior consultation duty in subsection (a) are not modeled. Days are plain calendar days. The end of the claims period comes from other provisions. A failed test leaves a timely decision open on other grounds.",
+  "facts": {
+    "claimSubmittedToTrustee": "Bool",
+    "filedDay": "Nat",
+    "claimsPeriodEndDay": "Nat",
+    "decisionDay": "Nat"
+  },
+  "when": "claimSubmittedToTrustee and filedDay <= decisionDay and decisionDay <= filedDay + 90 and decisionDay <= claimsPeriodEndDay + 30",
+  "requires": "decisionDay <= filedDay + 90 and decisionDay <= claimsPeriodEndDay + 30",
+  "examples": [
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 10,
+        "claimsPeriodEndDay": 60,
+        "decisionDay": 70
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 10,
+        "claimsPeriodEndDay": 200,
+        "decisionDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 10,
+        "claimsPeriodEndDay": 200,
+        "decisionDay": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 50,
+        "claimsPeriodEndDay": 60,
+        "decisionDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 50,
+        "claimsPeriodEndDay": 60,
+        "decisionDay": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 10,
+        "claimsPeriodEndDay": 60,
+        "decisionDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 200,
+        "claimsPeriodEndDay": 60,
+        "decisionDay": 210
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 30,
+        "claimsPeriodEndDay": 30,
+        "decisionDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 10,
+        "claimsPeriodEndDay": 60,
+        "decisionDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": false,
+        "filedDay": 10,
+        "claimsPeriodEndDay": 60,
+        "decisionDay": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 0,
+        "claimsPeriodEndDay": 365,
+        "decisionDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimSubmittedToTrustee": true,
+        "filedDay": 0,
+        "claimsPeriodEndDay": 0,
+        "decisionDay": 31
+      },
+      "supports": false
+    }
+  ]
+}
