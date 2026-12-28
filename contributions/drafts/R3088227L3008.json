@@ -1,0 +1,71 @@
+{
+  "source": "R3088227L3008:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "עיצום כספי יהיה לפי סכומו המעודכן ביום הדרישה לתשלומו",
+  "effect": "The fine is measured at its updated amount on the demand date when no appeal was filed or the court ordered payment.",
+  "limits": "Assumes a demand (dribsha, section 356) was issued; demandIssued is a required fact and also gates the when condition. Covers only the first clause of section 355(a). Where an appeal was filed and the court did not order payment, the amount is instead fixed at the decision date, so supports is false there. Does not determine the updated amount itself (indexation, rounding, publication under section 355(b) and (c)). Ignores interest and linkage under section 357, collection under section 358, the appeal refund under section 359(b), and personal director liability under section 360. courtOrderedPayment is treated as a simple yes/no fact. Assumes the fine was imposed under section 354.",
+  "facts": {
+    "appealFiled": "Bool",
+    "courtOrderedPayment": "Bool",
+    "demandIssued": "Bool"
+  },
+  "when": "(not appealFiled or courtOrderedPayment) and demandIssued",
+  "requires": "demandIssued",
+  "examples": [
+    {
+      "input": {
+        "appealFiled": false,
+        "courtOrderedPayment": false,
+        "demandIssued": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "courtOrderedPayment": false,
+        "demandIssued": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "courtOrderedPayment": true,
+        "demandIssued": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealFiled": false,
+        "courtOrderedPayment": true,
+        "demandIssued": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealFiled": false,
+        "courtOrderedPayment": false,
+        "demandIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "courtOrderedPayment": true,
+        "demandIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "courtOrderedPayment": false,
+        "demandIssued": false
+      },
+      "supports": false
+    }
+  ]
+}
