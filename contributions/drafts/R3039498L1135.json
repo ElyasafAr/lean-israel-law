@@ -1,0 +1,79 @@
+{
+  "source": "R3039498L1135:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "הודעה כאמור תימסר ללקוח בתוך 30 ימים ממועד תחילת איסוף הנתונים",
+  "effect": "The registry manager has not met the 30-day written notice duty under §109(a) for this customer.",
+  "limits": "Covers only the 30-day timing sentence in the current §109(a) text, not the 26.1.2027 individual-only version. Does not model the required notice content (the right to request exclusion under §22 or §30, and the free annual summary report) or the manner the Governor sets. daysSinceCollectionStart is an input: days elapsed since collection began with no written notice sent. The source does not say whether the 30 days are calendar or working days. Does not model consequences: §109 sets no sanction. §109(b) for corporate customers and the 2027 changes are not covered. Assumes managerIsRegistry matches the role of 'מנהל המאגר'. A failed test leaves other grounds open.",
+  "facts": {
+    "managerIsRegistry": "Bool",
+    "collectionStarted": "Bool",
+    "writtenNoticeSent": "Bool",
+    "daysSinceCollectionStart": "Nat"
+  },
+  "when": "managerIsRegistry and collectionStarted and not writtenNoticeSent and daysSinceCollectionStart > 30",
+  "requires": "collectionStarted",
+  "examples": [
+    {
+      "input": {
+        "managerIsRegistry": true,
+        "collectionStarted": true,
+        "writtenNoticeSent": false,
+        "daysSinceCollectionStart": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerIsRegistry": true,
+        "collectionStarted": true,
+        "writtenNoticeSent": false,
+        "daysSinceCollectionStart": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsRegistry": true,
+        "collectionStarted": true,
+        "writtenNoticeSent": true,
+        "daysSinceCollectionStart": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsRegistry": false,
+        "collectionStarted": true,
+        "writtenNoticeSent": false,
+        "daysSinceCollectionStart": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsRegistry": true,
+        "collectionStarted": false,
+        "writtenNoticeSent": false,
+        "daysSinceCollectionStart": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsRegistry": true,
+        "collectionStarted": true,
+        "writtenNoticeSent": false,
+        "daysSinceCollectionStart": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsRegistry": true,
+        "collectionStarted": true,
+        "writtenNoticeSent": false,
+        "daysSinceCollectionStart": 200
+      },
+      "supports": true
+    }
+  ]
+}
