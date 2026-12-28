@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L4982:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעל רשיון לא יעסיק נהג ולא ירשה לו לעבוד בנהיגה, אלא במספר השעות ובהפסקות שנקבעו בדין.",
+  "effect": "A licensee breaches this rule when it lets a driver drive beyond the lawful hours or without the lawful breaks.",
+  "limits": "Only a shift under the bus licence is tested. The licensee must employ the driver for or permit that driving. Excessive hours solely for an unrelated operator without that link fail the test. Applicable hours and breaks are independently established.",
+  "facts": {
+    "holdsBusLicense": "Bool",
+    "hoursDrivenToday": "Nat",
+    "lawfulHoursLimit": "Nat",
+    "breaksAsRequired": "Bool",
+    "employsOrPermitsThisLicensedShift": "Bool"
+  },
+  "when": "(holdsBusLicense and (hoursDrivenToday > lawfulHoursLimit or not breaksAsRequired)) and employsOrPermitsThisLicensedShift",
+  "requires": "holdsBusLicense",
+  "examples": [
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 8,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": true,
+        "employsOrPermitsThisLicensedShift": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 10,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": true,
+        "employsOrPermitsThisLicensedShift": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 5,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": false,
+        "employsOrPermitsThisLicensedShift": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsBusLicense": false,
+        "hoursDrivenToday": 10,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": true,
+        "employsOrPermitsThisLicensedShift": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 9,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": true,
+        "employsOrPermitsThisLicensedShift": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 9,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": false,
+        "employsOrPermitsThisLicensedShift": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsBusLicense": false,
+        "hoursDrivenToday": 5,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": false,
+        "employsOrPermitsThisLicensedShift": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsBusLicense": true,
+        "hoursDrivenToday": 10,
+        "lawfulHoursLimit": 9,
+        "breaksAsRequired": true,
+        "employsOrPermitsThisLicensedShift": false
+      },
+      "supports": false
+    }
+  ]
+}
