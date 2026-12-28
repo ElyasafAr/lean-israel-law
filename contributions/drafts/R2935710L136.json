@@ -2,21 +2,43 @@
   "source": "R2935710L136:55095a4f93b0af8dca85faaa73b58de36e44f2618d512d5e1f4282d75efebadf",
   "quote": "(א) מי שחולק על חיוב או מי שרואה את עצמו נפגע מהפעלת סמכויות בעל הזיכיון לפי חוק זה, רשאי, בתוך 45 ימים ממועד קבלת ההודעה על החיוב או ממועד הפעלת הסמכויות כאמור, לערור על כך לפני ועדת ערר; בערר לפי סעיף זה יהיה המשיב בעל הזיכיון; לעניין זה -\n:: (1) הוכיח בעל הזיכיון כי שלח את ההודעה על החיוב בדואר רגיל לכתובת למשלוח דואר שמסר המנוי בעת ההתקשרות עמו בהסכם השימוש, וההודעה היא בעניין חיוב שוטף לפי הוראות הסכם השימוש והחיוב נפרע, חזקה כי ההודעה התקבלה בידי החייב בתום 15 ימים מהיום שנשלחה, אלא אם כן הוכיח החייב שלא קיבל את ההודעה;\n:: (2) הוכיח בעל הזיכיון כי שלח את ההודעה על החיוב בדואר רשום לכתובת למשלוח דואר כמשמעותה [[בסעיף 2 לחוק עדכון כתובות, התשס\"ה-2005]], חזקה כי ההודעה התקבלה בידי החייב בתום 15 ימים מהיום שנשלחה, אלא אם כן הוכיח החייב שלא קיבל את ההודעה מסיבות שאינן תלויות בו ולא עקב הימנעותו מלקבלה.",
   "effect": "האדם רשאי לערור לפני ועדת ערר.",
-  "limits": "נבדק רק סעיף קטן (א). disputesCharge מציין מי שחולק על חיוב. harmedByPowers מציין מי שרואה את עצמו נפגע מהפעלת סמכויות בעל הזיכיון; די באחד. daysSinceReceiptOrAct הוא מספר הימים מקבלת ההודעה על החיוב או מהפעלת הסמכות, עד 45. חזקות המסירה שבפסקאות (1) ו-(2) משמשות לקביעת יום הקבלה מחוץ למודל. הארכת מועד וערעור אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (א). disputesCharge מציין מי שחולק על חיוב, ו-daysSinceChargeNotice את מספר הימים מקבלת ההודעה על אותו חיוב. harmedByPowers מציין מי שרואה את עצמו נפגע מהפעלת סמכויות בעל הזיכיון, ו-daysSincePowerExercised את מספר הימים מהפעלת אותה סמכות. די בעילה אחת, ולכל עילה נספרים 45 הימים שלה. חזקות המסירה שבפסקאות (1) ו-(2) משמשות לקביעת יום הקבלה מחוץ למודל. הארכת מועד וערעור אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "disputesCharge": "Bool",
+    "daysSinceChargeNotice": "Nat",
     "harmedByPowers": "Bool",
-    "daysSinceReceiptOrAct": "Nat",
+    "daysSincePowerExercised": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "((disputesCharge or harmedByPowers) and daysSinceReceiptOrAct <= 45) and not otherArrangement",
+  "when": "((disputesCharge and daysSinceChargeNotice <= 45) or (harmedByPowers and daysSincePowerExercised <= 45)) and not otherArrangement",
   "requires": "disputesCharge or harmedByPowers",
   "examples": [
     {
       "input": {
         "disputesCharge": true,
+        "daysSinceChargeNotice": 45,
         "harmedByPowers": false,
-        "daysSinceReceiptOrAct": 45,
+        "daysSincePowerExercised": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disputesCharge": true,
+        "daysSinceChargeNotice": 46,
+        "harmedByPowers": false,
+        "daysSincePowerExercised": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputesCharge": true,
+        "daysSinceChargeNotice": 44,
+        "harmedByPowers": false,
+        "daysSincePowerExercised": 100,
         "otherArrangement": false
       },
       "supports": true
@@ -24,8 +46,19 @@
     {
       "input": {
         "disputesCharge": false,
+        "daysSinceChargeNotice": 10,
         "harmedByPowers": false,
-        "daysSinceReceiptOrAct": 45,
+        "daysSincePowerExercised": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputesCharge": true,
+        "daysSinceChargeNotice": 100,
+        "harmedByPowers": false,
+        "daysSincePowerExercised": 10,
         "otherArrangement": false
       },
       "supports": false
@@ -33,17 +66,29 @@
     {
       "input": {
         "disputesCharge": false,
+        "daysSinceChargeNotice": 10,
         "harmedByPowers": true,
-        "daysSinceReceiptOrAct": 45,
+        "daysSincePowerExercised": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputesCharge": false,
+        "daysSinceChargeNotice": 100,
+        "harmedByPowers": true,
+        "daysSincePowerExercised": 45,
         "otherArrangement": false
       },
       "supports": true
     },
     {
       "input": {
-        "disputesCharge": true,
-        "harmedByPowers": false,
-        "daysSinceReceiptOrAct": 46,
+        "disputesCharge": false,
+        "daysSinceChargeNotice": 100,
+        "harmedByPowers": true,
+        "daysSincePowerExercised": 46,
         "otherArrangement": false
       },
       "supports": false
@@ -51,8 +96,9 @@
     {
       "input": {
         "disputesCharge": true,
-        "harmedByPowers": false,
-        "daysSinceReceiptOrAct": 44,
+        "daysSinceChargeNotice": 100,
+        "harmedByPowers": true,
+        "daysSincePowerExercised": 10,
         "otherArrangement": false
       },
       "supports": true
@@ -60,8 +106,9 @@
     {
       "input": {
         "disputesCharge": true,
+        "daysSinceChargeNotice": 45,
         "harmedByPowers": false,
-        "daysSinceReceiptOrAct": 45,
+        "daysSincePowerExercised": 100,
         "otherArrangement": true
       },
       "supports": false
