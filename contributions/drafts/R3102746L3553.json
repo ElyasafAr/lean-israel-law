@@ -2,7 +2,7 @@
   "source": "R3102746L3553:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
   "quote": "(א) בעל רכב הרשום כמונית (להלן - בעל מונית) המבקש לשנות את רישיון ההפעלה שפרטיו רשומים ברישיון הרכב לפי [[תקנה 276ה]], יחתום בפני פקיד הרישוי על בקשה לפי [[תוספת 13 חלק ב טופס 6|פרט 1(א) שבטופס 6 לתוספת השלוש עשרה]] ויצרף לה את אחד מאלה, לפי העניין:\n:: (1) הסכמת בעל רישיון ההפעלה לשינוי שתיחתם בפני פקיד הרישוי במועד החתימה על הבקשה כאמור, כמפורט [[תוספת 13 חלק ב טופס 6|בפרט 1(ב) לטופס האמור]];\n:: (2) הסכמת בעל רישיון ההפעלה לשינוי שתיחתם בפני עורך דין, כמפורט [[תוספת 13 חלק ב טופס 6|בפרט 1(ב) לטופס האמור]];\n:: (3) תצהיר ערוך כדין כי הוא ביקש את הסכמת בעל רישיון ההפעלה לשינוי, במסמך שנמסר אישית או בדואר רשום, 30 ימים לפחות לפני הגשת בקשתו לרשות הרישוי.",
   "effect": "בקשת בעל המונית לא הוגשה כנדרש.",
-  "limits": "נבדקת רק תקנת משנה (א). taxiOwnerSeeksChange מציין בעל מונית המבקש לשנות את רישיון ההפעלה הרשום ברישיון הרכב. signedBeforeClerk מציין שהוא חתם בפני פקיד הרישוי על בקשה לפי הטופס. consentBeforeClerk מציין הסכמת בעל רישיון ההפעלה שנחתמה בפני הפקיד במועד החתימה על הבקשה, ו-consentBeforeLawyer הסכמה שנחתמה בפני עורך דין. validAffidavit מציין תצהיר ערוך כדין שההסכמה התבקשה, requestServedProperly שהבקשה נמסרה אישית או בדואר רשום, ו-daysBeforeFiling את מספר הימים שבין מסירתה להגשה. די באחד משלושת הצירופים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדקת רק תקנת משנה (א). taxiOwnerSeeksChange מציין בעל מונית המבקש לשנות את רישיון ההפעלה הרשום ברישיון הרכב. signedBeforeClerk מציין שהוא חתם בפני פקיד הרישוי על בקשה לפי הטופס. consentBeforeClerk מציין הסכמת בעל רישיון ההפעלה שנחתמה בפני הפקיד במועד החתימה על הבקשה, ו-consentBeforeLawyer הסכמה שנחתמה בפני עורך דין. validAffidavit מציין תצהיר ערוך כדין שההסכמה התבקשה, requestServedProperly שהבקשה נמסרה אישית או בדואר רשום, ו-daysBeforeFiling את מספר הימים שבין מסירתה להגשה. די באחד משלושת הצירופים. applicationFiled מציין שבעל המונית הגיש את הבקשה לרשות הרישוי; לפני ההגשה, גם בזמן ההמתנה של 30 הימים, אין בקשה לבדוק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "taxiOwnerSeeksChange": "Bool",
     "signedBeforeClerk": "Bool",
@@ -11,9 +11,10 @@
     "validAffidavit": "Bool",
     "requestServedProperly": "Bool",
     "daysBeforeFiling": "Nat",
+    "applicationFiled": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(taxiOwnerSeeksChange and not (signedBeforeClerk and (consentBeforeClerk or consentBeforeLawyer or (validAffidavit and requestServedProperly and daysBeforeFiling >= 30)))) and not otherArrangement",
+  "when": "((taxiOwnerSeeksChange and not (signedBeforeClerk and (consentBeforeClerk or consentBeforeLawyer or (validAffidavit and requestServedProperly and daysBeforeFiling >= 30)))) and not otherArrangement) and applicationFiled",
   "requires": "taxiOwnerSeeksChange",
   "examples": [
     {
@@ -25,6 +26,7 @@
         "validAffidavit": true,
         "requestServedProperly": true,
         "daysBeforeFiling": 29,
+        "applicationFiled": true,
         "otherArrangement": false
       },
       "supports": true
@@ -38,6 +40,7 @@
         "validAffidavit": true,
         "requestServedProperly": true,
         "daysBeforeFiling": 29,
+        "applicationFiled": true,
         "otherArrangement": false
       },
       "supports": false
@@ -51,6 +54,7 @@
         "validAffidavit": true,
         "requestServedProperly": true,
         "daysBeforeFiling": 29,
+        "applicationFiled": true,
         "otherArrangement": false
       },
       "supports": false
@@ -64,6 +68,7 @@
         "validAffidavit": true,
         "requestServedProperly": true,
         "daysBeforeFiling": 29,
+        "applicationFiled": true,
         "otherArrangement": false
       },
       "supports": false
@@ -77,6 +82,7 @@
         "validAffidavit": true,
         "requestServedProperly": true,
         "daysBeforeFiling": 30,
+        "applicationFiled": true,
         "otherArrangement": false
       },
       "supports": false
@@ -90,6 +96,7 @@
         "validAffidavit": false,
         "requestServedProperly": true,
         "daysBeforeFiling": 30,
+        "applicationFiled": true,
         "otherArrangement": false
       },
       "supports": true
@@ -103,6 +110,7 @@
         "validAffidavit": true,
         "requestServedProperly": false,
         "daysBeforeFiling": 30,
+        "applicationFiled": true,
         "otherArrangement": false
       },
       "supports": true
@@ -116,6 +124,7 @@
         "validAffidavit": true,
         "requestServedProperly": true,
         "daysBeforeFiling": 30,
+        "applicationFiled": true,
         "otherArrangement": false
       },
       "supports": true
@@ -129,7 +138,22 @@
         "validAffidavit": true,
         "requestServedProperly": true,
         "daysBeforeFiling": 29,
+        "applicationFiled": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "taxiOwnerSeeksChange": true,
+        "signedBeforeClerk": true,
+        "consentBeforeClerk": false,
+        "consentBeforeLawyer": false,
+        "validAffidavit": true,
+        "requestServedProperly": true,
+        "daysBeforeFiling": 29,
+        "applicationFiled": false,
+        "otherArrangement": false
       },
       "supports": false
     }

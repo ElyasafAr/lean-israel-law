@@ -2,7 +2,7 @@
   "source": "R3103918L904:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "אין רואים תאונה כתאונת עבודה אם אירעה בעת שהמבוטח נהג ברשלנות שלא בהתאם להוראה חוקית ביחס לעבודתו שהובאה לידיעת העובדים במקום עבודתו, או שלא בהתאם להוראות שניתנו לו מאת מעבידו או מאת מי שנוהג להורות לו בענין עבודתו, אלא אם כן כתוצאה מאותה תאונה נפטר המבוטח או נעשה נכה עבודה או לא מסוגל לעבודתו או לעבודה מתאימה אחרת, עשרה ימים לפחות, ואלא אם כן היו רואים את התאונה כתאונת עבודה לולא נהג כאמור.",
   "effect": "אין רואים את התאונה כתאונת עבודה.",
-  "limits": "negligentConduct מציין שבעת התאונה המבוטח נהג ברשלנות. legalInstructionBreached מציין שנהג שלא בהתאם להוראה חוקית ביחס לעבודתו, ו-knownToWorkers שההוראה הובאה לידיעת העובדים במקום העבודה. employerInstructionBreached מציין שנהג שלא בהתאם להוראות מעבידו או מי שנוהג להורות לו בעניין העבודה. noDeathOrDisability מציין שנקבע שהמבוטח לא נפטר ולא נעשה נכה עבודה עקב התאונה. incapacityDays הוא מספר הימים שבהם לא היה מסוגל לעבודתו או לעבודה מתאימה אחרת. מעשרה ימים ומעלה הסעיף אינו שולל את ההכרה מטעם זה, אך גם אינו מוכיח אותה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "negligentConduct מציין שבעת התאונה המבוטח נהג ברשלנות. legalInstructionBreached מציין שנהג שלא בהתאם להוראה חוקית ביחס לעבודתו, ו-knownToWorkers שההוראה הובאה לידיעת העובדים במקום העבודה. employerInstructionBreached מציין שנהג שלא בהתאם להוראות מעבידו או מי שנוהג להורות לו בעניין העבודה. noDeathOrDisability מציין שנקבע שהמבוטח לא נפטר ולא נעשה נכה עבודה עקב התאונה. incapacityDays הוא מספר הימים שבהם לא היה מסוגל לעבודתו או לעבודה מתאימה אחרת. מעשרה ימים ומעלה הסעיף אינו שולל את ההכרה מטעם זה, אך גם אינו מוכיח אותה. incapacityEnded מציין שאי-הכושר הסתיים ומספר ימיו סופי; כל עוד הוא נמשך הוא עשוי להגיע לעשרה ימים, והכלל אינו מכריע. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "negligentConduct": "Bool",
     "legalInstructionBreached": "Bool",
@@ -10,9 +10,10 @@
     "employerInstructionBreached": "Bool",
     "noDeathOrDisability": "Bool",
     "incapacityDays": "Nat",
+    "incapacityEnded": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(negligentConduct and ((legalInstructionBreached and knownToWorkers) or employerInstructionBreached) and noDeathOrDisability and incapacityDays < 10) and not otherArrangement",
+  "when": "((negligentConduct and ((legalInstructionBreached and knownToWorkers) or employerInstructionBreached) and noDeathOrDisability and incapacityDays < 10) and not otherArrangement) and incapacityEnded",
   "requires": "negligentConduct",
   "examples": [
     {
@@ -23,6 +24,7 @@
         "employerInstructionBreached": false,
         "noDeathOrDisability": true,
         "incapacityDays": 9,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -35,6 +37,7 @@
         "employerInstructionBreached": false,
         "noDeathOrDisability": true,
         "incapacityDays": 9,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -47,6 +50,7 @@
         "employerInstructionBreached": false,
         "noDeathOrDisability": true,
         "incapacityDays": 9,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -59,6 +63,7 @@
         "employerInstructionBreached": false,
         "noDeathOrDisability": true,
         "incapacityDays": 9,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -71,6 +76,7 @@
         "employerInstructionBreached": false,
         "noDeathOrDisability": false,
         "incapacityDays": 9,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -83,6 +89,7 @@
         "employerInstructionBreached": false,
         "noDeathOrDisability": true,
         "incapacityDays": 10,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -95,6 +102,7 @@
         "employerInstructionBreached": false,
         "noDeathOrDisability": true,
         "incapacityDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -107,6 +115,7 @@
         "employerInstructionBreached": false,
         "noDeathOrDisability": true,
         "incapacityDays": 0,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -119,6 +128,7 @@
         "employerInstructionBreached": true,
         "noDeathOrDisability": true,
         "incapacityDays": 9,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -131,7 +141,21 @@
         "employerInstructionBreached": false,
         "noDeathOrDisability": true,
         "incapacityDays": 9,
+        "incapacityEnded": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "negligentConduct": true,
+        "legalInstructionBreached": true,
+        "knownToWorkers": true,
+        "employerInstructionBreached": false,
+        "noDeathOrDisability": true,
+        "incapacityDays": 9,
+        "incapacityEnded": false,
+        "otherArrangement": false
       },
       "supports": false
     }

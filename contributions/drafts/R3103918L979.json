@@ -2,14 +2,15 @@
   "source": "R3103918L979:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "(א) בעד יום הפגיעה לא ישולמו דמי פגיעה, אולם המעביד ישלם לנפגע שכר אותו יום.\n: (ב) בעד שני הימים הראשונים שלאחר יום הפגיעה, אשר בהם לא היה המבוטח מסוגל לעבודתו ואף לא לעבודה מתאימה אחרת כתוצאה מהפגיעה, לא ישולמו דמי הפגיעה אלא אם כן לא היה המבוטח מסוגל לעבודה כאמור שנים עשר ימים לפחות בנוסף על יום הפגיעה.",
   "effect": "לא ישולמו דמי פגיעה מהמוסד בעד היום הנבדק.",
-  "limits": "insuredWorkInjury מציין מבוטח שנפגע בעבודה. dayNumber הוא מספר היום: 0 ליום הפגיעה, 1 ו-2 ליומיים הראשונים שאחריו. incapacityDays הוא מספר הימים, נוסף על יום הפגיעה, שבהם לא היה מסוגל לעבודתו ולא לעבודה מתאימה אחרת; כשהם 12 לפחות, היומיים הראשונים אינם נשללים לפי הסעיף. בעד יום הפגיעה המעביד משלם את השכר, וחובה זו אינה נבדקת כאן. תנאי סעיף 92 ומעמד של עובד עצמאי לפי סעיף 94 נבדקים בנפרד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "insuredWorkInjury מציין מבוטח שנפגע בעבודה. dayNumber הוא מספר היום: 0 ליום הפגיעה, 1 ו-2 ליומיים הראשונים שאחריו. incapacityDays הוא מספר הימים, נוסף על יום הפגיעה, שבהם לא היה מסוגל לעבודתו ולא לעבודה מתאימה אחרת; כשהם 12 לפחות, היומיים הראשונים אינם נשללים לפי הסעיף. בעד יום הפגיעה המעביד משלם את השכר, וחובה זו אינה נבדקת כאן. תנאי סעיף 92 ומעמד של עובד עצמאי לפי סעיף 94 נבדקים בנפרד. incapacityEnded מציין שאי-הכושר הסתיים ומספר ימיו סופי; כל עוד הוא נמשך, הכלל אינו מכריע לגבי היומיים הראשונים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "insuredWorkInjury": "Bool",
     "dayNumber": "Nat",
     "incapacityDays": "Nat",
+    "incapacityEnded": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(insuredWorkInjury and (dayNumber == 0 or (dayNumber <= 2 and incapacityDays < 12))) and not otherArrangement",
+  "when": "(insuredWorkInjury and (dayNumber == 0 or (dayNumber <= 2 and incapacityEnded and incapacityDays < 12))) and not otherArrangement",
   "requires": "insuredWorkInjury and dayNumber <= 2",
   "examples": [
     {
@@ -17,6 +18,7 @@
         "insuredWorkInjury": true,
         "dayNumber": 2,
         "incapacityDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -26,6 +28,7 @@
         "insuredWorkInjury": false,
         "dayNumber": 2,
         "incapacityDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -35,6 +38,7 @@
         "insuredWorkInjury": true,
         "dayNumber": 3,
         "incapacityDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -44,6 +48,7 @@
         "insuredWorkInjury": true,
         "dayNumber": 1,
         "incapacityDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -53,6 +58,7 @@
         "insuredWorkInjury": true,
         "dayNumber": 2,
         "incapacityDays": 12,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -62,6 +68,7 @@
         "insuredWorkInjury": true,
         "dayNumber": 2,
         "incapacityDays": 13,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -71,6 +78,7 @@
         "insuredWorkInjury": true,
         "dayNumber": 2,
         "incapacityDays": 10,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -80,6 +88,7 @@
         "insuredWorkInjury": true,
         "dayNumber": 0,
         "incapacityDays": 12,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -89,6 +98,7 @@
         "insuredWorkInjury": true,
         "dayNumber": 1,
         "incapacityDays": 12,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -98,6 +108,7 @@
         "insuredWorkInjury": true,
         "dayNumber": 4,
         "incapacityDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -107,9 +118,30 @@
         "insuredWorkInjury": true,
         "dayNumber": 2,
         "incapacityDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "dayNumber": 1,
+        "incapacityDays": 5,
+        "incapacityEnded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredWorkInjury": true,
+        "dayNumber": 0,
+        "incapacityDays": 5,
+        "incapacityEnded": false,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }
