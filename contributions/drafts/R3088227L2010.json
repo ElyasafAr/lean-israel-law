@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L2010:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לא תתקבל הצעת רכש מיוחדת אלא אם כן הסכימו להצעה רוב במנין קולות מבין הניצעים שהודיעו על עמדתם ביחס אליה.",
+  "effect": "A special tender offer is not accepted when fewer than a majority of the offerees who stated a position agreed to it.",
+  "limits": "Reads 'רוב במנין קולות' as more than half of the counted votes; a tie (for example 2 of 4) fails. Assumes votesFor and votesStated count only offerees whose votes are eligible under §331(ג), so votes of the controlling holder of the offeror, of persons with a personal interest, and of their relatives or controlled corporations are already excluded. Does not model §331(ד), under which offerees who did not state a position or objected may later agree and are treated as having agreed from the outset; a later agreement could change the outcome. Does not decide the case where no offeree stated a position (votesStated = 0); the examples treat it as not supported, which is a conservative assumption, not a rule from the text. Assumes the offer is a special tender offer under chapter 2 of part 8. Other requirements (minimum response under §332, the bar on repeat offers under §334, and any ministerial rules under §335) are not modeled. A failed test does not show the offer is invalid on other grounds.",
+  "facts": {
+    "offerIsSpecialTender": "Bool",
+    "votesStated": "Nat",
+    "votesFor": "Nat"
+  },
+  "when": "offerIsSpecialTender and votesStated > 0 and votesFor * 2 <= votesStated",
+  "requires": "votesFor <= votesStated",
+  "examples": [
+    {
+      "input": {
+        "offerIsSpecialTender": true,
+        "votesStated": 4,
+        "votesFor": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerIsSpecialTender": true,
+        "votesStated": 4,
+        "votesFor": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerIsSpecialTender": true,
+        "votesStated": 5,
+        "votesFor": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerIsSpecialTender": true,
+        "votesStated": 5,
+        "votesFor": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerIsSpecialTender": true,
+        "votesStated": 1,
+        "votesFor": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerIsSpecialTender": true,
+        "votesStated": 3,
+        "votesFor": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerIsSpecialTender": true,
+        "votesStated": 0,
+        "votesFor": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerIsSpecialTender": false,
+        "votesStated": 4,
+        "votesFor": 1
+      },
+      "supports": false
+    }
+  ]
+}
