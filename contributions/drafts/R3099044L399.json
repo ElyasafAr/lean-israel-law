@@ -1,0 +1,127 @@
+{
+  "source": "R3099044L399:b932358b8a2d71d4b55d434ec450fc0a29c9a728c1b5b23057dd73baac659f2b",
+  "quote": "בית המשפט רשאי, על פי בקשה של בעל זכות יוצרים או בעל רישיון ייחודי",
+  "effect": "The court has the legal power to order an access provider to restrict access to a content source.",
+  "limits": "Models one sufficient set of conditions for the court's power under §53א(ב). It is a power, not an order: 'רשאי' is discretionary. Court discretion under (ג) and (ד) (public impact, proportionality, privacy, alternatives, scope and duration of the order) is not modeled and remains open. mainContentInfringing stands for a court finding that the main content of the source infringes under (ב)(1) or (ב)(2), and is one Bool. The server-in-Israel test in (ח) is simplified to one Bool (server located in Israel or controlled by a person or registered company in Israel). removalPossible stands for a court finding that removal is possible in the circumstances. (ח) also allows an order despite possible removal for 'other special reasons'; these are omitted, so a case with serverInIsrael and removalPossible is treated as unsupported even though that exception may apply. wiretapBlocking covers (ה) only where blocking itself amounts to interception under the Wiretap Act. The applicant definition (copyright owner or exclusive licensee, §37(ד)) is reduced to one Bool. Notice and joinder duties in (ו), (ז), (ט) and the right to apply to vary or cancel the order are not modeled. The district-court requirement is the districtCourt fact. Assumes a request was made by the applicant. General injunction rules in §53 and other remedies are omitted.",
+  "facts": {
+    "applicantIsRightsHolder": "Bool",
+    "applicantRequested": "Bool",
+    "districtCourt": "Bool",
+    "mainContentInfringing": "Bool",
+    "serverInIsrael": "Bool",
+    "removalPossible": "Bool",
+    "wiretapBlocking": "Bool"
+  },
+  "when": "applicantRequested and applicantIsRightsHolder and districtCourt and mainContentInfringing and not wiretapBlocking and not (serverInIsrael and removalPossible)",
+  "requires": "applicantRequested and applicantIsRightsHolder",
+  "examples": [
+    {
+      "input": {
+        "applicantIsRightsHolder": true,
+        "applicantRequested": true,
+        "districtCourt": true,
+        "mainContentInfringing": true,
+        "serverInIsrael": false,
+        "removalPossible": false,
+        "wiretapBlocking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsRightsHolder": false,
+        "applicantRequested": true,
+        "districtCourt": true,
+        "mainContentInfringing": true,
+        "serverInIsrael": false,
+        "removalPossible": false,
+        "wiretapBlocking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsRightsHolder": true,
+        "applicantRequested": true,
+        "districtCourt": false,
+        "mainContentInfringing": true,
+        "serverInIsrael": false,
+        "removalPossible": false,
+        "wiretapBlocking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsRightsHolder": true,
+        "applicantRequested": true,
+        "districtCourt": true,
+        "mainContentInfringing": false,
+        "serverInIsrael": false,
+        "removalPossible": false,
+        "wiretapBlocking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsRightsHolder": true,
+        "applicantRequested": true,
+        "districtCourt": true,
+        "mainContentInfringing": true,
+        "serverInIsrael": true,
+        "removalPossible": true,
+        "wiretapBlocking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsRightsHolder": true,
+        "applicantRequested": true,
+        "districtCourt": true,
+        "mainContentInfringing": true,
+        "serverInIsrael": true,
+        "removalPossible": false,
+        "wiretapBlocking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicantIsRightsHolder": true,
+        "applicantRequested": true,
+        "districtCourt": true,
+        "mainContentInfringing": true,
+        "serverInIsrael": false,
+        "removalPossible": false,
+        "wiretapBlocking": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsRightsHolder": true,
+        "applicantRequested": false,
+        "districtCourt": true,
+        "mainContentInfringing": true,
+        "serverInIsrael": false,
+        "removalPossible": false,
+        "wiretapBlocking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicantIsRightsHolder": true,
+        "applicantRequested": true,
+        "districtCourt": true,
+        "mainContentInfringing": true,
+        "serverInIsrael": false,
+        "removalPossible": true,
+        "wiretapBlocking": false
+      },
+      "supports": true
+    }
+  ]
+}
