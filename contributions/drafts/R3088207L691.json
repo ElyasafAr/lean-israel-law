@@ -1,0 +1,97 @@
+{
+  "source": "R3088207L691:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
+  "quote": "רשאי הוא לפנות לראש הרשות, בכתב, בתוך 45 ימים, בבקשה לבטל את ההתראה בשל כל אחד מטעמים אלה:",
+  "effect": "A violator served a warning may ask the head of the authority to cancel it on the ground that he did not commit the violation.",
+  "limits": "Models only ground (1), 'did not commit the violation'. Ground (2), 'the act is not a violation', is not modeled and is outside this draft. The 45-day period is assumed to run from service of the warning under §23לו; the passage does not state the start date. Extension under §23לז(ב) is modeled only as a user-supplied fact (extensionGranted) and assumes special reasons were recorded. The request must be in writing, as the passage requires. The draft does not model the head's decision under §23לז(ג), any effect of filing on the warning, or the regulations published under §23לו.",
+  "facts": {
+    "warningServed": "Bool",
+    "writtenRequest": "Bool",
+    "violatorDidNotCommit": "Bool",
+    "daysSinceService": "Nat",
+    "extensionGranted": "Bool"
+  },
+  "when": "warningServed and writtenRequest and violatorDidNotCommit and (daysSinceService <= 45 or extensionGranted)",
+  "requires": "warningServed",
+  "examples": [
+    {
+      "input": {
+        "warningServed": true,
+        "writtenRequest": true,
+        "violatorDidNotCommit": true,
+        "daysSinceService": 30,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "writtenRequest": true,
+        "violatorDidNotCommit": true,
+        "daysSinceService": 45,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "writtenRequest": true,
+        "violatorDidNotCommit": true,
+        "daysSinceService": 46,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "writtenRequest": true,
+        "violatorDidNotCommit": true,
+        "daysSinceService": 60,
+        "extensionGranted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "writtenRequest": true,
+        "violatorDidNotCommit": true,
+        "daysSinceService": 60,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "writtenRequest": false,
+        "violatorDidNotCommit": true,
+        "daysSinceService": 10,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": false,
+        "writtenRequest": true,
+        "violatorDidNotCommit": true,
+        "daysSinceService": 10,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "writtenRequest": true,
+        "violatorDidNotCommit": false,
+        "daysSinceService": 10,
+        "extensionGranted": false
+      },
+      "supports": false
+    }
+  ]
+}
