@@ -1,0 +1,70 @@
+{
+  "source": "R3087543L51:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "הפרסום היה בהרצאת הממציא בפני אגודה מדעית או בפרסום ההרצאה בכתבים רשמיים של האגודה, ובלבד שהגיעה לרשם הודעה על ההרצאה לפני שהורצתה ובקשת הפטנט הוגשה תוך ששה חדשים לאחר הפרסום",
+  "effect": "A lecture by the inventor to a scientific society does not bar the patent under this clause.",
+  "limits": "Applies only when the publication otherwise falls under section 4, which this draft does not check. Covers only the lecture branch of clause 3; does not cover the publication-in-official-papers alternative, clause 1 (obtained from inventor) or clause 2 (exhibitions). 'Scientific society' is not defined and is treated as a fact the user supplies. The lecture date is treated as the publication date. Months are counted from that date to filing, and filing before publication is not modeled (the clause literally says 'within six months after the publication'). The notice must reach the registrar before the lecture; the draft assumes the registrar's receipt is provable. Section 10 priority claims and any other interaction with sections 4 and 5 are not modeled.",
+  "facts": {
+    "inventorLecture": "Bool",
+    "registrarNoticedBeforeLecture": "Bool",
+    "applicationFiled": "Bool",
+    "monthsFromPublicationToFiling": "Nat"
+  },
+  "when": "inventorLecture and registrarNoticedBeforeLecture and applicationFiled and monthsFromPublicationToFiling <= 6",
+  "requires": "applicationFiled",
+  "examples": [
+    {
+      "input": {
+        "inventorLecture": true,
+        "registrarNoticedBeforeLecture": true,
+        "applicationFiled": true,
+        "monthsFromPublicationToFiling": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inventorLecture": true,
+        "registrarNoticedBeforeLecture": true,
+        "applicationFiled": true,
+        "monthsFromPublicationToFiling": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inventorLecture": true,
+        "registrarNoticedBeforeLecture": true,
+        "applicationFiled": true,
+        "monthsFromPublicationToFiling": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inventorLecture": true,
+        "registrarNoticedBeforeLecture": false,
+        "applicationFiled": true,
+        "monthsFromPublicationToFiling": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inventorLecture": false,
+        "registrarNoticedBeforeLecture": true,
+        "applicationFiled": true,
+        "monthsFromPublicationToFiling": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inventorLecture": true,
+        "registrarNoticedBeforeLecture": true,
+        "applicationFiled": false,
+        "monthsFromPublicationToFiling": 2
+      },
+      "supports": false
+    }
+  ]
+}
