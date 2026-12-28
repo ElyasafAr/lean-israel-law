@@ -2,16 +2,16 @@
   "source": "R3085783L1180:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
   "quote": "(ב) החלטות המועצה יתקבלו ברוב קולות הנוכחים בישיבה, ובלבד שנכחו בישיבה שלושה חברים לפחות ובהם נציג מכל אחד מהנציגים המפורטים [[בפסקאות (1) עד (3) שבסעיף 145(א)]]; במקרה של קולות שקולים בהצבעה, יהיה ליושב ראש המועצה קול נוסף.",
   "effect": "החלטת המועצה התקבלה.",
-  "limits": "נבדק רק סעיף קטן (ב). representativesPresent מציין שנכח נציג מכל אחד מן הנציגים שבסעיף 145(א)(1) עד (3). allPresentVoted מציין שכל הנוכחים הצביעו בעד או נגד; כשיש נמנעים הכלל כאן אינו מכריע. votesFor ו-votesAgainst הם מספרי המצביעים, בלי הקול הנוסף, וסכומם הוא מספר הנוכחים. chairVotedFor מציין שיושב הראש הצביע בעד; בקולות שקולים הקול הנוסף שלו מכריע. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (ב). representativesPresent מציין שנכח נציג מכל אחד מן הנציגים שבסעיף 145(א)(1) עד (3). allPresentVoted מציין שכל הנוכחים הצביעו בעד או נגד; כשיש נמנעים הכלל כאן אינו מכריע. votesFor ו-votesAgainst הם מספרי המצביעים, בלי הקול הנוסף, וסכומם הוא מספר הנוכחים. chairCastExtraVoteFor מציין שיושב הראש השתמש בפועל בקול נוסף והצביע בו בעד; קול כזה נספר רק בקולות שקולים; הצבעתו הרגילה כלולה במספרים ואינה מלמדת איך הצביע בקול הנוסף. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "representativesPresent": "Bool",
     "allPresentVoted": "Bool",
     "votesFor": "Nat",
     "votesAgainst": "Nat",
-    "chairVotedFor": "Bool",
+    "chairCastExtraVoteFor": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(representativesPresent and allPresentVoted and votesFor + votesAgainst >= 3 and (votesFor > votesAgainst or (votesFor == votesAgainst and chairVotedFor))) and not otherArrangement",
+  "when": "(representativesPresent and allPresentVoted and votesFor + votesAgainst >= 3 and (votesFor > votesAgainst or (votesFor == votesAgainst and chairCastExtraVoteFor))) and not otherArrangement",
   "requires": "allPresentVoted",
   "examples": [
     {
@@ -20,10 +20,21 @@
         "allPresentVoted": true,
         "votesFor": 2,
         "votesAgainst": 2,
-        "chairVotedFor": true,
+        "chairCastExtraVoteFor": true,
         "otherArrangement": false
       },
       "supports": true
+    },
+    {
+      "input": {
+        "representativesPresent": true,
+        "allPresentVoted": true,
+        "votesFor": 2,
+        "votesAgainst": 2,
+        "chairCastExtraVoteFor": false,
+        "otherArrangement": false
+      },
+      "supports": false
     },
     {
       "input": {
@@ -31,7 +42,7 @@
         "allPresentVoted": true,
         "votesFor": 2,
         "votesAgainst": 2,
-        "chairVotedFor": true,
+        "chairCastExtraVoteFor": true,
         "otherArrangement": false
       },
       "supports": false
@@ -42,18 +53,7 @@
         "allPresentVoted": false,
         "votesFor": 2,
         "votesAgainst": 2,
-        "chairVotedFor": true,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "representativesPresent": true,
-        "allPresentVoted": true,
-        "votesFor": 2,
-        "votesAgainst": 2,
-        "chairVotedFor": false,
+        "chairCastExtraVoteFor": true,
         "otherArrangement": false
       },
       "supports": false
@@ -64,7 +64,7 @@
         "allPresentVoted": true,
         "votesFor": 2,
         "votesAgainst": 1,
-        "chairVotedFor": false,
+        "chairCastExtraVoteFor": false,
         "otherArrangement": false
       },
       "supports": true
@@ -75,7 +75,18 @@
         "allPresentVoted": true,
         "votesFor": 2,
         "votesAgainst": 0,
-        "chairVotedFor": true,
+        "chairCastExtraVoteFor": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "representativesPresent": true,
+        "allPresentVoted": true,
+        "votesFor": 1,
+        "votesAgainst": 1,
+        "chairCastExtraVoteFor": true,
         "otherArrangement": false
       },
       "supports": false
@@ -86,7 +97,7 @@
         "allPresentVoted": true,
         "votesFor": 1,
         "votesAgainst": 2,
-        "chairVotedFor": true,
+        "chairCastExtraVoteFor": true,
         "otherArrangement": false
       },
       "supports": false
@@ -97,7 +108,7 @@
         "allPresentVoted": true,
         "votesFor": 3,
         "votesAgainst": 0,
-        "chairVotedFor": true,
+        "chairCastExtraVoteFor": false,
         "otherArrangement": false
       },
       "supports": true
@@ -108,7 +119,7 @@
         "allPresentVoted": true,
         "votesFor": 2,
         "votesAgainst": 2,
-        "chairVotedFor": true,
+        "chairCastExtraVoteFor": true,
         "otherArrangement": true
       },
       "supports": false
