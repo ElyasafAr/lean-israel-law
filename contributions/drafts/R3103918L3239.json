@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L3239:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "רשאי המוסד לנכות מסכום הקצבה את סכום הגמלה ששולמה בעד אותה תקופה, כולה או מקצתה, ובלבד שלא ינוכה יותר מסכום הקצבה שהיתה מגיעה לו בעד אותה תקופה",
+  "effect": "The institution may deduct from a retroactive pension the income-support benefit paid for the same period.",
+  "limits": "Only the permission to deduct is formalized, not the amount. The cap (deduction not above the pension due for that period) is stated in the quote but not modelled in the condition. Assumes the pension is one of chapters 5, 9, 11, 13 or 13A, as listed in §321(א), and that the income-support benefit is paid under the Income Support Law (חוק הבטחת הכנסה), which is not formalized. Assumes 'למפרע' means retroactively payable. Facts are simplified to Booleans and one amount; partial periods ('כולה או מקצתה') are covered by the permission. Transfer of the deducted sum to the state treasury under §321(ב) and its regulations is omitted. The text is a power ('רשאי'), not a duty. A failed test leaves other grounds open.",
+  "facts": {
+    "eligibleChapter": "Bool",
+    "retroactive": "Bool",
+    "supportPaid": "Bool",
+    "pensionDue": "Nat"
+  },
+  "when": "eligibleChapter and retroactive and supportPaid and pensionDue > 0",
+  "requires": "retroactive",
+  "examples": [
+    {
+      "input": {
+        "eligibleChapter": true,
+        "retroactive": true,
+        "supportPaid": true,
+        "pensionDue": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleChapter": false,
+        "retroactive": true,
+        "supportPaid": true,
+        "pensionDue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleChapter": true,
+        "retroactive": false,
+        "supportPaid": true,
+        "pensionDue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleChapter": true,
+        "retroactive": true,
+        "supportPaid": false,
+        "pensionDue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleChapter": true,
+        "retroactive": true,
+        "supportPaid": true,
+        "pensionDue": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eligibleChapter": true,
+        "retroactive": true,
+        "supportPaid": true,
+        "pensionDue": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eligibleChapter": true,
+        "retroactive": true,
+        "supportPaid": false,
+        "pensionDue": 0
+      },
+      "supports": false
+    }
+  ]
+}
