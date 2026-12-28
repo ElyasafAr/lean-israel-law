@@ -1,0 +1,88 @@
+{
+  "source": "R2934490L84:7b1a77c0204afe198e1657cc8f241f39465cc6275c3ed29a66308f8ffe8aba77",
+  "quote": "לא מינה אחד הצדדים בורר בתוך 30 ימים מהיום שבו קיבל מהצד השני בקשה לעשות כן, או לא הגיעו שני הבוררים שמינו הצדדים להסכמה על זהות הבורר השלישי בתוך 30 ימים מיום מינוים, ימנה בית המשפט, לבקשת אחד הצדדים, את הבורר",
+  "effect": "The court appoints the missing arbitrator on a party's request.",
+  "limits": "Covers only the first disjunct of §12(b)(1): a party failed to appoint its arbitrator within 30 days of the other party's request, in a three-arbitrator panel. The second disjunct (the two appointed arbitrators fail to agree on the third within 30 days) is not modeled. Applies only when there is no agreed appointment procedure under §12(a); §12(c) agreed procedures and §12(b)(2) sole-arbitrator appointments are excluded. The 30-day boundary is read as strictly more than 30 days; whether day 30 itself counts is unresolved, so no example tests exactly 30. The counting method for days is not specified in the text. daysWithoutAppointment is modeled as 0 once the party has appointed. The effect says only that the court appoints; it does not model the court's factors under §12(d) for choosing the arbitrator, the parties' nationality or independence considerations, or the appeal rule in §12(e). A failed test leaves other grounds open.",
+  "facts": {
+    "noAgreedProcedure": "Bool",
+    "panelOfThree": "Bool",
+    "daysWithoutAppointment": "Nat",
+    "requestedByParty": "Bool"
+  },
+  "when": "noAgreedProcedure and panelOfThree and daysWithoutAppointment > 30 and requestedByParty",
+  "requires": "noAgreedProcedure",
+  "examples": [
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "panelOfThree": true,
+        "daysWithoutAppointment": 31,
+        "requestedByParty": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "panelOfThree": true,
+        "daysWithoutAppointment": 10,
+        "requestedByParty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "panelOfThree": false,
+        "daysWithoutAppointment": 31,
+        "requestedByParty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAgreedProcedure": false,
+        "panelOfThree": true,
+        "daysWithoutAppointment": 31,
+        "requestedByParty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "panelOfThree": true,
+        "daysWithoutAppointment": 0,
+        "requestedByParty": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "panelOfThree": true,
+        "daysWithoutAppointment": 45,
+        "requestedByParty": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "panelOfThree": true,
+        "daysWithoutAppointment": 60,
+        "requestedByParty": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "panelOfThree": true,
+        "daysWithoutAppointment": 30,
+        "requestedByParty": true
+      },
+      "supports": false
+    }
+  ]
+}
