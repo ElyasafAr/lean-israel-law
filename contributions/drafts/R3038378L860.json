@@ -1,0 +1,71 @@
+{
+  "source": "R3038378L860:68581dafdadd161cb13352b16043f65949d24740498cb31e9e971a5312718a4a",
+  "quote": "החל מהבקשה החמישית של אותו נותן שירות למקור המידע באותו היום",
+  "effect": "The information source may charge the service provider a fee for this request.",
+  "limits": "Applies only to a request for access to financial information under §46, made under the same customer's access permissions. The caller must apply clause (a) first: all requests submitted through the financial interface system within any 10-minute period count as one request, and countedRequestsToday is the number after that merger. Clause (b) excludes a request made while the customer is directly linked online to the service provider to receive a service that involves that access; this is modeled by customerLinkedOnline. Assumes the count is per calendar day and that 'from the fifth request' includes the fifth. The rule permits a charge; it does not require one, set the amount, cap it, or permit refusal of access. Other schedules and provisions, including the sixth schedule's basic amounts, were not analyzed. The passage does not say how the 10-minute window is anchored, so that reading is left to the caller.",
+  "facts": {
+    "financialInfoUnderS46": "Bool",
+    "countedRequestsToday": "Nat",
+    "customerLinkedOnline": "Bool"
+  },
+  "when": "financialInfoUnderS46 and countedRequestsToday >= 5 and not customerLinkedOnline",
+  "requires": "financialInfoUnderS46",
+  "examples": [
+    {
+      "input": {
+        "financialInfoUnderS46": true,
+        "countedRequestsToday": 5,
+        "customerLinkedOnline": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financialInfoUnderS46": true,
+        "countedRequestsToday": 4,
+        "customerLinkedOnline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialInfoUnderS46": true,
+        "countedRequestsToday": 6,
+        "customerLinkedOnline": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financialInfoUnderS46": true,
+        "countedRequestsToday": 5,
+        "customerLinkedOnline": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialInfoUnderS46": false,
+        "countedRequestsToday": 5,
+        "customerLinkedOnline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialInfoUnderS46": true,
+        "countedRequestsToday": 0,
+        "customerLinkedOnline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialInfoUnderS46": true,
+        "countedRequestsToday": 10,
+        "customerLinkedOnline": true
+      },
+      "supports": false
+    }
+  ]
+}
