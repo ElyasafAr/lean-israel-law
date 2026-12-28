@@ -1,0 +1,814 @@
+{
+  "R2966242L200": {
+    "pr": 2597,
+    "digest": "7dd18b1fc4714eec2fc409db3fff38869b3672459f4eb82372fc88bd96d165bf",
+    "prior": {
+      "effect": "The employer deducted an amount from wages under §25 and has not passed it on within 30 days from the day that wage is deemed overdue, so the employer breaches §25A(a).",
+      "limits": "deducted means the amount was deducted under §25. daysSinceDeterminingDay counts days from the day the wage the amount came from is deemed overdue (מולן): the 'determining day' in §1, the 9th day after the wage due date (21st for workers in prison-service labor). It does not run from the day the wage was actually paid; a wage paid late does not move the start. The determining day is not counted (Interpretation Law §10(a)); day 30 is still within the period and day 31 is late in the ordinary unadjusted period. Interpretation Law §10(c): rest, holiday and statutory day-off days count in a period unless they are its last days, so when the ordinary last day of the 30-day transfer window falls on such a day the period runs on to the next day that is not one. lastDayShiftedByRestDay is true in that case; with day 30 a rest day, a transfer on day 31 can still be timely, so the draft models only the ordinary unadjusted period and leaves a shifted last day unresolved (not supported), because the counted day may then still be inside the extended period. transferred means the amount reached the person it was meant for. otherMethodByEnactment means an enactment sets another way, which displaces the 30-day rule. Does not model the later subsections, delayed-wage compensation, criminal liability or which deductions are allowed.",
+      "when": "deducted and not transferred and not otherMethodByEnactment and daysSinceDeterminingDay > 30 and not lastDayShiftedByRestDay",
+      "requires": "daysSinceDeterminingDay > 30",
+      "examples": [
+        {
+          "input": {
+            "deducted": true,
+            "transferred": false,
+            "otherMethodByEnactment": false,
+            "daysSinceDeterminingDay": 31,
+            "lastDayShiftedByRestDay": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "deducted": true,
+            "transferred": false,
+            "otherMethodByEnactment": false,
+            "daysSinceDeterminingDay": 31,
+            "lastDayShiftedByRestDay": true
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "deducted": true,
+            "transferred": false,
+            "otherMethodByEnactment": false,
+            "daysSinceDeterminingDay": 30,
+            "lastDayShiftedByRestDay": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "deducted": true,
+            "transferred": true,
+            "otherMethodByEnactment": false,
+            "daysSinceDeterminingDay": 45,
+            "lastDayShiftedByRestDay": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "deducted": true,
+            "transferred": false,
+            "otherMethodByEnactment": true,
+            "daysSinceDeterminingDay": 45,
+            "lastDayShiftedByRestDay": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "deducted": false,
+            "transferred": false,
+            "otherMethodByEnactment": false,
+            "daysSinceDeterminingDay": 45,
+            "lastDayShiftedByRestDay": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "deducted": true,
+            "daysSinceDeterminingDay": 26,
+            "lastDayShiftedByRestDay": false,
+            "transferred": false,
+            "otherMethodByEnactment": false
+          },
+          "supports": false
+        }
+      ]
+    }
+  },
+  "R2934136L115": {
+    "pr": 12680,
+    "digest": "41666f40018d2f3121891ec28585d16e8755f96e4e461b8476b96f6234cb30f3",
+    "prior": {
+      "effect": "Supports that, under the default rule of §6(b), a payment services contract that the provider terminated by written notice to the customer ends at the end of 45 days from the day the notice was delivered, and that by the tested day that end has passed, so the contract has ended by force of the provider's notice.",
+      "examples": [
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": true,
+            "noticeDeliveredToCustomer": true,
+            "daysSinceNoticeDelivered": 46,
+            "lastDayShiftedByRestDay": false,
+            "laterDateStatedPerContract": false,
+            "exceptionalCircumstancesForImmediateEnd": false,
+            "validContractualVariation": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": true,
+            "noticeDeliveredToCustomer": true,
+            "daysSinceNoticeDelivered": 46,
+            "lastDayShiftedByRestDay": true,
+            "laterDateStatedPerContract": false,
+            "exceptionalCircumstancesForImmediateEnd": false,
+            "validContractualVariation": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": true,
+            "noticeDeliveredToCustomer": true,
+            "daysSinceNoticeDelivered": 45,
+            "lastDayShiftedByRestDay": false,
+            "laterDateStatedPerContract": false,
+            "exceptionalCircumstancesForImmediateEnd": false,
+            "validContractualVariation": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": false,
+            "noticeDeliveredToCustomer": true,
+            "daysSinceNoticeDelivered": 46,
+            "lastDayShiftedByRestDay": false,
+            "laterDateStatedPerContract": false,
+            "exceptionalCircumstancesForImmediateEnd": false,
+            "validContractualVariation": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": true,
+            "noticeDeliveredToCustomer": true,
+            "daysSinceNoticeDelivered": 46,
+            "lastDayShiftedByRestDay": false,
+            "laterDateStatedPerContract": true,
+            "exceptionalCircumstancesForImmediateEnd": false,
+            "validContractualVariation": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": true,
+            "noticeDeliveredToCustomer": true,
+            "daysSinceNoticeDelivered": 46,
+            "lastDayShiftedByRestDay": false,
+            "laterDateStatedPerContract": false,
+            "exceptionalCircumstancesForImmediateEnd": true,
+            "validContractualVariation": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": true,
+            "noticeDeliveredToCustomer": true,
+            "daysSinceNoticeDelivered": 46,
+            "lastDayShiftedByRestDay": false,
+            "laterDateStatedPerContract": false,
+            "exceptionalCircumstancesForImmediateEnd": false,
+            "validContractualVariation": true,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": true,
+            "noticeDeliveredToCustomer": false,
+            "daysSinceNoticeDelivered": 0,
+            "lastDayShiftedByRestDay": false,
+            "laterDateStatedPerContract": false,
+            "exceptionalCircumstancesForImmediateEnd": false,
+            "validContractualVariation": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": true,
+            "noticeDeliveredToCustomer": true,
+            "daysSinceNoticeDelivered": 46,
+            "lastDayShiftedByRestDay": false,
+            "laterDateStatedPerContract": false,
+            "exceptionalCircumstancesForImmediateEnd": false,
+            "validContractualVariation": false,
+            "excludedBySection48a": true,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPaymentServicesContract": true,
+            "providerGaveTerminationNotice": true,
+            "noticeInWriting": true,
+            "noticeDeliveredToCustomer": true,
+            "daysSinceNoticeDelivered": 90,
+            "lastDayShiftedByRestDay": false,
+            "laterDateStatedPerContract": false,
+            "exceptionalCircumstancesForImmediateEnd": false,
+            "validContractualVariation": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": true
+        }
+      ]
+    }
+  },
+  "R2934136L365": {
+    "pr": 12681,
+    "digest": "3cca15e07b2dcd3fc1291d6bb77f9bf3c2999bc2103a64dc78a1f3447cae34cd",
+    "prior": {
+      "effect": "Supports that the payer's payment account manager must not execute, on the tested business day, a payment order transmitted under an account access authorization that the payer cancelled, because the one business day after the manager received notice of the cancellation has already ended.",
+      "examples": [
+        {
+          "input": {
+            "isPayersPaymentAccountManager": true,
+            "authorizationCancelled": true,
+            "managerReceivedCancellationNotice": true,
+            "businessDaysSinceManagerReceivedNotice": 2,
+            "orderUnderCancelledAuthorization": true,
+            "governmentCustomerContractedOut": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "isPayersPaymentAccountManager": true,
+            "authorizationCancelled": true,
+            "managerReceivedCancellationNotice": true,
+            "businessDaysSinceManagerReceivedNotice": 1,
+            "orderUnderCancelledAuthorization": true,
+            "governmentCustomerContractedOut": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPayersPaymentAccountManager": true,
+            "authorizationCancelled": false,
+            "managerReceivedCancellationNotice": true,
+            "businessDaysSinceManagerReceivedNotice": 2,
+            "orderUnderCancelledAuthorization": true,
+            "governmentCustomerContractedOut": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPayersPaymentAccountManager": true,
+            "authorizationCancelled": true,
+            "managerReceivedCancellationNotice": false,
+            "businessDaysSinceManagerReceivedNotice": 0,
+            "orderUnderCancelledAuthorization": true,
+            "governmentCustomerContractedOut": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPayersPaymentAccountManager": true,
+            "authorizationCancelled": true,
+            "managerReceivedCancellationNotice": true,
+            "businessDaysSinceManagerReceivedNotice": 2,
+            "orderUnderCancelledAuthorization": false,
+            "governmentCustomerContractedOut": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPayersPaymentAccountManager": true,
+            "authorizationCancelled": true,
+            "managerReceivedCancellationNotice": true,
+            "businessDaysSinceManagerReceivedNotice": 5,
+            "orderUnderCancelledAuthorization": true,
+            "governmentCustomerContractedOut": false,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "isPayersPaymentAccountManager": true,
+            "authorizationCancelled": true,
+            "managerReceivedCancellationNotice": true,
+            "businessDaysSinceManagerReceivedNotice": 2,
+            "orderUnderCancelledAuthorization": true,
+            "governmentCustomerContractedOut": true,
+            "excludedBySection48a": false,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isPayersPaymentAccountManager": true,
+            "authorizationCancelled": true,
+            "managerReceivedCancellationNotice": true,
+            "businessDaysSinceManagerReceivedNotice": 2,
+            "orderUnderCancelledAuthorization": true,
+            "governmentCustomerContractedOut": false,
+            "excludedBySection48a": true,
+            "exemptedUnderSection48b": false
+          },
+          "supports": false
+        }
+      ]
+    }
+  },
+  "R3023928L214": {
+    "pr": 12682,
+    "digest": "5d3b506a4592c114d3c7ed25e97f9cc858d3723e2f7ba787b92e6b6d2e157746",
+    "prior": {
+      "effect": "The period set in a §18יא data order, which began on the day the order was delivered to the employer, has ended and the employer has still not performed the actions the order requires, so the employer is not in compliance with the order."
+    }
+  },
+  "R3079892L118": {
+    "pr": 12683,
+    "digest": "f5758c9b6eab1b48050c89fc75c51fae9b000b179e4d92d4a9078120c8df64f3",
+    "prior": {
+      "effect": "Supports that the banking corporation is prohibited from taking this loan action (calling the loan for immediate repayment or starting legal proceedings against the customer because of a failure to meet the loan terms) on the tested day, because it did not deliver a written notice that meets §5א1(a) and (b) at least 21 business days before the action.",
+      "examples": [
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": true,
+            "creditIsLoan": true,
+            "noticeInWriting": false,
+            "noticeIncludedRequiredDetails": false,
+            "deliveredInUsualManner": false,
+            "deliveredPersonallyToRegisteredAddress": false,
+            "businessDaysFromDeliveryToAction": 0,
+            "realRiskToCollection": false,
+            "fairCreditSection7Applies": false,
+            "exemptedUnderSection19b": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": true,
+            "creditIsLoan": true,
+            "noticeInWriting": true,
+            "noticeIncludedRequiredDetails": true,
+            "deliveredInUsualManner": true,
+            "deliveredPersonallyToRegisteredAddress": true,
+            "businessDaysFromDeliveryToAction": 21,
+            "realRiskToCollection": false,
+            "fairCreditSection7Applies": false,
+            "exemptedUnderSection19b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": true,
+            "creditIsLoan": true,
+            "noticeInWriting": true,
+            "noticeIncludedRequiredDetails": true,
+            "deliveredInUsualManner": true,
+            "deliveredPersonallyToRegisteredAddress": true,
+            "businessDaysFromDeliveryToAction": 20,
+            "realRiskToCollection": false,
+            "fairCreditSection7Applies": false,
+            "exemptedUnderSection19b": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": true,
+            "creditIsLoan": true,
+            "noticeInWriting": true,
+            "noticeIncludedRequiredDetails": true,
+            "deliveredInUsualManner": true,
+            "deliveredPersonallyToRegisteredAddress": false,
+            "businessDaysFromDeliveryToAction": 30,
+            "realRiskToCollection": false,
+            "fairCreditSection7Applies": false,
+            "exemptedUnderSection19b": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": true,
+            "creditIsLoan": true,
+            "noticeInWriting": true,
+            "noticeIncludedRequiredDetails": false,
+            "deliveredInUsualManner": true,
+            "deliveredPersonallyToRegisteredAddress": true,
+            "businessDaysFromDeliveryToAction": 30,
+            "realRiskToCollection": false,
+            "fairCreditSection7Applies": false,
+            "exemptedUnderSection19b": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": true,
+            "creditIsLoan": true,
+            "noticeInWriting": false,
+            "noticeIncludedRequiredDetails": false,
+            "deliveredInUsualManner": false,
+            "deliveredPersonallyToRegisteredAddress": false,
+            "businessDaysFromDeliveryToAction": 0,
+            "realRiskToCollection": true,
+            "fairCreditSection7Applies": false,
+            "exemptedUnderSection19b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": true,
+            "creditIsLoan": false,
+            "noticeInWriting": false,
+            "noticeIncludedRequiredDetails": false,
+            "deliveredInUsualManner": false,
+            "deliveredPersonallyToRegisteredAddress": false,
+            "businessDaysFromDeliveryToAction": 0,
+            "realRiskToCollection": false,
+            "fairCreditSection7Applies": false,
+            "exemptedUnderSection19b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": true,
+            "creditIsLoan": true,
+            "noticeInWriting": false,
+            "noticeIncludedRequiredDetails": false,
+            "deliveredInUsualManner": false,
+            "deliveredPersonallyToRegisteredAddress": false,
+            "businessDaysFromDeliveryToAction": 0,
+            "realRiskToCollection": false,
+            "fairCreditSection7Applies": true,
+            "exemptedUnderSection19b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": false,
+            "creditIsLoan": true,
+            "noticeInWriting": false,
+            "noticeIncludedRequiredDetails": false,
+            "deliveredInUsualManner": false,
+            "deliveredPersonallyToRegisteredAddress": false,
+            "businessDaysFromDeliveryToAction": 0,
+            "realRiskToCollection": false,
+            "fairCreditSection7Applies": false,
+            "exemptedUnderSection19b": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "isBankingCorporation": true,
+            "actionIsAccelerationOrLegalProceeding": true,
+            "dueToBreachOfLoanTerms": true,
+            "creditIsLoan": true,
+            "noticeInWriting": false,
+            "noticeIncludedRequiredDetails": false,
+            "deliveredInUsualManner": false,
+            "deliveredPersonallyToRegisteredAddress": false,
+            "businessDaysFromDeliveryToAction": 0,
+            "realRiskToCollection": false,
+            "fairCreditSection7Applies": false,
+            "exemptedUnderSection19b": true
+          },
+          "supports": false
+        }
+      ]
+    }
+  },
+  "R3079892L255": {
+    "pr": 12684,
+    "digest": "1dfab129e0b27f502baf4468615481baf4e7aa3de4ea93733a82b8c3c0ddb86f",
+    "prior": {
+      "effect": "The acquirer’s refusal to allow the discount service provider to engage with the supplier was not reasoned in writing within five business days, so it is deemed a refusal on unreasonable grounds, which §7א(c) prohibits.",
+      "examples": [
+        {
+          "input": {
+            "actorIsAcquirer": true,
+            "requesterIsDiscountServiceProvider": true,
+            "acquirerRefusedToAllowEngagementWithSupplier": true,
+            "supplierConsentAttachedToRequest": true,
+            "writtenReasonsGiven": false,
+            "reasonsBusinessDay": 0,
+            "businessDaysSinceRequest": 6,
+            "providerUnlicensedDespiteLicensingDuty": false,
+            "exemptedUnderSection19B": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "actorIsAcquirer": true,
+            "requesterIsDiscountServiceProvider": true,
+            "acquirerRefusedToAllowEngagementWithSupplier": true,
+            "supplierConsentAttachedToRequest": true,
+            "writtenReasonsGiven": false,
+            "reasonsBusinessDay": 0,
+            "businessDaysSinceRequest": 5,
+            "providerUnlicensedDespiteLicensingDuty": false,
+            "exemptedUnderSection19B": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "actorIsAcquirer": true,
+            "requesterIsDiscountServiceProvider": true,
+            "acquirerRefusedToAllowEngagementWithSupplier": true,
+            "supplierConsentAttachedToRequest": true,
+            "writtenReasonsGiven": true,
+            "reasonsBusinessDay": 5,
+            "businessDaysSinceRequest": 6,
+            "providerUnlicensedDespiteLicensingDuty": false,
+            "exemptedUnderSection19B": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "actorIsAcquirer": true,
+            "requesterIsDiscountServiceProvider": true,
+            "acquirerRefusedToAllowEngagementWithSupplier": true,
+            "supplierConsentAttachedToRequest": true,
+            "writtenReasonsGiven": true,
+            "reasonsBusinessDay": 6,
+            "businessDaysSinceRequest": 6,
+            "providerUnlicensedDespiteLicensingDuty": false,
+            "exemptedUnderSection19B": false
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "actorIsAcquirer": true,
+            "requesterIsDiscountServiceProvider": true,
+            "acquirerRefusedToAllowEngagementWithSupplier": true,
+            "supplierConsentAttachedToRequest": true,
+            "writtenReasonsGiven": true,
+            "reasonsBusinessDay": 6,
+            "businessDaysSinceRequest": 2,
+            "providerUnlicensedDespiteLicensingDuty": false,
+            "exemptedUnderSection19B": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "actorIsAcquirer": true,
+            "requesterIsDiscountServiceProvider": true,
+            "acquirerRefusedToAllowEngagementWithSupplier": true,
+            "supplierConsentAttachedToRequest": false,
+            "writtenReasonsGiven": false,
+            "reasonsBusinessDay": 0,
+            "businessDaysSinceRequest": 6,
+            "providerUnlicensedDespiteLicensingDuty": false,
+            "exemptedUnderSection19B": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "actorIsAcquirer": true,
+            "requesterIsDiscountServiceProvider": true,
+            "acquirerRefusedToAllowEngagementWithSupplier": true,
+            "supplierConsentAttachedToRequest": true,
+            "writtenReasonsGiven": false,
+            "reasonsBusinessDay": 0,
+            "businessDaysSinceRequest": 6,
+            "providerUnlicensedDespiteLicensingDuty": true,
+            "exemptedUnderSection19B": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "actorIsAcquirer": true,
+            "requesterIsDiscountServiceProvider": true,
+            "acquirerRefusedToAllowEngagementWithSupplier": false,
+            "supplierConsentAttachedToRequest": true,
+            "writtenReasonsGiven": false,
+            "reasonsBusinessDay": 0,
+            "businessDaysSinceRequest": 6,
+            "providerUnlicensedDespiteLicensingDuty": false,
+            "exemptedUnderSection19B": false
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "actorIsAcquirer": true,
+            "requesterIsDiscountServiceProvider": true,
+            "acquirerRefusedToAllowEngagementWithSupplier": true,
+            "supplierConsentAttachedToRequest": true,
+            "writtenReasonsGiven": false,
+            "reasonsBusinessDay": 0,
+            "businessDaysSinceRequest": 6,
+            "providerUnlicensedDespiteLicensingDuty": false,
+            "exemptedUnderSection19B": true
+          },
+          "supports": false
+        }
+      ]
+    }
+  },
+  "R3084928L164": {
+    "pr": 12685,
+    "digest": "8338eb49b6b677db793ebdbde44c5e656d38c503d387b09cdf7f8637947cdbf3",
+    "prior": {
+      "effect": "On the tested day the male employee may take the parenting hour under §7(c)(3) and §7b(a), alone or alternating with his partner."
+    }
+  },
+  "R3099043L289": {
+    "pr": 12686,
+    "digest": "6e8f5a051e92ffb02fc99b6421e38abcc7d816db3f04a9bfa6a24a7d02234768",
+    "prior": {
+      "effect": "The dealer may not take this debt-collection action on this day.",
+      "examples": [
+        {
+          "input": {
+            "consumerTransaction": true,
+            "excludedBySec39": false,
+            "dealerClaimsUnpaid": true,
+            "collectionAction": true,
+            "annualStatement": false,
+            "noticeSent": true,
+            "noticeDay": 100,
+            "actionDay": 110
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "consumerTransaction": true,
+            "excludedBySec39": false,
+            "dealerClaimsUnpaid": true,
+            "collectionAction": true,
+            "annualStatement": false,
+            "noticeSent": true,
+            "noticeDay": 100,
+            "actionDay": 114
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "consumerTransaction": true,
+            "excludedBySec39": false,
+            "dealerClaimsUnpaid": true,
+            "collectionAction": true,
+            "annualStatement": false,
+            "noticeSent": true,
+            "noticeDay": 100,
+            "actionDay": 115
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "consumerTransaction": true,
+            "excludedBySec39": false,
+            "dealerClaimsUnpaid": true,
+            "collectionAction": true,
+            "annualStatement": false,
+            "noticeSent": false,
+            "noticeDay": 100,
+            "actionDay": 200
+          },
+          "supports": true
+        },
+        {
+          "input": {
+            "consumerTransaction": true,
+            "excludedBySec39": false,
+            "dealerClaimsUnpaid": true,
+            "collectionAction": true,
+            "annualStatement": true,
+            "noticeSent": true,
+            "noticeDay": 100,
+            "actionDay": 110
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "consumerTransaction": true,
+            "excludedBySec39": false,
+            "dealerClaimsUnpaid": true,
+            "collectionAction": false,
+            "annualStatement": false,
+            "noticeSent": true,
+            "noticeDay": 100,
+            "actionDay": 110
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "consumerTransaction": true,
+            "excludedBySec39": false,
+            "dealerClaimsUnpaid": false,
+            "collectionAction": true,
+            "annualStatement": false,
+            "noticeSent": true,
+            "noticeDay": 100,
+            "actionDay": 110
+          },
+          "supports": false
+        },
+        {
+          "input": {
+            "consumerTransaction": true,
+            "excludedBySec39": true,
+            "dealerClaimsUnpaid": true,
+            "collectionAction": true,
+            "annualStatement": false,
+            "noticeSent": true,
+            "noticeDay": 100,
+            "actionDay": 110
+          },
+          "supports": false
+        }
+      ]
+    }
+  },
+  "R3099043L383": {
+    "pr": 12687,
+    "digest": "b05b5db08faacf70b8c5f11a34fa161e8821e00e0362120e7d7665f2316ffb0e",
+    "prior": {
+      "effect": "The consumer may cancel this door-to-door sale on this day."
+    }
+  }
+}

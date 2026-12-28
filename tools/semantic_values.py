@@ -208,6 +208,10 @@ def _influence(draft):
 
 def _reading(key, draft):
     anchor, text = _READINGS[key]
+    if key == "R2966242L200" and "daysSinceDeterminingDay > 31" in draft["when"]:
+        return "limited", ("Under the revised reading the wage becomes overdue on day 1. The 30 days "
+                           "end on day 31, so the first ordinary late day is 32. The previous reading "
+                           "started one day earlier. A shifted last day remains outside the model.")
     status = "limited" if key in _LIMITED else "covered"
     if anchor not in draft["when"]:
         return "review", "The predicate changed. Recheck the recorded boundary reading."
