@@ -1,0 +1,87 @@
+{
+  "source": "R3022225L149:82800399b2a39e4788cf5d0dcd437f85bf094e265dfb6c752bd6693ef0d0abe2",
+  "quote": "לא קבע בית הדין תקופה, יהא ההסדר מאושר לתקופה שקבעו הצדדים או לשלוש שנים, לפי הקצר",
+  "effect": "Without a tribunal-fixed period, the approval lasts the shorter of the parties' period and three years.",
+  "limits": "Covers only approval duration under the sentence quoted. Assumes the parties stated a period (partiesPeriodMonths > 0); the passage is silent if they did not. Treats three years as 36 months and does not say how partial months count. The first clause (a tribunal-fixed period) sets no upper limit here, so it is outside this rule. Does not cover shortening or cancelling an approval under §12, temporary permits under §13, exemptions under §14, or any other law that limits duration. A failed test leaves other grounds open.",
+  "facts": {
+    "tribunalFixedPeriod": "Bool",
+    "partiesPeriodMonths": "Nat",
+    "approvalMonths": "Nat"
+  },
+  "when": "not tribunalFixedPeriod and partiesPeriodMonths > 0 and ((partiesPeriodMonths <= 36 and approvalMonths == partiesPeriodMonths) or (partiesPeriodMonths > 36 and approvalMonths == 36))",
+  "requires": "partiesPeriodMonths > 0",
+  "examples": [
+    {
+      "input": {
+        "tribunalFixedPeriod": false,
+        "partiesPeriodMonths": 24,
+        "approvalMonths": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalFixedPeriod": false,
+        "partiesPeriodMonths": 60,
+        "approvalMonths": 36
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalFixedPeriod": false,
+        "partiesPeriodMonths": 36,
+        "approvalMonths": 36
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalFixedPeriod": false,
+        "partiesPeriodMonths": 60,
+        "approvalMonths": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalFixedPeriod": false,
+        "partiesPeriodMonths": 24,
+        "approvalMonths": 36
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalFixedPeriod": false,
+        "partiesPeriodMonths": 12,
+        "approvalMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalFixedPeriod": true,
+        "partiesPeriodMonths": 24,
+        "approvalMonths": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalFixedPeriod": true,
+        "partiesPeriodMonths": 60,
+        "approvalMonths": 36
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalFixedPeriod": false,
+        "partiesPeriodMonths": 0,
+        "approvalMonths": 0
+      },
+      "supports": false
+    }
+  ]
+}
