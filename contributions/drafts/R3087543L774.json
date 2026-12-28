@@ -1,0 +1,97 @@
+{
+  "source": "R3087543L774:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "הגיש בישראל בקשה לגבי אותה אמצאה, ומיום הגשת הבקשה עברו ששה חדשים והשר לא נתן לגביה צו לפי [[סעיף 99]], או שנתן צו אך כבר אין הוא בר-תוקף.",
+  "effect": "A foreign patent filing needs no prior ministerial permit under the Israeli-first-filing route.",
+  "limits": "Formalizes only clause (2) of §103. Clause (1), the prior written permit from the minister, is not modeled. §100 is not formalized: inventionCoveredBy100 is an external real-world input, and the text of §100 is not checked here. isCoveredPerson is an input for the citizen, permanent resident, or person owing allegiance; the passage does not address other persons, so the test returns false for them as 'not supported', not as 'prohibited'. Assumes the Israeli application covers the same invention and is a valid filing. Months are whole calendar months counted from the Israeli filing date; the exact counting method is assumed. orderInForce is true only when a §99 order was issued and remains in force; both 'no order' and 'order no longer in force' are read as orderInForce false. The rule does not address indirect causing of foreign filings beyond the quoted clause, nor any other statutory limit on foreign filing (for example, secrecy or security rules). The text is from a Wikisource revision and has not been checked against the official Reshumot text. A failed test leaves other grounds open.",
+  "facts": {
+    "isCoveredPerson": "Bool",
+    "inventionCoveredBy100": "Bool",
+    "filedInIsrael": "Bool",
+    "monthsSinceIsraelFiling": "Nat",
+    "orderInForce": "Bool"
+  },
+  "when": "isCoveredPerson and inventionCoveredBy100 and filedInIsrael and monthsSinceIsraelFiling >= 6 and not orderInForce",
+  "requires": "filedInIsrael",
+  "examples": [
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "inventionCoveredBy100": true,
+        "filedInIsrael": true,
+        "monthsSinceIsraelFiling": 6,
+        "orderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "inventionCoveredBy100": true,
+        "filedInIsrael": true,
+        "monthsSinceIsraelFiling": 5,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "inventionCoveredBy100": true,
+        "filedInIsrael": true,
+        "monthsSinceIsraelFiling": 6,
+        "orderInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "inventionCoveredBy100": true,
+        "filedInIsrael": false,
+        "monthsSinceIsraelFiling": 12,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "inventionCoveredBy100": false,
+        "filedInIsrael": true,
+        "monthsSinceIsraelFiling": 6,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": false,
+        "inventionCoveredBy100": true,
+        "filedInIsrael": true,
+        "monthsSinceIsraelFiling": 6,
+        "orderInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "inventionCoveredBy100": true,
+        "filedInIsrael": true,
+        "monthsSinceIsraelFiling": 8,
+        "orderInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "inventionCoveredBy100": true,
+        "filedInIsrael": true,
+        "monthsSinceIsraelFiling": 12,
+        "orderInForce": true
+      },
+      "supports": false
+    }
+  ]
+}
