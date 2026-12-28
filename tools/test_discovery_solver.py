@@ -108,6 +108,12 @@ class DiscoverySolverTests(unittest.TestCase):
         draft["requires"] = name + ">=1"
         for row in draft["examples"]:
             row["input"] = {name: row["input"]["n"]}
+        compact, = analyze(draft)["mutations"]
+        self.assertEqual(compact["status"], "equivalent")
+        self.assertLessEqual(len(compact["variant"]), 512)
+        draft["when"] = "+".join([name] * 8) + ">10000000"
+        self.assertEqual(len(draft["when"]), 512)
+        draft["examples"][1]["input"][name] = 2000000
         long_variant, = analyze(draft)["mutations"]
         self.assertEqual(long_variant["status"], "unknown")
         self.assertIn("length", long_variant["reason"])

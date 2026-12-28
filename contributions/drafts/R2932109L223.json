@@ -1,0 +1,71 @@
+{
+  "source": "R2932109L223:66dcbcda87ad22226cb627dbc80d8564015c8ae253ad15adb8724cfe45477f28",
+  "quote": "מנהל מעון יהיה בעל השכלה אקדמית בתחום חינוך, שיקום, עבודה סוציאלית, מדעי ההתנהגות או מקצועות בריאות, או השכלה שהממונה אישר כי היא דומה מבחינת היקפה ותחומיה, ובעל ניסיון של שלוש שנים לפחות בטיפול בילדים עם מוגבלות",
+  "effect": "The candidate meets the default qualification requirement (education and experience) for a daycare center manager under §24(a).",
+  "limits": "Covers only the default qualification in §24(a), first clause. Treats 'academic education in the listed fields' and 'Supervisor-approved equivalent education' as given Bool inputs; it does not define how a degree is verified or whether it must be completed before appointment. Experience is treated as cumulative years of treating children with disabilities (>= 3); the text does not say whether it must be continuous, full-time, or recent. The Supervisor's special-circumstances exception for candidates lacking the education (second clause of §24(a)) is not modeled, so the rule does not say what happens without it. §23(b) (line 221) lets an operator employ staff who lack the experience requirements of §§24-30 on written reasons notified to the Supervisor; this override is not modeled, so a false result does not mean the person cannot be employed. The effect is a sufficient condition only. A failed test leaves other grounds open.",
+  "facts": {
+    "degreeInField": "Bool",
+    "supervisorApprovedEquivalent": "Bool",
+    "disabilityExperienceYears": "Nat"
+  },
+  "when": "(degreeInField or supervisorApprovedEquivalent) and disabilityExperienceYears >= 3",
+  "requires": "disabilityExperienceYears >= 3",
+  "examples": [
+    {
+      "input": {
+        "degreeInField": true,
+        "supervisorApprovedEquivalent": false,
+        "disabilityExperienceYears": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "degreeInField": false,
+        "supervisorApprovedEquivalent": true,
+        "disabilityExperienceYears": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "degreeInField": true,
+        "supervisorApprovedEquivalent": false,
+        "disabilityExperienceYears": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "degreeInField": false,
+        "supervisorApprovedEquivalent": false,
+        "disabilityExperienceYears": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "degreeInField": false,
+        "supervisorApprovedEquivalent": true,
+        "disabilityExperienceYears": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "degreeInField": true,
+        "supervisorApprovedEquivalent": true,
+        "disabilityExperienceYears": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "degreeInField": false,
+        "supervisorApprovedEquivalent": false,
+        "disabilityExperienceYears": 3
+      },
+      "supports": false
+    }
+  ]
+}

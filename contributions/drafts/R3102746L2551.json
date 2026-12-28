@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L2551:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הזמנה תישלח לבעל הרישיון בדואר רשום, לפי הכתובת שנרשמה במאגר נתוני הנהגים שבמשרד התחבורה, ויראו אותה כמסורה לבעל הרישיון בתום 15 ימים מיום משלוחה, אלא אם כן הכתובת הרשומה כאמור יסודה בטעות של רשות מרשויות המדינה.",
+  "effect": "רואים את ההזמנה כמסורה לבעל הרישיון.",
+  "limits": "sentByRegisteredMail מציין שההזמנה נשלחה לבעל הרישיון בדואר רשום, ו-toRegisteredAddress שהיא נשלחה לכתובת שנרשמה במאגר נתוני הנהגים שבמשרד התחבורה. fullDaysSinceSending הוא מספר הימים שתמו מיום המשלוח; המועד הוא בתום 15 ימים. addressErrorByStateAuthority מציין שהכתובת הרשומה יסודה בטעות של רשות מרשויות המדינה. תוכן ההזמנה אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "sentByRegisteredMail": "Bool",
+    "toRegisteredAddress": "Bool",
+    "fullDaysSinceSending": "Nat",
+    "addressErrorByStateAuthority": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(sentByRegisteredMail and toRegisteredAddress and fullDaysSinceSending >= 15 and not addressErrorByStateAuthority) and not otherArrangement",
+  "requires": "sentByRegisteredMail",
+  "examples": [
+    {
+      "input": {
+        "sentByRegisteredMail": true,
+        "toRegisteredAddress": true,
+        "fullDaysSinceSending": 15,
+        "addressErrorByStateAuthority": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentByRegisteredMail": false,
+        "toRegisteredAddress": true,
+        "fullDaysSinceSending": 15,
+        "addressErrorByStateAuthority": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentByRegisteredMail": true,
+        "toRegisteredAddress": false,
+        "fullDaysSinceSending": 15,
+        "addressErrorByStateAuthority": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentByRegisteredMail": true,
+        "toRegisteredAddress": true,
+        "fullDaysSinceSending": 15,
+        "addressErrorByStateAuthority": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentByRegisteredMail": true,
+        "toRegisteredAddress": true,
+        "fullDaysSinceSending": 14,
+        "addressErrorByStateAuthority": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentByRegisteredMail": true,
+        "toRegisteredAddress": true,
+        "fullDaysSinceSending": 16,
+        "addressErrorByStateAuthority": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentByRegisteredMail": true,
+        "toRegisteredAddress": true,
+        "fullDaysSinceSending": 15,
+        "addressErrorByStateAuthority": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "source": "R3103918L1046:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) נסתיימה תקופת דמי הפגיעה לפי [[סימן ד']] והמבוטח הגיש תביעה לגמלה לפי [[סימן זה]] ונמצא נכה עבודה כתוצאה מהפגיעה בעבודה, ישלם לו המוסד קצבה או מענק לפי [[סימן זה]].\n: (ב) קצבה לפי [[סעיף 105]] או [[סעיף 106]], לפי דרגת הנכות, תשולם לנכה עבודה שדרגת נכותו היא אחת מאלה:\n:: (1) דרגה יציבה של 20% ומעלה;\n:: (2) דרגה שאינה יציבה של 9% ומעלה.",
+  "effect": "נכה העבודה זכאי לקצבת נכות לפי סעיף 105 או 106.",
+  "limits": "נבדקים רק סעיפים קטנים (א) ו-(ב). injuryPayPeriodEnded מציין שנסתיימה תקופת דמי הפגיעה, claimFiled שהמבוטח הגיש תביעה לגמלה לפי הסימן, ו-foundWorkDisabled שנמצא נכה עבודה כתוצאה מהפגיעה. stableDegree מציין דרגה יציבה, ו-unstableDegree דרגה לזמן מוגבל או זמנית. degree היא דרגת הנכות באחוזים: 20 ומעלה בדרגה יציבה, 9 ומעלה בדרגה שאינה יציבה. דרגה יציבה מ-9% ועד פחות מ-20% שייכת למסלול המענק. שיעור הקצבה, תחילתה והיוונה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "injuryPayPeriodEnded": "Bool",
+    "claimFiled": "Bool",
+    "foundWorkDisabled": "Bool",
+    "stableDegree": "Bool",
+    "unstableDegree": "Bool",
+    "degree": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(injuryPayPeriodEnded and claimFiled and foundWorkDisabled and degree <= 100 and ((stableDegree and degree >= 20) or (unstableDegree and degree >= 9))) and not otherArrangement",
+  "requires": "injuryPayPeriodEnded and foundWorkDisabled",
+  "examples": [
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": true,
+        "unstableDegree": false,
+        "degree": 20,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": false,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": true,
+        "unstableDegree": false,
+        "degree": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": false,
+        "foundWorkDisabled": true,
+        "stableDegree": true,
+        "unstableDegree": false,
+        "degree": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": false,
+        "stableDegree": true,
+        "unstableDegree": false,
+        "degree": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": false,
+        "unstableDegree": false,
+        "degree": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": true,
+        "unstableDegree": false,
+        "degree": 19,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": true,
+        "unstableDegree": false,
+        "degree": 21,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": true,
+        "unstableDegree": false,
+        "degree": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": true,
+        "unstableDegree": false,
+        "degree": 101,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": false,
+        "unstableDegree": true,
+        "degree": 9,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": false,
+        "unstableDegree": true,
+        "degree": 8,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": false,
+        "unstableDegree": true,
+        "degree": 19,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "injuryPayPeriodEnded": true,
+        "claimFiled": true,
+        "foundWorkDisabled": true,
+        "stableDegree": true,
+        "unstableDegree": false,
+        "degree": 20,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

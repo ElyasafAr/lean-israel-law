@@ -1,0 +1,161 @@
+{
+  "source": "R3103918L498:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) נולדו, בלידה אחת, יותר משני ילדים, ישלם המוסד למבוטחת, בכפוף להוראות סעיף קטן (ג), קצבת לידה חודשית בשיעורים אלה:\n:: (1) בעד שלושה ילדים - 50% מהסכום הבסיסי;\n:: (2) בעד ארבעה ילדים - 75% מהסכום הבסיסי;\n:: (3) בעד חמישה ילדים או יותר - 100% מהסכום הבסיסי.\n: (ב) קצבת הלידה תשולם בעד התקופה המתחילה ב-1 בחודש שלאחר הלידה והמסתיימת בתום תשעה חודשים ממועד זה.\n: (ג) הקצבה תשולם לפי מספר הילדים שהיו בחיים ב-1 בחודש שבעדו משתלמת הקצבה, ואולם בעד החודש הראשון שלאחר חודש הלידה תשולם הקצבה לפי מספר הילדים שהיו בחיים בתום שלושים ימים מיום הלידה.",
+  "effect": "השיעור הנבדק, באחוזים מהסכום הבסיסי, הוא שיעור קצבת הלידה לחודש הנבדק.",
+  "limits": "entitledToBirthAllowance מציין מבוטחת הזכאית לקצבת לידה. childrenInOneBirth הוא מספר הילדים שנולדו בלידה אחת. monthInPeriod מציין שהחודש נמצא בתשעת החודשים המתחילים ב-1 בחודש שלאחר הלידה. childrenAlive הוא מספר הילדים מאותה לידה שהיו בחיים במועד הקובע: ב-1 בחודש, ולגבי החודש הראשון שלאחר חודש הלידה בתום שלושים ימים מהלידה. percent הוא השיעור הנבדק. כשנותרו פחות משלושה ילדים הסעיף אינו קובע שיעור, והמקרה נשאר פתוח. הסכום הבסיסי עצמו אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "entitledToBirthAllowance": "Bool",
+    "monthInPeriod": "Bool",
+    "childrenInOneBirth": "Nat",
+    "childrenAlive": "Nat",
+    "percent": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(entitledToBirthAllowance and monthInPeriod and childrenInOneBirth > 2 and childrenAlive <= childrenInOneBirth and ((childrenAlive == 3 and percent == 50) or (childrenAlive == 4 and percent == 75) or (childrenAlive >= 5 and percent == 100))) and not otherArrangement",
+  "requires": "entitledToBirthAllowance and monthInPeriod",
+  "examples": [
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 4,
+        "childrenAlive": 4,
+        "percent": 75,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": false,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 4,
+        "childrenAlive": 4,
+        "percent": 75,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": false,
+        "childrenInOneBirth": 4,
+        "childrenAlive": 4,
+        "percent": 75,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 4,
+        "childrenAlive": 4,
+        "percent": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 4,
+        "childrenAlive": 3,
+        "percent": 75,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 4,
+        "childrenAlive": 3,
+        "percent": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 4,
+        "childrenAlive": 2,
+        "percent": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 4,
+        "childrenAlive": 5,
+        "percent": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 5,
+        "childrenAlive": 5,
+        "percent": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 6,
+        "childrenAlive": 6,
+        "percent": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 5,
+        "childrenAlive": 5,
+        "percent": 75,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 2,
+        "childrenAlive": 2,
+        "percent": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBirthAllowance": true,
+        "monthInPeriod": true,
+        "childrenInOneBirth": 4,
+        "childrenAlive": 4,
+        "percent": 75,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

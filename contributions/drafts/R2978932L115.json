@@ -1,0 +1,63 @@
+{
+  "source": "R2978932L115:fa38c428f1224985204a0899777605ef156c9bc0dc09437e6b82dfc6d18e0e4b",
+  "quote": "חוב חלוט שלא שולם, כולו או חלקו, בתוך 30 ימים מהמועד הקובע, ייתוספו עליו הפרשי הצמדה",
+  "effect": "Linkage differentials are added to a final debt that is not fully paid within 30 days of the determining date.",
+  "limits": "Covers only the linkage-differential addition in subsection (ב), not the 25% overdue supplement in (ג), the interest and late-payment fees, or the licence-renewal bar in §12ד. 'חוב חלוט' (final debt) is not defined in this section and is taken as a given input. 'המועד הקובע' is defined in (א) as the date the debt became final. The 30-day boundary is read as 'more than 30 days have passed without full payment'; whether day 30 itself counts is an unresolved reading. The passage does not compute amounts. The differentials run only until the end of three months from the determining date; the effect here does not model that cut-off. Assumes the debt falls under the toll-road regime the section governs. Exceptions and the rules of the Interest and Linkage Law referenced in (ג) are not formalized.",
+  "facts": {
+    "finalDebt": "Bool",
+    "daysSinceDetermination": "Nat",
+    "partUnpaid": "Bool"
+  },
+  "when": "finalDebt and partUnpaid and daysSinceDetermination > 30",
+  "requires": "finalDebt",
+  "examples": [
+    {
+      "input": {
+        "finalDebt": true,
+        "daysSinceDetermination": 31,
+        "partUnpaid": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalDebt": true,
+        "daysSinceDetermination": 30,
+        "partUnpaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebt": true,
+        "daysSinceDetermination": 45,
+        "partUnpaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebt": false,
+        "daysSinceDetermination": 60,
+        "partUnpaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebt": true,
+        "daysSinceDetermination": 10,
+        "partUnpaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebt": true,
+        "daysSinceDetermination": 200,
+        "partUnpaid": true
+      },
+      "supports": true
+    }
+  ]
+}

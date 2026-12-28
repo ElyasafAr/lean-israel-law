@@ -1,0 +1,71 @@
+{
+  "source": "R2934082L52:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "מפעיל מעון יום לפעוטות ישמור את הצילומים לפי חוק זה ל-30 ימים ממועד הצילום, אלא אם כן נקבעה בתקנות לפי [[סעיף 10(ב)(4)]] תקופה ארוכה יותר, ובתום התקופה האמורה יימחקו הצילומים אוטומטית",
+  "effect": "The operator must delete the footage automatically once 30 days have passed since recording, when no regulation has set a longer retention period.",
+  "limits": "Applies only to footage recorded under this law. Counts 30 days from the recording date; the source does not define how days are counted or what the automatic deletion mechanism must be. Does not cover footage that must be kept under a court order or used under §7, and §7 uses may conflict with deletion in practice; the text does not resolve this. Assumes the regulations under §10(b)(4) are not checked; if such regulations set a longer period, this rule does not support deletion at 30 days. Does not address §6(b) access controls.",
+  "facts": {
+    "lawFootage": "Bool",
+    "longerPeriodByRegulation": "Bool",
+    "daysSinceRecording": "Nat"
+  },
+  "when": "lawFootage and not longerPeriodByRegulation and daysSinceRecording >= 30",
+  "requires": "lawFootage",
+  "examples": [
+    {
+      "input": {
+        "lawFootage": true,
+        "longerPeriodByRegulation": false,
+        "daysSinceRecording": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawFootage": true,
+        "longerPeriodByRegulation": false,
+        "daysSinceRecording": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawFootage": true,
+        "longerPeriodByRegulation": false,
+        "daysSinceRecording": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawFootage": true,
+        "longerPeriodByRegulation": true,
+        "daysSinceRecording": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawFootage": true,
+        "longerPeriodByRegulation": true,
+        "daysSinceRecording": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawFootage": false,
+        "longerPeriodByRegulation": false,
+        "daysSinceRecording": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawFootage": true,
+        "longerPeriodByRegulation": false,
+        "daysSinceRecording": 0
+      },
+      "supports": false
+    }
+  ]
+}
