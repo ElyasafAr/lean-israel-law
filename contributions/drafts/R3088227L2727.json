@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L2727:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בדירקטוריון קרן בניהול פרטי יכהנו לפחות שני דירקטורים בלתי תלויים",
+  "effect": "The board of this private-management foundation has at least two independent directors.",
+  "limits": "Assumes the foundation is a 'קרן לתועלת הציבור' to which §345מב applies (the chapter's scope rule is not in this passage). The rule is a requirement on board composition. The passage does not state a sanction or a consequence for non-compliance. 'Independent director' is defined in §345מב(א): it requires audit-committee approval of the qualification conditions, a non-close-relative test, a no-affiliation test over the 2 years before appointment, no conflicting other roles, the minister's competence test where set, and a tenure limit of 9 consecutive years. The fact independentDirectors is treated as a count of directors who already meet that full definition, so this draft does not check those tests. The passage does not define 'בניהול פרטי' (private management); the Bool privateManagement is taken as given. The condition independentDirectors <= boardSize is a real-world constraint: independent directors are a subset of the board. Omitted: the public-management rule in §345מב(ג) (all directors must be independent and there must be at least two directors), §345מב(ד) (cross-foundation appointment ban), and §345מב(ה) (gender rule when all board members share a sex). Those are separate effects. The minister may set affiliation exceptions by regulation; those are not reviewed here.",
+  "facts": {
+    "privateManagement": "Bool",
+    "independentDirectors": "Nat",
+    "boardSize": "Nat"
+  },
+  "when": "privateManagement and independentDirectors >= 2 and independentDirectors <= boardSize",
+  "requires": "boardSize >= 2",
+  "examples": [
+    {
+      "input": {
+        "privateManagement": true,
+        "independentDirectors": 2,
+        "boardSize": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateManagement": true,
+        "independentDirectors": 1,
+        "boardSize": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateManagement": true,
+        "independentDirectors": 2,
+        "boardSize": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateManagement": true,
+        "independentDirectors": 3,
+        "boardSize": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateManagement": true,
+        "independentDirectors": 1,
+        "boardSize": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateManagement": true,
+        "independentDirectors": 0,
+        "boardSize": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateManagement": false,
+        "independentDirectors": 2,
+        "boardSize": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateManagement": true,
+        "independentDirectors": 3,
+        "boardSize": 2
+      },
+      "supports": false
+    }
+  ]
+}
