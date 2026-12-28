@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L2064:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "חייבים בעלי המניות המתנגדים למכור את מניותיהם וחייב המציע לרכוש אותן",
+  "effect": "After the offeror's notice, dissenting holders must sell their shares and the offeror must buy them on the offered terms, unless a court has decided otherwise on a timely request.",
+  "limits": "Models only the §341(ב) obligation. The 80% threshold is the default in §341(א) and is replaced if the articles set a different percentage under §341(ד). agreeingPercent must be computed on shares to be transferred, excluding holders linked to the offeror or to the controlling holder under §341(א). The notice timing (within a month after the two-month acceptance period) and the one-month window for a court request are not modeled beyond the courtOverrode fact. The rule applies only to private companies. Payment and registration under §341(ג) are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "offerMade": "Bool",
+    "noticeGiven": "Bool",
+    "agreeingPercent": "Nat",
+    "courtOverrode": "Bool"
+  },
+  "when": "offerMade and noticeGiven and agreeingPercent >= 80 and not courtOverrode",
+  "requires": "offerMade",
+  "examples": [
+    {
+      "input": {
+        "offerMade": true,
+        "noticeGiven": true,
+        "agreeingPercent": 80,
+        "courtOverrode": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "noticeGiven": true,
+        "agreeingPercent": 79,
+        "courtOverrode": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "noticeGiven": false,
+        "agreeingPercent": 90,
+        "courtOverrode": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "noticeGiven": true,
+        "agreeingPercent": 90,
+        "courtOverrode": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "noticeGiven": true,
+        "agreeingPercent": 100,
+        "courtOverrode": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offerMade": false,
+        "noticeGiven": true,
+        "agreeingPercent": 90,
+        "courtOverrode": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offerMade": true,
+        "noticeGiven": true,
+        "agreeingPercent": 85,
+        "courtOverrode": false
+      },
+      "supports": true
+    }
+  ]
+}
