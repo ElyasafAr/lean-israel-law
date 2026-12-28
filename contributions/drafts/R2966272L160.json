@@ -1,0 +1,79 @@
+{
+  "source": "R2966272L160:72b947f0105c13bb37414748402cb1900692acd4bfc64b8a66bc728555641096",
+  "quote": "תקיפה היא שימוש בכוח מכל סוג שהוא, ובמתכוון, נגד גופו של אדם על ידי הכאה, נגיעה, הזזה או בכל דרך אחרת, בין במישרין ובין בעקיפין, שלא בהסכמת האדם או בהסכמתו שהושגה בתרמית",
+  "effect": "Intentional force applied to a person's body without that person's effective consent is assault.",
+  "limits": "Covers only the direct or indirect physical-contact limb of §23(a). The attempt-or-threat limb (נסיון או איום) is omitted, so a non-contact threat is not captured. §23(b) extends 'force' to heat, light, electricity, gas and similar means; this is modeled only through the forceOnBody fact, which the drafter must set. Consent is treated as binary: consent counts only if it was given and not obtained by fraud (בתרמית). Other consent defects (capacity, scope, withdrawal) are not modeled. 'Intentional' (במתכוון) is read as a plain intention requirement; recklessness is not analyzed. §24 defences are excluded and may defeat liability even when this rule supports the effect. The passage says nothing about civil versus criminal treatment or damages; the effect is only the definitional element.",
+  "facts": {
+    "intentionalAct": "Bool",
+    "forceOnBody": "Bool",
+    "consentGiven": "Bool",
+    "consentObtainedByFraud": "Bool"
+  },
+  "when": "intentionalAct and forceOnBody and (not consentGiven or consentObtainedByFraud)",
+  "requires": "intentionalAct",
+  "examples": [
+    {
+      "input": {
+        "intentionalAct": true,
+        "forceOnBody": true,
+        "consentGiven": false,
+        "consentObtainedByFraud": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "intentionalAct": false,
+        "forceOnBody": true,
+        "consentGiven": false,
+        "consentObtainedByFraud": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intentionalAct": true,
+        "forceOnBody": false,
+        "consentGiven": false,
+        "consentObtainedByFraud": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intentionalAct": true,
+        "forceOnBody": true,
+        "consentGiven": true,
+        "consentObtainedByFraud": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intentionalAct": true,
+        "forceOnBody": true,
+        "consentGiven": true,
+        "consentObtainedByFraud": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "intentionalAct": false,
+        "forceOnBody": false,
+        "consentGiven": false,
+        "consentObtainedByFraud": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intentionalAct": false,
+        "forceOnBody": true,
+        "consentGiven": true,
+        "consentObtainedByFraud": true
+      },
+      "supports": false
+    }
+  ]
+}
