@@ -1,0 +1,87 @@
+{
+  "source": "R3085773L44:b156f09da39a6cd1be51a9b61c9e94aa5d4bfcca76a1f91a0d747e1db8a63500",
+  "quote": "ניתן לקיים דרישה זו לגבי מסמך שהוא מסר אלקטרוני, באמצעות אחת מאלה:",
+  "effect": "An approved electronic signature satisfies a statutory signature requirement for an electronic message, unless the document falls in a listed type in either part of the first schedule.",
+  "limits": "Assumes the statute requires a signature on a document and that the document is an electronic message. 'Approved' (מאושרת) is defined outside this passage and is taken as a given input. Does not cover the reliability route in §2(א)(2) (other signature). Excludes documents listed in Part A (§2(ב)(1)), where the statute requires a specific signature type from column B, and documents listed in Part B (§2(ב)(2)), where electronic signatures are excluded entirely. The schedule can be amended by order under §2(ג), so the listed types are not fixed. Does not model whether a Part A column B type is itself an approved signature. A failed test leaves other grounds open.",
+  "facts": {
+    "signatureRequired": "Bool",
+    "electronicMessage": "Bool",
+    "approvedSignature": "Bool",
+    "partADocument": "Bool",
+    "partBDocument": "Bool"
+  },
+  "when": "signatureRequired and electronicMessage and approvedSignature and not partADocument and not partBDocument",
+  "requires": "electronicMessage and approvedSignature",
+  "examples": [
+    {
+      "input": {
+        "signatureRequired": true,
+        "electronicMessage": true,
+        "approvedSignature": true,
+        "partADocument": false,
+        "partBDocument": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "signatureRequired": true,
+        "electronicMessage": true,
+        "approvedSignature": false,
+        "partADocument": false,
+        "partBDocument": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signatureRequired": false,
+        "electronicMessage": true,
+        "approvedSignature": true,
+        "partADocument": false,
+        "partBDocument": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signatureRequired": true,
+        "electronicMessage": false,
+        "approvedSignature": true,
+        "partADocument": false,
+        "partBDocument": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signatureRequired": true,
+        "electronicMessage": true,
+        "approvedSignature": true,
+        "partADocument": true,
+        "partBDocument": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signatureRequired": true,
+        "electronicMessage": true,
+        "approvedSignature": true,
+        "partADocument": false,
+        "partBDocument": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signatureRequired": true,
+        "electronicMessage": true,
+        "approvedSignature": true,
+        "partADocument": true,
+        "partBDocument": true
+      },
+      "supports": false
+    }
+  ]
+}
