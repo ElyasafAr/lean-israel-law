@@ -1,0 +1,70 @@
+{
+  "source": "R2971126L809:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "דין-חוץ המקנה זכויות ירושה על פי דין למי שאיננו קרוב למוריש קרבת דם או קרבה של נישואין, חיתון או אימוץ, אין נזקקים לו אלא במידה שאותו דין-חוץ מכיר בזכויות ירושה כאמור המוקנות בדין הישראלי.",
+  "effect": "A non-relative's foreign-law inheritance right is not applied where that foreign law does not recognize inheritance rights of the kind Israeli law grants.",
+  "limits": "Assumes the foreign law governs the succession under the chapter's conflict rules, which are not reproduced in the passage. claimantIsRelative is a single flag covering blood, marriage, betrothal and adoption relations, and assumes that status is determined correctly. Reads 'כאמור' as referring to inheritance rights of the kind Israeli law grants; the passage admits other readings, and this draft does not resolve them. Does not model partial recognition (the 'to the extent' wording), so it covers only the case where the foreign law does not recognize such rights at all. Ignores the §143 public-policy exclusion and other chapter provisions. A failed test leaves other grounds open.",
+  "facts": {
+    "foreignLawApplies": "Bool",
+    "foreignRightGranted": "Bool",
+    "claimantIsRelative": "Bool",
+    "foreignRecognizesIsraeliKind": "Bool"
+  },
+  "when": "foreignLawApplies and foreignRightGranted and not claimantIsRelative and not foreignRecognizesIsraeliKind",
+  "requires": "foreignLawApplies and not claimantIsRelative",
+  "examples": [
+    {
+      "input": {
+        "foreignLawApplies": true,
+        "foreignRightGranted": true,
+        "claimantIsRelative": false,
+        "foreignRecognizesIsraeliKind": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignLawApplies": true,
+        "foreignRightGranted": true,
+        "claimantIsRelative": false,
+        "foreignRecognizesIsraeliKind": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignLawApplies": true,
+        "foreignRightGranted": true,
+        "claimantIsRelative": true,
+        "foreignRecognizesIsraeliKind": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignLawApplies": false,
+        "foreignRightGranted": true,
+        "claimantIsRelative": false,
+        "foreignRecognizesIsraeliKind": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignLawApplies": true,
+        "foreignRightGranted": false,
+        "claimantIsRelative": false,
+        "foreignRecognizesIsraeliKind": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignLawApplies": true,
+        "foreignRightGranted": true,
+        "claimantIsRelative": true,
+        "foreignRecognizesIsraeliKind": true
+      },
+      "supports": false
+    }
+  ]
+}
