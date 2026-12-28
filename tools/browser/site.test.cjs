@@ -1382,6 +1382,7 @@ for (const language of ["he", "en"]) {
     await p.click("#audit-revised");
     assert.match(await p.innerText("#audit-count"), /193/);
     await rows.first().locator(":scope > summary").click();
+    await rows.first().locator(".audit-rule pre").first().waitFor();
     assert.match(await rows.first().innerText(), /Revisions.lean/);
     await p.click("#audit-wave");
     assert.ok((await p.innerText("#audit-count")).endsWith(String(report.wave.pairs.length)));
