@@ -1,0 +1,79 @@
+{
+  "source": "R3085745L823:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "הנפקה של אמצעי תשלום או סליקה של פעולת תשלום לשם ביצוע פעולת תשלום של הפקדת מזומן לחשבון תשלום או משיכת מזומן מחשבון תשלום, בלבד.",
+  "effect": "The activity is excluded from 'payment services' and needs no extra payment-company license.",
+  "limits": "Read as conjunctive: the exclusion applies only when the provider's activity is solely issuance or clearing for a cash deposit into or withdrawal from a payment account. 'Clearing' (סליקה) is taken as the payment-processing step, which may need a separate reading. 'Payment account' and 'payment services' are defined elsewhere in the law and are assumed here. The passage is the amended text as shown in the pinned revision (תיקון: ק\"ת תשפ\"ד is not verified). Other exclusions, the §2 currency-exchange rule, and any other licensing or AML obligations are not modeled. The effect assumes the schedule heading's stated consequence and does not test it. A failed test leaves other grounds open.",
+  "facts": {
+    "issuesOrClears": "Bool",
+    "cashDepositOrWithdrawal": "Bool",
+    "paymentAccountTarget": "Bool",
+    "providesOtherServices": "Bool"
+  },
+  "when": "issuesOrClears and cashDepositOrWithdrawal and paymentAccountTarget and not providesOtherServices",
+  "requires": "paymentAccountTarget",
+  "examples": [
+    {
+      "input": {
+        "issuesOrClears": true,
+        "cashDepositOrWithdrawal": true,
+        "paymentAccountTarget": true,
+        "providesOtherServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuesOrClears": true,
+        "cashDepositOrWithdrawal": true,
+        "paymentAccountTarget": true,
+        "providesOtherServices": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuesOrClears": false,
+        "cashDepositOrWithdrawal": true,
+        "paymentAccountTarget": true,
+        "providesOtherServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuesOrClears": true,
+        "cashDepositOrWithdrawal": false,
+        "paymentAccountTarget": true,
+        "providesOtherServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuesOrClears": true,
+        "cashDepositOrWithdrawal": true,
+        "paymentAccountTarget": false,
+        "providesOtherServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuesOrClears": false,
+        "cashDepositOrWithdrawal": false,
+        "paymentAccountTarget": false,
+        "providesOtherServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuesOrClears": true,
+        "cashDepositOrWithdrawal": true,
+        "paymentAccountTarget": true,
+        "providesOtherServices": false
+      },
+      "supports": true
+    }
+  ]
+}
