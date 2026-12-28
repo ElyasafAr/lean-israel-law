@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L689:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בחברה פרטית שאינה חברת איגרות חוב, רשאי הדירקטוריון, בהסכמת כל הדירקטורים, להתכנס לישיבה ללא הודעה, אלא אם כן נשללה רשות זו בתקנון",
+  "effect": "The board may convene without prior notice, despite §100.",
+  "limits": "Overrides §100, which is not quoted here and is assumed to require notice. Models only the first clause: a private company that is not a bond company, with all directors consenting and no articles exclusion. Does not model the second clause (urgent cases with majority consent, private or public companies). 'All directors' is read as all directors entitled to vote; whether absent directors count is not checked. The articles exclusion is reduced to one Bool and its exact wording is not verified. Does not address quorum (§104), remote meetings (§101), or decisions without a meeting (§103). Other grounds for convening remain open if this test fails.",
+  "facts": {
+    "privateCompany": "Bool",
+    "bondCompany": "Bool",
+    "allDirectorsConsent": "Bool",
+    "articlesExclude": "Bool",
+    "directorsCount": "Nat"
+  },
+  "when": "privateCompany and not bondCompany and allDirectorsConsent and not articlesExclude and directorsCount > 0",
+  "requires": "directorsCount > 0",
+  "examples": [
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "allDirectorsConsent": true,
+        "articlesExclude": false,
+        "directorsCount": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateCompany": false,
+        "bondCompany": false,
+        "allDirectorsConsent": true,
+        "articlesExclude": false,
+        "directorsCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": true,
+        "allDirectorsConsent": true,
+        "articlesExclude": false,
+        "directorsCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "allDirectorsConsent": false,
+        "articlesExclude": false,
+        "directorsCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "allDirectorsConsent": true,
+        "articlesExclude": true,
+        "directorsCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "allDirectorsConsent": true,
+        "articlesExclude": false,
+        "directorsCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "allDirectorsConsent": true,
+        "articlesExclude": false,
+        "directorsCount": 1
+      },
+      "supports": true
+    }
+  ]
+}
