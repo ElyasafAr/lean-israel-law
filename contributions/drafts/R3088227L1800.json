@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L1800:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בחברה פרטית, שהונה המונפק כולל סוג אחד של מניות, יוצעו לכל בעל מניה מניות בשיעור חלקו בהון המניות המונפק",
+  "effect": "When a private company with one share class issues new shares, it must offer them to each existing shareholder in proportion to that holder's share of issued capital.",
+  "limits": "Assumes the company is private under the §1 definition, which is not checked here. The articles may set a different rule (articlesOverride), as the closing words of subsection (א) allow. Subsection (ב) treats articles of companies incorporated before this law that expressly adopt regulation 42 of the former Companies Ordinance schedule as overriding (a transitional case, modeled only through articlesOverride). Not modeled: the director's right to offer unclaimed shares to third parties, the refusal and deadline mechanics, whether a given allotment is a הקצאה under §§288, 289 or 289א (the §289א bar on allotments to a מוכ״ז is not analyzed), and the reporting duty under §292. The offer is pro rata; it does not guarantee that any holder buys. Not modeled: public companies and companies with more than one share class, which the rule excludes.",
+  "facts": {
+    "privateCompany": "Bool",
+    "oneShareClass": "Bool",
+    "articlesOverride": "Bool",
+    "issuingNewShares": "Bool",
+    "holders": "Nat"
+  },
+  "when": "privateCompany and oneShareClass and not articlesOverride and issuingNewShares and holders > 0",
+  "requires": "holders > 0",
+  "examples": [
+    {
+      "input": {
+        "privateCompany": true,
+        "oneShareClass": true,
+        "articlesOverride": false,
+        "issuingNewShares": true,
+        "holders": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateCompany": false,
+        "oneShareClass": true,
+        "articlesOverride": false,
+        "issuingNewShares": true,
+        "holders": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "oneShareClass": false,
+        "articlesOverride": false,
+        "issuingNewShares": true,
+        "holders": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "oneShareClass": true,
+        "articlesOverride": true,
+        "issuingNewShares": true,
+        "holders": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "oneShareClass": true,
+        "articlesOverride": false,
+        "issuingNewShares": false,
+        "holders": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "oneShareClass": true,
+        "articlesOverride": false,
+        "issuingNewShares": true,
+        "holders": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "oneShareClass": true,
+        "articlesOverride": false,
+        "issuingNewShares": true,
+        "holders": 1
+      },
+      "supports": true
+    }
+  ]
+}
