@@ -1,0 +1,79 @@
+{
+  "source": "R2932474L48:50ae7bd77c58711e820b4ed29b6fb9fabbe039670696b8efc84dcd754abaa855",
+  "quote": "לא ניתן להוביל באופן סביר את הטובין לתחנות השירות, מפאת גודלם, משקלם או נפחם או מחמת היותם מחוברים דרך קבע, יתקנם היצרן במענו של הצרכן",
+  "effect": "For goods not listed in the second schedule, the manufacturer must repair them at the consumer's premises when they cannot reasonably be carried to a service station.",
+  "limits": "Models the two grounds in the quote (size, weight or volume; permanent attachment) as Bool facts. The legal standard 'cannot reasonably carry' is not decided here, so the grounds are treated as sufficient. Assumes repairRequested means a repair request under these regulations. Omits the lab-transport duty and the free-of-charge clause for lab work, which are in the same paragraph, and the §8 exceptions allowing the manufacturer to charge. Does not formalize §7(a) for goods listed in the second schedule. A failed test leaves other grounds open.",
+  "facts": {
+    "repairRequested": "Bool",
+    "listedInSchedule": "Bool",
+    "bulky": "Bool",
+    "permanentlyAttached": "Bool"
+  },
+  "when": "repairRequested and not listedInSchedule and (bulky or permanentlyAttached)",
+  "requires": "repairRequested",
+  "examples": [
+    {
+      "input": {
+        "repairRequested": true,
+        "listedInSchedule": false,
+        "bulky": true,
+        "permanentlyAttached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "repairRequested": true,
+        "listedInSchedule": false,
+        "bulky": false,
+        "permanentlyAttached": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "repairRequested": true,
+        "listedInSchedule": false,
+        "bulky": true,
+        "permanentlyAttached": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "repairRequested": true,
+        "listedInSchedule": true,
+        "bulky": true,
+        "permanentlyAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "repairRequested": true,
+        "listedInSchedule": false,
+        "bulky": false,
+        "permanentlyAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "repairRequested": false,
+        "listedInSchedule": false,
+        "bulky": true,
+        "permanentlyAttached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "repairRequested": true,
+        "listedInSchedule": true,
+        "bulky": false,
+        "permanentlyAttached": true
+      },
+      "supports": false
+    }
+  ]
+}
