@@ -1,0 +1,70 @@
+{
+  "source": "R3085745L780:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "לא נתן ליוזם מתקדם גישה לחשבון תשלום של משלם לשם מתן שירות ייזום מתקדם אף שניתנה הרשאת גישה לחשבון בידי המשלם",
+  "effect": "Withholding account access from an advanced payment initiator despite the payer's access authorization is a listed violation.",
+  "limits": "Covers only the first limb: access withheld although the payer gave authorization. The second limb (access given not in accordance with the authorization) is not formalized. The line ends 'והכול בניגוד להוראת סעיף 35(ב)'; section 35(ב) is not in this draft, so its duty, duty-bearer and exceptions are assumed, not verified. The line does not name the subject of 'לא נתן'; the draft assumes it is the account-holding provider. 'Advanced payment initiation' is a fact input here, without its statutory definition. Authorization is modeled as a single yes/no; scope, expiry, revocation and partial authorizations are not modeled. Lawful reasons for refusal (security, technical failure, other rules) are not modeled. The effect concerns listing as a violation in schedule 4 part B, not liability or sanction amount. A failed test leaves other grounds open.",
+  "facts": {
+    "advancedInitiation": "Bool",
+    "paymentAccount": "Bool",
+    "authorizationGiven": "Bool",
+    "accessGiven": "Bool"
+  },
+  "when": "advancedInitiation and paymentAccount and authorizationGiven and not accessGiven",
+  "requires": "paymentAccount",
+  "examples": [
+    {
+      "input": {
+        "advancedInitiation": true,
+        "paymentAccount": true,
+        "authorizationGiven": true,
+        "accessGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "advancedInitiation": true,
+        "paymentAccount": true,
+        "authorizationGiven": true,
+        "accessGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advancedInitiation": true,
+        "paymentAccount": true,
+        "authorizationGiven": false,
+        "accessGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advancedInitiation": false,
+        "paymentAccount": true,
+        "authorizationGiven": true,
+        "accessGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advancedInitiation": true,
+        "paymentAccount": false,
+        "authorizationGiven": true,
+        "accessGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "advancedInitiation": true,
+        "paymentAccount": true,
+        "authorizationGiven": false,
+        "accessGiven": true
+      },
+      "supports": false
+    }
+  ]
+}
