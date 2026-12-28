@@ -1,0 +1,97 @@
+{
+  "source": "R3088227L2682:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "ועד מכירתו לא ייחשב הנכס חלק משווי נכסי הקרן לעניין החלוקה המזערית",
+  "effect": "A donated non-cash asset held by a public-benefit fund, within the two-year first period and not yet sold, is not counted in the fund's asset value for the minimum distribution.",
+  "limits": "Covers only sub-clause (1) of §345לח(א). Omits the board's extension to a further period of up to two years under (2), which can move the sale deadline past the 24-month cutoff used here; the examples assume no extension. Omits the transfer option under (3), the pre-recognition rule in (ב), and the rule in (ג) for property the fund uses for its purposes, which this draft excludes via usedForPurposes but which §345לח(ג) still counts at value. Cash invested under §345מ is excluded from 'נכס' by (ד) and is modelled as donatedAsset false. monthsSinceYearEnd is a Nat, so a donation received before the fiscal year ends is entered as 0. Assumes the fund status and the donation facts are established. The minimum distribution amount itself is not modelled. A failed test leaves the other sub-clauses open.",
+  "facts": {
+    "isFund": "Bool",
+    "donatedAsset": "Bool",
+    "usedForPurposes": "Bool",
+    "sold": "Bool",
+    "monthsSinceYearEnd": "Nat"
+  },
+  "when": "isFund and donatedAsset and not usedForPurposes and not sold and monthsSinceYearEnd <= 24",
+  "requires": "isFund",
+  "examples": [
+    {
+      "input": {
+        "isFund": true,
+        "donatedAsset": true,
+        "usedForPurposes": false,
+        "sold": false,
+        "monthsSinceYearEnd": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFund": true,
+        "donatedAsset": true,
+        "usedForPurposes": false,
+        "sold": false,
+        "monthsSinceYearEnd": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFund": true,
+        "donatedAsset": true,
+        "usedForPurposes": false,
+        "sold": false,
+        "monthsSinceYearEnd": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFund": true,
+        "donatedAsset": true,
+        "usedForPurposes": false,
+        "sold": false,
+        "monthsSinceYearEnd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFund": true,
+        "donatedAsset": true,
+        "usedForPurposes": true,
+        "sold": false,
+        "monthsSinceYearEnd": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFund": true,
+        "donatedAsset": true,
+        "usedForPurposes": false,
+        "sold": true,
+        "monthsSinceYearEnd": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFund": false,
+        "donatedAsset": true,
+        "usedForPurposes": false,
+        "sold": false,
+        "monthsSinceYearEnd": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFund": true,
+        "donatedAsset": false,
+        "usedForPurposes": false,
+        "sold": false,
+        "monthsSinceYearEnd": 10
+      },
+      "supports": false
+    }
+  ]
+}
