@@ -1,0 +1,70 @@
+{
+  "source": "R3088227L126:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "כל אדם רשאי לייסד חברה, ובלבד שמטרה ממטרות החברה אינה נוגדת את החוק, אינה בלתי מוסרית או אינה נוגדת את תקנת הציבור.",
+  "effect": "The founding of this company is permitted under section 2.",
+  "limits": "Models only the purpose proviso of section 2, not the whole founding process. Ignores registration, required formalities, and other statutes (licensing, restricted activities, and any entity-type limits). Assumes 'כל אדם' covers the founders here; whether legal persons count as persons under the Interpretation Law is not modeled. Reads the proviso as requiring every stated purpose to pass all three tests; the Hebrew 'שמטרה ממטרות החברה' can also be read as needing only one lawful purpose, and this draft does not take that reading. 'Unlawful', 'immoral' and 'contrary to public policy' are left to the judge and are supplied here as Bool inputs. Sections 3, 6 and 7 are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "purposesCount": "Nat",
+    "anyPurposeUnlawful": "Bool",
+    "anyPurposeImmoral": "Bool",
+    "anyPurposeContraryPublicPolicy": "Bool"
+  },
+  "when": "purposesCount > 0 and not anyPurposeUnlawful and not anyPurposeImmoral and not anyPurposeContraryPublicPolicy",
+  "requires": "purposesCount > 0",
+  "examples": [
+    {
+      "input": {
+        "purposesCount": 1,
+        "anyPurposeUnlawful": false,
+        "anyPurposeImmoral": false,
+        "anyPurposeContraryPublicPolicy": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "purposesCount": 3,
+        "anyPurposeUnlawful": false,
+        "anyPurposeImmoral": false,
+        "anyPurposeContraryPublicPolicy": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "purposesCount": 2,
+        "anyPurposeUnlawful": true,
+        "anyPurposeImmoral": false,
+        "anyPurposeContraryPublicPolicy": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposesCount": 1,
+        "anyPurposeUnlawful": false,
+        "anyPurposeImmoral": true,
+        "anyPurposeContraryPublicPolicy": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposesCount": 1,
+        "anyPurposeUnlawful": false,
+        "anyPurposeImmoral": false,
+        "anyPurposeContraryPublicPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purposesCount": 0,
+        "anyPurposeUnlawful": false,
+        "anyPurposeImmoral": false,
+        "anyPurposeContraryPublicPolicy": false
+      },
+      "supports": false
+    }
+  ]
+}
