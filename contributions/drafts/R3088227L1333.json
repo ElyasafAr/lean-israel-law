@@ -1,0 +1,63 @@
+{
+  "source": "R3088227L1333:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "חברה שאינה תאגיד מדווח תדווח לרשם החברות על מינויו של דירקטור ועל סיום כהונתו של דירקטור, בתוך ארבעה עשר ימים מהיום שמונה או מהיום שנסתיימה כהונתו.",
+  "effect": "A non-reporting company must report a director's appointment to the Registrar of Companies within 14 days of the appointment.",
+  "limits": "Covers appointments only. The same 14-day duty for the end of a director's tenure is not encoded here. Assumes the company is not a reporting company as defined in §1; that status is taken as a given input and the definition is not checked. Counts whole days elapsed since the appointment day, and whether the appointment day itself counts is unresolved. Does not model the form or method of the report, the Registrar's acceptance, or sanctions for late reporting. Any other rule on the same obligation is outside this draft. A failed test leaves other grounds open.",
+  "facts": {
+    "nonReportingCompany": "Bool",
+    "directorAppointed": "Bool",
+    "daysSinceAppointment": "Nat"
+  },
+  "when": "nonReportingCompany and directorAppointed and daysSinceAppointment <= 14",
+  "requires": "directorAppointed",
+  "examples": [
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "directorAppointed": true,
+        "daysSinceAppointment": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "directorAppointed": true,
+        "daysSinceAppointment": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "directorAppointed": true,
+        "daysSinceAppointment": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "directorAppointed": true,
+        "daysSinceAppointment": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonReportingCompany": false,
+        "directorAppointed": true,
+        "daysSinceAppointment": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "directorAppointed": false,
+        "daysSinceAppointment": 5
+      },
+      "supports": false
+    }
+  ]
+}
