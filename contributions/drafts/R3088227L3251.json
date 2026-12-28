@@ -1,0 +1,71 @@
+{
+  "source": "R3088227L3251:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "קרן לא תשקיע בניירות ערך של מנפיק אחד בשיעור של יותר מ־20% מהשווי הכספי של הכספים העודפים",
+  "effect": "Securities of one issuer held above 20% of the foundation's surplus funds are not permitted under §2(b).",
+  "limits": "Covers only the general 20% single-issuer cap in §2(b). Does not cover the 50% and 25% sub-caps for surplus values above 1M and 10M NIS, which apply to all issuers together (deposits, savings plans and securities). Does not cover §2(a) permitted investment types, §2(c) investment committee limits, or §2(d) prior approval by the Registrar of Endowments, which can allow other investments. Assumes the entity is a public benefit foundation governed by this Part, and that 'surplus funds' and 'financial value' are read as defined in §1 and §2(b). Holdings of zero surplus are excluded because the percentage is undefined. A failed test does not decide other grounds such as the articles of association or §2(e).",
+  "facts": {
+    "foundationSubject": "Bool",
+    "surplusFunds": "Nat",
+    "issuerSecuritiesValue": "Nat"
+  },
+  "when": "foundationSubject and surplusFunds > 0 and issuerSecuritiesValue * 100 > surplusFunds * 20",
+  "requires": "surplusFunds > 0",
+  "examples": [
+    {
+      "input": {
+        "foundationSubject": true,
+        "surplusFunds": 100,
+        "issuerSecuritiesValue": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foundationSubject": true,
+        "surplusFunds": 100,
+        "issuerSecuritiesValue": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foundationSubject": true,
+        "surplusFunds": 100,
+        "issuerSecuritiesValue": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foundationSubject": true,
+        "surplusFunds": 100,
+        "issuerSecuritiesValue": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foundationSubject": false,
+        "surplusFunds": 100,
+        "issuerSecuritiesValue": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foundationSubject": true,
+        "surplusFunds": 0,
+        "issuerSecuritiesValue": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foundationSubject": true,
+        "surplusFunds": 100,
+        "issuerSecuritiesValue": 0
+      },
+      "supports": false
+    }
+  ]
+}
