@@ -1,0 +1,88 @@
+{
+  "source": "R3022225L549:82800399b2a39e4788cf5d0dcd437f85bf094e265dfb6c752bd6693ef0d0abe2",
+  "quote": "אלא אם כן הוא עובד המדינה והתקיימו שניים אלה",
+  "effect": "The Commissioner may authorize this person as an investigator under §46(a).",
+  "limits": "Covers only the appointment of an investigator under §46(a). Does not cover §46(b)-(d) powers or other investigators. Assumes the candidate meets any §46(a) grounds, which the passage does not restate. 'State employee' (עובד המדינה) is treated as a plain Boolean; its definition is not in this passage. The training content is set by agreement between the Commissioner and the police, so the passage gives no content to check; the fact trainedProperly is an external judgment. The passage does not say what happens if the police object outside the one-month window; this draft treats a late objection as not counting. The windowClosed fact assumes the month has passed, which is needed to know that no objection was made. The passage does not state the consequence of a missed condition beyond the bar on authorization. Based on the Wikisource revision pinned in the source hash; not checked against the current consolidated statute. A failed test leaves other grounds open.",
+  "facts": {
+    "stateEmployee": "Bool",
+    "trainedProperly": "Bool",
+    "policeObjectedInWindow": "Bool",
+    "windowClosed": "Bool"
+  },
+  "when": "stateEmployee and trainedProperly and windowClosed and not policeObjectedInWindow",
+  "requires": "windowClosed",
+  "examples": [
+    {
+      "input": {
+        "stateEmployee": true,
+        "trainedProperly": true,
+        "policeObjectedInWindow": false,
+        "windowClosed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stateEmployee": false,
+        "trainedProperly": true,
+        "policeObjectedInWindow": false,
+        "windowClosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateEmployee": true,
+        "trainedProperly": false,
+        "policeObjectedInWindow": false,
+        "windowClosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateEmployee": true,
+        "trainedProperly": true,
+        "policeObjectedInWindow": true,
+        "windowClosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateEmployee": true,
+        "trainedProperly": true,
+        "policeObjectedInWindow": false,
+        "windowClosed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateEmployee": true,
+        "trainedProperly": true,
+        "policeObjectedInWindow": true,
+        "windowClosed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateEmployee": false,
+        "trainedProperly": false,
+        "policeObjectedInWindow": false,
+        "windowClosed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stateEmployee": true,
+        "trainedProperly": false,
+        "policeObjectedInWindow": false,
+        "windowClosed": false
+      },
+      "supports": false
+    }
+  ]
+}
