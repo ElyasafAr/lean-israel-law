@@ -1,0 +1,88 @@
+{
+  "source": "R3102746L5786:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נהג שהוטל עליו אמצעי תיקון לפי [[תקנה 549(א) או (ב)]] ונעדר מעל 20% משעות הלימוד בקורס, או נכשל שלוש פעמים במבחן שבסופו, יראו אותו כמי שלא ביצע את אמצעי התיקון.",
+  "effect": "A driver assigned a corrective measure under regulation 549(a) or (b) who is absent for more than 20% of the course hours, or fails the end-of-course test three times, is treated as not having performed the corrective measure.",
+  "limits": "Covers only regulation 551(א1). Does not cover the six-month deadline, postponement (א2), the hearing procedure (ב)-(ג), the discretionary measures in 549(c)-(d), or the suspension under (ה), and does not state what follows from the 'treated as not performed' status. Assumes the driver was enrolled in the course; the text does not say so expressly, so the courseEnrolled fact is an interpretive assumption. Reads 'more than 20%' as strictly greater than 20 and 'three times' as at least three failures. Assumes the pinned revision (oldid 3102746) is the operative text. The temporary-provision comment (הוראת שעה) on suspensions is not modelled. Percentages are treated as whole numbers; rounding rules are not addressed.",
+  "facts": {
+    "measureUnder549ab": "Bool",
+    "courseEnrolled": "Bool",
+    "absentPercent": "Nat",
+    "examFailures": "Nat"
+  },
+  "when": "measureUnder549ab and courseEnrolled and (absentPercent > 20 or examFailures >= 3)",
+  "requires": "courseEnrolled",
+  "examples": [
+    {
+      "input": {
+        "measureUnder549ab": true,
+        "courseEnrolled": true,
+        "absentPercent": 25,
+        "examFailures": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureUnder549ab": true,
+        "courseEnrolled": true,
+        "absentPercent": 20,
+        "examFailures": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureUnder549ab": true,
+        "courseEnrolled": true,
+        "absentPercent": 0,
+        "examFailures": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureUnder549ab": true,
+        "courseEnrolled": true,
+        "absentPercent": 0,
+        "examFailures": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureUnder549ab": false,
+        "courseEnrolled": true,
+        "absentPercent": 30,
+        "examFailures": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureUnder549ab": true,
+        "courseEnrolled": false,
+        "absentPercent": 0,
+        "examFailures": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureUnder549ab": true,
+        "courseEnrolled": true,
+        "absentPercent": 21,
+        "examFailures": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureUnder549ab": true,
+        "courseEnrolled": true,
+        "absentPercent": 10,
+        "examFailures": 1
+      },
+      "supports": false
+    }
+  ]
+}
