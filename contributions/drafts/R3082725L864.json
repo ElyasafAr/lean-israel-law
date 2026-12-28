@@ -2,7 +2,7 @@
   "source": "R3082725L864:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
   "quote": "החליט השר לפי [[סעיף 46טז3]] על רכישת זכויות במקרקעי מסילת ברזל בבעלות רשות מקומית, רשאי השר וכן המבקש או מי מטעמו להיכנס למקרקעין ולתפוס בהם חזקה, במועד הקבוע בהחלטת השר או לאחריו, ובלבד שאם חלפו 60 ימים מהמועד שנקבע בהחלטת השר כאמור וטרם נתפסה החזקה, יודיע השר לרשות המקומית, בכתב, על המועד לתפיסת החזקה לפחות 30 ימים מראש.",
   "effect": "מותר להיכנס למקרקעין ולתפוס בהם חזקה ביום הנבדק.",
-  "limits": "acquisitionDecided מציין החלטה של השר לפי סעיף 46טז3. authorizedEntrant מציין את השר, המבקש או מי מטעמו. testedDay, setDay ו-sixtyDaysEndDay הם היום הנבדק, המועד שבהחלטה והיום האחרון שבו אין עוד צורך בהודעה חדשה, באותו מניין. writtenNotice מציין הודעה בכתב של השר לרשות על המועד, ו-noticeDaysAhead כמה ימים מראש נמסרה, 30 לפחות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "acquisitionDecided מציין החלטה של השר לפי סעיף 46טז3. authorizedEntrant מציין את השר, המבקש או מי מטעמו. testedDay, setDay ו-sixtyDaysEndDay הם היום הנבדק, המועד שבהחלטה והיום האחרון שבו אין עוד צורך בהודעה חדשה, באותו מניין. writtenNotice מציין הודעה בכתב של השר לרשות על המועד, ו-noticeDaysAhead כמה ימים מראש נמסרה, 30 לפחות. noticedDay הוא היום שנקבע בהודעה לתפיסת החזקה, באותו מניין; כשנדרשת הודעה, הכניסה מותרת ממנו ואילך. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "acquisitionDecided": "Bool",
     "authorizedEntrant": "Bool",
@@ -11,9 +11,10 @@
     "sixtyDaysEndDay": "Nat",
     "writtenNotice": "Bool",
     "noticeDaysAhead": "Nat",
+    "noticedDay": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(acquisitionDecided and authorizedEntrant and testedDay >= setDay and (testedDay <= sixtyDaysEndDay or (writtenNotice and noticeDaysAhead >= 30))) and not otherArrangement",
+  "when": "(acquisitionDecided and authorizedEntrant and testedDay >= setDay and (testedDay <= sixtyDaysEndDay or (writtenNotice and noticeDaysAhead >= 30 and testedDay >= noticedDay))) and not otherArrangement",
   "requires": "acquisitionDecided",
   "examples": [
     {
@@ -25,6 +26,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 100,
         "otherArrangement": false
       },
       "supports": true
@@ -38,6 +40,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 100,
         "otherArrangement": false
       },
       "supports": false
@@ -51,6 +54,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 100,
         "otherArrangement": false
       },
       "supports": false
@@ -64,6 +68,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 99,
         "otherArrangement": false
       },
       "supports": false
@@ -77,6 +82,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 98,
         "otherArrangement": false
       },
       "supports": false
@@ -90,6 +96,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 101,
         "otherArrangement": false
       },
       "supports": true
@@ -103,6 +110,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 160,
         "otherArrangement": false
       },
       "supports": true
@@ -116,6 +124,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 161,
         "otherArrangement": false
       },
       "supports": false
@@ -129,6 +138,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 162,
         "otherArrangement": false
       },
       "supports": false
@@ -142,6 +152,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 159,
         "otherArrangement": false
       },
       "supports": true
@@ -155,6 +166,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": true,
         "noticeDaysAhead": 30,
+        "noticedDay": 161,
         "otherArrangement": false
       },
       "supports": true
@@ -168,6 +180,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": true,
         "noticeDaysAhead": 29,
+        "noticedDay": 161,
         "otherArrangement": false
       },
       "supports": false
@@ -181,6 +194,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": true,
         "noticeDaysAhead": 31,
+        "noticedDay": 161,
         "otherArrangement": false
       },
       "supports": true
@@ -194,6 +208,7 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 30,
+        "noticedDay": 161,
         "otherArrangement": false
       },
       "supports": false
@@ -207,9 +222,38 @@
         "sixtyDaysEndDay": 160,
         "writtenNotice": false,
         "noticeDaysAhead": 0,
+        "noticedDay": 100,
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 105,
+        "setDay": 10,
+        "sixtyDaysEndDay": 70,
+        "writtenNotice": true,
+        "noticeDaysAhead": 35,
+        "noticedDay": 135,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquisitionDecided": true,
+        "authorizedEntrant": true,
+        "testedDay": 135,
+        "setDay": 10,
+        "sixtyDaysEndDay": 70,
+        "writtenNotice": true,
+        "noticeDaysAhead": 35,
+        "noticedDay": 135,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }

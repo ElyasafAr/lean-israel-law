@@ -2,7 +2,7 @@
   "source": "R2967452L105:c0ec59fa81037d347bd579a810c624da230a32a39614f6b64b781d91ae3355e0",
   "quote": "(ב) דיון חוזר יכול שיתקיים גם לאחר תקופה קצרה מזו שנקבעה בסעיף קטן (א), בין מיזמת מנהל מוסד כאמור ובין לבקשת הורה או ארגון ציבורי, ובלבד שחלפה שנה ממועד ההחלטה בעניינו של תלמיד; ואולם כל אחד מהמנויים בסעיף קטן זה רשאי להביא את עניינו של תלמיד לדיון חוזר בוועדת זכאות ואפיון פעם אחת בטרם חלפה שנה כאמור, או - באישורו של מנהל המחוז במשרד החינוך - פעמים נוספות.",
   "effect": "ניתן להביא את עניינו של התלמיד לדיון חוזר מוקדם.",
-  "limits": "נבדק רק סעיף קטן (ב). byManager, byParent ו-byPublicOrganization מציינים שהיוזמה היא של מנהל המוסד, הורה או ארגון ציבורי; די באחד. yearPassed מציין שחלפה שנה מההחלטה בעניינו. alreadyUsedEarly מציין שאותו גורם כבר הביא את העניין פעם אחת לפני שחלפה שנה, ו-districtApproved אישור של מנהל המחוז לפעם נוספת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (ב). byManager, byParent ו-byPublicOrganization מציינים שהיוזמה היא של מנהל המוסד, הורה או ארגון ציבורי; די באחד. yearPassed מציין שחלפה שנה מההחלטה בעניינו. alreadyUsedEarly מציין שאותו גורם כבר הביא את העניין פעם אחת לפני שחלפה שנה, ו-districtApproved אישור של מנהל המחוז לפעם נוספת. priorDecision מציין שהוועדה כבר החליטה בעניינו של התלמיד; בלי החלטה קודמת אין דיון חוזר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "byManager": "Bool",
     "byParent": "Bool",
@@ -10,9 +10,10 @@
     "yearPassed": "Bool",
     "alreadyUsedEarly": "Bool",
     "districtApproved": "Bool",
+    "priorDecision": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "((byManager or byParent or byPublicOrganization) and (yearPassed or not alreadyUsedEarly or districtApproved)) and not otherArrangement",
+  "when": "(((byManager or byParent or byPublicOrganization) and (yearPassed or not alreadyUsedEarly or districtApproved)) and not otherArrangement) and priorDecision",
   "requires": "byManager or byParent or byPublicOrganization",
   "examples": [
     {
@@ -23,6 +24,7 @@
         "yearPassed": true,
         "alreadyUsedEarly": true,
         "districtApproved": false,
+        "priorDecision": true,
         "otherArrangement": false
       },
       "supports": true
@@ -35,6 +37,7 @@
         "yearPassed": true,
         "alreadyUsedEarly": true,
         "districtApproved": false,
+        "priorDecision": true,
         "otherArrangement": false
       },
       "supports": false
@@ -47,6 +50,7 @@
         "yearPassed": true,
         "alreadyUsedEarly": true,
         "districtApproved": false,
+        "priorDecision": true,
         "otherArrangement": false
       },
       "supports": true
@@ -59,6 +63,7 @@
         "yearPassed": true,
         "alreadyUsedEarly": true,
         "districtApproved": false,
+        "priorDecision": true,
         "otherArrangement": false
       },
       "supports": true
@@ -71,6 +76,7 @@
         "yearPassed": false,
         "alreadyUsedEarly": true,
         "districtApproved": false,
+        "priorDecision": true,
         "otherArrangement": false
       },
       "supports": false
@@ -83,6 +89,7 @@
         "yearPassed": false,
         "alreadyUsedEarly": false,
         "districtApproved": false,
+        "priorDecision": true,
         "otherArrangement": false
       },
       "supports": true
@@ -95,6 +102,7 @@
         "yearPassed": false,
         "alreadyUsedEarly": true,
         "districtApproved": true,
+        "priorDecision": true,
         "otherArrangement": false
       },
       "supports": true
@@ -107,7 +115,21 @@
         "yearPassed": true,
         "alreadyUsedEarly": true,
         "districtApproved": false,
+        "priorDecision": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byManager": true,
+        "byParent": false,
+        "byPublicOrganization": false,
+        "yearPassed": true,
+        "alreadyUsedEarly": true,
+        "districtApproved": false,
+        "priorDecision": false,
+        "otherArrangement": false
       },
       "supports": false
     }
