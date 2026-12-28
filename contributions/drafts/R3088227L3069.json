@@ -1,0 +1,63 @@
+{
+  "source": "R3088227L3069:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בחברה לא מכהן יושב ראש דירקטוריון, בניגוד להוראות [[סעיף 94(א)]], במשך למעלה מ־60 ימים",
+  "effect": "The Securities Authority may impose a monetary sanction on a violator when a reporting company has no board chair for more than 60 days.",
+  "limits": "Covers only paragraph (2) of section 363A(b), the board-chair vacancy. Assumes the company is a reporting entity (tagid meda'ea) and that section 94(a) requires a chair. The text of section 94(a) is not in this passage, so the content of the chair requirement is not modeled. The base amount from Part 1 of the Sixth Schedule to the Securities Law is not modeled. Section 363B daily and repeat-violation increases are not modeled. Section 363A(c) exemption does not apply to this paragraph, but this is not modeled as a fact. Section 363A(d) excludes days needed for approval by the supervising authority, so the day count fact must be computed net of those days; this is an external judgment. The sanction is discretionary ('רשאית'), so the effect states only that it may be imposed. The rule does not say who the violator is, and the 'more than 60 days' count is assumed to be already computed by the caller. Unresolved: what counts as 'not serving' (temporary vacancy, acting chair).",
+  "facts": {
+    "reportingCompany": "Bool",
+    "noChairman": "Bool",
+    "daysWithoutChairman": "Nat"
+  },
+  "when": "reportingCompany and noChairman and daysWithoutChairman > 60",
+  "requires": "noChairman",
+  "examples": [
+    {
+      "input": {
+        "reportingCompany": true,
+        "noChairman": true,
+        "daysWithoutChairman": 61
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingCompany": true,
+        "noChairman": true,
+        "daysWithoutChairman": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingCompany": true,
+        "noChairman": true,
+        "daysWithoutChairman": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingCompany": true,
+        "noChairman": true,
+        "daysWithoutChairman": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingCompany": false,
+        "noChairman": true,
+        "daysWithoutChairman": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingCompany": true,
+        "noChairman": false,
+        "daysWithoutChairman": 120
+      },
+      "supports": false
+    }
+  ]
+}
