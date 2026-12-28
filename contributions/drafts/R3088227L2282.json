@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L2282:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "חברה לא פעילה רשאית לקבל, באסיפה הכללית, החלטה על פירוק מרצון בהליך מזורז לפי הוראות [[פרק זה]], ובלבד שמתקיימים כל אלה:",
+  "effect": "An inactive company may adopt, at its general meeting, a resolution for accelerated voluntary winding-up when the conditions of this section are met.",
+  "limits": "Assumes the company is 'inactive' as defined in section 342מא, which is cross-referenced but not in the passage, so that definition is not formalized here. Condition (1) is read as consent of all shareholders who take part in the meeting. Condition (2) is read as either notice delivered at least 21 days before the meeting or consent of all shareholders to a shorter notice period; the fact shortNoticeConsent covers the second branch and assumes that consent is given by all shareholders. Condition (3) is taken as the agenda containing a proposal for accelerated winding-up. Omitted: quorum and general meeting procedure, the 30-day filing duty (342מג), publication, objections and the registrar's powers, all of which fall outside this rule. The effect is limited to the adoption of the resolution and does not establish that the winding-up will complete. A failed test does not decide whether the company may wind up by other routes.",
+  "facts": {
+    "inactiveCompany": "Bool",
+    "consentAllParticipating": "Bool",
+    "noticeDays": "Nat",
+    "shortNoticeConsent": "Bool",
+    "agendaItem": "Bool"
+  },
+  "when": "inactiveCompany and consentAllParticipating and (noticeDays >= 21 or shortNoticeConsent) and agendaItem",
+  "requires": "inactiveCompany",
+  "examples": [
+    {
+      "input": {
+        "inactiveCompany": true,
+        "consentAllParticipating": true,
+        "noticeDays": 21,
+        "shortNoticeConsent": false,
+        "agendaItem": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inactiveCompany": true,
+        "consentAllParticipating": true,
+        "noticeDays": 20,
+        "shortNoticeConsent": false,
+        "agendaItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inactiveCompany": true,
+        "consentAllParticipating": true,
+        "noticeDays": 5,
+        "shortNoticeConsent": true,
+        "agendaItem": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inactiveCompany": true,
+        "consentAllParticipating": false,
+        "noticeDays": 30,
+        "shortNoticeConsent": false,
+        "agendaItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inactiveCompany": true,
+        "consentAllParticipating": true,
+        "noticeDays": 30,
+        "shortNoticeConsent": false,
+        "agendaItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inactiveCompany": false,
+        "consentAllParticipating": true,
+        "noticeDays": 30,
+        "shortNoticeConsent": false,
+        "agendaItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inactiveCompany": true,
+        "consentAllParticipating": true,
+        "noticeDays": 0,
+        "shortNoticeConsent": true,
+        "agendaItem": true
+      },
+      "supports": true
+    }
+  ]
+}
