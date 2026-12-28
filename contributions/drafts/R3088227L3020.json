@@ -1,0 +1,71 @@
+{
+  "source": "R3088227L3020:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לא שולם העיצום הכספי במועד, יתווספו עליו, לתקופת הפיגור, ריבית שקלית ודמי פיגורים, עד לתשלומו",
+  "effect": "Shekel interest and late-payment fees accrue on an imposed sanction that was not paid on time, for the period of delay.",
+  "limits": "Assumes the sanction was validly imposed under §354 and that a due date was set in the Registrar's demand (the demand rules are not in this passage). Does not fix the interest rate or the fee amounts; the passage refers to the Interest and Linkage Law (חוק פסיקת ריבית והצמדה) with necessary changes, which is not reproduced here. Does not decide whether accrual pauses while an appeal under §359 is pending; §359(ג) says the sanction is not paid pending appeal unless the court orders otherwise, so this is an unresolved reading. Does not address refunds with interest under §359(ב) or §361(ב). daysLate counts days of delay on the unpaid sanction. The fact paidOnTime is taken as an input; the effect is not restated in it. A failed test leaves other sources of interest open.",
+  "facts": {
+    "sanctionImposed": "Bool",
+    "paidOnTime": "Bool",
+    "daysLate": "Nat"
+  },
+  "when": "sanctionImposed and not paidOnTime and daysLate > 0",
+  "requires": "sanctionImposed",
+  "examples": [
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": false,
+        "daysLate": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": false,
+        "daysLate": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": true,
+        "daysLate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": false,
+        "daysLate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "paidOnTime": false,
+        "daysLate": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "paidOnTime": true,
+        "daysLate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "paidOnTime": true,
+        "daysLate": 1
+      },
+      "supports": false
+    }
+  ]
+}
