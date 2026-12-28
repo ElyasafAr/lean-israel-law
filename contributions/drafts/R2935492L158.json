@@ -1,0 +1,71 @@
+{
+  "source": "R2935492L158:27bfb0d3c2b0fff92a64db20c0767f5157725a2fb6e35780a86d64d8f77bb543",
+  "quote": "לא ייזקק בית המשפט לבקשת ביטול שהוגשה כעבור ארבעים וחמישה יום מיום מתן הפסק",
+  "effect": "An annulment application filed more than 45 days after the start date is not entertained by the court.",
+  "limits": "Counts from the start date that the rule gives: the day the award was given in the applicant's presence, or the day a copy was delivered to the applicant when given without him. The passage does not give the start date for a §22 arbitration request (which runs from the arbitrator's decision) or for a §24(10) ground (which runs from discovery of the facts); the caller must measure daysSinceStart from the correct date. Assumes the application is filed (שהוגשה) on the day counted. Ignores the court's power to extend for recorded special reasons, which is modelled only as the extensionGranted fact, and the foreign-award clause, which also allows extension. Ground 24(1) is exempt from the 45-day period by subsection (ד), modelled as groundTimeExempt. Subsection (ג), the bar after confirmation under §28, is not modelled. Calendar-day counting is not addressed in the passage. Not checked against case law or amendments.",
+  "facts": {
+    "daysSinceStart": "Nat",
+    "extensionGranted": "Bool",
+    "groundTimeExempt": "Bool"
+  },
+  "when": "daysSinceStart > 45 and not extensionGranted and not groundTimeExempt",
+  "requires": "daysSinceStart > 45",
+  "examples": [
+    {
+      "input": {
+        "daysSinceStart": 46,
+        "extensionGranted": false,
+        "groundTimeExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSinceStart": 45,
+        "extensionGranted": false,
+        "groundTimeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceStart": 10,
+        "extensionGranted": false,
+        "groundTimeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceStart": 90,
+        "extensionGranted": false,
+        "groundTimeExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSinceStart": 60,
+        "extensionGranted": true,
+        "groundTimeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceStart": 60,
+        "extensionGranted": false,
+        "groundTimeExempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceStart": 46,
+        "extensionGranted": true,
+        "groundTimeExempt": true
+      },
+      "supports": false
+    }
+  ]
+}
