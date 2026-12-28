@@ -1,0 +1,71 @@
+{
+  "source": "R3088227L650:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לא יכהן כיושב ראש הדירקטוריון בחברה ציבורית מי שכפוף למנהל הכללי, במישרין או בעקיפין",
+  "effect": "A person subordinate to the general manager, directly or indirectly, may not serve as chairman of a public company's board, once three months have passed since the company became public.",
+  "limits": "Covers only the second prohibition in subsection (a) and not the first clause, which bars the general manager or a relative unless section 121(c) applies. Ignores section 121(c). Ignores the powers limit in subsection (b). Ignores subsection (d), which extends the rule to private bond companies with changes. The word 'subordinate' is not defined here, so 'subordinateToGm' is a factual Bool supplied by the caller. The three-month grace in subsection (c) is modeled as monthsSincePublic > 3; the reading that month 3 is still inside the grace is an unresolved boundary reading, and the example at 3 follows it. Assumes the candidate is being chosen under section 94(a). A failed test leaves other grounds open.",
+  "facts": {
+    "publicCompany": "Bool",
+    "subordinateToGm": "Bool",
+    "monthsSincePublic": "Nat"
+  },
+  "when": "publicCompany and subordinateToGm and monthsSincePublic > 3",
+  "requires": "publicCompany",
+  "examples": [
+    {
+      "input": {
+        "publicCompany": true,
+        "subordinateToGm": true,
+        "monthsSincePublic": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "subordinateToGm": false,
+        "monthsSincePublic": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "subordinateToGm": true,
+        "monthsSincePublic": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "subordinateToGm": true,
+        "monthsSincePublic": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "subordinateToGm": true,
+        "monthsSincePublic": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicCompany": false,
+        "subordinateToGm": true,
+        "monthsSincePublic": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "subordinateToGm": false,
+        "monthsSincePublic": 0
+      },
+      "supports": false
+    }
+  ]
+}
