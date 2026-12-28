@@ -1,0 +1,87 @@
+{
+  "source": "R2934229L437:60a70c04414fbde6a6bf5e7238b6e751bb83b36e877fec2e790eb9be1e20d659",
+  "quote": "הקונה מאבד את זכותו להצהיר על ביטול החוזה, או לדרוש מן המוכר למסור לו טובין חלופיים, אם אין הוא יכול להשיב את הטובין במצב התואם מהותית את המצב שבו קיבלם.",
+  "effect": "The buyer loses the right to declare cancellation or demand substitute goods when the buyer received the goods, cannot return them in materially the same condition, and no exception in §82(b) applies.",
+  "limits": "Models only the §82(a) loss rule and the three §82(b) exceptions as Boolean inputs. 'Materially the same condition' is a judgment the caller must make and enter as a fact; the draft does not define it. inabilityNotByBuyer covers §82(b)(1): the inability to return is not due to the buyer's act or omission. damagedByInspection covers §82(b)(2), which refers to inspection under §38 (not modeled). soldOrUsedBeforeDiscovery covers §82(b)(3) only when all its parts hold together (ordinary sale, consumption, or ordinary-use alteration, all before discovery or duty to discover the non-conformity); the fact is a single Bool the caller must set. Assumes the Israeli international sale law applies and that goodsReceived is true whenever the rule is relevant. §83 (preservation of other remedies) and §84 (restitution duties) are omitted, so the effect says only that the cancellation and substitute-goods remedies are lost, not that all remedies are. A failed test leaves other grounds open.",
+  "facts": {
+    "goodsReceived": "Bool",
+    "cannotReturnSameCondition": "Bool",
+    "inabilityNotByBuyer": "Bool",
+    "damagedByInspection": "Bool",
+    "soldOrUsedBeforeDiscovery": "Bool"
+  },
+  "when": "goodsReceived and cannotReturnSameCondition and not inabilityNotByBuyer and not damagedByInspection and not soldOrUsedBeforeDiscovery",
+  "requires": "goodsReceived",
+  "examples": [
+    {
+      "input": {
+        "goodsReceived": true,
+        "cannotReturnSameCondition": true,
+        "inabilityNotByBuyer": false,
+        "damagedByInspection": false,
+        "soldOrUsedBeforeDiscovery": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsReceived": true,
+        "cannotReturnSameCondition": false,
+        "inabilityNotByBuyer": false,
+        "damagedByInspection": false,
+        "soldOrUsedBeforeDiscovery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsReceived": true,
+        "cannotReturnSameCondition": true,
+        "inabilityNotByBuyer": true,
+        "damagedByInspection": false,
+        "soldOrUsedBeforeDiscovery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsReceived": true,
+        "cannotReturnSameCondition": true,
+        "inabilityNotByBuyer": false,
+        "damagedByInspection": true,
+        "soldOrUsedBeforeDiscovery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsReceived": true,
+        "cannotReturnSameCondition": true,
+        "inabilityNotByBuyer": false,
+        "damagedByInspection": false,
+        "soldOrUsedBeforeDiscovery": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsReceived": false,
+        "cannotReturnSameCondition": true,
+        "inabilityNotByBuyer": false,
+        "damagedByInspection": false,
+        "soldOrUsedBeforeDiscovery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsReceived": true,
+        "cannotReturnSameCondition": true,
+        "inabilityNotByBuyer": true,
+        "damagedByInspection": true,
+        "soldOrUsedBeforeDiscovery": true
+      },
+      "supports": false
+    }
+  ]
+}
