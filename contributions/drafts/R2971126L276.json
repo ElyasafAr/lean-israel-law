@@ -1,0 +1,106 @@
+{
+  "source": "R2971126L276:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "זוכה על פי צוואה שנמצא פסול לרשת או שהסתלק מן המגיע לו, שלא לטובת בן-זוגו, ילדו או אחיו של המוריש, ולא קבע המצווה אדם אחר שיזכה במקומו, הוראת הצוואה לטובתו מתבטלת, אלא אם כן קבע בית המשפט אחרת לפי [[סעיף 49]].",
+  "effect": "The will's provision for a named beneficiary who is unfit to inherit, or who renounced, is cancelled.",
+  "limits": "Assumes no substitute beneficiary was designated and that the court did not decide otherwise under §49, which the flags model. The clause 'שלא לטובת בן-זוגו, ילדו או אחיו של המוריש' is ambiguous about whose spouse, child or sibling is meant; renouncedForRelative is a coarse proxy for a renunciation made in favor of such a person. Does not model §49 court discretion beyond the flag, the rules of §§48-49 on children of an unfit heir, or intestate succession. Does not cover gifts to non-named or class beneficiaries. A failed test leaves other grounds open.",
+  "facts": {
+    "beneficiaryNamedInWill": "Bool",
+    "unfitToInherit": "Bool",
+    "renounced": "Bool",
+    "renouncedForRelative": "Bool",
+    "substituteDesignated": "Bool",
+    "courtDecidedOtherwise": "Bool"
+  },
+  "when": "beneficiaryNamedInWill and (unfitToInherit or (renounced and not renouncedForRelative)) and not substituteDesignated and not courtDecidedOtherwise",
+  "requires": "beneficiaryNamedInWill",
+  "examples": [
+    {
+      "input": {
+        "beneficiaryNamedInWill": true,
+        "unfitToInherit": true,
+        "renounced": false,
+        "renouncedForRelative": false,
+        "substituteDesignated": false,
+        "courtDecidedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "beneficiaryNamedInWill": true,
+        "unfitToInherit": false,
+        "renounced": true,
+        "renouncedForRelative": false,
+        "substituteDesignated": false,
+        "courtDecidedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "beneficiaryNamedInWill": true,
+        "unfitToInherit": true,
+        "renounced": false,
+        "renouncedForRelative": false,
+        "substituteDesignated": true,
+        "courtDecidedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beneficiaryNamedInWill": true,
+        "unfitToInherit": false,
+        "renounced": true,
+        "renouncedForRelative": true,
+        "substituteDesignated": false,
+        "courtDecidedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beneficiaryNamedInWill": true,
+        "unfitToInherit": true,
+        "renounced": false,
+        "renouncedForRelative": false,
+        "substituteDesignated": false,
+        "courtDecidedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beneficiaryNamedInWill": false,
+        "unfitToInherit": true,
+        "renounced": false,
+        "renouncedForRelative": false,
+        "substituteDesignated": false,
+        "courtDecidedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beneficiaryNamedInWill": true,
+        "unfitToInherit": false,
+        "renounced": false,
+        "renouncedForRelative": false,
+        "substituteDesignated": false,
+        "courtDecidedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beneficiaryNamedInWill": true,
+        "unfitToInherit": false,
+        "renounced": true,
+        "renouncedForRelative": false,
+        "substituteDesignated": false,
+        "courtDecidedOtherwise": true
+      },
+      "supports": false
+    }
+  ]
+}
