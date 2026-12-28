@@ -99,6 +99,7 @@ See [draft CI](../tools/DRAFT_CI.md) for the fast checks and the changes that re
 
 On pull requests, **CI / Rule review** tests added and edited draft JSON against
 the base branch's sources, checker and [reviewer cases](review-cases.json).
+See [how the cases were chosen and how to replay them](REVIEW_CASES.md).
 Run it locally in a virtual environment with the same keys as the Lean check.
 
 ```sh
