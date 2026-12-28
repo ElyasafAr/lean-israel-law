@@ -1,0 +1,97 @@
+{
+  "source": "R2998976L38:0b7bb848363a67cb7d9cfadc93aa3928eb90ce8cb0be3257e158ebed3d7a9ed8",
+  "quote": "דין אי מתן תשובה למבקש תוך התקופה הנזכרת בתקנת משנה (ב) כדין הודעת סירוב",
+  "effect": "A correction or deletion request left unanswered past the response period is treated as refused.",
+  "limits": "Covers only the deemed-refusal rule in §7(c). Assumes the request concerns information that is incorrect, incomplete, unclear or outdated, and that the owner or holder is the addressee. Treats the registered-letter requirement in §7(a) as a condition of the rule, which is an unresolved reading: the text does not say whether an unregistered request also triggers deemed refusal. Models the 30-day period as running from receipt, extended by 15 days only when the Registrar extends it for a specific matter or database (modeled as one Bool, assumed granted before the period ends). Counts days as plain calendar days; does not model working-day or Hebrew-calendar counting. Treats any answer given within the period as taking the case out of the rule; does not decide whether a late answer affects an already-deemed refusal. Does not model the §8 appeal deadline (30 days from notice of refusal), so when the deemed refusal date is treated as the notice date is not settled here. Does not model the duty in §7(a) to notify the requester and prior recipients of a correction, or the three-year look-back. Does not check §1 definitions or the parent statute.",
+  "facts": {
+    "requestForCorrection": "Bool",
+    "registeredLetter": "Bool",
+    "answeredInPeriod": "Bool",
+    "daysElapsed": "Nat",
+    "registrarExtended": "Bool"
+  },
+  "when": "requestForCorrection and registeredLetter and not answeredInPeriod and ((daysElapsed > 30 and not registrarExtended) or (daysElapsed > 45 and registrarExtended))",
+  "requires": "requestForCorrection",
+  "examples": [
+    {
+      "input": {
+        "requestForCorrection": true,
+        "registeredLetter": true,
+        "answeredInPeriod": false,
+        "daysElapsed": 31,
+        "registrarExtended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestForCorrection": true,
+        "registeredLetter": true,
+        "answeredInPeriod": false,
+        "daysElapsed": 30,
+        "registrarExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestForCorrection": true,
+        "registeredLetter": true,
+        "answeredInPeriod": true,
+        "daysElapsed": 31,
+        "registrarExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestForCorrection": true,
+        "registeredLetter": true,
+        "answeredInPeriod": false,
+        "daysElapsed": 40,
+        "registrarExtended": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestForCorrection": true,
+        "registeredLetter": true,
+        "answeredInPeriod": false,
+        "daysElapsed": 46,
+        "registrarExtended": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestForCorrection": true,
+        "registeredLetter": true,
+        "answeredInPeriod": false,
+        "daysElapsed": 45,
+        "registrarExtended": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestForCorrection": false,
+        "registeredLetter": true,
+        "answeredInPeriod": false,
+        "daysElapsed": 60,
+        "registrarExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestForCorrection": true,
+        "registeredLetter": false,
+        "answeredInPeriod": false,
+        "daysElapsed": 60,
+        "registrarExtended": false
+      },
+      "supports": false
+    }
+  ]
+}
