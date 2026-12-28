@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L137:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "קיומה של חברה הוא מיום ההתאגדות המצוין בתעודת ההתאגדות ועד לפקיעת ההתאגדות, כתוצאה מחיסולה של החברה",
+  "effect": "The company exists on the checked day.",
+  "limits": "Reads 'מיום' as including the incorporation day. The text gives no time of day, so same-day timing is not decided. Treats the dissolution day as already outside existence (checkDay < dissolutionDay), which is an interpretive choice because 'עד לפקיעת' is ambiguous on that day. Covers only endings by liquidation (חיסול); other ways of ending are not addressed. Does not decide whether a dissolved company can still be sued or act for winding up. Assumes all dates use one comparable day scale and that certificateIssued is true only when a certificate of incorporation exists. Does not cover §4 legal personality or §6 lifting of the corporate veil.",
+  "facts": {
+    "certificateIssued": "Bool",
+    "checkDay": "Nat",
+    "incorporationDay": "Nat",
+    "dissolved": "Bool",
+    "dissolutionDay": "Nat"
+  },
+  "when": "certificateIssued and checkDay >= incorporationDay and (not dissolved or checkDay < dissolutionDay)",
+  "requires": "certificateIssued",
+  "examples": [
+    {
+      "input": {
+        "certificateIssued": true,
+        "checkDay": 10,
+        "incorporationDay": 5,
+        "dissolved": false,
+        "dissolutionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificateIssued": true,
+        "checkDay": 4,
+        "incorporationDay": 5,
+        "dissolved": false,
+        "dissolutionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateIssued": true,
+        "checkDay": 5,
+        "incorporationDay": 5,
+        "dissolved": false,
+        "dissolutionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificateIssued": true,
+        "checkDay": 20,
+        "incorporationDay": 5,
+        "dissolved": true,
+        "dissolutionDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateIssued": true,
+        "checkDay": 14,
+        "incorporationDay": 5,
+        "dissolved": true,
+        "dissolutionDay": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "certificateIssued": true,
+        "checkDay": 15,
+        "incorporationDay": 5,
+        "dissolved": true,
+        "dissolutionDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "certificateIssued": false,
+        "checkDay": 10,
+        "incorporationDay": 5,
+        "dissolved": false,
+        "dissolutionDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
