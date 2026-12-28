@@ -1,0 +1,79 @@
+{
+  "source": "R2966272L288:72b947f0105c13bb37414748402cb1900692acd4bfc64b8a66bc728555641096",
+  "quote": "לאחר שהבעל או התופש או מי שקדמו להם בזכויות אלו נהנו ברציפות מאור זה - שלא לפי תנאי חוזה או הסכם - לפחות חמש עשרה שנים שקדמו בתכוף לחסימה או למניעה.",
+  "effect": "Blocking or preventing sunlight that the owner or occupier enjoyed continuously for at least 15 years without contract is a tort under §48.",
+  "limits": "preventsReasonableAmount is an external judgment that the defendant's act prevents enjoyment of a reasonable amount of sunlight, given the location and nature of the land. The reasonableness test itself is not formalized. yearsEnjoyed counts only the continuous years immediately before the blocking, by the owner or occupier or their predecessors in rights; continuity and the predecessor chain are assumed facts. underContract is one Bool and does not model partial or mixed contractual arrangements. Omitted: §47 (other statutes), §48A (support), §48B (public-use exception), remedies, defenses, causation, and whether occupiers beyond those named are covered. A failed test leaves other grounds open.",
+  "facts": {
+    "defendantCausedBlock": "Bool",
+    "preventsReasonableAmount": "Bool",
+    "yearsEnjoyed": "Nat",
+    "underContract": "Bool"
+  },
+  "when": "defendantCausedBlock and preventsReasonableAmount and not underContract and yearsEnjoyed >= 15",
+  "requires": "defendantCausedBlock",
+  "examples": [
+    {
+      "input": {
+        "defendantCausedBlock": true,
+        "preventsReasonableAmount": true,
+        "yearsEnjoyed": 15,
+        "underContract": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defendantCausedBlock": true,
+        "preventsReasonableAmount": true,
+        "yearsEnjoyed": 14,
+        "underContract": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendantCausedBlock": true,
+        "preventsReasonableAmount": true,
+        "yearsEnjoyed": 20,
+        "underContract": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendantCausedBlock": true,
+        "preventsReasonableAmount": false,
+        "yearsEnjoyed": 20,
+        "underContract": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendantCausedBlock": false,
+        "preventsReasonableAmount": true,
+        "yearsEnjoyed": 20,
+        "underContract": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defendantCausedBlock": true,
+        "preventsReasonableAmount": true,
+        "yearsEnjoyed": 16,
+        "underContract": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defendantCausedBlock": true,
+        "preventsReasonableAmount": true,
+        "yearsEnjoyed": 0,
+        "underContract": false
+      },
+      "supports": false
+    }
+  ]
+}
