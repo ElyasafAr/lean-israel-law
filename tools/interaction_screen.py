@@ -50,11 +50,42 @@ def run(dest, revision=None):
         formulas[key] = variables, domain, when
         for item in d["facts"].items():
             index[item].append(key)
+    # Thousands of drafts use a generic scope flag. Reuse a pair of witnesses
+    # at the same flag value ONLY when no second input is shared.
+    flag = ("otherArrangement", "Bool")
+    factors = {}
+    for key in index[flag]:
+        variables, domain, when = formulas[key]
+        solver = z3.Solver()
+        solver.set(timeout=5000)
+        solver.add(*domain, z3.Not(variables[flag[0]]))
+        models = []
+        for outcome in (True, False):
+            if solver.check(when == outcome) != z3.sat:
+                break  # Fall back to four full queries for all its pairs.
+            model = solver.model()
+            models.append({n: z3.is_true(model.eval(v, model_completion=True)) if z3.is_bool(v)
+                           else model.eval(v, model_completion=True).as_long() for n,v in variables.items()})
+        if len(models) == 2:
+            factors[key] = models
+    (dest/"factors.json").write_text(json.dumps(dict(shared=flag, witnesses=factors))+"\n")
     edges = defaultdict(list)
-    for (field, _), keys in index.items():
+    factored = factored_cross = 0
+    for (field, kind), keys in index.items():
+        if (field, kind) == flag:
+            continue
         for pair in combinations(keys, 2):
             edges[pair].append(field)
+    for pair in combinations(index[flag], 2):
+        a,b = pair
+        if pair not in edges and a in factors and b in factors:
+            factored += 1
+            factored_cross += a.split("L")[0] != b.split("L")[0]
+        else:
+            edges[pair].append(flag[0])
     count, cross = Counter(), Counter()
+    count["sat/sat/sat/sat"] = factored
+    cross["sat/sat/sat/sat"] = factored_cross
     checks = []
     with (dest / "pairs.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f)
@@ -88,7 +119,8 @@ def run(dest, revision=None):
     total = n*(n-1)//2
     report = dict(revision=revision or subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                   z3=z3.get_version_string(),drafts=n,source_revisions=len({k.split("L")[0] for k in drafts}),
-                  total_pairs=total,independent_by_name=total-len(edges),shared_pairs=len(edges),
+                  total_pairs=total,independent_by_name=total-len(edges)-factored,shared_pairs=len(edges)+factored,
+                  factored_pairs=factored, direct_pairs=len(edges),
                   cross_revision_shared=sum(cross.values()),patterns=count,cross_patterns=cross)
     (dest / "screen.json").write_text(json.dumps(report,indent=2)+"\n")
     (dest / "restrictions.json").write_text(json.dumps(checks,indent=2)+"\n")
@@ -100,11 +132,22 @@ def replay_pairs(dest):
     drafts, packets = read_all()
     with (dest / "pairs.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    used = sorted({r[k] for r in rows for k in ("left","right")})
+    factors = json.loads((dest/"factors.json").read_text())
+    flag, kind = factors["shared"]
+    models = factors["witnesses"]
+    used = sorted({r[k] for r in rows for k in ("left","right")} | models.keys())
     code = ["import Std", "namespace Screen"]
     for key in used:
         code.extend(compile_rule(key, packets[key], drafts[key]).splitlines()[:2])
         code.append(f"end Draft.{key}")
+    # With the common flag fixed false, arbitrary outcomes for the two
+    # predicates can be combined. All other variables are independent.
+    for key, (positive,negative) in models.items():
+        require(drafts[key]["facts"][flag] == kind == "Bool" and
+                positive[flag] is negative[flag] is False, "Invalid shared witness")
+        for values, outcome in ((positive,"true"), (negative,"false")):
+            args = " ".join(str(values[n]).lower() for n in drafts[key]["facts"])
+            code.append(f"theorem factor_{key}_{outcome} : Draft.{key}.supports {args} = {outcome} := by decide +kernel")
     for i, row in enumerate(rows):
         keys = [row["left"],row["right"]]
         fields = [list(drafts[k]["facts"].items()) for k in keys]
@@ -132,10 +175,13 @@ def replay_pairs(dest):
     code.append("end Screen")
     path = dest/"Pairs.lean"
     path.write_text("\n".join(code)+"\n",encoding="utf-8")
-    subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True, timeout=420)
+    subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True, timeout=1800)
 
 
 if __name__ == "__main__":
     output = ROOT / "build/collision"
-    run(output)
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--revision")
+    run(output, revision=parser.parse_args().revision)
     replay_pairs(output)

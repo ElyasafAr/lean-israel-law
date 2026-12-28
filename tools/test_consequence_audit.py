@@ -1,5 +1,6 @@
 """Regression checks for the published snapshot and optional solver."""
 import json
+from collections import Counter
 from importlib.util import find_spec
 import unittest
 from zipfile import ZipFile
@@ -11,6 +12,31 @@ if find_spec("z3"):
 
 
 class PublishedAudit(unittest.TestCase):
+    def test_full_screen_and_replays(self):
+        with ZipFile(ROOT/"site-src/consequences-evidence.zip") as z:
+            report = json.loads(z.read("audit.json"))
+            screen = json.loads(z.read("screen.json"))
+            self.assertEqual(report["screen"], screen)
+            self.assertEqual(report["revision"], screen["revision"])
+            self.assertEqual(z.read("README.md"), (ROOT/"contributions/consequences/README.md").read_bytes())
+            self.assertEqual(screen["total_pairs"], 7615*7614//2)
+            self.assertEqual(screen["total_pairs"], screen["independent_by_name"] + screen["shared_pairs"])
+            self.assertEqual(screen["shared_pairs"], sum(screen["patterns"].values()))
+            self.assertEqual(screen["direct_pairs"], z.read("pairs.csv").count(b"\n")-1)
+            self.assertEqual(screen["shared_pairs"], screen["factored_pairs"] + screen["direct_pairs"])
+            factors = json.loads(z.read("factors.json"))
+            self.assertEqual(factors["shared"], ["otherArrangement", "Bool"])
+            for yes,no in factors["witnesses"].values():
+                self.assertIs(yes["otherArrangement"], False)
+                self.assertIs(no["otherArrangement"], False)
+            stats = json.loads(z.read("discovery.json"))["summary"]
+            self.assertEqual(report["discovery"], stats)
+            self.assertEqual(stats["unknown"], 0)
+            self.assertEqual(stats["mutations"], {"covered":4943, "equivalent":58})
+            self.assertEqual(stats["examples"], 55675)
+            self.assertEqual(sum(z.read(f"Rules{i:02}.lean").count(b"theorem necessary ")
+                                 for i in range(1,21)), 7615)
+
     def test_report_matches_standalone_evidence(self):
         site = ROOT / "site-src"
         report = (site / "consequences-data.json").read_bytes()
@@ -33,9 +59,31 @@ class PublishedAudit(unittest.TestCase):
         update = data["update"]
         added = set(update["rules"])
         self.assertEqual(len(added), 190)
-        self.assertEqual(len(added) + update["previous"]["drafts"], len(data["rules"]))
-        self.assertEqual(sum(len(data["rules"][k]["conclusions"]) for k in added), update["effects"])
-        changed = {tuple(p["keys"]): p["verdict"] for p in data["pairs"]
+        expanded = data["expansion"]
+        self.assertEqual(len(added) + update["previous"]["drafts"], expanded["previous"])
+        self.assertEqual(expanded["previous"] + len(expanded["rules"]), len(data["rules"]))
+        self.assertEqual(len(set(expanded["rules"])), 5467)
+        self.assertEqual(len(data["rules"]), 7615)
+        self.assertEqual(data["summary"]["vectors"], 724)
+        latest = set(expanded["batch"]["added"])
+        repairs = set(expanded["batch"]["repairs"])
+        self.assertEqual((len(latest), len(repairs)), (1628, 100))
+        self.assertTrue(latest.isdisjoint(repairs))
+        self.assertLessEqual(latest | repairs, set(expanded["rules"]))
+        self.assertEqual(expanded["pairs"], list(range(89,167)))
+        self.assertEqual(Counter(p["verdict"] for p in data["pairs"][:89]),
+                         dict(exclusive=44,blocked=43,separate=2))
+        self.assertEqual(Counter(p["verdict"] for p in data["pairs"][89:]),
+                         dict(exclusive=51,blocked=27))
+        self.assertEqual(Counter(p["verdict"] for p in data["pairs"] if latest.intersection(p["keys"])),
+                         dict(exclusive=15,blocked=20))
+        self.assertEqual(Counter(p["verdict"] for p in data["pairs"] if repairs.intersection(p["keys"])),
+                         dict(exclusive=3,blocked=2))
+        # A historical draft also participates in one new issue.
+        projected = [atom for k in added for mode,atom in data["rules"][k]["conclusions"]]
+        self.assertEqual(len(projected), 215)
+        self.assertEqual(sum(not atom.startswith("zjoin.") for atom in projected), update["effects"])
+        changed = {tuple(p["keys"]): p["verdict"] for p in data["pairs"][:89]
                    if not added.isdisjoint(p["keys"])}
         self.assertEqual(changed, {
             ("R3098661L7956", "R3098661L7980"): "blocked",
@@ -57,7 +105,7 @@ class PublishedAudit(unittest.TestCase):
                     70:"guard",76:"statutory",77:"statutory",81:"separate",82:"separate"}
         self.assertEqual({p["id"]: p["review"]["treatment"] for p in data["pairs"]
                           if "review" in p}, expected)
-        self.assertEqual(data["summary"]["results"], dict(open=0,exclusive=44,blocked=43,separate=2))
+        self.assertEqual(data["summary"]["results"], dict(open=0,exclusive=95,blocked=70,separate=2))
         self.assertEqual(data["summary"]["baseline"], dict(open=15,exclusive=41,blocked=33))
         for pair in data["pairs"]:
             i = pair["id"]
@@ -66,6 +114,9 @@ class PublishedAudit(unittest.TestCase):
             self.assertEqual(f'theorem effective{i} ' in revised, bool(pair["raw"]))
             self.assertEqual(bool(pair["effective"]), pair["verdict"] == "open")
             self.assertEqual(bool(pair["raw"]), pair["verdict"] != "exclusive")
+            if i >= 89 and pair["verdict"] == "blocked":
+                self.assertIn(f"theorem override{i} ", revised)
+                self.assertIn(f"theorem control{i} ", revised)
             if i in expected:
                 self.assertTrue(pair["original"])
                 self.assertIn(f"theorem effective{i} ", baseline)
