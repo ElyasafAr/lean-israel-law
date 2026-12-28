@@ -1,0 +1,97 @@
+{
+  "source": "R3102686L252:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "רשימת המרפאות הקיימות",
+  "effect": "The §9(a) submitted plan lists every covered existing clinic in this nonempty inventory.",
+  "limits": "Check the §19יט provider scope externally. Count the intersection of the submitted list with the provider’s covered existing clinics, deduplicated by clinic identity. For A and B, listing A twice counts as one. Empty inventories and other plan contents are separate.",
+  "facts": {
+    "obligatedProvider": "Bool",
+    "existingClinics": "Nat",
+    "distinctCoveredClinicsListed": "Nat",
+    "planSubmitted": "Bool"
+  },
+  "when": "obligatedProvider and planSubmitted and existingClinics > 0 and distinctCoveredClinicsListed == existingClinics",
+  "requires": "distinctCoveredClinicsListed > 0",
+  "examples": [
+    {
+      "input": {
+        "obligatedProvider": true,
+        "existingClinics": 5,
+        "distinctCoveredClinicsListed": 5,
+        "planSubmitted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "obligatedProvider": true,
+        "existingClinics": 5,
+        "distinctCoveredClinicsListed": 4,
+        "planSubmitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligatedProvider": true,
+        "existingClinics": 1,
+        "distinctCoveredClinicsListed": 1,
+        "planSubmitted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "obligatedProvider": true,
+        "existingClinics": 1,
+        "distinctCoveredClinicsListed": 0,
+        "planSubmitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligatedProvider": true,
+        "existingClinics": 0,
+        "distinctCoveredClinicsListed": 0,
+        "planSubmitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligatedProvider": false,
+        "existingClinics": 5,
+        "distinctCoveredClinicsListed": 5,
+        "planSubmitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligatedProvider": true,
+        "existingClinics": 5,
+        "distinctCoveredClinicsListed": 5,
+        "planSubmitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligatedProvider": true,
+        "existingClinics": 2,
+        "distinctCoveredClinicsListed": 1,
+        "planSubmitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligatedProvider": true,
+        "existingClinics": 2,
+        "distinctCoveredClinicsListed": 2,
+        "planSubmitted": true
+      },
+      "supports": true
+    }
+  ]
+}
