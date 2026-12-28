@@ -1,0 +1,139 @@
+{
+  "source": "R3088207L31:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
+  "quote": "לעניין חוק זה רואים כפגיעה בפרטיות גם פרסום ברבים של תצלום גופת אדם גלויה באופן שניתן לזהותה",
+  "effect": "Publishing such a photo counts as an invasion of privacy under this law.",
+  "limits": "Covers only the main rule in section 2A(a) and its four exceptions. Section 2A(b), which gives relatives a civil claim, is not modeled. Other defenses in the Privacy Protection Law, including general public-interest defenses and the definitions in section 3, are omitted and not checked. 'Publicly' (ברבים) and 'body' (גופת אדם) are treated as true or false facts supplied by the user, with no legal interpretation. The effect says the act counts as an invasion of privacy, not that liability follows. relativeConsentValid is a single Bool standing for all conditions of exception (3): the deceased did not object in life, the relative in the listed order consented, and no child or parent gave notice of objection. The order of relatives is not modeled. noRelativesCourtApproved stands for exception (4): no relatives listed in (3) existed and the court approved the publication. yearsSinceDeath counts completed years since death. The rule is read as 'counts as an invasion unless an exception holds'. A failed test leaves other grounds open.",
+  "facts": {
+    "publicPublication": "Bool",
+    "bodyPhoto": "Bool",
+    "identifiable": "Bool",
+    "consentedInLife": "Bool",
+    "yearsSinceDeath": "Nat",
+    "relativeConsentValid": "Bool",
+    "noRelativesCourtApproved": "Bool"
+  },
+  "when": "publicPublication and bodyPhoto and identifiable and not consentedInLife and yearsSinceDeath < 15 and not relativeConsentValid and not noRelativesCourtApproved",
+  "requires": "publicPublication and bodyPhoto and identifiable",
+  "examples": [
+    {
+      "input": {
+        "publicPublication": true,
+        "bodyPhoto": true,
+        "identifiable": true,
+        "consentedInLife": false,
+        "yearsSinceDeath": 5,
+        "relativeConsentValid": false,
+        "noRelativesCourtApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicPublication": true,
+        "bodyPhoto": true,
+        "identifiable": false,
+        "consentedInLife": false,
+        "yearsSinceDeath": 5,
+        "relativeConsentValid": false,
+        "noRelativesCourtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicPublication": true,
+        "bodyPhoto": true,
+        "identifiable": true,
+        "consentedInLife": true,
+        "yearsSinceDeath": 5,
+        "relativeConsentValid": false,
+        "noRelativesCourtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicPublication": true,
+        "bodyPhoto": true,
+        "identifiable": true,
+        "consentedInLife": false,
+        "yearsSinceDeath": 15,
+        "relativeConsentValid": false,
+        "noRelativesCourtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicPublication": true,
+        "bodyPhoto": true,
+        "identifiable": true,
+        "consentedInLife": false,
+        "yearsSinceDeath": 14,
+        "relativeConsentValid": false,
+        "noRelativesCourtApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicPublication": true,
+        "bodyPhoto": true,
+        "identifiable": true,
+        "consentedInLife": false,
+        "yearsSinceDeath": 5,
+        "relativeConsentValid": true,
+        "noRelativesCourtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicPublication": true,
+        "bodyPhoto": true,
+        "identifiable": true,
+        "consentedInLife": false,
+        "yearsSinceDeath": 5,
+        "relativeConsentValid": false,
+        "noRelativesCourtApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicPublication": false,
+        "bodyPhoto": true,
+        "identifiable": true,
+        "consentedInLife": false,
+        "yearsSinceDeath": 5,
+        "relativeConsentValid": false,
+        "noRelativesCourtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicPublication": true,
+        "bodyPhoto": false,
+        "identifiable": true,
+        "consentedInLife": false,
+        "yearsSinceDeath": 5,
+        "relativeConsentValid": false,
+        "noRelativesCourtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicPublication": true,
+        "bodyPhoto": true,
+        "identifiable": true,
+        "consentedInLife": false,
+        "yearsSinceDeath": 20,
+        "relativeConsentValid": false,
+        "noRelativesCourtApproved": false
+      },
+      "supports": false
+    }
+  ]
+}
