@@ -1,0 +1,63 @@
+{
+  "source": "R3087122L15:5c9f336b33cafda23655eaa5e972f84b474d83f2eeae4a1a0510b2034d92cc3b",
+  "quote": "לכל שעת עבודה באיתור המידע, במיונו או בטיפול אחר בבקשה, החל בשעה הרביעית",
+  "effect": "A processing fee is chargeable for work hours from the fourth hour onward.",
+  "limits": "Omits the amount (30 NIS per hour, indexed, 36 NIS from October 2026) and the fee-deposit rules in §4 and the payment condition in §5. §6 exemptions are partly modeled: full exemption is a single Bool, but the §6 exemptions for self-requests, qualifying NGOs and academic research, and benefit recipients are capped at 4 hours starting from the fourth hour, so fees can still apply after hour 8. The rule treats any exempt request as unsupported, which is conservative and does not show the fee is absent. The passage does not define 'hour of work', so processingHours is taken as the hours counted under that undefined standard. A failed test leaves other grounds open.",
+  "facts": {
+    "processingHours": "Nat",
+    "feeExempt": "Bool"
+  },
+  "when": "processingHours >= 4 and not feeExempt",
+  "requires": "processingHours > 0",
+  "examples": [
+    {
+      "input": {
+        "processingHours": 4,
+        "feeExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "processingHours": 3,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "processingHours": 12,
+        "feeExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "processingHours": 4,
+        "feeExempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "processingHours": 10,
+        "feeExempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "processingHours": 0,
+        "feeExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "processingHours": 2,
+        "feeExempt": true
+      },
+      "supports": false
+    }
+  ]
+}
