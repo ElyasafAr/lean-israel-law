@@ -1,0 +1,88 @@
+{
+  "source": "R3022225L710:82800399b2a39e4788cf5d0dcd437f85bf094e265dfb6c752bd6693ef0d0abe2",
+  "quote": "תאגיד לא ישפה ולא ישלם, במישרין או בעקיפין, עיצום כספי שהוטל בהליך על בעל השליטה בו, על נושא משרה או על עובד שלו",
+  "effect": "A corporation may not indemnify or pay, directly or indirectly, a financial sanction imposed in a proceeding on its controlling shareholder, officer, or employee.",
+  "limits": "Covers only subsection (א)(3), the corporation-pays-insider case. Does not cover (א)(4) (controlling shareholder paying the corporation's sanction), (א)(1), (2) or (5) (insurance and indemnity undertakings), or the (ב) exceptions. Subsection (ב)(1) allows indemnity for reasonable litigation expenses, so this effect is not about legal fees; the fee-only example is a boundary case. Assumes the sanction was imposed in a proceeding under chapter 7-1 (עיצום כספי), which the facts treat as a single Boolean and do not model. 'Notwithstanding any law' is taken at face value and sections 262-264 of the Companies Law are not modeled. 'Controlling shareholder', 'officer' and 'employee' are taken as given facts and their statutory definitions are not checked. 'Indirectly' is a judgment left to the fact corpPaysSanction. A failed test leaves other grounds open.",
+  "facts": {
+    "sanctionInProceeding": "Bool",
+    "corpPaysSanction": "Bool",
+    "recipientIsInsider": "Bool",
+    "sanctionAmount": "Nat"
+  },
+  "when": "sanctionInProceeding and corpPaysSanction and recipientIsInsider and sanctionAmount > 0",
+  "requires": "sanctionAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "sanctionInProceeding": true,
+        "corpPaysSanction": true,
+        "recipientIsInsider": true,
+        "sanctionAmount": 500000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionInProceeding": true,
+        "corpPaysSanction": true,
+        "recipientIsInsider": true,
+        "sanctionAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionInProceeding": false,
+        "corpPaysSanction": true,
+        "recipientIsInsider": true,
+        "sanctionAmount": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionInProceeding": true,
+        "corpPaysSanction": false,
+        "recipientIsInsider": true,
+        "sanctionAmount": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionInProceeding": true,
+        "corpPaysSanction": true,
+        "recipientIsInsider": false,
+        "sanctionAmount": 500000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionInProceeding": true,
+        "corpPaysSanction": false,
+        "recipientIsInsider": true,
+        "sanctionAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionInProceeding": false,
+        "corpPaysSanction": false,
+        "recipientIsInsider": false,
+        "sanctionAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionInProceeding": true,
+        "corpPaysSanction": true,
+        "recipientIsInsider": true,
+        "sanctionAmount": 0
+      },
+      "supports": false
+    }
+  ]
+}
