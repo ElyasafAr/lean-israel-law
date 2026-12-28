@@ -193,7 +193,8 @@ eight instruments. The [fifth wave](#fifth-wave--december-2026) adds 2,286 acros
 four instruments. The [sixth wave](#sixth-wave--december-2026) adds 2,180 across
 17 instruments. The [seventh wave](#seventh-wave--december-2026) adds 2,260 across
 31 instruments. The [eighth wave](#eighth-wave--december-2026) adds 3,151 across
-43 instruments, bringing the total to 12,305 numbered entries in 142 sources.
+43 instruments. The [ninth wave](#ninth-wave--december-2026) adds 6,607 across
+47 instruments, bringing the total to 18,912 numbered entries in 189 sources.
 Only staged sources enter automatic selection. All other legislation remains
 searchable. No separate download is needed.
 
@@ -544,6 +545,121 @@ python3 tools/contribute.py stage 273365 320865 320867 1704305 273362 273363 273
 | [תקנות הגנת הצרכן (ביטול עסקה)](sources/2980485.txt) | 275164 | [2980485](https://he.wikisource.org/w/index.php?oldid=2980485) | 9 | 9 |
 | [חוק המכר (מכר טובין בין-לאומי)](sources/2934229.txt) | 360354 | [2934229](https://he.wikisource.org/w/index.php?oldid=2934229) | 96 | 96 |
 | **Total** | | | **163** | **161** |
+
+### Ninth wave · December 2026
+
+The [volunteer workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en)
+can offer 5,880 new tasks, including 700 schedule items. The picker skips 727
+notices. Every new text has at least one run of five sections under one heading,
+and 46 have a run of ten.
+
+Before drafts and reservations, there are 3,058 possible starting points for
+five sections and 1,367 for ten. Many starts overlap. Taking consecutive groups
+from the beginning of each run gives **837 disjoint groups of five** or,
+alternatively, **256 disjoint groups of ten**. The tables count disjoint groups
+of five. Live availability depends on which sections volunteers claim first.
+
+- **One section.** In [noise prevention regulation 4](sources/3088271.txt#L40),
+  test the same noisy renovation at 18:00 on a weekday and on the eve of a
+  rest day. Keep the building's residential use explicit.
+- **Five sections.** [Real estate broker ethics regulations 2–6](sources/2907268.txt#L24)
+  cover professional conduct, undue influence, deception, disclosure and
+  explanations. In regulation 5, compare the broker's disclosure duty with
+  the duty to present a licence on request.
+- **Ten sections.** In [local government ombudsman §§3–12](sources/2933936.txt#L22),
+  distinguish a complaint excluded from investigation under §7 from an
+  investigation stopped under §10.
+- **Repeated numbers.** Small claims procedure has two versions of regulation 5.
+  Check the assigned line. Compare the [first text](sources/2996606.txt#L59)
+  with the [version for proceedings opened from 11 April 2025](sources/2996606.txt#L65).
+  Preserve the date condition in the latter draft.
+
+To reproduce this wave from the matching snapshot, run
+
+```sh
+python3 tools/contribute.py stage 358077 369819 276185 286080 322744 284160 284622 319025 295142 \
+  279635 293719 320006 328846 328858 227280 1732637 1721852 346371 1704106 \
+  314266 325137 358606 314915 314948 295164 316044 325260 318879 282646 283848 \
+  285201 284798 346526 295681 294412 5521 321613 372359 279263 \
+  287232 318608 316546 350831 280548 359228 311984 312549
+```
+
+#### Courts, civil procedure and enforcement
+
+| Instrument | Page ID | Revision | Numbered | Selectable | Groups of five |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [תקנות סדר הדין האזרחי](sources/3087778.txt) | 358077 | [3087778](https://he.wikisource.org/w/index.php?oldid=3087778) | 188 | 184 | 26 |
+| [תקנות שיפוט בתביעות קטנות (סדרי דין)](sources/2996606.txt) | 369819 | [2996606](https://he.wikisource.org/w/index.php?oldid=2996606) | 20 | 20 | 4 |
+| [חוק ההתיישנות](sources/3037791.txt) | 276185 | [3037791](https://he.wikisource.org/w/index.php?oldid=3037791) | 33 | 29 | 4 |
+| [חוק ההוצאה לפועל](sources/3099013.txt) | 286080 | [3099013](https://he.wikisource.org/w/index.php?oldid=3099013) | 285 | 271 | 41 |
+| [תקנות ההוצאה לפועל](sources/3098761.txt) | 322744 | [3098761](https://he.wikisource.org/w/index.php?oldid=3098761) | 288 | 269 | 39 |
+| [חוק בית הדין לעבודה](sources/3103626.txt) | 284160 | [3103626](https://he.wikisource.org/w/index.php?oldid=3103626) | 103 | 90 | 16 |
+| [חוק בתי משפט לענינים מינהליים](sources/3099015.txt) | 284622 | [3099015](https://he.wikisource.org/w/index.php?oldid=3099015) | 141 | 118 | 18 |
+| [תקנות בתי משפט לענינים מינהליים (סדרי דין)](sources/2972154.txt) | 319025 | [2972154](https://he.wikisource.org/w/index.php?oldid=2972154) | 64 | 64 | 9 |
+| [חוק לשכת עורכי הדין](sources/3079007.txt) | 295142 | [3079007](https://he.wikisource.org/w/index.php?oldid=3079007) | 212 | 192 | 26 |
+| **Total** | | | **1,334** | **1,237** | **183** |
+
+#### Local government and housing
+
+| Instrument | Page ID | Revision | Numbered | Selectable | Groups of five |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [פקודת העיריות](sources/3099011.txt) | 279635 | [3099011](https://he.wikisource.org/w/index.php?oldid=3099011) | 577 | 418 | 58 |
+| [צו המועצות המקומיות (מועצות אזוריות)](sources/3085521.txt) | 293719 | [3085521](https://he.wikisource.org/w/index.php?oldid=3085521) | 383 | 325 | 44 |
+| [חוק הרשויות המקומיות (בחירות)](sources/2992745.txt) | 320006 | [2992745](https://he.wikisource.org/w/index.php?oldid=2992745) | 174 | 164 | 24 |
+| [חוק הרשויות המקומיות (בחירת ראש הרשות וסגניו וכהונתם)](sources/2992743.txt) | 328846 | [2992743](https://he.wikisource.org/w/index.php?oldid=2992743) | 51 | 44 | 7 |
+| [חוק הרשויות המקומיות (ממונה על תלונות הציבור)](sources/2933936.txt) | 328858 | [2933936](https://he.wikisource.org/w/index.php?oldid=2933936) | 20 | 20 | 4 |
+| [חוק הגנת הדייר](sources/2970724.txt) | 227280 | [2970724](https://he.wikisource.org/w/index.php?oldid=2970724) | 163 | 161 | 26 |
+| [תקנות הגנת הדייר (סדרי הדין בבתי הדין לשכירות)](sources/3001764.txt) | 1732637 | [3001764](https://he.wikisource.org/w/index.php?oldid=3001764) | 25 | 25 | 5 |
+| [תקנות המתווכים במקרקעין (אתיקה וחובות מקצועיות)](sources/2907268.txt) | 1721852 | [2907268](https://he.wikisource.org/w/index.php?oldid=2907268) | 28 | 28 | 4 |
+| [חוק רישום קבלנים לעבודות הנדסה בנאיות](sources/2971173.txt) | 346371 | [2971173](https://he.wikisource.org/w/index.php?oldid=2971173) | 23 | 23 | 4 |
+| [תקנות רישום קבלנים לעבודות הנדסה בנאיות (סדרי דין בועדת ערר)](sources/2935027.txt) | 1704106 | [2935027](https://he.wikisource.org/w/index.php?oldid=2935027) | 20 | 20 | 4 |
+| **Total** | | | **1,464** | **1,228** | **180** |
+
+#### Finance, securities and organizations
+
+| Instrument | Page ID | Revision | Numbered | Selectable | Groups of five |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [חוק ניירות ערך](sources/3088554.txt) | 314266 | [3088554](https://he.wikisource.org/w/index.php?oldid=3088554) | 410 | 394 | 60 |
+| [תקנות ניירות ערך (דו"חות תקופתיים ומיידיים)](sources/2991092.txt) | 325137 | [2991092](https://he.wikisource.org/w/index.php?oldid=2991092) | 193 | 179 | 25 |
+| [תקנות ניירות ערך (פרטי התשקיף וטיוטת תשקיף – מבנה וצורה)](sources/2977131.txt) | 358606 | [2977131](https://he.wikisource.org/w/index.php?oldid=2977131) | 187 | 178 | 24 |
+| [חוק השקעות משותפות בנאמנות](sources/3085744.txt) | 314915 | [3085744](https://he.wikisource.org/w/index.php?oldid=3085744) | 196 | 175 | 24 |
+| [חוק הסדרת העיסוק בייעוץ השקעות, בשיווק השקעות ובניהול תיקי השקעות](sources/3085782.txt) | 314948 | [3085782](https://he.wikisource.org/w/index.php?oldid=3085782) | 120 | 104 | 14 |
+| [חוק הבנקאות (רישוי)](sources/3104361.txt) | 295164 | [3104361](https://he.wikisource.org/w/index.php?oldid=3104361) | 129 | 117 | 17 |
+| [חוק הפיקוח על שירותים פיננסיים (ביטוח)](sources/3079189.txt) | 316044 | [3079189](https://he.wikisource.org/w/index.php?oldid=3079189) | 246 | 217 | 32 |
+| [חוק הפיקוח על שירותים פיננסיים (שירותים פיננסיים מוסדרים)](sources/3085738.txt) | 325260 | [3085738](https://he.wikisource.org/w/index.php?oldid=3085738) | 198 | 161 | 20 |
+| [חוק הנאמנות](sources/2977122.txt) | 318879 | [2977122](https://he.wikisource.org/w/index.php?oldid=2977122) | 46 | 42 | 7 |
+| [חוק העמותות](sources/2997772.txt) | 282646 | [2997772](https://he.wikisource.org/w/index.php?oldid=2997772) | 129 | 125 | 15 |
+| [חוק החברות הממשלתיות](sources/3099036.txt) | 283848 | [3099036](https://he.wikisource.org/w/index.php?oldid=3099036) | 167 | 162 | 21 |
+| **Total** | | | **2,021** | **1,854** | **259** |
+
+#### Water, energy and environmental protection
+
+| Instrument | Page ID | Revision | Numbered | Selectable | Groups of five |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [חוק המים](sources/3017649.txt) | 285201 | [3017649](https://he.wikisource.org/w/index.php?oldid=3017649) | 289 | 262 | 39 |
+| [חוק תאגידי מים וביוב](sources/3038007.txt) | 284798 | [3038007](https://he.wikisource.org/w/index.php?oldid=3038007) | 195 | 172 | 21 |
+| [חוק משק החשמל](sources/3024580.txt) | 346526 | [3024580](https://he.wikisource.org/w/index.php?oldid=3024580) | 82 | 79 | 12 |
+| [חוק אוויר נקי](sources/3088468.txt) | 295681 | [3088468](https://he.wikisource.org/w/index.php?oldid=3088468) | 136 | 124 | 14 |
+| [חוק הגנת הסביבה (סמכויות פיקוח ואכיפה)](sources/3059001.txt) | 294412 | [3059001](https://he.wikisource.org/w/index.php?oldid=3059001) | 76 | 58 | 8 |
+| [חוק למניעת מפגעים](sources/3017734.txt) | 5521 | [3017734](https://he.wikisource.org/w/index.php?oldid=3017734) | 29 | 25 | 4 |
+| [תקנות למניעת מפגעים (מניעת רעש)](sources/3088271.txt) | 321613 | [3088271](https://he.wikisource.org/w/index.php?oldid=3088271) | 21 | 20 | 3 |
+| [תקנות למניעת מפגעים (רעש בלתי סביר מציוד בניה)](sources/2931367.txt) | 372359 | [2931367](https://he.wikisource.org/w/index.php?oldid=2931367) | 19 | 19 | 3 |
+| [חוק שמירת הסביבה החופית](sources/2975194.txt) | 279263 | [2975194](https://he.wikisource.org/w/index.php?oldid=2975194) | 25 | 21 | 3 |
+| **Total** | | | **872** | **780** | **107** |
+
+#### Public and consumer services
+
+| Instrument | Page ID | Revision | Numbered | Selectable | Groups of five |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [חוק התקשורת (בזק ושידורים)](sources/3099028.txt) | 287232 | [3099028](https://he.wikisource.org/w/index.php?oldid=3099028) | 265 | 204 | 24 |
+| [חוק הדואר](sources/3099017.txt) | 318608 | [3099017](https://he.wikisource.org/w/index.php?oldid=3099017) | 229 | 166 | 19 |
+| [חוק התקנים](sources/3104289.txt) | 316546 | [3104289](https://he.wikisource.org/w/index.php?oldid=3104289) | 166 | 165 | 20 |
+| [חוק הבטיחות במקומות ציבוריים](sources/2935256.txt) | 350831 | [2935256](https://he.wikisource.org/w/index.php?oldid=2935256) | 27 | 21 | 4 |
+| [חוק המועצה להשכלה גבוהה](sources/2966973.txt) | 280548 | [2966973](https://he.wikisource.org/w/index.php?oldid=2966973) | 68 | 68 | 13 |
+| [חוק הגנה על עובדים בשעת חירום](sources/3022348.txt) | 359228 | [3022348](https://he.wikisource.org/w/index.php?oldid=3022348) | 29 | 28 | 4 |
+| [חוק למניעת אלימות במשפחה](sources/2934375.txt) | 311984 | [2934375](https://he.wikisource.org/w/index.php?oldid=2934375) | 38 | 36 | 7 |
+| [חוק שירות המדינה (משמעת)](sources/2966307.txt) | 312549 | [2966307](https://he.wikisource.org/w/index.php?oldid=2966307) | 94 | 93 | 17 |
+| **Total** | | | **916** | **781** | **108** |
 
 ### Adding another wave
 
