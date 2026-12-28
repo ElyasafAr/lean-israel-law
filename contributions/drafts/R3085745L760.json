@@ -1,0 +1,88 @@
+{
+  "source": "R3085745L760:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "חברת תשלומים אשר שמרה כספים שהתקבלו מלקוחותיה או בעבורם אצל בעל רישיון נותן שירותי תשלום יציבותי, או בתאגיד שבשליטתו, בהיקף גדול מההיקף שקבעה הרשות בהוראות מאסדר",
+  "effect": "Holding customer funds with a stable-payment-service licensee above the regulator's set amount, contrary to §24(b) rules, is covered by this item.",
+  "limits": "Covers only the over-amount branch of item 2. The branch for funds held not in accordance with the regulator's set conditions is not modeled. Assumes the payment company is a company under the Act and the funds were received from or for its customers for payment services. 'Stable' is a provisional translation of יציבותי and should be checked. The licensee-or-controlled-entity case is folded into one Bool. amountHeld and regulatorCap are assumed to be in the same currency unit as the regulator's directive. breachesSection24b is a reviewer's determination that the arrangement contravenes §24(b) rules, not a computed fact; the content of §24(b) and the directives are not in the pinned passage. The monetary sanction itself (under §61(d) regulations) is not modeled.",
+  "facts": {
+    "stableLicenseeDeposit": "Bool",
+    "amountHeld": "Nat",
+    "regulatorCap": "Nat",
+    "breachesSection24b": "Bool"
+  },
+  "when": "stableLicenseeDeposit and amountHeld > regulatorCap and breachesSection24b",
+  "requires": "amountHeld > 0",
+  "examples": [
+    {
+      "input": {
+        "stableLicenseeDeposit": true,
+        "amountHeld": 120,
+        "regulatorCap": 100,
+        "breachesSection24b": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stableLicenseeDeposit": true,
+        "amountHeld": 100,
+        "regulatorCap": 100,
+        "breachesSection24b": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stableLicenseeDeposit": true,
+        "amountHeld": 101,
+        "regulatorCap": 100,
+        "breachesSection24b": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stableLicenseeDeposit": true,
+        "amountHeld": 90,
+        "regulatorCap": 100,
+        "breachesSection24b": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stableLicenseeDeposit": false,
+        "amountHeld": 150,
+        "regulatorCap": 100,
+        "breachesSection24b": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stableLicenseeDeposit": true,
+        "amountHeld": 150,
+        "regulatorCap": 100,
+        "breachesSection24b": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stableLicenseeDeposit": true,
+        "amountHeld": 1,
+        "regulatorCap": 0,
+        "breachesSection24b": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stableLicenseeDeposit": true,
+        "amountHeld": 0,
+        "regulatorCap": 0,
+        "breachesSection24b": true
+      },
+      "supports": false
+    }
+  ]
+}
