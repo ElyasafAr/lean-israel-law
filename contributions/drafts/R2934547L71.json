@@ -1,0 +1,79 @@
+{
+  "source": "R2934547L71:0f29278745ecdfdb68bf2d2102adc862c32bf77c56ad0c117506099deabaf8ec",
+  "quote": "מידע שהועבר למאגר מידע בישראל כאמור [[בתקנה 2]] בעניינים המפורטים להלן, הוא מידע רגיש לפי [[סעיף 7 לחוק]]",
+  "effect": "Information in the listed matters (origin, or membership in a workers' organization) that falls under regulation 2 and was transferred to a database in Israel is sensitive information under section 7 of the law.",
+  "limits": "Covers only the two listed matters: origin of a person and membership in a workers' organization. Treats 'in scope of regulation 2' as an input (inScopeOfReg2) because regulation 2 is not in the passage. Does not model the legal consequences of being sensitive under section 7 of the law, the transition dates in section 9, or other categories in regulation 2. Assumes the listed matters are exhaustive for this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "inScopeOfReg2": "Bool",
+    "transferredToIsraeliDatabase": "Bool",
+    "concernsOrigin": "Bool",
+    "concernsUnionMembership": "Bool"
+  },
+  "when": "inScopeOfReg2 and transferredToIsraeliDatabase and (concernsOrigin or concernsUnionMembership)",
+  "requires": "transferredToIsraeliDatabase",
+  "examples": [
+    {
+      "input": {
+        "inScopeOfReg2": true,
+        "transferredToIsraeliDatabase": true,
+        "concernsOrigin": true,
+        "concernsUnionMembership": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inScopeOfReg2": true,
+        "transferredToIsraeliDatabase": true,
+        "concernsOrigin": false,
+        "concernsUnionMembership": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inScopeOfReg2": true,
+        "transferredToIsraeliDatabase": true,
+        "concernsOrigin": false,
+        "concernsUnionMembership": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inScopeOfReg2": false,
+        "transferredToIsraeliDatabase": true,
+        "concernsOrigin": true,
+        "concernsUnionMembership": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inScopeOfReg2": true,
+        "transferredToIsraeliDatabase": false,
+        "concernsOrigin": true,
+        "concernsUnionMembership": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inScopeOfReg2": true,
+        "transferredToIsraeliDatabase": true,
+        "concernsOrigin": true,
+        "concernsUnionMembership": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inScopeOfReg2": true,
+        "transferredToIsraeliDatabase": false,
+        "concernsOrigin": false,
+        "concernsUnionMembership": true
+      },
+      "supports": false
+    }
+  ]
+}
