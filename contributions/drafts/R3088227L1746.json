@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L1746:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "ועדת ביקורת בחברה ציבורית או בחברה פרטית שהיא חברת איגרות חוב לא תהא רשאית לתת אישור הנדרש לפי [[פרק זה]], אלא אם כן מתקיימות בה, בעת מתן האישור, הוראות [[סעיף 115]].",
+  "effect": "The audit committee may not grant an approval required under this chapter while the section 115 conditions are unmet.",
+  "limits": "The quoted line is line 1747 of the pinned source. The section 115 conditions are incorporated by reference and their content is not in the pinned passage, so section115Met is an external input that must be determined from §115 itself, which this draft does not formalize. Applies to a public company or a private company that is a bond company (the 'publicOrBondCompany' fact); other private companies are outside the draft. 'Approval required under this chapter' refers to chapter 5 (§§268-284); the §284 exemption regulations (e.g., relief for certain transaction types) are not modeled and may remove the approval requirement. The draft covers only the audit committee's power to grant approval; it does not decide whether a transaction lacking approval is void (§280), cancellable (§281), or whether §282 (board confirmation) or §283 (remedies) apply. The 'at the time of grant' timing is modeled as a single snapshot. A failed test leaves other grounds open.",
+  "facts": {
+    "publicOrBondCompany": "Bool",
+    "committeeGrantsApproval": "Bool",
+    "approvalRequiredUnderChapter5": "Bool",
+    "section115Met": "Bool"
+  },
+  "when": "publicOrBondCompany and committeeGrantsApproval and approvalRequiredUnderChapter5 and not section115Met",
+  "requires": "approvalRequiredUnderChapter5",
+  "examples": [
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "committeeGrantsApproval": true,
+        "approvalRequiredUnderChapter5": true,
+        "section115Met": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "committeeGrantsApproval": true,
+        "approvalRequiredUnderChapter5": true,
+        "section115Met": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrBondCompany": false,
+        "committeeGrantsApproval": true,
+        "approvalRequiredUnderChapter5": true,
+        "section115Met": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "committeeGrantsApproval": false,
+        "approvalRequiredUnderChapter5": true,
+        "section115Met": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "committeeGrantsApproval": true,
+        "approvalRequiredUnderChapter5": false,
+        "section115Met": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "committeeGrantsApproval": true,
+        "approvalRequiredUnderChapter5": true,
+        "section115Met": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "committeeGrantsApproval": true,
+        "approvalRequiredUnderChapter5": true,
+        "section115Met": false
+      },
+      "supports": true
+    }
+  ]
+}
