@@ -1,0 +1,70 @@
+{
+  "source": "R2934318L36:d80fde1f3d54afaa5b111640438ec2aeb9023ba29f42797e05862caa1fcd4f31",
+  "quote": "מזמין שהוא עסק שהתקשר עם ספק בחוזה לביצוע עסקה, ישלם לספק את התמורה בעד העסקה לא יאוחר מ-45 ימים מתום החודש שבו הומצא לו החשבון",
+  "effect": "For a business buyer with no other payment date agreed in the contract, a payment made within 45 days after the end of the month in which the invoice was received is timely.",
+  "limits": "Assumes the buyer is an 'עסק' as defined in §1, which was not checked against the pinned definitions. The 45-day period is modeled as counted from the end of the invoice month, not from the invoice date. Assumes the invoice is a valid invoice; §3(ח) can return a defective invoice and treat it as not delivered, and that case is not modeled. When the parties agree another date, this rule does not support the conclusion; the law allows such a date only if the nature of the contract requires it or it is not grossly unfair, and that test is not modeled. Other buyer types (state bodies in (א), public bodies in (ה), local authorities in (ו)) have different rules and are excluded. Model is based on the pinned revision only; later amendments, interest, and penalties are not covered.",
+  "facts": {
+    "buyerIsBusiness": "Bool",
+    "invoiceReceived": "Bool",
+    "otherDateAgreed": "Bool",
+    "paidDaysAfterMonthEnd": "Nat"
+  },
+  "when": "buyerIsBusiness and invoiceReceived and not otherDateAgreed and paidDaysAfterMonthEnd <= 45",
+  "requires": "invoiceReceived",
+  "examples": [
+    {
+      "input": {
+        "buyerIsBusiness": true,
+        "invoiceReceived": true,
+        "otherDateAgreed": false,
+        "paidDaysAfterMonthEnd": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buyerIsBusiness": true,
+        "invoiceReceived": true,
+        "otherDateAgreed": false,
+        "paidDaysAfterMonthEnd": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buyerIsBusiness": true,
+        "invoiceReceived": true,
+        "otherDateAgreed": false,
+        "paidDaysAfterMonthEnd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buyerIsBusiness": true,
+        "invoiceReceived": true,
+        "otherDateAgreed": true,
+        "paidDaysAfterMonthEnd": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buyerIsBusiness": false,
+        "invoiceReceived": true,
+        "otherDateAgreed": false,
+        "paidDaysAfterMonthEnd": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buyerIsBusiness": true,
+        "invoiceReceived": false,
+        "otherDateAgreed": false,
+        "paidDaysAfterMonthEnd": 30
+      },
+      "supports": false
+    }
+  ]
+}
