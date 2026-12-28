@@ -1,0 +1,97 @@
+{
+  "source": "R3088227L1971:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "כל הנכסים והחיובים של חברת היעד, לרבות חיובים מותנים, עתידיים, ידועים ובלתי ידועים, יועברו ויוקנו לחברה הקולטת",
+  "effect": "All assets and liabilities of the target company pass to the acquiring company.",
+  "limits": "Models only item (1) of the section, applied when the lead-in conditions are met: all required approvals received by the registrar, 30 days elapsed since the general meeting decisions (modeled as the longest elapsed period across merging companies), 50 days elapsed since the merger proposals were filed, and no competition-authority impediment in force under §322. The acquiring company is assumed to exist at execution. Items (2)-(5) (litigation substitution, pledge register transfer, dissolution of target, registrar certificate) are omitted. Assumes the lead-in conditions are the only gating conditions; §326 regulations and other statutes are not modeled. The effect is the transfer itself, not its validity against third parties or creditors' rights under other laws.",
+  "facts": {
+    "acquirerExists": "Bool",
+    "approvalsReceived": "Bool",
+    "daysSinceMeetingDecisions": "Nat",
+    "daysSinceProposalsFiled": "Nat",
+    "competitionBlockActive": "Bool"
+  },
+  "when": "acquirerExists and approvalsReceived and daysSinceMeetingDecisions >= 30 and daysSinceProposalsFiled >= 50 and not competitionBlockActive",
+  "requires": "acquirerExists",
+  "examples": [
+    {
+      "input": {
+        "acquirerExists": true,
+        "approvalsReceived": true,
+        "daysSinceMeetingDecisions": 30,
+        "daysSinceProposalsFiled": 50,
+        "competitionBlockActive": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquirerExists": true,
+        "approvalsReceived": false,
+        "daysSinceMeetingDecisions": 40,
+        "daysSinceProposalsFiled": 60,
+        "competitionBlockActive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerExists": true,
+        "approvalsReceived": true,
+        "daysSinceMeetingDecisions": 29,
+        "daysSinceProposalsFiled": 60,
+        "competitionBlockActive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerExists": true,
+        "approvalsReceived": true,
+        "daysSinceMeetingDecisions": 35,
+        "daysSinceProposalsFiled": 49,
+        "competitionBlockActive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerExists": true,
+        "approvalsReceived": true,
+        "daysSinceMeetingDecisions": 30,
+        "daysSinceProposalsFiled": 50,
+        "competitionBlockActive": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerExists": false,
+        "approvalsReceived": true,
+        "daysSinceMeetingDecisions": 30,
+        "daysSinceProposalsFiled": 50,
+        "competitionBlockActive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerExists": true,
+        "approvalsReceived": true,
+        "daysSinceMeetingDecisions": 45,
+        "daysSinceProposalsFiled": 80,
+        "competitionBlockActive": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquirerExists": true,
+        "approvalsReceived": true,
+        "daysSinceMeetingDecisions": 31,
+        "daysSinceProposalsFiled": 50,
+        "competitionBlockActive": false
+      },
+      "supports": true
+    }
+  ]
+}
