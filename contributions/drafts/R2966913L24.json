@@ -1,0 +1,71 @@
+{
+  "source": "R2966913L24:d6cbc333c3b899b0fefa222b1ad6ac1255d93f2680a8415419384299a95b95b7",
+  "quote": "מי שעשרה חברי הכנסת לפחות הציעו את מועמדותו יהיה מועמד למבקר המדינה",
+  "effect": "A candidate who submitted written consent and was proposed by at least ten MKs is a nominee for State Comptroller, unless a deletion under §3(a)(3) has pushed the proposer count below ten.",
+  "limits": "Covers only the proposer-count rule in §3(a)(2) and the consent requirement from §3(a)(1). Does not cover the filing deadline (the 14th day before the vote), the one-proposal-per-MK rule, the late re-add window (8 days before the vote), or the §3(b) announcement. Treats the 'deletionBelowTen' flag as literal: it stays true even if late re-adds bring the count back to ten, which is one reading of the 'unless' clause and is not settled by the text. Assumes proposers are distinct MKs. Eligibility under the Basic Law and §7 is not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "consentedInWriting": "Bool",
+    "proposers": "Nat",
+    "deletionBelowTen": "Bool"
+  },
+  "when": "consentedInWriting and proposers >= 10 and not deletionBelowTen",
+  "requires": "consentedInWriting",
+  "examples": [
+    {
+      "input": {
+        "consentedInWriting": true,
+        "proposers": 10,
+        "deletionBelowTen": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentedInWriting": true,
+        "proposers": 9,
+        "deletionBelowTen": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentedInWriting": true,
+        "proposers": 11,
+        "deletionBelowTen": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentedInWriting": true,
+        "proposers": 10,
+        "deletionBelowTen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentedInWriting": false,
+        "proposers": 10,
+        "deletionBelowTen": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentedInWriting": true,
+        "proposers": 12,
+        "deletionBelowTen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentedInWriting": true,
+        "proposers": 0,
+        "deletionBelowTen": false
+      },
+      "supports": false
+    }
+  ]
+}
