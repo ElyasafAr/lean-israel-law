@@ -42,7 +42,8 @@ def package():
     with ThreadPoolExecutor(max_workers=3) as pool:
         runs = []
         # Z3 uses a global context. Run the independent solver jobs in separate processes.
-        for name in ("consequence_audit", "interaction_screen", "discover"):
+        for name in ("corpus_interactions", "consequence_audit", "interaction_screen",
+                     "reference_screen", "interaction_triples", "discover"):
             args = {"discover": ["--output", str(mutations)],
                     "interaction_screen": ["--revision", SOURCE_COMMIT]}.get(name, [])
             runs.append(pool.submit(subprocess.run, [sys.executable, "-u", str(ROOT/"tools"/(name+".py")), *args],
@@ -58,10 +59,33 @@ def package():
     discovery = json.loads((mutations/"discovery.json").read_text())
     require(structural["revision"] == SOURCE_COMMIT and structural["drafts"] == len(payload["rules"])
             and discovery["rules"].keys() == payload["rules"].keys(), "Audit snapshots disagree")
-    payload.update(screen=structural, discovery=discovery["summary"])
+    candidates = json.loads((ROOT/"build/candidates/candidates.json").read_text())
+    refs = json.loads((ROOT/"build/references/references.json").read_text())
+    triples = json.loads((ROOT/"build/triples/triples.json").read_text())
+    require(refs["digest"] == payload["digest"] and refs["coverage"].keys() == payload["rules"].keys(),
+            "Reference snapshot differs")
+    # Keep the detailed four-way models in the ZIP. Index each candidate under
+    # the rule that nominated it so that every draft has an inspectable path.
+    for row in candidates["pairs"]:
+        for key, label, score in row["selected"]:
+            entry = payload["rules"][key]
+            record = dict(peer=next(k for k in row["keys"] if k != key),
+                          proof=row["proof"], kind=label, score=score, terms=row["signals"],
+                          links=row["links"], modes=row["opposing"],
+                          possible=[state for state,value in row["models"].items() if value is not None])
+            entry.setdefault("comparisons", []).append(record)
+    for key, rule in payload["rules"].items():
+        require(rule.get("comparisons"), "Missing candidate coverage")
+        edges = refs["coverage"][key]
+        rule["references"] = {f:edges[f] for f in ("incoming","outgoing") if edges[f]}
+    reviewed = [r for r in refs["pairs"] if r["bridge"]]
+    payload.update(screen=structural, discovery=discovery["summary"], candidates=candidates["summary"],
+                   references=refs["summary"], bridges=reviewed, triples=triples)
     report.write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n", encoding="utf-8")
     files = [report, main/"Consequences.lean", ROOT/"lean-toolchain", ROOT/"NOTICE.md", ROOT/"LICENSE"]
     files.extend(proofs)
+    for folder, proof in (("candidates","Candidates"),("references","References"),("triples","Triples")):
+        files.extend([ROOT/"build"/folder/(folder+".json"), ROOT/"build"/folder/(proof+".lean")])
     files.extend(extra / name for name in ("Pairs.lean", "Scenarios.lean", "cases.json", "screen.json",
                                            "pairs.csv", "restrictions.json", "factors.json"))
     files.extend(mutations / name for name in ("discovery.json", "examples.json", "Discovery.lean",

@@ -62,7 +62,7 @@ class PriorityVectors(unittest.TestCase):
         cls.edges = approved_edges()
 
     def test_all_trigger_vectors(self):
-        self.assertEqual(len(self.links), 131)
+        self.assertEqual(len(self.links), 570)
         lean = [(ROOT / "tools/Consequences.lean").read_text(encoding="utf-8")]
         count = 0
         for atom, links in self.links.items():
@@ -77,7 +77,7 @@ class PriorityVectors(unittest.TestCase):
                     wanted = ", ".join(str(k in target).lower() for k in above)
                     lean.append(f"example : [{observed}] = [{wanted}] := by decide +kernel")
                 count += 1
-        self.assertEqual(count, 724)
+        self.assertEqual(count, 2480)
         lean.append("end Consequences")
         subprocess.run(["lean", "-DwarningAsError=true", "--stdin"], cwd=ROOT,
                        input="\n".join(lean), text=True, check=True, timeout=120)

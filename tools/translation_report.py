@@ -12,7 +12,7 @@ import shutil
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 import z3
-from consequence_audit import Effect, constructor, TRANSLATION_COMMIT as SOURCE_COMMIT, historical_drafts
+from consequence_audit import PROJECTIONS, Effect, constructor, TRANSLATION_COMMIT as SOURCE_COMMIT, historical_drafts
 from discovery_solver import translate
 from interaction_screen import read_all
 from rule_drafts import compile_rule, expression
@@ -200,7 +200,7 @@ def package():
     stats["semantic"] = semantic_review(drafts, packets, rows)
     for k,screen in source_screen(drafts,packets):
         row = rows[k]
-        require(row["conclusions"] == [c for c in catalog["rules"][k]["conclusions"] if not c[1].startswith("zjoin.")], f"Stale effects {k}")
+        require(row["conclusions"] == [c for c in catalog["rules"][k]["conclusions"] if not c[1].startswith(PROJECTIONS)], f"Stale effects {k}")
         row.update(screen)
         row.update({field:drafts[k][field] for field in ("quote","effect","when","requires","limits")})
         counts.update(n["status"] for n in row["numbers"])
