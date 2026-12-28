@@ -1,0 +1,79 @@
+{
+  "source": "R3079192L99:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "נשלחה למפר הודעה על החלטה להטיל קנס בדואר רשום כאמור, יראו את ההודעה כאילו הומצאה כדין אם חלפו 15 ימים מיום שנשלחה בדואר רשום, אלא אם כן הוכיח הנמען שלא קיבל את ההודעה מסיבות שאינן תלויות בו ולא עקב הימנעותו מלקבלה",
+  "effect": "A fine notice sent by registered mail to the offender's registered address is deemed validly served once 15 days have passed since dispatch.",
+  "limits": "Covers only deemed service under §5(א)(3) by registered mail to the offender's address in the population registry. Does not cover in-person, digital, vehicle-sticker (§5(א)(4)) or minor-parent copy (§5(ב)) delivery. 'Days' is read as calendar days counted from dispatch; the text does not say how days are counted. sentToRegisteredAddress and sentRegisteredMail are assumed to be proven facts; the rule does not decide how they are proven. nonReceiptProven is an input standing for the addressee successfully proving non-receipt for reasons not dependent on him and not due to avoidance; the rule does not evaluate that standard. Interaction with the §8 objection deadlines, which run from service, is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "sentRegisteredMail": "Bool",
+    "sentToRegisteredAddress": "Bool",
+    "daysSinceSent": "Nat",
+    "nonReceiptProven": "Bool"
+  },
+  "when": "sentRegisteredMail and sentToRegisteredAddress and daysSinceSent >= 15 and not nonReceiptProven",
+  "requires": "sentRegisteredMail",
+  "examples": [
+    {
+      "input": {
+        "sentRegisteredMail": true,
+        "sentToRegisteredAddress": true,
+        "daysSinceSent": 15,
+        "nonReceiptProven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentRegisteredMail": true,
+        "sentToRegisteredAddress": true,
+        "daysSinceSent": 14,
+        "nonReceiptProven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentRegisteredMail": true,
+        "sentToRegisteredAddress": true,
+        "daysSinceSent": 15,
+        "nonReceiptProven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentRegisteredMail": false,
+        "sentToRegisteredAddress": true,
+        "daysSinceSent": 20,
+        "nonReceiptProven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentRegisteredMail": true,
+        "sentToRegisteredAddress": false,
+        "daysSinceSent": 20,
+        "nonReceiptProven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentRegisteredMail": true,
+        "sentToRegisteredAddress": true,
+        "daysSinceSent": 30,
+        "nonReceiptProven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentRegisteredMail": true,
+        "sentToRegisteredAddress": true,
+        "daysSinceSent": 16,
+        "nonReceiptProven": true
+      },
+      "supports": false
+    }
+  ]
+}

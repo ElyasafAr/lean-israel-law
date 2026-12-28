@@ -1,0 +1,151 @@
+{
+  "source": "R3103918L1088:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "עלתה דרגת נכותו של נכה עבודה אחרי קבלת מענק עד כדי לזכותו לקצבה, ינוכה מהקצבה האמורה הסכום שבו עודף המענק האמור על סך כל הקצבאות שהיו משתלמות לו, מהיום שבו היה זכאי לראשונה למענק עד היום שבו היה זכאי לקצבה עקב העליה בדרגת נכותו, אילו [[סעיף 106]] היה חל על דרגת הנכות שזיכתה אותו למענק.",
+  "effect": "הסכום הנבדק הוא הסכום שיש לנכות מהקצבה בשל המענק שכבר שולם.",
+  "limits": "receivedGrant מציין שנכה העבודה קיבל מענק. degreeRoseAfterGrant מציין שדרגת נכותו עלתה אחרי קבלת המענק, ו-nowEntitledToPension שהעלייה מזכה אותו בקצבה. grantAmount הוא סכום המענק. hypotheticalPensions הוא סך כל הקצבאות שהיו משתלמות לו לפי סעיף 106, על הדרגה שזיכתה במענק, מהיום שבו היה זכאי לראשונה למענק עד היום שבו היה זכאי לקצבה. deduction הוא הסכום הנבדק, באותה יחידת כסף: עודף המענק על הקצבאות. כשאין עודף, הסעיף אינו קובע ניכוי. פריסת הניכוי אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "receivedGrant": "Bool",
+    "degreeRoseAfterGrant": "Bool",
+    "nowEntitledToPension": "Bool",
+    "grantAmount": "Nat",
+    "hypotheticalPensions": "Nat",
+    "deduction": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(receivedGrant and degreeRoseAfterGrant and nowEntitledToPension and grantAmount > hypotheticalPensions and hypotheticalPensions + deduction == grantAmount) and not otherArrangement",
+  "requires": "receivedGrant and nowEntitledToPension",
+  "examples": [
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 10000,
+        "deduction": 33000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedGrant": false,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 10000,
+        "deduction": 33000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": false,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 10000,
+        "deduction": 33000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": false,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 10000,
+        "deduction": 33000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 10000,
+        "deduction": 33001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 10000,
+        "deduction": 32999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 10000,
+        "deduction": 43000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 43000,
+        "deduction": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 42999,
+        "deduction": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 50000,
+        "deduction": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedGrant": true,
+        "degreeRoseAfterGrant": true,
+        "nowEntitledToPension": true,
+        "grantAmount": 43000,
+        "hypotheticalPensions": 10000,
+        "deduction": 33000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

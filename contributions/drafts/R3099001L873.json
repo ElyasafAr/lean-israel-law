@@ -1,0 +1,77 @@
+{
+  "source": "R3099001L873:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא חתמה רשות מקרקעי ישראל על הסכם עם החברה המבצעת כאמור בפסקה (2) מסיבות שאינן תלויות בחברה המבצעת, תוקצה הקרקע לחברה המבצעת",
+  "effect": "The vacant land is allocated to the executing company by operation of law when the land authority has not signed the allocation agreement within the set period for reasons independent of the company.",
+  "limits": "Assumes the land is vacant ILA land under §94(b)(1) for infrastructure in an approved metro plan, and that the company requested the allocation. The 90-day period in §94(b)(2) is modeled as a single Bool (not signed within 90 days of the request); the rule does not define what counts as signing or when the period is deemed to have run. 'Reasons not dependent on the company' is treated as an input the user must determine; the text gives no test or burden of proof. Does not cover land already acquired by the company under §94(a), which has its own 30-day rule. Paragraph (4) states that the company still must pay the land authority consideration for the allocation; this draft does not model payment or the amount. Assumes no other allocation rule or later amendment changes the result. This is the revision pinned in the source, not a check of later versions. A failed test leaves other grounds open.",
+  "facts": {
+    "metroPlanApproved": "Bool",
+    "vacantIlaLand": "Bool",
+    "companyRequested": "Bool",
+    "ilaSignedWithin90Days": "Bool",
+    "delayIndependentOfCompany": "Bool"
+  },
+  "when": "metroPlanApproved and vacantIlaLand and companyRequested and not ilaSignedWithin90Days and delayIndependentOfCompany",
+  "requires": "companyRequested",
+  "examples": [
+    {
+      "input": {
+        "metroPlanApproved": true,
+        "vacantIlaLand": true,
+        "companyRequested": true,
+        "ilaSignedWithin90Days": false,
+        "delayIndependentOfCompany": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroPlanApproved": true,
+        "vacantIlaLand": true,
+        "companyRequested": true,
+        "ilaSignedWithin90Days": true,
+        "delayIndependentOfCompany": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroPlanApproved": true,
+        "vacantIlaLand": true,
+        "companyRequested": true,
+        "ilaSignedWithin90Days": false,
+        "delayIndependentOfCompany": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroPlanApproved": false,
+        "vacantIlaLand": true,
+        "companyRequested": true,
+        "ilaSignedWithin90Days": false,
+        "delayIndependentOfCompany": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroPlanApproved": true,
+        "vacantIlaLand": false,
+        "companyRequested": true,
+        "ilaSignedWithin90Days": false,
+        "delayIndependentOfCompany": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroPlanApproved": true,
+        "vacantIlaLand": true,
+        "companyRequested": false,
+        "ilaSignedWithin90Days": false,
+        "delayIndependentOfCompany": true
+      },
+      "supports": false
+    }
+  ]
+}

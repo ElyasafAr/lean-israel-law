@@ -1,0 +1,79 @@
+{
+  "source": "R2934194L92:c075cd803a80e8f4473aef7364b45fca5899617e1160a48d48ebbb2c4c1bff99",
+  "quote": "רשאי לערור עליה לפני בית המשפט המחוזי בתוך ארבעים וחמישה ימים מהיום שבו נמסרה לו ההודעה",
+  "effect": "A harmed person may appeal a ministerial decision under this chapter to the district court within 45 days of notice.",
+  "limits": "Assumes the decision was made by the ministers under this chapter (the link [[פרק זה]] points to chapter 3, which this draft did not read in full). 'Harmed' (הרואה עצמו נפגע) is a standing test left to the court and is not modeled beyond a Bool. The 45 days are counted from delivery of notice, so the rule is supported only when noticeDelivered is true; the passage does not say whether an appeal is timely when no notice was delivered. Does not model the court's power to order a stay after filing, the filing procedure, or any time extension under other law. Based on unofficial Wikisource text (oldid 2934194), not checked against the official publication.",
+  "facts": {
+    "decisionUnderChapter": "Bool",
+    "aggrieved": "Bool",
+    "noticeDelivered": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "decisionUnderChapter and aggrieved and noticeDelivered and daysSinceNotice <= 45",
+  "requires": "noticeDelivered",
+  "examples": [
+    {
+      "input": {
+        "decisionUnderChapter": true,
+        "aggrieved": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnderChapter": true,
+        "aggrieved": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderChapter": true,
+        "aggrieved": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnderChapter": true,
+        "aggrieved": false,
+        "noticeDelivered": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderChapter": false,
+        "aggrieved": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderChapter": true,
+        "aggrieved": true,
+        "noticeDelivered": false,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderChapter": true,
+        "aggrieved": true,
+        "noticeDelivered": true,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    }
+  ]
+}

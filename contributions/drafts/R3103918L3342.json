@@ -1,0 +1,176 @@
+{
+  "source": "R3103918L3342:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב) הוכח להנחת דעתו של המוסד כי תובע גמלה או מקבל גמלה מסר למוסד מידע מטעה, ביודעין, או נמנע מלמסור מידע ביודעו שיש בכך כדי להשפיע על זכותו לגמלה, והמוסד החליט לדחות בשל כך את התביעה לגמלה, כולה או חלקה, או להפסיק בשל כך את תשלום הגמלה, כולה או חלקה, לפי הענין (בסעיף זה - החלטת המוסד), יחולו הוראות אלה:\n:: (1) נדחתה התביעה לגמלה במלואה או הופסק תשלום הגמלה במלואה -\n::: (א) לא תוגש תביעה חוזרת לגמלה זהה (בסעיף זה - תביעה חוזרת) בעד תקופה של 90 ימים מהיום שבו הודע לתובע הגמלה או למקבל הגמלה על החלטת המוסד, אלא אם כן שילם למוסד דמי טיפול בסך 400 שקלים חדשים;\n::: (ב) הוגשה תביעה חוזרת בטרם חלפו 24 חודשים קלנדריים מהחודש שבו הודע לתובע הגמלה או למקבל הגמלה על החלטת המוסד, תופחת הגמלה המשתלמת בעד התקופה הקובעת בשיעור של 25%; היתה התביעה החוזרת לגמלה שאינה משתלמת בעד תקופה מסוימת, תופחת אותה גמלה בשיעור האמור; לענין זה, \"התקופה הקובעת\" - שלושת החודשים הראשונים שלאחר הגשת התביעה החוזרת שבעדם זכאי התובע לגמלה;",
+  "effect": "הגמלה בעד החודש הנבדק מופחתת בשיעור של 25%.",
+  "limits": "נבדקת רק ההפחתה לפי סעיף קטן (ב)(1)(ב), בגמלה המשתלמת בעד תקופה. misleadingInformationKnowingly מציין שהוכח, להנחת דעתו של המוסד, מידע מטעה שנמסר ביודעין, ו-informationWithheldKnowingly הימנעות ממסירת מידע בידיעה שיש בו כדי להשפיע על הזכות; די באחד. fullDenialForThat מציין שהמוסד דחה בשל כך את התביעה כולה או הפסיק את הגמלה כולה. hearingGiven מציין שההחלטה ניתנה לאחר הזדמנות לטעון. repeatClaimForSameBenefit מציין תביעה חוזרת לגמלה זהה. monthsSinceNotice הוא מספר החודשים הקלנדריים מהחודש שבו נמסרה ההודעה, פחות מ-24. entitledMonthNumber הוא מקומו של החודש בין החודשים שאחרי הגשת התביעה החוזרת שבעדם יש זכאות, 1 עד 3. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "misleadingInformationKnowingly": "Bool",
+    "informationWithheldKnowingly": "Bool",
+    "fullDenialForThat": "Bool",
+    "hearingGiven": "Bool",
+    "repeatClaimForSameBenefit": "Bool",
+    "monthsSinceNotice": "Nat",
+    "entitledMonthNumber": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "((misleadingInformationKnowingly or informationWithheldKnowingly) and fullDenialForThat and hearingGiven and repeatClaimForSameBenefit and monthsSinceNotice < 24 and entitledMonthNumber >= 1 and entitledMonthNumber <= 3) and not otherArrangement",
+  "requires": "fullDenialForThat and hearingGiven",
+  "examples": [
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": false,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": false,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": false,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": false,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": false,
+        "informationWithheldKnowingly": true,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 24,
+        "entitledMonthNumber": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 0,
+        "entitledMonthNumber": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "misleadingInformationKnowingly": true,
+        "informationWithheldKnowingly": false,
+        "fullDenialForThat": true,
+        "hearingGiven": true,
+        "repeatClaimForSameBenefit": true,
+        "monthsSinceNotice": 23,
+        "entitledMonthNumber": 3,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

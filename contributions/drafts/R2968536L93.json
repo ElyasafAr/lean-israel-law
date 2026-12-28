@@ -1,0 +1,63 @@
+{
+  "source": "R2968536L93:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "לא יפסוק בית המשפט תשלום תכוף בעד תקופה העולה על שנתיים מיום קרות תאונת הדרכים שבגינה הוגשה הבקשה לתשלום תכוף",
+  "effect": "A court may not award interim payment for a period extending more than two years from the accident, unless it has recorded reasons to change the period.",
+  "limits": "Counts whole months from the accident date to the end of the period covered by the award; rounding of partial months is not modeled. Models the bar in subsection (ב) only. Subsection (ג) lets the court change the periods in (א) and (ב) for recorded reasons, modeled as courtExtendedPeriods; the bar is not absolute, and the statute does not say what reasons suffice. Subsection (א), the six-month and changed-circumstances rule for repeat applications, is omitted, as are section 5ב and the other interim-payment conditions and section 5ו regulations on procedure. The passage does not say whether 'period' means a single award or cumulative payments across several decisions; the draft treats periodEndMonths as the end of the period covered by the award being assessed. A failed test does not show that no other rule permits a longer period.",
+  "facts": {
+    "interimApplication": "Bool",
+    "periodEndMonths": "Nat",
+    "courtExtendedPeriods": "Bool"
+  },
+  "when": "interimApplication and periodEndMonths > 24 and not courtExtendedPeriods",
+  "requires": "interimApplication",
+  "examples": [
+    {
+      "input": {
+        "interimApplication": true,
+        "periodEndMonths": 30,
+        "courtExtendedPeriods": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimApplication": true,
+        "periodEndMonths": 24,
+        "courtExtendedPeriods": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimApplication": true,
+        "periodEndMonths": 25,
+        "courtExtendedPeriods": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimApplication": true,
+        "periodEndMonths": 30,
+        "courtExtendedPeriods": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimApplication": false,
+        "periodEndMonths": 30,
+        "courtExtendedPeriods": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimApplication": true,
+        "periodEndMonths": 12,
+        "courtExtendedPeriods": false
+      },
+      "supports": false
+    }
+  ]
+}

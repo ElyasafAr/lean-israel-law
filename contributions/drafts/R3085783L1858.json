@@ -1,0 +1,70 @@
+{
+  "source": "R3085783L1858:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "המנהל רשאי לאצול לעובד המשרד, אחד או יותר, חלק מהסמכויות הנתונות לו לפי חוק זה, אלא אם כן נקבע אחרת בחוק זה",
+  "effect": "The director may delegate a power under this law to office staff, unless this law provides otherwise.",
+  "limits": "Assumes the power is granted to the director (המנהל) under this law, not to the minister or another official. Models the 'unless this law provides otherwise' clause as a single Bool, so it does not check which specific provisions exclude delegation; other sections or regulations may add exclusions not modeled here. The publication duty ('הודעה על אצילה כאמור תפורסם ברשומות') is not in the conditions: the text does not state whether a delegation without publication is invalid, so this draft does not decide that. Treats 'לעובד המשרד' as employees of the ministry office and the Bool delegatesAllOfficeStaff as true only when every delegate fits that description. Says nothing about the delegate's rank, revocation, or how a delegate's decisions are reviewed. A failed test leaves the publication question and other grounds open.",
+  "facts": {
+    "directorPower": "Bool",
+    "lawExcludesDelegation": "Bool",
+    "delegatesAllOfficeStaff": "Bool",
+    "delegateCount": "Nat"
+  },
+  "when": "directorPower and not lawExcludesDelegation and delegatesAllOfficeStaff and delegateCount >= 1",
+  "requires": "directorPower",
+  "examples": [
+    {
+      "input": {
+        "directorPower": true,
+        "lawExcludesDelegation": false,
+        "delegatesAllOfficeStaff": true,
+        "delegateCount": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "directorPower": true,
+        "lawExcludesDelegation": false,
+        "delegatesAllOfficeStaff": true,
+        "delegateCount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "directorPower": true,
+        "lawExcludesDelegation": false,
+        "delegatesAllOfficeStaff": true,
+        "delegateCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directorPower": true,
+        "lawExcludesDelegation": true,
+        "delegatesAllOfficeStaff": true,
+        "delegateCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directorPower": false,
+        "lawExcludesDelegation": false,
+        "delegatesAllOfficeStaff": true,
+        "delegateCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directorPower": true,
+        "lawExcludesDelegation": false,
+        "delegatesAllOfficeStaff": false,
+        "delegateCount": 1
+      },
+      "supports": false
+    }
+  ]
+}

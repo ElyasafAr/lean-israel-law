@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L3010:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "- \"גמלה בסכום נמוך\" - כל אחת מאלה:\n:: (1) קצבה שסכומה אינו עולה על 1,200 שקלים חדשים (((נקוב לאוגוסט 2015, בשנת 2026, 1,440 ש\"ח)));",
+  "effect": "הקצבה היא \"גמלה בסכום נמוך\" לעניין הסימן.",
+  "limits": "נבדקת רק פסקה (1) להגדרה \"גמלה בסכום נמוך\". benefitUnderDefinition מציין שהתשלום הוא גמלה כהגדרתה בסימן. paidAsPension מציין שהוא קצבה, ולא מענק חד-פעמי. pensionAmount הוא סכום הקצבה, ו-updatedCeiling הסכום הנקוב בפסקה כשהוא מעודכן למועד הנבדק, באותה יחידת כסף; הסכום המקורי הוא 1,200 ש\"ח. קצבה לתקופה מוגבלת לפי פסקאות (2) ו-(3) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "benefitUnderDefinition": "Bool",
+    "paidAsPension": "Bool",
+    "pensionAmount": "Nat",
+    "updatedCeiling": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(benefitUnderDefinition and paidAsPension and pensionAmount <= updatedCeiling) and not otherArrangement",
+  "requires": "benefitUnderDefinition",
+  "examples": [
+    {
+      "input": {
+        "benefitUnderDefinition": true,
+        "paidAsPension": true,
+        "pensionAmount": 1200,
+        "updatedCeiling": 1200,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitUnderDefinition": false,
+        "paidAsPension": true,
+        "pensionAmount": 1200,
+        "updatedCeiling": 1200,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitUnderDefinition": true,
+        "paidAsPension": false,
+        "pensionAmount": 1200,
+        "updatedCeiling": 1200,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitUnderDefinition": true,
+        "paidAsPension": true,
+        "pensionAmount": 1201,
+        "updatedCeiling": 1200,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitUnderDefinition": true,
+        "paidAsPension": true,
+        "pensionAmount": 600,
+        "updatedCeiling": 1200,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitUnderDefinition": true,
+        "paidAsPension": true,
+        "pensionAmount": 1201,
+        "updatedCeiling": 1440,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitUnderDefinition": true,
+        "paidAsPension": true,
+        "pensionAmount": 1200,
+        "updatedCeiling": 1200,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L3039:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(1) התשלום בעד טיפול בתביעה אך ורק למתן גמלה בעין לפי [[סימן ג' לפרק ה']] או לפי [[סעיף 203]] [[או 205]], לא יעלה על דמי פתיחת תיק בתוספת הסכום היסודי;",
+  "effect": "התשלום הנבדק בעד הטיפול בתביעה אינו חורג מהתקרה.",
+  "limits": "נבדקת רק פסקה (1) של סעיף קטן (ב), ולא נבדק אם התשלום מגיע למטפל. onlyBenefitInKind מציין שהתביעה היא אך ורק לגמלה בעין לפי סימן ג' לפרק ה' או לפי סעיף 203 או 205. paymentForHandlingClaim מציין שהתשלום הוא בעד הטיפול בתביעה. openingFee הוא דמי פתיחת תיק שנקבעו כדין, ו-basicSum הסכום היסודי המעודכן. charged הוא כל הסכום הנדרש, באותה יחידת כסף. הסדרים בסעיפים 315ה עד 315ז אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "onlyBenefitInKind": "Bool",
+    "paymentForHandlingClaim": "Bool",
+    "openingFee": "Nat",
+    "basicSum": "Nat",
+    "charged": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(onlyBenefitInKind and paymentForHandlingClaim and charged <= openingFee + basicSum) and not otherArrangement",
+  "requires": "onlyBenefitInKind",
+  "examples": [
+    {
+      "input": {
+        "onlyBenefitInKind": true,
+        "paymentForHandlingClaim": true,
+        "openingFee": 800,
+        "basicSum": 961,
+        "charged": 1761,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onlyBenefitInKind": false,
+        "paymentForHandlingClaim": true,
+        "openingFee": 800,
+        "basicSum": 961,
+        "charged": 1761,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onlyBenefitInKind": true,
+        "paymentForHandlingClaim": false,
+        "openingFee": 800,
+        "basicSum": 961,
+        "charged": 1761,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onlyBenefitInKind": true,
+        "paymentForHandlingClaim": true,
+        "openingFee": 800,
+        "basicSum": 961,
+        "charged": 1762,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onlyBenefitInKind": true,
+        "paymentForHandlingClaim": true,
+        "openingFee": 800,
+        "basicSum": 961,
+        "charged": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onlyBenefitInKind": true,
+        "paymentForHandlingClaim": true,
+        "openingFee": 0,
+        "basicSum": 961,
+        "charged": 961,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onlyBenefitInKind": true,
+        "paymentForHandlingClaim": true,
+        "openingFee": 0,
+        "basicSum": 961,
+        "charged": 1761,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onlyBenefitInKind": true,
+        "paymentForHandlingClaim": true,
+        "openingFee": 800,
+        "basicSum": 961,
+        "charged": 1761,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

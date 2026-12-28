@@ -1,0 +1,71 @@
+{
+  "source": "R3085783L1139:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "בעל רישיון להפעלת מוסך לא ייתן שירות רכב במוסך אם המנהל המקצועי של המוסך נעדר מהמוסך לתקופה העולה במצטבר על 60 ימים לפחות בשנה",
+  "effect": "The garage licensee may not provide vehicle service at the garage.",
+  "limits": "Reads the 'לפחות' in the quote as a drafting oddity and treats the threshold as more than 60 cumulative days of absence per year. Assumes 'בשנה' means a calendar year and does not settle whether absence is counted in calendar days or working days. The extension power belongs to the administrator (המנהל) by written reasoned decision for additional periods of up to six months each; this draft models only the extra days granted (extensionDays) and assumes they add directly to the 60-day threshold. The six-month cap on each extension and the procedure for granting it are not modelled. Does not model the presence duty in subsection (א), the substitute-manager approval in subsection (ג), the minister's exemptions in subsection (ד), the absence-recording duty in subsection (ה), or any penalty. Assumes the person providing service is the garage licensee. A failed test leaves other grounds open.",
+  "facts": {
+    "garageLicensee": "Bool",
+    "managerAbsentDays": "Nat",
+    "extensionDays": "Nat"
+  },
+  "when": "garageLicensee and managerAbsentDays > 60 + extensionDays",
+  "requires": "garageLicensee",
+  "examples": [
+    {
+      "input": {
+        "garageLicensee": true,
+        "managerAbsentDays": 61,
+        "extensionDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "managerAbsentDays": 60,
+        "extensionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "managerAbsentDays": 61,
+        "extensionDays": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "managerAbsentDays": 62,
+        "extensionDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "managerAbsentDays": 100,
+        "extensionDays": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "garageLicensee": false,
+        "managerAbsentDays": 90,
+        "extensionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "garageLicensee": true,
+        "managerAbsentDays": 0,
+        "extensionDays": 0
+      },
+      "supports": false
+    }
+  ]
+}

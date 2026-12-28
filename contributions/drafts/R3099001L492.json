@@ -1,0 +1,63 @@
+{
+  "source": "R3099001L492:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "חובת תשלום היטל מימון המטרו תחול מיום 1 בינואר שלאחר שנת המס שבה פורסמה הודעה על מועד ההפעלה לעניין מתחם ההשפעה שבו נמצא הנכס",
+  "effect": "The metro levy payment obligation for the property has started.",
+  "limits": "Models only the start date in §40(ב). Assumes the activation notice was published in the Reshumot for the influence zone where the property is located, and that tax years match calendar years. Does not model the 30-year payment period in §40(ג), which ends the obligation later and is not reflected in this effect. Does not model the exemptions in §39 or the owner-liability rule in §41 and §42, which apply independently of receipt of notices. Does not model the levy amount or the coefficients. Assumes the notice takes effect on publication. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeForPropertyZone": "Bool",
+    "currentYear": "Nat",
+    "noticeTaxYear": "Nat"
+  },
+  "when": "noticeForPropertyZone and currentYear > noticeTaxYear",
+  "requires": "noticeForPropertyZone",
+  "examples": [
+    {
+      "input": {
+        "noticeForPropertyZone": true,
+        "currentYear": 2025,
+        "noticeTaxYear": 2024
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeForPropertyZone": true,
+        "currentYear": 2024,
+        "noticeTaxYear": 2024
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeForPropertyZone": true,
+        "currentYear": 2025,
+        "noticeTaxYear": 2025
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeForPropertyZone": true,
+        "currentYear": 2026,
+        "noticeTaxYear": 2025
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeForPropertyZone": false,
+        "currentYear": 2026,
+        "noticeTaxYear": 2025
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeForPropertyZone": false,
+        "currentYear": 2030,
+        "noticeTaxYear": 2024
+      },
+      "supports": false
+    }
+  ]
+}

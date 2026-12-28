@@ -1,0 +1,97 @@
+{
+  "source": "R3073764L245:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "גימלה תשולם רק בעד התקופה שתחילתה ב־1 לחודש שבו הוגשה למוסד לביטוח לאומי התביעה לגימלה",
+  "effect": "The benefit is not payable for a period that starts in a calendar month before the month in which the claim was filed.",
+  "limits": "Models the default rule in subsection (א) only. Month numbers are a simplification: the text requires the period to start on the 1st of the claim month, so a start on any later day of the claim month is treated as allowed here, and the day-level condition is not modeled. Assumes the period start and claim dates are given as sequential month indices. The Minister's power in the same subsection to set by regulation earlier start dates is modeled only as a input (regulationEarlierStart); this draft does not evaluate the regulations themselves. Subsection (ג)(1) allows retroactive payment for up to 12 months to a claimant who reached retirement age and was found entitled under section 2(א)(4); this is modeled as retroRetirementAward, which removes the non-payment conclusion, but the 12-month cap and the other conditions of (ג)(1) are not modeled. Subsection (ג)(2) and sections 14א and 2 are not modeled. Subsection (ב) is repealed in the source. The draft assumes the text at the pinned revision applies and that the claim was filed with the National Insurance Institute. A failed test leaves other grounds open.",
+  "facts": {
+    "claimFiled": "Bool",
+    "periodStartMonth": "Nat",
+    "claimMonth": "Nat",
+    "regulationEarlierStart": "Bool",
+    "retroRetirementAward": "Bool"
+  },
+  "when": "claimFiled and periodStartMonth < claimMonth and not regulationEarlierStart and not retroRetirementAward",
+  "requires": "claimFiled",
+  "examples": [
+    {
+      "input": {
+        "claimFiled": true,
+        "periodStartMonth": 4,
+        "claimMonth": 5,
+        "regulationEarlierStart": false,
+        "retroRetirementAward": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "periodStartMonth": 5,
+        "claimMonth": 5,
+        "regulationEarlierStart": false,
+        "retroRetirementAward": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "periodStartMonth": 3,
+        "claimMonth": 5,
+        "regulationEarlierStart": false,
+        "retroRetirementAward": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "periodStartMonth": 6,
+        "claimMonth": 5,
+        "regulationEarlierStart": false,
+        "retroRetirementAward": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "periodStartMonth": 4,
+        "claimMonth": 5,
+        "regulationEarlierStart": true,
+        "retroRetirementAward": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "periodStartMonth": 4,
+        "claimMonth": 5,
+        "regulationEarlierStart": false,
+        "retroRetirementAward": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": false,
+        "periodStartMonth": 4,
+        "claimMonth": 5,
+        "regulationEarlierStart": false,
+        "retroRetirementAward": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "periodStartMonth": 3,
+        "claimMonth": 5,
+        "regulationEarlierStart": false,
+        "retroRetirementAward": true
+      },
+      "supports": false
+    }
+  ]
+}
