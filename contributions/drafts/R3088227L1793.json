@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L1793:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "הדירקטוריון רשאי להחליט על הנפקת סדרת איגרות חוב במסגרת סמכותו ללוות בשם החברה, ובגבולותיה של אותה סמכות.",
+  "effect": "The board may approve issuing this bond series within its borrowing authority.",
+  "limits": "Covers only subsection (א). Does not cover single bonds, promissory notes or bills, which fall under subsection (ב) and the general manager's delegated authority. Does not model §289א, which bars issuing or allocating securities to a category of person it defines, nor §290 and §291. Treats the board's borrowing authority as a numeric ceiling (authorityLimit), which is an assumption about 'גבולותיה' rather than a rule stated in this section. The source of that authority (articles, board resolution, or other law) is not checked. Assumes the issuance is a series of bonds as the term is used in this law. Securities-law, prospectus and listing requirements are not checked. Based on a Wikisource revision, which may differ from the current official text.",
+  "facts": {
+    "boardDecision": "Bool",
+    "bondSeries": "Bool",
+    "issueAmount": "Nat",
+    "authorityLimit": "Nat"
+  },
+  "when": "boardDecision and bondSeries and issueAmount > 0 and issueAmount <= authorityLimit",
+  "requires": "authorityLimit > 0",
+  "examples": [
+    {
+      "input": {
+        "boardDecision": true,
+        "bondSeries": true,
+        "issueAmount": 100,
+        "authorityLimit": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardDecision": true,
+        "bondSeries": true,
+        "issueAmount": 500,
+        "authorityLimit": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardDecision": true,
+        "bondSeries": true,
+        "issueAmount": 600,
+        "authorityLimit": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardDecision": false,
+        "bondSeries": true,
+        "issueAmount": 100,
+        "authorityLimit": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardDecision": true,
+        "bondSeries": false,
+        "issueAmount": 100,
+        "authorityLimit": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardDecision": true,
+        "bondSeries": true,
+        "issueAmount": 0,
+        "authorityLimit": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardDecision": true,
+        "bondSeries": true,
+        "issueAmount": 100,
+        "authorityLimit": 0
+      },
+      "supports": false
+    }
+  ]
+}
