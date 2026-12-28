@@ -1,0 +1,79 @@
+{
+  "source": "R3086841L68:3533766c68d6f648a0e754657ab16ecf134efeadba1f152466f5b20a2a657a1c",
+  "quote": "הופרה הוראת סעיף זה, דינו של כל שותף, למעט שותפים מוגבלים - קנס 15 לירות לכל יום שבו נמשכה העבירה.",
+  "effect": "A non-limited partner is liable to a fine for a violation of the notice duty in §9(a).",
+  "limits": "Assumes the change is one that §7 requires to be registered; §7 is not in the quoted passage and is not modeled. Assumes a violation means no notice was sent or delivered to the registrar within seven days of the change. The seven-day window and the start date are not modeled as facts. The fine is stated as 15 lira per day in the 1975 text; it is not converted or adjusted, and only liability is modeled, not amount. Limited partners are excluded per the text. Does not model whether the duty falls on the partnership or on each partner, fault or knowledge requirements, defenses, or criminal procedure. daysContinued = 0 is a formal boundary; the text fines per day during which the violation continued. The when clause treats a sent notice as negating the violation regardless of later days. A failed test leaves other grounds open.",
+  "facts": {
+    "changeOccurred": "Bool",
+    "noticeSentWithin7Days": "Bool",
+    "partnerIsLimited": "Bool",
+    "daysContinued": "Nat"
+  },
+  "when": "changeOccurred and not noticeSentWithin7Days and not partnerIsLimited and daysContinued >= 1",
+  "requires": "changeOccurred",
+  "examples": [
+    {
+      "input": {
+        "changeOccurred": true,
+        "noticeSentWithin7Days": false,
+        "partnerIsLimited": false,
+        "daysContinued": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeOccurred": true,
+        "noticeSentWithin7Days": false,
+        "partnerIsLimited": false,
+        "daysContinued": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeOccurred": true,
+        "noticeSentWithin7Days": false,
+        "partnerIsLimited": false,
+        "daysContinued": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeOccurred": true,
+        "noticeSentWithin7Days": true,
+        "partnerIsLimited": false,
+        "daysContinued": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeOccurred": true,
+        "noticeSentWithin7Days": false,
+        "partnerIsLimited": true,
+        "daysContinued": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeOccurred": false,
+        "noticeSentWithin7Days": false,
+        "partnerIsLimited": false,
+        "daysContinued": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeOccurred": true,
+        "noticeSentWithin7Days": false,
+        "partnerIsLimited": true,
+        "daysContinued": 0
+      },
+      "supports": false
+    }
+  ]
+}
