@@ -1,0 +1,71 @@
+{
+  "source": "R2966913L36:d6cbc333c3b899b0fefa222b1ad6ac1255d93f2680a8415419384299a95b95b7",
+  "quote": "מי שכיהן כשר, כסגן שר או כמנהל כללי או משנה למנהל כללי של משרד ממשרדי הממשלה לא יהיה יושב-ראש הועדה תוך שנתיים מיום סיום כהונתו כאמור",
+  "effect": "The person may not chair the committee.",
+  "limits": "Covers only the chair role under section 6(b). Section 6(c) (members who held listed posts, recusal from matters in their area) is a separate rule and is not modeled. Does not address ordinary membership or other committee roles. Assumes the person held one of the listed posts: minister, deputy minister, director-general, or deputy director-general of a government ministry. The inclusion of the Second Schedule positions is not modeled. The 'two years' bar is approximated in whole months (monthsSinceEnd < 24); day-level boundary is not modeled. tenureEnded=true is assumed; a person still in office is outside this draft. Assumes no other statute or special rule overrides this section. Source text is the pinned Wikisource revision and the consolidated text may lag current amendments. A failed test leaves other grounds open.",
+  "facts": {
+    "heldListedPost": "Bool",
+    "tenureEnded": "Bool",
+    "monthsSinceEnd": "Nat"
+  },
+  "when": "heldListedPost and tenureEnded and monthsSinceEnd < 24",
+  "requires": "heldListedPost",
+  "examples": [
+    {
+      "input": {
+        "heldListedPost": true,
+        "tenureEnded": true,
+        "monthsSinceEnd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldListedPost": true,
+        "tenureEnded": true,
+        "monthsSinceEnd": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldListedPost": true,
+        "tenureEnded": true,
+        "monthsSinceEnd": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldListedPost": true,
+        "tenureEnded": true,
+        "monthsSinceEnd": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldListedPost": true,
+        "tenureEnded": true,
+        "monthsSinceEnd": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldListedPost": false,
+        "tenureEnded": true,
+        "monthsSinceEnd": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldListedPost": true,
+        "tenureEnded": false,
+        "monthsSinceEnd": 0
+      },
+      "supports": false
+    }
+  ]
+}
