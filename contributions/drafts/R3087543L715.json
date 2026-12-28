@@ -1,0 +1,79 @@
+{
+  "source": "R3087543L715:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "אין לו תוקף כלפי נושה אחר של בעל הפטנט, מפרק או נאמן בפשיטת רגל של בעל הפטנט, אלא אם נרשם בפנקס תוך עשרים ואחד יום מיום שנעשה",
+  "effect": "A charge over a patent that is not registered within twenty-one days of its creation has no effect against another creditor of the patent holder, a liquidator, or a bankruptcy trustee.",
+  "limits": "Covers only the registration condition for a charge over a patent. Assumes the charge is a valid charge under §89, which incorporates the Pledges Law (חוק המשכון) where this law is silent; that law is not formalized here. Counts 21 days from the day the charge was made; the counting convention (whether the creation day is excluded) is not resolved by the text. The effect is limited to the listed parties; it says nothing about validity between the parties. Omitted: the rule that the charge is subject to earlier patent rights granted and duly registered under this law. Floating-charge exception: where the patent is part of assets charged by a floating charge given by a company or cooperative society, the text says there is no duty to register that floating charge under this section. The text does not say that such a charge is effective against third parties, so the exception is treated as outside this rule and the effect is not stated for it. The 'registered' and 'daysToRegister' facts are assumed to be set consistently (daysToRegister is 0 when not registered). A failed test leaves other grounds open.",
+  "facts": {
+    "patentCharge": "Bool",
+    "floatingCharge": "Bool",
+    "registered": "Bool",
+    "daysToRegister": "Nat"
+  },
+  "when": "patentCharge and not floatingCharge and (not registered or daysToRegister > 21)",
+  "requires": "patentCharge",
+  "examples": [
+    {
+      "input": {
+        "patentCharge": true,
+        "floatingCharge": false,
+        "registered": false,
+        "daysToRegister": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "patentCharge": true,
+        "floatingCharge": false,
+        "registered": true,
+        "daysToRegister": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patentCharge": true,
+        "floatingCharge": false,
+        "registered": true,
+        "daysToRegister": 22
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "patentCharge": true,
+        "floatingCharge": false,
+        "registered": true,
+        "daysToRegister": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patentCharge": true,
+        "floatingCharge": true,
+        "registered": false,
+        "daysToRegister": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patentCharge": false,
+        "floatingCharge": false,
+        "registered": false,
+        "daysToRegister": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "patentCharge": true,
+        "floatingCharge": true,
+        "registered": true,
+        "daysToRegister": 40
+      },
+      "supports": false
+    }
+  ]
+}
