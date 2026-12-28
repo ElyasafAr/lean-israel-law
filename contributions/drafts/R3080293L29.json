@@ -1,0 +1,71 @@
+{
+  "source": "R3080293L29:20400b455e64c11f040d8b3d0a6c38d23b2632a5892267b403887351f8a4dcaf",
+  "quote": "חשבון יהיה מוגבל (להלן - חשבון מוגבל) ובעליו יהיה מוגבל (להלן - לקוח מוגבל) אם סורבו במשך שנים עשר חדשים עשרה שיקים או יותר שנמשכו על החשבון, ובלבד שעברו לפחות חמישה עשר ימים בין הסירוב הראשון לסירוב האחרון.",
+  "effect": "The account is limited under section 2(a).",
+  "limits": "Assumes the count and window of section 2(a) as in the pinned text; the minister may change these numbers under section 2(b), so the draft reflects only the current text. Models only the sufficient condition of section 2(a): ten or more refusals within twelve months and at least 15 days between the first and last refusal. The emergency suspension under section 2(a2) is modelled as a fact that blocks the rule, but the supervisor's conditions for that suspension are not formalized. Cheques presented within 60 days of a garnishment notice are not dishonoured under section 2A; the draft assumes the caller has already excluded them from dishonoredCount. Does not formalize section 2(a1) notices, section 3 (severely limited customers), or the definition of 'refusal'. How the twelve-month window is measured (fixed period or rolling) is not stated in the text and is treated as a fact supplied by the caller. A failed test leaves other grounds for limitation open.",
+  "facts": {
+    "emergencySuspension": "Bool",
+    "dishonoredCount": "Nat",
+    "daysBetweenFirstAndLast": "Nat"
+  },
+  "when": "not emergencySuspension and dishonoredCount >= 10 and daysBetweenFirstAndLast >= 15",
+  "requires": "dishonoredCount > 0",
+  "examples": [
+    {
+      "input": {
+        "emergencySuspension": false,
+        "dishonoredCount": 10,
+        "daysBetweenFirstAndLast": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "emergencySuspension": false,
+        "dishonoredCount": 9,
+        "daysBetweenFirstAndLast": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergencySuspension": false,
+        "dishonoredCount": 10,
+        "daysBetweenFirstAndLast": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergencySuspension": false,
+        "dishonoredCount": 11,
+        "daysBetweenFirstAndLast": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "emergencySuspension": true,
+        "dishonoredCount": 10,
+        "daysBetweenFirstAndLast": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergencySuspension": false,
+        "dishonoredCount": 10,
+        "daysBetweenFirstAndLast": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emergencySuspension": false,
+        "dishonoredCount": 15,
+        "daysBetweenFirstAndLast": 100
+      },
+      "supports": true
+    }
+  ]
+}
