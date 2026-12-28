@@ -1,0 +1,79 @@
+{
+  "source": "R2935152L55:8a49b1036a23c9587362bb8b5bf90084a0f0f04b76ef174ca4239cd11a66e820",
+  "quote": "רשות ציבורית תפרסם מידע, בהקדם האפשרי ולא יאוחר משלושה חודשים מיום קבלת הדיווח או מיום איסוף המידע.",
+  "effect": "Publication made within three months of receipt or collection, after excluding section 13 periods, meets the deadline in §6(a).",
+  "limits": "Assumes the authority is a public authority under the regulations and that the information was actually received or collected. The three-month period is counted as whole calendar months, which is an assumption: the text does not say how partial months are counted. The excluded periods come from section 13 of the Freedom of Information Law, which is not in the pinned passage, so excludedMonths is a model input and its contents are unverified. Subsection (a) also requires publication 'as soon as possible'; this draft covers only the outer three-month limit. Cases where the information has not yet been published are not modelled. Sub-regulation (b) is treated only as the exclusion mechanism and its details are not reproduced. A failed test leaves other grounds open.",
+  "facts": {
+    "publicAuthority": "Bool",
+    "receivedOrCollected": "Bool",
+    "monthsToPublish": "Nat",
+    "excludedMonths": "Nat"
+  },
+  "when": "publicAuthority and receivedOrCollected and monthsToPublish <= excludedMonths + 3",
+  "requires": "receivedOrCollected",
+  "examples": [
+    {
+      "input": {
+        "publicAuthority": true,
+        "receivedOrCollected": true,
+        "monthsToPublish": 3,
+        "excludedMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "receivedOrCollected": true,
+        "monthsToPublish": 4,
+        "excludedMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "receivedOrCollected": true,
+        "monthsToPublish": 5,
+        "excludedMonths": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "receivedOrCollected": true,
+        "monthsToPublish": 6,
+        "excludedMonths": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "receivedOrCollected": true,
+        "monthsToPublish": 0,
+        "excludedMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthority": false,
+        "receivedOrCollected": true,
+        "monthsToPublish": 1,
+        "excludedMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "receivedOrCollected": false,
+        "monthsToPublish": 1,
+        "excludedMonths": 0
+      },
+      "supports": false
+    }
+  ]
+}
