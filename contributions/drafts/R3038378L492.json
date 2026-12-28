@@ -1,0 +1,55 @@
+{
+  "source": "R3038378L492:68581dafdadd161cb13352b16043f65949d24740498cb31e9e971a5312718a4a",
+  "quote": "מקור מידע ייתן לנותן שירות גישה למידע פיננסי באמצעות מערכת הממשק למידע פיננסי לפי [[סעיף 39]], בהתאם להרשאת הגישה שנתן הלקוח לפי [[סעיף 40]], ובלבד שנותן השירות הזדהה בפניו כנותן שירות בהתאם להוראות שקבע מאסדר מקור המידע לפי [[סעיף 48(א)(3)]].",
+  "effect": "The data source must give the provider access through the interface.",
+  "limits": "Assumes the customer's access authorization under section 40 is valid and not revoked. Revocation (section 45), withdrawal of consent (section 28) and the joint-account rules (section 43, where authorization must come from all joint holders unless the account is jointly-and-severally operated) are not modeled; authorizationGranted is taken as the result of those rules. Identification under the regulator's rules (section 48(a)(3)) is a single Bool and is not checked against those rules. The interface mechanics of section 39 are reduced to the viaInterface input. The draft does not decide whether the source may charge a fee (section 46) or refuse for reasons outside this section. A failed test leaves other grounds open.",
+  "facts": {
+    "authorizationGranted": "Bool",
+    "providerIdentified": "Bool",
+    "viaInterface": "Bool"
+  },
+  "when": "authorizationGranted and providerIdentified and viaInterface",
+  "requires": "authorizationGranted",
+  "examples": [
+    {
+      "input": {
+        "authorizationGranted": true,
+        "providerIdentified": true,
+        "viaInterface": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizationGranted": false,
+        "providerIdentified": true,
+        "viaInterface": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationGranted": true,
+        "providerIdentified": false,
+        "viaInterface": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationGranted": true,
+        "providerIdentified": true,
+        "viaInterface": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizationGranted": false,
+        "providerIdentified": false,
+        "viaInterface": false
+      },
+      "supports": false
+    }
+  ]
+}
