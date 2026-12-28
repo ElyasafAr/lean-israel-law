@@ -1,0 +1,71 @@
+{
+  "source": "R3039498L594:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "לא יתחשב משתמש בנתוני אשראי, בדוח אשראי לא עדכני",
+  "effect": "A credit-data user must not take a non-current credit report into account when deciding to enter a credit deal or secure its terms.",
+  "limits": "Covers only the credit report (דוח אשראי) in §52(א), not the credit rating (חיווי אשראי) in §52(ב). Uses the current text only. The 26.1.2027 amendments, including the separate Minister and Governor periods for individuals and entities, are not modeled and are not yet in force on the date of drafting. The 60-day staleness rule in §52(ג) is taken from the unmarked current text. Assumes age is counted in days from receipt and that 60 elapsed days means age >= 60; the counting convention is not checked against the source. A minister-set shorter period only makes a report non-current sooner, so the 60-day sufficiency still holds. Does not address retention or deletion (§53), other uses of a stale report, or whether a report younger than the threshold may be used. The decidingCreditDeal fact stands for the two triggers in the text, entering a credit deal and securing its terms. A failed test leaves other grounds open.",
+  "facts": {
+    "isCreditUser": "Bool",
+    "decidingCreditDeal": "Bool",
+    "reportAgeDays": "Nat"
+  },
+  "when": "isCreditUser and decidingCreditDeal and reportAgeDays >= 60",
+  "requires": "isCreditUser",
+  "examples": [
+    {
+      "input": {
+        "isCreditUser": true,
+        "decidingCreditDeal": true,
+        "reportAgeDays": 75
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditUser": true,
+        "decidingCreditDeal": true,
+        "reportAgeDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditUser": true,
+        "decidingCreditDeal": true,
+        "reportAgeDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCreditUser": true,
+        "decidingCreditDeal": true,
+        "reportAgeDays": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditUser": true,
+        "decidingCreditDeal": false,
+        "reportAgeDays": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditUser": false,
+        "decidingCreditDeal": true,
+        "reportAgeDays": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCreditUser": true,
+        "decidingCreditDeal": true,
+        "reportAgeDays": 365
+      },
+      "supports": true
+    }
+  ]
+}
