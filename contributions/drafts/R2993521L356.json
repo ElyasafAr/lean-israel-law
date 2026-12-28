@@ -1,0 +1,79 @@
+{
+  "source": "R2993521L356:6ff0c25b7a0711e919945876f2529293c1f9e0028737d16cf89e848528b52aff",
+  "quote": "דין קדימה לרישום סימן המסחר שלו לפי פקודה זו על פני מבקשים אחרים",
+  "effect": "The applicant has priority over other applicants for registration under this Ordinance.",
+  "limits": "Applies only to §54(א): a reciprocal agreement signed by the government, announced by the foreign minister, and still in force. Priority is over other registration applicants only. It does not give damages for infringements before Israeli registration (§54(ב)) and does not invalidate registration because the mark was used in Israel during the six months (§54(ג)). The facts do not model whether the applicant is the owner, a legal representative, or a transferee; all are treated as one applicant. 'Within six months' is modeled as israeliFilingMonths <= 6, so day-level counting and the start date are unresolved. Assumes the foreign state is a party to the agreement and that no other registrability requirement fails. Filing procedure in §56 and the separate priority rule in §55 are not covered. A failed test leaves other grounds open.",
+  "facts": {
+    "agreementInForce": "Bool",
+    "foreignMinisterNotified": "Bool",
+    "appliedAbroad": "Bool",
+    "israeliFilingMonths": "Nat"
+  },
+  "when": "agreementInForce and foreignMinisterNotified and appliedAbroad and israeliFilingMonths <= 6",
+  "requires": "appliedAbroad",
+  "examples": [
+    {
+      "input": {
+        "agreementInForce": true,
+        "foreignMinisterNotified": true,
+        "appliedAbroad": true,
+        "israeliFilingMonths": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementInForce": true,
+        "foreignMinisterNotified": true,
+        "appliedAbroad": true,
+        "israeliFilingMonths": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementInForce": true,
+        "foreignMinisterNotified": true,
+        "appliedAbroad": true,
+        "israeliFilingMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementInForce": true,
+        "foreignMinisterNotified": true,
+        "appliedAbroad": true,
+        "israeliFilingMonths": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agreementInForce": false,
+        "foreignMinisterNotified": true,
+        "appliedAbroad": true,
+        "israeliFilingMonths": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementInForce": true,
+        "foreignMinisterNotified": false,
+        "appliedAbroad": true,
+        "israeliFilingMonths": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agreementInForce": true,
+        "foreignMinisterNotified": true,
+        "appliedAbroad": false,
+        "israeliFilingMonths": 0
+      },
+      "supports": false
+    }
+  ]
+}
