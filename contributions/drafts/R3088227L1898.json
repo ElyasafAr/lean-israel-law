@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L1898:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לא תיחשב כחלוקה, רכישה של ניירות ערך שניתן להמירם למניות בגובה הסכום שהוצג בדוחות הכספיים המותאמים האחרונים, כהתחייבות, לזמן קצר או לזמן ארוך, בשל הניירות האמורים.",
+  "effect": "Purchase of convertible securities up to the amount shown as a liability in the latest adjusted financial statements is not a distribution.",
+  "limits": "Counts a purchase as covered only up to the shown liability amount. Reads 'בגובה' as a cap (up to), not a requirement of exact equality; the excess is not covered by this rule. Assumes the securities are shown as a liability (short or long term) in the latest adjusted financial statements. The definitions of 'convertible securities' and 'adjusted financial statements' are in other sections and are assumed, not checked. Does not decide whether the purchase is otherwise lawful under other rules (for example the distribution-limit tests in §302 or §303), so those may still apply. Zero shown amount is excluded by the requires condition, which is a judgment about a case the text does not address. A failed test leaves other grounds open.",
+  "facts": {
+    "convertibleSecurity": "Bool",
+    "shownAsLiability": "Bool",
+    "shownAmount": "Nat",
+    "purchasePrice": "Nat"
+  },
+  "when": "convertibleSecurity and shownAsLiability and shownAmount > 0 and purchasePrice <= shownAmount",
+  "requires": "shownAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "convertibleSecurity": true,
+        "shownAsLiability": true,
+        "shownAmount": 100,
+        "purchasePrice": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convertibleSecurity": true,
+        "shownAsLiability": true,
+        "shownAmount": 100,
+        "purchasePrice": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convertibleSecurity": true,
+        "shownAsLiability": true,
+        "shownAmount": 100,
+        "purchasePrice": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convertibleSecurity": false,
+        "shownAsLiability": true,
+        "shownAmount": 100,
+        "purchasePrice": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convertibleSecurity": true,
+        "shownAsLiability": false,
+        "shownAmount": 100,
+        "purchasePrice": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convertibleSecurity": true,
+        "shownAsLiability": true,
+        "shownAmount": 0,
+        "purchasePrice": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convertibleSecurity": true,
+        "shownAsLiability": true,
+        "shownAmount": 100,
+        "purchasePrice": 0
+      },
+      "supports": true
+    }
+  ]
+}
