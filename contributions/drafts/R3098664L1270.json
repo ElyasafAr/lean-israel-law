@@ -1,0 +1,88 @@
+{
+  "source": "R3098664L1270:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "נוסף על כתב ההתחייבות יפקיד המפר בידי הממונה עירבון בסכום העיצום הכספי שהממונה היה רשאי להטיל על המפר בשל אותה הפרה",
+  "effect": "The bond required with the undertaking equals the monetary sanction the Commissioner could have imposed for the same breach, when no waiver or reduction applies.",
+  "limits": "Treats the sanction amount as a given input. The ceiling is set by the factors in section 26יב(ב), which this draft does not model. Assumes the undertaking was filed. Omits the 30-day filing window and notice under 26כא and 26כג, the extension under 26כג(ב), the additional conditions under 26כב(ב), and forfeiture under 26כד. The waiver or reduction under 26כב(ד) is a Bool with no amount, so any reduced bond is simply not modeled as matching. Reads 'בסכום' as an exact match, so an over-deposit does not support the effect; this is an interpretive choice. A failed test leaves other grounds open.",
+  "facts": {
+    "undertakingFiled": "Bool",
+    "waivedOrReduced": "Bool",
+    "sanctionCeiling": "Nat",
+    "bondDeposited": "Nat"
+  },
+  "when": "undertakingFiled and not waivedOrReduced and bondDeposited == sanctionCeiling",
+  "requires": "undertakingFiled",
+  "examples": [
+    {
+      "input": {
+        "undertakingFiled": true,
+        "waivedOrReduced": false,
+        "sanctionCeiling": 10000,
+        "bondDeposited": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "waivedOrReduced": false,
+        "sanctionCeiling": 10000,
+        "bondDeposited": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "waivedOrReduced": false,
+        "sanctionCeiling": 10000,
+        "bondDeposited": 12000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "waivedOrReduced": true,
+        "sanctionCeiling": 10000,
+        "bondDeposited": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "waivedOrReduced": true,
+        "sanctionCeiling": 10000,
+        "bondDeposited": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": false,
+        "waivedOrReduced": false,
+        "sanctionCeiling": 10000,
+        "bondDeposited": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "waivedOrReduced": false,
+        "sanctionCeiling": 1,
+        "bondDeposited": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "waivedOrReduced": true,
+        "sanctionCeiling": 0,
+        "bondDeposited": 0
+      },
+      "supports": false
+    }
+  ]
+}
