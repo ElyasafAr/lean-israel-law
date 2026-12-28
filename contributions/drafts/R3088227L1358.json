@@ -1,0 +1,88 @@
+{
+  "source": "R3088227L1358:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לא ימונה לכהונת דירקטור בחברה ציבורית או בחברה פרטית שהיא חברת איגרות חוב אדם שהורשע בפסק דין בעבירה מהמפורטות להלן, אלא אם כן חלפו חמש שנים מיום מתן פסק הדין שבו הורשע",
+  "effect": "A person convicted of a listed offense less than five years before the judgment may not be appointed director of this company.",
+  "limits": "Applies only to a public company or a private company that is a debenture issuer. Treats the list in 226(א)(1) and (א)(2) as one Bool, and does not check whether a given offense is on the list; foreign convictions count only if they fall within (א)(2). Omits 226(א1), where a court bars a person for an offense not on the list, and omits the minister's power under (ג) to add offenses. Omits the court's power under (ד) to stay the bar pending appeal. Models the court exemption under (ב) as a bare Bool, without checking who applied, when, or on what grounds. Years are whole completed years, so a partial year counts as not yet elapsed. Does not cover §226א, §227 or §227א. A failed test leaves other grounds open.",
+  "facts": {
+    "publicOrDebentureCompany": "Bool",
+    "listedOffenseConviction": "Bool",
+    "yearsSinceJudgment": "Nat",
+    "courtExemption": "Bool"
+  },
+  "when": "publicOrDebentureCompany and listedOffenseConviction and yearsSinceJudgment < 5 and not courtExemption",
+  "requires": "publicOrDebentureCompany and listedOffenseConviction",
+  "examples": [
+    {
+      "input": {
+        "publicOrDebentureCompany": true,
+        "listedOffenseConviction": true,
+        "yearsSinceJudgment": 2,
+        "courtExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOrDebentureCompany": true,
+        "listedOffenseConviction": true,
+        "yearsSinceJudgment": 5,
+        "courtExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrDebentureCompany": true,
+        "listedOffenseConviction": true,
+        "yearsSinceJudgment": 4,
+        "courtExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrDebentureCompany": false,
+        "listedOffenseConviction": true,
+        "yearsSinceJudgment": 1,
+        "courtExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrDebentureCompany": true,
+        "listedOffenseConviction": false,
+        "yearsSinceJudgment": 1,
+        "courtExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrDebentureCompany": true,
+        "listedOffenseConviction": true,
+        "yearsSinceJudgment": 0,
+        "courtExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOrDebentureCompany": true,
+        "listedOffenseConviction": true,
+        "yearsSinceJudgment": 4,
+        "courtExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOrDebentureCompany": true,
+        "listedOffenseConviction": true,
+        "yearsSinceJudgment": 6,
+        "courtExemption": false
+      },
+      "supports": false
+    }
+  ]
+}
