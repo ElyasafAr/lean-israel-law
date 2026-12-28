@@ -1,0 +1,88 @@
+{
+  "source": "R3088227L2834:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "רוב מספרם של המשתתפים בהצבעה",
+  "effect": "A headcount majority of voting participants in court-ordered class meetings, with court approval, makes the arrangement binding on the company and the class.",
+  "limits": "Counts people voting for and against in each class meeting, not value. Assumes the meetings were convened under subsection (א) by court order and the court approved the arrangement. Does not model the abstainer clause (abstainers holding three-quarters of the represented value), whose reading is unclear, so the draft applies only when the for and against counts are the relevant measure. Also omits the subsection (י) registration requirement before the order takes effect, the separate-class definition in (א1), the good-faith voting duty in (א2), the duty to reflect subsection (ט1) interpretation disputes, the extension to a trustee in liquidation, and the exclusion of debt settlements and rehabilitation plans under the insolvency law. A failed test leaves other grounds open.",
+  "facts": {
+    "courtOrderedMeetings": "Bool",
+    "courtApproved": "Bool",
+    "forCount": "Nat",
+    "againstCount": "Nat"
+  },
+  "when": "courtOrderedMeetings and courtApproved and forCount > againstCount",
+  "requires": "courtOrderedMeetings",
+  "examples": [
+    {
+      "input": {
+        "courtOrderedMeetings": true,
+        "courtApproved": true,
+        "forCount": 3,
+        "againstCount": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrderedMeetings": true,
+        "courtApproved": true,
+        "forCount": 2,
+        "againstCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedMeetings": true,
+        "courtApproved": true,
+        "forCount": 1,
+        "againstCount": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrderedMeetings": true,
+        "courtApproved": true,
+        "forCount": 0,
+        "againstCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedMeetings": true,
+        "courtApproved": true,
+        "forCount": 2,
+        "againstCount": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedMeetings": true,
+        "courtApproved": false,
+        "forCount": 3,
+        "againstCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedMeetings": false,
+        "courtApproved": true,
+        "forCount": 3,
+        "againstCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrderedMeetings": false,
+        "courtApproved": false,
+        "forCount": 5,
+        "againstCount": 0
+      },
+      "supports": false
+    }
+  ]
+}
