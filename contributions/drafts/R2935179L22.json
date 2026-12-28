@@ -1,0 +1,79 @@
+{
+  "source": "R2935179L22:6377107d855ff35a60d38ac3f237fc0d04e50e2aeb87014cce0ca84e1d7f5f48",
+  "quote": "בכפוף להסכם ההמחאה כוללת המחאת זכות גם כל ערבות ושעבוד שניתנו להבטחתה וכל זכות אחרת הנלווית לזכות שנמחתה, במידה שהן עבירות",
+  "effect": "Absent a contrary assignment agreement, a transferable guarantee or security given for an assigned right passes with that right.",
+  "limits": "Assumes the transfer is a valid assignment of a right under the Act; §§1-4 are not checked. Only guarantees and security are modeled; other accompanying rights ('כל זכות אחרת הנלווית') are not. Transferability ('עבירות') is an input fact; the Act's rules on when a security is transferable are not formalized. The contrary-agreement exception is a single Bool; the scope and interpretation of the agreement are not analysed. Does not cover the assignor's duty to perform acts on the assignee's demand (second clause), §6 (assignment of debt), §8 (assignment of debt releases guarantees and security), §9 (extension to other assignments), §10 (negotiable instruments excluded), or §11 (transitional rule). A failed test leaves other grounds open.",
+  "facts": {
+    "rightAssigned": "Bool",
+    "agreementOverrides": "Bool",
+    "securityGiven": "Bool",
+    "securityTransferable": "Bool"
+  },
+  "when": "rightAssigned and not agreementOverrides and securityGiven and securityTransferable",
+  "requires": "rightAssigned",
+  "examples": [
+    {
+      "input": {
+        "rightAssigned": true,
+        "agreementOverrides": false,
+        "securityGiven": true,
+        "securityTransferable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightAssigned": true,
+        "agreementOverrides": false,
+        "securityGiven": true,
+        "securityTransferable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightAssigned": true,
+        "agreementOverrides": true,
+        "securityGiven": true,
+        "securityTransferable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightAssigned": true,
+        "agreementOverrides": false,
+        "securityGiven": false,
+        "securityTransferable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightAssigned": false,
+        "agreementOverrides": false,
+        "securityGiven": true,
+        "securityTransferable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightAssigned": true,
+        "agreementOverrides": false,
+        "securityGiven": false,
+        "securityTransferable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightAssigned": true,
+        "agreementOverrides": true,
+        "securityGiven": true,
+        "securityTransferable": false
+      },
+      "supports": false
+    }
+  ]
+}
