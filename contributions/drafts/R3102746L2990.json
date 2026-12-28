@@ -1,16 +1,17 @@
 {
   "source": "R3102746L2990:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
   "quote": "(א) בעת רישומו של רכב או לאחר בדיקה ואישור אב טיפוס של רכב כאמור [[בתקנה 282]], או לאחר שניתן היתר לשינוי מבנה ברכב כאמור [[בתקנה 380]], תקבע רשות הרישוי את סיווגו הראשי של הרכב על פי אחת הקטגוריות המנויות להלן:\n:: (1) רכב מסוג M - רכב מנועי בעל 4 גלגלים לפחות אשר תוכנן, נבנה ויועד להסיע נוסעים;",
-  "effect": "הסיווג הראשי של הרכב הוא M.",
-  "limits": "נבדקת רק תקנת משנה (א), פסקה (1). classificationDue מציין אחד ממועדי הסיווג: רישום, אישור אב טיפוס או היתר לשינוי מבנה. motorVehicle מציין רכב מנועי, wheels הוא מספר הגלגלים (4 לפחות), ו-forPassengers מציין שהרכב תוכנן, נבנה ויועד להסיע נוסעים. סיווג המשנה M1 עד M3 אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "effect": "על רשות הרישוי לקבוע שסיווגו הראשי של הרכב הוא M.",
+  "limits": "נבדקת רק תקנת משנה (א), פסקה (1). classificationDue מציין אחד ממועדי הסיווג: רישום, אישור אב טיפוס או היתר לשינוי מבנה. motorVehicle מציין רכב מנועי, wheels הוא מספר הגלגלים (4 לפחות), ו-forPassengers מציין שהרכב תוכנן, נבנה ויועד להסיע נוסעים. סיווג המשנה M1 עד M3 אינו נבדק. markedAsWorkVehicle מציין רכב שצוין ברישיונו כרכב עבודה, השייך לסיווג אחר לפי פסקה (2). otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "classificationDue": "Bool",
     "motorVehicle": "Bool",
     "forPassengers": "Bool",
     "wheels": "Nat",
+    "markedAsWorkVehicle": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(classificationDue and motorVehicle and forPassengers and wheels >= 4) and not otherArrangement",
+  "when": "((classificationDue and motorVehicle and forPassengers and wheels >= 4) and not otherArrangement) and not markedAsWorkVehicle",
   "requires": "classificationDue",
   "examples": [
     {
@@ -19,6 +20,7 @@
         "motorVehicle": true,
         "forPassengers": true,
         "wheels": 4,
+        "markedAsWorkVehicle": false,
         "otherArrangement": false
       },
       "supports": true
@@ -29,6 +31,7 @@
         "motorVehicle": true,
         "forPassengers": true,
         "wheels": 4,
+        "markedAsWorkVehicle": false,
         "otherArrangement": false
       },
       "supports": false
@@ -39,6 +42,7 @@
         "motorVehicle": false,
         "forPassengers": true,
         "wheels": 4,
+        "markedAsWorkVehicle": false,
         "otherArrangement": false
       },
       "supports": false
@@ -49,6 +53,7 @@
         "motorVehicle": true,
         "forPassengers": false,
         "wheels": 4,
+        "markedAsWorkVehicle": false,
         "otherArrangement": false
       },
       "supports": false
@@ -59,6 +64,7 @@
         "motorVehicle": true,
         "forPassengers": true,
         "wheels": 3,
+        "markedAsWorkVehicle": false,
         "otherArrangement": false
       },
       "supports": false
@@ -69,6 +75,7 @@
         "motorVehicle": true,
         "forPassengers": true,
         "wheels": 5,
+        "markedAsWorkVehicle": false,
         "otherArrangement": false
       },
       "supports": true
@@ -79,7 +86,19 @@
         "motorVehicle": true,
         "forPassengers": true,
         "wheels": 4,
+        "markedAsWorkVehicle": false,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "classificationDue": true,
+        "motorVehicle": true,
+        "forPassengers": true,
+        "wheels": 4,
+        "markedAsWorkVehicle": true,
+        "otherArrangement": false
       },
       "supports": false
     }
