@@ -86,8 +86,10 @@ def package():
     reviewed = [r for r in refs["pairs"] if r["bridge"]]
     payload.update(screen=structural, discovery=discovery["summary"], candidates=candidates["summary"],
                    references=refs["summary"], bridges=reviewed, triples=triples)
+    from pair_review import integrate
+    integrate(payload, candidates, refs, main)
     report.write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n", encoding="utf-8")
-    files = [report, main/"Consequences.lean", ROOT/"lean-toolchain", ROOT/"NOTICE.md", ROOT/"LICENSE"]
+    files = [report, main/"PairReview.lean", main/"pair-controls.json", main/"Consequences.lean", ROOT/"lean-toolchain", ROOT/"NOTICE.md", ROOT/"LICENSE"]
     files.extend(proofs)
     for folder, proof in (("revisions","Revisions"),("candidates","Candidates"),("references","References"),("triples","Triples")):
         files.extend([ROOT/"build"/folder/(folder+".json"), ROOT/"build"/folder/(proof+".lean")])

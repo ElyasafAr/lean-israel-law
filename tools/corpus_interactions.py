@@ -11,7 +11,7 @@ import re
 import subprocess
 
 import z3
-from consequence_audit import BITS, GROUPS, DIRECTORY, read_catalog
+from consequence_audit import PAIR_STAGES, BITS, GROUPS, DIRECTORY, read_catalog
 from interaction_screen import read_all, terms
 from rule_drafts import compile_rule
 from validation import ROOT, require
@@ -126,7 +126,7 @@ def select(drafts, modes, polarities):
     # Freeze the pre-review nominations. Additional comparisons never displace them.
     _, _, edges = read_catalog(drafts)
     wave = json.loads((DIRECTORY/"wave.json").read_bytes())
-    unmatched = drafts.keys() - {e[f] for e in edges if not e["atom"].startswith(("ydeep.","zwave."))
+    unmatched = drafts.keys() - {e[f] for e in edges if not e["atom"].startswith(("ydeep.","zwave.") + PAIR_STAGES)
                                  for f in ("winner","loser")}
     unmatched.update(wave["revised"])
     choices = defaultdict(list)

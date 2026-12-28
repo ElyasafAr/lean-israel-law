@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Reviewed 1,338 candidate pairs. The report adds six priorities, 16 mutually exclusive cases, two remaining interpretation questions and Lean evidence for the input checks.
+- בדקנו 1,338 זוגות מועמדים. בדוח נוספו שש הכרעות לפי קדימות, 16 מקרים של תנאים השוללים זה את זה, שתי שאלות פרשנות שנותרו פתוחות והוכחות ב־Lean לבדיקות הקלט.
+
+- Added 5,880 volunteer tasks from 47 texts on civil procedure, local government, housing, financial services, utilities and environmental protection. Before reservations, the new sources support 837 non-overlapping assignments of five sections.
+- נוספו 5,880 משימות להתנדבות מ־47 מקורות בנושאי סדר דין אזרחי, שלטון מקומי, דיור, שירותים פיננסיים, תשתיות והגנת הסביבה. לפני שריון המשימות אפשר להרכיב מהמקורות החדשים 837 קבוצות של חמישה סעיפים ללא חפיפה.
+
 - Added 2,977 volunteer tasks from 43 texts on privacy, access to information, intellectual property, companies, credit, civil remedies, inheritance and consumer transactions. Every text offers a five-section assignment at launch.
 - נוספו 2,977 משימות להתנדבות מ־43 מקורות בנושאי פרטיות, חופש המידע, קניין רוחני, חברות, אשראי, סעדים אזרחיים, ירושה ועסקאות צרכניות. עם פתיחת המאגר החדש אפשר לבחור בכל אחד מהמקורות קבוצה של חמישה סעיפים.
 

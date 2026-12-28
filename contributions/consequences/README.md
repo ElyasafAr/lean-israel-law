@@ -3,7 +3,7 @@
 ## Full corpus at [65266021](https://github.com/matanpaul/lean-israel-law/tree/6526602137c7c11fd113586c817cd41b3e08dfff/contributions/drafts)
 
 The [interactive report](https://matanpaul.github.io/lean-israel-law/consequences.html) covers 10,639 drafts from 142 source revisions.
-Lean checked 73,860 examples, the necessary condition of every draft and both trigger outcomes for 12,848 modeled consequences.
+Lean checked 73,860 examples, the necessary condition of every draft and both trigger outcomes for 12,892 modeled consequences.
 Z3 tested 6,038 inequality edits. Existing examples caught 5,966 and 72 were equivalent. No query was unresolved.
 Two drafts contain an input that cannot affect the result. See Inactive.lean for the propositions.
 
@@ -13,16 +13,86 @@ Two drafts contain an input that cannot affect the result. See Inactive.lean for
 | First expansion | 78 | 51 | 27 | 0 | 0 |
 | Wider screen | 439 | 368 | 71 | 0 | 0 |
 | Previously unmatched drafts | 263 | 208 | 55 | 0 | 0 |
-| Current update | 287 | 63 | 224 | 0 | 0 |
-| Total | 1,156 | 734 | 420 | 2 | 0 |
+| Changed drafts | 287 | 63 | 224 | 0 | 0 |
+| Candidate review | 22 | 16 | 6 | 0 | 0 |
+| Total | 1,178 | 750 | 426 | 2 | 0 |
+
+## [Review of 1,338 leads](https://matanpaul.github.io/lean-israel-law/consequences.html?view=leads)
+
+We froze the first 1,156 comparisons before selecting candidates. A pair had to include a draft
+outside the 1,176 already covered, have potentially opposed local modes and a proposed input
+match, and admit both triggers together. The 44 previously unmatched drafts with citation
+links formed 27 pairs. A further 584 pairs share a source and 727 cross sources. We examined
+253 closely and screened 1,085 others. The [ledger](candidate-review.json) records the keys,
+depth, reasoning and disposition of each check. Each number refers to a Candidates.lean theorem,
+independently of the comparison numbers in Consequences.lean.
+
+| Disposition | Pairs | What the result means |
+| --- | ---: | --- |
+| Priority | 6 | Both triggers can hold. Only the stronger result survives, with a control for the other rule. |
+| Exclusive conditions | 16 | The shared facts prevent overlap. Each side remains reachable on its own. |
+| Separate decisions | 898 | The proposed outcomes differ in object, action, scope or direction. |
+| Scope to check | 416 | The available connection does not establish one legal decision. |
+| Unresolved interpretation | 2 | A legal classification is missing. Both readings are tested below. |
+
+The last three categories have no new priority. A screen is an initial relevance assessment.
+The zero in the comparison table concerns only modeled opposing decisions. It cannot settle the
+scope questions or establish the consistency of Israeli law.
+
+For every lead, PairReview.lean checks why the candidate modes conflict **if** assigned to one
+decision and exhibits satisfying outcomes if they concern two decisions. We then removed the
+suggested input equalities. In 578 cases both triggers can hold with unequal values. For the
+remaining 760 Lean proves the linked values must agree whenever both trigger, even without the
+equalities. Two true flags may still describe distinct events. The separate witnesses and
+controls are in pair-controls.json in the evidence archive.
+
+Only [festival exits](https://matanpaul.github.io/lean-israel-law/consequences.html?lead=19298)
+and [publication dates](https://matanpaul.github.io/lean-israel-law/consequences.html?lead=27621)
+lost a trigger implication when the input links were removed. The same festival site supplies
+a reason to keep the former link. The latter joins clocks starting in different years.
+The released models test independent input values, without imposing calendar chronology.
+
+### Encoded outcomes
+
+* In [item 3.10.2.7](../sources/3098661.txt#L4679), a listed change after commencement
+  removes the corresponding conversion relief. The 2022 hotel example assumes the conversion
+  application was filed after publication under [amendment §3](https://olaw.org.il/takanot/takanot-9393.pdf#page=3).
+  Conversion.ownChangeOnly checks the five dates independently. It says nothing about compliance
+  with technical conditions outside these predicates.
+* The short-employment exclusion affects both the [initial](../sources/2963882.txt#L82)
+  and transitional notice models. The other three priorities concern [police approval terms
+  for a railway investigation](../sources/3082725.txt#L999), [an account outside the underlying
+  access duty](../sources/3085745.txt#L722) and [payment on behalf of a missing child](../sources/3103918.txt#L3278).
+  The last assumes placement continues and the child is still missing after the statutory period.
+* The [income combination rule](../sources/3073764.txt#L197) already reserves ministerial exceptions.
+  [Regulation 18(a)](../sources/3073765.txt#L231) supplies one for the modeled independent
+  eligibility branch. Linking that fact prevents simultaneous application without adding an override.
+
+See the zfocus, zsame and zcross TSV files, their bindings and links for the full assumptions.
+The direction marked candidate in a guard is inactive. The proofs check the consequences of
+the proposed bindings. They cannot determine whether a legal interpretation is authoritative.
+
+### Two questions for reviewers
+
+* [Wage payment](https://matanpaul.github.io/lean-israel-law/consequences.html?lead=6061).
+  Can the same wage fall under both [§§10 and 11](../sources/2966242.txt#L58) when agreed
+  advances were paid? wageExample6061 tests 15 days and two advances. wageScope6061 proves
+  that overlap needs both classifications and partial-month employment in these drafts.
+  Neither theorem fixes an actual due date.
+* [Electricity collection](https://matanpaul.github.io/lean-israel-law/consequences.html?lead=30325).
+  Does requesting a [credit opinion](../sources/3039498.txt#L489) count as a [collection
+  step](../sources/3099043.txt#L289)? creditScope30325 assumes the two distinct notices were sent,
+  the snapshot version of §37 is in force and all other stated conditions hold. The modeled bar
+  then depends on that classification and the day-14 boundary. The source notes repeal on
+  26 January 2027.
 
 ## Changes since [62a6dc13](https://github.com/matanpaul/lean-israel-law/tree/62a6dc133ee9ac91a64d9b6ce07f6ce043c40263/contributions/drafts)
 
 [3,024 additions](https://matanpaul.github.io/lean-israel-law/consequences.html?view=added) · [193 revisions](https://matanpaul.github.io/lean-israel-law/consequences.html?view=revised) · [287 new comparisons](https://matanpaul.github.io/lean-israel-law/consequences.html?view=wave)
 
-All 3,217 changed drafts have provisional local consequences. Of these, 248 additions and 15 revisions have an
-explicitly modeled opponent. Across all stages, coverage rose from 908 to 1,176 drafts. For the remaining
-9,463 we have no opposing mapping and infer no priority. Zero open cases applies only to the comparisons above.
+All 3,217 changed drafts have provisional local consequences. After the candidate review, 250 additions and 16 revisions have an
+explicitly modeled opponent. Across all stages, coverage rose from 908 to 1,212 drafts. For the remaining
+9,427 we have no opposing mapping and infer no priority. Zero open cases applies only to the comparisons above.
 
 [wave.tsv](wave.tsv) identifies the new shared decisions. Check [wave-bindings.json](wave-bindings.json)
 for the assumptions and [wave-links.json](wave-links.json) for priority directions and reasons. A condition
@@ -208,7 +278,7 @@ The ordinary graph is evaluated with the new conditions satisfied. For the two n
 the two modeled conclusions survive together exactly when at least one condition is missing.
 That counterfactual tests sensitivity to the interpretation, without deciding any out-of-scope case.
 
-An independent regression enumerates all 4,680 Boolean trigger combinations on the 1,120 opposed issues, including the previous 412 combinations on 53 issues.
+An independent regression enumerates all 4,768 Boolean trigger combinations on the 1,142 opposed issues, including the previous 412 combinations on 53 issues.
 It derives possible survivor sets from the authored priority directions and checks the production Z3
 evaluator against them, including four tests that omit or reverse the new priorities. Some trigger
 combinations are unreachable once factual constraints apply. Run it after regenerating the report with
@@ -302,6 +372,7 @@ lean -DwarningAsError=true Consequences.lean
 lean -DwarningAsError=true Scenarios.lean
 lean -DwarningAsError=true Pairs.lean
 lean -DwarningAsError=true Candidates.lean
+lean -DwarningAsError=true PairReview.lean
 lean -DwarningAsError=true References.lean
 lean -DwarningAsError=true Triples.lean
 lean -DwarningAsError=true Revisions.lean
