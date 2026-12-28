@@ -2,97 +2,29 @@
   "source": "R3103918L3779:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "(א) בתוך שבע שנים, לכל היותר, מהמועד לתשלום דמי ביטוח כהגדרתם [[בסעיף 364(ב)]], ישלח המוסד לחייב בתשלומם דרישה לתשלום חוב באמצעות הדואר; לא נשלחה דרישה לתשלום החוב בתקופה כאמור, ואם נשלחה - לא ננקטו הליכי גבייה לפי [[פקודת המסים (גבייה)]], או לא בוצע קיזוז בתוך שבע שנים ממועד הדרישה, לא ייגבו דמי הביטוח וכל חוב הנצמח מהם מהחייב בתשלומם, לרבות בדרך של קיזוז, ואי-תשלומם לא יפגע בזכויות לקצבה או לגמלה, על אף הוראות כל דין אחר.",
   "effect": "אין לגבות את חוב דמי הביטוח.",
-  "limits": "נבדק רק סעיף קטן (א), ביום שלאחר תום תקופות שבע השנים. contributionDebt מציין חוב כזה. demandSent מציין משלוח דרישה בדואר; demandDay ו-deadlineDay הם יום המשלוח והיום האחרון, באותו מניין. proceedingsInTime ו-setOffInTime מציינים הליכי גבייה או קיזוז בתוך שבע שנים מהדרישה; לפי קריאה זו די באחד כדי לשמור על החוב. תחילת מניין אחרת לפי (ב) היא הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (א). contributionDebt מציין חוב של דמי ביטוח. examinationDay הוא היום הנבדק. enforcementDeadlineDay הוא היום האחרון של שבע השנים ממועד הדרישה. לפני שחלף המועד המתאים אפשר עוד לשלוח דרישה או לפעול לגבייה, והכלל אינו חוסם את החוב. demandSent מציין משלוח דרישה בדואר; demandDay הוא יום המשלוח, ו-deadlineDay היום האחרון של שבע השנים מהמועד לתשלום; כל הימים באותו מניין. proceedingsInTime ו-setOffInTime מציינים הליכי גבייה או קיזוז בתוך שבע שנים מהדרישה; לפי קריאה זו די באחד כדי לשמור על החוב. תחילת מניין אחרת לפי (ב) היא הסדר אחר. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "contributionDebt": "Bool",
+    "examinationDay": "Nat",
     "demandSent": "Bool",
     "demandDay": "Nat",
     "deadlineDay": "Nat",
+    "enforcementDeadlineDay": "Nat",
     "proceedingsInTime": "Bool",
     "setOffInTime": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(contributionDebt and (not demandSent or demandDay > deadlineDay or (not proceedingsInTime and not setOffInTime))) and not otherArrangement",
+  "when": "(contributionDebt and ((examinationDay > deadlineDay and (not demandSent or demandDay > deadlineDay)) or (demandSent and examinationDay > enforcementDeadlineDay and not proceedingsInTime and not setOffInTime))) and not otherArrangement",
   "requires": "contributionDebt",
   "examples": [
     {
       "input": {
         "contributionDebt": true,
-        "demandSent": true,
-        "demandDay": 101,
-        "deadlineDay": 100,
-        "proceedingsInTime": true,
-        "setOffInTime": false,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "contributionDebt": false,
-        "demandSent": true,
-        "demandDay": 101,
-        "deadlineDay": 100,
-        "proceedingsInTime": true,
-        "setOffInTime": false,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "contributionDebt": true,
-        "demandSent": true,
-        "demandDay": 100,
-        "deadlineDay": 100,
-        "proceedingsInTime": true,
-        "setOffInTime": false,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "contributionDebt": true,
-        "demandSent": true,
-        "demandDay": 99,
-        "deadlineDay": 100,
-        "proceedingsInTime": true,
-        "setOffInTime": false,
-        "otherArrangement": false
-      },
-      "supports": false
-    },
-    {
-      "input": {
-        "contributionDebt": true,
-        "demandSent": true,
-        "demandDay": 102,
-        "deadlineDay": 100,
-        "proceedingsInTime": true,
-        "setOffInTime": false,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "contributionDebt": true,
+        "examinationDay": 101,
         "demandSent": false,
-        "demandDay": 100,
+        "demandDay": 0,
         "deadlineDay": 100,
-        "proceedingsInTime": true,
-        "setOffInTime": false,
-        "otherArrangement": false
-      },
-      "supports": true
-    },
-    {
-      "input": {
-        "contributionDebt": true,
-        "demandSent": true,
-        "demandDay": 100,
-        "deadlineDay": 100,
+        "enforcementDeadlineDay": 0,
         "proceedingsInTime": false,
         "setOffInTime": false,
         "otherArrangement": false
@@ -102,9 +34,123 @@
     {
       "input": {
         "contributionDebt": true,
+        "examinationDay": 100,
+        "demandSent": false,
+        "demandDay": 0,
+        "deadlineDay": 100,
+        "enforcementDeadlineDay": 0,
+        "proceedingsInTime": false,
+        "setOffInTime": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionDebt": true,
+        "examinationDay": 40,
+        "demandSent": false,
+        "demandDay": 0,
+        "deadlineDay": 100,
+        "enforcementDeadlineDay": 0,
+        "proceedingsInTime": false,
+        "setOffInTime": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionDebt": false,
+        "examinationDay": 101,
+        "demandSent": false,
+        "demandDay": 0,
+        "deadlineDay": 100,
+        "enforcementDeadlineDay": 0,
+        "proceedingsInTime": false,
+        "setOffInTime": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionDebt": true,
+        "examinationDay": 102,
+        "demandSent": true,
+        "demandDay": 101,
+        "deadlineDay": 100,
+        "enforcementDeadlineDay": 201,
+        "proceedingsInTime": false,
+        "setOffInTime": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contributionDebt": true,
+        "examinationDay": 102,
+        "demandSent": true,
+        "demandDay": 101,
+        "deadlineDay": 100,
+        "enforcementDeadlineDay": 201,
+        "proceedingsInTime": true,
+        "setOffInTime": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contributionDebt": true,
+        "examinationDay": 200,
         "demandSent": true,
         "demandDay": 100,
         "deadlineDay": 100,
+        "enforcementDeadlineDay": 200,
+        "proceedingsInTime": false,
+        "setOffInTime": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionDebt": true,
+        "examinationDay": 201,
+        "demandSent": true,
+        "demandDay": 100,
+        "deadlineDay": 100,
+        "enforcementDeadlineDay": 200,
+        "proceedingsInTime": false,
+        "setOffInTime": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contributionDebt": true,
+        "examinationDay": 201,
+        "demandSent": true,
+        "demandDay": 100,
+        "deadlineDay": 100,
+        "enforcementDeadlineDay": 200,
+        "proceedingsInTime": true,
+        "setOffInTime": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionDebt": true,
+        "examinationDay": 201,
+        "demandSent": true,
+        "demandDay": 100,
+        "deadlineDay": 100,
+        "enforcementDeadlineDay": 200,
         "proceedingsInTime": false,
         "setOffInTime": true,
         "otherArrangement": false
@@ -114,10 +160,26 @@
     {
       "input": {
         "contributionDebt": true,
+        "examinationDay": 150,
         "demandSent": true,
-        "demandDay": 101,
+        "demandDay": 99,
         "deadlineDay": 100,
-        "proceedingsInTime": true,
+        "enforcementDeadlineDay": 199,
+        "proceedingsInTime": false,
+        "setOffInTime": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contributionDebt": true,
+        "examinationDay": 101,
+        "demandSent": false,
+        "demandDay": 0,
+        "deadlineDay": 100,
+        "enforcementDeadlineDay": 0,
+        "proceedingsInTime": false,
         "setOffInTime": false,
         "otherArrangement": true
       },

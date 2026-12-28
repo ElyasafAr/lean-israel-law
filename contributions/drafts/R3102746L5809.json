@@ -2,15 +2,16 @@
   "source": "R3102746L5809:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
   "quote": "(א) נפסל בעל רשיון נהיגה מהחזיק ברשיונו בצו של קצין משטרה לפי [[סעיף 47 לפקודה]], ימציא בעל הרשיון את רשיונו, מיד לאחר מסירת הצו לידיו, לקצין המשטרה שחתם על הצו או לשוטר שמסר אותו לידיו.",
   "effect": "בעל הרישיון לא המציא את רישיונו לקצין או לשוטר כנדרש.",
-  "limits": "נבדקת רק תקנת משנה (א). disqualifiedByPoliceOrder מציין שבעל רישיון נהיגה נפסל בצו של קצין משטרה לפי סעיף 47 לפקודה, ו-orderServed שהצו נמסר לידיו. deliveredImmediately מציין שהוא המציא את הרישיון מיד לאחר מכן. toSigningOrServingOfficer מציין שההמצאה הייתה לקצין שחתם על הצו או לשוטר שמסר אותו. רישיון שאבד, תוקף הצו והחזרת הרישיון אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדקת רק תקנת משנה (א). disqualifiedByPoliceOrder מציין שבעל רישיון נהיגה נפסל בצו של קצין משטרה לפי סעיף 47 לפקודה, ו-orderServed שהצו נמסר לידיו. deliveredImmediately מציין שהוא המציא את הרישיון מיד לאחר מכן. toSigningOrServingOfficer מציין שההמצאה הייתה לקצין שחתם על הצו או לשוטר שמסר אותו. רישיון שאבד, תוקף הצו והחזרת הרישיון אינם נבדקים. timeForDeliveryPassed מציין שחלף הזמן להמציא את הרישיון מיד לאחר מסירת הצו; לפני כן אי-המצאה אינה הפרה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "disqualifiedByPoliceOrder": "Bool",
     "orderServed": "Bool",
     "deliveredImmediately": "Bool",
     "toSigningOrServingOfficer": "Bool",
+    "timeForDeliveryPassed": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(disqualifiedByPoliceOrder and orderServed and not (deliveredImmediately and toSigningOrServingOfficer)) and not otherArrangement",
+  "when": "(disqualifiedByPoliceOrder and orderServed and not (deliveredImmediately and toSigningOrServingOfficer) and timeForDeliveryPassed) and not otherArrangement",
   "requires": "disqualifiedByPoliceOrder",
   "examples": [
     {
@@ -19,6 +20,7 @@
         "orderServed": true,
         "deliveredImmediately": false,
         "toSigningOrServingOfficer": true,
+        "timeForDeliveryPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -29,6 +31,7 @@
         "orderServed": true,
         "deliveredImmediately": false,
         "toSigningOrServingOfficer": true,
+        "timeForDeliveryPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -39,6 +42,7 @@
         "orderServed": false,
         "deliveredImmediately": false,
         "toSigningOrServingOfficer": true,
+        "timeForDeliveryPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -49,6 +53,7 @@
         "orderServed": true,
         "deliveredImmediately": true,
         "toSigningOrServingOfficer": true,
+        "timeForDeliveryPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -59,6 +64,7 @@
         "orderServed": true,
         "deliveredImmediately": true,
         "toSigningOrServingOfficer": false,
+        "timeForDeliveryPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -69,7 +75,19 @@
         "orderServed": true,
         "deliveredImmediately": false,
         "toSigningOrServingOfficer": true,
+        "timeForDeliveryPassed": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrder": true,
+        "orderServed": true,
+        "deliveredImmediately": false,
+        "toSigningOrServingOfficer": false,
+        "timeForDeliveryPassed": false,
+        "otherArrangement": false
       },
       "supports": false
     }

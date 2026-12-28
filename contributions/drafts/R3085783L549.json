@@ -2,7 +2,7 @@
   "source": "R3085783L549:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
   "quote": "(ב) נודע ליבואן ישיר, בין בהודעה של יצרן הרכב ובין בדרך אחרת, על תקלת בטיחות סדרתית ברכב מתוצר שהוא מייבא –\n:: (1) יודיע בכתב על תקלת הבטיחות הסדרתית למנהל ולמוסכי השירות של היבואן;\n:: (2) יפרסם הודעה לציבור על תקלת הבטיחות הסדרתית בדרך ובמועד שקבע השר;\n:: (3) יודיע בכתב על תקלת הבטיחות הסדרתית לכל בעלי כלי הרכב הרשומים בישראל שייבא ושהתקלה נוגעת אליהם, יזמין אותם למוסכי השירות שלו לשם טיפול בתקלה, ויטפל בתקלה בהתאם להוראות היצרן, והכול בלא תשלום.",
   "effect": "היבואן הישיר לא קיים את כל החובות שבסעיף הקטן.",
-  "limits": "נבדק רק סעיף קטן (ב). directImporterLearned מציין שנודע ליבואן ישיר, בכל דרך, על תקלת בטיחות סדרתית, ו-ownImportedMake שהיא ברכב מתוצר שהוא מייבא. directorAndGaragesNotified מציין הודעה בכתב למנהל ולמוסכי השירות. publicNoticePublished מציין הודעה לציבור בדרך ובמועד שקבע השר. ownersNotifiedAndInvited מציין הודעה בכתב לכל בעלי הרכב הרשומים בישראל שייבא ושהתקלה נוגעת אליהם והזמנתם למוסכים. treatedPerManufacturer ו-freeOfCharge מציינים טיפול לפי הוראות היצרן בלא תשלום ברכב שהובא; כשטרם הובא רכב הם מתקיימים. הוראת השעה לעניין מכונה ניידת, אם היא משנה את התוצאה, מסומנת ב-otherArrangement. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (ב). directImporterLearned מציין שנודע ליבואן ישיר, בכל דרך, על תקלת בטיחות סדרתית, ו-ownImportedMake שהיא ברכב מתוצר שהוא מייבא. timeToNotifyPassed מציין שחלף הזמן להודיע בכתב למנהל, למוסכים ולבעלי הרכב לאחר שנודע ליבואן; הסעיף אינו קובע מועד, והוא נקבע מחוץ למודל. publicNoticeDatePassed מציין שחלף המועד שקבע השר לפרסום ההודעה לציבור. לפני כן אי-ביצוע החובה המתאימה אינו הפרה. directorAndGaragesNotified מציין הודעה בכתב למנהל ולמוסכי השירות. publicNoticePublished מציין הודעה לציבור בדרך ובמועד שקבע השר. ownersNotifiedAndInvited מציין הודעה בכתב לכל בעלי הרכב הרשומים בישראל שייבא ושהתקלה נוגעת אליהם והזמנתם למוסכים. timeToTreatPassed מציין שרכב שייבא היבואן הובא למוסך ושחלף הזמן לטפל בו, ו-treatedPerManufacturer שטופל לפי הוראות היצרן. freeOfCharge אינו מתקיים רק אם נדרש או נגבה תשלום על הטיפול. הוראת השעה לעניין מכונה ניידת, אם היא משנה את התוצאה, מסומנת ב-otherArrangement. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "directImporterLearned": "Bool",
     "ownImportedMake": "Bool",
@@ -11,9 +11,12 @@
     "ownersNotifiedAndInvited": "Bool",
     "treatedPerManufacturer": "Bool",
     "freeOfCharge": "Bool",
+    "timeToNotifyPassed": "Bool",
+    "publicNoticeDatePassed": "Bool",
+    "timeToTreatPassed": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(directImporterLearned and ownImportedMake and not (directorAndGaragesNotified and publicNoticePublished and ownersNotifiedAndInvited and treatedPerManufacturer and freeOfCharge)) and not otherArrangement",
+  "when": "(directImporterLearned and ownImportedMake and ((timeToNotifyPassed and not (directorAndGaragesNotified and ownersNotifiedAndInvited)) or (publicNoticeDatePassed and not publicNoticePublished) or (timeToTreatPassed and not treatedPerManufacturer) or not freeOfCharge)) and not otherArrangement",
   "requires": "directImporterLearned",
   "examples": [
     {
@@ -25,6 +28,9 @@
         "ownersNotifiedAndInvited": true,
         "treatedPerManufacturer": true,
         "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -38,6 +44,9 @@
         "ownersNotifiedAndInvited": true,
         "treatedPerManufacturer": true,
         "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -51,6 +60,9 @@
         "ownersNotifiedAndInvited": true,
         "treatedPerManufacturer": true,
         "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -64,6 +76,9 @@
         "ownersNotifiedAndInvited": true,
         "treatedPerManufacturer": true,
         "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -77,6 +92,9 @@
         "ownersNotifiedAndInvited": true,
         "treatedPerManufacturer": true,
         "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -90,6 +108,9 @@
         "ownersNotifiedAndInvited": false,
         "treatedPerManufacturer": true,
         "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -103,6 +124,9 @@
         "ownersNotifiedAndInvited": true,
         "treatedPerManufacturer": false,
         "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -116,6 +140,9 @@
         "ownersNotifiedAndInvited": true,
         "treatedPerManufacturer": true,
         "freeOfCharge": false,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -129,9 +156,92 @@
         "ownersNotifiedAndInvited": true,
         "treatedPerManufacturer": true,
         "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "directImporterLearned": true,
+        "ownImportedMake": true,
+        "directorAndGaragesNotified": true,
+        "publicNoticePublished": false,
+        "ownersNotifiedAndInvited": true,
+        "treatedPerManufacturer": true,
+        "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": false,
+        "timeToTreatPassed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporterLearned": true,
+        "ownImportedMake": true,
+        "directorAndGaragesNotified": false,
+        "publicNoticePublished": true,
+        "ownersNotifiedAndInvited": false,
+        "treatedPerManufacturer": true,
+        "freeOfCharge": true,
+        "timeToNotifyPassed": false,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporterLearned": true,
+        "ownImportedMake": true,
+        "directorAndGaragesNotified": true,
+        "publicNoticePublished": true,
+        "ownersNotifiedAndInvited": true,
+        "treatedPerManufacturer": false,
+        "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directImporterLearned": true,
+        "ownImportedMake": true,
+        "directorAndGaragesNotified": false,
+        "publicNoticePublished": true,
+        "ownersNotifiedAndInvited": true,
+        "treatedPerManufacturer": true,
+        "freeOfCharge": true,
+        "timeToNotifyPassed": true,
+        "publicNoticeDatePassed": false,
+        "timeToTreatPassed": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "directImporterLearned": true,
+        "ownImportedMake": true,
+        "directorAndGaragesNotified": true,
+        "publicNoticePublished": false,
+        "ownersNotifiedAndInvited": true,
+        "treatedPerManufacturer": true,
+        "freeOfCharge": true,
+        "timeToNotifyPassed": false,
+        "publicNoticeDatePassed": true,
+        "timeToTreatPassed": true,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }
