@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L2677:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "מספר התורמים הכולל לקרן משפחתית לא יעלה על עשרים",
+  "effect": "A family fund's total donor count meets the twenty-donor cap.",
+  "limits": "Covers only the family-fund cap in §345לז(א). Does not model the private-managed fund cap in (ב), its per-fiscal-year counting, or its minimum donation value of 20,000 NIS. Does not model the minister's counting rules in (ג), including related donors and related corporations. Treats donorsListed as the donors before exclusions and excludedDonors as those excluded by the text (a deceased donor or a person seated at a donor's table). Assumes each excluded person was in the listed count and the exclusions are whole persons. Does not model the meaning of 'סמוך על שולחנו' beyond a yes/no exclusion. Assumes the count is a total for the fund, as the text says 'הכולל', with no time window. A failed test leaves other grounds open.",
+  "facts": {
+    "familyFund": "Bool",
+    "donorsListed": "Nat",
+    "excludedDonors": "Nat"
+  },
+  "when": "familyFund and excludedDonors <= donorsListed and donorsListed <= excludedDonors + 20",
+  "requires": "donorsListed >= excludedDonors",
+  "examples": [
+    {
+      "input": {
+        "familyFund": true,
+        "donorsListed": 20,
+        "excludedDonors": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "familyFund": true,
+        "donorsListed": 21,
+        "excludedDonors": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "familyFund": true,
+        "donorsListed": 22,
+        "excludedDonors": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "familyFund": true,
+        "donorsListed": 23,
+        "excludedDonors": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "familyFund": true,
+        "donorsListed": 25,
+        "excludedDonors": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "familyFund": true,
+        "donorsListed": 0,
+        "excludedDonors": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "familyFund": false,
+        "donorsListed": 2,
+        "excludedDonors": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "familyFund": true,
+        "donorsListed": 0,
+        "excludedDonors": 1
+      },
+      "supports": false
+    }
+  ]
+}
