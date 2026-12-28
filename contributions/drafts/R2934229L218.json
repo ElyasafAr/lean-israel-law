@@ -1,0 +1,79 @@
+{
+  "source": "R2934229L218:60a70c04414fbde6a6bf5e7238b6e751bb83b36e877fec2e790eb9be1e20d659",
+  "quote": "בכל מקרה הקונה מאבד את זכותו להסתמך על חוסר התאמה של הטובין, אם לא נתן למוכר הודעה עליו, לכל המאוחר בתוך תקופה של שנתיים מהמועד שבו נמסרו הטובין בפועל לקונה",
+  "effect": "The buyer loses the right to rely on the nonconformity under section 39(b) for lack of notice within two years of actual delivery.",
+  "limits": "Assumes the CISG-based sales law applies under section 1, that a nonconformity exists, and that the goods were actually delivered. Section 39(a) (reasonable-time notice) is not modeled. Section 40 (seller knew or should have known of the defect) and section 44 (reasonable cause for late notice, allowing price reduction or damages) are excluded, so a failed test does not show the buyer lacks other remedies. The warrantyConflict fact stands for the section 39(b) proviso that the time limit does not accord with a contractual warranty period; how to judge that conflict is a reading, not settled text. Notice form and content are not modeled. Counting months from actual delivery is an assumption. Other limitation periods outside this passage are not covered.",
+  "facts": {
+    "goodsDelivered": "Bool",
+    "noticeWithinTwoYears": "Bool",
+    "warrantyConflict": "Bool",
+    "monthsSinceDelivery": "Nat"
+  },
+  "when": "goodsDelivered and not noticeWithinTwoYears and monthsSinceDelivery >= 24 and not warrantyConflict",
+  "requires": "goodsDelivered",
+  "examples": [
+    {
+      "input": {
+        "goodsDelivered": true,
+        "noticeWithinTwoYears": false,
+        "warrantyConflict": false,
+        "monthsSinceDelivery": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsDelivered": true,
+        "noticeWithinTwoYears": false,
+        "warrantyConflict": false,
+        "monthsSinceDelivery": 23
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsDelivered": true,
+        "noticeWithinTwoYears": true,
+        "warrantyConflict": false,
+        "monthsSinceDelivery": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsDelivered": true,
+        "noticeWithinTwoYears": false,
+        "warrantyConflict": true,
+        "monthsSinceDelivery": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsDelivered": false,
+        "noticeWithinTwoYears": false,
+        "warrantyConflict": false,
+        "monthsSinceDelivery": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsDelivered": true,
+        "noticeWithinTwoYears": false,
+        "warrantyConflict": false,
+        "monthsSinceDelivery": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsDelivered": true,
+        "noticeWithinTwoYears": true,
+        "warrantyConflict": false,
+        "monthsSinceDelivery": 24
+      },
+      "supports": false
+    }
+  ]
+}
