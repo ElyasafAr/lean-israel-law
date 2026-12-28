@@ -1,0 +1,79 @@
+{
+  "source": "R2935152L65:8a49b1036a23c9587362bb8b5bf90084a0f0f04b76ef174ca4239cd11a66e820",
+  "quote": "תחילתן של תקנות אלה 18 חודשים מיום פרסומן, ולגבי הרשויות המקומיות שאינן מנויות [[בתוספת השניה]] - 36 חודשים מיום פרסומן",
+  "effect": "These regulations are in force for the given body at the stated time after publication.",
+  "limits": "Only the commencement timing is formalized, not the regulations' substantive duties. Assumes monthsSincePublication counts completed months from the publication date (פרסום), which the passage does not define. Assumes that a body which is not a local authority falls under the general 18-month rule, since the passage addresses only local authorities. Assumes listedInSecondSchedule is answered by checking the Second Schedule (בתוספת השניה), which is not in the pinned excerpt. Does not model any transition rules, amendments, or other commencement provisions outside this section. A failed test leaves the timing question for the other grounds open.",
+  "facts": {
+    "monthsSincePublication": "Nat",
+    "localAuthority": "Bool",
+    "listedInSecondSchedule": "Bool"
+  },
+  "when": "((not localAuthority or listedInSecondSchedule) and monthsSincePublication >= 18) or (localAuthority and not listedInSecondSchedule and monthsSincePublication >= 36)",
+  "requires": "monthsSincePublication >= 18",
+  "examples": [
+    {
+      "input": {
+        "monthsSincePublication": 18,
+        "localAuthority": false,
+        "listedInSecondSchedule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSincePublication": 17,
+        "localAuthority": false,
+        "listedInSecondSchedule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSincePublication": 18,
+        "localAuthority": true,
+        "listedInSecondSchedule": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSincePublication": 18,
+        "localAuthority": true,
+        "listedInSecondSchedule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSincePublication": 36,
+        "localAuthority": true,
+        "listedInSecondSchedule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSincePublication": 35,
+        "localAuthority": true,
+        "listedInSecondSchedule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSincePublication": 40,
+        "localAuthority": true,
+        "listedInSecondSchedule": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSincePublication": 0,
+        "localAuthority": false,
+        "listedInSecondSchedule": false
+      },
+      "supports": false
+    }
+  ]
+}
