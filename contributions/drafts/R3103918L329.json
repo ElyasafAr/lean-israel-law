@@ -1,0 +1,77 @@
+{
+  "source": "R3103918L329:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(3) המוסד לא יתקשר בכל עסקה ולא יוציא כל הוצאה כספית, אלא באישור חשב המוסד; אין בהוראות פסקה זו כדי לגרוע מן הצורך בקבלת אישורים אחרים להוצאה או להתקשרות כאמור לפי כל דין.",
+  "effect": "למוסד אסור לבצע את העסקה או את ההוצאה הכספית.",
+  "limits": "נבדקת רק פסקה (3). instituteActs מציין שהמוסד הוא המבצע. transaction ו-financialExpense מציינים התקשרות בעסקה או הוצאה כספית; די באחת. comptrollerApproved מציין שחשב המוסד אישר אותה. אישור ממתין אינו אישור. גם כשיש אישור כזה ייתכן שנדרשים אישורים נוספים לפי דין, והם אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "instituteActs": "Bool",
+    "transaction": "Bool",
+    "financialExpense": "Bool",
+    "comptrollerApproved": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(instituteActs and (transaction or financialExpense) and not comptrollerApproved) and not otherArrangement",
+  "requires": "instituteActs",
+  "examples": [
+    {
+      "input": {
+        "instituteActs": true,
+        "transaction": true,
+        "financialExpense": false,
+        "comptrollerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instituteActs": false,
+        "transaction": true,
+        "financialExpense": false,
+        "comptrollerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instituteActs": true,
+        "transaction": false,
+        "financialExpense": false,
+        "comptrollerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instituteActs": true,
+        "transaction": true,
+        "financialExpense": false,
+        "comptrollerApproved": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instituteActs": true,
+        "transaction": false,
+        "financialExpense": true,
+        "comptrollerApproved": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instituteActs": true,
+        "transaction": true,
+        "financialExpense": false,
+        "comptrollerApproved": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
