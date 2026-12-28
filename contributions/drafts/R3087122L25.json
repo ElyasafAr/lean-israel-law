@@ -1,0 +1,71 @@
+{
+  "source": "R3087122L25:5c9f336b33cafda23655eaa5e972f84b474d83f2eeae4a1a0510b2034d92cc3b",
+  "quote": "ורשאי הוא לדרוש מן המבקש להפקיד את הסכום המשוער או חלק ממנו או להמציא ערובות להבטחת תשלום הסכום במלואו",
+  "effect": "The officer may demand a deposit or guarantee of the estimated fees.",
+  "limits": "Models only the discretionary power in §4(b) (permissive 'ורשאי'), not a duty to demand a deposit. Assumes the estimated fees are the sum of handling and production fees (the request fee is excluded, as §4(b) states the threshold for handling and production fees only). The threshold is 180 NIS, the indexed figure the source states applies from October 2026; the original figure was 150 NIS. Verify the indexation before relying on it. 'Reasonable basis' is an officer's judgment and is kept as a plain Bool, not evaluated. Not modeled: the §6 exemptions (personal information, certain nonprofit and research requesters, benefit recipients, and the first 4 hours of handling), which can reduce or waive fees; §6A (no fees when the authority missed statutory deadlines); the requirement in §4(c) that processing stop until the requester agrees and deposits. A failed test leaves other grounds open.",
+  "facts": {
+    "reasonableBasis": "Bool",
+    "requestSubmitted": "Bool",
+    "estimatedFees": "Nat"
+  },
+  "when": "reasonableBasis and requestSubmitted and estimatedFees > 180",
+  "requires": "estimatedFees > 0",
+  "examples": [
+    {
+      "input": {
+        "reasonableBasis": true,
+        "requestSubmitted": true,
+        "estimatedFees": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reasonableBasis": true,
+        "requestSubmitted": true,
+        "estimatedFees": 180
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableBasis": true,
+        "requestSubmitted": true,
+        "estimatedFees": 181
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reasonableBasis": false,
+        "requestSubmitted": true,
+        "estimatedFees": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableBasis": true,
+        "requestSubmitted": false,
+        "estimatedFees": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableBasis": true,
+        "requestSubmitted": true,
+        "estimatedFees": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableBasis": false,
+        "requestSubmitted": false,
+        "estimatedFees": 50
+      },
+      "supports": false
+    }
+  ]
+}
