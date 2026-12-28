@@ -1,0 +1,97 @@
+{
+  "source": "R3088227L2046:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בית המשפט רשאי, לבקשתו של כל מי שהיה ניצע בהצעת רכש מלאה שהתקבלה כאמור",
+  "effect": "The tendering shareholder may apply to the court for appraisal of the consideration.",
+  "limits": "The court has discretion. The right to apply is not a right to win, and this passage does not decide fair value or the standard for it. The offer must have been accepted under §336(c) or §337(a)/(a1). The cross-references are not read in full here, so fullOfferAccepted is an input the caller must establish. monthsSinceAcceptance counts whole months. The day-level computation of the six-month deadline is not in this passage and is left open. The offeror's exclusion (§338(c)) is modeled only as the condition in §338(d): it bars relief only when the required information was published before the acceptance date. Non-tendering holders and the §341 squeeze-out in private companies are outside this rule.",
+  "facts": {
+    "fullOfferAccepted": "Bool",
+    "isTendering": "Bool",
+    "offerorExclusion": "Bool",
+    "infoPublished": "Bool",
+    "monthsSinceAcceptance": "Nat"
+  },
+  "when": "fullOfferAccepted and isTendering and monthsSinceAcceptance <= 6 and not (offerorExclusion and infoPublished)",
+  "requires": "isTendering",
+  "examples": [
+    {
+      "input": {
+        "fullOfferAccepted": true,
+        "isTendering": true,
+        "offerorExclusion": false,
+        "infoPublished": false,
+        "monthsSinceAcceptance": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fullOfferAccepted": true,
+        "isTendering": true,
+        "offerorExclusion": false,
+        "infoPublished": false,
+        "monthsSinceAcceptance": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullOfferAccepted": true,
+        "isTendering": true,
+        "offerorExclusion": false,
+        "infoPublished": false,
+        "monthsSinceAcceptance": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fullOfferAccepted": true,
+        "isTendering": true,
+        "offerorExclusion": true,
+        "infoPublished": true,
+        "monthsSinceAcceptance": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullOfferAccepted": true,
+        "isTendering": true,
+        "offerorExclusion": true,
+        "infoPublished": false,
+        "monthsSinceAcceptance": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fullOfferAccepted": true,
+        "isTendering": true,
+        "offerorExclusion": false,
+        "infoPublished": true,
+        "monthsSinceAcceptance": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fullOfferAccepted": false,
+        "isTendering": true,
+        "offerorExclusion": false,
+        "infoPublished": false,
+        "monthsSinceAcceptance": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fullOfferAccepted": true,
+        "isTendering": false,
+        "offerorExclusion": false,
+        "infoPublished": false,
+        "monthsSinceAcceptance": 2
+      },
+      "supports": false
+    }
+  ]
+}
