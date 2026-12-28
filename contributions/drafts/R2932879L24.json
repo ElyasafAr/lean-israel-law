@@ -1,0 +1,70 @@
+{
+  "source": "R2932879L24:0238be9b8e31db5ebfb20b669ef48531f32b4d72badd78e667b510cd63b06814",
+  "quote": "בעסקה באשראי שבה סכום האשראי מסולק בתשלומים חדשיים שווים ורצופים, יחושב שיעור הריבית השנתי באחת משתי דרכים אלה בלבד: על פי הנוסחה או לוח מקדמי סילוקין עבור אשראי המסולק בתשלומים חדשיים שווים ורצופים, הכל כמפורט [[בתוספת השניה]].",
+  "effect": "The annual interest rate for this credit is computed only by the formula or the payoff-table method in the second schedule.",
+  "limits": "Applies only to a credit transaction whose credit amount is repaid in consecutive equal monthly installments, with more than one installment. The rule restricts the method of computing the rate; it does not state the rate itself, and it does not choose between the formula and the table. Assumes 'בעסקה באשראי' covers the transaction as defined elsewhere in the regulations, which is not checked here. Does not apply to single-payment credit (§3), other repayment patterns (§5), or indexed credit (§6). The content of the second schedule (formula and tables) is not reproduced or verified. The reading that 'בלבד' excludes the general method of the third schedule is taken from the text, but how §8 (precedence of the regulation text over guidance) interacts with it is not tested. A failed test leaves other grounds open.",
+  "facts": {
+    "creditTransaction": "Bool",
+    "equalMonthlyInstallments": "Bool",
+    "consecutiveInstallments": "Bool",
+    "installmentCount": "Nat"
+  },
+  "when": "creditTransaction and equalMonthlyInstallments and consecutiveInstallments and installmentCount > 1",
+  "requires": "installmentCount > 1",
+  "examples": [
+    {
+      "input": {
+        "creditTransaction": true,
+        "equalMonthlyInstallments": true,
+        "consecutiveInstallments": true,
+        "installmentCount": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditTransaction": true,
+        "equalMonthlyInstallments": true,
+        "consecutiveInstallments": true,
+        "installmentCount": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditTransaction": true,
+        "equalMonthlyInstallments": true,
+        "consecutiveInstallments": true,
+        "installmentCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditTransaction": false,
+        "equalMonthlyInstallments": true,
+        "consecutiveInstallments": true,
+        "installmentCount": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditTransaction": true,
+        "equalMonthlyInstallments": false,
+        "consecutiveInstallments": true,
+        "installmentCount": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditTransaction": true,
+        "equalMonthlyInstallments": true,
+        "consecutiveInstallments": false,
+        "installmentCount": 12
+      },
+      "supports": false
+    }
+  ]
+}
