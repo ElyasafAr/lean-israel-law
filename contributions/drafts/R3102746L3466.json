@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L3466:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "רכב מנועי, למעט טרקטור ומכונה ניידת, ששנת ייצורו 1981 או לאחריה, שבו המנוע בעל הצתה חשמלית, יעמוד בתקנים כמפורט",
+  "effect": "A motor vehicle, other than a tractor or mobile machine, made in 1981 or later with a spark-ignition engine is subject to the radio-interference standards in Part C of the Second Schedule.",
+  "limits": "Formalizes only the scope clause. The standards themselves (Part C of the Second Schedule) are not reproduced, so the effect states an obligation to meet them, not whether any particular vehicle complies. 'Tractor' and 'mobile machine' are not defined here and are modeled as one Bool. 'Spark-ignition' is the translation of 'הצתה חשמלית' and is modeled as a Bool. Model year is assumed to equal 'שנת ייצור'. The wiki text has an editorial correction note ('צ\"ל: בחלק') which is ignored. Other regulations may add exemptions or different rules for specific vehicles. A failed test leaves other grounds open.",
+  "facts": {
+    "motorVehicle": "Bool",
+    "tractorOrMobileMachine": "Bool",
+    "sparkIgnition": "Bool",
+    "modelYear": "Nat"
+  },
+  "when": "motorVehicle and not tractorOrMobileMachine and sparkIgnition and modelYear >= 1981",
+  "requires": "motorVehicle",
+  "examples": [
+    {
+      "input": {
+        "motorVehicle": true,
+        "tractorOrMobileMachine": false,
+        "sparkIgnition": true,
+        "modelYear": 1985
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "tractorOrMobileMachine": false,
+        "sparkIgnition": true,
+        "modelYear": 1981
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "tractorOrMobileMachine": false,
+        "sparkIgnition": true,
+        "modelYear": 1980
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "tractorOrMobileMachine": false,
+        "sparkIgnition": false,
+        "modelYear": 1985
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "tractorOrMobileMachine": true,
+        "sparkIgnition": true,
+        "modelYear": 1990
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": false,
+        "tractorOrMobileMachine": false,
+        "sparkIgnition": true,
+        "modelYear": 1990
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motorVehicle": true,
+        "tractorOrMobileMachine": false,
+        "sparkIgnition": true,
+        "modelYear": 2000
+      },
+      "supports": true
+    }
+  ]
+}

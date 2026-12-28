@@ -1,0 +1,79 @@
+{
+  "source": "R2968540L206:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "מבטח לא יהיה חייב לשלם לפי [[סעיפים 19]] [[או 21(א)]] בקשר לחבות, אם לפני המאורע שגרם למוות או לחבלת הגוף שמהם נובעת החבות בוטלה הפוליסה בהסכמה הדדית או בתוקף הוראה שבפוליסה; אולם לא יהיה לביטול תוקף כלפי הניזוק או שאיריו אלא כעבור עשרים ואחד יום לאחר שניתנה לבעל הפוליסה הודעה בכתב על הביטול.",
+  "effect": "The insurer is not liable under sections 19 or 21(a) for this liability when the policy was cancelled before the injury-causing event by mutual agreement or under a policy term, and written notice of cancellation was given to the policyholder at least 21 days before the event.",
+  "limits": "Covers only subsection (a) of §24, for death or bodily injury events. Assumes §19 or §21(a) would otherwise apply. Written notice is treated as a required input because the 21-day period runs from it. The text does not say how days are counted, and the rule is read as satisfied when exactly 21 days have passed (daysSinceNotice >= 21); this boundary reading is unresolved. Subsection (b) on delivery methods and proof of receipt is omitted. Other cancellation routes (statutory or regulatory cancellation, or cancellation by the insurer without a policy term) are not covered. The rule does not decide other insurer defences or the rights of the injured party under other sections.",
+  "facts": {
+    "cancelledBeforeEvent": "Bool",
+    "cancelledByAgreementOrTerm": "Bool",
+    "writtenNotice": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "cancelledBeforeEvent and cancelledByAgreementOrTerm and writtenNotice and daysSinceNotice >= 21",
+  "requires": "writtenNotice",
+  "examples": [
+    {
+      "input": {
+        "cancelledBeforeEvent": true,
+        "cancelledByAgreementOrTerm": true,
+        "writtenNotice": true,
+        "daysSinceNotice": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cancelledBeforeEvent": true,
+        "cancelledByAgreementOrTerm": true,
+        "writtenNotice": true,
+        "daysSinceNotice": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancelledBeforeEvent": true,
+        "cancelledByAgreementOrTerm": true,
+        "writtenNotice": true,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cancelledBeforeEvent": true,
+        "cancelledByAgreementOrTerm": true,
+        "writtenNotice": false,
+        "daysSinceNotice": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancelledBeforeEvent": false,
+        "cancelledByAgreementOrTerm": true,
+        "writtenNotice": true,
+        "daysSinceNotice": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancelledBeforeEvent": true,
+        "cancelledByAgreementOrTerm": false,
+        "writtenNotice": true,
+        "daysSinceNotice": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancelledBeforeEvent": true,
+        "cancelledByAgreementOrTerm": true,
+        "writtenNotice": true,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    }
+  ]
+}

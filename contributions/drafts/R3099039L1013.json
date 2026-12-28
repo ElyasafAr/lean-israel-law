@@ -1,0 +1,79 @@
+{
+  "source": "R3099039L1013:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "עברו ששה חדשים מיום שנפסל בעל רשיון לפי [[הסעיפים 46]] [[או 47]] ולא ניתן פסק דין לגבי המעשה או המחדל שבגללם נפסל - בטלה הפסילה, אם לא הורה בית המשפט הוראה אחרת.",
+  "effect": "The disqualification is cancelled.",
+  "limits": "Covers only subsection (ב), the six-month rule. Subsection (א), the three-month rule that depends on whether an indictment was filed, is not modeled. Assumes the disqualification was imposed under §46 or §47 only; disqualifications under other sections (for example §51 or §52) are outside this rule. 'Judgment given' is read as any final judgment on the act or omission, including acquittal; the text does not say whether a judgment that does not concern the same act counts. 'Months' is treated as a whole-month count from the date of disqualification; the rule does not say how partial months are counted. The court's 'other order' is modeled as a single flag; the text does not state what form it must take. The rule does not model whether the license is reinstated administratively after cancellation, nor any review under §49 or appeal.",
+  "facts": {
+    "disqualifiedUnder4647": "Bool",
+    "monthsSinceDisqualification": "Nat",
+    "judgmentGiven": "Bool",
+    "courtOrderedOtherwise": "Bool"
+  },
+  "when": "disqualifiedUnder4647 and monthsSinceDisqualification >= 6 and not judgmentGiven and not courtOrderedOtherwise",
+  "requires": "monthsSinceDisqualification >= 6",
+  "examples": [
+    {
+      "input": {
+        "disqualifiedUnder4647": true,
+        "monthsSinceDisqualification": 6,
+        "judgmentGiven": false,
+        "courtOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedUnder4647": true,
+        "monthsSinceDisqualification": 5,
+        "judgmentGiven": false,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedUnder4647": true,
+        "monthsSinceDisqualification": 12,
+        "judgmentGiven": true,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedUnder4647": true,
+        "monthsSinceDisqualification": 8,
+        "judgmentGiven": false,
+        "courtOrderedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedUnder4647": false,
+        "monthsSinceDisqualification": 12,
+        "judgmentGiven": false,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedUnder4647": true,
+        "monthsSinceDisqualification": 7,
+        "judgmentGiven": false,
+        "courtOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedUnder4647": true,
+        "monthsSinceDisqualification": 0,
+        "judgmentGiven": false,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    }
+  ]
+}

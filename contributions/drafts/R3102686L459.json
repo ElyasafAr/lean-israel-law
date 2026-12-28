@@ -1,0 +1,79 @@
+{
+  "source": "R3102686L459:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "בחלק דרך המשמש את הציבור בשטחי חוץ או פנים, המוגבה מן הסביבה הצמודה אליו ב-5 סנטימטרים לפחות, ואין בו אמצעי הגנה מפני מעידה, יתקיימו הוראות",
+  "effect": "The walkway warning requirements of item 20 in the existing-building accessibility table apply to this walkway.",
+  "limits": "Pointer rule: it adopts the requirements of table item 20 (column C, sub-item 20) of the existing-building accessibility regulations, which are not formalized here, so the draft says only that they apply. Assumes the section's scope (existing hospital, schedule 1 context) and that the existing-building regulations are in force. 'Public use' and 'outdoor or indoor' are treated as given inputs; their boundaries are not defined here. 'Raised at least 5 cm above the adjacent surroundings' is modeled as a whole-centimetre measurement; how the height is measured is not addressed. 'Protective means against tripping' is modeled as a single Bool; what counts as adequate protection is left to the referenced table. Other sections of the regulations may impose further duties on the same walkway. A failed test leaves other grounds open.",
+  "facts": {
+    "existingHospital": "Bool",
+    "publicWalkway": "Bool",
+    "raisedCm": "Nat",
+    "hasTripGuard": "Bool"
+  },
+  "when": "existingHospital and publicWalkway and raisedCm >= 5 and not hasTripGuard",
+  "requires": "publicWalkway and raisedCm >= 5",
+  "examples": [
+    {
+      "input": {
+        "existingHospital": true,
+        "publicWalkway": true,
+        "raisedCm": 5,
+        "hasTripGuard": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicWalkway": true,
+        "raisedCm": 4,
+        "hasTripGuard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicWalkway": true,
+        "raisedCm": 8,
+        "hasTripGuard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicWalkway": true,
+        "raisedCm": 10,
+        "hasTripGuard": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicWalkway": false,
+        "raisedCm": 8,
+        "hasTripGuard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": false,
+        "publicWalkway": true,
+        "raisedCm": 8,
+        "hasTripGuard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicWalkway": true,
+        "raisedCm": 0,
+        "hasTripGuard": false
+      },
+      "supports": false
+    }
+  ]
+}

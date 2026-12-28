@@ -1,0 +1,151 @@
+{
+  "source": "R3103918L2242:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "- \"ילד\" - ילד של המבוטח לרבות נכד שכל פרנסתו על המבוטח, ובלבד שנתקיים בהם אחד מאלה:\n:: (1) לא מלאו להם 18 שנים;\n:: (2) לא מלאו להם 20 שנים, ובלבד שעיקר זמנם מוקדש לסיום לימודים במוסד חינוכי על-יסודי או שהם שוחרים במסגרת קדם-צבאית של צבא הגנה לישראל;",
+  "effect": "האדם עונה להגדרת \"ילד\" לפי פסקה (1) או (2).",
+  "limits": "נבדקות רק פסקאות (1) ו-(2) להגדרת \"ילד\". childOfInsured מציין ילד של המבוטח. grandchild ו-fullySupportedByInsured מציינים נכד שכל פרנסתו על המבוטח. ageInYears הוא גילו בשנים שלמות: מתחת ל-18 די בכך, ומתחת ל-20 נדרש גם secondaryStudies, שעיקר זמנו מוקדש לסיום לימודים במוסד חינוכי על-יסודי, או preMilitaryCadet, שהוא שוחר במסגרת קדם-צבאית של צה\"ל. המסלולים עד גיל 21 ו-24 בפסקאות הבאות אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "childOfInsured": "Bool",
+    "grandchild": "Bool",
+    "fullySupportedByInsured": "Bool",
+    "secondaryStudies": "Bool",
+    "preMilitaryCadet": "Bool",
+    "ageInYears": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "((childOfInsured or (grandchild and fullySupportedByInsured)) and (ageInYears < 18 or (ageInYears < 20 and (secondaryStudies or preMilitaryCadet)))) and not otherArrangement",
+  "requires": "childOfInsured or grandchild",
+  "examples": [
+    {
+      "input": {
+        "childOfInsured": true,
+        "grandchild": false,
+        "fullySupportedByInsured": false,
+        "secondaryStudies": false,
+        "preMilitaryCadet": false,
+        "ageInYears": 17,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childOfInsured": false,
+        "grandchild": false,
+        "fullySupportedByInsured": false,
+        "secondaryStudies": false,
+        "preMilitaryCadet": false,
+        "ageInYears": 17,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childOfInsured": false,
+        "grandchild": true,
+        "fullySupportedByInsured": true,
+        "secondaryStudies": false,
+        "preMilitaryCadet": false,
+        "ageInYears": 17,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childOfInsured": false,
+        "grandchild": true,
+        "fullySupportedByInsured": false,
+        "secondaryStudies": false,
+        "preMilitaryCadet": false,
+        "ageInYears": 17,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childOfInsured": false,
+        "grandchild": false,
+        "fullySupportedByInsured": true,
+        "secondaryStudies": false,
+        "preMilitaryCadet": false,
+        "ageInYears": 17,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childOfInsured": true,
+        "grandchild": false,
+        "fullySupportedByInsured": false,
+        "secondaryStudies": false,
+        "preMilitaryCadet": false,
+        "ageInYears": 18,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childOfInsured": true,
+        "grandchild": false,
+        "fullySupportedByInsured": false,
+        "secondaryStudies": true,
+        "preMilitaryCadet": false,
+        "ageInYears": 18,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childOfInsured": true,
+        "grandchild": false,
+        "fullySupportedByInsured": false,
+        "secondaryStudies": false,
+        "preMilitaryCadet": true,
+        "ageInYears": 19,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childOfInsured": true,
+        "grandchild": false,
+        "fullySupportedByInsured": false,
+        "secondaryStudies": true,
+        "preMilitaryCadet": false,
+        "ageInYears": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childOfInsured": true,
+        "grandchild": false,
+        "fullySupportedByInsured": false,
+        "secondaryStudies": false,
+        "preMilitaryCadet": true,
+        "ageInYears": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childOfInsured": true,
+        "grandchild": false,
+        "fullySupportedByInsured": false,
+        "secondaryStudies": false,
+        "preMilitaryCadet": false,
+        "ageInYears": 17,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

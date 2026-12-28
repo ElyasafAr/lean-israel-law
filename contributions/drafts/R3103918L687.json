@@ -1,0 +1,163 @@
+{
+  "source": "R3103918L687:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "אישה המבוטחת לפי [[סעיף 40]] שנקבעה לה דרגת אי-כושר בשיעור 100% וניתן לה אישור רפואי שלפיו היא אינה מסוגלת לטפל בילדה, ישולם בעד היילוד תשלום מיוחד, לפי תנאים ושיעורים שיקבע השר, באישור ועדת העבודה והרווחה; התשלום המיוחד ישולם לבן זוגה של האישה - בגובה דמי לידה המחושבים לפי [[סעיף 49(ה)(3)]], ואם האישה היא הורה עצמאי - לאישה;",
+  "effect": "האדם הנבדק הוא מי שהסעיף קובע שישולם לו התשלום המיוחד בעד היילוד.",
+  "limits": "insuredUnderSection40 מציין אישה המבוטחת לפי סעיף 40. incapacityPercent הוא דרגת אי-הכושר שנקבעה לה, באחוזים; נדרשת דרגה של 100%. medicalCertificate מציין אישור רפואי, כהגדרתו בסעיף, שלפיו אינה מסוגלת לטפל בילדה. prescribedConditionsMet מציין שמתקיימים התנאים שקבע השר. singleParent מציין שהאישה היא הורה עצמאי כהגדרתו בסעיף; אז התשלום הוא לאישה, payeeIsWoman, ובכל מקרה אחר לבן זוגה, payeeIsPartner. גובה התשלום אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "insuredUnderSection40": "Bool",
+    "medicalCertificate": "Bool",
+    "prescribedConditionsMet": "Bool",
+    "singleParent": "Bool",
+    "payeeIsWoman": "Bool",
+    "payeeIsPartner": "Bool",
+    "incapacityPercent": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(insuredUnderSection40 and medicalCertificate and prescribedConditionsMet and incapacityPercent == 100 and ((singleParent and payeeIsWoman) or (not singleParent and payeeIsPartner))) and not otherArrangement",
+  "requires": "insuredUnderSection40 and medicalCertificate",
+  "examples": [
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": true,
+        "singleParent": false,
+        "payeeIsWoman": false,
+        "payeeIsPartner": true,
+        "incapacityPercent": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredUnderSection40": false,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": true,
+        "singleParent": false,
+        "payeeIsWoman": false,
+        "payeeIsPartner": true,
+        "incapacityPercent": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": false,
+        "prescribedConditionsMet": true,
+        "singleParent": false,
+        "payeeIsWoman": false,
+        "payeeIsPartner": true,
+        "incapacityPercent": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": false,
+        "singleParent": false,
+        "payeeIsWoman": false,
+        "payeeIsPartner": true,
+        "incapacityPercent": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": true,
+        "singleParent": false,
+        "payeeIsWoman": false,
+        "payeeIsPartner": false,
+        "incapacityPercent": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": true,
+        "singleParent": false,
+        "payeeIsWoman": false,
+        "payeeIsPartner": true,
+        "incapacityPercent": 99,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": true,
+        "singleParent": false,
+        "payeeIsWoman": false,
+        "payeeIsPartner": true,
+        "incapacityPercent": 101,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": true,
+        "singleParent": true,
+        "payeeIsWoman": false,
+        "payeeIsPartner": true,
+        "incapacityPercent": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": true,
+        "singleParent": true,
+        "payeeIsWoman": true,
+        "payeeIsPartner": false,
+        "incapacityPercent": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": true,
+        "singleParent": false,
+        "payeeIsWoman": true,
+        "payeeIsPartner": false,
+        "incapacityPercent": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredUnderSection40": true,
+        "medicalCertificate": true,
+        "prescribedConditionsMet": true,
+        "singleParent": false,
+        "payeeIsWoman": false,
+        "payeeIsPartner": true,
+        "incapacityPercent": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
