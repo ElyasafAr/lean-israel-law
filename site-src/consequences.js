@@ -148,7 +148,7 @@ function pair(parent,p) {
   if (p.firstWitness) {
     proofs.push("FirstReview.effective" + p.id, "scope" + p.id, p.id === 14 ? "noticeAndKnowledge" : "grossAndPayable");
   }
-  if (p.review?.winner || (/^(zjoin|xplan|xlaw)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
+  if (p.review?.winner || (/^(zjoin|xplan|xlaw|ydeep)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
   if (p.review?.projection) proofs.push("joint" + p.id);
   if (p.review?.condition && !applied) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
   add(parent,"pre","Consequences.lean  ·  " + proofs.join("  ·  "));
@@ -173,6 +173,7 @@ function interactions(row,key) {
   add(row,"a",tr("קישור לכלל","Link to rule"),"link").href = "?rule=" + key;
   const labels = {
     same:tr("באותו מקור","Same source"), cross:tr("במקור אחר","Different source"),
+    followup:tr("בדיקה נוספת","Follow-up"), control:tr("ביקורת","Control"),
     opposite:tr("סוגי תוצאה מנוגדים","Opposing modes"), adjacent:tr("סעיף סמוך","Adjacent section")
   };
   add(row,"h3",tr("השוואות מוצעות לבדיקה","Suggested comparisons for review"));
@@ -209,10 +210,10 @@ function interactions(row,key) {
   }
 }
 function coverage() {
-  const s=data.summary, c=data.candidates, r=data.references, x=data.extension, t=data.triples.summary;
+  const s=data.summary, c=data.candidates, r=data.references, x=data.followup, t=data.triples.summary;
   el("reach").textContent=tr(
-    `לכל אחת מ־${num(s.drafts)} הטיוטות בדקנו השוואות באותו מקור ובמקור נוסף. המיפוי המפורש של תוצאות מנוגדות התרחב מ־${x.previous} ל־${s.opposed_rules} טיוטות. ל־${num(s.drafts-s.opposed_rules)} עדיין לא מופה כלל מנוגד. רק המיפויים המפורשים נספרים בבדיקת הסתירות.`,
-    `Every one of the ${num(s.drafts)} drafts was compared within its source and across sources. Explicit opposing outcomes now cover ${s.opposed_rules} drafts, up from ${x.previous}. For ${num(s.drafts-s.opposed_rules)} drafts we have no modeled opponent. Only explicit mappings enter the conflict count.`);
+    `לכל אחת מ־${num(x.investigated)} הטיוטות שנותרו ללא כלל מנוגד בחרנו השוואה נוספת. התקבלו ${num(c.followup.pairs)} זוגות חדשים, ב־${c.followup.linked} מהם קישרנו קלטים לפי שמותיהם. בנפרד, בדיקת המקורות הוסיפה תוצאות מנוגדות ל־${x.additional} טיוטות. הכיסוי עלה מ־${x.previous} ל־${num(s.opposed_rules)}. ל־${num(x.remaining)} אין עדיין כלל מנוגד במודל.`,
+    `Each of the ${num(x.investigated)} previously unmatched drafts received another comparison. That produced ${num(c.followup.pairs)} distinct new pairs, ${c.followup.linked} with proposed input matches. Separately, source review established opposing outcomes for ${x.additional} more drafts, raising coverage from ${x.previous} to ${num(s.opposed_rules)}. We still have no modeled opponent for ${num(x.remaining)} drafts.`);
   const box=clear("layers");
   for (const [n,title,body] of [
     [c.pairs,tr("זוגות להשוואה","Candidate pairs"),tr(
@@ -276,11 +277,13 @@ function list(keep = new Set()) {
   const x = data.expansion;
   const opposed = new Set(data.pairs.flatMap(p => p.keys));
   const rules = {rules:Object.keys(data.rules),
+                 cohort:Object.keys(data.rules).filter(k=>data.rules[k].followup),
                  linked:[...new Set(data.bridges.flatMap(p => p.keys))].sort(),
                  unmapped:Object.keys(data.rules).filter(k => !opposed.has(k)), newRules:data.update.rules, expandedRules:x.rules,
                  batchRules:x.batch.added, repairs:x.batch.repairs}[filter.value];
   const batch = new Set(x.batch.added);
   const items = rules || data.pairs.filter(p => {
+    if (filter.value === "followup") return data.followup.pairs.includes(p.id);
     if (filter.value === "extended") return data.extension.pairs.includes(p.id);
     if (filter.value === "expansion") return x.pairs.includes(p.id);
     if (filter.value === "batchPairs") return p.keys.some(k => batch.has(k));
@@ -294,7 +297,7 @@ function list(keep = new Set()) {
   for (const pair of data.pairs) {
     if (names[pair.atom]) continue;
     const [a,b] = pair.keys.map(byId);
-    const english = pair.atom.replace(/^(zjoin|xlaw|xplan)\./, "").replace(/[._]/g," ");
+    const english = pair.atom.replace(/^(zjoin|xlaw|xplan|ydeep)\./, "").replace(/[._]/g," ");
     const hebrew = a.title + " §" + a.section + " · " + (a.title === b.title ? "" : b.title + " ") + "§" + b.section;
     names[pair.atom] = tr(hebrew, english.charAt(0).toUpperCase() + english.slice(1));
   }
@@ -449,7 +452,7 @@ try {
   input.oninput = filter.onchange = () => { limit = 30; list(); };
   el("reset").onclick = () => { input.value = ""; filter.value = "reviewed"; filter.onchange(); };
   el("more").onclick = () => { limit += 50; list(expanded()); };
-  for (const [id,value] of [["all","rules"],["linked","linked"],["extended","extended"],["batch-rules","batchRules"],["batch-pairs","batchPairs"],["repairs","repairs"],["expansion","expansion"],["reviewed","reviewed"],["scoped","scoped"],["new-pairs","newPairs"],["new-rules","newRules"]]) {
+  for (const [id,value] of [["all","rules"],["linked","linked"],["extended","extended"],["followup","followup"],["cohort","cohort"],["batch-rules","batchRules"],["batch-pairs","batchPairs"],["repairs","repairs"],["expansion","expansion"],["reviewed","reviewed"],["scoped","scoped"],["new-pairs","newPairs"],["new-rules","newRules"]]) {
     el(id).onclick = () => {
       input.value = "";
       filter.value = value;

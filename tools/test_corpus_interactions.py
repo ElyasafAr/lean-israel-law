@@ -23,7 +23,15 @@ class CrossRuleEvidence(unittest.TestCase):
             self.assertEqual(audit["triples"],triples)
             self.assertEqual(audit["digest"],refs["digest"])
             self.assertEqual(set(audit["rules"]),set(refs["coverage"]))
-            self.assertEqual(len(screen["pairs"]),18090)
+            self.assertEqual(len(screen["pairs"]),24549)
+            prior = {tuple(p["keys"]) for p in screen["pairs"][:18090]}
+            extra = screen["pairs"][18090:]
+            self.assertEqual(len(prior | {tuple(p["keys"]) for p in extra}),24549)
+            subjects = [k for p in extra for k,label,_ in p["selected"] if label=="followup"]
+            self.assertEqual(len(subjects),6950)
+            self.assertEqual(set(subjects),{k for k,r in audit["rules"].items() if r.get("followup")})
+            self.assertEqual(sum(bool(p["links"]) for p in extra),852)
+            self.assertEqual(sum(p["models"]["11"] is None for p in extra),120)
             self.assertEqual(sum(audit["candidates"]["mode_pairs"].values()),28990305)
             self.assertEqual(archive.read("Candidates.lean").count(b"theorem pair"),4*len(screen["pairs"]))
             self.assertIn(b"duringDay_both",archive.read("References.lean"))

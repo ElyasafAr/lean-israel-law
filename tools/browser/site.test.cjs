@@ -1377,6 +1377,11 @@ for (const language of ["he", "en"]) {
     assert.equal(await rows.count(), report.summary.baseline.open);
     await p.click("#audit-all");
     assert.match(await p.innerText("#audit-count"), /7,615/);
+    await p.click("#audit-followup");
+    assert.ok((await p.innerText("#audit-count")).endsWith(String(report.followup.pairs.length)));
+    await p.click("#audit-cohort");
+    assert.match(await p.innerText("#audit-count"), /6,950/);
+    assert.match(await p.innerText("#audit-gap"), /transition_gap/);
     await p.click("#audit-extended");
     assert.ok((await p.innerText("#audit-count")).endsWith(String(report.extension.pairs.length)));
     await p.click("#audit-linked");

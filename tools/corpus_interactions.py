@@ -11,7 +11,7 @@ import re
 import subprocess
 
 import z3
-from consequence_audit import BITS, GROUPS, DIRECTORY
+from consequence_audit import BITS, GROUPS, DIRECTORY, read_catalog
 from interaction_screen import read_all, terms
 from rule_drafts import compile_rule
 from validation import ROOT, require
@@ -123,7 +123,12 @@ def select(drafts, modes, polarities):
     norm = {k:math.sqrt(sum(weight[t] for t in sorted(ts) if t in weight)) or 1 for k,ts in vocab.items()}
     line = {k:int(k.split("L")[1]) for k in drafts}
     src = {k:k.split("L")[0] for k in drafts}
+    # Freeze the pre-review nominations. Additional comparisons never displace them.
+    _, _, edges = read_catalog(drafts)
+    unmatched = drafts.keys() - {e[f] for e in edges if not e["atom"].startswith("ydeep.")
+                                 for f in ("winner","loser")}
     choices = defaultdict(list)
+    alternatives = {}
     for k in drafts:
         scores = Counter()
         for t in sorted(vocab[k] & weight.keys()):
@@ -137,15 +142,39 @@ def select(drafts, modes, polarities):
             for label in (["same"] if same else ["cross"]) + (["opposite"] if polarities[modes[k],modes[peer]] else []):
                 if label not in best or rank>best[label]:
                     best[label] = rank
+        if k in unmatched:
+            # Rank by opposing modes first, then an unambiguous input match and lexical score.
+            ranked = sorted(scores, key=lambda q: (bool(polarities[modes[k],modes[q]]),
+                            scores[q]/norm[q], q), reverse=True)[:64]
+            alternatives[k] = sorted(ranked, key=lambda q: (
+                bool(polarities[modes[k],modes[q]]), bool(bridges(drafts[k], drafts[q])),
+                scores[q]/norm[q], q), reverse=True)
         if "same" not in best:
             # Transparent adjacency control when no lexical overlap exists.
             other = min((q for q in sources[src[k]] if q!=k), key=lambda q:(abs(line[k]-line[q]),q))
             best["adjacent"] = (0,other)
         for label,(score,peer) in best.items():
             choices[tuple(sorted((k,peer)))].append([k,label,round(score,5)])
+    extra = defaultdict(list)
+    for k, peers in alternatives.items():
+        def unused(q):
+            return q != k and tuple(sorted((k,q))) not in choices
+
+        peer = next((q for q in peers if unused(q)), None)
+        label = "followup"
+        if peer is None:
+            label = "control"
+            peer = min((q for q in drafts if unused(q)),
+                       key=lambda q: (src[k] != src[q],abs(line[k]-line[q]),q))
+        pair = tuple(sorted((k,peer)))
+        score = sum(weight[t] for t in sorted(vocab[k] & vocab[peer] & weight.keys()))
+        extra[pair].append([k,label,round(score/(norm[k]*norm[peer]),5)])
     for a,b in sorted(choices):
         signals = sorted(vocab[a] & vocab[b] & weight.keys(),key=lambda t:(-weight[t],t))
         yield a,b,choices[a,b],signals[:5]
+    for a,b in sorted(extra):
+        signals = sorted(vocab[a] & vocab[b] & weight.keys(),key=lambda t:(-weight[t],t))
+        yield a,b,extra[a,b],signals[:5]
 
 
 def probe(keys, drafts, expressions, links, i, code):
@@ -217,6 +246,9 @@ def run(dest):
                    excluded=sum(r["models"]["11"] is None for r in records),
                    opposed_joint=sum(bool(r["opposing"]) and r["models"]["11"] is not None for r in records))
     require({s[0] for r in records for s in r["selected"]} == drafts.keys(),"Untested draft")
+    extra = [r for r in records if r["selected"][0][1] in ("followup","control")]
+    summary["followup"] = dict(pairs=len(extra), linked=sum(bool(r["links"]) for r in extra),
+                               excluded=sum(r["models"]["11"] is None for r in extra))
     print(summary,flush=True)
     code.extend(["end Candidates", "end Consequences"])
     path = dest/"Candidates.lean"

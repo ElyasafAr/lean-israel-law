@@ -53,6 +53,7 @@ class PriorityVectors(unittest.TestCase):
     def setUpClass(cls):
         data = json.loads((ROOT / "site-src/consequences-data.json").read_text(encoding="utf-8"))
         cls.groups = defaultdict(list)
+        cls.added = len(data["followup"]["pairs"])
         cls.links = defaultdict(list)
         for key, rule in data["rules"].items():
             for mode, atom in rule["conclusions"]:
@@ -62,7 +63,7 @@ class PriorityVectors(unittest.TestCase):
         cls.edges = approved_edges()
 
     def test_all_trigger_vectors(self):
-        self.assertEqual(len(self.links), 570)
+        self.assertEqual(len(self.links), 570 + self.added)
         lean = [(ROOT / "tools/Consequences.lean").read_text(encoding="utf-8")]
         count = 0
         for atom, links in self.links.items():
@@ -77,7 +78,7 @@ class PriorityVectors(unittest.TestCase):
                     wanted = ", ".join(str(k in target).lower() for k in above)
                     lean.append(f"example : [{observed}] = [{wanted}] := by decide +kernel")
                 count += 1
-        self.assertEqual(count, 2480)
+        self.assertEqual(count, 2480 + 4*self.added)
         lean.append("end Consequences")
         subprocess.run(["lean", "-DwarningAsError=true", "--stdin"], cwd=ROOT,
                        input="\n".join(lean), text=True, check=True, timeout=120)
