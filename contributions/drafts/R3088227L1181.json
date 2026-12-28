@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L1181:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "חייב, לפי דרישה של בעל מניה, אחד או יותר, שלו עשרה אחוזים לפחות מכוח ההצבעה בחברה, להמציא לו הודעה מאושרת בידי רואה החשבון המבקר של החברה",
+  "effect": "The board must give this shareholder a certified notice of director payments.",
+  "limits": "Applies only where the company is not a reporting entity and must appoint a statutory auditor, and the demand comes from one or more shareholders together holding at least 10% of voting power (aggregation assumed from 'אחד או יותר'). The notice covers payments in each of the last three years for which financial statements were prepared, including payments by subsidiaries where the director is an office holder there. Subsection (ב) lets the board refuse a demand it finds was made in bad faith; this draft does not cover refusals and models a bad-faith finding only as a blocking condition. The effect does not address the standard for bad faith, deadlines, procedure, or the company's own defenses. Assumes the definitions of 'תאגיד מדווח' and 'רואה חשבון מבקר' from elsewhere in the Act and that the pinned revision is current. The rule for reporting companies is not assessed here.",
+  "facts": {
+    "nonReportingCompany": "Bool",
+    "mustAppointAuditor": "Bool",
+    "votingSharePercent": "Nat",
+    "badFaithFinding": "Bool"
+  },
+  "when": "nonReportingCompany and mustAppointAuditor and votingSharePercent >= 10 and not badFaithFinding",
+  "requires": "votingSharePercent >= 10",
+  "examples": [
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "mustAppointAuditor": true,
+        "votingSharePercent": 10,
+        "badFaithFinding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "mustAppointAuditor": true,
+        "votingSharePercent": 9,
+        "badFaithFinding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "mustAppointAuditor": true,
+        "votingSharePercent": 50,
+        "badFaithFinding": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "mustAppointAuditor": true,
+        "votingSharePercent": 25,
+        "badFaithFinding": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonReportingCompany": false,
+        "mustAppointAuditor": true,
+        "votingSharePercent": 15,
+        "badFaithFinding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "mustAppointAuditor": false,
+        "votingSharePercent": 15,
+        "badFaithFinding": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonReportingCompany": true,
+        "mustAppointAuditor": true,
+        "votingSharePercent": 0,
+        "badFaithFinding": false
+      },
+      "supports": false
+    }
+  ]
+}
