@@ -101,7 +101,7 @@ formatted draft. Every ID belongs to one account.
 |---|---|---|
 | GET | `/mode` | Reports preview mode. Public deployments also report `public` and whether a guest `session` is active. |
 | POST / DELETE | `/session` | Public deployments accept `{}` with a matching HTTPS Origin. Start or reuse a browser session, or revoke it. Returns 200. |
-| GET | `/tasks?size=5` | Offers one batch with ordered keys, pinned text, source links, paths and templates. No reservation. |
+| GET | `/tasks?size=5` | Defaults to five related sections. Offers one batch with ordered keys, pinned text, source links, paths and templates. No reservation. |
 | GET | `/findings/{finding_id}` | Returns one record from the bundled evidence snapshot. Available to guests before a session starts. |
 | POST | `/findings` | Accepts `finding` (64-character evidence ID), `publish:true`, and `report` with `text` (5–3,000 characters) and `source` (5–600). A public display name requires both `credit` and `creditConsent:true`. |
 | POST | `/claim` | Accepts `{"keys":[...],"publish":true}`. Returns the assignment ID and a status location. |

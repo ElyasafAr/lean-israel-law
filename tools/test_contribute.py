@@ -101,14 +101,14 @@ class DraftTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=queue.ROOT) as temp, patch.object(queue, "DRAFTS", Path(temp)), \
                 patch.object(queue, "gh", side_effect=AssertionError), contextlib.redirect_stdout(io.StringIO()):
             one = {self.key: self.section}
-            queue.start(one, set(), offline=True, claim=False)
+            queue.start(one, set(), offline=True, claim=False, size=1)
             path = Path(temp) / f"{self.key}.json"
             self.assertEqual(read_draft(path)["source"], self.section["source"])
             path.write_text("work in progress")
-            queue.start(one, set(), offline=True, claim=False)
+            queue.start(one, set(), offline=True, claim=False, size=1)
             self.assertEqual(path.read_text(), "work in progress")
             with self.assertRaises(ValueError):
-                queue.start(one, {self.key}, offline=True, claim=False)
+                queue.start(one, {self.key}, offline=True, claim=False, size=1)
 
     def test_priority_expiration_and_concurrent_claim(self):
         now = datetime(2026, 12, 12, tzinfo=timezone.utc)
@@ -119,9 +119,9 @@ class DraftTests(unittest.TestCase):
                                     issue(3, pull_request={}), issue(4, title="misc"), issue(6)], now)
         self.assertEqual(active[self.key]["number"], 6)
         one = {self.key: self.section}
-        self.assertEqual(queue.choose(one, set(), active, "a"), [self.key])
+        self.assertEqual(queue.choose(one, set(), active, "a", size=1), [self.key])
         with self.assertRaises(ValueError):
-            queue.choose(one, set(), active, "b")
+            queue.choose(one, set(), active, "b", size=1)
         with patch.object(queue, "claims", return_value=active), \
                 patch.object(queue, "gh", return_value="https://github.com/test/issues/7"), \
                 contextlib.redirect_stderr(io.StringIO()), self.assertRaisesRegex(ValueError, "not confirmed"):
@@ -142,7 +142,7 @@ class DraftTests(unittest.TestCase):
     def test_skip_consolidations_and_repealed_items(self):
         for label in ("@ 2. : ((הנוסח שולב))", "@ 29. (תיקון: תשכ״ד) : (((בוטל).))"):
             with self.subTest(label=label), self.assertRaises(ValueError):
-                queue.choose({"R1L2": dict(text=label)}, set(), {}, None)
+                queue.choose({"R1L2": dict(text=label)}, set(), {}, None, size=1)
 
     def test_amendment_comments_before_consolidation_notices(self):
         # Insolvency Law §§359–372 use comments on both sides of the colon.
@@ -244,6 +244,22 @@ class BatchTests(unittest.TestCase):
     def issue(self, keys, number=12):
         return dict(number=number, owner="volunteer", title="[Lean] " + " ".join(keys),
                     state="open", created_at=datetime.now(timezone.utc).isoformat())
+
+    def test_default_five_and_explicit_single(self):
+        with tempfile.TemporaryDirectory(dir=queue.ROOT) as temp, \
+                patch.object(queue, "DRAFTS", Path(temp)), \
+                patch.object(queue, "inventory", return_value=self.group), \
+                patch.object(queue, "gh", side_effect=AssertionError), \
+                patch("sys.argv", ["contribute.py", "start", "--offline"]), \
+                contextlib.redirect_stdout(io.StringIO()):
+            queue.main()
+            files = [k for k in self.keys if (Path(temp) / f"{k}.json").exists()]
+            self.assertEqual(len(files), 5)
+            self.assertIn(files, list(queue.batches(self.group, self.keys, 5)))
+        one = {self.keys[0]: self.group[self.keys[0]]}
+        with self.assertRaisesRegex(ValueError, "--size 1"):
+            queue.choose(one, set(), {}, None)
+        self.assertEqual(queue.choose(one, set(), {}, None, size=1), self.keys[:1])
 
     def test_start_exact_sizes_and_no_publication(self):
         for size in queue.SIZES:

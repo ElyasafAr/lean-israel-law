@@ -137,7 +137,7 @@ for (const language of ["he", "en"]) {
       assert.equal(url.pathname, "/");
       assert.deepEqual([...url.searchParams], [["lang", lang], ["size", String(size)]]);
     }
-    assert.ok(await option(1).isChecked());
+    assert.ok(await option(5).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       configurable: true, value: { writeText: async value => { window.copiedTask = value; } }
     }));
@@ -154,7 +154,7 @@ for (const language of ["he", "en"]) {
       assert.match(task, language === "he" ? /בקשו אישור/ : /Ask before posting/);
       if (size === 1) {
         assert.match(task, language === "he" ? /סעיף אחד/ : /one section/);
-        assert.doesNotMatch(task, /--size/);
+        assert.match(task, /start --size 1\b/);
       } else {
         assert.ok(task.includes("python3 tools/contribute.py start --size " + size));
         assert.ok(task.includes(language === "he" ? size + " סעיפים קשורים מאותו חוק"
@@ -166,7 +166,7 @@ for (const language of ["he", "en"]) {
     await page.goto(base+"review.html#contribute");
     assert.equal(await page.getAttribute("[data-history]","href"),
       "https://volunteer-production-9d45eae4.up.railway.app/?lang="+language+"#history");
-    assert.ok(await option(1).isChecked());
+    assert.ok(await option(5).isChecked());
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       value: { writeText: async () => { throw Error("denied"); } }
     }));

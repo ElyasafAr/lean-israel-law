@@ -21,7 +21,9 @@ The [homepage](https://matanpaul.github.io/lean-israel-law/#community) automatic
 thanks recent community authors of merged PRs, including code and rule drafts.
 See [credit preferences](CONTRIBUTING.md#homepage-credit) to opt out.
 
-## Help with one section
+<a id="help-with-one-section"></a>
+
+## Help with related sections
 
 [Open the volunteer workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en)
 to pick sections, submit drafts and follow reviewer feedback in the same
@@ -32,11 +34,11 @@ Paste it into Codex, Claude Code, Gemini CLI or another coding assistant.
 You can also copy this message directly.
 
 ```text
-Help me contribute one section to https://github.com/matanpaul/lean-israel-law. Open a clean checkout, read AGENTS.md and follow the volunteer task. Use only my existing tools and subscription. Show me the draft and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft file.
+Help me contribute five related sections in one PR to https://github.com/matanpaul/lean-israel-law. Open a clean checkout, read AGENTS.md and follow the volunteer task. Use only my existing tools and subscription. Show me the drafts and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft files.
 ```
 
-One section is the default. For a larger assignment, replace “one section”
-with “5 related sections in one PR” or “10 related sections in one PR”.
+Five related sections are the default. Choose one section for a smaller
+assignment or ten for a larger one. If a full group is unavailable, try one section.
 The [CLI](contributions/README.md#choose-an-assignment) groups consecutive
 sections from the same law. You choose whether to share the drafts.
 You can also [review the wording yourself](https://matanpaul.github.io/lean-israel-law/review.html#help).

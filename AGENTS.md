@@ -5,9 +5,8 @@ follow their request without reserving a task. Speak the volunteer’s language.
 Handle the technical steps yourself. Never ask them to paste credentials.
 
 1. **Pick the requested size.** Use a clean, current checkout. Run
-   `python3 tools/contribute.py start` for one section (the default). If the
-   volunteer requests five or ten related sections in one PR, append `--size 5`
-   or `--size 10`. Use the same size with `--offline` if GitHub is unavailable.
+   `python3 tools/contribute.py start` for five related sections in one PR
+   (the default). For one or ten sections, append `--size 1` or `--size 10`. Use the same size with `--offline` if GitHub is unavailable.
    Add `--claim` only with prior consent to open one public issue. Preserve the
    printed keys in source order, all file paths and any issue number. If there
    is no full batch, report that instead of combining unrelated sections.

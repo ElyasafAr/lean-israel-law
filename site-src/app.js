@@ -116,11 +116,11 @@
       const single = size === "1";
       if (root.lang === "he") {
         const scope = single ? "סעיף אחד" : `${size} סעיפים קשורים מאותו חוק`;
-        const batch = single ? "" : ` בשלב בחירת הסעיפים הריצו python3 tools/contribute.py start --size ${size} והכינו טיוטה נפרדת לכל סעיף להגשה יחד בבקשת משיכה אחת.`;
+        const batch = single ? " הריצו python3 tools/contribute.py start --size 1 כדי לבחור סעיף אחד." : ` בשלב בחירת הסעיפים הריצו python3 tools/contribute.py start --size ${size} והכינו טיוטה נפרדת לכל סעיף להגשה יחד בבקשת משיכה אחת.`;
         return `עזרו לי לתרום ${scope} לפרויקט ${repo}. פתחו עותק נקי, קראו את AGENTS.md ובצעו את משימת ההתנדבות.${batch} השתמשו רק בכלים ובמינוי הקיימים שלי. הציגו לי בעברית את ${single ? "הטיוטה" : "כל הטיוטות"} ומה נבדק. בקשו אישור לפני כל פרסום ב־GitHub. אם אין גישה, החזירו לי את ${single ? "קובץ הטיוטה" : "קובצי הטיוטות"}.`;
       }
       const scope = single ? "one section" : `${size} related sections from the same law`;
-      const batch = single ? "" : ` For the selection step, run python3 tools/contribute.py start --size ${size} and prepare one draft per section for a single pull request.`;
+      const batch = single ? " Run python3 tools/contribute.py start --size 1 to select one section." : ` For the selection step, run python3 tools/contribute.py start --size ${size} and prepare one draft per section for a single pull request.`;
       return `Help me contribute ${scope} to ${repo}. Open a clean checkout, read AGENTS.md and follow the volunteer task.${batch} Use only my existing tools and subscription. Show me ${single ? "the draft" : "each draft"} and checks in plain English. Ask before posting anything on GitHub. If access is unavailable, give me the draft ${single ? "file" : "files"}.`;
     }
     const clearFeedback = () => status.replaceChildren();
