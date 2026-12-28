@@ -1,0 +1,87 @@
+{
+  "source": "R3099039L1311:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "נוהג רכב המתקרב למפגש מסילת ברזל ואינו עוצר רכבו לפני המסילה באחת הנסיבות המפורטות להלן",
+  "effect": "A driver who approaches a railway crossing and does not stop before the track commits the offence in §65(a) when at least one listed circumstance exists.",
+  "limits": "Covers only the first branch of §65(a), the driver who does not stop before the track. The second branch, continuing after stopping while the circumstances still exist, is not modelled, so supports=false for a driver who stopped does not mean no offence. The text lists circumstances as (1) a warning signal given, (2) a barrier blocking or moving toward blocking the road, (3) a train visible, audible or sounding a warning. The meaning of 'perceptible' in fact trainPerceptible is an unresolved reading of (3). §65(b) lets the court waive the minimum prison term, so this draft concerns liability, not sentence. Mental state, general defences and other traffic-law rules are not analysed. The fine amount is quoted from the statute text and its currency is not checked.",
+  "facts": {
+    "approachingCrossing": "Bool",
+    "doesNotStop": "Bool",
+    "trainApproachSignal": "Bool",
+    "barrierBlocking": "Bool",
+    "trainPerceptible": "Bool"
+  },
+  "when": "approachingCrossing and doesNotStop and (trainApproachSignal or barrierBlocking or trainPerceptible)",
+  "requires": "approachingCrossing",
+  "examples": [
+    {
+      "input": {
+        "approachingCrossing": true,
+        "doesNotStop": true,
+        "trainApproachSignal": true,
+        "barrierBlocking": false,
+        "trainPerceptible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "doesNotStop": true,
+        "trainApproachSignal": false,
+        "barrierBlocking": true,
+        "trainPerceptible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "doesNotStop": true,
+        "trainApproachSignal": false,
+        "barrierBlocking": false,
+        "trainPerceptible": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "doesNotStop": true,
+        "trainApproachSignal": false,
+        "barrierBlocking": false,
+        "trainPerceptible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approachingCrossing": false,
+        "doesNotStop": true,
+        "trainApproachSignal": true,
+        "barrierBlocking": true,
+        "trainPerceptible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "doesNotStop": false,
+        "trainApproachSignal": true,
+        "barrierBlocking": true,
+        "trainPerceptible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approachingCrossing": true,
+        "doesNotStop": true,
+        "trainApproachSignal": true,
+        "barrierBlocking": true,
+        "trainPerceptible": true
+      },
+      "supports": true
+    }
+  ]
+}

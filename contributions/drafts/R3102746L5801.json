@@ -1,0 +1,79 @@
+{
+  "source": "R3102746L5801:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ימציא את רשיונו לרשות הרישוי תוך שבעה ימים מיום המסירה",
+  "effect": "The holder must submit the licence to the licensing authority within seven days of service of the conditions decision.",
+  "limits": "Covers only subsection (א) of §553, for a licence holder who was served a decision imposing conditions under section 53 of the Ordinance. Assumes the seven-day period is counted from the service date given as daysSinceService, and that service occurred as the rule requires. Models the alternative period only as a flag: the passage allows the authority to set another period in its decision, but does not say whether that period may be shorter or longer, so the rule is treated as not applying whenever a period was set. Omits the general surrender duties in §557 and any consequences of late submission. Does not model subsection (ב), the authority's duty to return the licence after recording conditions. Whether 'days' means calendar days is not stated in this passage.",
+  "facts": {
+    "conditionsServed": "Bool",
+    "licenceHeldByHolder": "Bool",
+    "authorityPeriodSet": "Bool",
+    "daysSinceService": "Nat"
+  },
+  "when": "conditionsServed and licenceHeldByHolder and not authorityPeriodSet and daysSinceService <= 7",
+  "requires": "licenceHeldByHolder",
+  "examples": [
+    {
+      "input": {
+        "conditionsServed": true,
+        "licenceHeldByHolder": true,
+        "authorityPeriodSet": false,
+        "daysSinceService": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionsServed": true,
+        "licenceHeldByHolder": true,
+        "authorityPeriodSet": false,
+        "daysSinceService": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionsServed": true,
+        "licenceHeldByHolder": true,
+        "authorityPeriodSet": false,
+        "daysSinceService": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "conditionsServed": true,
+        "licenceHeldByHolder": true,
+        "authorityPeriodSet": false,
+        "daysSinceService": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionsServed": false,
+        "licenceHeldByHolder": true,
+        "authorityPeriodSet": false,
+        "daysSinceService": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionsServed": true,
+        "licenceHeldByHolder": false,
+        "authorityPeriodSet": false,
+        "daysSinceService": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "conditionsServed": true,
+        "licenceHeldByHolder": true,
+        "authorityPeriodSet": true,
+        "daysSinceService": 3
+      },
+      "supports": false
+    }
+  ]
+}

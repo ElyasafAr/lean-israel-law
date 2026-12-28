@@ -1,0 +1,63 @@
+{
+  "source": "R3085783L1707:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
+  "quote": "העיצום הכספי יהיה לפי סכומו המעודכן ביום מסירת דרישת התשלום",
+  "effect": "The fine uses its amount updated on the payment-demand delivery date.",
+  "limits": "Covers only the default date in subsection (א) for a violator who raised his arguments before the director under section 205. Assumes the fine is imposed under this chapter and that the payment demand was delivered. The exception where a violator did not raise arguments is excluded by the claimsRaisedBeforeDirector fact; that date is the notice-of-intent date, which is not formalized here. The exception where an appeal was filed and its payment stayed by the director or the court is modeled as appealWithStayedPayment, which moves the date to the appeal decision; this is a simplification of the joint condition in the text. Does not formalize the annual indexation in subsection (ב), the rounding to multiples of 10 NIS, or the publication duty in subsection (ג). Does not address the Minister's reduced-amount power in section 208 or the section 212 collection rules. Whether 'raised arguments' is met by timely filing is not decided here; the fact is taken as given.",
+  "facts": {
+    "paymentDemandDelivered": "Bool",
+    "claimsRaisedBeforeDirector": "Bool",
+    "appealWithStayedPayment": "Bool"
+  },
+  "when": "paymentDemandDelivered and claimsRaisedBeforeDirector and not appealWithStayedPayment",
+  "requires": "paymentDemandDelivered",
+  "examples": [
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "claimsRaisedBeforeDirector": true,
+        "appealWithStayedPayment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "claimsRaisedBeforeDirector": false,
+        "appealWithStayedPayment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "claimsRaisedBeforeDirector": true,
+        "appealWithStayedPayment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": false,
+        "claimsRaisedBeforeDirector": true,
+        "appealWithStayedPayment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": false,
+        "claimsRaisedBeforeDirector": false,
+        "appealWithStayedPayment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentDemandDelivered": true,
+        "claimsRaisedBeforeDirector": false,
+        "appealWithStayedPayment": true
+      },
+      "supports": false
+    }
+  ]
+}

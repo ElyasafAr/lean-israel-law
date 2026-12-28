@@ -1,0 +1,77 @@
+{
+  "source": "R2968540L258:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "שום הסכם שנעשה בין המבטח ובין המבוטח לאחר שחב כלפי צד שלישי ולאחר שהתחילו פשיטת הרגל או הפירוק",
+  "effect": "An insurer-insured agreement made after the insured became liable to a third party and after the bankruptcy or winding-up began does not cancel or impair the third party's rights under the Ordinance.",
+  "limits": "Covers only the agreement limb of the section. The same sentence also covers waivers, assignments, other transfers and payments made by the insured after insolvency began; those are not modelled here. Insolvency means the insured is an individual bankrupt, a company or cooperative under a winding-up order, or a company that resolved to wind up voluntarily. The effect is a non-cancellation rule only; it does not decide the amount or existence of the third party's claim. Section 38 excludes this chapter for a voluntary winding-up done only to restructure or merge, and for cases under section 9(1), (2) and (4) of the Employees Compensation Ordinance 1947; the fact restructuringOnly models the first exclusion and the second is omitted. 'Became liable' and 'after insolvency began' are read as strict temporal orderings. Assumes the third party holds a right under this Ordinance (fact thirdPartyRight). A failed test leaves other grounds open.",
+  "facts": {
+    "insuredInsolvent": "Bool",
+    "agreementAfterLiability": "Bool",
+    "agreementAfterInsolvency": "Bool",
+    "thirdPartyRight": "Bool",
+    "restructuringOnly": "Bool"
+  },
+  "when": "insuredInsolvent and agreementAfterLiability and agreementAfterInsolvency and thirdPartyRight and not restructuringOnly",
+  "requires": "thirdPartyRight",
+  "examples": [
+    {
+      "input": {
+        "insuredInsolvent": true,
+        "agreementAfterLiability": true,
+        "agreementAfterInsolvency": true,
+        "thirdPartyRight": true,
+        "restructuringOnly": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insuredInsolvent": false,
+        "agreementAfterLiability": true,
+        "agreementAfterInsolvency": true,
+        "thirdPartyRight": true,
+        "restructuringOnly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredInsolvent": true,
+        "agreementAfterLiability": false,
+        "agreementAfterInsolvency": true,
+        "thirdPartyRight": true,
+        "restructuringOnly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredInsolvent": true,
+        "agreementAfterLiability": true,
+        "agreementAfterInsolvency": false,
+        "thirdPartyRight": true,
+        "restructuringOnly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredInsolvent": true,
+        "agreementAfterLiability": true,
+        "agreementAfterInsolvency": true,
+        "thirdPartyRight": false,
+        "restructuringOnly": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insuredInsolvent": true,
+        "agreementAfterLiability": true,
+        "agreementAfterInsolvency": true,
+        "thirdPartyRight": true,
+        "restructuringOnly": true
+      },
+      "supports": false
+    }
+  ]
+}

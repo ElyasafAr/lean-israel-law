@@ -1,0 +1,127 @@
+{
+  "source": "R3102746L6450:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "@ 9. (תיקון: תשנ\"ד-4, תשע\"ו-8) : אגרה בעד רישיון לגרור המיועד לשמש להובלת טובין או בעד חידוש רישיון היא:\n:: {|\n! width=\"200px\" | כשמשקלו הכולל המותר בק\"ג !! width=\"200px\" | בשקלים חדשים כשהרישיון ניתן לתקופה של שנה\n|-\n| עד 4,000 || 80\n|-\n| מ-4,001 עד 8,000 || 194\n|-\n| מ-8,001 ומעלה || 440\n|}",
+  "effect": "מדרגת האגרה שנבחרה תואמת את משקל הגרור.",
+  "limits": "goodsTrailer מציין גרור המיועד לשמש להובלת טובין, ו-yearlyLicenceOrRenewal רישיון לשנה או חידושו. permittedTotalWeightKg הוא המשקל הכולל המותר בקילוגרמים. chosenRow הוא מספר השורה שנבחרה בטבלה: 1 עד 4,000 קילוגרמים, 2 מ-4,001 עד 8,000 ו-3 מ-8,001 ומעלה. סכומי האגרה משתנים לפי תקנה 15א ואינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "goodsTrailer": "Bool",
+    "yearlyLicenceOrRenewal": "Bool",
+    "permittedTotalWeightKg": "Nat",
+    "chosenRow": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(goodsTrailer and yearlyLicenceOrRenewal and ((permittedTotalWeightKg <= 4000 and chosenRow == 1) or (permittedTotalWeightKg > 4000 and permittedTotalWeightKg <= 8000 and chosenRow == 2) or (permittedTotalWeightKg > 8000 and chosenRow == 3))) and not otherArrangement",
+  "requires": "goodsTrailer",
+  "examples": [
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 4000,
+        "chosenRow": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsTrailer": false,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 4000,
+        "chosenRow": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": false,
+        "permittedTotalWeightKg": 4000,
+        "chosenRow": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 4001,
+        "chosenRow": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 4000,
+        "chosenRow": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 4001,
+        "chosenRow": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 8000,
+        "chosenRow": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 8001,
+        "chosenRow": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 8001,
+        "chosenRow": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 8000,
+        "chosenRow": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "goodsTrailer": true,
+        "yearlyLicenceOrRenewal": true,
+        "permittedTotalWeightKg": 4000,
+        "chosenRow": 1,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

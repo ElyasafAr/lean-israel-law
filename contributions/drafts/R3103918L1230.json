@@ -1,0 +1,139 @@
+{
+  "source": "R3103918L1230:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "קצבת התלויים המשתלמת בשל פגיעה בעבודה שאירעה בשנים הנקובות [[בלוח ו׳]] תוגדל בשיעור הנקוב [[באותו לוח]] בצידה של שנת הפגיעה, ובלבד שלא תעלה על השיעור המרבי ליום, האמור [[בסעיף 97(א)]], כפול שלושים.",
+  "effect": "הסכום הנבדק הוא קצבת התלויים לאחר ההגדלה.",
+  "limits": "dependantsPension מציין קצבת תלויים המשתלמת בשל פגיעה בעבודה, ו-injuryYearInTableVav שהפגיעה אירעה באחת השנים הנקובות בלוח ו'. pensionWithTableIncrease היא הקצבה בתוספת השיעור הנקוב בלוח בצד שנת הפגיעה. thirtyTimesDailyMaximum הוא השיעור המרבי ליום לפי סעיף 97(א) כפול שלושים. finalPension הוא הסכום הנבדק, באותה יחידת כסף: הקצבה המוגדלת, אך לא יותר מהתקרה. חישוב ההגדלה והעיגול אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "dependantsPension": "Bool",
+    "injuryYearInTableVav": "Bool",
+    "pensionWithTableIncrease": "Nat",
+    "thirtyTimesDailyMaximum": "Nat",
+    "finalPension": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(dependantsPension and injuryYearInTableVav and ((pensionWithTableIncrease <= thirtyTimesDailyMaximum and finalPension == pensionWithTableIncrease) or (pensionWithTableIncrease > thirtyTimesDailyMaximum and finalPension == thirtyTimesDailyMaximum))) and not otherArrangement",
+  "requires": "dependantsPension",
+  "examples": [
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 300,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 300,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dependantsPension": false,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 300,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": false,
+        "pensionWithTableIncrease": 300,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 300,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 301,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 300,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 299,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 300,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 500,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 501,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 501,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 501,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 501,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 499,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependantsPension": true,
+        "injuryYearInTableVav": true,
+        "pensionWithTableIncrease": 300,
+        "thirtyTimesDailyMaximum": 500,
+        "finalPension": 300,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
