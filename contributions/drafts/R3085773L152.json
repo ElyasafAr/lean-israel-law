@@ -1,0 +1,71 @@
+{
+  "source": "R3085773L152:b156f09da39a6cd1be51a9b61c9e94aa5d4bfcca76a1f91a0d747e1db8a63500",
+  "quote": "(ג) לא ביקש המפר לטעון את טענותיו לפי הוראות [[סעיף 14ד]], בתוך 30 ימים מיום שנמסרה לו ההודעה על כוונת חיוב, יראו הודעה זו, בתום 30 הימים האמורים, כדרישת תשלום שנמסרה למפר במועד האמור.",
+  "effect": "A notice of intent to impose a financial sanction is deemed a payment demand when the violator did not request to argue within 30 days.",
+  "limits": "Covers only the deemed-demand rule in section 14E(c). Does not cover the Registrar's decision path in 14E(b), the amount (14Z), or the payment deadline (14H). Assumes the notice of intent was validly delivered (delivery rules are outside this passage) and that the 30-day period runs from delivery as the text states. Treats daysSinceNotice >= 30 as reaching the end of the period; whether day 30 itself is inside the window is left open. Treats any request to argue made within the window as pleaRequested; late requests are not modeled. Does not address defects in the deemed demand or any court challenge to it.",
+  "facts": {
+    "noticeGiven": "Bool",
+    "pleaRequested": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "noticeGiven and not pleaRequested and daysSinceNotice >= 30",
+  "requires": "noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "noticeGiven": true,
+        "pleaRequested": false,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "pleaRequested": false,
+        "daysSinceNotice": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "pleaRequested": true,
+        "daysSinceNotice": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "pleaRequested": true,
+        "daysSinceNotice": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": false,
+        "pleaRequested": false,
+        "daysSinceNotice": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "pleaRequested": false,
+        "daysSinceNotice": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "pleaRequested": false,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    }
+  ]
+}
