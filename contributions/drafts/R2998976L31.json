@@ -1,0 +1,79 @@
+{
+  "source": "R2998976L31:0b7bb848363a67cb7d9cfadc93aa3928eb90ce8cb0be3257e158ebed3d7a9ed8",
+  "quote": "(ב) דין אי מתן תשובה למבקש תוך התקופה הנזכרת בתקנת משנה (א) כדין הודעת סירוב.",
+  "effect": "If no answer is given within the period in subsection (a), the silence counts as a refusal notice.",
+  "limits": "Deems silence a refusal notice for these regulations only. It does not establish that the holder actually refused. Assumes the request receipt date is known and days are counted from it; the day-counting convention is not stated in the passage. Models the registrar's 15-day extension as extensionDays added to the 21-day period, assuming the extension was granted before the period ended and that extensionDays is 0 or 15; a late extension is not modeled. Does not check whether the answer was in the Second Schedule form, or whether the requester is entitled to inspect under the rules in §4 (not in this passage). Does not cover the §8 appeal deadline or §7 correction requests. A failed test leaves other grounds open.",
+  "facts": {
+    "requestMade": "Bool",
+    "noAnswer": "Bool",
+    "daysSinceRequest": "Nat",
+    "extensionDays": "Nat"
+  },
+  "when": "requestMade and noAnswer and daysSinceRequest > 21 + extensionDays",
+  "requires": "requestMade",
+  "examples": [
+    {
+      "input": {
+        "requestMade": true,
+        "noAnswer": true,
+        "daysSinceRequest": 22,
+        "extensionDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestMade": true,
+        "noAnswer": true,
+        "daysSinceRequest": 21,
+        "extensionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestMade": true,
+        "noAnswer": true,
+        "daysSinceRequest": 36,
+        "extensionDays": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestMade": true,
+        "noAnswer": true,
+        "daysSinceRequest": 37,
+        "extensionDays": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestMade": true,
+        "noAnswer": false,
+        "daysSinceRequest": 40,
+        "extensionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestMade": false,
+        "noAnswer": true,
+        "daysSinceRequest": 40,
+        "extensionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestMade": true,
+        "noAnswer": true,
+        "daysSinceRequest": 0,
+        "extensionDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
