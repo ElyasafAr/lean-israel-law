@@ -1,0 +1,63 @@
+{
+  "source": "R3085768L67:2d6d6381907852a0e6678db4a9f017f06b2680ad098e998da62ed9eafeef67f1",
+  "quote": "בית המשפט רשאי, על פי בקשת התובע, לפסוק לו, לכל עוולה, פיצויים בלא הוכחת נזק, בסכום שלא יעלה על 100,000 שקלים חדשים.",
+  "effect": "The court may award statutory damages without proof of harm for this tort.",
+  "limits": "Models only the power to award, not an entitlement; the court has discretion and the plaintiff must request it. Assumes the tort is otherwise established under the Act. The cap is 100,000 NIS as printed in this revision; §13(c) lets the Minister change it by order with Constitution Committee approval, so the figure must be checked against the current text. §13(b) treats acts in one course of conduct as a single tort, which this draft does not model; the cap is applied to the amount requested per tort as entered. Tortexclusion stands in for §12, which bars the remedies in §§13–21 for torts under §§2 and 3; the draft takes that as an input and does not analyse those sections. Zero-amount requests are not modeled. Other remedies and evidentiary rules are not addressed.",
+  "facts": {
+    "plaintiffRequests": "Bool",
+    "tortExcludedByS12": "Bool",
+    "requestedAmountNIS": "Nat"
+  },
+  "when": "plaintiffRequests and not tortExcludedByS12 and requestedAmountNIS <= 100000",
+  "requires": "plaintiffRequests",
+  "examples": [
+    {
+      "input": {
+        "plaintiffRequests": true,
+        "tortExcludedByS12": false,
+        "requestedAmountNIS": 50000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "plaintiffRequests": false,
+        "tortExcludedByS12": false,
+        "requestedAmountNIS": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "plaintiffRequests": true,
+        "tortExcludedByS12": true,
+        "requestedAmountNIS": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "plaintiffRequests": true,
+        "tortExcludedByS12": false,
+        "requestedAmountNIS": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "plaintiffRequests": true,
+        "tortExcludedByS12": false,
+        "requestedAmountNIS": 100001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "plaintiffRequests": false,
+        "tortExcludedByS12": true,
+        "requestedAmountNIS": 200000
+      },
+      "supports": false
+    }
+  ]
+}
