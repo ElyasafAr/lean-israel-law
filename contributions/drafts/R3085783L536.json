@@ -2,16 +2,17 @@
   "source": "R3085783L536:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
   "quote": "(ג) יבואן ישיר ויבואן עקיף יספקו מוצר תעבורה של דגם רכב שהם מייבאים, בתוך שבעה ימי עבודה מיום קבלת ההזמנה; ואולם יבואן ישיר רשאי לספק מוצר תעבורה לרכב מדגם שהוא לא מייבא, בתוך 14 ימי עבודה מיום קבלת ההזמנה.\n: (ד) הוראות סעיף קטן (ג) לא יחולו בשל עיכוב בהספקה של מוצר תעבורה, שאינו עולה על 45 ימי עבודה מיום קבלת ההזמנה, ובלבד שהיבואן הישיר או היבואן העקיף הוכיח כי עשה כל שביכולתו לספק ללקוח מוצר תעבורה בתוך התקופה כאמור באותו סעיף קטן ונקט את כל האמצעים הדרושים להזמנת מוצר התעבורה מכל מקור סביר שממנו ניתן להשיגו באותה העת, וכי לא היתה לו שליטה על העיכוב בהספקה.",
   "effect": "היבואן לא סיפק את מוצר התעבורה במועד.",
-  "limits": "נבדקים סעיפים קטנים (ג) ו-(ד). directOrIndirectImporter מציין יבואן ישיר או עקיף, ו-partForImportedModel מוצר תעבורה של דגם רכב שהוא מייבא. workingDaysSinceOrder הוא מספר ימי העבודה שחלפו מיום קבלת ההזמנה, ו-supplied שהמוצר סופק עד המועד הנבדק. delayExcuseProven מציין שהיבואן הוכיח את כל תנאי סעיף קטן (ד): עשה כל שביכולתו, נקט את כל האמצעים להזמנה מכל מקור סביר ולא הייתה לו שליטה על העיכוב; הוא מועיל עד 45 ימי עבודה. מוצר לדגם שאינו מיובא אינו נבדק. הוראת השעה לעניין מכונה ניידת, אם היא משנה את התוצאה, מסומנת ב-otherArrangement. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדקים סעיפים קטנים (ג) ו-(ד). directOrIndirectImporter מציין יבואן ישיר או עקיף, ו-partForImportedModel מוצר תעבורה של דגם רכב שהוא מייבא. workingDaysSinceOrder הוא מספר ימי העבודה שחלפו מיום קבלת ההזמנה, ו-supplied שהמוצר סופק עד המועד הנבדק. delayExcuseProven מציין שהיבואן הוכיח את כל תנאי סעיף קטן (ד): עשה כל שביכולתו, נקט את כל האמצעים להזמנה מכל מקור סביר ולא הייתה לו שליטה על העיכוב; הוא מועיל עד 45 ימי עבודה. מוצר לדגם שאינו מיובא אינו נבדק. הוראת השעה לעניין מכונה ניידת, אם היא משנה את התוצאה, מסומנת ב-otherArrangement. withinSupplyPeriod מציין שההזמנה היא בתקופה שבה חלה חובת ההספקה לפי סעיפים קטנים (א) או (ב). otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "directOrIndirectImporter": "Bool",
     "partForImportedModel": "Bool",
     "workingDaysSinceOrder": "Nat",
     "supplied": "Bool",
     "delayExcuseProven": "Bool",
+    "withinSupplyPeriod": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(directOrIndirectImporter and partForImportedModel and not supplied and workingDaysSinceOrder > 7 and not (delayExcuseProven and workingDaysSinceOrder <= 45)) and not otherArrangement",
+  "when": "((directOrIndirectImporter and partForImportedModel and not supplied and workingDaysSinceOrder > 7 and not (delayExcuseProven and workingDaysSinceOrder <= 45)) and not otherArrangement) and withinSupplyPeriod",
   "requires": "directOrIndirectImporter",
   "examples": [
     {
@@ -21,6 +22,7 @@
         "workingDaysSinceOrder": 8,
         "supplied": false,
         "delayExcuseProven": false,
+        "withinSupplyPeriod": true,
         "otherArrangement": false
       },
       "supports": true
@@ -32,6 +34,7 @@
         "workingDaysSinceOrder": 8,
         "supplied": false,
         "delayExcuseProven": false,
+        "withinSupplyPeriod": true,
         "otherArrangement": false
       },
       "supports": false
@@ -43,6 +46,7 @@
         "workingDaysSinceOrder": 8,
         "supplied": false,
         "delayExcuseProven": false,
+        "withinSupplyPeriod": true,
         "otherArrangement": false
       },
       "supports": false
@@ -54,6 +58,7 @@
         "workingDaysSinceOrder": 8,
         "supplied": true,
         "delayExcuseProven": false,
+        "withinSupplyPeriod": true,
         "otherArrangement": false
       },
       "supports": false
@@ -65,6 +70,7 @@
         "workingDaysSinceOrder": 8,
         "supplied": false,
         "delayExcuseProven": true,
+        "withinSupplyPeriod": true,
         "otherArrangement": false
       },
       "supports": false
@@ -76,6 +82,7 @@
         "workingDaysSinceOrder": 7,
         "supplied": false,
         "delayExcuseProven": false,
+        "withinSupplyPeriod": true,
         "otherArrangement": false
       },
       "supports": false
@@ -87,6 +94,7 @@
         "workingDaysSinceOrder": 45,
         "supplied": false,
         "delayExcuseProven": true,
+        "withinSupplyPeriod": true,
         "otherArrangement": false
       },
       "supports": false
@@ -98,6 +106,7 @@
         "workingDaysSinceOrder": 46,
         "supplied": false,
         "delayExcuseProven": true,
+        "withinSupplyPeriod": true,
         "otherArrangement": false
       },
       "supports": true
@@ -109,7 +118,20 @@
         "workingDaysSinceOrder": 8,
         "supplied": false,
         "delayExcuseProven": false,
+        "withinSupplyPeriod": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "directOrIndirectImporter": true,
+        "partForImportedModel": true,
+        "workingDaysSinceOrder": 8,
+        "supplied": false,
+        "delayExcuseProven": false,
+        "withinSupplyPeriod": false,
+        "otherArrangement": false
       },
       "supports": false
     }
