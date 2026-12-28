@@ -1,0 +1,87 @@
+{
+  "source": "R2934229L402:60a70c04414fbde6a6bf5e7238b6e751bb83b36e877fec2e790eb9be1e20d659",
+  "quote": "כאשר בוטל החוזה וכאשר באופן סביר ובתוך זמן סביר לאחר הביטול קנה הקונה טובין חלופיים, או שהמוכר מכר את הטובין בשנית, זכאי הצד התובע פיצויים לקבל את ההפרש שבין המחיר שבחוזה לבין המחיר שבעסקה החלופית",
+  "effect": "The claiming party is entitled to the difference between the contract price and the substitute-deal price.",
+  "limits": "Covers only the price-difference measure in the first part of §75 (the quoted clause). Assumes the contract was avoided under the avoidance rules, which are not formalized here, and that the substitute deal concerns the same goods. The 'reasonable manner and reasonable time' test is a factual judgment that the facts only record as a Bool. The clause says the claimant may also recover further damages under §74, so this is not an exclusive remedy, and this draft does not compute those further damages. §77 mitigation may reduce the award; this draft does not model that. The text does not say what happens when the substitute price is equal to or higher than the contract price. The 'when' condition requires substitutePrice < contractPrice, which is a reading that treats such cases as outside this narrow effect. Both prices are assumed to be in the same currency and measured at comparable times. The rule does not cover §76 (market price) cases, which apply when there is no substitute transaction. A failed test leaves other grounds for damages open.",
+  "facts": {
+    "contractAvoided": "Bool",
+    "substituteDeal": "Bool",
+    "substituteReasonable": "Bool",
+    "contractPrice": "Nat",
+    "substitutePrice": "Nat"
+  },
+  "when": "contractAvoided and substituteDeal and substituteReasonable and substitutePrice < contractPrice",
+  "requires": "contractPrice > 0",
+  "examples": [
+    {
+      "input": {
+        "contractAvoided": true,
+        "substituteDeal": true,
+        "substituteReasonable": true,
+        "contractPrice": 100,
+        "substitutePrice": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractAvoided": false,
+        "substituteDeal": true,
+        "substituteReasonable": true,
+        "contractPrice": 100,
+        "substitutePrice": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractAvoided": true,
+        "substituteDeal": false,
+        "substituteReasonable": true,
+        "contractPrice": 100,
+        "substitutePrice": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractAvoided": true,
+        "substituteDeal": true,
+        "substituteReasonable": false,
+        "contractPrice": 100,
+        "substitutePrice": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractAvoided": true,
+        "substituteDeal": true,
+        "substituteReasonable": true,
+        "contractPrice": 100,
+        "substitutePrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractAvoided": true,
+        "substituteDeal": true,
+        "substituteReasonable": true,
+        "contractPrice": 80,
+        "substitutePrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractAvoided": true,
+        "substituteDeal": true,
+        "substituteReasonable": true,
+        "contractPrice": 120,
+        "substitutePrice": 90
+      },
+      "supports": true
+    }
+  ]
+}
