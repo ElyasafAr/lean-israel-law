@@ -2,15 +2,16 @@
   "source": "R3085783L251:b94a9d7a3eefdd8a0b39351eaae7c4877aee5febf3a533882affb57dddc08394",
   "quote": "בעל רישיון ימסור למנהל, לפי דרישתו ולשם ביצוע ההוראות לפי חוק זה, דיווח על מתן שירות, לרבות פרטים על רכב או מוצר תעבורה, ובכלל זה פרטים לעניין כמות, איכות, התאמה לדרישות תקינה, דרכי הייבוא, הסחר והשיווק של רכב או של מוצר התעבורה, וכל פרט אחר הדרוש לשם ביצוע ההוראות לפי חוק זה; המנהל, עובד המשרד או מי מטעמם, שהגיע לידיו מידע שנמסר לפי סעיף זה לא יגלה מידע כאמור ולא יעשה בו שימוש, אלא לשם ביצוע ההוראות לפי חוק זה או לפי צו בית משפט.",
   "effect": "בעל הרישיון לא מסר למנהל את הדיווח או הפרטים שנדרשו.",
-  "limits": "נבדקת רק חובת המסירה שברישה. licenceHolder מציין בעל רישיון לפי החוק. directorDemanded מציין שהמנהל דרש דיווח או פרטים, ו-neededToImplementLaw שהם דרושים לביצוע ההוראות לפי החוק. demandedReportGiven מציין שכל מה שנדרש נמסר למנהל. הסעיף אינו קובע מועד; המועד נקבע בדרישה. חובת הסודיות של מקבל המידע אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדקת רק חובת המסירה שברישה. licenceHolder מציין בעל רישיון לפי החוק. directorDemanded מציין שהמנהל דרש דיווח או פרטים, ו-neededToImplementLaw שהם דרושים לביצוע ההוראות לפי החוק. demandedReportGiven מציין שכל מה שנדרש נמסר למנהל. חובת הסודיות של מקבל המידע אינה נבדקת. demandDeadlinePassed מציין שחלף המועד שנקבע בדרישה, ואם לא נקבע, זמן סביר; לפני כן אי-מסירה אינה הפרה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "licenceHolder": "Bool",
     "directorDemanded": "Bool",
     "neededToImplementLaw": "Bool",
     "demandedReportGiven": "Bool",
+    "demandDeadlinePassed": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(licenceHolder and directorDemanded and neededToImplementLaw and not (demandedReportGiven)) and not otherArrangement",
+  "when": "((licenceHolder and directorDemanded and neededToImplementLaw and not (demandedReportGiven)) and not otherArrangement) and demandDeadlinePassed",
   "requires": "licenceHolder",
   "examples": [
     {
@@ -19,6 +20,7 @@
         "directorDemanded": true,
         "neededToImplementLaw": true,
         "demandedReportGiven": false,
+        "demandDeadlinePassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -29,6 +31,7 @@
         "directorDemanded": true,
         "neededToImplementLaw": true,
         "demandedReportGiven": false,
+        "demandDeadlinePassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -39,6 +42,7 @@
         "directorDemanded": false,
         "neededToImplementLaw": true,
         "demandedReportGiven": false,
+        "demandDeadlinePassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -49,6 +53,7 @@
         "directorDemanded": true,
         "neededToImplementLaw": false,
         "demandedReportGiven": false,
+        "demandDeadlinePassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -59,6 +64,7 @@
         "directorDemanded": true,
         "neededToImplementLaw": true,
         "demandedReportGiven": true,
+        "demandDeadlinePassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -69,7 +75,19 @@
         "directorDemanded": true,
         "neededToImplementLaw": true,
         "demandedReportGiven": false,
+        "demandDeadlinePassed": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceHolder": true,
+        "directorDemanded": true,
+        "neededToImplementLaw": true,
+        "demandedReportGiven": false,
+        "demandDeadlinePassed": false,
+        "otherArrangement": false
       },
       "supports": false
     }

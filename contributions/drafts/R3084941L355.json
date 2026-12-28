@@ -2,16 +2,17 @@
   "source": "R3084941L355:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
   "quote": "(ד) הופסקה או צפויה להיפסק הספקת התאמת נגישות אחת או יותר בשירות, לתקופה העולה על שבוע ימים, יודיע החייב בה לציבור על כך ועל אמצעי נגישות חלופיים שהוא נוקט בהם כדי לספק את השירות, בדרכים המנויות בתקנת משנה (א) ועל ידי הצבת שלט במקום מרכזי במקום הצבורי שחלה בו ההפסקה האמורה, לפי העניין.",
   "effect": "הציבור לא קיבל את ההודעה הנדרשת על ההפסקה.",
-  "limits": "נבדקת רק תקנת משנה (ד). adaptationInterrupted מציין שהתאמת נגישות הופסקה או צפויה להיפסק. interruptionDays היא תקופת ההפסקה בימים, יותר מ-7. interruptionNotified ו-alternativesNotified מציינים הודעה על ההפסקה ועל האמצעים החלופיים בדרכים שבתקנת משנה (א). signPosted מציין שלט במקום מרכזי; אם לפי העניין אין צורך בשלט, העובדה נכונה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדקת רק תקנת משנה (ד). adaptationInterrupted מציין שהתאמת נגישות הופסקה או צפויה להיפסק. interruptionDays היא תקופת ההפסקה בימים, יותר מ-7. interruptionNotified ו-alternativesNotified מציינים הודעה על ההפסקה ועל האמצעים החלופיים בדרכים שבתקנת משנה (א); אם החייב אינו נוקט אמצעים חלופיים, alternativesNotified נכונה. signPosted מציין שלט במקום מרכזי; אם לפי העניין אין צורך בשלט, העובדה נכונה. timeToNotifyPassed מציין שחלף הזמן להודיע לציבור על ההפסקה; התקנה אינה קובעת מועד, והוא נקבע מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "adaptationInterrupted": "Bool",
     "interruptionDays": "Nat",
     "interruptionNotified": "Bool",
     "alternativesNotified": "Bool",
     "signPosted": "Bool",
+    "timeToNotifyPassed": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(adaptationInterrupted and interruptionDays > 7 and not (interruptionNotified and alternativesNotified and signPosted)) and not otherArrangement",
+  "when": "((adaptationInterrupted and interruptionDays > 7 and not (interruptionNotified and alternativesNotified and signPosted)) and not otherArrangement) and timeToNotifyPassed",
   "requires": "adaptationInterrupted",
   "examples": [
     {
@@ -21,6 +22,7 @@
         "interruptionNotified": false,
         "alternativesNotified": true,
         "signPosted": true,
+        "timeToNotifyPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -32,6 +34,7 @@
         "interruptionNotified": false,
         "alternativesNotified": true,
         "signPosted": true,
+        "timeToNotifyPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -43,6 +46,7 @@
         "interruptionNotified": true,
         "alternativesNotified": true,
         "signPosted": true,
+        "timeToNotifyPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -54,6 +58,7 @@
         "interruptionNotified": false,
         "alternativesNotified": true,
         "signPosted": true,
+        "timeToNotifyPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -65,6 +70,7 @@
         "interruptionNotified": false,
         "alternativesNotified": true,
         "signPosted": true,
+        "timeToNotifyPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -76,6 +82,7 @@
         "interruptionNotified": false,
         "alternativesNotified": true,
         "signPosted": true,
+        "timeToNotifyPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -87,6 +94,7 @@
         "interruptionNotified": true,
         "alternativesNotified": false,
         "signPosted": true,
+        "timeToNotifyPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -98,6 +106,7 @@
         "interruptionNotified": true,
         "alternativesNotified": true,
         "signPosted": false,
+        "timeToNotifyPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -109,7 +118,20 @@
         "interruptionNotified": false,
         "alternativesNotified": true,
         "signPosted": true,
+        "timeToNotifyPassed": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adaptationInterrupted": true,
+        "interruptionDays": 8,
+        "interruptionNotified": false,
+        "alternativesNotified": true,
+        "signPosted": true,
+        "timeToNotifyPassed": false,
+        "otherArrangement": false
       },
       "supports": false
     }
