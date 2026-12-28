@@ -1,21 +1,23 @@
 {
   "source": "R3088207L255:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
   "quote": "הממונה על הגנת הפרטיות לא ימלא תפקיד נוסף ולא יהיה כפוף לנושא משרה בגוף שבו הוא ממלא את תפקידו או בגוף אחר, אם מילוי התפקיד או הכפיפות כאמור עלולים להעמידו בחשש לניגוד עניינים במילוי תפקידיו לפי חוק זה.",
-  "effect": "The data protection officer may not hold the additional role or the subordination when it risks a conflict of interest.",
-  "limits": "Assumes the person is the appointed officer under this law. The text uses the potential-risk standard (עלולים להעמידו בחשש), so conflictRisk should be read as a possible risk, not proof of an actual conflict. The text does not define conflict of interest or list which roles count, so the judgment is external. The condition is read as attaching to both the additional role and the subordination, which is a reading of the Hebrew sentence structure. Subsection (ב) on outside appointees and subsection (א) on qualifications are omitted. No sanction is stated in this passage. A failed test leaves other grounds open.",
+  "effect": "The privacy officer must avoid the additional role or subordination to an office holder that creates this conflict risk.",
+  "limits": "A reporting relationship alone can create a conflict risk even without an additional role. Evaluate one arrangement at a time in the same or another body. Potential conflict in performing statutory duties suffices.",
   "facts": {
     "dpoAppointed": "Bool",
     "otherRoleHeld": "Bool",
-    "conflictRisk": "Bool"
+    "conflictRisk": "Bool",
+    "subordinateToOfficeHolder": "Bool"
   },
-  "when": "dpoAppointed and otherRoleHeld and conflictRisk",
+  "when": "dpoAppointed and (otherRoleHeld or subordinateToOfficeHolder) and conflictRisk",
   "requires": "dpoAppointed",
   "examples": [
     {
       "input": {
         "dpoAppointed": true,
         "otherRoleHeld": true,
-        "conflictRisk": true
+        "conflictRisk": true,
+        "subordinateToOfficeHolder": false
       },
       "supports": true
     },
@@ -23,7 +25,8 @@
       "input": {
         "dpoAppointed": true,
         "otherRoleHeld": true,
-        "conflictRisk": false
+        "conflictRisk": false,
+        "subordinateToOfficeHolder": false
       },
       "supports": false
     },
@@ -31,7 +34,8 @@
       "input": {
         "dpoAppointed": true,
         "otherRoleHeld": false,
-        "conflictRisk": true
+        "conflictRisk": true,
+        "subordinateToOfficeHolder": false
       },
       "supports": false
     },
@@ -39,7 +43,8 @@
       "input": {
         "dpoAppointed": false,
         "otherRoleHeld": true,
-        "conflictRisk": true
+        "conflictRisk": true,
+        "subordinateToOfficeHolder": false
       },
       "supports": false
     },
@@ -47,7 +52,26 @@
       "input": {
         "dpoAppointed": true,
         "otherRoleHeld": false,
-        "conflictRisk": false
+        "conflictRisk": false,
+        "subordinateToOfficeHolder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dpoAppointed": true,
+        "otherRoleHeld": false,
+        "conflictRisk": true,
+        "subordinateToOfficeHolder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dpoAppointed": true,
+        "otherRoleHeld": false,
+        "conflictRisk": false,
+        "subordinateToOfficeHolder": true
       },
       "supports": false
     }
