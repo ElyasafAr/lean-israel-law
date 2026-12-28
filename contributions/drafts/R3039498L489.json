@@ -1,0 +1,70 @@
+{
+  "source": "R3039498L489:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "פיגר לקוח בתשלומיו לחברת חשמל בעד צריכת חשמל, כפי שקבע השר, רשאית חברת חשמל לבקש מלשכת אשראי לקבל חיווי בשאלה אם לנקוט אמצעי גבייה לגבי אותו לקוח, ובלבד ששלחה ללקוח הודעה על כוונתה לקבל חיווי לגביו ועל כך שלשם קבלת החיווי תגיש לשכת האשראי לבנק ישראל בקשה לקבלת נתוני האשראי לגביו הכלולים במאגר, והכול כפי שקבע הנגיד.",
+  "effect": "The electricity company may ask a credit bureau for an opinion on whether to take collection measures against this customer.",
+  "limits": "Applies only while section 37 is in force. The text says it is repealed on 26.1.2027, so the conclusion holds only up to that date (the draft date is 2026-12-28). 'As set by the minister' (כפי שקבע השר) defines delinquency; that definition is not in this passage, so delinquentOnElectricity assumes the customer meets it. The notice and bureau-request procedure is 'as set by the Governor' (כפי שקבע הנגיד); its content is not modeled. The exemptedFromTransfer fact stands for not transferring credit data because of the rules under sections 19(c) or 20; those sections were not read. The rule grants only the right to make the request. It says nothing about whether the bureau must answer, what the opinion must contain, or which collection measures may follow. Subsection (b) applies chapter 3 rules with the necessary changes; those may add conditions that are not modeled. The draft treats the requester as one legal actor and does not assess other grounds for collection.",
+  "facts": {
+    "isElectricCompany": "Bool",
+    "delinquentOnElectricity": "Bool",
+    "noticeSent": "Bool",
+    "exemptedFromTransfer": "Bool"
+  },
+  "when": "isElectricCompany and delinquentOnElectricity and noticeSent and not exemptedFromTransfer",
+  "requires": "isElectricCompany",
+  "examples": [
+    {
+      "input": {
+        "isElectricCompany": true,
+        "delinquentOnElectricity": true,
+        "noticeSent": true,
+        "exemptedFromTransfer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isElectricCompany": true,
+        "delinquentOnElectricity": false,
+        "noticeSent": true,
+        "exemptedFromTransfer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isElectricCompany": true,
+        "delinquentOnElectricity": true,
+        "noticeSent": false,
+        "exemptedFromTransfer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isElectricCompany": true,
+        "delinquentOnElectricity": true,
+        "noticeSent": true,
+        "exemptedFromTransfer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isElectricCompany": false,
+        "delinquentOnElectricity": true,
+        "noticeSent": true,
+        "exemptedFromTransfer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isElectricCompany": false,
+        "delinquentOnElectricity": false,
+        "noticeSent": false,
+        "exemptedFromTransfer": false
+      },
+      "supports": false
+    }
+  ]
+}
