@@ -1,0 +1,97 @@
+{
+  "source": "R2934229L278:60a70c04414fbde6a6bf5e7238b6e751bb83b36e877fec2e790eb9be1e20d659",
+  "quote": "זכאי הקונה להפחית את המחיר על פי אותו היחס שבין ערך הטובין, שנמסרו בפועל בעת המסירה, לבין הערך שהיה לטובין תואמים באותה עת",
+  "effect": "The buyer may reduce the price when the goods do not conform to the contract, the seller has not cured, and the buyer has not refused cure.",
+  "limits": "Covers only the price-reduction remedy in §50. Assumes a sale contract governed by this law. The Bool sellerCured stands for a cure under §37 or §48 and does not check whether the cure was valid. The proportion formula itself is not modeled; the draft only requires conformingValue > 0. Does not model §51 partial delivery, §§46-49, §51(b) avoidance, or other remedies. Conformance is a single Bool. Whether the price was paid does not change the outcome under the text, so it is not a fact. Unresolved reading: whether a buyer refusal bars the reduction only when it rejects a cure under §37 or §48. A failed test leaves other grounds open.",
+  "facts": {
+    "contractExists": "Bool",
+    "goodsConform": "Bool",
+    "sellerCured": "Bool",
+    "buyerRefusedCure": "Bool",
+    "conformingValue": "Nat"
+  },
+  "when": "contractExists and not goodsConform and not sellerCured and not buyerRefusedCure and conformingValue > 0",
+  "requires": "contractExists",
+  "examples": [
+    {
+      "input": {
+        "contractExists": true,
+        "goodsConform": false,
+        "sellerCured": false,
+        "buyerRefusedCure": false,
+        "conformingValue": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractExists": true,
+        "goodsConform": true,
+        "sellerCured": false,
+        "buyerRefusedCure": false,
+        "conformingValue": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractExists": true,
+        "goodsConform": false,
+        "sellerCured": true,
+        "buyerRefusedCure": false,
+        "conformingValue": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractExists": true,
+        "goodsConform": false,
+        "sellerCured": false,
+        "buyerRefusedCure": true,
+        "conformingValue": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractExists": false,
+        "goodsConform": false,
+        "sellerCured": false,
+        "buyerRefusedCure": false,
+        "conformingValue": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractExists": true,
+        "goodsConform": false,
+        "sellerCured": false,
+        "buyerRefusedCure": false,
+        "conformingValue": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractExists": true,
+        "goodsConform": false,
+        "sellerCured": false,
+        "buyerRefusedCure": false,
+        "conformingValue": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractExists": true,
+        "goodsConform": false,
+        "sellerCured": true,
+        "buyerRefusedCure": true,
+        "conformingValue": 50
+      },
+      "supports": false
+    }
+  ]
+}
