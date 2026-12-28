@@ -1,0 +1,79 @@
+{
+  "source": "R2932474L115:50ae7bd77c58711e820b4ed29b6fb9fabbe039670696b8efc84dcd754abaa855",
+  "quote": "יחולו על עוסק שמכר לצרכן טובין במחיר העולה על 400 שקלים חדשים, כל החיובים המוטלים בתקנות אלה על יצרן טובין, כאשר אין אפשרות לאתר את היצרן",
+  "effect": "A dealer who sold consumer goods bears the manufacturer's obligations under these regulations when the price exceeds 400 NIS and the manufacturer cannot be located.",
+  "limits": "Assumes no contrary provision in these regulations applies to the obligation (the opening words zulat im ne'emar achar are modeled only as the exceptionStated fact). Reads 'במחיר העולה על 400' as a price strictly above 400 at the time of sale; the text does not say whether VAT is included. 'אין אפשרות לאתר את היצרן' is treated as a binary fact; the standard of diligence required to conclude the manufacturer cannot be located is not defined in the passage. Does not model §18 (an importer is deemed the manufacturer, so the importer rather than the dealer may be the party bearing obligations) or §20 (territorial scope). Does not determine which specific obligations of the regulations are transferred. The term 'עוסק' and the definition of 'צרכן' are taken from the regulations' general definitions and are not checked here.",
+  "facts": {
+    "exceptionStated": "Bool",
+    "soldToConsumer": "Bool",
+    "priceNis": "Nat",
+    "manufacturerLocatable": "Bool"
+  },
+  "when": "not exceptionStated and soldToConsumer and priceNis > 400 and not manufacturerLocatable",
+  "requires": "soldToConsumer",
+  "examples": [
+    {
+      "input": {
+        "exceptionStated": false,
+        "soldToConsumer": true,
+        "priceNis": 500,
+        "manufacturerLocatable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exceptionStated": false,
+        "soldToConsumer": true,
+        "priceNis": 401,
+        "manufacturerLocatable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exceptionStated": false,
+        "soldToConsumer": true,
+        "priceNis": 400,
+        "manufacturerLocatable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exceptionStated": false,
+        "soldToConsumer": true,
+        "priceNis": 150,
+        "manufacturerLocatable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exceptionStated": false,
+        "soldToConsumer": true,
+        "priceNis": 500,
+        "manufacturerLocatable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exceptionStated": true,
+        "soldToConsumer": true,
+        "priceNis": 500,
+        "manufacturerLocatable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exceptionStated": false,
+        "soldToConsumer": false,
+        "priceNis": 500,
+        "manufacturerLocatable": false
+      },
+      "supports": false
+    }
+  ]
+}
