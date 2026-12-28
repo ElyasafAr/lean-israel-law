@@ -125,8 +125,10 @@ def select(drafts, modes, polarities):
     src = {k:k.split("L")[0] for k in drafts}
     # Freeze the pre-review nominations. Additional comparisons never displace them.
     _, _, edges = read_catalog(drafts)
-    unmatched = drafts.keys() - {e[f] for e in edges if not e["atom"].startswith("ydeep.")
+    wave = json.loads((DIRECTORY/"wave.json").read_bytes())
+    unmatched = drafts.keys() - {e[f] for e in edges if not e["atom"].startswith(("ydeep.","zwave."))
                                  for f in ("winner","loser")}
+    unmatched.update(wave["revised"])
     choices = defaultdict(list)
     alternatives = {}
     for k in drafts:

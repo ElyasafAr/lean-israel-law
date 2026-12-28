@@ -1,7 +1,7 @@
 """Local mode proposals remain distinct from explicitly shared legal issues."""
 import unittest
 
-from expansion_catalog import project
+from expansion_catalog import CATALOG, CORRECTIONS, REASONS, project
 
 
 class ExpansionCatalog(unittest.TestCase):
@@ -33,6 +33,40 @@ class ExpansionCatalog(unittest.TestCase):
                 mode, atom, _ = project('R1L1', effect)
                 self.assertEqual(mode, expected)
                 self.assertRegex(atom, r'^r1l1\.[a-z][a-z0-9_]*$')
+
+    def test_reviewed_modes_follow_the_scoped_predicate(self):
+        # A permission in the text can describe a limit crossed by the tested
+        # action. A relative clause with "may" need not confer a permission.
+        for key, claim, cue, expected, reason in (
+            ('R3099039L1083', 'A court may order up to 120 days.', 'permit', 'excludes', '120 days'),
+            ('R3102746L2463', 'The authority may give a temporary licence.', 'permit', 'excludes', 'six-month'),
+            ('R3102746L475', 'Driving a vehicle that may endanger users is prohibited.',
+             'permit', 'forbid', 'blocks'),
+            ('R3022225L119', 'A course that may prevent competition is a restrictive arrangement.',
+             'permit', 'holds', 'classification'),
+            ('R2933946L369', 'A plea that a design was not eligible is a defence.',
+             'deny', 'holds', 'defence'),
+            ('R2935710L83', 'בעל הרכב הוא החייב בתשלום האגרה בעד הנסיעה.',
+             'holds', 'duty', 'payment'),
+        ):
+            with self.subTest(key=key):
+                mode, atom, basis = project(key, claim)
+                self.assertEqual(mode, expected)
+                self.assertIn(reason, basis)
+                self.assertTrue(atom.startswith(key.lower()+'.'))
+                self.assertEqual(project('R1L1', claim)[0], cue)
+
+    def test_reviewed_keys_have_their_own_local_issue(self):
+        lines = (CATALOG / 'expansion.tsv').read_text(encoding='utf-8').splitlines()[1:]
+        rows = {key:(mode, atom) for key,mode,atom in (line.split('\t') for line in lines)}
+        self.assertEqual(len(lines), len(rows))
+        self.assertEqual(len(REASONS), 151)
+        for key, reason in REASONS.items():
+            with self.subTest(key=key):
+                mode, atom = rows[key]
+                self.assertEqual(mode, CORRECTIONS[key])
+                self.assertTrue(reason.strip())
+                self.assertTrue(atom.startswith(key.lower()+'.'))
 
     def test_overrides_are_scoped_to_the_source_section(self):
         # Risk in a subordinate clause precedes the actual duty.

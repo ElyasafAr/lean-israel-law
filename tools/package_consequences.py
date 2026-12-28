@@ -43,7 +43,7 @@ def package():
         runs = []
         # Z3 uses a global context. Run the independent solver jobs in separate processes.
         for name in ("corpus_interactions", "consequence_audit", "interaction_screen",
-                     "reference_screen", "interaction_triples", "discover"):
+                     "reference_screen", "interaction_triples", "revision_screen", "discover"):
             args = {"discover": ["--output", str(mutations)],
                     "interaction_screen": ["--revision", SOURCE_COMMIT]}.get(name, [])
             runs.append(pool.submit(subprocess.run, [sys.executable, "-u", str(ROOT/"tools"/(name+".py")), *args],
@@ -78,13 +78,18 @@ def package():
         require(rule.get("comparisons"), "Missing candidate coverage")
         edges = refs["coverage"][key]
         rule["references"] = {f:edges[f] for f in ("incoming","outgoing") if edges[f]}
+    revisions = json.loads((ROOT/"build/revisions/revisions.json").read_bytes())
+    require(set(payload["wave"]["revised"]) == revisions["rules"].keys(), "Revision cohort drift")
+    payload["wave"]["differences"] = revisions["summary"]
+    for key, record in revisions["rules"].items():
+        payload["rules"][key]["revisionTest"] = {k:v for k,v in record.items() if k!="models"}
     reviewed = [r for r in refs["pairs"] if r["bridge"]]
     payload.update(screen=structural, discovery=discovery["summary"], candidates=candidates["summary"],
                    references=refs["summary"], bridges=reviewed, triples=triples)
     report.write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n", encoding="utf-8")
     files = [report, main/"Consequences.lean", ROOT/"lean-toolchain", ROOT/"NOTICE.md", ROOT/"LICENSE"]
     files.extend(proofs)
-    for folder, proof in (("candidates","Candidates"),("references","References"),("triples","Triples")):
+    for folder, proof in (("revisions","Revisions"),("candidates","Candidates"),("references","References"),("triples","Triples")):
         files.extend([ROOT/"build"/folder/(folder+".json"), ROOT/"build"/folder/(proof+".lean")])
     files.extend(extra / name for name in ("Pairs.lean", "Scenarios.lean", "cases.json", "screen.json",
                                            "pairs.csv", "restrictions.json", "factors.json"))

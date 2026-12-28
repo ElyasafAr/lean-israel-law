@@ -19,7 +19,7 @@ class PublishedAudit(unittest.TestCase):
             self.assertEqual(report["screen"], screen)
             self.assertEqual(report["revision"], screen["revision"])
             self.assertEqual(z.read("README.md"), (ROOT/"contributions/consequences/README.md").read_bytes())
-            self.assertEqual(screen["total_pairs"], 7615*7614//2)
+            self.assertEqual(screen["total_pairs"], 10639*10638//2)
             self.assertEqual(screen["total_pairs"], screen["independent_by_name"] + screen["shared_pairs"])
             self.assertEqual(screen["shared_pairs"], sum(screen["patterns"].values()))
             self.assertEqual(screen["direct_pairs"], z.read("pairs.csv").count(b"\n")-1)
@@ -32,10 +32,10 @@ class PublishedAudit(unittest.TestCase):
             stats = json.loads(z.read("discovery.json"))["summary"]
             self.assertEqual(report["discovery"], stats)
             self.assertEqual(stats["unknown"], 0)
-            self.assertEqual(stats["mutations"], {"covered":4943, "equivalent":58})
-            self.assertEqual(stats["examples"], 55675)
+            self.assertEqual(stats["mutations"], {"covered":5966, "equivalent":72})
+            self.assertEqual(stats["examples"], 73860)
             self.assertEqual(sum(z.read(f"Rules{i:02}.lean").count(b"theorem necessary ")
-                                 for i in range(1,21)), 7615)
+                                 for i in range(1,28)), 10639)
 
     def test_report_matches_standalone_evidence(self):
         site = ROOT / "site-src"
@@ -62,9 +62,9 @@ class PublishedAudit(unittest.TestCase):
         expanded = data["expansion"]
         self.assertEqual(len(added) + update["previous"]["drafts"], expanded["previous"])
         self.assertEqual(expanded["previous"] + len(expanded["rules"]), len(data["rules"]))
-        self.assertEqual(len(set(expanded["rules"])), 5467)
-        self.assertEqual(len(data["rules"]), 7615)
-        self.assertEqual(data["summary"]["vectors"], 2480 + 4*len(data["followup"]["pairs"]))
+        self.assertEqual(len(set(expanded["rules"])), 8491)
+        self.assertEqual(len(data["rules"]), 10639)
+        self.assertEqual(data["summary"]["vectors"], 3532 + 4*len(data["wave"]["pairs"]))
         latest = set(expanded["batch"]["added"])
         repairs = set(expanded["batch"]["repairs"])
         self.assertEqual((len(latest), len(repairs)), (1628, 100))
@@ -81,24 +81,53 @@ class PublishedAudit(unittest.TestCase):
                          dict(exclusive=3,blocked=2))
         # A historical draft also participates in one new issue.
         projected = [atom for k in added for mode,atom in data["rules"][k]["conclusions"]]
-        self.assertEqual(sum(not a.startswith(("xplan.","xlaw.","ydeep.")) for a in projected), 215)
+        self.assertEqual(sum(not a.startswith(("xplan.","xlaw.","ydeep.","zwave.")) for a in projected), 215)
         self.assertEqual(data["extension"]["pairs"], list(range(167,606)))
         self.assertEqual(data["extension"]["additional"], 417)
         before = {k for p in data["pairs"][:606] for k in p["keys"]}
         self.assertEqual(len(before),665)
-        extra = data["pairs"][606:]
+        extra = data["pairs"][606:869]
         self.assertEqual(data["followup"]["additional"],243)
         self.assertEqual(data["followup"]["remaining"],6707)
         self.assertEqual(Counter(p["verdict"] for p in extra),dict(exclusive=208,blocked=55))
         self.assertTrue(all(p["atom"].startswith("ydeep.") for p in extra))
-        self.assertEqual(data["followup"]["pairs"],list(range(606,len(data["pairs"]))))
+        self.assertEqual(data["followup"]["pairs"],list(range(606,869)))
         self.assertIn("theorem transition_gap ", proofs)
+        for k in ("R3099039L1083","R3102746L2463"):
+            self.assertIn("theorem overrun_"+k+" ",proofs)
+        wave = data["wave"]
+        self.assertEqual((len(wave["added"]),len(wave["revised"])),(3024,193))
+        touched = set(wave["added"]+wave["revised"])
+        self.assertEqual(len(touched),3217)
+        self.assertEqual(wave["pairs"],list(range(869,len(data["pairs"]))))
+        self.assertEqual((wave["mappedAdded"],wave["mappedRevised"],wave["additional"]),(248,15,268))
+        self.assertEqual(wave["results"],dict(open=0,blocked=224,exclusive=63))
+        self.assertEqual(data["pairs"][1113]["keys"],["R2932474L24","R2932474L52"])
+        self.assertEqual(data["pairs"][1113]["verdict"],"blocked")
+        self.assertEqual(len(wave["replayed"]),21)
+        self.assertEqual(wave["replayed"],[p["id"] for p in data["pairs"][:869] if touched.intersection(p["keys"])])
+        self.assertTrue(all(p["atom"].startswith("zwave.") and touched.intersection(p["keys"])
+                            for p in data["pairs"][869:]))
+        active = {k for p in data["pairs"] for k in p["keys"]}
+        for k in touched:
+            self.assertEqual(data["rules"][k]["priorityAssessment"],
+                             "compared" if k in active else "no_opposing_mapping")
+        with ZipFile(site/"consequences-evidence.zip") as z:
+            self.assertEqual(z.read("Revisions.lean").count(b"theorem pair"),193*4)
+            revisions = json.loads(z.read("revisions.json"))
+            self.assertEqual(set(revisions["rules"]),set(wave["revised"]))
+            self.assertEqual(revisions["summary"],dict(equivalent=90,narrower=94,both=9))
+            self.assertEqual(revisions["summary"],wave["differences"])
+            for k,record in revisions["rules"].items():
+                lost, gained = (record["models"][t] is not None for t in ("10","01"))
+                self.assertEqual((lost,gained),{"narrower":(True,False),"both":(True,True),
+                                  "equivalent":(False,False)}[data["rules"][k]["revisionTest"]["outcome"]])
         self.assertEqual({k for k,r in data["rules"].items() if r.get("followup")},
-                         data["rules"].keys()-before)
-        self.assertEqual(data["summary"]["opposed_rules"],665+data["followup"]["additional"])
+                         data["rules"].keys()-before-set(data["wave"]["added"]))
+        self.assertEqual(data["summary"]["opposed_rules"],908+data["wave"]["additional"])
         self.assertEqual(Counter(p["verdict"] for p in data["pairs"][167:606]),
                          dict(exclusive=368,blocked=71))
-        self.assertEqual(sum(not atom.startswith(("zjoin.","xplan.","xlaw.","ydeep.")) for atom in projected), update["effects"])
+        self.assertEqual(sum(not atom.startswith(("zjoin.","xplan.","xlaw.","ydeep.","zwave.")) for atom in projected), update["effects"])
         changed = {tuple(p["keys"]): p["verdict"] for p in data["pairs"][:89]
                    if not added.isdisjoint(p["keys"])}
         self.assertEqual(changed, {
@@ -121,8 +150,8 @@ class PublishedAudit(unittest.TestCase):
                     70:"guard",76:"statutory",77:"statutory",81:"separate",82:"separate"}
         self.assertEqual({p["id"]: p["review"]["treatment"] for p in data["pairs"]
                           if "review" in p}, expected)
-        self.assertEqual(data["summary"]["results"], dict(open=0,exclusive=463+data["followup"]["results"]["exclusive"],
-                         blocked=141+data["followup"]["results"]["blocked"],separate=2))
+        self.assertEqual(data["summary"]["results"], dict(open=0,exclusive=671+data["wave"]["results"]["exclusive"],
+                         blocked=196+data["wave"]["results"]["blocked"],separate=2))
         self.assertEqual(data["summary"]["baseline"], dict(open=15,exclusive=41,blocked=33))
         for pair in data["pairs"]:
             i = pair["id"]

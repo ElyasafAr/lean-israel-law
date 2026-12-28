@@ -241,12 +241,129 @@ def bridges():
          "sufficient for the C1 route in regulation 182. Assume a C licence.", "grossKg otherArrangement",
          "b_licenceC", "not left or b_coveredByC1")
     bind(3102746,2070,2076,"Same commercial or work vehicle and mass. Under the licence assumptions, "
-         "coverage through regulation 182 is sufficient for the cross-reference in regulation 183.",
+         "the regulation 182 trigger fills the reference in regulation 183. The revised C+E test "
+         "also checks the permit and compliance on oversized equipment.",
          "grossKg commercialOrWork otherArrangement", "a_commercialOrWork and a_licenceC and b_licenceCE",
          "not left or b_coveredByC")
     bind(3103918,1046,1058,"One claimant and assessed degree. The modeled §104(b) route is sufficient "
          "to fill that eligibility input. A full 100 percent assessment is outside §106.",
          "degree otherArrangement","a_degree <= 100","not left or b_eligibleUnder104B")
+
+    # 10,639-draft review. Bind only the stated decision, actor, object and clock.
+    bind(2933946,225,352,"One registered design and commercial act. Treat a matching act under "
+         "the modeled §37 route as exploitation. Publication and consent are separate tests.",
+         "designRegistered","not left or b_exploitsRegisteredDesign")
+    bind(2933946,320,326,"One main design and its additional design at a single event. Distinguish "
+         "expiry from cancellation or deletion.","mainCancelledOrDeleted")
+    bind(2933946,352,492,"One registered design and manufacture of an identical item in trade "
+         "after publication. Treat that act as exploitation and align permission with consent. "
+         "A false result under §92 leaves other forms of exploitation open.",
+         "designRegistered ownerConsent:ownerPermission", "a_afterPublication",
+         "not (b_identicalToRegistered and b_manufactured and b_inTrade) or a_exploitsRegisteredDesign")
+    bind(2933946,455,458,"One international design and one assessment. The authority cannot "
+         "make opposite eligibility findings at that assessment. A later reconsideration is outside scope.",
+         "designatesIsrael", "not (a_authorityFindsEligible and b_ineligibleFound)")
+    bind(2934082,147,168,"One delivered demand for the same sanction on one clock. The defect in "
+         "the content of the demand is distinct from the fact of delivery. No inference on enforceability.",
+         "demandDelivered otherArrangement")
+    bind(2935492,111,164,"The same award, absent contrary intent. Assume the dismissed challenge "
+         "is the only potential basis of annulment here. Distinguish binding force from confirmation.",
+         "awardIssued", "not a_contraryIntent", "not right or not a_annulled")
+    bind(2971126,60,760,"One heir after death and before distribution. Test authority to transfer "
+         "or pledge separately from the transfer or pledge itself.",
+         "estateUndivided", "a_testatorDead and b_heirOfEstate")
+    bind(3023928,214,250,"One employer. Count the same direct and supplied workers when testing "
+         "§18יא and the fewer-than-six exclusion for a provision other than §7.",
+         "ownEmployees contractorWorkers:contractorEmployees", "not b_provisionIsSection7")
+    bind(3024225,111,790,"One minor of the same completed age. Compare a parental use of assets "
+         "and an application recording that minor's objection. Court referral does not itself grant approval.",
+         "minorAge","not b_principalOrAdultWardObjection")
+    bind(3024225,790,96,"The same age for the minor affected by the act and by the referral request. "
+         "Exclude objections from principals and adult wards. The act and request have separate tests.",
+         "minorAge","not a_principalOrAdultWardObjection")
+    bind(3038378,514,940,"One fee paid by the account holder to a data source for granting or "
+         "revoking permission. Exclude the separate access-only branch. Assume no applicable fee exception.",
+         "feeAmount accountHolderPaysFee:payerIsAccountOwner feeForPermissionAction:forPermissionOrAccess",
+         "a_isDataSource","not left or b_contraryTo46a")
+    bind(3038378,582,605,"One business access to customer financial information held by the source. "
+         "Both drafts concern economic conduct and credentials verifying identity. Compare the conduct "
+         "alone without inferring criminal intent or punishment.",
+         "forBusiness:viaOccupation onlineSystem:viaOnline usesCustomerCredentials "
+         "forClientService:forServiceToCustomer",
+         "a_accessesFinancialInfo and b_dataHeldBySource and b_concernsEconomicConduct and b_credentialsVerifyIdentity")
+    bind(3039498,426,429,"One credit bureau request for the same customer's data in the registry. "
+         "Transfer conditions and the opt-out input remain separate.",
+         "bureauRequestFiled customerDataInRegistry:dataInDatabase")
+    bind(3080293,40,62,"Classify the same customer at the same date in the joint-account "
+         "and restriction-period tests.","severeCustomer")
+    bind(3084941,789,809,"One guided tour, the same area in square metres and the same provider's "
+         "annual tour count. Compare the request-based adjustment with the size and frequency exemption.",
+         "guidedTourProvider areaSqm:tourAreaSquareMetres toursPerYear:guidedToursInYear")
+    bind(3085745,207,750,"One payment company and licence event. An outstanding commitment does "
+         "not establish breach of an instruction under §8(b).","licenseCancelledOrSuspended","b_isPaymentCompany")
+    bind(3085745,226,796,"One transfer of control in a payment company. Distinguish actual knowledge "
+         "from the standard of what the transferor should know. Neither is assumed from the other.",
+         "transfereeNeedsPermit transfereeHasPermit","a_heldInPaymentCompany and b_transferredControl")
+    bind(3085783,1588,530,"One direct importer and make. Assume an imported vehicle of this make "
+         "that is not mobile machinery. Failing the required maintenance is an additional input.",
+         "directImporter importsVehicleMake:importsThisMake",
+         "a_importedVehicles > 0 and b_vehicleImported and not b_isMobileMachine")
+    bind(3085783,1652,259,"One licence, business and qualifying request. Failure of the display "
+         "test alone does not establish completion of the notice and argument stage for a sanction.",
+         "licenceHolder keptAtBusiness displayedVisibly publicServicePlace:servesPublicThere "
+         "qualifyingRequest:authorisedPersonDemanded producedOnRequest:shownOnDemand otherArrangement")
+    bind(3087543,268,273,"One pending application and one cancelled opposition, with no appeal "
+         "blocking grant. Read registrarPower as exercising the §34 power as specified in §35. "
+         "Its availability alone does not say it was exercised.",
+         "applicationPending", "a_validOppositionFiled and a_oppositionCancelled",
+         "b_oppositionResolved and not b_blockingAppeal", "not b_registrarPower or left")
+    bind(3088227,1317,1440,"One company at one date. Treat public and private classifications as "
+         "disjoint and a bond-issuing private company as both private and a bond company.",
+         "isCompany","not (a_isPrivateCompany and b_publicCompany)",
+         "not b_bondPrivateCompany or (a_isPrivateCompany and a_isBondCompany)")
+    bind(3088227,1344,1521,"One director candidate and the same §224ב declaration when testing "
+         "the appointment bar and the independent-director classification.",
+         "publicOrBondCompany:isPublicOrDebentureCompany declarationMade")
+    bind(3088227,1440,3188,"One company at an external-director vote. The schedule's specific "
+         "public-company vote test is distinct from the §239 composition requirement.",
+         "publicCompany","a_isCompany","not (a_publicCompany and a_bondPrivateCompany)")
+    bind(3088227,1482,1500,"One company at a fixed date. Test the public-company status "
+         "assumed by each draft.","publicCompany")
+    bind(3098661,1725,1746,"One level corridor with a single required exit. Count the same "
+         "occupants and free width. Apply the half-centimetre factor and exclude hospital and "
+         "hazardous areas. The table minimum remains an independent condition.",
+         "freeWidthCm maxOccupants:servedOccupancy",
+         "a_isRampOrLevelPath and not a_isStair and a_slopeTenthsPercent == 0",
+         "not a_hospitalDepartment and not a_hazardousMaterialArea",
+         "b_corridorUnderPartC and b_widthFactorIsHalfCm and b_requiredExits == 1",
+         "b_tableWidthCm > 0 and a_maxOccupants > 0 and a_freeWidthCm > 0")
+    bind(3099039,911,918,"One scheduled offence causing substantial injury, qualifying prior "
+         "conviction assumed. Compare a proposed disqualification in months against the three- "
+         "and twelve-month minima. The comparison does not add the two periods.",
+         "months specialReasonsStated", "a_causedSubstantialInjury and b_scheduledOffenceCausingSubstantialInjury",
+         "b_priorWithinTwoYears")
+    bind(3099041,443,446,"One district subcommittee decision subject to §11ד. Assume a single "
+         "demand filed within seven days. Check its validity, then the status of the decision "
+         "after that window closes, using the same members and form.",
+         "districtSubcommitteeDecision demandingMembers:timelyDemandingMembers",
+         "a_daysAfterReceipt <= 7 and not a_section11dExcludedDecision",
+         "b_section11dApplies and not b_section11eDisapplied and b_demandWindowClosed",
+         "not b_demandMeetsForm or (a_demandInWriting and (a_allegesLegalDefect or a_allegesPlanningDefect) "
+         "and a_includesReasonDetails)",
+         "b_demandMeetsForm or not (a_demandInWriting and (a_allegesLegalDefect or a_allegesPlanningDefect) "
+         "and a_includesReasonDetails)")
+    bind(3102746,1958,2601,"One applicant and latest application. In this scenario the listed "
+         "§174(b) circumstances supply the cross-reference. Approval is a separate input.",
+         "applicantForLicenceOrRenewal otherArrangement",
+         "not left or b_circumstance174bExists")
+    bind(3102746,2042,2061,"One vehicle and permitted gross mass, comparing just the modeled "
+         "paragraph (1) routes of B and C1. No conclusion on other licence routes.",
+         "grossKg otherArrangement")
+    bind(3102746,3171,3185,"Same listed vehicle at a renewal inspection, at least 15 years old. "
+         "A certificate is presented for the most recent brake check. Compare the three- and "
+         "six-month tests at the same elapsed month.",
+         "monthsSinceBrakeCheck", "a_renewalRequested and a_motorVehicle and a_yearsSinceManufacture >= 15",
+         "a_certificatePresented and a_inspectionBegun and not a_otherArrangement", "b_listedPublicOrHeavyVehicle")
     return result
 
 
@@ -337,6 +454,22 @@ def endpoint_controls(keys, bridge, drafts, formulas, lines):
     return controls
 
 
+def licence_controls(keys, bridge, drafts, formulas, lines):
+    """Check why the C trigger alone no longer entails C+E on the revised inputs."""
+    controls = []
+    for name,scope,condition in [
+        ("ordinaryEquipment","Without oversized equipment the C trigger implies C+E under these assumptions.",
+         "not b_oversizedEquipment"),
+        ("compliantEquipment","The same implication holds with a special permit and compliance.",
+         "b_specialPermit and b_followsPermit"),
+    ]:
+        alternative = dict(bridge,scope=scope,conditions=bridge["conditions"]+[condition])
+        outcomes, models = check_bridge(keys,alternative,drafts,formulas,lines,name)
+        require(set(models) == {"both","right","neither"}, f"Unexpected C to C+E control {name}")
+        controls.append(dict(proof=name,bridge=alternative,outcomes=outcomes,models=models))
+    return controls
+
+
 def run(dest):
     drafts,packets = read_all()
     hits = markers({int(k[1:].split("L")[0]) for k in drafts})
@@ -369,6 +502,12 @@ def run(dest):
             if keys == ("R3099043L1005","R3099043L1009"):
                 require(outcomes["both"]=="sat","No endpoint overlap")
                 row["controls"] = endpoint_controls(keys,bridge,drafts,formulas,lines)
+            if keys == ("R3102746L2070","R3102746L2076"):
+                require(len(models) == 4, "Expected a C-only witness on the revised C+E equipment test")
+                row["controls"] = licence_controls(keys,bridge,drafts,formulas,lines)
+            if keys == ("R3087543L268","R3087543L273"):
+                require("both" in models and not models["both"][keys[1]]["registrarPower"],
+                        "Check whether an available refusal power was exercised")
             kind = ("exclusive" if "both" not in models else
                     "equivalent" if "left" not in models and "right" not in models else
                     "left_implies_right" if "left" not in models else
