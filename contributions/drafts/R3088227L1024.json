@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L1024:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "רשאית לקבוע באסיפה כללית, כי לא יתמנה לה רואה חשבון מבקר, אלא אם כן בעלי מניות שלהם 10 אחוזים או יותר מההון המונפק של החברה התנגדו לכך",
+  "effect": "A general meeting of an inactive private company may decide that no auditor is appointed.",
+  "limits": "Assumes the company is a private company (including a public-benefit private company) with turnover at or below the threshold in force for its year, and that turnover is receipts from all sources over the last 12 months (the definition in the same subsection). thresholdNIS must be the amount the Minister publishes for that year; the 731,660 figure in the pinned text is taken as given and not checked against the Reshumot. Public-benefit companies use the threshold in section 19(c) of the Amutot Law, so the caller must supply the correct amount for that company type. Objection is measured as a percentage of issued capital, given here as a whole number, and the test treats 10 or more as blocking. Bond companies are excluded by subsection (ג). Not modelled: the duties in subsection (א1) (registrar notice within 14 days, signed officer declaration). The text does not say that failing them voids the decision, so they are not treated as conditions. The repealed subsection (ב) is ignored. Sections 159 and 160-161 (registrar appointment, independence, further audit) are not addressed. The test assumes the decision was actually taken at a general meeting.",
+  "facts": {
+    "privateCompany": "Bool",
+    "bondCompany": "Bool",
+    "turnover": "Nat",
+    "thresholdNIS": "Nat",
+    "objectionPct": "Nat"
+  },
+  "when": "privateCompany and not bondCompany and turnover <= thresholdNIS and objectionPct < 10",
+  "requires": "privateCompany and not bondCompany",
+  "examples": [
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "turnover": 100000,
+        "thresholdNIS": 731660,
+        "objectionPct": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "turnover": 731660,
+        "thresholdNIS": 731660,
+        "objectionPct": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "turnover": 731661,
+        "thresholdNIS": 731660,
+        "objectionPct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": false,
+        "bondCompany": false,
+        "turnover": 100000,
+        "thresholdNIS": 731660,
+        "objectionPct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": true,
+        "turnover": 100000,
+        "thresholdNIS": 731660,
+        "objectionPct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "turnover": 100000,
+        "thresholdNIS": 731660,
+        "objectionPct": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateCompany": true,
+        "bondCompany": false,
+        "turnover": 100000,
+        "thresholdNIS": 731660,
+        "objectionPct": 25
+      },
+      "supports": false
+    }
+  ]
+}
