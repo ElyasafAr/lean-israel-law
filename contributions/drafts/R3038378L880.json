@@ -1,0 +1,71 @@
+{
+  "source": "R3038378L880:68581dafdadd161cb13352b16043f65949d24740498cb31e9e971a5312718a4a",
+  "quote": "(א) היה ההיקף החודשי הממוצע עד 10 מיליון שקלים חדשים - 50,000 שקלים חדשים;",
+  "effect": "For a payment company, the base amount is 50,000 NIS when its average monthly volume is at most 10 million NIS.",
+  "limits": "Covers only the clause (א) amount in item 9 of schedule 6 (the base amount). It is not the final sanction: other schedule or statutory factors may apply. The lead-in of item 9 ties this amount to a payment company; the rule assumes that status is met. The average is taken over the 12 months before the breach, or over the months since the license if it was granted within that period; the draft takes the resulting average as the input monthlyVolume and the number of months counted as monthsCounted. The rule needs at least one counted month, which the draft assumes is required for an average to exist. Volume and the 10 million threshold are in whole NIS, and the threshold is inclusive (at most). Clause (ב) (above 10 million, 100,000 NIS) is not covered: when volume is above 10 million the rule does not support this effect. The draft assumes no other rule in the schedule overrides this base amount. A failed test leaves other grounds open.",
+  "facts": {
+    "paymentCompany": "Bool",
+    "monthsCounted": "Nat",
+    "monthlyVolume": "Nat"
+  },
+  "when": "paymentCompany and monthsCounted > 0 and monthlyVolume <= 10000000",
+  "requires": "monthsCounted > 0",
+  "examples": [
+    {
+      "input": {
+        "paymentCompany": true,
+        "monthsCounted": 12,
+        "monthlyVolume": 5000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentCompany": true,
+        "monthsCounted": 12,
+        "monthlyVolume": 10000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentCompany": true,
+        "monthsCounted": 12,
+        "monthlyVolume": 10000001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentCompany": false,
+        "monthsCounted": 12,
+        "monthlyVolume": 5000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentCompany": true,
+        "monthsCounted": 0,
+        "monthlyVolume": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentCompany": true,
+        "monthsCounted": 3,
+        "monthlyVolume": 20000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentCompany": true,
+        "monthsCounted": 1,
+        "monthlyVolume": 0
+      },
+      "supports": true
+    }
+  ]
+}
