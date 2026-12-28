@@ -1,0 +1,79 @@
+{
+  "source": "R3103918L3738:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "רשאי הוא לקבוע את הסכום המגיע כדמי ביטוח שיש לשלמם",
+  "effect": "The chief collection officer may fix the premium amount when he is convinced that actual income or wages exceed the amounts in the filed report.",
+  "limits": "Discretionary power (רשאי), not a duty. Models the insured's income or the employer's wages as one Nat amount each, ignoring the per-employee aggregation in the text. 'Convinced' is treated as a Bool fact; the standard of conviction is not modeled. Assumes the officer is the Chief Collection Officer. Omits the requirement that the officer give reasons and notice (§359(b)-(c)), the objection procedure (§359), the deemed-maturity rule, and the rules in the regulations defining the report. The no-report case falls under §357, which is not covered here. Source header is at line 3738; the operative text is at line 3739.",
+  "facts": {
+    "officerConvinced": "Bool",
+    "reportFiled": "Bool",
+    "actualIncome": "Nat",
+    "reportedIncome": "Nat"
+  },
+  "when": "officerConvinced and reportFiled and actualIncome > reportedIncome",
+  "requires": "reportFiled",
+  "examples": [
+    {
+      "input": {
+        "officerConvinced": true,
+        "reportFiled": true,
+        "actualIncome": 12000,
+        "reportedIncome": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerConvinced": true,
+        "reportFiled": true,
+        "actualIncome": 10000,
+        "reportedIncome": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerConvinced": true,
+        "reportFiled": true,
+        "actualIncome": 9000,
+        "reportedIncome": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerConvinced": true,
+        "reportFiled": true,
+        "actualIncome": 10001,
+        "reportedIncome": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerConvinced": true,
+        "reportFiled": false,
+        "actualIncome": 12000,
+        "reportedIncome": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerConvinced": false,
+        "reportFiled": true,
+        "actualIncome": 12000,
+        "reportedIncome": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerConvinced": true,
+        "reportFiled": true,
+        "actualIncome": 0,
+        "reportedIncome": 0
+      },
+      "supports": false
+    }
+  ]
+}

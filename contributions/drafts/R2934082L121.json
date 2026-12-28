@@ -1,0 +1,71 @@
+{
+  "source": "R2934082L121:08a63ace2d1a9b16088c81107b33e10bd1cd47e7f0c38be2d29b95476738869b",
+  "quote": "לא שמר את הצילומים ל-30 ימים ממועד הצילום, או לתקופה ארוכה יותר שנקבעה בתקנות לפי [[סעיף 10(ב)(4)]], בניגוד להוראות [[סעיף 6(א)]]",
+  "effect": "The supervisor is authorized to impose a monetary sanction on this operator for keeping recordings shorter than the required retention period.",
+  "limits": "Applies only to an operator of a toddler daycare that is not rehabilitative (the chapeau excludes rehabilitative daycares). Models the operator's own sub-item (7) only; the sanction amount depends on daycare size (2,250, 4,500 or 5,400 NIS) and is not modeled. 'May' is discretionary: the rule gives authority and does not establish that a fine is imposed. Before any fine, §7ח requires a written notice of intent and §7ט gives a right to respond, so the rule alone does not make the sanction final. The 30-day baseline is read as recordings kept at least 30 days from the recording date. It is unresolved whether recordings lost without fault (for example, device failure) or cases with no recordings at all count as a breach. The longer period set in regulations under §10(ב)(4) is taken as an input (retentionRequiredDays); the draft does not check those regulations. §6(א) is not reproduced and its content is not verified here. A failed test leaves other grounds in §7ז open.",
+  "facts": {
+    "operatorRunsNonRehabDaycare": "Bool",
+    "recordingsKeptDays": "Nat",
+    "retentionRequiredDays": "Nat"
+  },
+  "when": "operatorRunsNonRehabDaycare and recordingsKeptDays < retentionRequiredDays",
+  "requires": "retentionRequiredDays > 0",
+  "examples": [
+    {
+      "input": {
+        "operatorRunsNonRehabDaycare": true,
+        "recordingsKeptDays": 20,
+        "retentionRequiredDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatorRunsNonRehabDaycare": true,
+        "recordingsKeptDays": 29,
+        "retentionRequiredDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatorRunsNonRehabDaycare": true,
+        "recordingsKeptDays": 30,
+        "retentionRequiredDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatorRunsNonRehabDaycare": true,
+        "recordingsKeptDays": 45,
+        "retentionRequiredDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatorRunsNonRehabDaycare": true,
+        "recordingsKeptDays": 45,
+        "retentionRequiredDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operatorRunsNonRehabDaycare": false,
+        "recordingsKeptDays": 10,
+        "retentionRequiredDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operatorRunsNonRehabDaycare": false,
+        "recordingsKeptDays": 20,
+        "retentionRequiredDays": 30
+      },
+      "supports": false
+    }
+  ]
+}

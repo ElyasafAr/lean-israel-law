@@ -1,0 +1,70 @@
+{
+  "source": "R2968540L235:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "זכויותיו כלפי המבטח, לפי החוזה לגבי אותה חבות, יעברו ויוקנו",
+  "effect": "The insured's rights against the insurer under the contract for that liability pass to the creditor owed the debt.",
+  "limits": "Applies only where an order under section 112 of the 1936 Bankruptcy Ordinance was issued to manage the deceased insured's estate, and the deceased owed a provable bankruptcy debt arising from a liability that section 29 covers. Whether a given liability falls under section 29 is not decided here; this draft treats it as an input. Only the transfer of the insured's contractual rights is stated; sections 31 to 37 (non-waiver, surplus under section 32, disclosure duties under sections 34 to 36, settlements under section 37) are not analyzed. The Hebrew text speaks of a single recipient ('לאדם אשר לו מגיע החוב'), so cases with several creditors are not modeled, and the draft requires creditorCount greater than zero without deciding how multiple creditors share the rights. The override of the Bankruptcy Ordinance is taken as written; the draft does not analyze how the cross-referenced Insolvency Law provisions affect the 1936 Ordinance reference today, nor the effective date of the transfer, the insurer's defenses, or policy limits. A failed test leaves other grounds open.",
+  "facts": {
+    "estateOrderIssued": "Bool",
+    "liabilityCoveredBy29": "Bool",
+    "debtProvableInBankruptcy": "Bool",
+    "creditorCount": "Nat"
+  },
+  "when": "estateOrderIssued and liabilityCoveredBy29 and debtProvableInBankruptcy and creditorCount > 0",
+  "requires": "debtProvableInBankruptcy",
+  "examples": [
+    {
+      "input": {
+        "estateOrderIssued": true,
+        "liabilityCoveredBy29": true,
+        "debtProvableInBankruptcy": true,
+        "creditorCount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateOrderIssued": false,
+        "liabilityCoveredBy29": true,
+        "debtProvableInBankruptcy": true,
+        "creditorCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateOrderIssued": true,
+        "liabilityCoveredBy29": false,
+        "debtProvableInBankruptcy": true,
+        "creditorCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateOrderIssued": true,
+        "liabilityCoveredBy29": true,
+        "debtProvableInBankruptcy": false,
+        "creditorCount": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateOrderIssued": true,
+        "liabilityCoveredBy29": true,
+        "debtProvableInBankruptcy": true,
+        "creditorCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateOrderIssued": false,
+        "liabilityCoveredBy29": false,
+        "debtProvableInBankruptcy": false,
+        "creditorCount": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source": "R2968540L44:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
+  "quote": "בעל הרכב הנוהג בו וכל אדם הנוהג בו בהתר ממנו - מפני נזק גוף שנגרם להם בתאונות דרכים",
+  "effect": "A policy under this ordinance covers the owner-driver or a permitted driver for bodily injury suffered in a road accident.",
+  "limits": "Covers only the mandatory policy under §3(a)(2). Does not address the §3(a)(1) cover for owners and drivers against liability to third parties. 'Bodily injury' (נזק גוף) and 'road accident' (תאונת דרכים) take the meanings in the Accident Victims Compensation Law, which is not reproduced here. 'Permission' is treated as a simple Bool; the scope of permitted use is not analysed. Assumes the policy was issued by an authorized insurer, per the opening of §3(a). The claimIsNationalHealthService fact models only the §3(ה)(1) carve-out for health services listed in the Second Schedule that a resident is entitled to under the National Health Insurance Law; the waiting-period and other exceptions in §3(ה)(2) are not modelled. Territorial extensions in §3(ג) and (ד) and the interaction with §12 are not modelled. Driver or owner-driver status is taken as given, without any test of who was actually at the wheel. A failed test leaves other grounds open.",
+  "facts": {
+    "authorizedInsurer": "Bool",
+    "drivesWithPermission": "Bool",
+    "bodilyInjury": "Bool",
+    "roadAccident": "Bool",
+    "claimIsNationalHealthService": "Bool"
+  },
+  "when": "authorizedInsurer and drivesWithPermission and bodilyInjury and roadAccident and not claimIsNationalHealthService",
+  "requires": "authorizedInsurer",
+  "examples": [
+    {
+      "input": {
+        "authorizedInsurer": true,
+        "drivesWithPermission": true,
+        "bodilyInjury": true,
+        "roadAccident": true,
+        "claimIsNationalHealthService": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedInsurer": false,
+        "drivesWithPermission": true,
+        "bodilyInjury": true,
+        "roadAccident": true,
+        "claimIsNationalHealthService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedInsurer": true,
+        "drivesWithPermission": false,
+        "bodilyInjury": true,
+        "roadAccident": true,
+        "claimIsNationalHealthService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedInsurer": true,
+        "drivesWithPermission": true,
+        "bodilyInjury": false,
+        "roadAccident": true,
+        "claimIsNationalHealthService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedInsurer": true,
+        "drivesWithPermission": true,
+        "bodilyInjury": true,
+        "roadAccident": false,
+        "claimIsNationalHealthService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedInsurer": true,
+        "drivesWithPermission": true,
+        "bodilyInjury": true,
+        "roadAccident": true,
+        "claimIsNationalHealthService": true
+      },
+      "supports": false
+    }
+  ]
+}

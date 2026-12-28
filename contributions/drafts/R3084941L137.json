@@ -1,0 +1,61 @@
+{
+  "source": "R3084941L137:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "יספק האחראי למתן השירות את השירות, בלא המתנה בתור, לבקשת אדם עם מוגבלות הזכאי לכך או אדם המלווה אותו",
+  "effect": "The provider must serve a requesting entitled person with a disability without waiting in the queue.",
+  "limits": "Models only the obligation in (א) for a person with a disability who is entitled under (א1); entitlement is a single Bool, not the (א1) categories. Companion requests under (א) are not modeled. Not modeled: the provider's right to demand a certificate and ID; the pre-booked-service rule in (א2), which can override (א) for services that can be scheduled in advance; the general qualification 'without derogating from §9'; the procedures in (א3); and the amendment and effective dates. 'Queue' is read in its ordinary sense, and the car-queue exclusion is taken from the text. Assumes the provider is the 'responsible person' under the regulations' definitions, which was not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "queuedPublicService": "Bool",
+    "carQueue": "Bool",
+    "requestMade": "Bool",
+    "entitledA1": "Bool"
+  },
+  "when": "queuedPublicService and not carQueue and requestMade and entitledA1",
+  "requires": "requestMade",
+  "examples": [
+    {
+      "input": {
+        "queuedPublicService": true,
+        "carQueue": false,
+        "requestMade": true,
+        "entitledA1": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "queuedPublicService": true,
+        "carQueue": true,
+        "requestMade": true,
+        "entitledA1": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "queuedPublicService": true,
+        "carQueue": false,
+        "requestMade": false,
+        "entitledA1": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "queuedPublicService": true,
+        "carQueue": false,
+        "requestMade": true,
+        "entitledA1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "queuedPublicService": false,
+        "carQueue": false,
+        "requestMade": true,
+        "entitledA1": true
+      },
+      "supports": false
+    }
+  ]
+}

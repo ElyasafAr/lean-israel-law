@@ -1,0 +1,139 @@
+{
+  "source": "R3103918L1689:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) הגמלה שתשולם לפי [[פרק זה]] לעובד תהיה סכום חוב שכר העבודה ופיצויי הפיטורים שמעבידו חייב לו, עד סכום שלא יעלה על הסכום הבסיסי כפול 13 לגבי כל עובד, בכפוף להוראות [[סעיף 189(ב)]], ובלבד שחוב שכר העבודה כאמור לא ישולם בעד תקופה שלפני 12 החודשים שקדמו בתכוף למועד שבו נותקו יחסי עובד ומעביד, או למועד מתן צו לפי הוראות [[סעיף 182]], לפי המוקדם מביניהם.",
+  "effect": "הסכום הנבדק הוא סכום הגמלה לעובד לפי סעיף קטן (א).",
+  "limits": "נבדק רק סעיף קטן (א). entitledEmployee מציין עובד הזכאי לגמלה לפי הפרק. liquidationTrack מציין שהמקרה אינו הליך בלי הוראת פירוק, המוסדר בסעיף קטן (ב). countedDebt הוא חוב שכר העבודה ופיצויי הפיטורים שהמעביד חייב לעובד, בלי חוב שכר בעד תקופה שלפני 12 החודשים שקדמו לניתוק יחסי העבודה או לצו, לפי המוקדם. availableCeiling הוא 13 פעמים הסכום הבסיסי, אחרי התאמה לפי סעיף 189(ב). testedBenefit הוא הסכום הנבדק, באותה יחידת כסף: החוב, אך לא יותר מהתקרה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "entitledEmployee": "Bool",
+    "liquidationTrack": "Bool",
+    "countedDebt": "Nat",
+    "availableCeiling": "Nat",
+    "testedBenefit": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(entitledEmployee and liquidationTrack and ((countedDebt <= availableCeiling and testedBenefit == countedDebt) or (countedDebt > availableCeiling and testedBenefit == availableCeiling))) and not otherArrangement",
+  "requires": "entitledEmployee",
+  "examples": [
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": true,
+        "countedDebt": 300,
+        "availableCeiling": 500,
+        "testedBenefit": 300,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledEmployee": false,
+        "liquidationTrack": true,
+        "countedDebt": 300,
+        "availableCeiling": 500,
+        "testedBenefit": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": false,
+        "countedDebt": 300,
+        "availableCeiling": 500,
+        "testedBenefit": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": true,
+        "countedDebt": 300,
+        "availableCeiling": 500,
+        "testedBenefit": 301,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": true,
+        "countedDebt": 300,
+        "availableCeiling": 500,
+        "testedBenefit": 299,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": true,
+        "countedDebt": 300,
+        "availableCeiling": 500,
+        "testedBenefit": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": true,
+        "countedDebt": 500,
+        "availableCeiling": 500,
+        "testedBenefit": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": true,
+        "countedDebt": 501,
+        "availableCeiling": 500,
+        "testedBenefit": 501,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": true,
+        "countedDebt": 501,
+        "availableCeiling": 500,
+        "testedBenefit": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": true,
+        "countedDebt": 501,
+        "availableCeiling": 500,
+        "testedBenefit": 499,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledEmployee": true,
+        "liquidationTrack": true,
+        "countedDebt": 300,
+        "availableCeiling": 500,
+        "testedBenefit": 300,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

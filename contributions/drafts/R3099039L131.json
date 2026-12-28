@@ -1,0 +1,63 @@
+{
+  "source": "R3099039L131:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא יינתן רשיון נהיגה לאדם שלא מלאו לו שמונה עשרה שנה",
+  "effect": "A driving licence may not be issued to an applicant under 18 unless a regulation permits it for a licence class at age 16 or over.",
+  "limits": "Models only the general 18-year bar and the regulation exception as one Bool. Ignores the separate private-vehicle rule (no licence before 16 years and 9 months unless the minister, with Knesset Economy Committee approval, sets another age), which is not captured by this draft. Does not check whether the regulation covers the requested vehicle class. Age is taken as completed years. Where the age is in doubt the licensing authority decides, which is not modelled. Assumes no other statutory route to a licence (for example, §12A and later sections). A failed test would leave the rule's other grounds open.",
+  "facts": {
+    "ageYears": "Nat",
+    "regulationPermitsLicence": "Bool"
+  },
+  "when": "ageYears < 18 and not (regulationPermitsLicence and ageYears >= 16)",
+  "requires": "ageYears < 18",
+  "examples": [
+    {
+      "input": {
+        "ageYears": 17,
+        "regulationPermitsLicence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 18,
+        "regulationPermitsLicence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "regulationPermitsLicence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 16,
+        "regulationPermitsLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 17,
+        "regulationPermitsLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ageYears": 12,
+        "regulationPermitsLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ageYears": 25,
+        "regulationPermitsLicence": false
+      },
+      "supports": false
+    }
+  ]
+}

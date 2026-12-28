@@ -1,0 +1,71 @@
+{
+  "source": "R2931572L128:323430bda959526c75128ba4981dbd95124f83cb5ac3ca6a64a36ac1e2200ac9",
+  "quote": "תקנות אלה יחולו על גמלה שתביעה לקבלתה הוגשה ביום תחילתן (להלן - יום התחילה) או לאחריו",
+  "effect": "These regulations apply to a benefit whose claim was filed on or after the effective day.",
+  "limits": "Applicability is decided by the filing date of the claim, with the effective day as the cutoff. Day numbers are an abstraction of calendar dates. The definition of claim also covers a recheck claim under regulation 7 or a new claim under regulation 8 filed on or after the effective day; this draft does not model that extension. Assumes the benefit is a benefit under the parent law as defined there. Does not decide which rules govern a claim filed before the effective day; that is left to the transitional rules in regulation 13, which are outside this passage. The proviso letting the institution pay under these regulations only after 9 months from the effective day, for the period from that day on, is a payment-timing rule and is not modeled. The effective day itself is fixed elsewhere in the regulations and is taken here as an input.",
+  "facts": {
+    "claimFiled": "Bool",
+    "claimDay": "Nat",
+    "startDay": "Nat"
+  },
+  "when": "claimFiled and claimDay >= startDay",
+  "requires": "claimFiled",
+  "examples": [
+    {
+      "input": {
+        "claimFiled": true,
+        "claimDay": 100,
+        "startDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "claimDay": 90,
+        "startDay": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "claimDay": 89,
+        "startDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": false,
+        "claimDay": 100,
+        "startDay": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "claimDay": 365,
+        "startDay": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimFiled": true,
+        "claimDay": 1,
+        "startDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimFiled": false,
+        "claimDay": 0,
+        "startDay": 0
+      },
+      "supports": false
+    }
+  ]
+}

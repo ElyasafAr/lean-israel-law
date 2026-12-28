@@ -1,0 +1,106 @@
+{
+  "source": "R2978932L124:fa38c428f1224985204a0899777605ef156c9bc0dc09437e6b82dfc6d18e0e4b",
+  "quote": "לא שילם בעל רכב חוב חלוט בשל שלוש נסיעות בכביש אגרה, לא תחדש רשות הרישוי כהגדרתה [[בפקודת התעבורה]], את רשיון רכבו עד לתשלום מלוא החוב החלוט",
+  "effect": "The vehicle licence may not be renewed while the full final debt remains unpaid.",
+  "limits": "Models one sufficient condition: an unpaid final toll debt for three trips, with both the concessionaire and the registration authority having duly served notices at least 90 days before renewal that state the non-renewal consequence. Treats 'three trips' as the basis of the debt; whether this means exactly three or at least three is unresolved. Whether notices were duly served ('כדין') is an input, not checked. The full-payment definition (final debt plus indexation differences, late surcharge and late-payment interest, as far as the owner is liable) is simplified to one fullDebtPaid flag. Omits the definition of registration authority in the Traffic Ordinance, the savings clause in section 14, section 15 (applies to the State), the section 17 exemption from section 5(c) of the State Property Law, and any other grounds for refusing renewal. A failed test leaves other grounds open.",
+  "facts": {
+    "finalDebtForThreeTrips": "Bool",
+    "noticeSentByConcessionaire": "Bool",
+    "noticeSentByAuthority": "Bool",
+    "noticeStatesNonRenewal": "Bool",
+    "noticeDaysBeforeRenewal": "Nat",
+    "fullDebtPaid": "Bool"
+  },
+  "when": "finalDebtForThreeTrips and noticeSentByConcessionaire and noticeSentByAuthority and noticeStatesNonRenewal and noticeDaysBeforeRenewal >= 90 and not fullDebtPaid",
+  "requires": "noticeDaysBeforeRenewal >= 90",
+  "examples": [
+    {
+      "input": {
+        "finalDebtForThreeTrips": true,
+        "noticeSentByConcessionaire": true,
+        "noticeSentByAuthority": true,
+        "noticeStatesNonRenewal": true,
+        "noticeDaysBeforeRenewal": 90,
+        "fullDebtPaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalDebtForThreeTrips": true,
+        "noticeSentByConcessionaire": true,
+        "noticeSentByAuthority": true,
+        "noticeStatesNonRenewal": true,
+        "noticeDaysBeforeRenewal": 120,
+        "fullDebtPaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalDebtForThreeTrips": true,
+        "noticeSentByConcessionaire": true,
+        "noticeSentByAuthority": true,
+        "noticeStatesNonRenewal": true,
+        "noticeDaysBeforeRenewal": 89,
+        "fullDebtPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebtForThreeTrips": true,
+        "noticeSentByConcessionaire": true,
+        "noticeSentByAuthority": true,
+        "noticeStatesNonRenewal": true,
+        "noticeDaysBeforeRenewal": 120,
+        "fullDebtPaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebtForThreeTrips": false,
+        "noticeSentByConcessionaire": true,
+        "noticeSentByAuthority": true,
+        "noticeStatesNonRenewal": true,
+        "noticeDaysBeforeRenewal": 120,
+        "fullDebtPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebtForThreeTrips": true,
+        "noticeSentByConcessionaire": false,
+        "noticeSentByAuthority": true,
+        "noticeStatesNonRenewal": true,
+        "noticeDaysBeforeRenewal": 120,
+        "fullDebtPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebtForThreeTrips": true,
+        "noticeSentByConcessionaire": true,
+        "noticeSentByAuthority": false,
+        "noticeStatesNonRenewal": true,
+        "noticeDaysBeforeRenewal": 120,
+        "fullDebtPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalDebtForThreeTrips": true,
+        "noticeSentByConcessionaire": true,
+        "noticeSentByAuthority": true,
+        "noticeStatesNonRenewal": false,
+        "noticeDaysBeforeRenewal": 120,
+        "fullDebtPaid": false
+      },
+      "supports": false
+    }
+  ]
+}
