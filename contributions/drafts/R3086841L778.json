@@ -1,0 +1,87 @@
+{
+  "source": "R3086841L778:3533766c68d6f648a0e754657ab16ecf134efeadba1f152466f5b20a2a657a1c",
+  "quote": "שותף, נושה של שותפות או הרשם, שדרש מהשותפות מסירת הודעה או רישום מסמך כנדרש לפי פקודה זו, ולא נתמלאה הדרישה תוך עשרה ימים מיום מסירתה, רשאי בית משפט השלום, לפי בקשת הדורש, לצוות על מילוי הדרישה ולחייב את השותפות או כל שותף האחראי למחדל לשלם את הוצאות הבקשה.",
+  "effect": "The magistrates' court may order the partnership to comply with an unmet statutory demand for notice or document filing.",
+  "limits": "The court's power is discretionary (רשאי), so this does not say it must order compliance. Assumes the requester is a partner, a creditor of the partnership, or the registrar, and that the requester is the one who made the demand (לפי בקשת הדורש). Assumes the demand was required by this Ordinance. The passage does not define when a demand counts as delivered, nor how the ten days are counted. This draft reads 'within ten days' as inclusive, so the condition is met only after day 10. The rule also says the court may charge costs to the partnership or any responsible partner, which is not modeled here. Procedure, appeal, and remedies beyond the order are omitted. Other sections, including §73 on striking off, are not covered.",
+  "facts": {
+    "requesterQualifies": "Bool",
+    "demandUnderOrdinance": "Bool",
+    "demandFulfilled": "Bool",
+    "daysSinceDemand": "Nat",
+    "applicationInMagistratesCourt": "Bool"
+  },
+  "when": "requesterQualifies and demandUnderOrdinance and not demandFulfilled and daysSinceDemand > 10 and applicationInMagistratesCourt",
+  "requires": "demandUnderOrdinance",
+  "examples": [
+    {
+      "input": {
+        "requesterQualifies": true,
+        "demandUnderOrdinance": true,
+        "demandFulfilled": false,
+        "daysSinceDemand": 11,
+        "applicationInMagistratesCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requesterQualifies": true,
+        "demandUnderOrdinance": true,
+        "demandFulfilled": false,
+        "daysSinceDemand": 10,
+        "applicationInMagistratesCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterQualifies": true,
+        "demandUnderOrdinance": true,
+        "demandFulfilled": true,
+        "daysSinceDemand": 15,
+        "applicationInMagistratesCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterQualifies": false,
+        "demandUnderOrdinance": true,
+        "demandFulfilled": false,
+        "daysSinceDemand": 15,
+        "applicationInMagistratesCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterQualifies": true,
+        "demandUnderOrdinance": false,
+        "demandFulfilled": false,
+        "daysSinceDemand": 15,
+        "applicationInMagistratesCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterQualifies": true,
+        "demandUnderOrdinance": true,
+        "demandFulfilled": false,
+        "daysSinceDemand": 15,
+        "applicationInMagistratesCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterQualifies": true,
+        "demandUnderOrdinance": true,
+        "demandFulfilled": false,
+        "daysSinceDemand": 30,
+        "applicationInMagistratesCourt": true
+      },
+      "supports": true
+    }
+  ]
+}

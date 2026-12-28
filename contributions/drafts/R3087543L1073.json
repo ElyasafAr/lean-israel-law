@@ -1,0 +1,87 @@
+{
+  "source": "R3087543L1073:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "ישמרו בסוד כל בקשת פטנט וכל פרט אודותיה כל עוד לא פורסמה לגביה הודעה",
+  "effect": "The secrecy duty in section 165(a) covers this patent application detail.",
+  "limits": "Models only the duty to keep patent application details secret in section 165(a). Treats the listed personnel (registrar, Authority employees, and persons who received information under the listed sections) as one Bool, so the list of sections is not modeled. Treats any publication notice under section 16A or 26 as ending the duty, which simplifies the 'whichever is earlier' wording. Assumes no other provision of this law applies (the otherLawProvision fact stands in for the rest of the Act). Does not model section 165(a1) beyond the three listed exceptions, section 165(b) (non-disclosure of other information), regulations, or penalties. Not legal advice. A failed test leaves other grounds open.",
+  "facts": {
+    "isAuthorityPersonnel": "Bool",
+    "isApplicationDetail": "Bool",
+    "publicationNoticeIssued": "Bool",
+    "otherLawProvision": "Bool",
+    "isListedException": "Bool"
+  },
+  "when": "isAuthorityPersonnel and isApplicationDetail and not publicationNoticeIssued and not otherLawProvision and not isListedException",
+  "requires": "isApplicationDetail",
+  "examples": [
+    {
+      "input": {
+        "isAuthorityPersonnel": true,
+        "isApplicationDetail": true,
+        "publicationNoticeIssued": false,
+        "otherLawProvision": false,
+        "isListedException": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAuthorityPersonnel": true,
+        "isApplicationDetail": true,
+        "publicationNoticeIssued": true,
+        "otherLawProvision": false,
+        "isListedException": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuthorityPersonnel": false,
+        "isApplicationDetail": true,
+        "publicationNoticeIssued": false,
+        "otherLawProvision": false,
+        "isListedException": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuthorityPersonnel": true,
+        "isApplicationDetail": false,
+        "publicationNoticeIssued": false,
+        "otherLawProvision": false,
+        "isListedException": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuthorityPersonnel": true,
+        "isApplicationDetail": true,
+        "publicationNoticeIssued": false,
+        "otherLawProvision": true,
+        "isListedException": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuthorityPersonnel": true,
+        "isApplicationDetail": true,
+        "publicationNoticeIssued": false,
+        "otherLawProvision": false,
+        "isListedException": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuthorityPersonnel": true,
+        "isApplicationDetail": true,
+        "publicationNoticeIssued": true,
+        "otherLawProvision": true,
+        "isListedException": true
+      },
+      "supports": false
+    }
+  ]
+}

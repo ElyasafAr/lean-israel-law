@@ -1,0 +1,63 @@
+{
+  "source": "R2995204L41:ecb8eabfd6df737b090b374d1cb2cea8ca09d48fafe4d22f286955fa5481dc5b",
+  "quote": "לפי השער היציג של אותו מטבע חוץ כפי שפרסם בנק ישראל, זולת אם קבע העוסק שער אחר",
+  "effect": "The Bank of Israel representative rate is the rate used to compute the shekel price.",
+  "limits": "Covers only the first clause of §5(א)(1), for a credit price pegged to a foreign currency rate. Assumes the transaction falls within the regulations' scope (§1 not checked). Does not formalize the payment-by-payment difference calculation, the index case in §5(ב), or the disclosure duty in §5(א)(2) when the trader sets its own rate. traderSetOwnRate is treated as a plain Bool and does not check whether the trader's rate was properly disclosed. A failed test leaves other grounds open.",
+  "facts": {
+    "creditTransaction": "Bool",
+    "linkedToForeignCurrency": "Bool",
+    "traderSetOwnRate": "Bool"
+  },
+  "when": "creditTransaction and linkedToForeignCurrency and not traderSetOwnRate",
+  "requires": "linkedToForeignCurrency",
+  "examples": [
+    {
+      "input": {
+        "creditTransaction": true,
+        "linkedToForeignCurrency": true,
+        "traderSetOwnRate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditTransaction": true,
+        "linkedToForeignCurrency": true,
+        "traderSetOwnRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditTransaction": true,
+        "linkedToForeignCurrency": false,
+        "traderSetOwnRate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditTransaction": false,
+        "linkedToForeignCurrency": true,
+        "traderSetOwnRate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditTransaction": true,
+        "linkedToForeignCurrency": false,
+        "traderSetOwnRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditTransaction": false,
+        "linkedToForeignCurrency": false,
+        "traderSetOwnRate": false
+      },
+      "supports": false
+    }
+  ]
+}

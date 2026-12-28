@@ -1,0 +1,70 @@
+{
+  "source": "R3088227L1689:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "עסקה שמתקיים בה האמור [[בסעיף 270(1)]], שאינה עסקה חריגה, טעונה אישור הדירקטוריון, אלא אם כן נקבעה דרך אישור אחרת בתקנון.",
+  "effect": "A non-extraordinary transaction within section 270(1) requires board approval unless the articles set another approval method.",
+  "limits": "The passage does not define the section 270(1) feature or the term extraordinary transaction; both are assumed to be supplied as the interestedPartyTransaction and extraordinaryTransaction inputs, and their definitions are not checked here. articlesSetOtherApproval is treated as a yes/no input and the content of any alternative approval in the articles is not evaluated. The rule does not address how the board approves (quorum, voting, conflicted directors) and it does not address the separate audit committee or compensation committee steps in sections 272 and 273, which apply to extraordinary and director transactions. companyHasBoard is an assumed precondition. The rule supports only the board-approval requirement, not validity or completeness of that approval. A failed test would leave the other requirements of the Companies Law open.",
+  "facts": {
+    "interestedPartyTransaction": "Bool",
+    "extraordinaryTransaction": "Bool",
+    "articlesSetOtherApproval": "Bool",
+    "companyHasBoard": "Bool"
+  },
+  "when": "interestedPartyTransaction and not extraordinaryTransaction and not articlesSetOtherApproval and companyHasBoard",
+  "requires": "interestedPartyTransaction",
+  "examples": [
+    {
+      "input": {
+        "interestedPartyTransaction": true,
+        "extraordinaryTransaction": false,
+        "articlesSetOtherApproval": false,
+        "companyHasBoard": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interestedPartyTransaction": true,
+        "extraordinaryTransaction": true,
+        "articlesSetOtherApproval": false,
+        "companyHasBoard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interestedPartyTransaction": true,
+        "extraordinaryTransaction": false,
+        "articlesSetOtherApproval": true,
+        "companyHasBoard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interestedPartyTransaction": false,
+        "extraordinaryTransaction": false,
+        "articlesSetOtherApproval": false,
+        "companyHasBoard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interestedPartyTransaction": true,
+        "extraordinaryTransaction": false,
+        "articlesSetOtherApproval": false,
+        "companyHasBoard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interestedPartyTransaction": true,
+        "extraordinaryTransaction": true,
+        "articlesSetOtherApproval": true,
+        "companyHasBoard": true
+      },
+      "supports": false
+    }
+  ]
+}

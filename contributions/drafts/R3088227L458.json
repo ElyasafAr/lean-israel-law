@@ -1,0 +1,70 @@
+{
+  "source": "R3088227L458:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "נקבעה הוראה כאמור, רשאית החברה שלא לקיים אסיפה שנתית אלא אם כן אחד מבעלי המניות או הדירקטורים דרש מהחברה לקיימה",
+  "effect": "A private company whose articles contain the §61(a) provision is not obliged to hold an annual meeting.",
+  "limits": "Covers only the duty under §60 to hold an annual meeting for a private company that has the §61(a) provision in its articles. Assumes the company is private under §1 and that the articles actually contain the provision. 'Necessary for appointing an auditor' is simplified to a single Boolean that is true when the auditor appointment requires a meeting. Does not model how or when a shareholder or director demand must be made, or whether a demand made in one year carries over. Does not address §62 (court-ordered meeting), §63-65 (special meetings), or the §61(b) duty to send financial statements to registered shareholders. Other provisions of the company law may impose separate meeting or quorum requirements. A failed test leaves other grounds open.",
+  "facts": {
+    "isPrivateCompany": "Bool",
+    "articlesOptOut": "Bool",
+    "demandMade": "Bool",
+    "auditorNeeded": "Bool"
+  },
+  "when": "isPrivateCompany and articlesOptOut and not demandMade and not auditorNeeded",
+  "requires": "articlesOptOut",
+  "examples": [
+    {
+      "input": {
+        "isPrivateCompany": true,
+        "articlesOptOut": true,
+        "demandMade": false,
+        "auditorNeeded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPrivateCompany": true,
+        "articlesOptOut": true,
+        "demandMade": true,
+        "auditorNeeded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPrivateCompany": true,
+        "articlesOptOut": true,
+        "demandMade": false,
+        "auditorNeeded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPrivateCompany": true,
+        "articlesOptOut": false,
+        "demandMade": false,
+        "auditorNeeded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPrivateCompany": false,
+        "articlesOptOut": true,
+        "demandMade": false,
+        "auditorNeeded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPrivateCompany": true,
+        "articlesOptOut": true,
+        "demandMade": true,
+        "auditorNeeded": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3086841L139:3533766c68d6f648a0e754657ab16ecf134efeadba1f152466f5b20a2a657a1c",
+  "quote": "ערבות מתמדת לעסקאותיה של שותפות, שניתנה לשותפות או לצד שלישי, וחל שינוי בהרכבה של השותפות הנערבת, או של השותפות שלעסקאותיה ניתנת הערבות - מתבטלת הערבות לכל עסקה שלאחר השינוי כאמור, והוא אם אין הסכם על היפוכו של דבר.",
+  "effect": "The continuing guarantee does not cover this transaction.",
+  "limits": "Covers only a continuing guarantee (ערבות מתמדת) for a partnership's transactions, whether given to the partnership or to a third party. One-off guarantees are not covered. The rule applies to a change in composition of either the guaranteed partnership or the partnership whose transactions are guaranteed; the draft uses one count (membersChanged) for whichever partnership changed. The passage does not define 'change in composition' (admission, withdrawal, transfer of a share are not resolved here), so membersChanged > 0 is an assumed proxy. 'Transaction after the change' is taken as a transaction made after the change date; how that date is fixed is not addressed. The exception applies only to an agreement ('הסכם') on the opposite; the draft does not decide whether an implied agreement counts. The rule says what happens to the guarantee and does not address the guarantor's consent or other remedies. Rules in other sections, such as §27 on withdrawing partners' liability, are not modeled.",
+  "facts": {
+    "continuingGuarantee": "Bool",
+    "membersChanged": "Nat",
+    "transactionAfterChange": "Bool",
+    "contraryAgreement": "Bool"
+  },
+  "when": "continuingGuarantee and membersChanged > 0 and transactionAfterChange and not contraryAgreement",
+  "requires": "membersChanged > 0",
+  "examples": [
+    {
+      "input": {
+        "continuingGuarantee": true,
+        "membersChanged": 1,
+        "transactionAfterChange": true,
+        "contraryAgreement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "continuingGuarantee": true,
+        "membersChanged": 0,
+        "transactionAfterChange": true,
+        "contraryAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingGuarantee": true,
+        "membersChanged": 2,
+        "transactionAfterChange": false,
+        "contraryAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingGuarantee": true,
+        "membersChanged": 1,
+        "transactionAfterChange": true,
+        "contraryAgreement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingGuarantee": false,
+        "membersChanged": 1,
+        "transactionAfterChange": true,
+        "contraryAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "continuingGuarantee": true,
+        "membersChanged": 3,
+        "transactionAfterChange": true,
+        "contraryAgreement": false
+      },
+      "supports": true
+    }
+  ]
+}

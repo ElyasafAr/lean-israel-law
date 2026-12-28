@@ -1,0 +1,88 @@
+{
+  "source": "R3088227L1065:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בידי הדירקטוריון אם הסמיכה אותו האסיפה הכללית לכך ובהתאם לתנאי ההסמכה או אם נקבע הדבר בתקנון ובהתאם לקבוע בו",
+  "effect": "The board sets the audit fee for this audit work.",
+  "limits": "Covers only who fixes the audit fee under §165(a). It does not fix any amount or test whether the amount is reasonable. Non-audit services are governed by §167, which is excluded here (isAuditWork must be true). termsMet is a simplified proxy for acting in accordance with the terms of the general meeting's authorization. authorizedByMeeting assumes a valid general-meeting decision. bylawsAssignFee assumes the articles of association (תקנון) expressly assign the fee to the board. The §165(b) duty to report the fee to the annual meeting is not modeled. The rule's default (general meeting sets the fee) is not modeled when the board conditions fail. A failed test leaves other grounds open.",
+  "facts": {
+    "isAuditWork": "Bool",
+    "authorizedByMeeting": "Bool",
+    "termsMet": "Bool",
+    "bylawsAssignFee": "Bool"
+  },
+  "when": "isAuditWork and ((authorizedByMeeting and termsMet) or bylawsAssignFee)",
+  "requires": "isAuditWork",
+  "examples": [
+    {
+      "input": {
+        "isAuditWork": true,
+        "authorizedByMeeting": true,
+        "termsMet": true,
+        "bylawsAssignFee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAuditWork": true,
+        "authorizedByMeeting": true,
+        "termsMet": false,
+        "bylawsAssignFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuditWork": true,
+        "authorizedByMeeting": false,
+        "termsMet": false,
+        "bylawsAssignFee": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAuditWork": true,
+        "authorizedByMeeting": false,
+        "termsMet": true,
+        "bylawsAssignFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuditWork": true,
+        "authorizedByMeeting": false,
+        "termsMet": false,
+        "bylawsAssignFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuditWork": false,
+        "authorizedByMeeting": true,
+        "termsMet": true,
+        "bylawsAssignFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuditWork": false,
+        "authorizedByMeeting": false,
+        "termsMet": false,
+        "bylawsAssignFee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuditWork": true,
+        "authorizedByMeeting": true,
+        "termsMet": true,
+        "bylawsAssignFee": true
+      },
+      "supports": true
+    }
+  ]
+}

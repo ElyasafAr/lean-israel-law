@@ -1,0 +1,70 @@
+{
+  "source": "R3099044L106:b932358b8a2d71d4b55d434ec450fc0a29c9a728c1b5b23057dd73baac659f2b",
+  "quote": "למעט השמעה או הצגה בציבור של יצירה על ידי בעל עסק זעיר",
+  "effect": "A performance of a work by a small business owner is excluded from public performance under this section.",
+  "limits": "The exclusion is marked as applying from 20.5.2027, so the model returns false for any performance before that date. The marker may attach only to the exclusion or to the whole definition; the source text does not settle which. The turnover threshold is the amount fixed in the definition of exempt dealer in the VAT law. This draft models only a boolean for whether turnover is within that limit, not the amount, the 'annual' computation, or the VAT definition of dealer. 'Business owner' is not defined in this section, so the draft takes it as a given fact. The material-activity carve-out is modeled as one boolean. Boundary handling at exactly the threshold is left to the boolean input. Other sections, including §11 and §18-30 permitted uses, are not analyzed and may give separate grounds. A failed test leaves those grounds open.",
+  "facts": {
+    "inEffectDate": "Bool",
+    "businessOwner": "Bool",
+    "turnoverWithinExemptLimit": "Bool",
+    "materialPerformanceBusiness": "Bool"
+  },
+  "when": "inEffectDate and businessOwner and turnoverWithinExemptLimit and not materialPerformanceBusiness",
+  "requires": "businessOwner",
+  "examples": [
+    {
+      "input": {
+        "inEffectDate": false,
+        "businessOwner": true,
+        "turnoverWithinExemptLimit": true,
+        "materialPerformanceBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEffectDate": true,
+        "businessOwner": true,
+        "turnoverWithinExemptLimit": true,
+        "materialPerformanceBusiness": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inEffectDate": true,
+        "businessOwner": true,
+        "turnoverWithinExemptLimit": true,
+        "materialPerformanceBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEffectDate": true,
+        "businessOwner": true,
+        "turnoverWithinExemptLimit": false,
+        "materialPerformanceBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEffectDate": true,
+        "businessOwner": false,
+        "turnoverWithinExemptLimit": true,
+        "materialPerformanceBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEffectDate": true,
+        "businessOwner": true,
+        "turnoverWithinExemptLimit": false,
+        "materialPerformanceBusiness": true
+      },
+      "supports": false
+    }
+  ]
+}

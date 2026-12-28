@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L2162:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "חובות החברה לנושים שתביעת החוב שהגישו אושרה על ידי הנאמן",
+  "effect": "The trustee must pay a creditor claim that the trustee approved, once asset collection and realization are complete and creditor notice has been published.",
+  "limits": "Covers only the payment duty for approved creditor claims in §342טז(א)(2), and only as a positive sufficient condition. The duty to pay trustee expenses under (a)(1) is not modeled. Ranking between expenses and creditors, and any shortfall when assets are insufficient, are not addressed. 'Collection complete' and 'assets the trustee deems should be realized' are judged by the trustee, which the model treats as a boolean input. The notice step in (b) is modeled as a condition on payment, though the text only requires notice before paying creditors and sets the notice method by the Minister. Requiring a submitted claim is an inference from the fact that approval presupposes a claim, and it is also included in the condition itself, so the requirement adds no independent restriction. §342יח allows interim payments with court approval before collection is complete, and this draft does not model that exception. Source is the Wikisource revision 3088227, not the official Reshumot text; amendment status is taken from the page labels.",
+  "facts": {
+    "assetsCollected": "Bool",
+    "claimApproved": "Bool",
+    "noticePublished": "Bool",
+    "claimSubmitted": "Bool"
+  },
+  "when": "assetsCollected and claimApproved and noticePublished and claimSubmitted",
+  "requires": "claimSubmitted",
+  "examples": [
+    {
+      "input": {
+        "assetsCollected": true,
+        "claimApproved": true,
+        "noticePublished": true,
+        "claimSubmitted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assetsCollected": false,
+        "claimApproved": true,
+        "noticePublished": true,
+        "claimSubmitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetsCollected": true,
+        "claimApproved": false,
+        "noticePublished": true,
+        "claimSubmitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetsCollected": true,
+        "claimApproved": true,
+        "noticePublished": false,
+        "claimSubmitted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetsCollected": true,
+        "claimApproved": true,
+        "noticePublished": true,
+        "claimSubmitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetsCollected": true,
+        "claimApproved": false,
+        "noticePublished": true,
+        "claimSubmitted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetsCollected": false,
+        "claimApproved": false,
+        "noticePublished": false,
+        "claimSubmitted": false
+      },
+      "supports": false
+    }
+  ]
+}

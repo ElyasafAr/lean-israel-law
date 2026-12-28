@@ -1,0 +1,97 @@
+{
+  "source": "R2971126L60:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "לאחר מות המוריש וכל עוד לא חולק העזבון רשאי יורש, בהסכם שבכתב, להעביר או לשעבד את חלקו בעזבון, כולו או מקצתו",
+  "effect": "A written agreement by an heir suffices to transfer or pledge his share of an undivided estate.",
+  "limits": "Covers only the transfer or pledge of an heir's share of the whole estate (in whole or part) under §7(a) first clause. Assumes the agreement is made after the testator's death and before division (§8(a) voids pre-death agreements). 'Written' is taken as the only form requirement; contract capacity, consideration, registration and third-party effect are not modeled. §7(b): a minor or a declared-incompetent heir needs court approval, modeled as courtApproved, which is assumed valid when true. §7(c): the transfer or pledge confers only what the heir receives on distribution and removes the heir's right to renounce; this consequence is not part of the effect. §7(a) creditor attachment and §7(d) (rights in specific assets are not transferable while undivided) are excluded. A failed test leaves other grounds open.",
+  "facts": {
+    "testatorDead": "Bool",
+    "estateUndivided": "Bool",
+    "writtenAgreement": "Bool",
+    "heirMinorOrIncompetent": "Bool",
+    "courtApproved": "Bool"
+  },
+  "when": "testatorDead and estateUndivided and writtenAgreement and (not heirMinorOrIncompetent or courtApproved)",
+  "requires": "testatorDead and writtenAgreement",
+  "examples": [
+    {
+      "input": {
+        "testatorDead": true,
+        "estateUndivided": true,
+        "writtenAgreement": true,
+        "heirMinorOrIncompetent": false,
+        "courtApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testatorDead": true,
+        "estateUndivided": true,
+        "writtenAgreement": false,
+        "heirMinorOrIncompetent": false,
+        "courtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testatorDead": false,
+        "estateUndivided": true,
+        "writtenAgreement": true,
+        "heirMinorOrIncompetent": false,
+        "courtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testatorDead": true,
+        "estateUndivided": false,
+        "writtenAgreement": true,
+        "heirMinorOrIncompetent": false,
+        "courtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testatorDead": true,
+        "estateUndivided": true,
+        "writtenAgreement": true,
+        "heirMinorOrIncompetent": true,
+        "courtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testatorDead": true,
+        "estateUndivided": true,
+        "writtenAgreement": true,
+        "heirMinorOrIncompetent": true,
+        "courtApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testatorDead": true,
+        "estateUndivided": true,
+        "writtenAgreement": true,
+        "heirMinorOrIncompetent": false,
+        "courtApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testatorDead": false,
+        "estateUndivided": true,
+        "writtenAgreement": true,
+        "heirMinorOrIncompetent": false,
+        "courtApproved": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source": "R3088207L297:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
+  "quote": "לבקשת בעל שליטה במאגר מידע או מחזיק במאגר מידע, או מי שעומד להיות אחד מאלה, תיתן הרשות חוות דעת מקדמית",
+  "effect": "The Authority must give an advance opinion on this request.",
+  "limits": "Covers only the duty in subsection (א) to give an advance opinion on a request by a controller, holder, or prospective one, where the request concerns compliance of the database with the Act or its rules. Subsection (ה) lets the head of the Authority set a procedure listing request types for which no opinion is given (prior published position or clear case law, narrow scope with disproportionate resources, theoretical or academic, unclean hands, pending proceedings, unreasonable resource demand). The text of that procedure is not in the passage, so excludedByProcedure is an external input and the list is not checked here. Not modeled: the 60-day deadline and the head's extension in subsection (ג), the 45-day refusal notice, the publication rules in subsection (ד), and what a request must contain under subsection (ב) (requestMade is treated as a bare fact). The passage does not state a remedy for failing to give an opinion. Reading of 'concerns compliance' follows the words 'בעניין עמידת מאגר המידע בדרישות חוק זה'; borderline requests may be disputed. A failed test leaves other grounds open.",
+  "facts": {
+    "requestMade": "Bool",
+    "requesterIsControllerOrHolder": "Bool",
+    "requesterAboutToBecome": "Bool",
+    "concernsDatabaseCompliance": "Bool",
+    "excludedByProcedure": "Bool"
+  },
+  "when": "requestMade and (requesterIsControllerOrHolder or requesterAboutToBecome) and concernsDatabaseCompliance and not excludedByProcedure",
+  "requires": "requestMade",
+  "examples": [
+    {
+      "input": {
+        "requestMade": true,
+        "requesterIsControllerOrHolder": true,
+        "requesterAboutToBecome": false,
+        "concernsDatabaseCompliance": true,
+        "excludedByProcedure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestMade": false,
+        "requesterIsControllerOrHolder": true,
+        "requesterAboutToBecome": false,
+        "concernsDatabaseCompliance": true,
+        "excludedByProcedure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestMade": true,
+        "requesterIsControllerOrHolder": false,
+        "requesterAboutToBecome": false,
+        "concernsDatabaseCompliance": true,
+        "excludedByProcedure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestMade": true,
+        "requesterIsControllerOrHolder": false,
+        "requesterAboutToBecome": true,
+        "concernsDatabaseCompliance": true,
+        "excludedByProcedure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestMade": true,
+        "requesterIsControllerOrHolder": true,
+        "requesterAboutToBecome": false,
+        "concernsDatabaseCompliance": false,
+        "excludedByProcedure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestMade": true,
+        "requesterIsControllerOrHolder": true,
+        "requesterAboutToBecome": false,
+        "concernsDatabaseCompliance": true,
+        "excludedByProcedure": true
+      },
+      "supports": false
+    }
+  ]
+}

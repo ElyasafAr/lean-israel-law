@@ -1,0 +1,88 @@
+{
+  "source": "R2971126L587:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "לא היה בעזבון, אחרי סילוקם של חובות העזבון ושל המזונות מן העזבון, כדי כל המנות, יופחתו המנות לפי יחס שוויין במות המצווה, זולת אם היתה בצוואתו הוראה אחרת לענין זה.",
+  "effect": "The heirs' shares are reduced proportionally to their values at the testator's death.",
+  "limits": "Shares and the estate are treated as amounts in one currency after debts and maintenance have been paid. The test takes the estate remaining after debts and maintenance and the total of all shares as given inputs. The rule as written speaks of several shares (המנות), so a single heir is excluded from the rule by my reading; this is an interpretive choice. Assumes willSetsOtherRule is true exactly when the will contains an instruction on this matter, without checking that the instruction is valid. Does not model how the value at death is determined, how maintenance or debt priorities are ordered, rounding, or any separate rule in section 110 or 111 that may govern the division. A failed test leaves other grounds open.",
+  "facts": {
+    "estateAfterDebts": "Nat",
+    "sharesTotal": "Nat",
+    "heirsCount": "Nat",
+    "willSetsOtherRule": "Bool"
+  },
+  "when": "heirsCount > 1 and sharesTotal > estateAfterDebts and not willSetsOtherRule",
+  "requires": "sharesTotal > 0",
+  "examples": [
+    {
+      "input": {
+        "estateAfterDebts": 100,
+        "sharesTotal": 150,
+        "heirsCount": 2,
+        "willSetsOtherRule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateAfterDebts": 150,
+        "sharesTotal": 150,
+        "heirsCount": 2,
+        "willSetsOtherRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateAfterDebts": 149,
+        "sharesTotal": 150,
+        "heirsCount": 2,
+        "willSetsOtherRule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateAfterDebts": 100,
+        "sharesTotal": 150,
+        "heirsCount": 2,
+        "willSetsOtherRule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateAfterDebts": 100,
+        "sharesTotal": 150,
+        "heirsCount": 1,
+        "willSetsOtherRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateAfterDebts": 0,
+        "sharesTotal": 50,
+        "heirsCount": 3,
+        "willSetsOtherRule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateAfterDebts": 200,
+        "sharesTotal": 0,
+        "heirsCount": 3,
+        "willSetsOtherRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateAfterDebts": 300,
+        "sharesTotal": 150,
+        "heirsCount": 2,
+        "willSetsOtherRule": false
+      },
+      "supports": false
+    }
+  ]
+}

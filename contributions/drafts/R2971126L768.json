@@ -1,0 +1,79 @@
+{
+  "source": "R2971126L768:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "נושה שיורש אחראי לחובו לפי הוראות [[סימן זה]], רשאי לתבוע ממנו את מלוא תביעתו במידה שאינה עולה על היקף אחריותו של היורש, ובלבד שהודיע על תביעתו תוך התקופה שנקבעה בהזמנה לפי [[סעיף 99]] או [[סעיף 123]], אם היתה הזמנה כזאת.",
+  "effect": "A creditor of a liable heir may claim the full claim, capped at the heir's liability, if no order was issued or notice was given within the order period.",
+  "limits": "Models only the full-claim alternative in §132(a) and only the notice condition tied to an order under §99 or §123. Does not compute the heir's liability cap, so the claim is treated as at least the cap by assumption of the form. Does not model §132(b), which limits a non-notifying creditor to a proportional share unless justified, nor the justification exception in (b). Does not model §133 exemption from liability, §134 allocation among heirs, or the two-year limit in (b). Assumes orderIssued means an order was made under §99 or §123 and noticeInPeriod means notice within that order's period. Assumes the heir is liable under this chapter (heirLiable), which is determined by other sections. A failed test leaves other grounds open.",
+  "facts": {
+    "heirLiable": "Bool",
+    "claimAmount": "Nat",
+    "orderIssued": "Bool",
+    "noticeInPeriod": "Bool"
+  },
+  "when": "heirLiable and claimAmount > 0 and (not orderIssued or noticeInPeriod)",
+  "requires": "claimAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "heirLiable": true,
+        "claimAmount": 100,
+        "orderIssued": false,
+        "noticeInPeriod": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heirLiable": true,
+        "claimAmount": 100,
+        "orderIssued": true,
+        "noticeInPeriod": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heirLiable": true,
+        "claimAmount": 50,
+        "orderIssued": true,
+        "noticeInPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heirLiable": false,
+        "claimAmount": 100,
+        "orderIssued": false,
+        "noticeInPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heirLiable": true,
+        "claimAmount": 0,
+        "orderIssued": false,
+        "noticeInPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heirLiable": true,
+        "claimAmount": 75,
+        "orderIssued": false,
+        "noticeInPeriod": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heirLiable": true,
+        "claimAmount": 30,
+        "orderIssued": true,
+        "noticeInPeriod": false
+      },
+      "supports": false
+    }
+  ]
+}

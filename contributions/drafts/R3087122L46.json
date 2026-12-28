@@ -1,0 +1,70 @@
+{
+  "source": "R3087122L46:5c9f336b33cafda23655eaa5e972f84b474d83f2eeae4a1a0510b2034d92cc3b",
+  "quote": "רשות ציבורית שלא טיפלה בבקשה לקבלת מידע לפי מועדים הקבועים בחוק, לרבות אם לא האריכה את המועדים לפי [[סעיף 7 לחוק]], לא תגבה אגרות טיפול והפקה.",
+  "effect": "A public authority that did not handle an information request within the statutory deadlines may not charge treatment and production fees for it.",
+  "limits": "Covers only treatment (טיפול) and production (הפקה) fees. Does not address the request fee (אגרת בקשה), fees already paid, or refunds. Assumes the public-authority and request-under-the-law conditions are met as stated in the facts. Deadline lengths and the extension procedure are in section 7 of the law, which is not modeled; handledInTime is a real-world input that already counts any extension properly made under §7. The text says the failure includes not extending the deadlines, so a late handling with no valid extension falls under the rule. Excludes requests that must be provided under §6 of the law, per regulation 10 (modeled as excludedSection6). Does not address what happens when the authority handles the request late but within an extension it claims without valid grounds. A failed test leaves other grounds for fee limits open.",
+  "facts": {
+    "publicAuthority": "Bool",
+    "requestUnderLaw": "Bool",
+    "excludedSection6": "Bool",
+    "handledInTime": "Bool"
+  },
+  "when": "publicAuthority and requestUnderLaw and not excludedSection6 and not handledInTime",
+  "requires": "requestUnderLaw",
+  "examples": [
+    {
+      "input": {
+        "publicAuthority": true,
+        "requestUnderLaw": true,
+        "excludedSection6": false,
+        "handledInTime": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "requestUnderLaw": true,
+        "excludedSection6": false,
+        "handledInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "requestUnderLaw": true,
+        "excludedSection6": true,
+        "handledInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": false,
+        "requestUnderLaw": true,
+        "excludedSection6": false,
+        "handledInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "requestUnderLaw": false,
+        "excludedSection6": false,
+        "handledInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicAuthority": true,
+        "requestUnderLaw": true,
+        "excludedSection6": false,
+        "handledInTime": false
+      },
+      "supports": true
+    }
+  ]
+}

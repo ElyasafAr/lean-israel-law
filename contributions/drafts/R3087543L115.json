@@ -1,0 +1,79 @@
+{
+  "source": "R3087543L115:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "הרשם יפרסם הודעה באינטרנט",
+  "effect": "The registrar must list this application in the online notice under section 16A(a).",
+  "limits": "Models only the default duty in 16A(a) for a domestic application that reaches the critical date (18 months after filing with the office). The two exclusions are encoded as facts: refused or cancelled before the critical date, and acceptance published under section 26 before the critical date. International applications are excluded from the rule because 16A(b) sets a separate 45-day deadline after compliance with 48D. Assumes no priority claim, since 16A(c) would move the critical date to an earlier application's date; that case is not modeled. The 'as soon as possible' timing in 16A(a) is not modeled. Sections 166A and 48A-48D are not read. The rule says nothing about what legal effect publication has, and it does not decide whether a listed application is open to inspection in practice. A failed test leaves other grounds open.",
+  "facts": {
+    "monthsSinceFiling": "Nat",
+    "refusedOrCancelledEarly": "Bool",
+    "acceptancePublishedEarly": "Bool",
+    "isInternational": "Bool"
+  },
+  "when": "monthsSinceFiling >= 18 and not refusedOrCancelledEarly and not acceptancePublishedEarly and not isInternational",
+  "requires": "monthsSinceFiling >= 18",
+  "examples": [
+    {
+      "input": {
+        "monthsSinceFiling": 18,
+        "refusedOrCancelledEarly": false,
+        "acceptancePublishedEarly": false,
+        "isInternational": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSinceFiling": 17,
+        "refusedOrCancelledEarly": false,
+        "acceptancePublishedEarly": false,
+        "isInternational": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceFiling": 36,
+        "refusedOrCancelledEarly": false,
+        "acceptancePublishedEarly": false,
+        "isInternational": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monthsSinceFiling": 20,
+        "refusedOrCancelledEarly": true,
+        "acceptancePublishedEarly": false,
+        "isInternational": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceFiling": 20,
+        "refusedOrCancelledEarly": false,
+        "acceptancePublishedEarly": true,
+        "isInternational": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceFiling": 18,
+        "refusedOrCancelledEarly": false,
+        "acceptancePublishedEarly": false,
+        "isInternational": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monthsSinceFiling": 6,
+        "refusedOrCancelledEarly": false,
+        "acceptancePublishedEarly": false,
+        "isInternational": false
+      },
+      "supports": false
+    }
+  ]
+}

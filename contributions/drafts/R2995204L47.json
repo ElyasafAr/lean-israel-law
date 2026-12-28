@@ -1,0 +1,71 @@
+{
+  "source": "R2995204L47:ecb8eabfd6df737b090b374d1cb2cea8ca09d48fafe4d22f286955fa5481dc5b",
+  "quote": "לא היה מחיר הטובין שלפני המכירה המיוחדת בתוקף 21 ימים רצופים לפחות לפני התחלת המכירה המיוחדת, יציין העוסק בהודעתו את התקופה שבה היה המחיר בתוקף",
+  "effect": "The dealer's announcement must state the period during which the pre-sale price was in effect.",
+  "limits": "Covers only the period-disclosure duty in clause (1) for a dealer's special-sale announcement. Assumes the announcement was made to the public or at the business premises, as clause 6 requires. consecutiveDaysPriceInEffect is assumed to count the consecutive days immediately before the sale starts. Clause 8 exempts perishable goods from clause 6, so goodsPerishable is modeled as a gate; the exemption is taken as covering the whole of clause 6. Does not model the price-disclosure duty in the same clause, the other duties in clauses (2) to (4), the required format of the stated period, or the 1991 amendment (תשנ\"א) beyond the text as transcribed. Assumes the Wikisource transcription matches the official text. Not legal advice; a failed test leaves other grounds open.",
+  "facts": {
+    "specialSaleAnnounced": "Bool",
+    "goodsPerishable": "Bool",
+    "consecutiveDaysPriceInEffect": "Nat"
+  },
+  "when": "specialSaleAnnounced and not goodsPerishable and consecutiveDaysPriceInEffect < 21",
+  "requires": "specialSaleAnnounced",
+  "examples": [
+    {
+      "input": {
+        "specialSaleAnnounced": true,
+        "goodsPerishable": false,
+        "consecutiveDaysPriceInEffect": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialSaleAnnounced": true,
+        "goodsPerishable": false,
+        "consecutiveDaysPriceInEffect": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialSaleAnnounced": true,
+        "goodsPerishable": false,
+        "consecutiveDaysPriceInEffect": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialSaleAnnounced": true,
+        "goodsPerishable": false,
+        "consecutiveDaysPriceInEffect": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialSaleAnnounced": true,
+        "goodsPerishable": false,
+        "consecutiveDaysPriceInEffect": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialSaleAnnounced": false,
+        "goodsPerishable": false,
+        "consecutiveDaysPriceInEffect": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialSaleAnnounced": true,
+        "goodsPerishable": true,
+        "consecutiveDaysPriceInEffect": 5
+      },
+      "supports": false
+    }
+  ]
+}

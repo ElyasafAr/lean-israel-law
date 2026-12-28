@@ -1,0 +1,63 @@
+{
+  "source": "R2996768L316:d1bf50ad84fcd9a286ebfbf5ae7121b7500c5706bad37c597c603e4337314e48",
+  "quote": "במקרים המנויים [[בתוספת השנייה לחוק]], האפוטרופוס הכללי יהיה משיב נוסף לבקשה ובית המשפט לא ידון בבקשה לפי תקנת משנה (א) בטרם קיבל הודעה מהאפוטרופוס הכללי בדבר בדיקת הפרטה והדינים והחשבונות הסופיים, אלא אם כן חלפו שבעים וחמישה ימים מיום שהוגשו הדינים והחשבונות הסופיים לאפוטרופוס הכללי.",
+  "effect": "The court may not decide the fee application yet.",
+  "limits": "The Second Schedule is not in this passage, so whether a case is listed is an input (listedCase) that the draft does not verify. Assumes the application is the one under rule 45A(a) and that no other rule permits an earlier decision. Counts 'days since accounts' as calendar days from filing of the final accounts with the Official Receiver; 0 means not yet filed, which the draft treats as not yet elapsed. The text does not define 'notice' or 'review', so officialReceiverNoticed is read as any notice from the Official Receiver on the review of the arrangement and final accounts. The 75-day exception is read as blocking only while fewer than 75 days have passed, so exactly 75 days lifts the bar. Does not address the amount of the fee or the partial fee in rule 45D.",
+  "facts": {
+    "listedCase": "Bool",
+    "officialReceiverNoticed": "Bool",
+    "daysSinceAccounts": "Nat"
+  },
+  "when": "listedCase and not officialReceiverNoticed and daysSinceAccounts < 75",
+  "requires": "listedCase",
+  "examples": [
+    {
+      "input": {
+        "listedCase": true,
+        "officialReceiverNoticed": false,
+        "daysSinceAccounts": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedCase": true,
+        "officialReceiverNoticed": false,
+        "daysSinceAccounts": 74
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedCase": true,
+        "officialReceiverNoticed": false,
+        "daysSinceAccounts": 75
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedCase": true,
+        "officialReceiverNoticed": true,
+        "daysSinceAccounts": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedCase": false,
+        "officialReceiverNoticed": false,
+        "daysSinceAccounts": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedCase": true,
+        "officialReceiverNoticed": false,
+        "daysSinceAccounts": 0
+      },
+      "supports": true
+    }
+  ]
+}

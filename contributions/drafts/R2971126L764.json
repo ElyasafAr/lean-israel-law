@@ -1,0 +1,79 @@
+{
+  "source": "R2971126L764:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "הזוכה במנה אינו אחראי, על אף האמור [[בסעיפים 127 עד 130]], לחובות העזבון שלא סולקו לפני חלוקתו, אלא כדי שוויו של מה שקיבל מן העזבון",
+  "effect": "A distributee's liability for unpaid estate debts is capped at the value he received from the estate.",
+  "limits": "Covers only the cap in §131(א) first clause. Value is assumed to be measured at the amount received from the estate, in the same currency as the debt. Does not model the second clause of §131(א): a creditor may not collect from a distributee while the creditor can still collect from a non-distributee heir; that is omitted. Does not model §131(ב) (no liability for co-distributees' shares), §132 (creditor notice and claim limits), §133 (court-granted exemption), or §127-130, which the passage overrides. Assumes the debt was unpaid before distribution. Interest, costs and collection expenses are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "distributee": "Bool",
+    "debtUnpaidBeforeDistribution": "Bool",
+    "debtAmount": "Nat",
+    "receivedValue": "Nat"
+  },
+  "when": "distributee and debtUnpaidBeforeDistribution and debtAmount > receivedValue",
+  "requires": "debtAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "distributee": true,
+        "debtUnpaidBeforeDistribution": true,
+        "debtAmount": 100,
+        "receivedValue": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "distributee": false,
+        "debtUnpaidBeforeDistribution": true,
+        "debtAmount": 100,
+        "receivedValue": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "distributee": true,
+        "debtUnpaidBeforeDistribution": false,
+        "debtAmount": 100,
+        "receivedValue": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "distributee": true,
+        "debtUnpaidBeforeDistribution": true,
+        "debtAmount": 60,
+        "receivedValue": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "distributee": true,
+        "debtUnpaidBeforeDistribution": true,
+        "debtAmount": 61,
+        "receivedValue": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "distributee": true,
+        "debtUnpaidBeforeDistribution": true,
+        "debtAmount": 80,
+        "receivedValue": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "distributee": true,
+        "debtUnpaidBeforeDistribution": true,
+        "debtAmount": 0,
+        "receivedValue": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "source": "R3086841L663:3533766c68d6f648a0e754657ab16ecf134efeadba1f152466f5b20a2a657a1c",
+  "quote": "יגלה לשותפות, בלא דיחוי, ולא יאוחר מישיבת דירקטוריון חברת השותף הכללי שבה נדונה העסקה לראשונה, את מהות עניינו האישי",
+  "effect": "The insider must disclose the personal interest to the partnership without delay and no later than the GP company board meeting where the transaction is first discussed.",
+  "limits": "Models only the existence of the disclosure duty, not compliance timing or the content of the disclosure. 'Covered insider' simplifies §65נב(א): the GP company, its controlling shareholder, or an officer of the GP company or of the public LP, who knows of the interest. 'Personal interest', 'close relative' and 'exceptional transaction' are defined elsewhere in the Companies Law and are not formalized; the exceptional/non-exceptional distinction is a Bool input. Subsection (ג) is read as 'בעסקה שאינה חריגה' because the source text has an apparent typo ('באינה'). Knowledge is a single Bool. Excludes the voting consequences in §65נז and the incorporation of §269(א) in subsection (ב). Does not decide whether a late or partial disclosure counts as compliant. Examples are fictional.",
+  "facts": {
+    "coveredInsider": "Bool",
+    "knowsPersonalInterest": "Bool",
+    "partnershipTransaction": "Bool",
+    "interestOnlyFromCloseRelative": "Bool",
+    "nonExceptionalTransaction": "Bool"
+  },
+  "when": "coveredInsider and knowsPersonalInterest and partnershipTransaction and not (interestOnlyFromCloseRelative and nonExceptionalTransaction)",
+  "requires": "knowsPersonalInterest",
+  "examples": [
+    {
+      "input": {
+        "coveredInsider": true,
+        "knowsPersonalInterest": true,
+        "partnershipTransaction": true,
+        "interestOnlyFromCloseRelative": false,
+        "nonExceptionalTransaction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredInsider": false,
+        "knowsPersonalInterest": true,
+        "partnershipTransaction": true,
+        "interestOnlyFromCloseRelative": false,
+        "nonExceptionalTransaction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredInsider": true,
+        "knowsPersonalInterest": false,
+        "partnershipTransaction": true,
+        "interestOnlyFromCloseRelative": false,
+        "nonExceptionalTransaction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredInsider": true,
+        "knowsPersonalInterest": true,
+        "partnershipTransaction": false,
+        "interestOnlyFromCloseRelative": false,
+        "nonExceptionalTransaction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredInsider": true,
+        "knowsPersonalInterest": true,
+        "partnershipTransaction": true,
+        "interestOnlyFromCloseRelative": true,
+        "nonExceptionalTransaction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredInsider": true,
+        "knowsPersonalInterest": true,
+        "partnershipTransaction": true,
+        "interestOnlyFromCloseRelative": true,
+        "nonExceptionalTransaction": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredInsider": true,
+        "knowsPersonalInterest": true,
+        "partnershipTransaction": true,
+        "interestOnlyFromCloseRelative": false,
+        "nonExceptionalTransaction": true
+      },
+      "supports": true
+    }
+  ]
+}

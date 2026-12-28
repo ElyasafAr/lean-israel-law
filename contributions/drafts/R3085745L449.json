@@ -1,0 +1,87 @@
+{
+  "source": "R3085745L449:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "לא יתנה מתן גישה לפי סעיף קטן (א) או (ב) בקיומו של הסכם בינו ובין יוזם התשלום",
+  "effect": "A missing agreement with the payment initiator is not a ground to refuse access under §35(a) or (b).",
+  "limits": "Covers only the §35(c) prohibition on conditioning access on an agreement. Omits the §36(a) exemptions (licence-exempt persons and Bank Hapoalim-style postal bank, i.e. Israel Postal Bank) and §36(b) excluded account types in the First Schedule, which are modelled only as the exemptUnder36 input. Omits §36(c)(1)(ג), where the Minister may set further circumstances, and the notice and documentation duties in §36(c)(2). Omits §36(c)(3) and §36(c)(4) on regulator rules and §36(d) on exemptions for small payers. Assumes the initiator's request is a basic or advanced request under §35(a) or (b), and that the advanced request matches the access authorization. Does not verify the definitions of payment initiator or payer account manager. A failed test leaves other grounds open.",
+  "facts": {
+    "managesPayerAccount": "Bool",
+    "requestUnder35ab": "Bool",
+    "agreementWithInitiator": "Bool",
+    "exemptUnder36": "Bool",
+    "securityOrLegalBar": "Bool"
+  },
+  "when": "managesPayerAccount and requestUnder35ab and not agreementWithInitiator and not exemptUnder36 and not securityOrLegalBar",
+  "requires": "requestUnder35ab",
+  "examples": [
+    {
+      "input": {
+        "managesPayerAccount": true,
+        "requestUnder35ab": true,
+        "agreementWithInitiator": false,
+        "exemptUnder36": false,
+        "securityOrLegalBar": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managesPayerAccount": true,
+        "requestUnder35ab": true,
+        "agreementWithInitiator": true,
+        "exemptUnder36": false,
+        "securityOrLegalBar": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managesPayerAccount": true,
+        "requestUnder35ab": true,
+        "agreementWithInitiator": false,
+        "exemptUnder36": true,
+        "securityOrLegalBar": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managesPayerAccount": true,
+        "requestUnder35ab": true,
+        "agreementWithInitiator": false,
+        "exemptUnder36": false,
+        "securityOrLegalBar": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managesPayerAccount": true,
+        "requestUnder35ab": false,
+        "agreementWithInitiator": false,
+        "exemptUnder36": false,
+        "securityOrLegalBar": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managesPayerAccount": false,
+        "requestUnder35ab": true,
+        "agreementWithInitiator": false,
+        "exemptUnder36": false,
+        "securityOrLegalBar": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managesPayerAccount": true,
+        "requestUnder35ab": true,
+        "agreementWithInitiator": true,
+        "exemptUnder36": true,
+        "securityOrLegalBar": true
+      },
+      "supports": false
+    }
+  ]
+}

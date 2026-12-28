@@ -1,0 +1,87 @@
+{
+  "source": "R3039498L890:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "יימחק ממאגרי המידע של בנק ישראל כאשר אינו נדרש עוד באופן סביר להמשך הליכי הפיקוח",
+  "effect": "Sample data about an individual customer must be deleted from Bank of Israel databases once it is no longer reasonably needed for supervision.",
+  "limits": "Covers only the trigger 'no longer reasonably needed for the continuing supervision proceedings'. The three-year outer limit ('לכל היותר בתוך שלוש שנים') is not modelled. The text does not say clearly whether it is an independent deadline that overrides continued need, so the effect is silent on it. 'Reasonably needed' is a judgment left to the supervisor and is modelled as a plain Bool. The exception for data required for proceedings under chapters 13 and 14 is modelled as a Bool without defining those chapters. The amendment applies only from 26.1.2027 (requires ruleInForce). The earlier version in line 888 (§87(b), six months from delivery or collection, or a later date set by the Minister) is not modelled and is presumably superseded from that date; this is my reading of the amendment label. Applies only to sample data from §85(3) or (4) and to individual customers, not to corporate customers. Other Bank of Israel retention rules are not modelled. Fictional examples only.",
+  "facts": {
+    "ruleInForce": "Bool",
+    "individualCustomer": "Bool",
+    "collectedUnderSec85Par34": "Bool",
+    "neededForSupervision": "Bool",
+    "requiredForLaterProceedings": "Bool"
+  },
+  "when": "ruleInForce and individualCustomer and collectedUnderSec85Par34 and not neededForSupervision and not requiredForLaterProceedings",
+  "requires": "ruleInForce",
+  "examples": [
+    {
+      "input": {
+        "ruleInForce": true,
+        "individualCustomer": true,
+        "collectedUnderSec85Par34": true,
+        "neededForSupervision": false,
+        "requiredForLaterProceedings": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ruleInForce": false,
+        "individualCustomer": true,
+        "collectedUnderSec85Par34": true,
+        "neededForSupervision": false,
+        "requiredForLaterProceedings": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ruleInForce": true,
+        "individualCustomer": false,
+        "collectedUnderSec85Par34": true,
+        "neededForSupervision": false,
+        "requiredForLaterProceedings": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ruleInForce": true,
+        "individualCustomer": true,
+        "collectedUnderSec85Par34": false,
+        "neededForSupervision": false,
+        "requiredForLaterProceedings": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ruleInForce": true,
+        "individualCustomer": true,
+        "collectedUnderSec85Par34": true,
+        "neededForSupervision": true,
+        "requiredForLaterProceedings": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ruleInForce": true,
+        "individualCustomer": true,
+        "collectedUnderSec85Par34": true,
+        "neededForSupervision": false,
+        "requiredForLaterProceedings": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ruleInForce": true,
+        "individualCustomer": true,
+        "collectedUnderSec85Par34": true,
+        "neededForSupervision": true,
+        "requiredForLaterProceedings": true
+      },
+      "supports": false
+    }
+  ]
+}

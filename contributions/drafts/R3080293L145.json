@@ -1,0 +1,79 @@
+{
+  "source": "R3080293L145:20400b455e64c11f040d8b3d0a6c38d23b2632a5892267b403887351f8a4dcaf",
+  "quote": "בנק ישראל רשאי לפרסם את שמות הלקוחות המוגבלים החמורים, בציון פרטי הזיהוי כפי שנקבעו בתקנות ואת תאריך סיום ההגבלה, בהתקיים אחת מאלה:",
+  "effect": "Bank of Israel may publish the name of a severely restricted customer when a listed condition is met.",
+  "limits": "Only the sufficient condition in 14(b)(1) or (2) is formalized, not the whole section. The rule is permissive (רשאי), so it grants discretion and imposes no duty to publish. The 60 days run from sending the notice under 3A(b), which the facts assume was sent. Counting of days is assumed to be calendar days. The appeal fact is limited to an appeal filed by registered mail with a copy within the 60 days, as the text requires. 'Severely restricted' is taken as given and its definition is not formalized. The identifying details come from regulations not in the passage. Omitted: 14(a) on publishing account numbers, 14A on erroneous publication and compensation, and 15 on disclosure. Other law, including privacy or data protection rules, may limit publication and is not modelled.",
+  "facts": {
+    "severeRestricted": "Bool",
+    "daysSinceNotice": "Nat",
+    "appealFiledWithin60Days": "Bool",
+    "appealEnded": "Bool"
+  },
+  "when": "severeRestricted and ((daysSinceNotice >= 60 and not appealFiledWithin60Days) or appealEnded)",
+  "requires": "severeRestricted",
+  "examples": [
+    {
+      "input": {
+        "severeRestricted": true,
+        "daysSinceNotice": 60,
+        "appealFiledWithin60Days": false,
+        "appealEnded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severeRestricted": true,
+        "daysSinceNotice": 59,
+        "appealFiledWithin60Days": false,
+        "appealEnded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severeRestricted": true,
+        "daysSinceNotice": 90,
+        "appealFiledWithin60Days": true,
+        "appealEnded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severeRestricted": true,
+        "daysSinceNotice": 30,
+        "appealFiledWithin60Days": false,
+        "appealEnded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severeRestricted": true,
+        "daysSinceNotice": 70,
+        "appealFiledWithin60Days": true,
+        "appealEnded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severeRestricted": false,
+        "daysSinceNotice": 90,
+        "appealFiledWithin60Days": false,
+        "appealEnded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severeRestricted": false,
+        "daysSinceNotice": 10,
+        "appealFiledWithin60Days": false,
+        "appealEnded": true
+      },
+      "supports": false
+    }
+  ]
+}

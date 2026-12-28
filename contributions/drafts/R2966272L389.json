@@ -1,0 +1,95 @@
+{
+  "source": "R2966272L389:72b947f0105c13bb37414748402cb1900692acd4bfc64b8a66bc728555641096",
+  "quote": "בית המשפט לא יתן ציווי לשעה אלא אם ראה להנחת דעתו, על פי תצהיר או בדרך אחרת, כי קיימת שאלה של ממש שיש לדון בה, וקרוב לודאי שהתובע יהא זכאי לתרופה ושיהא קשה, או אי אפשר, לעשות מלוא הצדק בשלב מאוחר יותר אם לא יינתן ציווי לשעה.",
+  "effect": "The section 73 conditions for an interim injunction are met.",
+  "limits": "Covers interim injunctions only (ציווי לשעה); permanent injunctions fall under §72 and other rules. The court's satisfaction is modeled as a Bool input, and the limbs (serious question, likely entitlement, severe harm, justice impossible later) are independent Bools. The terms שאלה של ממש, קרוב לודאי, קשה and אי אפשר are not defined in the passage and are left to case law. The passage states a precondition for granting, not a duty to grant, so the effect only says the conditions are met. §74 separately bars the remedy where harm is small and compensable in money; that is not modeled. §75 preserves other statutory injunction powers. A failed test does not rule out other grounds. Assumes the pinned revision reflects the current wording of the section.",
+  "facts": {
+    "isInterim": "Bool",
+    "courtSatisfied": "Bool",
+    "seriousQuestion": "Bool",
+    "likelyEntitled": "Bool",
+    "severeHarm": "Bool",
+    "justiceLaterImpossible": "Bool"
+  },
+  "when": "isInterim and courtSatisfied and seriousQuestion and likelyEntitled and (severeHarm or justiceLaterImpossible)",
+  "requires": "courtSatisfied",
+  "examples": [
+    {
+      "input": {
+        "isInterim": true,
+        "courtSatisfied": true,
+        "seriousQuestion": true,
+        "likelyEntitled": true,
+        "severeHarm": true,
+        "justiceLaterImpossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInterim": true,
+        "courtSatisfied": true,
+        "seriousQuestion": true,
+        "likelyEntitled": true,
+        "severeHarm": false,
+        "justiceLaterImpossible": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInterim": true,
+        "courtSatisfied": true,
+        "seriousQuestion": true,
+        "likelyEntitled": true,
+        "severeHarm": false,
+        "justiceLaterImpossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterim": false,
+        "courtSatisfied": true,
+        "seriousQuestion": true,
+        "likelyEntitled": true,
+        "severeHarm": true,
+        "justiceLaterImpossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterim": true,
+        "courtSatisfied": false,
+        "seriousQuestion": true,
+        "likelyEntitled": true,
+        "severeHarm": true,
+        "justiceLaterImpossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterim": true,
+        "courtSatisfied": true,
+        "seriousQuestion": false,
+        "likelyEntitled": true,
+        "severeHarm": true,
+        "justiceLaterImpossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterim": true,
+        "courtSatisfied": true,
+        "seriousQuestion": true,
+        "likelyEntitled": false,
+        "severeHarm": true,
+        "justiceLaterImpossible": true
+      },
+      "supports": false
+    }
+  ]
+}

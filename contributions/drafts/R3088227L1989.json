@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L1989:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "יראו כאילו נקבעה בתקנונה הוראה לפיה אישור מיזוג טעון רוב באסיפה הכללית של שלושה רבעים מקרב בעלי המניות המשתתפים בהצבעה, למעט הנמנעים",
+  "effect": "Merger approval of a company incorporated before this law took effect satisfies the deemed three-quarters majority requirement.",
+  "limits": "Applies only to companies incorporated before this law took effect; the commencement date is not modelled and must be supplied as the preActCompany fact. The deeming clause makes the three-quarters threshold part of the deemed articles. The pinned excerpt does not show the company's actual articles, so this draft does not check whether they say otherwise. Section 20, which the clause makes applicable, is not in the pinned excerpt and may add procedural requirements; this draft concerns only the majority threshold. The denominator follows the text: shareholders participating in the vote, excluding abstainers. The draft counts votesFor and votesAgainst as the votes cast, so it does not model the exclusion of controlling or interested holders under section 331(c) or any quorum rules. The condition votesFor * 4 >= (votesFor + votesAgainst) * 3 is equivalent to votesFor >= 3 * votesAgainst. A failed test leaves other grounds open.",
+  "facts": {
+    "preActCompany": "Bool",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat"
+  },
+  "when": "preActCompany and votesFor * 4 >= (votesFor + votesAgainst) * 3 and votesFor + votesAgainst > 0",
+  "requires": "votesFor > 0",
+  "examples": [
+    {
+      "input": {
+        "preActCompany": true,
+        "votesFor": 3,
+        "votesAgainst": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preActCompany": true,
+        "votesFor": 2,
+        "votesAgainst": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preActCompany": true,
+        "votesFor": 0,
+        "votesAgainst": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preActCompany": false,
+        "votesFor": 3,
+        "votesAgainst": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preActCompany": true,
+        "votesFor": 4,
+        "votesAgainst": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "preActCompany": true,
+        "votesFor": 1,
+        "votesAgainst": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preActCompany": true,
+        "votesFor": 5,
+        "votesAgainst": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "preActCompany": true,
+        "votesFor": 6,
+        "votesAgainst": 2
+      },
+      "supports": true
+    }
+  ]
+}

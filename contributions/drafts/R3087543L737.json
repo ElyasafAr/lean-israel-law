@@ -1,0 +1,88 @@
+{
+  "source": "R3087543L737:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "לא יעשה הרשם כל פעולה בבקשות האמורות, למעט אישור הגשתן",
+  "effect": "The registrar may not act on a transferred application, except confirming its filing, while the Minister has not decided and less than four months have passed since transfer.",
+  "limits": "Covers only applications the registrar transferred to the Minister under the second limb of §95. The Minister's order to send copies to a designated person is not modeled. Reads 'האמורות' as referring to those transferred applications; this reading is not checked against commentary. Treats 'whichever is shorter' as the freeze ending at the earlier of a decision or four months after transfer. Months are whole months, so a count of 4 means the period has run. Confirmation of filing under §14 is the only exception, and its content is not modeled. Does not model §94 orders, the appeal rules in §§96-97, or §98. Assumes no other provision separately bars the registrar's action.",
+  "facts": {
+    "transferredToMinister": "Bool",
+    "ministerDecided": "Bool",
+    "monthsSinceTransfer": "Nat",
+    "confirmsFiling": "Bool"
+  },
+  "when": "transferredToMinister and not ministerDecided and monthsSinceTransfer < 4 and not confirmsFiling",
+  "requires": "transferredToMinister",
+  "examples": [
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 2,
+        "confirmsFiling": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 4,
+        "confirmsFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 3,
+        "confirmsFiling": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": true,
+        "monthsSinceTransfer": 1,
+        "confirmsFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 1,
+        "confirmsFiling": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToMinister": false,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 1,
+        "confirmsFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 0,
+        "confirmsFiling": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 5,
+        "confirmsFiling": false
+      },
+      "supports": false
+    }
+  ]
+}

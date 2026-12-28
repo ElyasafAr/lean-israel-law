@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L3285:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "החלטות ועדת ההשקעות יתקבלו ברוב קולות החברים הנוכחים",
+  "effect": "A decision of the investment committee is adopted when more than half of the present members vote for it.",
+  "limits": "Reads 'ברוב קולות החברים הנוכחים' as a majority of the present members, so abstentions and absences count against adoption; a reading based on votes cast (for versus against) would differ when someone abstains. Each present member is assumed to cast at most one vote, so the count of votes for cannot exceed the number of present members; such inputs are treated as invalid and do not support adoption. Ties fail under this reading. The passage sets no quorum, so any quorum rule is assumed to come from elsewhere and is not checked here. The committee's own procedures, approved by the fund board under the same section, may add rules that this draft does not model. Assumes the decision is a decision of the investment committee of a public benefit fund under Schedule 4 (Third Schedule as cited in the pinned source). Chair casting votes and the effect of procedural defects are not addressed. A failed test leaves other grounds open.",
+  "facts": {
+    "isCommitteeDecision": "Bool",
+    "presentMembers": "Nat",
+    "votesFor": "Nat"
+  },
+  "when": "isCommitteeDecision and votesFor <= presentMembers and votesFor * 2 > presentMembers",
+  "requires": "presentMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "isCommitteeDecision": true,
+        "presentMembers": 3,
+        "votesFor": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommitteeDecision": true,
+        "presentMembers": 4,
+        "votesFor": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeDecision": true,
+        "presentMembers": 3,
+        "votesFor": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeDecision": true,
+        "presentMembers": 5,
+        "votesFor": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommitteeDecision": false,
+        "presentMembers": 3,
+        "votesFor": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeDecision": true,
+        "presentMembers": 1,
+        "votesFor": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCommitteeDecision": true,
+        "presentMembers": 2,
+        "votesFor": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeDecision": true,
+        "presentMembers": 0,
+        "votesFor": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCommitteeDecision": true,
+        "presentMembers": 3,
+        "votesFor": 4
+      },
+      "supports": false
+    }
+  ]
+}

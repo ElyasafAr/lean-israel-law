@@ -1,0 +1,63 @@
+{
+  "source": "R2998976L14:0b7bb848363a67cb7d9cfadc93aa3928eb90ce8cb0be3257e158ebed3d7a9ed8",
+  "quote": "ובלבד שהמועד יחול תוך 30 ימים מיום שנתקבלה הבקשה לעיון; הרשם רשאי להאריך תקופה זו לענין מסויים או למאגר מסויים ב-15 ימים נוספים",
+  "effect": "The inspection date falls within the time limit in §2(a).",
+  "limits": "Models only the day limit. Assumes 'ימים' means calendar days counted from receipt of the request. Does not model the hour-of-day set by the owner, the requirement that inspection be in the locality where the database is, or the personal-delivery rule in §2(b). The registrar extension is a Bool. Its scope (a specific matter or database) and whether it was granted in time are not modeled. Does not cover the deemed refusal for late responses in §5(b). A failed test leaves other grounds open.",
+  "facts": {
+    "daysSinceRequest": "Nat",
+    "registrarExtension": "Bool"
+  },
+  "when": "daysSinceRequest <= 30 or (registrarExtension and daysSinceRequest <= 45)",
+  "requires": "daysSinceRequest <= 45",
+  "examples": [
+    {
+      "input": {
+        "daysSinceRequest": 20,
+        "registrarExtension": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSinceRequest": 30,
+        "registrarExtension": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSinceRequest": 31,
+        "registrarExtension": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceRequest": 35,
+        "registrarExtension": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSinceRequest": 40,
+        "registrarExtension": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSinceRequest": 45,
+        "registrarExtension": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSinceRequest": 46,
+        "registrarExtension": true
+      },
+      "supports": false
+    }
+  ]
+}

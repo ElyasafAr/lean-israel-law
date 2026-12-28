@@ -1,0 +1,106 @@
+{
+  "source": "R3088227L2386:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לא הגיבה החברה להודעה בתוך 45 ימים מיום משלוח ההודעה, ירשום אותה רשם ההקדשות בפנקס",
+  "effect": "The Registrar of Endowments registers the company in the registry.",
+  "limits": "Covers only the route in section 345ג(ד)(2): registration without an application, after notice to the company. Does not cover registration on application under 345ג(ג) or the 345ב route. Assumes the registrar's knowledge of the company and its public-only, no-profit-distribution status are established facts; the statute does not say how the registrar learned them. Treats any response from the company within 45 days as blocking, regardless of content. Counts 45 days as a plain day count from dispatch; does not model the delivery date or proof of registered mail. A response after the 45-day period is treated as not blocking; this is a reading of the timing, not an express rule. Does not model the consequences in 345ג(ד)(3) (correction of the articles and deemed public-benefit status). Does not decide whether other grounds could prevent registration. The quoted text is mandatory ('ירשום'), so the registrar's duty is taken at face value.",
+  "facts": {
+    "registrarLearned": "Bool",
+    "operatesForPublicPurposes": "Bool",
+    "bansProfitDistribution": "Bool",
+    "noticeByRegisteredMail": "Bool",
+    "responseWithin45Days": "Bool",
+    "daysSinceNoticeSent": "Nat"
+  },
+  "when": "registrarLearned and operatesForPublicPurposes and bansProfitDistribution and noticeByRegisteredMail and not responseWithin45Days and daysSinceNoticeSent >= 45",
+  "requires": "daysSinceNoticeSent >= 45",
+  "examples": [
+    {
+      "input": {
+        "registrarLearned": true,
+        "operatesForPublicPurposes": true,
+        "bansProfitDistribution": true,
+        "noticeByRegisteredMail": true,
+        "responseWithin45Days": false,
+        "daysSinceNoticeSent": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarLearned": true,
+        "operatesForPublicPurposes": true,
+        "bansProfitDistribution": true,
+        "noticeByRegisteredMail": true,
+        "responseWithin45Days": false,
+        "daysSinceNoticeSent": 44
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarLearned": true,
+        "operatesForPublicPurposes": true,
+        "bansProfitDistribution": true,
+        "noticeByRegisteredMail": true,
+        "responseWithin45Days": false,
+        "daysSinceNoticeSent": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarLearned": true,
+        "operatesForPublicPurposes": true,
+        "bansProfitDistribution": true,
+        "noticeByRegisteredMail": true,
+        "responseWithin45Days": true,
+        "daysSinceNoticeSent": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarLearned": true,
+        "operatesForPublicPurposes": true,
+        "bansProfitDistribution": true,
+        "noticeByRegisteredMail": false,
+        "responseWithin45Days": false,
+        "daysSinceNoticeSent": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarLearned": false,
+        "operatesForPublicPurposes": true,
+        "bansProfitDistribution": true,
+        "noticeByRegisteredMail": true,
+        "responseWithin45Days": false,
+        "daysSinceNoticeSent": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarLearned": true,
+        "operatesForPublicPurposes": false,
+        "bansProfitDistribution": true,
+        "noticeByRegisteredMail": true,
+        "responseWithin45Days": false,
+        "daysSinceNoticeSent": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarLearned": true,
+        "operatesForPublicPurposes": true,
+        "bansProfitDistribution": false,
+        "noticeByRegisteredMail": true,
+        "responseWithin45Days": false,
+        "daysSinceNoticeSent": 50
+      },
+      "supports": false
+    }
+  ]
+}

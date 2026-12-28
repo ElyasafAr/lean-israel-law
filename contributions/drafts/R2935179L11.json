@@ -1,0 +1,77 @@
+{
+  "source": "R2935179L11:6377107d855ff35a60d38ac3f237fc0d04e50e2aeb87014cce0ca84e1d7f5f48",
+  "quote": "פרע החייב את הזכות לממחה לפני שהודיע לו על ההמחאה או שהוצגה לפניו המחאה בכתב מאת הממחה, מופטר החייב, זולת אם פעל שלא בתום־לב.",
+  "effect": "The debtor is discharged by paying the assignor before any notice or written assignment reaches the debtor, absent bad faith.",
+  "limits": "Covers only the payment-to-assignor case in §2(ב). Does not cover §2(ג) (payment to the assignee after notice). 'Bad faith' (פעל שלא בתום־לב) is not defined in this passage and is treated as a single boolean fact. Assumes the assignment is valid under §1 and that 'notice' and 'written assignment' are each either received or not before payment. Simplified to one assignor, one assignee, and one payment. Does not address partial assignment (§3), competing assignments (§4), or the debtor's defenses under §2(א). Whether the payment must be a full discharge of the debt is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "rightAssigned": "Bool",
+    "paidToAssignor": "Bool",
+    "noticeReceived": "Bool",
+    "writtenAssignmentShown": "Bool",
+    "debtorBadFaith": "Bool"
+  },
+  "when": "rightAssigned and paidToAssignor and not noticeReceived and not writtenAssignmentShown and not debtorBadFaith",
+  "requires": "rightAssigned",
+  "examples": [
+    {
+      "input": {
+        "rightAssigned": true,
+        "paidToAssignor": true,
+        "noticeReceived": false,
+        "writtenAssignmentShown": false,
+        "debtorBadFaith": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rightAssigned": true,
+        "paidToAssignor": true,
+        "noticeReceived": true,
+        "writtenAssignmentShown": false,
+        "debtorBadFaith": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightAssigned": true,
+        "paidToAssignor": true,
+        "noticeReceived": false,
+        "writtenAssignmentShown": true,
+        "debtorBadFaith": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightAssigned": true,
+        "paidToAssignor": true,
+        "noticeReceived": false,
+        "writtenAssignmentShown": false,
+        "debtorBadFaith": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightAssigned": true,
+        "paidToAssignor": false,
+        "noticeReceived": false,
+        "writtenAssignmentShown": false,
+        "debtorBadFaith": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rightAssigned": false,
+        "paidToAssignor": true,
+        "noticeReceived": false,
+        "writtenAssignmentShown": false,
+        "debtorBadFaith": false
+      },
+      "supports": false
+    }
+  ]
+}

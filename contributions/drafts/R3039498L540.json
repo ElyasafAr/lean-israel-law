@@ -1,0 +1,79 @@
+{
+  "source": "R3039498L540:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "בנק ישראל רשאי לתת ללשכת אשראי גישה למידע לא מזוהה הכלול במאגר, הדרוש לה לפיתוח מודל סטטיסטי לשם מתן חיווי אשראי ושירותים המתבססים על נתוני אשראי; גישה כאמור תינתן לגבי מידע לא מזוהה שמועד הכללתו במאגר חל בחמש השנים שקדמו למועד שבו ניתנה הגישה אליו.",
+  "effect": "The Bank of Israel may grant the credit bureau access to this unidentified data.",
+  "limits": "Applies to the version of §45 in the pinned source without the 26.1.2027 qualifier (line 540). The later version at line 544, effective 26.1.2027, is not formalized and is not in force on the test date. Treats 'רשאי' as a discretionary power, so the rule only permits access and does not require it. Reads 'הדרוש לה לפיתוח מודל סטטיסטי' as covering data needed for credit scoring or credit-based services; the scope of 'needed' is not defined here. Reads 'חל בחמש השנים שקדמו' as an inclusion date within 60 months before access (monthsBeforeAccess <= 60); the exact boundary at 60 months is an unresolved reading. Omits the prohibition in subsection (ב) on copying or storing this data, and the minister's power to allow limited copying. Does not cover access by other users of credit data (see §45(א1)-(א3)). Assumes 'מידע לא מזוהה' and 'לשכת אשראי' have their statutory meanings from elsewhere in the law. A failed test leaves other grounds open.",
+  "facts": {
+    "recipientIsCreditBureau": "Bool",
+    "isUnidentified": "Bool",
+    "neededForCreditModel": "Bool",
+    "monthsBeforeAccess": "Nat"
+  },
+  "when": "recipientIsCreditBureau and isUnidentified and neededForCreditModel and monthsBeforeAccess <= 60",
+  "requires": "isUnidentified",
+  "examples": [
+    {
+      "input": {
+        "recipientIsCreditBureau": true,
+        "isUnidentified": true,
+        "neededForCreditModel": true,
+        "monthsBeforeAccess": 36
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientIsCreditBureau": true,
+        "isUnidentified": true,
+        "neededForCreditModel": true,
+        "monthsBeforeAccess": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientIsCreditBureau": true,
+        "isUnidentified": true,
+        "neededForCreditModel": true,
+        "monthsBeforeAccess": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recipientIsCreditBureau": true,
+        "isUnidentified": true,
+        "neededForCreditModel": false,
+        "monthsBeforeAccess": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientIsCreditBureau": false,
+        "isUnidentified": true,
+        "neededForCreditModel": true,
+        "monthsBeforeAccess": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientIsCreditBureau": true,
+        "isUnidentified": false,
+        "neededForCreditModel": true,
+        "monthsBeforeAccess": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recipientIsCreditBureau": true,
+        "isUnidentified": true,
+        "neededForCreditModel": true,
+        "monthsBeforeAccess": 1
+      },
+      "supports": true
+    }
+  ]
+}

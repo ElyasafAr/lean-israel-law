@@ -1,0 +1,70 @@
+{
+  "source": "R3085745L618:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "השר, לפי הצעת הרשות או בהתייעצות עימה ובאישור ועדת הכלכלה, רשאי לקבוע אגרות שישולמו לרשות",
+  "effect": "The Minister may validly set fees payable to the Authority for this payer under section 57.",
+  "limits": "Section 57 is an empowering provision. It does not set any fee amount, interest rate, or linkage rate; those are in regulations (the 2024 fee regulations are cited in the section's note, not modeled here). The section also extends collection to the Tax Collection Ordinance, which is not modeled. Payer categories (license applicant under section 5, approval applicant under section 15, licensee, approval holder) are taken as given and are not checked against sections 5 and 15. The exclusion in section 59 for certain services is assumed to be handled by payerCovered. The terms consultation and proposal are not defined in the section and are treated as one Bool each. The model does not say what follows if the Minister acts without the required steps; it only records that the power is conditioned on them. A failed test leaves other grounds open.",
+  "facts": {
+    "ministerSetsFee": "Bool",
+    "authorityProposedOrConsulted": "Bool",
+    "committeeApproved": "Bool",
+    "payerCovered": "Bool"
+  },
+  "when": "ministerSetsFee and authorityProposedOrConsulted and committeeApproved and payerCovered",
+  "requires": "authorityProposedOrConsulted and committeeApproved",
+  "examples": [
+    {
+      "input": {
+        "ministerSetsFee": true,
+        "authorityProposedOrConsulted": true,
+        "committeeApproved": true,
+        "payerCovered": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ministerSetsFee": true,
+        "authorityProposedOrConsulted": true,
+        "committeeApproved": false,
+        "payerCovered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerSetsFee": true,
+        "authorityProposedOrConsulted": false,
+        "committeeApproved": true,
+        "payerCovered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerSetsFee": true,
+        "authorityProposedOrConsulted": true,
+        "committeeApproved": true,
+        "payerCovered": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerSetsFee": false,
+        "authorityProposedOrConsulted": true,
+        "committeeApproved": true,
+        "payerCovered": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerSetsFee": false,
+        "authorityProposedOrConsulted": false,
+        "committeeApproved": false,
+        "payerCovered": false
+      },
+      "supports": false
+    }
+  ]
+}

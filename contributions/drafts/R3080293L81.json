@@ -1,0 +1,63 @@
+{
+  "source": "R3080293L81:20400b455e64c11f040d8b3d0a6c38d23b2632a5892267b403887351f8a4dcaf",
+  "quote": "לא יפרע בנק שיק שנמשך על חשבון מוגבל",
+  "effect": "The bank must not pay this cheque, which is drawn on the restricted account.",
+  "limits": "Covers only §5(a), the bank's duty not to pay a cheque drawn on a restricted account. Does not cover §5(b) (cheque forms), §5(c) (opening accounts), §7 marking, §7A notices, §8 supervisor action, §9 error correction, or §10 appeals. The restriction's definition and start date come from earlier sections, which are not modeled. The exceptionFlag fact stands in for the §6(a) exception (payment within fifteen days from the start of the restriction on a cheque dated before the restriction began). The draft does not check those conditions itself; the caller must set the flag correctly. §6(b) (holder's rights unaffected) is not modeled. Assumes the cheque is drawn on the account in question.",
+  "facts": {
+    "accountRestricted": "Bool",
+    "drawnOnAccount": "Bool",
+    "exceptionFlag": "Bool"
+  },
+  "when": "accountRestricted and drawnOnAccount and not exceptionFlag",
+  "requires": "accountRestricted",
+  "examples": [
+    {
+      "input": {
+        "accountRestricted": true,
+        "drawnOnAccount": true,
+        "exceptionFlag": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accountRestricted": false,
+        "drawnOnAccount": true,
+        "exceptionFlag": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountRestricted": true,
+        "drawnOnAccount": false,
+        "exceptionFlag": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountRestricted": true,
+        "drawnOnAccount": true,
+        "exceptionFlag": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountRestricted": false,
+        "drawnOnAccount": false,
+        "exceptionFlag": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accountRestricted": true,
+        "drawnOnAccount": true,
+        "exceptionFlag": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R3088207L169:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
+  "quote": "כל אדם זכאי לעיין בעצמו, או על ידי בא-כוחו שהרשהו בכתב או על ידי אפוטרופוסו, במידע האישי שעליו המוחזק במאגר מידע",
+  "effect": "The requester is entitled to inspect personal information about the subject that is held in the database.",
+  "limits": "Covers only the core entitlement in §13(א). Requester qualifies if they are the subject, a written agent (בא-כוח שהרשהו בכתב), or a guardian (אפוטרופוס); the facts do not check the written form of the agency or guardianship. exclusionApplies is a single summary input: it should be true if any §13(ה) exclusion applies (security database under §19(ג), prison service database, tax authority database, a body designated under §13(ה)(4), an investigation database designated under §13(ה)(5), an AML database under §13(ה)(6)), or if §13(ה)(3) applies (state security, foreign relations, or a statutory duty not to disclose), or if §13(ג1) secrecy under other law applies. The reader must determine these; the rule does not decide them. Not modeled: §13(ג) allows withholding medical or psychiatric information that would seriously harm health or endanger life, with disclosure to the requester's physician or psychologist instead. So supports=true does not mean full disclosure. Not modeled: §13(ב) language (Hebrew, Arabic, English), §13(ד) manner, conditions and fees set by regulations, and §13A for information held by another party. holdsSubjectInfo is a factual input, not a legal conclusion.",
+  "facts": {
+    "requesterAuthorized": "Bool",
+    "holdsSubjectInfo": "Bool",
+    "exclusionApplies": "Bool"
+  },
+  "when": "requesterAuthorized and holdsSubjectInfo and not exclusionApplies",
+  "requires": "holdsSubjectInfo",
+  "examples": [
+    {
+      "input": {
+        "requesterAuthorized": true,
+        "holdsSubjectInfo": true,
+        "exclusionApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requesterAuthorized": false,
+        "holdsSubjectInfo": true,
+        "exclusionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterAuthorized": true,
+        "holdsSubjectInfo": false,
+        "exclusionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterAuthorized": true,
+        "holdsSubjectInfo": true,
+        "exclusionApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterAuthorized": false,
+        "holdsSubjectInfo": false,
+        "exclusionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requesterAuthorized": false,
+        "holdsSubjectInfo": true,
+        "exclusionApplies": true
+      },
+      "supports": false
+    }
+  ]
+}

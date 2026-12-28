@@ -1,0 +1,97 @@
+{
+  "source": "R2971126L345:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "לא היה בעזבון כדי סיפוק מזונות לכל הזכאים להם, רשאי בית המשפט לראות כחלק מן העזבון מה שנתן המוריש בלי תמורה נאותה תוך שנתיים לפני מותו, למעט מתנות ותרומות הניתנות לפי הנהוג בנסיבות הענין.",
+  "effect": "The court may treat a gift made without adequate consideration within two years before death as part of the estate.",
+  "limits": "Applies only when the estate cannot cover maintenance for all entitled persons; the court decides that shortfall, and the draft takes it as an input. 'Adequate consideration' (תמורה נאותה) is not defined here, so noAdequateConsideration is an external judgment. The customary-gift exception is modeled as a single Bool; how 'הנהוג בנסיבות הענין' is applied is left to the court. The two-year window is modeled in whole months; how partial months or the exact start date are counted is unresolved. Does not model the court's discretion to decline, the recipient's recovery and offset rights in §63(ב)-(ג), or the maintenance rules in §64. A failed test leaves other grounds open.",
+  "facts": {
+    "estateShortfall": "Bool",
+    "monthsBeforeDeath": "Nat",
+    "noAdequateConsideration": "Bool",
+    "customaryGift": "Bool",
+    "giftValue": "Nat"
+  },
+  "when": "estateShortfall and monthsBeforeDeath <= 24 and noAdequateConsideration and not customaryGift and giftValue > 0",
+  "requires": "giftValue > 0",
+  "examples": [
+    {
+      "input": {
+        "estateShortfall": true,
+        "monthsBeforeDeath": 10,
+        "noAdequateConsideration": true,
+        "customaryGift": false,
+        "giftValue": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateShortfall": true,
+        "monthsBeforeDeath": 24,
+        "noAdequateConsideration": true,
+        "customaryGift": false,
+        "giftValue": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateShortfall": true,
+        "monthsBeforeDeath": 25,
+        "noAdequateConsideration": true,
+        "customaryGift": false,
+        "giftValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateShortfall": false,
+        "monthsBeforeDeath": 10,
+        "noAdequateConsideration": true,
+        "customaryGift": false,
+        "giftValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateShortfall": true,
+        "monthsBeforeDeath": 10,
+        "noAdequateConsideration": true,
+        "customaryGift": true,
+        "giftValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateShortfall": true,
+        "monthsBeforeDeath": 10,
+        "noAdequateConsideration": false,
+        "customaryGift": false,
+        "giftValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateShortfall": true,
+        "monthsBeforeDeath": 3,
+        "noAdequateConsideration": true,
+        "customaryGift": false,
+        "giftValue": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateShortfall": true,
+        "monthsBeforeDeath": 0,
+        "noAdequateConsideration": true,
+        "customaryGift": false,
+        "giftValue": 80
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3080293L9:20400b455e64c11f040d8b3d0a6c38d23b2632a5892267b403887351f8a4dcaf",
+  "quote": "שיק שהוצג לפרעון בתאריך הנקוב בו או אחריו, והבנק סירב לפרעו מחמת שלא היתה יתרה מספקת בחשבון והוא לא היה חייב לפרעו מכוח הסכם עם המושך",
+  "effect": "A refusal to pay a check for insufficient funds, where the check was presented on or after its date and the bank had no obligation under an agreement with the drawer to pay it, counts as a dishonored check (שיק שסורב).",
+  "limits": "Covers only the definition of 'שיק שסורב' in §1, not whether an account or customer becomes limited under §2. 'שיק' is defined by reference to §73 of the Bills Ordinance, which is not reproduced; isCheck is taken as a given input. The presentment date and the date written on the check are taken as facts. 'יתרה מספקת' (sufficient balance) and the drawer agreement are not defined here; both are taken as given inputs. The text says other refusal reasons and a stop-payment instruction do not matter. This draft does not model them and treats refusedForInsufficientFunds as true even when other reasons also exist. Other §1 definitions, amendments, and commencement and postponement notes are not analysed.",
+  "facts": {
+    "isCheck": "Bool",
+    "presentedOnOrAfterDate": "Bool",
+    "refusedForInsufficientFunds": "Bool",
+    "bankObligatedByAgreement": "Bool"
+  },
+  "when": "isCheck and presentedOnOrAfterDate and refusedForInsufficientFunds and not bankObligatedByAgreement",
+  "requires": "isCheck",
+  "examples": [
+    {
+      "input": {
+        "isCheck": true,
+        "presentedOnOrAfterDate": true,
+        "refusedForInsufficientFunds": true,
+        "bankObligatedByAgreement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCheck": true,
+        "presentedOnOrAfterDate": false,
+        "refusedForInsufficientFunds": true,
+        "bankObligatedByAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCheck": true,
+        "presentedOnOrAfterDate": true,
+        "refusedForInsufficientFunds": false,
+        "bankObligatedByAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCheck": true,
+        "presentedOnOrAfterDate": true,
+        "refusedForInsufficientFunds": true,
+        "bankObligatedByAgreement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCheck": false,
+        "presentedOnOrAfterDate": true,
+        "refusedForInsufficientFunds": true,
+        "bankObligatedByAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCheck": true,
+        "presentedOnOrAfterDate": false,
+        "refusedForInsufficientFunds": false,
+        "bankObligatedByAgreement": false
+      },
+      "supports": false
+    }
+  ]
+}

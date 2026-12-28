@@ -1,0 +1,79 @@
+{
+  "source": "R2980485L32:2f56fb5c5f41b613f97f7b9c60e56baaaaf121a2ba1d15ff4661e87b48d44a37",
+  "quote": "היה התשלום במזומן החזרת התמורה תהיה במזומן או בשיק מזומן",
+  "effect": "A refund of a cash payment must be made in cash or by cash cheque.",
+  "limits": "Applies only to a refund under regulation 3 (the general cancellation rule) and not to continuing transactions, which fall under section 13ד of the law as set out in subregulation (ב). Does not cover the timing rule (seven business days, or the nearest practicable date), the payment-by-cheque rule, the credit-card rule, or the direct-debit rule. Assumes 'cash' means currency and that the payment was not made by another method. Assumes paymentAmount is the amount paid, and that a zero amount means there is nothing to refund. The passage gives no fallback if cash cannot be returned, so this draft does not address that case.",
+  "facts": {
+    "paidInCash": "Bool",
+    "cancelledUnderReg3": "Bool",
+    "continuingTransaction": "Bool",
+    "paymentAmount": "Nat"
+  },
+  "when": "paidInCash and cancelledUnderReg3 and not continuingTransaction and paymentAmount > 0",
+  "requires": "paymentAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "paidInCash": true,
+        "cancelledUnderReg3": true,
+        "continuingTransaction": false,
+        "paymentAmount": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidInCash": false,
+        "cancelledUnderReg3": true,
+        "continuingTransaction": false,
+        "paymentAmount": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidInCash": true,
+        "cancelledUnderReg3": false,
+        "continuingTransaction": false,
+        "paymentAmount": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidInCash": true,
+        "cancelledUnderReg3": true,
+        "continuingTransaction": true,
+        "paymentAmount": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidInCash": true,
+        "cancelledUnderReg3": true,
+        "continuingTransaction": false,
+        "paymentAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidInCash": true,
+        "cancelledUnderReg3": true,
+        "continuingTransaction": false,
+        "paymentAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidInCash": false,
+        "cancelledUnderReg3": true,
+        "continuingTransaction": true,
+        "paymentAmount": 50
+      },
+      "supports": false
+    }
+  ]
+}

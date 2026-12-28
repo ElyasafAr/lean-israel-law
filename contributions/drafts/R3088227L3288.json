@@ -1,0 +1,88 @@
+{
+  "source": "R3088227L3288:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "קרן שפעלה לצורך השקעת הכספים העודפים באמצעות אחר או בעזרתו של אחר, לרבות מנהל תיקים, יועץ השקעות או ועדת השקעות, לא תשלם דמי ניהול, הוצאות או שכר מתוך נכסי החברה בשיעור הגבוה מ־0.5 אחוז לשנה מסך כל הכספים העודפים שעמדו להשקעה באותה שנה.",
+  "effect": "A public-benefit fund that invests its excess funds through an agent may not pay management fees, expenses or salary from company assets above 0.5% per year of that year's total excess funds.",
+  "limits": "Assumes the fund is a public-benefit fund governed by Schedule 3 (the heading names it as a public-benefit fund). The passage does not define 'excess funds' or how to decide when investing is done 'through or with the help of' another; those are treated as given inputs. The cap is read as a ratio to the year's excess funds available for investment, not to assets under management. The charge is measured in hundredths of a percent, so rounding is not modeled. Does not cover a fund investing with its own staff only, the committee procedures in §6, or the consequences of a breach. Assumes 'paid from company assets' means charged to the fund's assets.",
+  "facts": {
+    "publicBenefitFund": "Bool",
+    "investedViaAgent": "Bool",
+    "paidFromCompanyAssets": "Bool",
+    "chargeHundredthPercent": "Nat"
+  },
+  "when": "publicBenefitFund and investedViaAgent and paidFromCompanyAssets and chargeHundredthPercent > 50",
+  "requires": "chargeHundredthPercent > 0",
+  "examples": [
+    {
+      "input": {
+        "publicBenefitFund": true,
+        "investedViaAgent": true,
+        "paidFromCompanyAssets": true,
+        "chargeHundredthPercent": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBenefitFund": true,
+        "investedViaAgent": true,
+        "paidFromCompanyAssets": true,
+        "chargeHundredthPercent": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitFund": true,
+        "investedViaAgent": true,
+        "paidFromCompanyAssets": true,
+        "chargeHundredthPercent": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitFund": true,
+        "investedViaAgent": true,
+        "paidFromCompanyAssets": true,
+        "chargeHundredthPercent": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBenefitFund": true,
+        "investedViaAgent": false,
+        "paidFromCompanyAssets": true,
+        "chargeHundredthPercent": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitFund": true,
+        "investedViaAgent": true,
+        "paidFromCompanyAssets": false,
+        "chargeHundredthPercent": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitFund": false,
+        "investedViaAgent": true,
+        "paidFromCompanyAssets": true,
+        "chargeHundredthPercent": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitFund": true,
+        "investedViaAgent": true,
+        "paidFromCompanyAssets": true,
+        "chargeHundredthPercent": 0
+      },
+      "supports": false
+    }
+  ]
+}

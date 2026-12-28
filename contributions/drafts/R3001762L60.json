@@ -1,0 +1,70 @@
+{
+  "source": "R3001762L60:56fd6e946e58f03946b291041680f627091ab45135fe2bae7862dbbbd3914cc5",
+  "quote": "לא יעשה אדם פרסומת ולא ינקוט דרכי שיווק שיש בהן, במישרין או בעקיפין, עשיית שימוש בפרטים אישיים של קטין או בפרטים אישיים של אדם אחר שהתקבלו באמצעות קטין, אלא בהסכמת הורה או אפוטרופוס או האדם האחר לפי הענין ובלבד שאינו קטין",
+  "effect": "The marketing act is prohibited.",
+  "limits": "Assumes the act is advertising or a marketing method as defined in the regulations; that definition is not modeled. The consent-giver is collapsed into one parentalConsent flag: a parent or guardian for a minor's details, or the adult concerned for adult details obtained through a minor. Whether the consent must be informed, written or specific is not stated and is not modeled. The exception for use needed to deliver a product or provide a service that the dealer must give the minor is modeled as requiredDelivery; the text does not define the dealer obligation beyond the word for dealer, so that reading is assumed. 'Personal details' is taken as the closed list in the text (name, address including email, phone number, bank or credit card account details). Direct and indirect use are both covered by the phrase 'directly or indirectly', which the model treats as one usesDetails flag. Enforcement, penalties and the interaction with section 7 are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "isAdvertisingOrMarketing": "Bool",
+    "usesDetails": "Bool",
+    "parentalConsent": "Bool",
+    "requiredDelivery": "Bool"
+  },
+  "when": "isAdvertisingOrMarketing and usesDetails and not parentalConsent and not requiredDelivery",
+  "requires": "isAdvertisingOrMarketing",
+  "examples": [
+    {
+      "input": {
+        "isAdvertisingOrMarketing": true,
+        "usesDetails": true,
+        "parentalConsent": false,
+        "requiredDelivery": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAdvertisingOrMarketing": true,
+        "usesDetails": true,
+        "parentalConsent": true,
+        "requiredDelivery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdvertisingOrMarketing": true,
+        "usesDetails": true,
+        "parentalConsent": false,
+        "requiredDelivery": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdvertisingOrMarketing": true,
+        "usesDetails": false,
+        "parentalConsent": false,
+        "requiredDelivery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdvertisingOrMarketing": false,
+        "usesDetails": true,
+        "parentalConsent": false,
+        "requiredDelivery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAdvertisingOrMarketing": true,
+        "usesDetails": true,
+        "parentalConsent": true,
+        "requiredDelivery": true
+      },
+      "supports": false
+    }
+  ]
+}

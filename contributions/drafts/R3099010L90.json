@@ -1,0 +1,87 @@
+{
+  "source": "R3099010L90:3c0eee014345003fb81c79207e9f361121840f19b6d2e76d018a9e6d6b16e33b",
+  "quote": "בית המשפט לא יאשר תובענה ייצוגית בתביעת השבה נגד רשות, אם הרשות הודיעה כי תחדל מהגביה שבשלה הוגשה הבקשה לאישור והוכח לבית המשפט כי היא חדלה מהגביה כאמור לכל המאוחר במועד הקובע.",
+  "effect": "The court shall not approve this class action for restitution against an authority.",
+  "limits": "Applies only to claims listed in Part 11 of the Second Schedule, which this draft does not check. Assumes the authority's notice and the proof of ceasing collection are both accepted by the court. Timing is modeled as: the 90-day period has run or the court extended it. The 'deadline' is taken to be the 90-day period or the extended period, counted in days. The draft does not cover subsection (c) on remedies (incentive award or fees), nor any partial cessation of collection. A failed test leaves other grounds for refusing approval open.",
+  "facts": {
+    "restitutionClaimAgainstAuthority": "Bool",
+    "authorityNotifiedCeasing": "Bool",
+    "ceasedByDeadline": "Bool",
+    "daysSincePetition": "Nat",
+    "periodExtended": "Bool"
+  },
+  "when": "restitutionClaimAgainstAuthority and authorityNotifiedCeasing and ceasedByDeadline and (daysSincePetition >= 90 or periodExtended)",
+  "requires": "daysSincePetition >= 90 or periodExtended",
+  "examples": [
+    {
+      "input": {
+        "restitutionClaimAgainstAuthority": true,
+        "authorityNotifiedCeasing": true,
+        "ceasedByDeadline": true,
+        "daysSincePetition": 90,
+        "periodExtended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restitutionClaimAgainstAuthority": true,
+        "authorityNotifiedCeasing": true,
+        "ceasedByDeadline": true,
+        "daysSincePetition": 89,
+        "periodExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restitutionClaimAgainstAuthority": true,
+        "authorityNotifiedCeasing": true,
+        "ceasedByDeadline": true,
+        "daysSincePetition": 60,
+        "periodExtended": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restitutionClaimAgainstAuthority": false,
+        "authorityNotifiedCeasing": true,
+        "ceasedByDeadline": true,
+        "daysSincePetition": 120,
+        "periodExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restitutionClaimAgainstAuthority": true,
+        "authorityNotifiedCeasing": false,
+        "ceasedByDeadline": true,
+        "daysSincePetition": 120,
+        "periodExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restitutionClaimAgainstAuthority": true,
+        "authorityNotifiedCeasing": true,
+        "ceasedByDeadline": false,
+        "daysSincePetition": 120,
+        "periodExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restitutionClaimAgainstAuthority": true,
+        "authorityNotifiedCeasing": true,
+        "ceasedByDeadline": true,
+        "daysSincePetition": 150,
+        "periodExtended": true
+      },
+      "supports": true
+    }
+  ]
+}

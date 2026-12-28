@@ -1,0 +1,95 @@
+{
+  "source": "R3086841L248:3533766c68d6f648a0e754657ab16ecf134efeadba1f152466f5b20a2a657a1c",
+  "quote": "שילם אחד השותפים פרמיה לשותף אחר בהיכנסו לשותפות לתקופה קצובה, והשותפות מתפרקת לפני גמר התקופה ושלא מחמת מותו של שותף, רשאי בית המשפט להורות על החזרת הפרמיה, או חלק ממנה שנראה לו צודק, בהתחשב עם תנאי חוזה השותפות ועם אורך הזמן שבו התקיימה השותפות.",
+  "effect": "The court may order a refund of the premium in this case.",
+  "limits": "Discretionary power, not an entitlement: the court decides whether to order a refund and how much, so the amount is not computed. Assumes the premium was paid by one partner to another on joining a fixed-term partnership, and the dissolution is not caused by a partner's death. Clause (ב) is modeled as two exclusions: misconduct of the premium payer that is the sole or main cause of dissolution, and dissolution under an agreement with no refund term. The 'sole or main cause' wording is read as one flag, and the court's judgment on it is an external input. Other exits such as §54 and §53 are not modeled, nor are contract terms beyond the refund exclusion, the general law of partnership and limitation periods, or whether other remedies also apply. A failed test leaves other grounds open.",
+  "facts": {
+    "premiumPaid": "Bool",
+    "fixedTerm": "Bool",
+    "endedBeforeTerm": "Bool",
+    "dueToDeath": "Bool",
+    "payerMisconductMain": "Bool",
+    "dissolvedByAgreementNoRefundTerm": "Bool"
+  },
+  "when": "premiumPaid and fixedTerm and endedBeforeTerm and not dueToDeath and not payerMisconductMain and not dissolvedByAgreementNoRefundTerm",
+  "requires": "premiumPaid",
+  "examples": [
+    {
+      "input": {
+        "premiumPaid": true,
+        "fixedTerm": true,
+        "endedBeforeTerm": true,
+        "dueToDeath": false,
+        "payerMisconductMain": false,
+        "dissolvedByAgreementNoRefundTerm": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "premiumPaid": false,
+        "fixedTerm": true,
+        "endedBeforeTerm": true,
+        "dueToDeath": false,
+        "payerMisconductMain": false,
+        "dissolvedByAgreementNoRefundTerm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumPaid": true,
+        "fixedTerm": false,
+        "endedBeforeTerm": true,
+        "dueToDeath": false,
+        "payerMisconductMain": false,
+        "dissolvedByAgreementNoRefundTerm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumPaid": true,
+        "fixedTerm": true,
+        "endedBeforeTerm": false,
+        "dueToDeath": false,
+        "payerMisconductMain": false,
+        "dissolvedByAgreementNoRefundTerm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumPaid": true,
+        "fixedTerm": true,
+        "endedBeforeTerm": true,
+        "dueToDeath": true,
+        "payerMisconductMain": false,
+        "dissolvedByAgreementNoRefundTerm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumPaid": true,
+        "fixedTerm": true,
+        "endedBeforeTerm": true,
+        "dueToDeath": false,
+        "payerMisconductMain": true,
+        "dissolvedByAgreementNoRefundTerm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "premiumPaid": true,
+        "fixedTerm": true,
+        "endedBeforeTerm": true,
+        "dueToDeath": false,
+        "payerMisconductMain": false,
+        "dissolvedByAgreementNoRefundTerm": true
+      },
+      "supports": false
+    }
+  ]
+}

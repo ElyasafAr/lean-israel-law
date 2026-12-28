@@ -1,0 +1,71 @@
+{
+  "source": "R2998976L43:0b7bb848363a67cb7d9cfadc93aa3928eb90ce8cb0be3257e158ebed3d7a9ed8",
+  "quote": "רשאי המבקש לערער לבית משפט השלום שבאזור שיפוטו נמצא המאגר, תוך 30 ימים מיום הודעת הסירוב",
+  "effect": "The requester may appeal the refusal to the magistrate's court within 30 days of the refusal notice.",
+  "limits": "Covers only refusals that concern access under regulation 5 or correction or deletion under regulation 7, as the passage cross-references. Assumes the refusal was notified to the requester. Does not model the deemed refusal for non-response in the preceding provision, which is a separate case. Does not model how the 30 days are counted (for example, whether the notice day is excluded, which the Interpretation Law would decide), or any extension of time for appeal. Does not model which magistrate's court has jurisdiction beyond the database location named in the passage. Appeal procedure under regulation 10 and the respondent under regulation 9 are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "refusedAccessOrFix": "Bool",
+    "refusalNoticed": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "refusedAccessOrFix and refusalNoticed and daysSinceNotice <= 30",
+  "requires": "refusalNoticed",
+  "examples": [
+    {
+      "input": {
+        "refusedAccessOrFix": true,
+        "refusalNoticed": true,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedAccessOrFix": true,
+        "refusalNoticed": true,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedAccessOrFix": true,
+        "refusalNoticed": true,
+        "daysSinceNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedAccessOrFix": true,
+        "refusalNoticed": true,
+        "daysSinceNotice": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedAccessOrFix": false,
+        "refusalNoticed": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedAccessOrFix": true,
+        "refusalNoticed": false,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedAccessOrFix": true,
+        "refusalNoticed": true,
+        "daysSinceNotice": 45
+      },
+      "supports": false
+    }
+  ]
+}

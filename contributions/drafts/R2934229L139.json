@@ -1,0 +1,70 @@
+{
+  "source": "R2934229L139:60a70c04414fbde6a6bf5e7238b6e751bb83b36e877fec2e790eb9be1e20d659",
+  "quote": "קיבול ניתן לחזרה, אם הגיעה הודעת החזרה אל המציע במועד כניסת הקיבול לתוקף, או קודם לכן.",
+  "effect": "An acceptance may be withdrawn if the withdrawal notice reaches the offeror no later than the moment the acceptance takes effect.",
+  "limits": "Assumes the acceptance is a valid acceptance under Part II and that 'arrival' follows §24 (notice delivered to the offeror personally, at his place of business, or at his habitual residence). Days are an abstract time unit; the rule's timing is compared at the same granularity on both sides. The passage does not say when an acceptance takes effect; that is fixed by §18, which is not in the pinned excerpt. §23 states that the contract is concluded when the acceptance takes effect, which is why the withdrawal window closes then. Does not cover late acceptances under §21, revocation of the offer, or acceptance by conduct. Does not decide whether a withdrawal arriving after effectiveness is ineffective for other reasons. A failed test leaves other grounds open.",
+  "facts": {
+    "acceptanceExists": "Bool",
+    "withdrawalReceived": "Bool",
+    "withdrawalArrivalDay": "Nat",
+    "acceptanceEffectiveDay": "Nat"
+  },
+  "when": "acceptanceExists and withdrawalReceived and withdrawalArrivalDay <= acceptanceEffectiveDay",
+  "requires": "withdrawalReceived",
+  "examples": [
+    {
+      "input": {
+        "acceptanceExists": true,
+        "withdrawalReceived": true,
+        "withdrawalArrivalDay": 5,
+        "acceptanceEffectiveDay": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acceptanceExists": true,
+        "withdrawalReceived": true,
+        "withdrawalArrivalDay": 3,
+        "acceptanceEffectiveDay": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acceptanceExists": true,
+        "withdrawalReceived": true,
+        "withdrawalArrivalDay": 6,
+        "acceptanceEffectiveDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptanceExists": true,
+        "withdrawalReceived": false,
+        "withdrawalArrivalDay": 0,
+        "acceptanceEffectiveDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptanceExists": false,
+        "withdrawalReceived": true,
+        "withdrawalArrivalDay": 4,
+        "acceptanceEffectiveDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acceptanceExists": true,
+        "withdrawalReceived": true,
+        "withdrawalArrivalDay": 0,
+        "acceptanceEffectiveDay": 0
+      },
+      "supports": true
+    }
+  ]
+}

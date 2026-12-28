@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L2416:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "חברה לתועלת הציבור אינה רשאית לבצע חלוקת רווחים, במישרין או בעקיפין, לרבות חלוקת רווחים ליזם החברה",
+  "effect": "A profit distribution by a public-benefit company is a prohibited distribution under this section.",
+  "limits": "Assumes the company is a public-benefit company under the chapter on public-benefit companies. The term 'profit distribution' (חלוקת רווחים) takes its meaning from §301, which is not in the pinned passage and is not modelled; whether a given payment counts as a profit distribution is a legal characterization left to the user. Indirect distributions are included by the text. The gift exception in subsection (ב) depends on 'small' and 'reasonable per the custom in the circumstances'; these are judgments, not quantified here, and the user sets the smallReasonableGift flag. The passage does not state consequences beyond the label 'prohibited distribution', and the draft does not model them. Does not model the §301 rules that the phrase 'notwithstanding §301' overrides. No interaction with other sections checked. A failed test leaves other grounds open.",
+  "facts": {
+    "publicBenefitCompany": "Bool",
+    "profitPayment": "Bool",
+    "smallReasonableGift": "Bool",
+    "transferValue": "Nat"
+  },
+  "when": "publicBenefitCompany and profitPayment and not smallReasonableGift and transferValue > 0",
+  "requires": "transferValue > 0",
+  "examples": [
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "profitPayment": true,
+        "smallReasonableGift": false,
+        "transferValue": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBenefitCompany": false,
+        "profitPayment": true,
+        "smallReasonableGift": false,
+        "transferValue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "profitPayment": true,
+        "smallReasonableGift": true,
+        "transferValue": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "profitPayment": false,
+        "smallReasonableGift": false,
+        "transferValue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "profitPayment": true,
+        "smallReasonableGift": false,
+        "transferValue": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "profitPayment": true,
+        "smallReasonableGift": false,
+        "transferValue": 50000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "profitPayment": false,
+        "smallReasonableGift": true,
+        "transferValue": 300
+      },
+      "supports": false
+    }
+  ]
+}

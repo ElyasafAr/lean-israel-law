@@ -1,0 +1,63 @@
+{
+  "source": "R3039498L580:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "לשכת אשראי שקיבלה נתוני אשראי מהמאגר לפי [[פרק זה]] תחזיק בהם לתקופה המזערית הנדרשת לשם מתן שירות נתוני אשראי או שירות המתבסס על נתוני אשראי",
+  "effect": "Holding registry credit data beyond the minimum period needed for the service is not permitted.",
+  "limits": "Covers only the first clause of §49(א) for a credit bureau that received data from the registry under this chapter. The 'needed period' is a factual input supplied by the caller; the statute does not fix a number. Omitted: the maximum period set by the Minister or Governor (with committee approval), which applies as a separate cap; §49(ב) on power-of-attorney holders; and the amendments dated 26.1.2027 in §49(א)-(ג), which are not in force on the drafting date. Holding exactly the needed period is treated as permitted, following the 'beyond' wording. The rule does not say what happens to excess data or what sanction applies. A failed test leaves other grounds open.",
+  "facts": {
+    "receivedFromRegistry": "Bool",
+    "holdingDays": "Nat",
+    "neededDays": "Nat"
+  },
+  "when": "receivedFromRegistry and holdingDays > neededDays",
+  "requires": "receivedFromRegistry",
+  "examples": [
+    {
+      "input": {
+        "receivedFromRegistry": true,
+        "holdingDays": 40,
+        "neededDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedFromRegistry": true,
+        "holdingDays": 31,
+        "neededDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedFromRegistry": true,
+        "holdingDays": 30,
+        "neededDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedFromRegistry": true,
+        "holdingDays": 10,
+        "neededDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedFromRegistry": false,
+        "holdingDays": 40,
+        "neededDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedFromRegistry": true,
+        "holdingDays": 0,
+        "neededDays": 0
+      },
+      "supports": false
+    }
+  ]
+}

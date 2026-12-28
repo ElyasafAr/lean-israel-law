@@ -1,0 +1,88 @@
+{
+  "source": "R3087543L762:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "וכל עוד לא החליט או לא חלפה התקופה האמורה, הכל לפי הזמן הקצר יותר, לא יעשה הרשם כל פעולה בבקשות האמורות, למעט אישור הגשתן לפי [[סעיף 14]]",
+  "effect": "The registrar may not act on the transferred application, other than confirming its filing.",
+  "limits": "Applies to applications the registrar transferred to the minister under the second clause of §100. The first clause (copies sent to a person the minister designates) is not clearly covered by the bar, so transferredToMinister is set false for those. Assumes the four-month period runs from the transfer date. The Hebrew 'הכל לפי הזמן הקצר יותר' ('whichever period is shorter') is read as ending the bar at the earlier of the minister's decision or four months; the text does not say what happens if the minister decides after four months. Assumes monthsSinceTransfer is counted in whole months and that the boundary is strict (under 4). Does not model the registrar's other powers under §99 or the §14 filing confirmation beyond excluding it. Does not model whether the minister's decision is valid or whether a §101 appeal affects the bar. A failed test leaves other grounds open.",
+  "facts": {
+    "transferredToMinister": "Bool",
+    "ministerDecided": "Bool",
+    "monthsSinceTransfer": "Nat",
+    "actionIsFilingConfirmation": "Bool"
+  },
+  "when": "transferredToMinister and not ministerDecided and monthsSinceTransfer < 4 and not actionIsFilingConfirmation",
+  "requires": "transferredToMinister",
+  "examples": [
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 2,
+        "actionIsFilingConfirmation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 0,
+        "actionIsFilingConfirmation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 3,
+        "actionIsFilingConfirmation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 4,
+        "actionIsFilingConfirmation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": true,
+        "monthsSinceTransfer": 1,
+        "actionIsFilingConfirmation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 3,
+        "actionIsFilingConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToMinister": false,
+        "ministerDecided": false,
+        "monthsSinceTransfer": 1,
+        "actionIsFilingConfirmation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToMinister": true,
+        "ministerDecided": true,
+        "monthsSinceTransfer": 5,
+        "actionIsFilingConfirmation": true
+      },
+      "supports": false
+    }
+  ]
+}

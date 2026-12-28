@@ -1,0 +1,106 @@
+{
+  "source": "R3088227L1513:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לא יעניקו למי שכיהן כדירקטור חיצוני באותה חברה, לבן זוגו או לילדו טובת הנאה, במישרין או בעקיפין",
+  "effect": "The company, its controlling shareholder, or an entity they control may not grant a benefit to a former external director, or to his spouse or child, within two years after his term as external director ended.",
+  "limits": "Models only the two-year bar in §249(א) for the former external director, his spouse, or his child. Does not model the one-year bar for other relatives; benefitToSpouseOrChild is defined only for spouse and child, so the draft says nothing about other relatives. governmentExempt is one Bool standing for the §249(ב) government-company exception; its conditions (the responsible minister differing between grantor and company) are not modeled. Does not model §249א (company that became a private company not a bond company) or §249ב and §249ג (classified independent directors). Assumes 'benefit' covers the listed forms (appointment as officer, employment, professional services) and does not interpret 'indirectly' or 'controlling shareholder' beyond the grantorCovered input. Assumes monthsSinceTermEnd is counted in whole months from the end of tenure. A failed test leaves other grounds open.",
+  "facts": {
+    "servedAsExternalDirectorInCompany": "Bool",
+    "grantorCovered": "Bool",
+    "benefitToDirector": "Bool",
+    "benefitToSpouseOrChild": "Bool",
+    "governmentExempt": "Bool",
+    "monthsSinceTermEnd": "Nat"
+  },
+  "when": "servedAsExternalDirectorInCompany and grantorCovered and (benefitToDirector or benefitToSpouseOrChild) and monthsSinceTermEnd < 24 and not governmentExempt",
+  "requires": "servedAsExternalDirectorInCompany and grantorCovered",
+  "examples": [
+    {
+      "input": {
+        "servedAsExternalDirectorInCompany": true,
+        "grantorCovered": true,
+        "benefitToDirector": true,
+        "benefitToSpouseOrChild": false,
+        "governmentExempt": false,
+        "monthsSinceTermEnd": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servedAsExternalDirectorInCompany": true,
+        "grantorCovered": true,
+        "benefitToDirector": true,
+        "benefitToSpouseOrChild": false,
+        "governmentExempt": false,
+        "monthsSinceTermEnd": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servedAsExternalDirectorInCompany": true,
+        "grantorCovered": true,
+        "benefitToDirector": true,
+        "benefitToSpouseOrChild": false,
+        "governmentExempt": false,
+        "monthsSinceTermEnd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servedAsExternalDirectorInCompany": true,
+        "grantorCovered": true,
+        "benefitToDirector": false,
+        "benefitToSpouseOrChild": true,
+        "governmentExempt": false,
+        "monthsSinceTermEnd": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "servedAsExternalDirectorInCompany": true,
+        "grantorCovered": false,
+        "benefitToDirector": true,
+        "benefitToSpouseOrChild": false,
+        "governmentExempt": false,
+        "monthsSinceTermEnd": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servedAsExternalDirectorInCompany": false,
+        "grantorCovered": true,
+        "benefitToDirector": true,
+        "benefitToSpouseOrChild": false,
+        "governmentExempt": false,
+        "monthsSinceTermEnd": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servedAsExternalDirectorInCompany": true,
+        "grantorCovered": true,
+        "benefitToDirector": true,
+        "benefitToSpouseOrChild": false,
+        "governmentExempt": true,
+        "monthsSinceTermEnd": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "servedAsExternalDirectorInCompany": true,
+        "grantorCovered": true,
+        "benefitToDirector": false,
+        "benefitToSpouseOrChild": false,
+        "governmentExempt": false,
+        "monthsSinceTermEnd": 10
+      },
+      "supports": false
+    }
+  ]
+}

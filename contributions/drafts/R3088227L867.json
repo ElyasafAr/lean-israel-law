@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L867:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "מי שזכאי לעיין במסמכים המפורטים [[בסעיף 124]] זכאי לקבל העתק מהם בתמורה לתשלום שלא יעלה על הוצאות החברה בשל מתן ההעתק בלבד.",
+  "effect": "An entitled person may obtain a copy of a section 124 document for a fee not above the company's direct cost of that copy.",
+  "limits": "Covers only subsection (א). Subsection (ב) lets the Minister set maximum payment amounts, which may cap fees below cost; this draft does not model those caps. 'Direct cost' is read as the cost of providing the copy only (the quote says 'בשל מתן ההעתק בלבד'), so general overhead is assumed excluded; this reading is not settled by the passage. The list of section 124 documents is not in this passage and is taken as an input (documentListedIn124). Regulations under §126 (the 1999 reporting and forms regulations referenced in the footnote) were not checked. The passage does not say whether a zero fee is required or allowed, so zero-fee examples are treated as lawful under the cost ceiling only. A failed test leaves other grounds open.",
+  "facts": {
+    "entitledToInspect": "Bool",
+    "documentListedIn124": "Bool",
+    "feeCharged": "Nat",
+    "directCost": "Nat"
+  },
+  "when": "entitledToInspect and documentListedIn124 and feeCharged <= directCost",
+  "requires": "documentListedIn124",
+  "examples": [
+    {
+      "input": {
+        "entitledToInspect": true,
+        "documentListedIn124": true,
+        "feeCharged": 10,
+        "directCost": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToInspect": true,
+        "documentListedIn124": true,
+        "feeCharged": 5,
+        "directCost": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToInspect": true,
+        "documentListedIn124": true,
+        "feeCharged": 11,
+        "directCost": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToInspect": false,
+        "documentListedIn124": true,
+        "feeCharged": 5,
+        "directCost": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToInspect": true,
+        "documentListedIn124": false,
+        "feeCharged": 5,
+        "directCost": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToInspect": true,
+        "documentListedIn124": true,
+        "feeCharged": 0,
+        "directCost": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToInspect": true,
+        "documentListedIn124": true,
+        "feeCharged": 0,
+        "directCost": 10
+      },
+      "supports": true
+    }
+  ]
+}
