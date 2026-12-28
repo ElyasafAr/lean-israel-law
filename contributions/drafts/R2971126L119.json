@@ -1,0 +1,70 @@
+{
+  "source": "R2971126L119:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "ילדו של מוריש שמת לפניו והשאיר ילדים, הילדים יורשים במקומו",
+  "effect": "Children of a child of the decedent who died before the decedent inherit in that child's place.",
+  "limits": "Covers only §14(א) first sentence, the representation rule for a predeceased child. Does not model the extension to further descendants (ועל דרך זו), §14(ג)-(ד) on unworthy heirs, §15 renunciation, §16 adoption, or §17 state inheritance. The exception clause ('הוראות אלה לא יחולו כאשר המוריש הניח בן זוג וכן הורים או הורי הורים כאמור בסעיף 11(א), או אחד מאלה') is ambiguous: this draft reads it as excluding representation when a spouse survives or when a parent or grandparent survives, as §11(a) defines them; §11(a) itself is not modeled and the parent/grandparent condition is a bare Bool. Assumes the child died strictly before the decedent; simultaneous death is not addressed. Assumes the predeceased child's descendants are the claimants and that the child's share is otherwise unaffected by §13.",
+  "facts": {
+    "childDiedFirst": "Bool",
+    "childLeftChildren": "Bool",
+    "spouseSurvives": "Bool",
+    "parentSurvives": "Bool"
+  },
+  "when": "childDiedFirst and childLeftChildren and not spouseSurvives and not parentSurvives",
+  "requires": "childLeftChildren",
+  "examples": [
+    {
+      "input": {
+        "childDiedFirst": true,
+        "childLeftChildren": true,
+        "spouseSurvives": false,
+        "parentSurvives": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "childDiedFirst": false,
+        "childLeftChildren": true,
+        "spouseSurvives": false,
+        "parentSurvives": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childDiedFirst": true,
+        "childLeftChildren": false,
+        "spouseSurvives": false,
+        "parentSurvives": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childDiedFirst": true,
+        "childLeftChildren": true,
+        "spouseSurvives": true,
+        "parentSurvives": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childDiedFirst": true,
+        "childLeftChildren": true,
+        "spouseSurvives": false,
+        "parentSurvives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "childDiedFirst": true,
+        "childLeftChildren": true,
+        "spouseSurvives": true,
+        "parentSurvives": true
+      },
+      "supports": false
+    }
+  ]
+}
