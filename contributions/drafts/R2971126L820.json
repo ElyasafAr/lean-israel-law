@@ -1,0 +1,63 @@
+{
+  "source": "R2971126L820:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "סכומים שיש לשלם עקב מותו של אדם על פי חוזה ביטוח, על פי חברות בקופת קיצבה או בקופת תגמולים או על פי עילה דומה, אינם בכלל העזבון, זולת אם הותנה שהם מגיעים לעזבון.",
+  "effect": "A payment due because of the death under an insurance contract or pension-fund membership is not part of the estate.",
+  "limits": "Covers only the grounds named in the passage (insurance contract, pension-fund membership, provident-fund membership) and the vague catch-all 'similar ground' (עילה דומה), whose scope is not settled here. Assumes the payment is owed because of the death. Assumes the contract or scheme terms are the only source of a stipulation that the payment goes to the estate. Does not decide who receives the payment under the contract's own beneficiary terms, tax treatment, creditor claims against the payment, or partial payments. The 'amount > 0' requirement is a modeling choice to exclude empty payments. A failed test leaves other grounds open, including §148 and §151 for the court's competence.",
+  "facts": {
+    "paymentOnDeath": "Bool",
+    "stipulatedToEstate": "Bool",
+    "amount": "Nat"
+  },
+  "when": "paymentOnDeath and not stipulatedToEstate and amount > 0",
+  "requires": "amount > 0",
+  "examples": [
+    {
+      "input": {
+        "paymentOnDeath": true,
+        "stipulatedToEstate": false,
+        "amount": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOnDeath": true,
+        "stipulatedToEstate": false,
+        "amount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOnDeath": true,
+        "stipulatedToEstate": true,
+        "amount": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOnDeath": false,
+        "stipulatedToEstate": false,
+        "amount": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOnDeath": true,
+        "stipulatedToEstate": false,
+        "amount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOnDeath": false,
+        "stipulatedToEstate": true,
+        "amount": 5000
+      },
+      "supports": false
+    }
+  ]
+}
