@@ -1,0 +1,71 @@
+{
+  "source": "R2934553L37:0fe7107db38a5f2cf120f2609a4e75ac3b65e07dda0f12cdbefa4dd96a59f5fd",
+  "quote": "העושה מעשה האסור לפי [[סעיף 4]] כדי לעבור עבירה על פי כל דין, למעט על פי חוק זה, דינו - מאסר חמש שנים.",
+  "effect": "An intrusion under section 4 done in order to commit another offense under any law, other than this law, is punishable by five years' imprisonment.",
+  "limits": "Assumes the act meets every element of section 4 (intrusion into computer material not lawfully). The intrusion is a fact input, not checked here. The text requires only the purpose of committing another offense (\"כדי לעבור\"), not that the other offense is completed or attempted; the sentence for that other offense is not modeled. The exclusion for offenses under this law is modeled as a single Bool and does not analyze which offenses fall under this law. Whether the other offense must be criminal, and what counts as the purpose element, are left open. Does not address concurrent sentencing with section 4 or other sections, the interception-exclusion in section 4, or the procedural rules. A failed test does not show the section 4 element is missing; it only means this narrow rule does not apply.",
+  "facts": {
+    "intrusionViolatesSection4": "Bool",
+    "intendedOtherOffense": "Bool",
+    "otherOffenseUnderThisLaw": "Bool"
+  },
+  "when": "intrusionViolatesSection4 and intendedOtherOffense and not otherOffenseUnderThisLaw",
+  "requires": "intrusionViolatesSection4 and intendedOtherOffense",
+  "examples": [
+    {
+      "input": {
+        "intrusionViolatesSection4": true,
+        "intendedOtherOffense": true,
+        "otherOffenseUnderThisLaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "intrusionViolatesSection4": true,
+        "intendedOtherOffense": false,
+        "otherOffenseUnderThisLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intrusionViolatesSection4": false,
+        "intendedOtherOffense": true,
+        "otherOffenseUnderThisLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intrusionViolatesSection4": true,
+        "intendedOtherOffense": true,
+        "otherOffenseUnderThisLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intrusionViolatesSection4": true,
+        "intendedOtherOffense": false,
+        "otherOffenseUnderThisLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intrusionViolatesSection4": false,
+        "intendedOtherOffense": false,
+        "otherOffenseUnderThisLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "intrusionViolatesSection4": false,
+        "intendedOtherOffense": true,
+        "otherOffenseUnderThisLaw": true
+      },
+      "supports": false
+    }
+  ]
+}
