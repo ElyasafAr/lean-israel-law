@@ -1,0 +1,175 @@
+{
+  "source": "R3103918L726:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ג) הורה שמשתלמים לו בעד חודש מסוים גמלה לפי [[חוק הבטחת הכנסה]] או תשלום חודשי לפי [[חוק המזונות (הבטחת תשלום), התשל\"ב-1972]], והוא זכאי בעד אותו חודש לקצבת ילדים כאמור בסעיפים קטנים (א) או (ב) בעד שלושה ילדים או יותר, תיווסף לקצבת הילדים המשתלמת לו בעד הילד השלישי ובעד הילד הרביעי שבמנין ילדיו תוספת בסכום השווה ל־70% מן הסכום הבסיסי הקבוע [[1|בפסקה (2)(ג) שבהגדרה \"הסכום הבסיסי\"]].",
+  "effect": "לקצבת הילדים בעד הילד הנבדק מתווספת התוספת לפי סעיף קטן (ג).",
+  "limits": "נבדק רק סעיף קטן (ג). incomeSupportPaid ו-maintenancePaid מציינים שלהורה משתלמים בעד חודש מסוים גמלה לפי חוק הבטחת הכנסה או תשלום חודשי לפי חוק המזונות (הבטחת תשלום); די באחד. entitledForSameMonth מציין שבעד אותו חודש ההורה זכאי לקצבת ילדים, ו-coveredChildren את מספר הילדים שבעדם הוא זכאי; נדרשים שלושה לפחות. allowancePaidForChild מציין שקצבת הילדים משתלמת להורה גם בעד הילד הנבדק עצמו; בלי זה אין קצבה שהתוספת מתווספת לה. childPosition הוא מקומו של הילד במניין כל ילדיו של ההורה, גם אלה שאינם מזכים בקצבה, ורק השלישי והרביעי מזכים בתוספת. התוספת היא 70% מהסכום הבסיסי הנקוב בסעיף, והסכום עצמו אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן. הבדיקה מחייבת תשלום קצבה בעד הילד המסוים. סדר הילד במשפחה נבדק בנפרד ממספר הילדים שבעדם משולמת קצבה. בדוגמאות נבדק ילד רביעי עם קצבה ובלעדיה.",
+  "facts": {
+    "incomeSupportPaid": "Bool",
+    "maintenancePaid": "Bool",
+    "entitledForSameMonth": "Bool",
+    "coveredChildren": "Nat",
+    "allowancePaidForChild": "Bool",
+    "childPosition": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "((incomeSupportPaid or maintenancePaid) and entitledForSameMonth and coveredChildren >= 3 and allowancePaidForChild and (childPosition == 3 or childPosition == 4)) and not otherArrangement",
+  "requires": "entitledForSameMonth",
+  "examples": [
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 5,
+        "allowancePaidForChild": true,
+        "childPosition": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incomeSupportPaid": false,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 5,
+        "allowancePaidForChild": true,
+        "childPosition": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": false,
+        "coveredChildren": 5,
+        "allowancePaidForChild": true,
+        "childPosition": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeSupportPaid": false,
+        "maintenancePaid": true,
+        "entitledForSameMonth": true,
+        "coveredChildren": 5,
+        "allowancePaidForChild": true,
+        "childPosition": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 2,
+        "allowancePaidForChild": true,
+        "childPosition": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 3,
+        "allowancePaidForChild": true,
+        "childPosition": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 3,
+        "allowancePaidForChild": false,
+        "childPosition": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 3,
+        "allowancePaidForChild": true,
+        "childPosition": 4,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 5,
+        "allowancePaidForChild": true,
+        "childPosition": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 5,
+        "allowancePaidForChild": true,
+        "childPosition": 5,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 5,
+        "allowancePaidForChild": true,
+        "childPosition": 3,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 4,
+        "allowancePaidForChild": true,
+        "childPosition": 4,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incomeSupportPaid": true,
+        "maintenancePaid": false,
+        "entitledForSameMonth": true,
+        "coveredChildren": 4,
+        "allowancePaidForChild": false,
+        "childPosition": 4,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
