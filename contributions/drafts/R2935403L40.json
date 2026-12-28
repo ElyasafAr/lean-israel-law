@@ -1,0 +1,79 @@
+{
+  "source": "R2935403L40:4f74858c42bfcc311cf14a7f42c773941ca1952555d5f4dad72cabe2acdf34f3",
+  "quote": "לשומר תהא זכות עכבון על הנכס כדי המגיע לו מבעל הנכס עקב השמירה.",
+  "effect": "The keeper has a lien on the property up to the amount the owner owes the keeper because of the custody.",
+  "limits": "Assumes §14 applies: no special statutory rule on the matter and no contrary intention in the parties' agreement. Holding the property is treated as a condition because a lien over the property is a retention right, but the text does not state it expressly. The cap 'to the extent of what is owed' is read as a maximum: the claimed amount may not exceed the debt. Only debts arising from the custody (עקב השמירה) are covered; other debts are not addressed. The section does not decide whether the lien survives loss of possession, its priority against third parties, or how it is enforced or sold. Special rules such as §12(ה) for hotel keepers are outside this draft.",
+  "facts": {
+    "defaultsApply": "Bool",
+    "keeperHoldsProperty": "Bool",
+    "custodyDebt": "Nat",
+    "lienClaim": "Nat"
+  },
+  "when": "defaultsApply and keeperHoldsProperty and lienClaim > 0 and lienClaim <= custodyDebt",
+  "requires": "custodyDebt > 0",
+  "examples": [
+    {
+      "input": {
+        "defaultsApply": true,
+        "keeperHoldsProperty": true,
+        "custodyDebt": 500,
+        "lienClaim": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "keeperHoldsProperty": true,
+        "custodyDebt": 500,
+        "lienClaim": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "keeperHoldsProperty": true,
+        "custodyDebt": 500,
+        "lienClaim": 501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "keeperHoldsProperty": true,
+        "custodyDebt": 500,
+        "lienClaim": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "keeperHoldsProperty": false,
+        "custodyDebt": 500,
+        "lienClaim": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": false,
+        "keeperHoldsProperty": true,
+        "custodyDebt": 500,
+        "lienClaim": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "keeperHoldsProperty": true,
+        "custodyDebt": 0,
+        "lienClaim": 0
+      },
+      "supports": false
+    }
+  ]
+}
