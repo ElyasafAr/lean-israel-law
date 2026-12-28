@@ -1,0 +1,107 @@
+{
+  "source": "R3022225L170:82800399b2a39e4788cf5d0dcd437f85bf094e265dfb6c752bd6693ef0d0abe2",
+  "quote": "הממונה ייתן את החלטתו בתוך 30 ימים מהיום שבו הגיעה לידיו בקשה לפי [[סעיף 14]], אלא אם כן מצא כי בדיקת בקשת הפטור מצדיקה את הארכת התקופה בפרקי זמן שלא יעלו במצטבר על 120 ימים נוספים; על הארכה כאמור ימסור הממונה לצדדים הודעה מנומקת, בכתב.",
+  "effect": "The Commissioner's decision is timely under this section.",
+  "limits": "Assumes 'days' means calendar days counted from receipt of a §14 request. Models the 30-day period and the extension as a cumulative cap of 120 days, with a reasoned written notice required for any extension. 'reviewJustifiesExtension' stands in for the Commissioner's own judgment that the review justifies the extension; the text does not define the standard. Does not evaluate the quality of the reasons in the notice. Does not state the consequence of a late decision, so this draft says nothing about validity. Does not model whether the extension notice must be given before the 30-day period ends. Does not model §14(ד), which requires waiting 14 days after notice to the ministry, and the interaction with the 30-day period is not resolved by the text. Says nothing about the merits of the exemption, which is governed by §14 and §15.",
+  "facts": {
+    "requestReceived": "Bool",
+    "daysToDecision": "Nat",
+    "extensionDays": "Nat",
+    "reasonedNoticeGiven": "Bool",
+    "reviewJustifiesExtension": "Bool"
+  },
+  "when": "requestReceived and extensionDays <= 120 and daysToDecision <= extensionDays + 30 and (extensionDays == 0 or (reasonedNoticeGiven and reviewJustifiesExtension))",
+  "requires": "requestReceived",
+  "examples": [
+    {
+      "input": {
+        "requestReceived": true,
+        "daysToDecision": 30,
+        "extensionDays": 0,
+        "reasonedNoticeGiven": false,
+        "reviewJustifiesExtension": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "daysToDecision": 31,
+        "extensionDays": 0,
+        "reasonedNoticeGiven": false,
+        "reviewJustifiesExtension": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "daysToDecision": 40,
+        "extensionDays": 10,
+        "reasonedNoticeGiven": true,
+        "reviewJustifiesExtension": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "daysToDecision": 41,
+        "extensionDays": 10,
+        "reasonedNoticeGiven": true,
+        "reviewJustifiesExtension": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "daysToDecision": 40,
+        "extensionDays": 10,
+        "reasonedNoticeGiven": false,
+        "reviewJustifiesExtension": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "daysToDecision": 35,
+        "extensionDays": 5,
+        "reasonedNoticeGiven": true,
+        "reviewJustifiesExtension": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "daysToDecision": 150,
+        "extensionDays": 120,
+        "reasonedNoticeGiven": true,
+        "reviewJustifiesExtension": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "daysToDecision": 151,
+        "extensionDays": 121,
+        "reasonedNoticeGiven": true,
+        "reviewJustifiesExtension": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReceived": false,
+        "daysToDecision": 0,
+        "extensionDays": 0,
+        "reasonedNoticeGiven": false,
+        "reviewJustifiesExtension": false
+      },
+      "supports": false
+    }
+  ]
+}
