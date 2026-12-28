@@ -1,0 +1,106 @@
+{
+  "source": "R3088227L2355:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "נתקבלה התכנית ברוב של שלושה רבעים לפחות מן החברים הזכאים להצביע ושהצביעו בעצמם או על ידי שלוח",
+  "effect": "The members' vote on the cooperative society's conversion plan reaches the statutory three-quarters majority.",
+  "limits": "Covers only the general-meeting vote on the plan. Assumes the registrar of cooperative societies already approved the plan (the condition in §345(ג)) and that the notice was properly given. The 21-day test is a plain threshold on noticeDays, and 'at least 21 days in advance' is read as noticeDays >= 21. Reading: the three-quarters denominator is the members entitled to vote who actually voted in person or by proxy. The alternative reading (three-quarters of all eligible members) is not tested and would change results. Ignores the articles-of-association requirement, later registration steps, quorum rules, and any other conditions in the Companies Law or the Cooperative Societies Ordinance. A failed test leaves other grounds open.",
+  "facts": {
+    "registrarApproved": "Bool",
+    "noticeDays": "Nat",
+    "inFavor": "Nat",
+    "votesCast": "Nat"
+  },
+  "when": "registrarApproved and noticeDays >= 21 and votesCast > 0 and inFavor <= votesCast and inFavor * 4 >= votesCast * 3",
+  "requires": "registrarApproved",
+  "examples": [
+    {
+      "input": {
+        "registrarApproved": true,
+        "noticeDays": 21,
+        "inFavor": 3,
+        "votesCast": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarApproved": true,
+        "noticeDays": 21,
+        "inFavor": 2,
+        "votesCast": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApproved": true,
+        "noticeDays": 20,
+        "inFavor": 3,
+        "votesCast": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApproved": false,
+        "noticeDays": 21,
+        "inFavor": 4,
+        "votesCast": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApproved": true,
+        "noticeDays": 21,
+        "inFavor": 0,
+        "votesCast": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApproved": true,
+        "noticeDays": 21,
+        "inFavor": 5,
+        "votesCast": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApproved": true,
+        "noticeDays": 30,
+        "inFavor": 6,
+        "votesCast": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarApproved": true,
+        "noticeDays": 21,
+        "inFavor": 7,
+        "votesCast": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarApproved": true,
+        "noticeDays": 21,
+        "inFavor": 6,
+        "votesCast": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApproved": true,
+        "noticeDays": 21,
+        "inFavor": 1,
+        "votesCast": 1
+      },
+      "supports": true
+    }
+  ]
+}
