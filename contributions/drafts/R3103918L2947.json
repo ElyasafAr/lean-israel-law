@@ -1,0 +1,70 @@
+{
+  "source": "R3103918L2947:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "תשולם הקצבה בחלקה לזכאי ובחלקה לגוף הציבורי",
+  "effect": "The benefit is split between the beneficiary and the public body.",
+  "limits": "Covers only the split in the first clause of subsection (א). The split amounts are not computed: subsection (ב) sets rules and a floor of 20% of a full individual benefit, and the regulations under (ב) and (ג) are not modeled. Dependents who are Israeli residents also receive part of the benefit under the same clause; this is not modeled. The 'more than half of the institution's costs' test is modeled as a single Bool supplied by the caller. The body must be designated by the minister's order (צו), which is treated as a given fact. Subsection (ד) excludes benefits paid under section 200(a)(3) and (4)(ב); that exclusion is modeled as exemptBenefit. Other exceptions and the interaction with section 308 are not modeled.",
+  "facts": {
+    "beneficiaryInInstitution": "Bool",
+    "publicBodyDesignated": "Bool",
+    "publicBodyShareOverHalf": "Bool",
+    "exemptBenefit": "Bool"
+  },
+  "when": "beneficiaryInInstitution and publicBodyDesignated and publicBodyShareOverHalf and not exemptBenefit",
+  "requires": "beneficiaryInInstitution",
+  "examples": [
+    {
+      "input": {
+        "beneficiaryInInstitution": true,
+        "publicBodyDesignated": true,
+        "publicBodyShareOverHalf": true,
+        "exemptBenefit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "beneficiaryInInstitution": false,
+        "publicBodyDesignated": true,
+        "publicBodyShareOverHalf": true,
+        "exemptBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beneficiaryInInstitution": true,
+        "publicBodyDesignated": false,
+        "publicBodyShareOverHalf": true,
+        "exemptBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beneficiaryInInstitution": true,
+        "publicBodyDesignated": true,
+        "publicBodyShareOverHalf": false,
+        "exemptBenefit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beneficiaryInInstitution": true,
+        "publicBodyDesignated": true,
+        "publicBodyShareOverHalf": true,
+        "exemptBenefit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "beneficiaryInInstitution": false,
+        "publicBodyDesignated": false,
+        "publicBodyShareOverHalf": false,
+        "exemptBenefit": false
+      },
+      "supports": false
+    }
+  ]
+}
