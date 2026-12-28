@@ -1,0 +1,70 @@
+{
+  "source": "R2971156L8:fec9dd0d05b410da928255bbcaed1a0e369b01f89083c4d07e6b6d8b88e34193",
+  "quote": "לכל אזרח ישראלי או תושב הזכות לקבל מידע מרשות ציבורית בהתאם להוראות חוק זה",
+  "effect": "An Israeli citizen or resident has a right to receive information from a public authority, subject to the provisions of this law.",
+  "limits": "Only the general entitlement in §1 is formalized. The qualifier 'in accordance with the provisions of this law' is modeled as a single boolean (exemptionApplies) that stands for all exemptions and restrictions in other sections, which are not read here. 'Public authority' and 'information' are defined in §2 and are treated as given inputs (seeksFromPublicAuthority). 'Resident' (תושב) is taken as an input without a formal definition. The passage does not state a remedy or procedure, so this draft does not establish that the right is enforceable in any particular forum. Not modeled: who the request must be filed with, the timeline for response, fees, and the Commissioner's role. A failed test or an unmodeled exemption leaves the conclusion open.",
+  "facts": {
+    "isIsraeliCitizen": "Bool",
+    "isResident": "Bool",
+    "seeksFromPublicAuthority": "Bool",
+    "exemptionApplies": "Bool"
+  },
+  "when": "(isIsraeliCitizen or isResident) and seeksFromPublicAuthority and not exemptionApplies",
+  "requires": "seeksFromPublicAuthority",
+  "examples": [
+    {
+      "input": {
+        "isIsraeliCitizen": true,
+        "isResident": false,
+        "seeksFromPublicAuthority": true,
+        "exemptionApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isIsraeliCitizen": false,
+        "isResident": true,
+        "seeksFromPublicAuthority": true,
+        "exemptionApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isIsraeliCitizen": false,
+        "isResident": false,
+        "seeksFromPublicAuthority": true,
+        "exemptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIsraeliCitizen": true,
+        "isResident": false,
+        "seeksFromPublicAuthority": false,
+        "exemptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIsraeliCitizen": true,
+        "isResident": true,
+        "seeksFromPublicAuthority": true,
+        "exemptionApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIsraeliCitizen": true,
+        "isResident": true,
+        "seeksFromPublicAuthority": true,
+        "exemptionApplies": false
+      },
+      "supports": true
+    }
+  ]
+}
