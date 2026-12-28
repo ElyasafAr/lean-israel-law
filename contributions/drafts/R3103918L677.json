@@ -1,0 +1,87 @@
+{
+  "source": "R3103918L677:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) מבוטחת הזכאית לתשלום על פי כל חיקוק, הסכם קיבוצי כהגדרתו [[בסעיף 180]] או הסדר קיבוצי אחר, תקנון של קופת גמל, חוזה עבודה או תקנון של קרן ביטוח או פנסיה, בעד התקופה שבה היא נמצאת בשמירת הריון, לא תשולם לה גמלה לפי [[סימן זה]] בעד אותה תקופה.\n: (ב) על אף האמור בסעיף קטן (א), לא תישלל זכותה של מבוטחת לגמלה לשמירת היריון לפי [[סימן זה]] בשל זכאותה לדמי מחלה לפי [[סעיף 7(ג)(1) לחוק עבודת נשים]], ובלבד שלא ישולמו לה דמי מחלה וגמלה לשמירת היריון בעד אותה תקופה.",
+  "effect": "אין לשלם למבוטחת גמלה לשמירת היריון בעד התקופה הנבדקת.",
+  "limits": "pregnancyRestPeriod מציין שהתקופה היא תקופה שבה המבוטחת נמצאת בשמירת היריון. listedEntitlementForPeriod מציין שהיא זכאית לתשלום בעד אותה תקופה לפי אחד המקורות שבסעיף קטן (א): חיקוק, הסכם או הסדר קיבוצי, תקנון של קופת גמל, קרן ביטוח או פנסיה, או חוזה עבודה, ושאינו דמי מחלה לפי סעיף 7(ג)(1) לחוק עבודת נשים. sickPay7C1Entitlement מציין זכאות לדמי מחלה כאלה, ו-sickPayPaidForPeriod שהם שולמו בעד אותה תקופה; הזכאות לבדה אינה שוללת את הגמלה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "pregnancyRestPeriod": "Bool",
+    "listedEntitlementForPeriod": "Bool",
+    "sickPay7C1Entitlement": "Bool",
+    "sickPayPaidForPeriod": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(pregnancyRestPeriod and (listedEntitlementForPeriod or (sickPay7C1Entitlement and sickPayPaidForPeriod))) and not otherArrangement",
+  "requires": "pregnancyRestPeriod",
+  "examples": [
+    {
+      "input": {
+        "pregnancyRestPeriod": true,
+        "listedEntitlementForPeriod": true,
+        "sickPay7C1Entitlement": false,
+        "sickPayPaidForPeriod": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pregnancyRestPeriod": false,
+        "listedEntitlementForPeriod": true,
+        "sickPay7C1Entitlement": false,
+        "sickPayPaidForPeriod": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pregnancyRestPeriod": true,
+        "listedEntitlementForPeriod": false,
+        "sickPay7C1Entitlement": false,
+        "sickPayPaidForPeriod": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pregnancyRestPeriod": true,
+        "listedEntitlementForPeriod": false,
+        "sickPay7C1Entitlement": true,
+        "sickPayPaidForPeriod": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pregnancyRestPeriod": true,
+        "listedEntitlementForPeriod": false,
+        "sickPay7C1Entitlement": true,
+        "sickPayPaidForPeriod": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pregnancyRestPeriod": true,
+        "listedEntitlementForPeriod": false,
+        "sickPay7C1Entitlement": false,
+        "sickPayPaidForPeriod": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pregnancyRestPeriod": true,
+        "listedEntitlementForPeriod": true,
+        "sickPay7C1Entitlement": false,
+        "sickPayPaidForPeriod": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
