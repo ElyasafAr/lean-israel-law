@@ -1,0 +1,88 @@
+{
+  "source": "R3038378L940:68581dafdadd161cb13352b16043f65949d24740498cb31e9e971a5312718a4a",
+  "quote": "גבה תמורה מבעל חשבון בעד מתן הרשאת גישה או ביטולה או בעד מתן הגישה לנותן השירות בהתאם להרשאת הגישה, בניגוד להוראות [[סעיף 46(א)]]",
+  "effect": "Charging an account owner a fee for granting or cancelling an access permission, or for enabling access under it, contrary to section 46(a), is a listed violation.",
+  "limits": "The text of section 46(a) is not in the pinned excerpt. The draft assumes 46(a) bars fees charged to the account owner for access permissions, and that the listed act is a violation only when it is contrary to 46(a). Whether 46(a) has exceptions (for example, fees permitted by regulation or by the schedule's Part B framework) is unresolved, and such exceptions are not modeled. The disjunction 'granting, cancelling, or giving access' is collapsed into one fact, forPermissionOrAccess. Knowledge, intent, and other defences are not modeled. The item sits in a schedule of violations for administrative enforcement, so it is taken here only as a defined violation, not as a sanction rule. Whether the 'account owner' payer always matches the statutory role is an assumption. A failed test leaves other grounds open.",
+  "facts": {
+    "payerIsAccountOwner": "Bool",
+    "feeAmount": "Nat",
+    "forPermissionOrAccess": "Bool",
+    "contraryTo46a": "Bool"
+  },
+  "when": "payerIsAccountOwner and forPermissionOrAccess and contraryTo46a and feeAmount > 0",
+  "requires": "payerIsAccountOwner",
+  "examples": [
+    {
+      "input": {
+        "payerIsAccountOwner": true,
+        "feeAmount": 100,
+        "forPermissionOrAccess": true,
+        "contraryTo46a": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payerIsAccountOwner": false,
+        "feeAmount": 100,
+        "forPermissionOrAccess": true,
+        "contraryTo46a": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsAccountOwner": true,
+        "feeAmount": 0,
+        "forPermissionOrAccess": true,
+        "contraryTo46a": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsAccountOwner": true,
+        "feeAmount": 50,
+        "forPermissionOrAccess": false,
+        "contraryTo46a": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsAccountOwner": true,
+        "feeAmount": 50,
+        "forPermissionOrAccess": true,
+        "contraryTo46a": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsAccountOwner": true,
+        "feeAmount": 1,
+        "forPermissionOrAccess": true,
+        "contraryTo46a": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payerIsAccountOwner": false,
+        "feeAmount": 0,
+        "forPermissionOrAccess": false,
+        "contraryTo46a": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsAccountOwner": true,
+        "feeAmount": 200,
+        "forPermissionOrAccess": true,
+        "contraryTo46a": false
+      },
+      "supports": false
+    }
+  ]
+}
