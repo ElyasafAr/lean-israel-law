@@ -1,0 +1,63 @@
+{
+  "source": "R3088227L1050:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בחברה ציבורית או בחברה פרטית שהיא חברת איגרות חוב שעל סדר יומה סיום כהונתו של רואה חשבון מבקר או אי חידוש הכהונה, תובא עמדתה של ועדת הביקורת בפני האסיפה הכללית",
+  "effect": "The audit committee's position must be brought before the general meeting when ending or not renewing the auditor's tenure is on the agenda.",
+  "limits": "Models only the duty to bring the audit committee's position before the general meeting. Does not model the separate requirement that the auditor first be given a reasonable opportunity to present his position, nor the general meeting's decision. Treats 'public company' and 'bond company (private)' as one Bool, publicOrBondCompany. Treats 'ending tenure' and 'non-renewal' as one Bool, tenureEndOnAgenda. Assumes an audit committee exists (its existence is presupposed by the text but is not established in this passage; the committee-formation rule in §115 is outside the pinned section and is not checked). Does not model §163 (dependence-based termination) or §164 (auditor's position duties), which may apply in other circumstances. A failed test leaves other grounds open.",
+  "facts": {
+    "publicOrBondCompany": "Bool",
+    "tenureEndOnAgenda": "Bool",
+    "auditCommitteeExists": "Bool"
+  },
+  "when": "publicOrBondCompany and tenureEndOnAgenda and auditCommitteeExists",
+  "requires": "auditCommitteeExists",
+  "examples": [
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "tenureEndOnAgenda": true,
+        "auditCommitteeExists": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOrBondCompany": false,
+        "tenureEndOnAgenda": true,
+        "auditCommitteeExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "tenureEndOnAgenda": false,
+        "auditCommitteeExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "tenureEndOnAgenda": true,
+        "auditCommitteeExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrBondCompany": false,
+        "tenureEndOnAgenda": false,
+        "auditCommitteeExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrBondCompany": true,
+        "tenureEndOnAgenda": false,
+        "auditCommitteeExists": false
+      },
+      "supports": false
+    }
+  ]
+}
