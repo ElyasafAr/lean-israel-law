@@ -1,0 +1,106 @@
+{
+  "source": "R3088227L1175:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בעל מניה זכאי לדרוש מהחברה, תוך ציון מטרת הדרישה, לעיין בכל מסמך הנמצא ברשות החברה בכל אחד מאלה",
+  "effect": "The shareholder may demand inspection of this company document.",
+  "limits": "Covers only the entitlement to demand inspection in subsection (a). Does not model the company's refusal grounds in subsection (b) (bad faith, trade secret or patent, or harm to the company's interests), so a demand the rule supports may still be refused. Assumes the shareholder is a registered shareholder and the document is held by the company. Sections 255 and 268 to 275, which define transactions needing general meeting approval, are not reproduced; the fact relatesToMeetingApprovalTransaction is taken as given. Whether a company is private is assumed to be decided by the statute's definitions, which are not reproduced. The fact neededForAgendaDecision is a factual judgment. Procedure, timing, and remedies are not covered. Examples are fictional.",
+  "facts": {
+    "isShareholder": "Bool",
+    "documentHeldByCompany": "Bool",
+    "statedPurpose": "Bool",
+    "relatesToMeetingApprovalTransaction": "Bool",
+    "privateCompany": "Bool",
+    "neededForAgendaDecision": "Bool"
+  },
+  "when": "isShareholder and documentHeldByCompany and statedPurpose and (relatesToMeetingApprovalTransaction or (privateCompany and neededForAgendaDecision))",
+  "requires": "isShareholder and documentHeldByCompany and statedPurpose",
+  "examples": [
+    {
+      "input": {
+        "isShareholder": true,
+        "documentHeldByCompany": true,
+        "statedPurpose": true,
+        "relatesToMeetingApprovalTransaction": true,
+        "privateCompany": false,
+        "neededForAgendaDecision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isShareholder": true,
+        "documentHeldByCompany": true,
+        "statedPurpose": false,
+        "relatesToMeetingApprovalTransaction": true,
+        "privateCompany": false,
+        "neededForAgendaDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShareholder": false,
+        "documentHeldByCompany": true,
+        "statedPurpose": true,
+        "relatesToMeetingApprovalTransaction": true,
+        "privateCompany": false,
+        "neededForAgendaDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShareholder": true,
+        "documentHeldByCompany": false,
+        "statedPurpose": true,
+        "relatesToMeetingApprovalTransaction": true,
+        "privateCompany": false,
+        "neededForAgendaDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShareholder": true,
+        "documentHeldByCompany": true,
+        "statedPurpose": true,
+        "relatesToMeetingApprovalTransaction": false,
+        "privateCompany": false,
+        "neededForAgendaDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShareholder": true,
+        "documentHeldByCompany": true,
+        "statedPurpose": true,
+        "relatesToMeetingApprovalTransaction": false,
+        "privateCompany": true,
+        "neededForAgendaDecision": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isShareholder": true,
+        "documentHeldByCompany": true,
+        "statedPurpose": true,
+        "relatesToMeetingApprovalTransaction": false,
+        "privateCompany": true,
+        "neededForAgendaDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isShareholder": true,
+        "documentHeldByCompany": true,
+        "statedPurpose": true,
+        "relatesToMeetingApprovalTransaction": true,
+        "privateCompany": true,
+        "neededForAgendaDecision": false
+      },
+      "supports": true
+    }
+  ]
+}
