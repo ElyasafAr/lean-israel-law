@@ -2,14 +2,15 @@
   "source": "R2935512L42:6b68d68b08617a1b33ef71247d79ed0928c98ea3722acb0c451e83a5aae037b8",
   "quote": "(ב) נודע למוסד על ביטול פסק הדין למזונות או על שינויו, יבטל את התשלום לזוכה או ישנה את שיעורו, הכל לפי פסק הדין, ויודיע על כך מיד לזוכה.",
   "effect": "המוסד לא פעל כנדרש לאחר שנודע לו השינוי.",
-  "limits": "נבדק רק סעיף קטן (ב). institutionLearnedOfCancellationOrChange מציין שנודע למוסד על ביטול פסק הדין למזונות או על שינויו. paymentAdjustedPerJudgment מציין שהתשלום בוטל או ששיעורו שונה לפי פסק הדין. creditorNotifiedImmediately מציין שהמוסד הודיע על כך מיד לזוכה. חובת בית המשפט להודיע למוסד לפי סעיף קטן (א) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (ב). institutionLearnedOfCancellationOrChange מציין שנודע למוסד על ביטול פסק הדין למזונות או על שינויו. paymentAdjustedPerJudgment מציין שהתשלום בוטל או ששיעורו שונה לפי פסק הדין, או שפסק הדין אינו מחייב שינוי בתשלום. creditorNotifiedImmediately מציין שהמוסד הודיע על כך מיד לזוכה. חובת בית המשפט להודיע למוסד לפי סעיף קטן (א) אינה נבדקת. timeToActPassed מציין שחלף הזמן לעדכן את התשלום ולהודיע מיד לזוכה, לאחר שנודע למוסד; לפני כן אין כאן הפרה, ומשך הזמן נקבע מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "institutionLearnedOfCancellationOrChange": "Bool",
     "paymentAdjustedPerJudgment": "Bool",
     "creditorNotifiedImmediately": "Bool",
+    "timeToActPassed": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(institutionLearnedOfCancellationOrChange and not (paymentAdjustedPerJudgment and creditorNotifiedImmediately)) and not otherArrangement",
+  "when": "(institutionLearnedOfCancellationOrChange and not (paymentAdjustedPerJudgment and creditorNotifiedImmediately) and timeToActPassed) and not otherArrangement",
   "requires": "institutionLearnedOfCancellationOrChange",
   "examples": [
     {
@@ -17,6 +18,7 @@
         "institutionLearnedOfCancellationOrChange": true,
         "paymentAdjustedPerJudgment": false,
         "creditorNotifiedImmediately": true,
+        "timeToActPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -26,6 +28,7 @@
         "institutionLearnedOfCancellationOrChange": false,
         "paymentAdjustedPerJudgment": false,
         "creditorNotifiedImmediately": true,
+        "timeToActPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -35,6 +38,7 @@
         "institutionLearnedOfCancellationOrChange": true,
         "paymentAdjustedPerJudgment": true,
         "creditorNotifiedImmediately": true,
+        "timeToActPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -44,6 +48,7 @@
         "institutionLearnedOfCancellationOrChange": true,
         "paymentAdjustedPerJudgment": true,
         "creditorNotifiedImmediately": false,
+        "timeToActPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -53,9 +58,30 @@
         "institutionLearnedOfCancellationOrChange": true,
         "paymentAdjustedPerJudgment": false,
         "creditorNotifiedImmediately": true,
+        "timeToActPassed": true,
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "institutionLearnedOfCancellationOrChange": true,
+        "paymentAdjustedPerJudgment": false,
+        "creditorNotifiedImmediately": false,
+        "timeToActPassed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionLearnedOfCancellationOrChange": true,
+        "paymentAdjustedPerJudgment": false,
+        "creditorNotifiedImmediately": false,
+        "timeToActPassed": true,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }

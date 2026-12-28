@@ -2,16 +2,17 @@
   "source": "R2968540L272:b6340f3475467170d6f464f1bc2a906af26bdac11ee08cf344db5135622bfdc6",
   "quote": "בעל רכב מנועי חייב, לפי דרישתו של שוטר, למסור את כל הפרטים שידרוש ממנו לאחת המטרות המפורשות להלן, ואם לא עשה כן יאשם בעבירה:\n: (1) קביעת זהותו של הנוהג ברכב, הנדרש להציג תעודתו לפי [[סעיף 39]];\n: (2) בירור העובדה אם הרכב היה, או לא היה, נהוג תוך הפרת הוראות [[סעיף 2]], כשהנוהג בו נדרש להציג תעודתו לפי [[סעיפים 39]] [[או 40]].",
   "effect": "בעל הרכב לא מילא את חובתו למסור פרטים לשוטר.",
-  "limits": "ownsMotorVehicle מציין בעל רכב מנועי. officerDemanded מציין דרישה של שוטר לפרטים. identifiesDriver מציין שהפרטים נדרשו כדי לקבוע את זהות הנוהג שנדרש להציג תעודה לפי סעיף 39. clarifiesInsurance מציין שהם נדרשו כדי לברר אם הרכב נהוג תוך הפרת סעיף 2, כשהנוהג נדרש להציג תעודה לפי סעיף 39 או 40. gaveAllDetails מציין שמסר את כל הפרטים שנדרשו. ידיעתו של הבעלים וזכות השתיקה אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "ownsMotorVehicle מציין בעל רכב מנועי. officerDemanded מציין דרישה של שוטר לפרטים. identifiesDriver מציין שהפרטים נדרשו כדי לקבוע את זהות הנוהג שנדרש להציג תעודה לפי סעיף 39. clarifiesInsurance מציין שהם נדרשו כדי לברר אם הרכב נהוג תוך הפרת סעיף 2, כשהנוהג נדרש להציג תעודה לפי סעיף 39 או 40. gaveAllDetails מציין שמסר את כל הפרטים שנדרשו. ידיעתו של הבעלים וזכות השתיקה אינן נבדקות. timeToAnswerPassed מציין שחלפה הזדמנות סבירה למסור את הפרטים לאחר הדרישה; לפני כן אי-מסירה אינה הפרה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "ownsMotorVehicle": "Bool",
     "officerDemanded": "Bool",
     "identifiesDriver": "Bool",
     "clarifiesInsurance": "Bool",
     "gaveAllDetails": "Bool",
+    "timeToAnswerPassed": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(ownsMotorVehicle and officerDemanded and (identifiesDriver or clarifiesInsurance) and not gaveAllDetails) and not otherArrangement",
+  "when": "(ownsMotorVehicle and officerDemanded and (identifiesDriver or clarifiesInsurance) and not gaveAllDetails and timeToAnswerPassed) and not otherArrangement",
   "requires": "ownsMotorVehicle and officerDemanded and not gaveAllDetails",
   "examples": [
     {
@@ -21,6 +22,7 @@
         "identifiesDriver": true,
         "clarifiesInsurance": false,
         "gaveAllDetails": false,
+        "timeToAnswerPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -32,6 +34,7 @@
         "identifiesDriver": true,
         "clarifiesInsurance": false,
         "gaveAllDetails": false,
+        "timeToAnswerPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -43,6 +46,7 @@
         "identifiesDriver": true,
         "clarifiesInsurance": false,
         "gaveAllDetails": false,
+        "timeToAnswerPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -54,6 +58,7 @@
         "identifiesDriver": false,
         "clarifiesInsurance": false,
         "gaveAllDetails": false,
+        "timeToAnswerPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -65,6 +70,7 @@
         "identifiesDriver": true,
         "clarifiesInsurance": false,
         "gaveAllDetails": true,
+        "timeToAnswerPassed": true,
         "otherArrangement": false
       },
       "supports": false
@@ -76,6 +82,7 @@
         "identifiesDriver": false,
         "clarifiesInsurance": true,
         "gaveAllDetails": false,
+        "timeToAnswerPassed": true,
         "otherArrangement": false
       },
       "supports": true
@@ -87,7 +94,20 @@
         "identifiesDriver": true,
         "clarifiesInsurance": false,
         "gaveAllDetails": false,
+        "timeToAnswerPassed": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsMotorVehicle": true,
+        "officerDemanded": true,
+        "identifiesDriver": true,
+        "clarifiesInsurance": false,
+        "gaveAllDetails": false,
+        "timeToAnswerPassed": false,
+        "otherArrangement": false
       },
       "supports": false
     }
