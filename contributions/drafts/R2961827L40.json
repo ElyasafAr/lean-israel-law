@@ -1,0 +1,70 @@
+{
+  "source": "R2961827L40:9d052ba54289e7819f6dd8017ddecdaad8ea347d519812b3acdb01647d346ba8",
+  "quote": "הוגשה בקשה לאישור, לא יוגשו בקשות כלשהן במועד שלאחר הגשת כתב התשובה האחרון",
+  "effect": "A new application filed in the window after an approval application is barred, unless it is exempt.",
+  "limits": "Models only the main bar in the first clause of 2א(א). The window closes at the first pre-trial hearing if one is set, or 45 days after the last response, whichever is later; the caller must determine windowOpen and afterResponseOrDeadline from the case record. Reads 'whichever earlier' as the trigger, meaning the last response filed or its deadline passed, whichever comes first. The exemptions are simplified to a single exempt Bool. The exempt list (regulation 49(a) of the civil procedure regulations, the withdrawal under section 16 of the Law, and a stay for a criminal proceeding) is not checked by the rule and must be set by the caller. Does not cover 2א(ב), which applies regulation 49(b) to (ט) with changes. Assumes the approval application was actually filed. Does not address a court acting on its own motion or the effect of a barred filing being cured later.",
+  "facts": {
+    "approvalFiled": "Bool",
+    "afterResponseOrDeadline": "Bool",
+    "windowOpen": "Bool",
+    "exempt": "Bool"
+  },
+  "when": "approvalFiled and afterResponseOrDeadline and windowOpen and not exempt",
+  "requires": "approvalFiled",
+  "examples": [
+    {
+      "input": {
+        "approvalFiled": true,
+        "afterResponseOrDeadline": true,
+        "windowOpen": true,
+        "exempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvalFiled": true,
+        "afterResponseOrDeadline": true,
+        "windowOpen": true,
+        "exempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalFiled": false,
+        "afterResponseOrDeadline": true,
+        "windowOpen": true,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalFiled": true,
+        "afterResponseOrDeadline": false,
+        "windowOpen": true,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalFiled": true,
+        "afterResponseOrDeadline": true,
+        "windowOpen": false,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalFiled": true,
+        "afterResponseOrDeadline": true,
+        "windowOpen": false,
+        "exempt": true
+      },
+      "supports": false
+    }
+  ]
+}
