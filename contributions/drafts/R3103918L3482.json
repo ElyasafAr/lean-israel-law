@@ -1,0 +1,151 @@
+{
+  "source": "R3103918L3482:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ד) היה המבוטח עובד אצל מעבידים שונים, יחולו לגביו הוראות אלה:\n:: (1) היה הסכום שנוכה מהכנסתו החודשית הכוללת של המבוטח מכל מעבידיו (בסעיף זה - הניכוי בפועל), נמוך מהסכום שהיה על כל מעבידיו לנכות מהכנסתו החודשית הכוללת, אילו שולמה לו על ידי מעביד אחד (בסעיף זה - דמי ביטוח מתואמים), יהיה העובד חייב בתשלום ההפרש שבין הניכוי בפועל לבין דמי הביטוח המתואמים;\n:: (2) היה סכום הניכוי בפועל גבוה מסכום דמי הביטוח המתואמים - יהיה העובד זכאי להחזר ההפרש שבין סכום הניכוי בפועל, לבין דמי הביטוח המתואמים.",
+  "effect": "העובד זכאי להחזר בסכום הנבדק.",
+  "limits": "נבדקת רק פסקה (2) של סעיף קטן (ד). severalEmployers מציין שהמבוטח הוא עובד אצל מעבידים שונים. sameMonth מציין שכל הסכומים מתייחסים לאותו חודש. ministerRulesMet מציין שמתקיימים התנאים והכללים שקבע השר להחזר לפי סעיף קטן (ה), אם נקבעו. actualDeduction הוא הסכום שניכו כל המעבידים, coordinatedContribution הסכום שהיה מנוכה אילו שולמה ההכנסה כולה על ידי מעביד אחד, ו-refund הסכום הנבדק, באותה יחידת כסף. כשהניכוי נמוך מן הסכום המתואם, העובד הוא שחייב בהפרש. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "severalEmployers": "Bool",
+    "sameMonth": "Bool",
+    "ministerRulesMet": "Bool",
+    "actualDeduction": "Nat",
+    "coordinatedContribution": "Nat",
+    "refund": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(severalEmployers and sameMonth and ministerRulesMet and actualDeduction > coordinatedContribution and refund + coordinatedContribution == actualDeduction) and not otherArrangement",
+  "requires": "severalEmployers",
+  "examples": [
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": true,
+        "ministerRulesMet": true,
+        "actualDeduction": 1500,
+        "coordinatedContribution": 1200,
+        "refund": 300,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severalEmployers": false,
+        "sameMonth": true,
+        "ministerRulesMet": true,
+        "actualDeduction": 1500,
+        "coordinatedContribution": 1200,
+        "refund": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": false,
+        "ministerRulesMet": true,
+        "actualDeduction": 1500,
+        "coordinatedContribution": 1200,
+        "refund": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": true,
+        "ministerRulesMet": false,
+        "actualDeduction": 1500,
+        "coordinatedContribution": 1200,
+        "refund": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": true,
+        "ministerRulesMet": true,
+        "actualDeduction": 1500,
+        "coordinatedContribution": 1200,
+        "refund": 301,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": true,
+        "ministerRulesMet": true,
+        "actualDeduction": 1500,
+        "coordinatedContribution": 1200,
+        "refund": 299,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": true,
+        "ministerRulesMet": true,
+        "actualDeduction": 1500,
+        "coordinatedContribution": 1200,
+        "refund": 1500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": true,
+        "ministerRulesMet": true,
+        "actualDeduction": 1200,
+        "coordinatedContribution": 1200,
+        "refund": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": true,
+        "ministerRulesMet": true,
+        "actualDeduction": 1201,
+        "coordinatedContribution": 1200,
+        "refund": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": true,
+        "ministerRulesMet": true,
+        "actualDeduction": 1000,
+        "coordinatedContribution": 1200,
+        "refund": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "severalEmployers": true,
+        "sameMonth": true,
+        "ministerRulesMet": true,
+        "actualDeduction": 1500,
+        "coordinatedContribution": 1200,
+        "refund": 300,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

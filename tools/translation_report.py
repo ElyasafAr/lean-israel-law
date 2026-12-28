@@ -12,7 +12,7 @@ import shutil
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 import z3
-from consequence_audit import Effect, constructor, SOURCE_COMMIT
+from consequence_audit import PROJECTIONS, Effect, constructor, TRANSLATION_COMMIT as SOURCE_COMMIT, historical_drafts
 from discovery_solver import translate
 from interaction_screen import read_all
 from rule_drafts import compile_rule, expression
@@ -185,21 +185,22 @@ def previous_inputs(drafts, rows, regressions):
 def package():
     data = load(DEST/"verified.json")
     drafts,packets = read_all()
+    drafts = historical_drafts(drafts)
     rows,stats = data["rules"], data["stats"]
     require(data["revision"]==SOURCE_COMMIT and data["digest"]==sha256(json.dumps(
         drafts,sort_keys=True,ensure_ascii=False).encode()).hexdigest(), "Stale draft audit")
     for name,digest in data["proofs"].items():
         require(sha256((DEST/name).read_bytes()).hexdigest()==digest, "Stale proof shard")
     catalog = load(SITE/"consequences-data.json")
-    require(rows.keys()==catalog["rules"].keys()==drafts.keys(), "Rule inventory differs")
+    require(rows.keys()==drafts.keys() <= catalog["rules"].keys(), "Rule inventory differs")
     counts = Counter()
-    require(catalog["digest"] == data["digest"], "Mismatched consequence snapshot")
+    require(data["digest"] == (ROOT / "contributions/consequences/snapshot.sha256").read_text().strip(), "Mismatched consequence snapshot")
     regressions = load(INPUTS/"regressions.json")
     prior = previous_inputs(drafts, rows, regressions)
     stats["semantic"] = semantic_review(drafts, packets, rows)
     for k,screen in source_screen(drafts,packets):
         row = rows[k]
-        require(row["conclusions"] == catalog["rules"][k]["conclusions"], f"Stale effects {k}")
+        require(row["conclusions"] == [c for c in catalog["rules"][k]["conclusions"] if not c[1].startswith(PROJECTIONS)], f"Stale effects {k}")
         row.update(screen)
         row.update({field:drafts[k][field] for field in ("quote","effect","when","requires","limits")})
         counts.update(n["status"] for n in row["numbers"])

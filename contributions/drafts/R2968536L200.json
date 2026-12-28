@@ -1,0 +1,63 @@
+{
+  "source": "R2968536L200:fc50b8294dcadce4d51694046e5a0c62d75f70cf6372ec10bf5010a4154673b2",
+  "quote": "יעביר מבטח לקרן, עד ה-10 בכל חודש, שיעור שיקבע שר האוצר לגביו, בצו, מדמי הביטוח שגבה אותו מבטח בחודש הקודם",
+  "effect": "The insurer must transfer to the fund, by the 10th of this month, a rate-set share of last month's motor-vehicle premiums.",
+  "limits": "Assumes the premium base is motor-vehicle branch premiums excluding the §15 fund addition; the draft does not model that exclusion or the definition itself. Does not model the rate: the Finance Minister's order (9.4%, and 12.66% from 2022) is in a footnote and not part of the statute text, so it is not used. Treats a rate set by order as required because the transferred amount depends on it; this is an inference from the text, not an express rule. Insurers that did not issue policies under the Insurance Ordinance are simplified to a Bool. Premiums are simplified to whole shekels. Does not model the certification duty in §12ה(ב), the information rights in §12ה(ג), or enforcement. The effect states the obligation, not compliance with the deadline. Applies per insurer; no aggregation across insurers.",
+  "facts": {
+    "insurerIssuedPolicies": "Bool",
+    "rateSetByOrder": "Bool",
+    "motorPremiumsPrevMonth": "Nat"
+  },
+  "when": "insurerIssuedPolicies and rateSetByOrder and motorPremiumsPrevMonth > 0",
+  "requires": "insurerIssuedPolicies",
+  "examples": [
+    {
+      "input": {
+        "insurerIssuedPolicies": true,
+        "rateSetByOrder": true,
+        "motorPremiumsPrevMonth": 1000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insurerIssuedPolicies": true,
+        "rateSetByOrder": true,
+        "motorPremiumsPrevMonth": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insurerIssuedPolicies": true,
+        "rateSetByOrder": true,
+        "motorPremiumsPrevMonth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerIssuedPolicies": false,
+        "rateSetByOrder": true,
+        "motorPremiumsPrevMonth": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerIssuedPolicies": true,
+        "rateSetByOrder": false,
+        "motorPremiumsPrevMonth": 1000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerIssuedPolicies": false,
+        "rateSetByOrder": false,
+        "motorPremiumsPrevMonth": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "R3103918L3893:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "על אף האמור [[בסעיף 371(א)]] ובהוראות שנקבעו לפיו, היה עובד בחופשה ללא תשלום בהסכמת המעסיק, ומעסיקו היה חייב בתשלום דמי ביטוח בעדו בהתאם להוראות שנקבעו לפי [[סעיף 371(א)]], יחושבו דמי הביטוח שמעסיקו חייב בעדו עבור התקופה שבה העובד היה בחופשה ללא תשלום לפי הכנסת העובד בחודש שקדם לחודש שבו הוצא לחופשה ללא תשלום, אם הכנסתו האמורה פחתה מההכנסה המזערית שלפי [[פרט 1 של לוח י\"א]].",
+  "effect": "דמי הביטוח בעד תקופת החופשה מחושבים לפי הכנסת החודש שקדם לחודש היציאה לחופשה.",
+  "limits": "unpaidLeave מציין שהעובד היה בחופשה ללא תשלום, ו-employerConsented שהמעסיק הסכים לה. employerLiableUnder371 מציין שהמעסיק היה חייב בדמי ביטוח בעד התקופה לפי ההוראות מכוח סעיף 371(א). priorMonthIncome היא הכנסת העובד בחודש שקדם לחודש שבו הוצא לחופשה, ו-minimumIncome ההכנסה המזערית לפי פרט 1 של לוח י\"א, באותה יחידת כסף. הכלל חל רק כשההכנסה פחתה מהמזערית. סכום דמי הביטוח והניכוי מן העובד אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "unpaidLeave": "Bool",
+    "employerConsented": "Bool",
+    "employerLiableUnder371": "Bool",
+    "priorMonthIncome": "Nat",
+    "minimumIncome": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(unpaidLeave and employerConsented and employerLiableUnder371 and priorMonthIncome < minimumIncome) and not otherArrangement",
+  "requires": "unpaidLeave",
+  "examples": [
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerConsented": true,
+        "employerLiableUnder371": true,
+        "priorMonthIncome": 2999,
+        "minimumIncome": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unpaidLeave": false,
+        "employerConsented": true,
+        "employerLiableUnder371": true,
+        "priorMonthIncome": 2999,
+        "minimumIncome": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerConsented": false,
+        "employerLiableUnder371": true,
+        "priorMonthIncome": 2999,
+        "minimumIncome": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerConsented": true,
+        "employerLiableUnder371": false,
+        "priorMonthIncome": 2999,
+        "minimumIncome": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerConsented": true,
+        "employerLiableUnder371": true,
+        "priorMonthIncome": 3000,
+        "minimumIncome": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerConsented": true,
+        "employerLiableUnder371": true,
+        "priorMonthIncome": 3001,
+        "minimumIncome": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerConsented": true,
+        "employerLiableUnder371": true,
+        "priorMonthIncome": 0,
+        "minimumIncome": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "unpaidLeave": true,
+        "employerConsented": true,
+        "employerLiableUnder371": true,
+        "priorMonthIncome": 2999,
+        "minimumIncome": 3000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

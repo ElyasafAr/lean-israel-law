@@ -9,7 +9,7 @@ import subprocess
 
 import z3
 from discovery_solver import translate
-from consequence_audit import DIRECTORY, SOURCE_COMMIT, read_catalog, constructor
+from consequence_audit import DIRECTORY, TRANSLATION_COMMIT as SOURCE_COMMIT, read_catalog, constructor, historical_drafts
 from interaction_screen import read_all
 from rule_drafts import compile_rule, expression
 import translation_reference as reference
@@ -142,9 +142,10 @@ def verify(path):
 
 def run():
     drafts,packets = read_all()
+    drafts = historical_drafts(drafts)
     digest = sha256(json.dumps(drafts,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     require(digest == (DIRECTORY/"snapshot.sha256").read_text().strip(), "Unreviewed input snapshot")
-    entries,_,_ = read_catalog(drafts)
+    entries,_,_ = read_catalog(drafts, historical=True)
     catalogue = {key:[] for key in drafts}
     for e in entries:
         catalogue[e.key].append(e)

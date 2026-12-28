@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L4445:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "באוטובוס, וכן ברכב משא אשר בגלל מבנהו אין חלקו הרחב ביותר נראה בשעת הנסיעה על ידי הנוהג בו, יותקנו בחלקו הקדמי משני צדיו שני מוטות רוחב",
+  "effect": "The vehicle must carry two front width bars, one on each side.",
+  "limits": "Covers only the front width-bar duty for buses and for cargo vehicles whose widest part is not visible to the driver in operation. Reads 'רכב משא' as cargo vehicle; unresolved whether this includes every vehicle type a reader might call a truck. Reads the clause 'אשר בגלל מבנהו...' as limiting the cargo-vehicle branch only, not buses. Does not model that the bars must mark the overall width and be visible from the driver's seat, nor placement precision. Ignores the separate rules in sections 363a to 363c and any exemptions. Does not establish compliance, inspection, or registration consequences. The widestPartHiddenFromDriver fact is a real-world judgment about visibility from the driving seat. Assumes the quoted text is the current version of the section.",
+  "facts": {
+    "isBus": "Bool",
+    "isCargoTruck": "Bool",
+    "widestPartHiddenFromDriver": "Bool"
+  },
+  "when": "isBus or (isCargoTruck and widestPartHiddenFromDriver)",
+  "requires": "isBus or isCargoTruck",
+  "examples": [
+    {
+      "input": {
+        "isBus": true,
+        "isCargoTruck": false,
+        "widestPartHiddenFromDriver": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBus": false,
+        "isCargoTruck": true,
+        "widestPartHiddenFromDriver": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBus": false,
+        "isCargoTruck": true,
+        "widestPartHiddenFromDriver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBus": false,
+        "isCargoTruck": false,
+        "widestPartHiddenFromDriver": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBus": false,
+        "isCargoTruck": false,
+        "widestPartHiddenFromDriver": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBus": true,
+        "isCargoTruck": true,
+        "widestPartHiddenFromDriver": false
+      },
+      "supports": true
+    }
+  ]
+}

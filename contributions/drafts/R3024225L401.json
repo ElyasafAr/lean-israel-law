@@ -1,0 +1,106 @@
+{
+  "source": "R3024225L401:064dae7fa518d13c8b70b27b8e5cb4be73b77f902aadbbbb75453c98e71063a6",
+  "quote": "במקרה של פטירת הממנה, יהיה מיופה הכוח לענייני רכוש מוסמך, אלא אם כן הממנה קבע אחרת, וכל עוד אין גורם אחר שהוסמך כדין לטפל באותם עניינים ולמשך תקופה שלא תעלה על 90 ימים, אף בלא פנייה לבית המשפט לנקוט פעולות אלה:",
+  "effect": "After the donor's death, the property attorney may take the listed actions without a court application.",
+  "limits": "Covers only the three listed actions in subsection (ב): paying current service charges, paying reasonable burial and mourning costs, and managing a rented property or a business needing ongoing management. Other acts need a court order under subsection (ג). Assumes the power of attorney is a property power and that the donor died. Excludes cases where the donor set a different rule, or where another party was validly authorized to handle the same matters. The 90-day cap is modelled as days since death <= 90, assuming the period starts on the date of death; the text does not say this explicitly. Does not address the general agency rules of the Agency Law (section 32כה) or whether the donor's written instructions limit the listed actions beyond the donor-set override. Based on a Wikisource transcription pinned at oldid 3024225; the 2016 amendment text was not checked against official sources.",
+  "facts": {
+    "donorDied": "Bool",
+    "attorneyForProperty": "Bool",
+    "donorSetOtherRule": "Bool",
+    "otherAuthorizedPartyExists": "Bool",
+    "daysSinceDeath": "Nat",
+    "actionListed": "Bool"
+  },
+  "when": "donorDied and attorneyForProperty and not donorSetOtherRule and not otherAuthorizedPartyExists and daysSinceDeath <= 90 and actionListed",
+  "requires": "donorDied",
+  "examples": [
+    {
+      "input": {
+        "donorDied": true,
+        "attorneyForProperty": true,
+        "donorSetOtherRule": false,
+        "otherAuthorizedPartyExists": false,
+        "daysSinceDeath": 30,
+        "actionListed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "donorDied": true,
+        "attorneyForProperty": true,
+        "donorSetOtherRule": false,
+        "otherAuthorizedPartyExists": false,
+        "daysSinceDeath": 90,
+        "actionListed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "donorDied": true,
+        "attorneyForProperty": true,
+        "donorSetOtherRule": false,
+        "otherAuthorizedPartyExists": false,
+        "daysSinceDeath": 91,
+        "actionListed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "donorDied": true,
+        "attorneyForProperty": true,
+        "donorSetOtherRule": true,
+        "otherAuthorizedPartyExists": false,
+        "daysSinceDeath": 30,
+        "actionListed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "donorDied": true,
+        "attorneyForProperty": true,
+        "donorSetOtherRule": false,
+        "otherAuthorizedPartyExists": true,
+        "daysSinceDeath": 30,
+        "actionListed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "donorDied": true,
+        "attorneyForProperty": true,
+        "donorSetOtherRule": false,
+        "otherAuthorizedPartyExists": false,
+        "daysSinceDeath": 30,
+        "actionListed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "donorDied": false,
+        "attorneyForProperty": true,
+        "donorSetOtherRule": false,
+        "otherAuthorizedPartyExists": false,
+        "daysSinceDeath": 0,
+        "actionListed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "donorDied": true,
+        "attorneyForProperty": false,
+        "donorSetOtherRule": false,
+        "otherAuthorizedPartyExists": false,
+        "daysSinceDeath": 30,
+        "actionListed": true
+      },
+      "supports": false
+    }
+  ]
+}

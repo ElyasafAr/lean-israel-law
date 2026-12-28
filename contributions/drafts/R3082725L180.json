@@ -1,0 +1,79 @@
+{
+  "source": "R3082725L180:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "ניתנה לבעל מקרקעין הודעה על כוונה להיכנס למקרקעין לשם ביצוע פעולה קלה, רשאי הוא להגיש למנהל, בתוך 30 ימים ממועד מתן ההודעה כאמור, התנגדות לכניסה למקרקעין",
+  "effect": "A landowner who was given notice of a light action may file an objection with the Administrator.",
+  "limits": "Reads 'within 30 days' as inclusive of day 30, counted from the date the notice was given. Treats the entry as a light action under the Act's definitions, which are not checked here. Landowner status follows the defined term in §14א, which has several paragraphs (owner, long-lease holder, lessee, protected tenant); this draft does not analyze them and only uses a single landowner flag. Covers only the right to file. Does not decide whether the objection succeeds (§14ג), the operator's duty to receive a copy (§14ד(ב)), or the Administrator's 21-day decision rule. Does not cover objections filed outside the 30-day window or through other channels. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeGiven": "Bool",
+    "lightAction": "Bool",
+    "isLandowner": "Bool",
+    "filingDay": "Nat"
+  },
+  "when": "noticeGiven and lightAction and isLandowner and filingDay <= 30",
+  "requires": "noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "noticeGiven": true,
+        "lightAction": true,
+        "isLandowner": true,
+        "filingDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "lightAction": true,
+        "isLandowner": true,
+        "filingDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "lightAction": true,
+        "isLandowner": true,
+        "filingDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "lightAction": true,
+        "isLandowner": false,
+        "filingDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "lightAction": false,
+        "isLandowner": true,
+        "filingDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": false,
+        "lightAction": true,
+        "isLandowner": true,
+        "filingDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "lightAction": true,
+        "isLandowner": true,
+        "filingDay": 1
+      },
+      "supports": true
+    }
+  ]
+}

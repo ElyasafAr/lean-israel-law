@@ -1,0 +1,151 @@
+{
+  "source": "R3103918L1989:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) היו למבוטח שני ילדים או יותר שבעדם משתלמת גמלה לפי [[סימן זה]], תשולם הגמלה בעד כל ילד כאמור בשיעור העולה בחמישים אחוזים על השיעור הקבוע לפי [[סעיף 222]].\n: (ב) היה למבוטח ילד אחד שבעדו משתלמת גמלה לפי [[סימן זה]], תשולם הגמלה בשיעור האמור בסעיף קטן (א) אם התקיים אחד מאלה:\n:: (1) למבוטח ילד נכה נוסף שלא משתלמת למבוטח בעדו גמלה לפי [[סימן זה]], רק בשל כך שהוא מוחזק בידי משפחת אומנה כהגדרתה [[בחוק אומנה לילדים, התשע\"ו-2016]];\n:: (2) למבוטח בן או בת נוספים שמלאו להם 18 שנים ואשר רק בשל גילם לא משתלמת בעדם גמלה לפי [[סימן זה]].",
+  "effect": "הסכום הנבדק הוא הגמלה המוגדלת בעד הילד.",
+  "limits": "benefitPaidForTestedChild מציין שבעד הילד הנבדק משתלמת למבוטח גמלה לפי הסימן. childrenWithBenefit הוא מספר ילדיו שבעדם משתלמת גמלה כזאת, כולל הנבדק. fosterChildExcludedOnly מציין שיש לו ילד נכה נוסף שגמלה אינה משתלמת בעדו רק משום שהוא מוחזק במשפחת אומנה. adultChildExcludedByAge מציין שיש לו בן או בת שמלאו להם 18 ושגמלה אינה משתלמת בעדם רק בשל גילם. regularAmount הוא הסכום הקבוע לפי סעיף 222, ו-increasedAmount הסכום הנבדק, באותה יחידת כסף: פי אחד וחצי. כשאין חלוקה בלי שארית שאלת העיגול פתוחה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "benefitPaidForTestedChild": "Bool",
+    "fosterChildExcludedOnly": "Bool",
+    "adultChildExcludedByAge": "Bool",
+    "childrenWithBenefit": "Nat",
+    "regularAmount": "Nat",
+    "increasedAmount": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(benefitPaidForTestedChild and (childrenWithBenefit >= 2 or (childrenWithBenefit == 1 and (fosterChildExcludedOnly or adultChildExcludedByAge))) and increasedAmount * 2 == regularAmount * 3) and not otherArrangement",
+  "requires": "benefitPaidForTestedChild",
+  "examples": [
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": false,
+        "childrenWithBenefit": 2,
+        "regularAmount": 2000,
+        "increasedAmount": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": false,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": false,
+        "childrenWithBenefit": 2,
+        "regularAmount": 2000,
+        "increasedAmount": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": false,
+        "childrenWithBenefit": 2,
+        "regularAmount": 2000,
+        "increasedAmount": 2000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": false,
+        "childrenWithBenefit": 2,
+        "regularAmount": 2000,
+        "increasedAmount": 3001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": false,
+        "childrenWithBenefit": 2,
+        "regularAmount": 2000,
+        "increasedAmount": 2999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": false,
+        "childrenWithBenefit": 3,
+        "regularAmount": 2000,
+        "increasedAmount": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": false,
+        "childrenWithBenefit": 1,
+        "regularAmount": 2000,
+        "increasedAmount": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": true,
+        "adultChildExcludedByAge": false,
+        "childrenWithBenefit": 1,
+        "regularAmount": 2000,
+        "increasedAmount": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": true,
+        "childrenWithBenefit": 1,
+        "regularAmount": 2000,
+        "increasedAmount": 3000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": true,
+        "childrenWithBenefit": 0,
+        "regularAmount": 2000,
+        "increasedAmount": 3000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "benefitPaidForTestedChild": true,
+        "fosterChildExcludedOnly": false,
+        "adultChildExcludedByAge": false,
+        "childrenWithBenefit": 2,
+        "regularAmount": 2000,
+        "increasedAmount": 3000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

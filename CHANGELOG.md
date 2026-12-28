@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added 2,977 volunteer tasks from 43 texts on privacy, access to information, intellectual property, companies, credit, civil remedies, inheritance and consumer transactions. Every text offers a five-section assignment at launch.
+- נוספו 2,977 משימות להתנדבות מ־43 מקורות בנושאי פרטיות, חופש המידע, קניין רוחני, חברות, אשראי, סעדים אזרחיים, ירושה ועסקאות צרכניות. עם פתיחת המאגר החדש אפשר לבחור בכל אחד מהמקורות קבוצה של חמישה סעיפים.
+
 - Added 2,101 volunteer tasks from 31 texts on benefits, health, accessibility, families and education. National Insurance tables retain their own numbering, and the picker skips repeal notices preceded by former section numbers.
 - נוספו 2,101 משימות להתנדבות מ־31 מקורות בנושאי קצבאות, בריאות, נגישות, משפחה וחינוך. פריטים בלוחות חוק הביטוח הלאומי שומרים על המספור הנפרד שלהם. כלי הבחירה מדלג גם על הודעות ביטול המופיעות אחרי מספר הסעיף הישן.
 

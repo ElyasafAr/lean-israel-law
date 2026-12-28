@@ -1,0 +1,63 @@
+{
+  "source": "R3073764L172:857742a7e7b7c8fdef9f591af616f0db39998344486be2cfe0abfbe1d1551bab",
+  "quote": "תובע שהוא בעל שני כלי רכב או יותר",
+  "effect": "The claimant is not entitled to benefit under this law.",
+  "limits": "Covers only the two-or-more-vehicles limb of §9א(ב). The alternative limb (a vehicle worth more than the Minister's amount) is not modeled. The 60,000 NIS figure (65,343 NIS for 2026) is a separate limb and is omitted. The consequence wording 'לא יהיה זכאי לגמלה לפי חוק זה' sits later in the same sentence and is not part of the quoted span, so the quote alone does not state the effect. The §9א(ב1) discretionary deduction is omitted. All of §9א(ג) is reduced to one boolean, exemptionApplies, which covers any of paragraphs (2), (3), (3א), (4), (5). The detailed conditions, the Minister's rules, and the 'no additional vehicle' proviso in (2) are not checked. Paragraph (ג)(1) is deleted and (ב)(6)-(7) are repealed, so they are ignored. 'Claimant' (תובע) is taken to include a minor child living with him as the definition in §9א(א) says, and the facts assume that is already applied. 'Vehicle' means a motor vehicle as defined in the Traffic Ordinance. The vehiclesOwned count is assumed to apply the 'בעל רכב' definition, which includes someone who drives as owner even if not registered. The effect is limited to this law only; other benefit laws are not considered. A failed test leaves other grounds open.",
+  "facts": {
+    "claimant": "Bool",
+    "vehiclesOwned": "Nat",
+    "exemptionApplies": "Bool"
+  },
+  "when": "claimant and vehiclesOwned >= 2 and not exemptionApplies",
+  "requires": "vehiclesOwned > 0",
+  "examples": [
+    {
+      "input": {
+        "claimant": true,
+        "vehiclesOwned": 2,
+        "exemptionApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimant": true,
+        "vehiclesOwned": 1,
+        "exemptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimant": true,
+        "vehiclesOwned": 3,
+        "exemptionApplies": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimant": true,
+        "vehiclesOwned": 2,
+        "exemptionApplies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimant": false,
+        "vehiclesOwned": 2,
+        "exemptionApplies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimant": true,
+        "vehiclesOwned": 0,
+        "exemptionApplies": false
+      },
+      "supports": false
+    }
+  ]
+}

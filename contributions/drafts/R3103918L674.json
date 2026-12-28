@@ -1,0 +1,117 @@
+{
+  "source": "R3103918L674:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "גמלה לשמירת הריון, לכל יום, היא בסכום השווה לשכר העבודה הרגיל של המבוטחת המחושב לפי [[סעיף 54]] ולא יותר מהסכום הבסיסי מחולק ב-30; לענין שכר העבודה הרגיל - היום הקובע הוא היום הראשון לשמירת ההריון.",
+  "effect": "הסכום הנבדק הוא סכום הגמלה לשמירת היריון ליום.",
+  "limits": "entitledToBenefit מציין שהמבוטחת זכאית לגמלה לשמירת היריון ליום הנבדק. ordinaryDailyWage הוא שכר העבודה הרגיל ליום לפי סעיף 54, כשהיום הקובע הוא היום הראשון לשמירת ההיריון. basicAmount הוא הסכום הבסיסי, ו-dailyAmount הסכום הנבדק; כולם באותה יחידת כסף. הסכום שווה לשכר, אך לא יותר מהסכום הבסיסי מחולק ב-30. כשהסכום הבסיסי אינו מתחלק ב-30 בלי שארית, שאלת העיגול נשארת פתוחה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "entitledToBenefit": "Bool",
+    "ordinaryDailyWage": "Nat",
+    "basicAmount": "Nat",
+    "dailyAmount": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(entitledToBenefit and ((ordinaryDailyWage * 30 <= basicAmount and dailyAmount == ordinaryDailyWage) or (ordinaryDailyWage * 30 > basicAmount and dailyAmount * 30 == basicAmount))) and not otherArrangement",
+  "requires": "entitledToBenefit",
+  "examples": [
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "ordinaryDailyWage": 300,
+        "basicAmount": 12000,
+        "dailyAmount": 300,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBenefit": false,
+        "ordinaryDailyWage": 300,
+        "basicAmount": 12000,
+        "dailyAmount": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "ordinaryDailyWage": 300,
+        "basicAmount": 12000,
+        "dailyAmount": 301,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "ordinaryDailyWage": 300,
+        "basicAmount": 12000,
+        "dailyAmount": 299,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "ordinaryDailyWage": 300,
+        "basicAmount": 12000,
+        "dailyAmount": 400,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "ordinaryDailyWage": 400,
+        "basicAmount": 12000,
+        "dailyAmount": 400,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "ordinaryDailyWage": 401,
+        "basicAmount": 12000,
+        "dailyAmount": 401,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "ordinaryDailyWage": 401,
+        "basicAmount": 12000,
+        "dailyAmount": 400,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "ordinaryDailyWage": 500,
+        "basicAmount": 12000,
+        "dailyAmount": 399,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "ordinaryDailyWage": 300,
+        "basicAmount": 12000,
+        "dailyAmount": 300,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
