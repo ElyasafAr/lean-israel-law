@@ -2,7 +2,7 @@
   "source": "R3103918L2849:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "(א) [[סימן א']] יעמוד בתוקפו שנתיים מיום כ\"ב בתשרי התשפ\"ד (7 באוקטובר 2023); השר, באישור ועדת העבודה והרווחה של הכנסת, רשאי, בצו, להאריך את תוקפו של [[סימן א']] בתקופות נוספות שלא יעלו במצטבר על 12 חודשים.",
   "effect": "צו ההארכה של סימן א' הוא בגדר הסמכות.",
-  "limits": "נבדק רק סעיף קטן (א), לעניין הארכת תוקפו של סימן א'. ministerIssuedOrder מציין צו של השר. committeeApproved מציין אישור של ועדת העבודה והרווחה. partOneStillInForce מציין שהצו ניתן כשסימן א' עדיין בתוקף, ראשית או לפי הארכה קודמת. totalExtensionMonths הוא סך כל תקופות ההארכה, כולל הנבדקת, בחודשים; לא יותר מ-12 במצטבר. הארכת סימן ב' לפי סעיף קטן (ב) כפופה למגבלה אחרת ואינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "מניין של אפס חודשים אינו הארכה. נבדק רק סעיף קטן (א), לעניין הארכת תוקפו של סימן א'. ministerIssuedOrder מציין צו של השר. committeeApproved מציין אישור של ועדת העבודה והרווחה. partOneStillInForce מציין שהצו ניתן כשסימן א' עדיין בתוקף, ראשית או לפי הארכה קודמת. totalExtensionMonths הוא סך כל תקופות ההארכה, כולל הנבדקת, בחודשים; לא יותר מ-12 במצטבר, וחלק של חודש נספר כחודש שלם. הארכת סימן ב' לפי סעיף קטן (ב) כפופה למגבלה אחרת ואינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "ministerIssuedOrder": "Bool",
     "committeeApproved": "Bool",
@@ -10,7 +10,7 @@
     "totalExtensionMonths": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(ministerIssuedOrder and committeeApproved and partOneStillInForce and totalExtensionMonths <= 12) and not otherArrangement",
+  "when": "(ministerIssuedOrder and committeeApproved and partOneStillInForce and totalExtensionMonths >= 1 and totalExtensionMonths <= 12) and not otherArrangement",
   "requires": "ministerIssuedOrder",
   "examples": [
     {
@@ -82,6 +82,26 @@
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "ministerIssuedOrder": true,
+        "committeeApproved": true,
+        "partOneStillInForce": true,
+        "totalExtensionMonths": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ministerIssuedOrder": true,
+        "committeeApproved": true,
+        "partOneStillInForce": true,
+        "totalExtensionMonths": 1,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }
