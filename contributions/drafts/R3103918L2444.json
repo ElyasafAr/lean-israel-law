@@ -1,0 +1,187 @@
+{
+  "source": "R3103918L2444:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "היה אדם שבזכותו משתלמת הגמלה עובד מבוטח או עובדת מבוטחת (((עד שנת 2016, יותר מעשר שנים; בשנת 2017, יותר מתשע שנים; בשנת 2018, יותר מארבע שנים; בשנת 2019 ואילך, [ללא התנאי]))) ושולמו כל דמי הביטוח, יוגדלו הגמלאות המשתלמות לפי [[סעיפים 252]] [[ו-256א]] או לפי [[סעיף 255]] ב-2% לכל שנת ביטוח (((עד שנת 2016, שלמעלה מעשר שנות הביטוח הראשונות; בשנת 2017, שלמעלה מתשע שנות הביטוח הראשונות; בשנת 2018, שלמעלה מארבע שנות הביטוח הראשונות; בשנת 2019 ואילך, [ללא התנאי]))) שבעדה שולמו דמי הביטוח, אך לא תוגדל גמלה מכוח סעיף זה ביותר מ-50%.",
+  "effect": "השיעור הנבדק, באחוזים, הוא שיעור ההגדלה של הגמלה בשל ותק.",
+  "limits": "נבדק הנוסח שמשנת 2019 ואילך, בלי תנאי של מספר שנים מזערי. survivorsBenefit מציין גמלה המשתלמת לפי סעיף 252, 256א או 255. insuredWorker מציין שהאדם שבזכותו היא משתלמת היה עובד מבוטח או עובדת מבוטחת. allContributionsPaid מציין ששולמו כל דמי הביטוח. fromYear2019 מציין שהגמלה היא בעד תקופה משנת 2019 ואילך. insuranceYears הוא מספר שנות הביטוח השלמות שבעדן שולמו דמי הביטוח, ו-increasePercent השיעור הנבדק: 2% לכל שנה, אך לא יותר מ-50%. שנה חלקית אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "survivorsBenefit": "Bool",
+    "insuredWorker": "Bool",
+    "allContributionsPaid": "Bool",
+    "fromYear2019": "Bool",
+    "insuranceYears": "Nat",
+    "increasePercent": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(survivorsBenefit and insuredWorker and allContributionsPaid and fromYear2019 and ((insuranceYears <= 25 and increasePercent == insuranceYears * 2) or (insuranceYears > 25 and increasePercent == 50))) and not otherArrangement",
+  "requires": "survivorsBenefit",
+  "examples": [
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 10,
+        "increasePercent": 20,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "survivorsBenefit": false,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 10,
+        "increasePercent": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": false,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 10,
+        "increasePercent": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": false,
+        "fromYear2019": true,
+        "insuranceYears": 10,
+        "increasePercent": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": false,
+        "insuranceYears": 10,
+        "increasePercent": 20,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 10,
+        "increasePercent": 21,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 10,
+        "increasePercent": 19,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 10,
+        "increasePercent": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 25,
+        "increasePercent": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 26,
+        "increasePercent": 52,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 26,
+        "increasePercent": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 0,
+        "increasePercent": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 40,
+        "increasePercent": 50,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "survivorsBenefit": true,
+        "insuredWorker": true,
+        "allContributionsPaid": true,
+        "fromYear2019": true,
+        "insuranceYears": 10,
+        "increasePercent": 20,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
