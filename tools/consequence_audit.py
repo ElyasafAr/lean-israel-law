@@ -18,8 +18,8 @@ from validation import ROOT, require
 
 TRANSLATION_COMMIT = "4fd681fe9129f130003c508e6f3f1fe84b4cdbcc"
 SOURCE_COMMIT = "62a6dc133ee9ac91a64d9b6ce07f6ce043c40263"
-PROJECTIONS = ("zjoin.", "xlaw.", "xplan.")
-LATER = {"joins", "extended", "planextra"}
+PROJECTIONS = ("zjoin.", "xlaw.", "xplan.", "ydeep.")
+LATER = {"joins", "extended", "planextra", "deeper"}
 DIRECTORY = ROOT / "contributions/consequences"
 BITS = dict(duty={2}, forbid={0}, permit={1,2}, exempt={0,1},
             right={1}, deny={0}, holds={1}, excludes={0})
@@ -349,6 +349,32 @@ def apply_review(original, links, joins, filename="review.json"):
     return reviews
 
 
+def transition_check(drafts, lines):
+    a, b = "R3079192L360", "R3079192L369"
+    date = z3.Int("date")
+    facts = dict(breiratMishpatOffence=True, listedInSchedule1=True,
+                 injuryOrDamageAccidentLinked=False, regulation54Violation=False,
+                 scheduleFineNis=750, offenceYmd=date)
+
+    def trigger(key):
+        draft = drafts[key]
+        return translate(draft["when"], draft["facts"], {k:facts[k] for k in draft["facts"]})
+
+    solver = z3.Solver()
+    solver.add(20260801 <= date, date <= 20260831, z3.Not(trigger(a)), z3.Not(trigger(b)))
+    require(solver.check() == z3.sat and solver.model()[date].as_long() == 20260808,
+            "Transition witness changed")
+    require(solver.check(date != 20260808) == z3.unsat, "Unexpected second gap")
+    lines.append(f"""
+theorem transition_gap (date : Nat) :
+  (Draft.{a}.supports true false false 750 date = false ∧
+   Draft.{b}.supports true true false false 750 date = false) ↔
+  date = 20260808 := by
+  simp [Draft.{a}.supports, Draft.{b}.supports]
+  omega
+""")
+
+
 def historical_drafts(drafts):
     import expansion_catalog
     keys = {line.split("\t")[0] for name in expansion_catalog.BASE
@@ -441,7 +467,7 @@ def run(dest):
             require(before["verdict"] == pair["verdict"], f"Unreviewed change {pair['id']}")
     # Append after the historical stages, preserving theorem names and review IDs.
     start = len(results)
-    for atom in sorted(shared, key=lambda a:(not a.startswith("zjoin."),a)):
+    for atom in sorted(shared, key=lambda a:(next(i for i,prefix in enumerate(PROJECTIONS) if a.startswith(prefix)),a)):
         group = sorted(by_atom[atom])
         edge, = [l for l in links if l["atom"] == atom]
         controls = {}
@@ -453,12 +479,25 @@ def run(dest):
     expansion = dict(rules=additions, batch=batch, previous=len(previous),
                      pairs=[p["id"] for p in prior],
                      results=Counter(p["verdict"] for p in prior))
-    new = results[start+len(prior):]
+    deep = [p for p in results if p["atom"].startswith("ydeep.")]
+    cut = len(results)-len(deep)
+    new = results[start+len(prior):cut]
     earlier = {k for p in results[:start+len(prior)] for k in p["keys"]}
     reached = {k for p in new for k in p["keys"]}
     extension = dict(pairs=[p["id"] for p in new],previous=len(earlier),
                      additional=len(reached-earlier), touched=len(reached),
                      results=Counter((p["verdict"] for p in new), open=0))
+    previous_keys = {k for p in results[:cut] for k in p["keys"]}
+    subjects = drafts.keys() - previous_keys
+    require(len(subjects) == 6950 and cut == 606, "Changed follow-up cohort")
+    require(all(subjects.intersection(p["keys"]) for p in deep), "Expected a previously unmatched draft")
+    reached = subjects.intersection(k for p in deep for k in p["keys"])
+    followup = dict(pairs=[p["id"] for p in deep], previous=len(previous_keys),
+                    investigated=len(subjects), additional=len(reached), remaining=len(subjects-reached),
+                    results=Counter((p["verdict"] for p in deep),open=0))
+    for k in subjects:
+        records[k]["followup"] = "mapped" if k in reached else "unmatched"
+    transition_check(drafts, lines)
     opposed = {tuple(sorted(r["keys"])) for r in results}
     require(len(opposed) == len(results), "Ambiguous pair permalink")
     for link in links:
@@ -486,7 +525,7 @@ def run(dest):
                    results=Counter((r["verdict"] for r in results), open=0))
     print(json.dumps(summary,indent=2),flush=True)
     subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=1800)
-    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,extension=extension,expansion=expansion,update=update,rules=records,pairs=results,links=links,bindings=joins,
+    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,extension=extension,followup=followup,expansion=expansion,update=update,rules=records,pairs=results,links=links,bindings=joins,
                   z3=z3.get_version_string(),lean=(ROOT/"lean-toolchain").read_text().strip())
     (dest/"audit.json").write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 

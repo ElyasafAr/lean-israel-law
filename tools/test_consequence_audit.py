@@ -64,7 +64,7 @@ class PublishedAudit(unittest.TestCase):
         self.assertEqual(expanded["previous"] + len(expanded["rules"]), len(data["rules"]))
         self.assertEqual(len(set(expanded["rules"])), 5467)
         self.assertEqual(len(data["rules"]), 7615)
-        self.assertEqual(data["summary"]["vectors"], 2480)
+        self.assertEqual(data["summary"]["vectors"], 2480 + 4*len(data["followup"]["pairs"]))
         latest = set(expanded["batch"]["added"])
         repairs = set(expanded["batch"]["repairs"])
         self.assertEqual((len(latest), len(repairs)), (1628, 100))
@@ -81,13 +81,24 @@ class PublishedAudit(unittest.TestCase):
                          dict(exclusive=3,blocked=2))
         # A historical draft also participates in one new issue.
         projected = [atom for k in added for mode,atom in data["rules"][k]["conclusions"]]
-        self.assertEqual(sum(not a.startswith(("xplan.","xlaw.")) for a in projected), 215)
+        self.assertEqual(sum(not a.startswith(("xplan.","xlaw.","ydeep.")) for a in projected), 215)
         self.assertEqual(data["extension"]["pairs"], list(range(167,606)))
         self.assertEqual(data["extension"]["additional"], 417)
-        self.assertEqual(data["summary"]["opposed_rules"], 665)
-        self.assertEqual(Counter(p["verdict"] for p in data["pairs"][167:]),
+        before = {k for p in data["pairs"][:606] for k in p["keys"]}
+        self.assertEqual(len(before),665)
+        extra = data["pairs"][606:]
+        self.assertEqual(data["followup"]["additional"],243)
+        self.assertEqual(data["followup"]["remaining"],6707)
+        self.assertEqual(Counter(p["verdict"] for p in extra),dict(exclusive=208,blocked=55))
+        self.assertTrue(all(p["atom"].startswith("ydeep.") for p in extra))
+        self.assertEqual(data["followup"]["pairs"],list(range(606,len(data["pairs"]))))
+        self.assertIn("theorem transition_gap ", proofs)
+        self.assertEqual({k for k,r in data["rules"].items() if r.get("followup")},
+                         data["rules"].keys()-before)
+        self.assertEqual(data["summary"]["opposed_rules"],665+data["followup"]["additional"])
+        self.assertEqual(Counter(p["verdict"] for p in data["pairs"][167:606]),
                          dict(exclusive=368,blocked=71))
-        self.assertEqual(sum(not atom.startswith(("zjoin.","xplan.","xlaw.")) for atom in projected), update["effects"])
+        self.assertEqual(sum(not atom.startswith(("zjoin.","xplan.","xlaw.","ydeep.")) for atom in projected), update["effects"])
         changed = {tuple(p["keys"]): p["verdict"] for p in data["pairs"][:89]
                    if not added.isdisjoint(p["keys"])}
         self.assertEqual(changed, {
@@ -110,7 +121,8 @@ class PublishedAudit(unittest.TestCase):
                     70:"guard",76:"statutory",77:"statutory",81:"separate",82:"separate"}
         self.assertEqual({p["id"]: p["review"]["treatment"] for p in data["pairs"]
                           if "review" in p}, expected)
-        self.assertEqual(data["summary"]["results"], dict(open=0,exclusive=463,blocked=141,separate=2))
+        self.assertEqual(data["summary"]["results"], dict(open=0,exclusive=463+data["followup"]["results"]["exclusive"],
+                         blocked=141+data["followup"]["results"]["blocked"],separate=2))
         self.assertEqual(data["summary"]["baseline"], dict(open=15,exclusive=41,blocked=33))
         for pair in data["pairs"]:
             i = pair["id"]

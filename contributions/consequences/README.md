@@ -3,7 +3,7 @@
 ## Full corpus at [62a6dc13](https://github.com/matanpaul/lean-israel-law/tree/62a6dc133ee9ac91a64d9b6ce07f6ce043c40263/contributions/drafts)
 
 The [interactive report](https://matanpaul.github.io/lean-israel-law/consequences.html) covers 7,615 drafts from 99 source revisions.
-Lean checked 55,675 examples, every draft's necessary condition, and positive and negative inputs for each of the 8,724 modeled consequences.
+Lean checked 55,675 examples, every draft's necessary condition, and positive and negative inputs for each of the 9,250 modeled consequences.
 Z3 tested 5,001 inequality edits. Existing examples caught 4,943 and 58 were equivalent. No query was unresolved.
 In two drafts a declared input cannot affect the outcome. See Inactive.lean for the actual propositions.
 
@@ -12,13 +12,34 @@ In two drafts a declared input cannot affect the outcome. See Inactive.lean for 
 | Earlier review | 89 | 44 | 43 | 2 | 0 |
 | First expansion | 78 | 51 | 27 | 0 | 0 |
 | Wider screen | 439 | 368 | 71 | 0 | 0 |
-| Total | 606 | 463 | 141 | 2 | 0 |
+| Previously unmatched drafts | 263 | 208 | 55 | 0 | 0 |
+| Total | 869 | 671 | 196 | 2 | 0 |
+
+## Revisiting the 6,950 previously unmatched drafts
+
+[New opposing pairs](https://matanpaul.github.io/lean-israel-law/consequences.html?view=followup) · [All revisited drafts](https://matanpaul.github.io/lean-israel-law/consequences.html?view=cohort)
+
+Each received one fresh comparison, excluding every pair from the first screen. Among up to 64
+high-scoring alternatives we preferred opposing modes, then unambiguous shared inputs and then
+lexical similarity. Reciprocal nominations gave 6,459 distinct new pairs. Of these, 852 used
+proposed input links and 120 excluded joint activation under those assumptions.
+
+Separately, deeper.tsv and the accompanying reasons and bindings record 263 reviewed comparisons.
+They extend coverage from 665 drafts to 908. Of the original cohort, 243 gained a modeled opponent
+and 6,707 still have none. A shared flag can encode an assumed exception. For the 55 priorities
+that change the outcome, see the override and control theorems in Consequences.lean.
+The 7,615-draft snapshot excludes subsequent volunteer changes.
+
+For §47(c) and §48(a) of the administrative traffic violations law, both drafts deliberately leave
+8 August 2026 undecided under competing readings of the transition. For a listed ₪750 fine-option
+offence outside regulation 54 with no linked injury or damage, Z3 isolated that date and Lean proved
+it is the only gap under those inputs (transition_gap). Neither rule fires, so priority cannot
+supply a decision. This is a model limitation. The proof does not settle the legal date.
 
 ## What the wider screen adds
 
 **All 7,615 drafts have a within-source comparison and a comparison to another source.**
-Only 665 drafts have explicitly opposed outcomes, up from 248. For the remaining 6,950, the
-screen supplies comparisons for review and makes no priority decision.
+The previous screen raised explicit coverage from 248 to 665 drafts. The follow-up above revisits the remaining 6,950.
 
 ### Comparing every draft
 
@@ -36,12 +57,12 @@ The checks below overlap. Their counts cannot be summed.
   and adjacent words, the effect and the input vocabulary. Features present in fewer than two or more than
   250 drafts are omitted. Thirteen drafts use an adjacent section as a within-source control.
   These are leads for human review. Repeated terms and translated or abbreviated wording can mislead.
-* **Trigger checks.** The 18,090 distinct candidate pairs include 1,734 with proposed input links.
-  Ninety-five pairs include an alias, for example an optional “is” prefix or a unit spelling.
+* **Trigger checks.** The 24,549 distinct candidate pairs include 2,586 with proposed input links.
+  152 pairs include an alias, for example an optional “is” prefix or a unit spelling.
   Only same-type, unambiguous matches are used. The generic otherArrangement flag stays independent.
-  For 16,356 pairs the inputs are independent, so overlap follows by construction.
-  Z3 generated all four joint output checks per pair and Lean checked 72,360 witnesses or exclusions.
-  A total of 114 pairs exclude joint activation under the proposed links.
+  For 21,963 pairs the inputs are independent, so overlap follows by construction.
+  Z3 generated all four joint output checks per pair and Lean checked 98,196 witnesses or exclusions.
+  A total of 234 pairs exclude joint activation under the proposed links.
   In candidates.json the two bits correspond to the two keys in order. A null result records impossibility.
   See Candidates.lean, theorem pairN_11 for joint activation and pairN_10, pairN_01 and pairN_00 for the controls.
 * **References.** Internal references in the quoted text, surrounding provision or scope notes connect
@@ -150,7 +171,7 @@ The ordinary graph is evaluated with the new conditions satisfied. For the two n
 the two modeled conclusions survive together exactly when at least one condition is missing.
 That counterfactual tests sensitivity to the interpretation, without deciding any out-of-scope case.
 
-An independent regression enumerates all 2,480 Boolean trigger combinations on the 570 opposed issues, including the previous 412 combinations on 53 issues.
+An independent regression enumerates all 3,532 Boolean trigger combinations on the 833 opposed issues, including the previous 412 combinations on 53 issues.
 It derives possible survivor sets from the authored priority directions and checks the production Z3
 evaluator against them, including four tests that omit or reverse the new priorities. Some trigger
 combinations are unreachable once factual constraints apply. Run it after regenerating the report with
