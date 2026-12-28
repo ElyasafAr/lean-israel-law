@@ -1,0 +1,127 @@
+{
+  "source": "R3102746L5585:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ידרוש אדם ולא יגבה ולא ירשה לאחר לדרוש או לגבות -\n: (1) שכר הסעה יותר מכפי שיראה המונה בסיום הנסיעה;\n: (2) (((נמחקה);))\n: (2א) בנסיעה לפי הסכם כאמור [[בתקנה 510(ב)(2)]] - שכר הסעה העולה על הקבוע בהסכם;\n: (3) כל תשלום אחר שאיננו קבוע בשכר ההסעה.",
+  "effect": "דרישת התשלום או גבייתו אסורה.",
+  "limits": "demandsCollectsOrPermits מציין שאדם דורש או גובה, או מרשה לאחר לעשות כן. tripUnderAgreement מציין נסיעה לפי הסכם כאמור בתקנה 510(ב)(2); בנסיעה כזאת נבדק כאן השכר שבהסכם במקום קריאת המונה. fareAgorot הוא שכר ההסעה שנדרש, meterAgorot הסכום שבמונה בסיום הנסיעה ו-agreedAgorot הקבוע בהסכם, באגורות. extraPaymentNotInFare מציין תשלום אחר שאינו קבוע בשכר ההסעה, האסור בכל נסיעה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "demandsCollectsOrPermits": "Bool",
+    "tripUnderAgreement": "Bool",
+    "fareAgorot": "Nat",
+    "meterAgorot": "Nat",
+    "agreedAgorot": "Nat",
+    "extraPaymentNotInFare": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(demandsCollectsOrPermits and ((not tripUnderAgreement and fareAgorot > meterAgorot) or (tripUnderAgreement and fareAgorot > agreedAgorot) or extraPaymentNotInFare)) and not otherArrangement",
+  "requires": "demandsCollectsOrPermits",
+  "examples": [
+    {
+      "input": {
+        "demandsCollectsOrPermits": true,
+        "tripUnderAgreement": false,
+        "fareAgorot": 5001,
+        "meterAgorot": 5000,
+        "agreedAgorot": 6000,
+        "extraPaymentNotInFare": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandsCollectsOrPermits": false,
+        "tripUnderAgreement": false,
+        "fareAgorot": 5001,
+        "meterAgorot": 5000,
+        "agreedAgorot": 6000,
+        "extraPaymentNotInFare": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandsCollectsOrPermits": true,
+        "tripUnderAgreement": false,
+        "fareAgorot": 5000,
+        "meterAgorot": 5000,
+        "agreedAgorot": 6000,
+        "extraPaymentNotInFare": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandsCollectsOrPermits": true,
+        "tripUnderAgreement": false,
+        "fareAgorot": 5000,
+        "meterAgorot": 5000,
+        "agreedAgorot": 6000,
+        "extraPaymentNotInFare": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandsCollectsOrPermits": true,
+        "tripUnderAgreement": true,
+        "fareAgorot": 5001,
+        "meterAgorot": 5000,
+        "agreedAgorot": 6000,
+        "extraPaymentNotInFare": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandsCollectsOrPermits": true,
+        "tripUnderAgreement": true,
+        "fareAgorot": 6001,
+        "meterAgorot": 5000,
+        "agreedAgorot": 6000,
+        "extraPaymentNotInFare": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandsCollectsOrPermits": true,
+        "tripUnderAgreement": true,
+        "fareAgorot": 6000,
+        "meterAgorot": 5000,
+        "agreedAgorot": 6000,
+        "extraPaymentNotInFare": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandsCollectsOrPermits": true,
+        "tripUnderAgreement": false,
+        "fareAgorot": 4000,
+        "meterAgorot": 5000,
+        "agreedAgorot": 3000,
+        "extraPaymentNotInFare": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandsCollectsOrPermits": true,
+        "tripUnderAgreement": false,
+        "fareAgorot": 5001,
+        "meterAgorot": 5000,
+        "agreedAgorot": 6000,
+        "extraPaymentNotInFare": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

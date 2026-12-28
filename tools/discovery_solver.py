@@ -1,6 +1,7 @@
 """Optional Z3 analysis of the same closed expressions used by the Lean compiler."""
 import ast
 import operator
+import re
 
 import z3
 
@@ -44,7 +45,13 @@ def _variants(text):
         if isinstance(node, ast.Compare) and type(node.ops[0]) in _FLIPS:
             old = node.ops[0]
             node.ops[0] = _FLIPS[type(old)]()
-            yield ast.unparse(tree)
+            variant = ast.unparse(tree)
+            if len(variant) > 512:
+                # unparse inserts spaces. Shrink only if the entire parsed tree is identical.
+                compact = re.sub(r" *([<>=!+*]+) *", r"\1", variant)
+                if ast.dump(ast.parse(compact, mode="eval").body) == ast.dump(tree):
+                    variant = compact
+            yield variant
             node.ops[0] = old
 
 

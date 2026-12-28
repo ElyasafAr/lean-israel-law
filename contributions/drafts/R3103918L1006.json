@@ -1,0 +1,117 @@
+{
+  "source": "R3103918L1006:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) דמי פגיעה ליום הם שלושה רבעים משכר עבודתו הרגיל של המבוטח, אך לא יותר מ-75% מסכום השווה לסכום הבסיסי כפול 5, כשהוא מחולק ב-30.",
+  "effect": "הסכום הנבדק הוא דמי הפגיעה ליום לפני ניכוי דמי ביטוח.",
+  "limits": "נבדק רק סעיף קטן (א). entitledForDay מציין שהמבוטח זכאי לדמי פגיעה בעד היום הנבדק. threeQuartersOfWage הוא שלושה רבעים משכר עבודתו הרגיל ליום. dailyCeiling הוא 75% מסכום השווה לסכום הבסיסי כפול 5, מחולק ב-30. dailyAmount הוא הסכום הנבדק. שלושתם באותה יחידת כסף, והעיגול נקבע מחוץ למודל. דמי הפגיעה שווים לשלושת רבעי השכר, אך לא יותר מהתקרה. ניכוי דמי הביטוח לפי סעיף קטן (ד) אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "entitledForDay": "Bool",
+    "threeQuartersOfWage": "Nat",
+    "dailyCeiling": "Nat",
+    "dailyAmount": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(entitledForDay and ((threeQuartersOfWage <= dailyCeiling and dailyAmount == threeQuartersOfWage) or (threeQuartersOfWage > dailyCeiling and dailyAmount == dailyCeiling))) and not otherArrangement",
+  "requires": "entitledForDay",
+  "examples": [
+    {
+      "input": {
+        "entitledForDay": true,
+        "threeQuartersOfWage": 300,
+        "dailyCeiling": 500,
+        "dailyAmount": 300,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledForDay": false,
+        "threeQuartersOfWage": 300,
+        "dailyCeiling": 500,
+        "dailyAmount": 300,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledForDay": true,
+        "threeQuartersOfWage": 300,
+        "dailyCeiling": 500,
+        "dailyAmount": 301,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledForDay": true,
+        "threeQuartersOfWage": 300,
+        "dailyCeiling": 500,
+        "dailyAmount": 299,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledForDay": true,
+        "threeQuartersOfWage": 300,
+        "dailyCeiling": 500,
+        "dailyAmount": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledForDay": true,
+        "threeQuartersOfWage": 500,
+        "dailyCeiling": 500,
+        "dailyAmount": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledForDay": true,
+        "threeQuartersOfWage": 501,
+        "dailyCeiling": 500,
+        "dailyAmount": 501,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledForDay": true,
+        "threeQuartersOfWage": 501,
+        "dailyCeiling": 500,
+        "dailyAmount": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledForDay": true,
+        "threeQuartersOfWage": 501,
+        "dailyCeiling": 500,
+        "dailyAmount": 499,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledForDay": true,
+        "threeQuartersOfWage": 300,
+        "dailyCeiling": 500,
+        "dailyAmount": 300,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

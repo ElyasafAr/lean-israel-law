@@ -1,0 +1,70 @@
+{
+  "source": "R2992506L85:77d98cea33f0bcb8b0f7225c0a84f4ae5add79b60b93495ff1f71cc4129fda00",
+  "quote": "השר רשאי, בתנאים שנקבעו בתקנות, לאשר למוסד חינוך רשמי, לפי דרישת הורי תלמידים באותו מוסד, תכנית לשעות נוספות על השעות שנקבעו בתכנית הלימודים, ובלבד שכל ההוצאות הנובעות מביצוע התוספת יחולו על הורי התלמידים המתחנכים על פיה או על רשות החינוך המקומית שהתחייבה לשאת בהן על חשבונה.",
+  "effect": "The Minister may approve an additional-hours program for this official school.",
+  "limits": "Permissive only: 'may' does not guarantee approval, and the Minister keeps discretion. Models the statutory conditions as four Bool inputs. regulationConditionsMet is an external input standing for the conditions set in the regulations (תקנות חינוך ממלכתי (תכנית השלמה ותכנית נוספת), תשי\"ד-1953), which were not read and are not formalized. costsCovered is one Bool for the cost proviso (costs borne by the students' parents or by a local authority that undertook them); it does not check whether the undertaking is valid. parentRequest is one Bool and does not model who counts as a parent or how many requests are needed. officialSchool is one Bool and does not model the statutory definition of an official school. Omits §7 (the Minister may not use §6 if another completion program would cause surplus expenses) and §11 onward, which apply to non-official schools. Amendment history not checked against the current text. A failed test leaves other grounds open.",
+  "facts": {
+    "officialSchool": "Bool",
+    "parentRequest": "Bool",
+    "costsCovered": "Bool",
+    "regulationConditionsMet": "Bool"
+  },
+  "when": "officialSchool and parentRequest and costsCovered and regulationConditionsMet",
+  "requires": "officialSchool and parentRequest",
+  "examples": [
+    {
+      "input": {
+        "officialSchool": true,
+        "parentRequest": true,
+        "costsCovered": true,
+        "regulationConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officialSchool": false,
+        "parentRequest": true,
+        "costsCovered": true,
+        "regulationConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "parentRequest": false,
+        "costsCovered": true,
+        "regulationConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "parentRequest": true,
+        "costsCovered": false,
+        "regulationConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "parentRequest": true,
+        "costsCovered": true,
+        "regulationConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officialSchool": true,
+        "parentRequest": true,
+        "costsCovered": false,
+        "regulationConditionsMet": false
+      },
+      "supports": false
+    }
+  ]
+}

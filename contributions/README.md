@@ -189,7 +189,8 @@ drafts. The first six laws cover 172 numbered sections. The second wave adds
 eight instruments. The [fifth wave](#fifth-wave--december-2026) adds 2,286 across
 four instruments. The [sixth wave](#sixth-wave--december-2026) adds 2,180 across
 17 instruments. The [seventh wave](#seventh-wave--december-2026) adds 2,260 across
-31 instruments, bringing the total to 9,154 numbered entries in 99 sources.
+31 instruments. The [eighth wave](#eighth-wave--december-2026) adds 3,151 across
+43 instruments, bringing the total to 12,305 numbered entries in 142 sources.
 Only staged sources enter automatic selection. All other legislation remains
 searchable. No separate download is needed.
 
@@ -429,6 +430,117 @@ python3 tools/contribute.py stage 283836 461251 457127 459388 383946 405639 3138
 | [חוק זכויות התלמיד](sources/2967323.txt) | 5535 | [2967323](https://he.wikisource.org/w/index.php?oldid=2967323) | 21 | 18 |
 | [חוק זכויות הסטודנט](sources/3037792.txt) | 286332 | [3037792](https://he.wikisource.org/w/index.php?oldid=3037792) | 43 | 41 |
 | **Total** | | | **713** | **664** |
+
+### Eighth wave · December 2026
+
+The [volunteer workspace](https://volunteer-production-9d45eae4.up.railway.app/?lang=en)
+can offer 2,977 new sections, including 243 schedule items. The picker skips
+174 notices. Before drafts and reservations, all 43 texts offer a group of five
+and 34 offer a group of ten. The 1,373 five-section groups and 509 ten-section
+groups overlap. Each group stays under one heading.
+
+- **One section.** In the [Gift Law §3](sources/2935487.txt#L15), compare a
+  timely notice of rejection with no notice. Keep the judgment of what counts
+  as a reasonable time explicit.
+- **Five sections.** [Succession Law §§1–5](sources/2971126.txt#L14) cover who
+  can inherit. Check the conditions and exceptions for each person separately.
+- **Ten sections.** [Warranty regulations 2–11](sources/2932474.txt#L24)
+  include the manufacturer's repair duty. Compare it with the
+  [conditions for charging](sources/2932474.txt#L52) before drafting a rule.
+- **Repeated numbers.** The Credit Data Law has two versions of §1. Use the
+  assigned line and check the date printed in the source. The text at
+  [line 20](sources/3039498.txt#L20) is marked for 26 January 2027 and differs
+  from [line 12](sources/3039498.txt#L12).
+
+To reproduce this wave from the matching snapshot, run
+
+```sh
+python3 tools/contribute.py stage 273365 320865 320867 1704305 273362 273363 273364 277184 273371 285569 275072 275209 \
+  256501 313069 337040 279257 316506 328986 \
+  6710 295545 275336 333400 \
+  321197 457703 1705702 296467 320342 \
+  6612 6204 1714768 6205 285369 283613 376115 285568 318880 5519 \
+  275619 290450 290451 331585 275164 360354
+```
+
+#### Privacy and public information
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק הגנת הפרטיות](sources/3088207.txt) | 273365 | [3088207](https://he.wikisource.org/w/index.php?oldid=3088207) | 132 | 121 |
+| [תקנות הגנת הפרטיות (תנאי החזקת מידע ושמירתו וסדרי העברת מידע בין גופים ציבוריים)](sources/2998978.txt) | 320865 | [2998978](https://he.wikisource.org/w/index.php?oldid=2998978) | 17 | 9 |
+| [תקנות הגנת הפרטיות (תנאים לעיון במידע וסדרי הדין בערעור על סירוב לבקשת עיון)](sources/2998976.txt) | 320867 | [2998976](https://he.wikisource.org/w/index.php?oldid=2998976) | 11 | 11 |
+| [תקנות הגנת הפרטיות (הוראות לעניין מידע שהועבר לישראל מהאזור הכלכלי האירופי)](sources/2934547.txt) | 1704305 | [2934547](https://he.wikisource.org/w/index.php?oldid=2934547) | 9 | 9 |
+| [חוק חופש המידע](sources/2971156.txt) | 273362 | [2971156](https://he.wikisource.org/w/index.php?oldid=2971156) | 22 | 22 |
+| [תקנות חופש המידע](sources/2932393.txt) | 273363 | [2932393](https://he.wikisource.org/w/index.php?oldid=2932393) | 10 | 10 |
+| [תקנות חופש המידע (אגרות)](sources/3087122.txt) | 273364 | [3087122](https://he.wikisource.org/w/index.php?oldid=3087122) | 14 | 14 |
+| [תקנות חופש המידע (העמדת מידע על איכות הסביבה לעיון הציבור)](sources/2935152.txt) | 277184 | [2935152](https://he.wikisource.org/w/index.php?oldid=2935152) | 8 | 8 |
+| [חוק מבקר המדינה](sources/2966913.txt) | 273371 | [2966913](https://he.wikisource.org/w/index.php?oldid=2966913) | 64 | 60 |
+| [חוק חתימה אלקטרונית](sources/3085773.txt) | 285569 | [3085773](https://he.wikisource.org/w/index.php?oldid=3085773) | 42 | 40 |
+| [חוק המחשבים](sources/2934553.txt) | 275072 | [2934553](https://he.wikisource.org/w/index.php?oldid=2934553) | 13 | 11 |
+| [חוק איסור לשון הרע](sources/2969097.txt) | 275209 | [2969097](https://he.wikisource.org/w/index.php?oldid=2969097) | 29 | 29 |
+| **Total** | | | **371** | **344** |
+
+#### Creators and commercial rights
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק זכות יוצרים](sources/3099044.txt) | 256501 | [3099044](https://he.wikisource.org/w/index.php?oldid=3099044) | 98 | 90 |
+| [חוק זכויות מבצעים ומשדרים](sources/3099016.txt) | 313069 | [3099016](https://he.wikisource.org/w/index.php?oldid=3099016) | 37 | 37 |
+| [חוק העיצובים](sources/2933946.txt) | 337040 | [2933946](https://he.wikisource.org/w/index.php?oldid=2933946) | 131 | 116 |
+| [חוק הפטנטים](sources/3087543.txt) | 279257 | [3087543](https://he.wikisource.org/w/index.php?oldid=3087543) | 247 | 242 |
+| [פקודת סימני מסחר](sources/2993521.txt) | 316506 | [2993521](https://he.wikisource.org/w/index.php?oldid=2993521) | 99 | 98 |
+| [חוק עוולות מסחריות](sources/3085768.txt) | 328986 | [3085768](https://he.wikisource.org/w/index.php?oldid=3085768) | 29 | 26 |
+| **Total** | | | **641** | **609** |
+
+#### Companies and competition
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק החברות](sources/3088227.txt) | 6710 | [3088227](https://he.wikisource.org/w/index.php?oldid=3088227) | 572 | 522 |
+| [פקודת השותפויות](sources/3086841.txt) | 295545 | [3086841](https://he.wikisource.org/w/index.php?oldid=3086841) | 145 | 145 |
+| [חוק התחרות הכלכלית](sources/3022225.txt) | 275336 | [3022225](https://he.wikisource.org/w/index.php?oldid=3022225) | 113 | 101 |
+| [חוק מוסר תשלומים לספקים](sources/2934318.txt) | 333400 | [2934318](https://he.wikisource.org/w/index.php?oldid=2934318) | 14 | 14 |
+| **Total** | | | **844** | **782** |
+
+#### Credit and payments
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [חוק נתוני אשראי](sources/3039498.txt) | 321197 | [3039498](https://he.wikisource.org/w/index.php?oldid=3039498) | 149 | 145 |
+| [חוק שירות מידע פיננסי](sources/3038378.txt) | 457703 | [3038378](https://he.wikisource.org/w/index.php?oldid=3038378) | 165 | 159 |
+| [חוק הסדרת העיסוק בשירותי תשלום וייזום תשלום](sources/3085745.txt) | 1705702 | [3085745](https://he.wikisource.org/w/index.php?oldid=3085745) | 137 | 119 |
+| [חוק שיקים ללא כיסוי](sources/3080293.txt) | 296467 | [3080293](https://he.wikisource.org/w/index.php?oldid=3080293) | 35 | 35 |
+| [חוק המחאת חיובים](sources/2935179.txt) | 320342 | [2935179](https://he.wikisource.org/w/index.php?oldid=2935179) | 13 | 13 |
+| **Total** | | | **499** | **471** |
+
+#### Civil remedies and succession
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [פקודת הנזיקין](sources/2966272.txt) | 6612 | [2966272](https://he.wikisource.org/w/index.php?oldid=2966272) | 115 | 109 |
+| [חוק הבוררות](sources/2935492.txt) | 6204 | [2935492](https://he.wikisource.org/w/index.php?oldid=2935492) | 73 | 73 |
+| [חוק הבוררות המסחרית הבין-לאומית](sources/2934490.txt) | 1714768 | [2934490](https://he.wikisource.org/w/index.php?oldid=2934490) | 48 | 47 |
+| [חוק תובענות ייצוגיות](sources/3099010.txt) | 6205 | [3099010](https://he.wikisource.org/w/index.php?oldid=3099010) | 71 | 59 |
+| [תקנות תובענות ייצוגיות](sources/2961827.txt) | 285369 | [2961827](https://he.wikisource.org/w/index.php?oldid=2961827) | 22 | 21 |
+| [חוק הירושה](sources/2971126.txt) | 283613 | [2971126](https://he.wikisource.org/w/index.php?oldid=2971126) | 185 | 184 |
+| [תקנות הירושה](sources/2996768.txt) | 376115 | [2996768](https://he.wikisource.org/w/index.php?oldid=2996768) | 74 | 72 |
+| [חוק השליחות](sources/2935406.txt) | 285568 | [2935406](https://he.wikisource.org/w/index.php?oldid=2935406) | 21 | 21 |
+| [חוק השומרים](sources/2935403.txt) | 318880 | [2935403](https://he.wikisource.org/w/index.php?oldid=2935403) | 16 | 16 |
+| [חוק המתנה](sources/2935487.txt) | 5519 | [2935487](https://he.wikisource.org/w/index.php?oldid=2935487) | 8 | 8 |
+| **Total** | | | **633** | **610** |
+
+#### Consumer transactions
+
+| Instrument | Page ID | Revision | Numbered | Selectable |
+| --- | ---: | ---: | ---: | ---: |
+| [תקנות הגנת הצרכן (אחריות ושירות לאחר מכירה)](sources/2932474.txt) | 275619 | [2932474](https://he.wikisource.org/w/index.php?oldid=2932474) | 24 | 24 |
+| [תקנות הגנת הצרכן (חישוב שיעור ריבית שנתי)](sources/2932879.txt) | 290450 | [2932879](https://he.wikisource.org/w/index.php?oldid=2932879) | 14 | 14 |
+| [תקנות הגנת הצרכן (פרסומת ודרכי שיווק המכוונים לקטינים)](sources/3001762.txt) | 290451 | [3001762](https://he.wikisource.org/w/index.php?oldid=3001762) | 9 | 9 |
+| [תקנות הגנת הצרכן (מכירות באשראי, מכירה מיוחדת ועסקה ברוכלות)](sources/2995204.txt) | 331585 | [2995204](https://he.wikisource.org/w/index.php?oldid=2995204) | 11 | 9 |
+| [תקנות הגנת הצרכן (ביטול עסקה)](sources/2980485.txt) | 275164 | [2980485](https://he.wikisource.org/w/index.php?oldid=2980485) | 9 | 9 |
+| [חוק המכר (מכר טובין בין-לאומי)](sources/2934229.txt) | 360354 | [2934229](https://he.wikisource.org/w/index.php?oldid=2934229) | 96 | 96 |
+| **Total** | | | **163** | **161** |
 
 ### Adding another wave
 

@@ -1,0 +1,71 @@
+{
+  "source": "R3079192L125:c410493c665165d8b2eb454120e68989fb1a41e5ba5122b373c151fde545b376",
+  "quote": "שילם מפר את הקנס בשל הפרת התעבורה כאמור בסעיף קטן (א), רואים את ההחלטה להטיל קנס בעניינו כהחלטה סופית להטיל קנס.",
+  "effect": "Once the offender pays the fine as required by subsection (a), the decision to impose the fine is deemed final.",
+  "limits": "Assumes the offender was served with a notice of the decision to impose the fine, and that payment was made within the 90 days of service under subsection (a). Subsection (a) excludes cases where an objection (השגה) or appeal (ערר) was filed; this draft does not model whether payment after filing an objection or appeal triggers finality, so the rule is applied only to the no-objection-or-appeal path. It is not clear from the text whether late payment counts as payment 'as stated in subsection (a)', so this draft conservatively requires payment within 90 days. Subsection (d), which deems the decision final without payment after the deadlines pass, is omitted. Days are counted from service (המצאה) and the text's counting rules are assumed. The facts are simplified, and no other provisions (such as section 12 refunds or section 10 late-payment surcharges) are modeled.",
+  "facts": {
+    "paidFine": "Bool",
+    "noticeServed": "Bool",
+    "daysSinceService": "Nat"
+  },
+  "when": "paidFine and noticeServed and daysSinceService <= 90",
+  "requires": "noticeServed",
+  "examples": [
+    {
+      "input": {
+        "paidFine": true,
+        "noticeServed": true,
+        "daysSinceService": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidFine": true,
+        "noticeServed": true,
+        "daysSinceService": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidFine": true,
+        "noticeServed": true,
+        "daysSinceService": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidFine": true,
+        "noticeServed": true,
+        "daysSinceService": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidFine": false,
+        "noticeServed": true,
+        "daysSinceService": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidFine": true,
+        "noticeServed": false,
+        "daysSinceService": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidFine": false,
+        "noticeServed": true,
+        "daysSinceService": 120
+      },
+      "supports": false
+    }
+  ]
+}

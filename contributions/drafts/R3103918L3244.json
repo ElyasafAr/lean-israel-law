@@ -1,0 +1,127 @@
+{
+  "source": "R3103918L3244:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) היתה קצבה נתבעת על ידי בני אדם שונים בגלל פטירתו של מבוטח אחד כשהאחד תובע לפי [[פרק ה']] והאחד לפי [[פרק י\"א]], לא יעלה סך כל הקצבאות שישתלמו בזכותו של אותו מבוטח על הסכום המרבי שנקבע לסך כל הקצבאות המגיעות בזכות אותו מבוטח לפי אחד הפרקים האמורים, הכל לפי הסכום הגדול יותר.",
+  "effect": "סך כל הקצבאות אינו חורג מהסכום המרבי.",
+  "limits": "נבדק רק סעיף קטן (א). sameInsuredDeath מציין שהקצבאות נתבעות על ידי בני אדם שונים בגלל פטירתו של מבוטח אחד. claimUnderFive מציין שאחד התובעים תובע לפי פרק ה', ו-claimUnderEleven שאחר תובע לפי פרק י\"א. maximumUnderFive ו-maximumUnderEleven הם הסכומים המרביים לכלל הקצבאות בזכות המבוטח לפי כל פרק; קובע הגדול מביניהם. totalPensions הוא סך הקצבאות, באותה יחידת כסף. החלוקה בין התובעים לפי סעיף קטן (ב) אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "sameInsuredDeath": "Bool",
+    "claimUnderFive": "Bool",
+    "claimUnderEleven": "Bool",
+    "maximumUnderFive": "Nat",
+    "maximumUnderEleven": "Nat",
+    "totalPensions": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(sameInsuredDeath and claimUnderFive and claimUnderEleven and (totalPensions <= maximumUnderFive or totalPensions <= maximumUnderEleven)) and not otherArrangement",
+  "requires": "sameInsuredDeath",
+  "examples": [
+    {
+      "input": {
+        "sameInsuredDeath": true,
+        "claimUnderFive": true,
+        "claimUnderEleven": true,
+        "maximumUnderFive": 9000,
+        "maximumUnderEleven": 5000,
+        "totalPensions": 9000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameInsuredDeath": false,
+        "claimUnderFive": true,
+        "claimUnderEleven": true,
+        "maximumUnderFive": 9000,
+        "maximumUnderEleven": 5000,
+        "totalPensions": 9000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameInsuredDeath": true,
+        "claimUnderFive": false,
+        "claimUnderEleven": true,
+        "maximumUnderFive": 9000,
+        "maximumUnderEleven": 5000,
+        "totalPensions": 9000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameInsuredDeath": true,
+        "claimUnderFive": true,
+        "claimUnderEleven": false,
+        "maximumUnderFive": 9000,
+        "maximumUnderEleven": 5000,
+        "totalPensions": 9000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameInsuredDeath": true,
+        "claimUnderFive": true,
+        "claimUnderEleven": true,
+        "maximumUnderFive": 9000,
+        "maximumUnderEleven": 5000,
+        "totalPensions": 9001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameInsuredDeath": true,
+        "claimUnderFive": true,
+        "claimUnderEleven": true,
+        "maximumUnderFive": 9000,
+        "maximumUnderEleven": 5000,
+        "totalPensions": 5000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameInsuredDeath": true,
+        "claimUnderFive": true,
+        "claimUnderEleven": true,
+        "maximumUnderFive": 5000,
+        "maximumUnderEleven": 9000,
+        "totalPensions": 9000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameInsuredDeath": true,
+        "claimUnderFive": true,
+        "claimUnderEleven": true,
+        "maximumUnderFive": 5000,
+        "maximumUnderEleven": 8999,
+        "totalPensions": 9000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameInsuredDeath": true,
+        "claimUnderFive": true,
+        "claimUnderEleven": true,
+        "maximumUnderFive": 9000,
+        "maximumUnderEleven": 5000,
+        "totalPensions": 9000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3084941L307:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "ולא יאוחר מ-6 חודשים ממועד ביצוע הבדיקה",
+  "effect": "An obligated party that has not made the adjustments from a periodic check within 6 months of that check is past the deadline.",
+  "limits": "Covers only the 6-month deadline in §28(ב) for adjustments that follow a §28(א) check. Does not cover the 5-year check interval in §28(א), the content of the check form under §28(א)(1), or the network and authorized-person rules in §28(א)(2). Assumes the obligated party is one defined as 'חייב בביצוע התאמות נגישות' in the regulations or the law, and that months are counted as whole months from the check date. The regulation text does not say when the check is considered performed, so the start of the 6-month period is a reading. Does not decide whether an adjustment counts as completed. Other exceptions or deferrals in the wider regulations or the statute are not modeled. A failed test on these facts leaves other grounds open.",
+  "facts": {
+    "obligated": "Bool",
+    "checkDone": "Bool",
+    "adjustmentsDone": "Bool",
+    "monthsSinceCheck": "Nat"
+  },
+  "when": "obligated and checkDone and not adjustmentsDone and monthsSinceCheck > 6",
+  "requires": "checkDone",
+  "examples": [
+    {
+      "input": {
+        "obligated": true,
+        "checkDone": true,
+        "adjustmentsDone": false,
+        "monthsSinceCheck": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "obligated": true,
+        "checkDone": true,
+        "adjustmentsDone": false,
+        "monthsSinceCheck": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligated": true,
+        "checkDone": true,
+        "adjustmentsDone": true,
+        "monthsSinceCheck": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligated": true,
+        "checkDone": false,
+        "adjustmentsDone": false,
+        "monthsSinceCheck": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligated": false,
+        "checkDone": true,
+        "adjustmentsDone": false,
+        "monthsSinceCheck": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligated": true,
+        "checkDone": true,
+        "adjustmentsDone": false,
+        "monthsSinceCheck": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligated": true,
+        "checkDone": true,
+        "adjustmentsDone": false,
+        "monthsSinceCheck": 12
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L4911:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יגבה אדם ולא ירשה לאחר לגבות או לבקש שכר בעד נסיעה באוטובוס פרטי, אלא לפי היתר מאת הרשות בגוף הרשיון ובהתאם לתנאיו",
+  "effect": "Charging a fare for a ride on a private bus is prohibited when the license grants no permit for it.",
+  "limits": "Covers only the prohibition in subsection (א) on collecting or requesting a fare for a ride on a private bus without a permit from the authority in the license. Does not model the ceiling on permitted fares in subsection (ב), the separate prohibition on permitting another person to collect (ירשה לאחר) as its own fact, or penalties. Assumes 'permit in the license' means a permit actually granted in the license, and that 'private bus' carries the meaning used in this chapter, which was not checked against the chapter's definitions. §397א is repealed in the pinned text. §398 exempts vehicles owned by the IDF or the Israel Police from this chapter; this is modeled only through the ownedByIDFOrPolice fact. A failed check leaves other grounds open.",
+  "facts": {
+    "privateBus": "Bool",
+    "chargesForRide": "Bool",
+    "permitInLicense": "Bool",
+    "ownedByIDFOrPolice": "Bool"
+  },
+  "when": "privateBus and chargesForRide and not permitInLicense and not ownedByIDFOrPolice",
+  "requires": "chargesForRide",
+  "examples": [
+    {
+      "input": {
+        "privateBus": true,
+        "chargesForRide": true,
+        "permitInLicense": false,
+        "ownedByIDFOrPolice": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateBus": true,
+        "chargesForRide": true,
+        "permitInLicense": true,
+        "ownedByIDFOrPolice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateBus": true,
+        "chargesForRide": false,
+        "permitInLicense": false,
+        "ownedByIDFOrPolice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateBus": true,
+        "chargesForRide": true,
+        "permitInLicense": false,
+        "ownedByIDFOrPolice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateBus": false,
+        "chargesForRide": true,
+        "permitInLicense": false,
+        "ownedByIDFOrPolice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateBus": true,
+        "chargesForRide": false,
+        "permitInLicense": true,
+        "ownedByIDFOrPolice": true
+      },
+      "supports": false
+    }
+  ]
+}

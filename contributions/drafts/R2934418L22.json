@@ -1,0 +1,87 @@
+{
+  "source": "R2934418L22:8ea8eab4612f2dd4b9b6de3d2f182735faf9dd0ed26ffba4515a6027d6fdcc33",
+  "quote": "לא יעשה עוסק ברכב עסקה בעניין מכירת רכב משומש, אלא אם כן התקיימו כל אלה",
+  "effect": "A used-car sale is not permitted under §4(a) when any one of its three required conditions fails.",
+  "limits": "Models only §4(a) (the prohibition and its three conjunctive conditions: signed written contract, disclosure form delivered separately and before signing, buyer's handwritten acknowledgment). The input dealerIsDealer must be set by the caller after applying the §4(d) presumption: a seller not registered in the vehicle license is treated as a dealer unless shown otherwise, and that presumption does not apply to sales of a first-degree relative's used car. The rule does not model §4(b) (the required content of the disclosure form), §4(c) (the duty to disclose dealer status), or the §5 penalty. disclosureOnTime is read as one fact covering both 'delivered by the signing date' and 'separate from the contract'; the content of the form is not checked. usedCarSale is assumed to match the statutory term 'used car' as applied by the caller. Assumes the Wikisource text at the pinned revision matches the official text. A failed test leaves other grounds open, including the §4(d) presumption and the §6 mileage rule.",
+  "facts": {
+    "dealerIsDealer": "Bool",
+    "usedCarSale": "Bool",
+    "writtenContractSigned": "Bool",
+    "disclosureOnTime": "Bool",
+    "buyerAckSigned": "Bool"
+  },
+  "when": "dealerIsDealer and usedCarSale and not (writtenContractSigned and disclosureOnTime and buyerAckSigned)",
+  "requires": "dealerIsDealer and usedCarSale",
+  "examples": [
+    {
+      "input": {
+        "dealerIsDealer": true,
+        "usedCarSale": true,
+        "writtenContractSigned": true,
+        "disclosureOnTime": true,
+        "buyerAckSigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dealerIsDealer": true,
+        "usedCarSale": true,
+        "writtenContractSigned": false,
+        "disclosureOnTime": true,
+        "buyerAckSigned": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dealerIsDealer": true,
+        "usedCarSale": true,
+        "writtenContractSigned": true,
+        "disclosureOnTime": false,
+        "buyerAckSigned": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dealerIsDealer": true,
+        "usedCarSale": true,
+        "writtenContractSigned": true,
+        "disclosureOnTime": true,
+        "buyerAckSigned": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dealerIsDealer": true,
+        "usedCarSale": true,
+        "writtenContractSigned": false,
+        "disclosureOnTime": false,
+        "buyerAckSigned": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dealerIsDealer": true,
+        "usedCarSale": false,
+        "writtenContractSigned": false,
+        "disclosureOnTime": false,
+        "buyerAckSigned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dealerIsDealer": false,
+        "usedCarSale": true,
+        "writtenContractSigned": false,
+        "disclosureOnTime": false,
+        "buyerAckSigned": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "R3103918L2166:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "הזכאות לגמלת סיעוד תתחיל בתום שבעה ימים מהיום שבו הוגשה התביעה לגמלה.",
+  "effect": "The seven-day start delay for nursing-care eligibility has run.",
+  "limits": "Applies only to nursing-care benefit (גמלת סיעוד). Counts days as calendar days from the day the claim was filed; the text does not say how the first day is counted, so the boundary at day 7 is an unresolved reading. The clause opens with 'על אף הוראות סעיף 296' and §296 was not reviewed, so this draft does not state what the general rule is. Per §230א(ג), §229 does not apply to a person who meets §230א(ב) (temporary impairment, first-time eligibility, capped at 60 days), provided no benefit is given for a period before the claim date; the draft models that exclusion as a plain Bool and does not check the proviso. Regulations under §230א(ב) defining a temporary impairment were not reviewed. The draft does not decide whether a benefit is payable for days before the claim or whether eligibility is met on other grounds.",
+  "facts": {
+    "nursingCareClaim": "Bool",
+    "claimFiled": "Bool",
+    "temporaryImpairmentExclusion": "Bool",
+    "daysSinceClaim": "Nat"
+  },
+  "when": "nursingCareClaim and claimFiled and not temporaryImpairmentExclusion and daysSinceClaim >= 7",
+  "requires": "claimFiled",
+  "examples": [
+    {
+      "input": {
+        "nursingCareClaim": true,
+        "claimFiled": true,
+        "temporaryImpairmentExclusion": false,
+        "daysSinceClaim": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nursingCareClaim": true,
+        "claimFiled": true,
+        "temporaryImpairmentExclusion": false,
+        "daysSinceClaim": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nursingCareClaim": true,
+        "claimFiled": true,
+        "temporaryImpairmentExclusion": false,
+        "daysSinceClaim": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nursingCareClaim": true,
+        "claimFiled": true,
+        "temporaryImpairmentExclusion": true,
+        "daysSinceClaim": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nursingCareClaim": true,
+        "claimFiled": true,
+        "temporaryImpairmentExclusion": true,
+        "daysSinceClaim": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nursingCareClaim": false,
+        "claimFiled": true,
+        "temporaryImpairmentExclusion": false,
+        "daysSinceClaim": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nursingCareClaim": true,
+        "claimFiled": false,
+        "temporaryImpairmentExclusion": false,
+        "daysSinceClaim": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nursingCareClaim": true,
+        "claimFiled": true,
+        "temporaryImpairmentExclusion": false,
+        "daysSinceClaim": 0
+      },
+      "supports": false
+    }
+  ]
+}

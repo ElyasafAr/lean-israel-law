@@ -1,0 +1,71 @@
+{
+  "source": "R3099001L296:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא ייעשה שימוש בהכנסות אלה אלא לאחר אישור ועדה של הכנסת ולטובת מימון מיזם המטרו בלבד",
+  "effect": "Using the excess income is blocked without Knesset committee approval.",
+  "limits": "Covers only the use restriction in §17(ד) on income received under §17(א) above 50% of the total expenditure framework. Does not cover the sources in §17(א) themselves, state treasury funding under §17(ב), the reduction and payment mechanism in §17(ג1), or the set-off power in §17(ה). Does not model the requirement that the income be used solely for metro financing. Treats 'a Knesset committee' generically: the temporary provision for the 25th Knesset (line 312) names the Interior and Environment Protection Committee instead, so the fact committeeApproved assumes the approval required under the regime in force. Assumes approval is given before use; retroactive approval and the treatment of unused funds are not addressed. Assumes incomePercent is measured against the framework under §16. A failed test leaves other grounds open.",
+  "facts": {
+    "receivedUnderA": "Bool",
+    "incomePercent": "Nat",
+    "committeeApproved": "Bool"
+  },
+  "when": "receivedUnderA and incomePercent > 50 and not committeeApproved",
+  "requires": "receivedUnderA",
+  "examples": [
+    {
+      "input": {
+        "receivedUnderA": true,
+        "incomePercent": 60,
+        "committeeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedUnderA": true,
+        "incomePercent": 60,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderA": true,
+        "incomePercent": 50,
+        "committeeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderA": true,
+        "incomePercent": 51,
+        "committeeApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receivedUnderA": false,
+        "incomePercent": 80,
+        "committeeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderA": true,
+        "incomePercent": 30,
+        "committeeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receivedUnderA": true,
+        "incomePercent": 70,
+        "committeeApproved": true
+      },
+      "supports": false
+    }
+  ]
+}

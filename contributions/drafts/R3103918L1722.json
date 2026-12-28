@@ -1,0 +1,163 @@
+{
+  "source": "R3103918L1722:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(א) עלה חוב שכר עבודה ופיצויי פיטורים של מעביד לעובדו הזכאי לגמלה לפי [[פרק זה]] על הסכום המרבי האמור [[בסעיף 183]], תיזקף תחילה הגמלה המגיעה לו לחוב שכר העבודה, ואחריו - לחוב פיצויי פיטורים.",
+  "effect": "הגמלה נזקפה לחובות לפי הסדר שבסעיף קטן (א).",
+  "limits": "נבדק רק סעיף קטן (א). employeeEntitled מציין עובד הזכאי לגמלה לפי הפרק. debtsExceedMaximum מציין שחוב שכר העבודה ופיצויי הפיטורים עולה על הסכום המרבי שבסעיף 183. benefit היא הגמלה המגיעה, ו-wageDebt חוב שכר העבודה המובא בחשבון. creditedToWages ו-creditedToSeverance הם הסכומים שנזקפו לכל חוב, באותה יחידת כסף. קודם מכסים את חוב השכר, ורק היתרה נזקפת לפיצויי הפיטורים. זקיפה לקופות גמל אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "employeeEntitled": "Bool",
+    "debtsExceedMaximum": "Bool",
+    "benefit": "Nat",
+    "wageDebt": "Nat",
+    "creditedToWages": "Nat",
+    "creditedToSeverance": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(employeeEntitled and debtsExceedMaximum and creditedToWages + creditedToSeverance == benefit and ((benefit <= wageDebt and creditedToSeverance == 0) or (benefit > wageDebt and creditedToWages == wageDebt))) and not otherArrangement",
+  "requires": "employeeEntitled",
+  "examples": [
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 60,
+        "creditedToWages": 60,
+        "creditedToSeverance": 40,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeEntitled": false,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 60,
+        "creditedToWages": 60,
+        "creditedToSeverance": 40,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": false,
+        "benefit": 100,
+        "wageDebt": 60,
+        "creditedToWages": 60,
+        "creditedToSeverance": 40,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 60,
+        "creditedToWages": 50,
+        "creditedToSeverance": 50,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 60,
+        "creditedToWages": 60,
+        "creditedToSeverance": 39,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 60,
+        "creditedToWages": 61,
+        "creditedToSeverance": 40,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 100,
+        "creditedToWages": 100,
+        "creditedToSeverance": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 150,
+        "creditedToWages": 100,
+        "creditedToSeverance": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 150,
+        "creditedToWages": 90,
+        "creditedToSeverance": 10,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 60,
+        "creditedToWages": 100,
+        "creditedToSeverance": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 0,
+        "creditedToWages": 0,
+        "creditedToSeverance": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employeeEntitled": true,
+        "debtsExceedMaximum": true,
+        "benefit": 100,
+        "wageDebt": 60,
+        "creditedToWages": 60,
+        "creditedToSeverance": 40,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "R3102686L537:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "בחלק בניין שבו מקלחות לשימוש הציבור תימצא מקלחת נגישה אחת ומלתחה נגישה אחת לפחות",
+  "effect": "A building part with public-use showers that lacks an accessible shower or an accessible changing room fails section 27(a).",
+  "limits": "Applies only within the annex's existing-hospital context (path: first schedule, 'התאמות נגישות בבית חולים קיים'); the when field encodes this scope, and it is an assumption that the annex header limits the rule. Counts accessible showers and accessible changing rooms per building part. Does not check technical standards (ת\"י 1918 references in 27(b) and 27(c), or the existing-building execution table), since 27(c)(1)-(2) only relax standards, not counts. Does not model exemptions under regulation 6 (line 535 refers to exemptions under 6(b)), nor the definition of public-use showers. The reading of 'לפחות' as attaching to both items is an assumption; the pinned text is ambiguous. A failed test leaves other grounds open.",
+  "facts": {
+    "existingHospital": "Bool",
+    "publicShowers": "Bool",
+    "accessibleShowers": "Nat",
+    "accessibleChangingRooms": "Nat"
+  },
+  "when": "existingHospital and publicShowers and (accessibleShowers < 1 or accessibleChangingRooms < 1)",
+  "requires": "publicShowers",
+  "examples": [
+    {
+      "input": {
+        "existingHospital": true,
+        "publicShowers": true,
+        "accessibleShowers": 1,
+        "accessibleChangingRooms": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicShowers": true,
+        "accessibleShowers": 0,
+        "accessibleChangingRooms": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicShowers": true,
+        "accessibleShowers": 1,
+        "accessibleChangingRooms": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicShowers": true,
+        "accessibleShowers": 0,
+        "accessibleChangingRooms": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicShowers": false,
+        "accessibleShowers": 0,
+        "accessibleChangingRooms": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": false,
+        "publicShowers": true,
+        "accessibleShowers": 0,
+        "accessibleChangingRooms": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicShowers": true,
+        "accessibleShowers": 2,
+        "accessibleChangingRooms": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "existingHospital": true,
+        "publicShowers": true,
+        "accessibleShowers": 1,
+        "accessibleChangingRooms": 2
+      },
+      "supports": false
+    }
+  ]
+}

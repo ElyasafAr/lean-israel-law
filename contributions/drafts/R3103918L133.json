@@ -1,0 +1,128 @@
+{
+  "source": "R3103918L133:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "- \"חודש שכר חריג\" - החודש האחרון של שנת מס וכן חודש שבו שולמו תוספות בעד ביגוד או בעד הבראה למרבית העובדים השכירים;\n::- \"שכר מדוד מתוקן\" - השכר המדוד של החודש האחרון שקדם לחודש שכר חריג (להלן - החודש הקודם), בתוספת 0.5% ממנו ובתוספת פיצוי שחל בחודש השכר החריג; היה החודש הקודם חודש שכר חריג, יובא בחשבון, לענין זה, במקום השכר המדוד של החודש הקודם, השכר המדוד של החודש האחרון שקדם לחודש הקודם בתוספת 0.5% ממנו ובתוספת פיצוי שחל בחודש הקודם.\n: (ב) בחישוב השכר הממוצע, לצורך גמלאות ודמי ביטוח, יחולו שינויים אלה:\n:: (1) לגבי חודש שכר חריג, במקום השכר המדוד יובא בחשבון השכר המדוד המתוקן;",
+  "effect": "בחישוב השכר הממוצע יובא בחשבון השכר המדוד המתוקן של החודש הנבדק.",
+  "limits": "נבדקת רק ההחלפה שבסעיף קטן (ב)(1). averageWageCalculation מציין חישוב של השכר הממוצע לצורך גמלאות ודמי ביטוח. lastMonthOfTaxYear מציין שהחודש הוא האחרון של שנת מס. clothingSupplementPaid ו-convalescenceSupplementPaid מציינים שבחודש זה שולמו תוספות ביגוד או הבראה, ו-paidToMostEmployees שהן שולמו למרבית העובדים השכירים. חישוב השכר המתוקן עצמו והתוספת לפי פסקה (2) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "averageWageCalculation": "Bool",
+    "lastMonthOfTaxYear": "Bool",
+    "clothingSupplementPaid": "Bool",
+    "paidToMostEmployees": "Bool",
+    "convalescenceSupplementPaid": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "(averageWageCalculation and ((lastMonthOfTaxYear) or (clothingSupplementPaid and paidToMostEmployees) or (convalescenceSupplementPaid and paidToMostEmployees))) and not otherArrangement",
+  "requires": "averageWageCalculation",
+  "examples": [
+    {
+      "input": {
+        "averageWageCalculation": true,
+        "lastMonthOfTaxYear": true,
+        "clothingSupplementPaid": false,
+        "paidToMostEmployees": false,
+        "convalescenceSupplementPaid": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "averageWageCalculation": false,
+        "lastMonthOfTaxYear": true,
+        "clothingSupplementPaid": false,
+        "paidToMostEmployees": false,
+        "convalescenceSupplementPaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "averageWageCalculation": true,
+        "lastMonthOfTaxYear": false,
+        "clothingSupplementPaid": false,
+        "paidToMostEmployees": false,
+        "convalescenceSupplementPaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "averageWageCalculation": true,
+        "lastMonthOfTaxYear": false,
+        "clothingSupplementPaid": true,
+        "paidToMostEmployees": true,
+        "convalescenceSupplementPaid": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "averageWageCalculation": true,
+        "lastMonthOfTaxYear": false,
+        "clothingSupplementPaid": false,
+        "paidToMostEmployees": true,
+        "convalescenceSupplementPaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "averageWageCalculation": true,
+        "lastMonthOfTaxYear": false,
+        "clothingSupplementPaid": true,
+        "paidToMostEmployees": false,
+        "convalescenceSupplementPaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "averageWageCalculation": true,
+        "lastMonthOfTaxYear": false,
+        "clothingSupplementPaid": false,
+        "paidToMostEmployees": true,
+        "convalescenceSupplementPaid": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "averageWageCalculation": true,
+        "lastMonthOfTaxYear": false,
+        "clothingSupplementPaid": false,
+        "paidToMostEmployees": true,
+        "convalescenceSupplementPaid": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "averageWageCalculation": true,
+        "lastMonthOfTaxYear": false,
+        "clothingSupplementPaid": false,
+        "paidToMostEmployees": false,
+        "convalescenceSupplementPaid": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "averageWageCalculation": true,
+        "lastMonthOfTaxYear": true,
+        "clothingSupplementPaid": false,
+        "paidToMostEmployees": false,
+        "convalescenceSupplementPaid": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
