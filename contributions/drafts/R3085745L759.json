@@ -1,0 +1,79 @@
+{
+  "source": "R3085745L759:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "חברת תשלומים שלא שמרה על כספים שהתקבלו מלקוחותיה או בעבורם לשם מתן שירותי תשלום, בחשבון ייעודי",
+  "effect": "A payment company that breaches the client-fund safekeeping rule of section 24(a) or a regulator directive under section 24(h) commits the violation in item 1.",
+  "limits": "Assumes the violation is a monetary-sanction item under Part Three, Part C, and that the entity is a payment company as defined elsewhere in the Act. The quote stops before the separate-account and managing-body clauses; those are folded into the breachesSection24a fact and not modeled. The content of sections 24(a) and 24(h) and of any regulator directive is not in this passage and is taken as a given input. Fault or intent is not modeled. The sanction amount, the fine procedure under section 61(d), and any defenses or cure periods are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "isPaymentCompany": "Bool",
+    "clientFundsReceived": "Bool",
+    "breachesSection24a": "Bool",
+    "breachesDirective24h": "Bool"
+  },
+  "when": "isPaymentCompany and clientFundsReceived and (breachesSection24a or breachesDirective24h)",
+  "requires": "isPaymentCompany and clientFundsReceived",
+  "examples": [
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "clientFundsReceived": true,
+        "breachesSection24a": true,
+        "breachesDirective24h": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "clientFundsReceived": true,
+        "breachesSection24a": false,
+        "breachesDirective24h": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "clientFundsReceived": true,
+        "breachesSection24a": true,
+        "breachesDirective24h": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "clientFundsReceived": true,
+        "breachesSection24a": false,
+        "breachesDirective24h": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": false,
+        "clientFundsReceived": true,
+        "breachesSection24a": true,
+        "breachesDirective24h": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "clientFundsReceived": false,
+        "breachesSection24a": true,
+        "breachesDirective24h": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "clientFundsReceived": false,
+        "breachesSection24a": false,
+        "breachesDirective24h": true
+      },
+      "supports": false
+    }
+  ]
+}
