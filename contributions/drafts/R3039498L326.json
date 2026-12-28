@@ -1,0 +1,87 @@
+{
+  "source": "R3039498L326:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "הגיש לקוח בקשה לאי־הכללת נתונים, לא ישמור בנק ישראל נתוני אשראי לגביו שיעברו למאגר אחרי מועד הגשת הבקשה",
+  "effect": "Bank of Israel does not keep credit data about this customer that reach the database after the request date.",
+  "limits": "Uses the undated base text of section 22(b), which applies before 26.1.2027. From 26.1.2027 the text changes: the bank may still disclose the data, and the no-keeping rule only applies after a one-year retention period, so the draft is limited to dates before that (onOrAfter26Jan2027 is false). Section 22(e) is not modeled: if a source transmits non-payment data after the request, all later credit data is kept. The draft excludes that case conservatively. Section 22(e)(1) (three-year bar on filing requests after non-payment data) is not modeled and only affects whether a request exists. Section 22(h), which excludes legal entities from 26.1.2027, is not modeled; customerIsIndividual is required as a conservative narrowing. Assumes 'arrive in the database' means transmitted to the database (עברו למאגר) and that the request date is known. Section 22(b) also deletes identifying details of older data and keeps documentation copies for data already given to a credit bureau under chapter 7; those rules are not modeled. Sections 22(d), (f), (g) and section 23 are not covered. A failed test leaves other grounds open.",
+  "facts": {
+    "requestFiled": "Bool",
+    "creditDataArrivedAfterRequest": "Bool",
+    "nonPaymentDataAfterRequest": "Bool",
+    "customerIsIndividual": "Bool",
+    "onOrAfter26Jan2027": "Bool"
+  },
+  "when": "requestFiled and creditDataArrivedAfterRequest and not nonPaymentDataAfterRequest and customerIsIndividual and not onOrAfter26Jan2027",
+  "requires": "requestFiled",
+  "examples": [
+    {
+      "input": {
+        "requestFiled": true,
+        "creditDataArrivedAfterRequest": true,
+        "nonPaymentDataAfterRequest": false,
+        "customerIsIndividual": true,
+        "onOrAfter26Jan2027": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestFiled": false,
+        "creditDataArrivedAfterRequest": true,
+        "nonPaymentDataAfterRequest": false,
+        "customerIsIndividual": true,
+        "onOrAfter26Jan2027": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "creditDataArrivedAfterRequest": false,
+        "nonPaymentDataAfterRequest": false,
+        "customerIsIndividual": true,
+        "onOrAfter26Jan2027": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "creditDataArrivedAfterRequest": true,
+        "nonPaymentDataAfterRequest": true,
+        "customerIsIndividual": true,
+        "onOrAfter26Jan2027": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "creditDataArrivedAfterRequest": true,
+        "nonPaymentDataAfterRequest": false,
+        "customerIsIndividual": false,
+        "onOrAfter26Jan2027": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "creditDataArrivedAfterRequest": true,
+        "nonPaymentDataAfterRequest": false,
+        "customerIsIndividual": true,
+        "onOrAfter26Jan2027": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "creditDataArrivedAfterRequest": false,
+        "nonPaymentDataAfterRequest": true,
+        "customerIsIndividual": true,
+        "onOrAfter26Jan2027": false
+      },
+      "supports": false
+    }
+  ]
+}
