@@ -1,0 +1,70 @@
+{
+  "source": "R2934318L66:d80fde1f3d54afaa5b111640438ec2aeb9023ba29f42797e05862caa1fcd4f31",
+  "quote": "תשולם לספק בתוספת ריבית שקלית",
+  "effect": "Shekel interest is added to an unpaid invoice amount in a covered buyer-supplier contract where the buyer had priority in shaping the contract terms.",
+  "limits": "The quote is the core payment rule in subsection (a). The scope gate in subsection (b) is from the same section but is not quoted here; this draft models it as buyerIsCoveredBody and buyerSetTerms. Whether a buyer is a covered body (§3(ה)(1)) or business (§3(ז)) depends on definitions in §3 that are not in this passage and are treated as an input. The late-payment fee (דמי פיגורים) after 30 days is not modelled. The effect covers only the shekel interest. §5 allows the ministers, with approval, to grant exemptions from §§3 and 4, and §10 may extend these rules to other bodies after a transition period; neither is modelled. Subsection (c) preserves the supplier's other remedies and is not modelled. Assumes the invoice amount is a fixed, owed sum. A failed test leaves other grounds open.",
+  "facts": {
+    "invoiceAmountFixed": "Bool",
+    "invoiceUnpaidAtDueDate": "Bool",
+    "buyerIsCoveredBody": "Bool",
+    "buyerSetTerms": "Bool"
+  },
+  "when": "invoiceAmountFixed and invoiceUnpaidAtDueDate and buyerIsCoveredBody and buyerSetTerms",
+  "requires": "invoiceAmountFixed",
+  "examples": [
+    {
+      "input": {
+        "invoiceAmountFixed": true,
+        "invoiceUnpaidAtDueDate": true,
+        "buyerIsCoveredBody": true,
+        "buyerSetTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invoiceAmountFixed": false,
+        "invoiceUnpaidAtDueDate": true,
+        "buyerIsCoveredBody": true,
+        "buyerSetTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invoiceAmountFixed": true,
+        "invoiceUnpaidAtDueDate": false,
+        "buyerIsCoveredBody": true,
+        "buyerSetTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invoiceAmountFixed": true,
+        "invoiceUnpaidAtDueDate": true,
+        "buyerIsCoveredBody": false,
+        "buyerSetTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invoiceAmountFixed": true,
+        "invoiceUnpaidAtDueDate": true,
+        "buyerIsCoveredBody": true,
+        "buyerSetTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invoiceAmountFixed": false,
+        "invoiceUnpaidAtDueDate": false,
+        "buyerIsCoveredBody": false,
+        "buyerSetTerms": false
+      },
+      "supports": false
+    }
+  ]
+}
