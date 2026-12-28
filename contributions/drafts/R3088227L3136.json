@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L3136:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "יראו, לענין זכויות ההצבעה מכוח המניות שנותרו, כאילו נמכרו תחילה המניות שנרכשו לאחר תחילתו של חוק זה",
+  "effect": "For voting rights from the remaining shares, shares bought after commencement are treated as sold first.",
+  "limits": "Applies only to subsection (ב): shares of the same class were first held under the subsection (א) carve-out (a pre-commencement stake held by a subsidiary or controlled entity of the parent), further same-class shares were bought after commencement, and some shares were then sold. The priorStakeUnderA fact is a real-world input standing for that carve-out. It is not checked against the text of §309(ב) or the full conditions of subsection (א), which are not reproduced here. The 'same class' reading of 'מאותו הסוג' is taken as given. The rule is limited to the sold count not exceeding the post-commencement purchases (soldShares <= boughtAfterCommencement); the text does not say what happens beyond that, so no conclusion is drawn there. The commencement date (1 February 2000 under §377) is assumed, not encoded. The rule is stated for voting rights only and says nothing about other rights of the shares. Other deeming rules and exceptions elsewhere in the Act are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "priorStakeUnderA": "Bool",
+    "votingQuestion": "Bool",
+    "boughtAfterCommencement": "Nat",
+    "soldShares": "Nat"
+  },
+  "when": "priorStakeUnderA and votingQuestion and boughtAfterCommencement > 0 and soldShares > 0 and soldShares <= boughtAfterCommencement",
+  "requires": "boughtAfterCommencement > 0",
+  "examples": [
+    {
+      "input": {
+        "priorStakeUnderA": true,
+        "votingQuestion": true,
+        "boughtAfterCommencement": 5,
+        "soldShares": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorStakeUnderA": true,
+        "votingQuestion": true,
+        "boughtAfterCommencement": 5,
+        "soldShares": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "priorStakeUnderA": true,
+        "votingQuestion": true,
+        "boughtAfterCommencement": 5,
+        "soldShares": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorStakeUnderA": true,
+        "votingQuestion": true,
+        "boughtAfterCommencement": 0,
+        "soldShares": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorStakeUnderA": true,
+        "votingQuestion": true,
+        "boughtAfterCommencement": 3,
+        "soldShares": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorStakeUnderA": false,
+        "votingQuestion": true,
+        "boughtAfterCommencement": 5,
+        "soldShares": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "priorStakeUnderA": true,
+        "votingQuestion": false,
+        "boughtAfterCommencement": 5,
+        "soldShares": 2
+      },
+      "supports": false
+    }
+  ]
+}
