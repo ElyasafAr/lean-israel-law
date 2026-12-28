@@ -1,25 +1,91 @@
 # Consequences and priorities
 
-## Full corpus at [f61e54fe](https://github.com/matanpaul/lean-israel-law/tree/f61e54fe4d8f6e915fa83bb1ba6ab3a7ca9ac982/contributions/drafts)
+## Full corpus at [62a6dc13](https://github.com/matanpaul/lean-israel-law/tree/62a6dc133ee9ac91a64d9b6ce07f6ce043c40263/contributions/drafts)
 
 The [interactive report](https://matanpaul.github.io/lean-israel-law/consequences.html) covers 7,615 drafts from 99 source revisions.
-Lean checked 55,675 examples, every draft's necessary condition, and positive and negative inputs for each of the 7,846 modeled consequences.
+Lean checked 55,675 examples, every draft's necessary condition, and positive and negative inputs for each of the 8,724 modeled consequences.
 Z3 tested 5,001 inequality edits. Existing examples caught 4,943 and 58 were equivalent. No query was unresolved.
 In two drafts a declared input cannot affect the outcome. See Inactive.lean for the actual propositions.
 
 | Scope | Opposing pairs | Cannot trigger together | Blocked by priority | Separate decisions | Still open |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Earlier review | 89 | 44 | 43 | 2 | 0 |
-| Additional comparisons | 78 | 51 | 27 | 0 | 0 |
-| Total | 167 | 95 | 70 | 2 | 0 |
+| First expansion | 78 | 51 | 27 | 0 | 0 |
+| Wider screen | 439 | 368 | 71 | 0 | 0 |
+| Total | 606 | 463 | 141 | 2 | 0 |
 
-**Coverage matters.** Only 248 drafts are linked to an opposing consequence on one of 131 explicitly modeled issues.
-Zero open conflicts is a result about those encodings. Untested legal interactions, incorrect classifications and missing facts remain possible.
-These checks do not decide the correct reading of a provision or certify any draft.
+## What the wider screen adds
+
+**All 7,615 drafts have a within-source comparison and a comparison to another source.**
+Only 665 drafts have explicitly opposed outcomes, up from 248. For the remaining 6,950, the
+screen supplies comparisons for review and makes no priority decision.
+
+### Comparing every draft
+
+[Browse by rule](https://matanpaul.github.io/lean-israel-law/consequences.html?view=rules).
+The checks below overlap. Their counts cannot be summed.
+
+* **Decision labels.** Across 28,990,305 unordered draft pairs, 15,125,583 have no comparable
+  local mode domain. In 10,793,232 pairs the comparable modes are compatible. In 3,071,490 pairs at least
+  one combination would be incompatible **if** it addressed the same decision. This uses a Z3 decision
+  table checked in Lean and counts combinations by mode set. It does not run 29 million legal scenarios.
+  Neither a local label nor a shared name identifies the actor, time, object or legal consequence.
+* **Candidate screen.** For each draft, rank the closest draft in the same source and in another source,
+  plus the closest draft with an opposing mode where terms overlap. The search uses the cosine similarity
+  of binary features weighted by log inverse document frequency. Features come from Hebrew quote words
+  and adjacent words, the effect and the input vocabulary. Features present in fewer than two or more than
+  250 drafts are omitted. Thirteen drafts use an adjacent section as a within-source control.
+  These are leads for human review. Repeated terms and translated or abbreviated wording can mislead.
+* **Trigger checks.** The 18,090 distinct candidate pairs include 1,734 with proposed input links.
+  Ninety-five pairs include an alias, for example an optional “is” prefix or a unit spelling.
+  Only same-type, unambiguous matches are used. The generic otherArrangement flag stays independent.
+  For 16,356 pairs the inputs are independent, so overlap follows by construction.
+  Z3 generated all four joint output checks per pair and Lean checked 72,360 witnesses or exclusions.
+  A total of 114 pairs exclude joint activation under the proposed links.
+  In candidates.json the two bits correspond to the two keys in order. A null result records impossibility.
+  See Candidates.lean, theorem pairN_11 for joint activation and pairN_10, pairN_01 and pairN_00 for the controls.
+* **References.** Internal references in the quoted text, surrounding provision or scope notes connect
+  4,311 drafts in 5,727 pairs. A citation need not govern the modeled effect. The evidence file
+  references.json gives origin and direction, and lists missing or ambiguous references separately.
+  Of 54 explicit fact mappings, 27 allow overlap with both one-sided outcomes, 15 exclude overlap,
+  10 give a one-way implication and two give equivalence within scope. The other 5,673 references
+  test independent positive witnesses only. See References.lean.
+* **Three-way exclusions.** Same-source triggers are connected by identical typed input names, except
+  otherArrangement. Z3 tested the 111,551 connected triples, first ruling out any with an incompatible pair.
+  Of 98,198 that pass every pair check, five cannot all trigger together. Triples.lean proves each
+  impossibility, replays the three pair controls and checks the revised object or timing assumptions
+  in triples.json. Lean verifies these five findings. The aggregate candidate counts are computed by
+  the generator.
+
+### Findings to inspect
+
+* [Consumer response period](https://matanpaul.github.io/lean-israel-law/consequences.html?rule=R3099043L1005).
+  Without a timely request, both modeled triggers can fire on day 45 plus an allowed extension when
+  both counters use the same integer. If only 44 days have been completed during day 45, the overlap
+  disappears. References.lean checks both conventions. No priority is inferred from that ambiguity.
+* [New-driver label](https://matanpaul.github.io/lean-israel-law/consequences.html?rule=R3102746L317).
+  The paid carriage trigger rules out the private passenger branch. The remaining commercial van branch
+  caps mass at 3,500 kg, while the C1 route requires more. The three predicates are jointly impossible
+  despite pairwise witnesses. Vehicle classifications are inputs and a witness may be physically implausible.
+  Two other triples cease to be minimal when facts for the same object are aligned. Two become feasible
+  when the dimensions of separate structures or masses of different vehicles are distinguished.
+* [Main exit capacity](https://matanpaul.github.io/lean-israel-law/consequences.html?pair=R3098661L3878-R3098661L3909).
+  A capacity of 49 for 100 people misses the modeled half-load threshold. In the specified directed
+  movement scenario the express exception defeats only this particular ground of noncompliance.
+
+[extended.tsv](extended.tsv) and [planextra.tsv](planextra.tsv) add 439 specific opposing pairs.
+Their companion bindings and links set out the factual assumptions, the provision relied on and
+the limits of each priority. Some bindings explicitly direct an exception into a general guard.
+In those cases mutual exclusion depends on that interpretation. Among these additions, 368 pairs
+exclude overlap under their bindings and 71 need an active priority with a verified control.
+No conflict remains among the explicitly compared outcomes. This does not establish consistency of the law.
+
+
+## Previous expansion
 
 [batch.json](batch.json) identifies the 1,628 additions and four revisions between the listed commits, plus 100 subsequently repaired drafts.
-Of the 1,628 additions, 36 appear in 35 opposing pairs. Twenty require a priority and 15 exclude overlap by their conditions.
-Five pairs involve a repaired draft. The full expansion closes a larger gap of 5,467 draft mappings since the last report.
+In the previous screen, 36 of the 1,628 additions appeared in 35 opposing pairs. Twenty required a priority and 15 excluded overlap by their conditions.
+Five pairs involved a repaired draft. The full expansion closes a larger gap of 5,467 draft mappings since the last report.
 
 [expansion.tsv](expansion.tsv) gives each additional draft a provisional local consequence.
 Run `python3 tools/expansion_catalog.py --explain KEY` for its classification.
@@ -84,7 +150,7 @@ The ordinary graph is evaluated with the new conditions satisfied. For the two n
 the two modeled conclusions survive together exactly when at least one condition is missing.
 That counterfactual tests sensitivity to the interpretation, without deciding any out-of-scope case.
 
-An independent regression enumerates all 724 Boolean trigger combinations on the 131 opposed issues, including the previous 412 combinations on 53 issues.
+An independent regression enumerates all 2,480 Boolean trigger combinations on the 570 opposed issues, including the previous 412 combinations on 53 issues.
 It derives possible survivor sets from the authored priority directions and checks the production Z3
 evaluator against them, including four tests that omit or reverse the new priorities. Some trigger
 combinations are unreachable once factual constraints apply. Run it after regenerating the report with
@@ -149,12 +215,12 @@ Some scope restrictions are stated in prose because the underlying drafts provid
 Each trigger in an opposing group must still be reachable individually. This avoids exclusions caused by a dead rule.
 
 Each *-links.json records a proposed winner, loser, basis and source rationale. The 72 initial express edges encode our reading of
-specific exceptions, limitations and exclusions, including guards already in the drafts. The first run leaves 17 candidates inactive. The second activates seven statutory inferences and one judicial interpretation. The last adds one of each, leaving seven candidates inactive. The expansion adds 78 express edges, for 150 total.
+specific exceptions, limitations and exclusions, including guards already in the drafts. The first run leaves 17 candidates inactive. The second activates seven statutory inferences and one judicial interpretation. The last adds one of each, leaving seven candidates inactive. The expansion adds 78 express edges, and the wider screen adds 439, for 589 total.
 An active edge defeats a weaker conclusion only when the stronger one is triggered and survives its own stronger competitors.
 The graph must be acyclic within each issue. No default based on recency, specificity or draft order is applied.
 
 The original TSVs, links and bindings are preserved. The review is applied after replaying them in the
-Original namespace. The FirstReview namespace preserves the intermediate run. Pair IDs 0–88 retain the historical numbering. The expansion appends IDs 89–166.
+Original namespace. The FirstReview namespace preserves the intermediate run. Pair IDs 0–88 retain the historical numbering. The expansion appends IDs 89–166. The wider screen appends IDs 167–605.
 The report gives the revised links and bindings. Reviewed pairs include their original witness and review.
 For a projected rule, the revised atom replaces the broad decision for both comparisons involving that rule.
 The original two-label core then describes only the broad reading.
@@ -177,6 +243,9 @@ Extract the evidence ZIP and run these commands in its root with the pinned Lean
 lean -DwarningAsError=true Consequences.lean
 lean -DwarningAsError=true Scenarios.lean
 lean -DwarningAsError=true Pairs.lean
+lean -DwarningAsError=true Candidates.lean
+lean -DwarningAsError=true References.lean
+lean -DwarningAsError=true Triples.lean
 for proof in Rules*.lean Discovery.lean Inactive.lean Requirements.lean Interactions.lean
 do
   lean -DwarningAsError=true "$proof" || exit 1

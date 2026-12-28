@@ -17,7 +17,9 @@ from rule_drafts import compile_rule, expression
 from validation import ROOT, require
 
 TRANSLATION_COMMIT = "4fd681fe9129f130003c508e6f3f1fe84b4cdbcc"
-SOURCE_COMMIT = "f61e54fe4d8f6e915fa83bb1ba6ab3a7ca9ac982"
+SOURCE_COMMIT = "62a6dc133ee9ac91a64d9b6ce07f6ce043c40263"
+PROJECTIONS = ("zjoin.", "xlaw.", "xplan.")
+LATER = {"joins", "extended", "planextra"}
 DIRECTORY = ROOT / "contributions/consequences"
 BITS = dict(duty={2}, forbid={0}, permit={1,2}, exempt={0,1},
             right={1}, deny={0}, holds={1}, excludes={0})
@@ -38,14 +40,14 @@ class Effect:
 def read_catalog(drafts, folder=DIRECTORY, historical=False):
     entries, links = [], []
     for path in sorted(folder.glob("*.tsv")):
-        if historical and path.stem in {"expansion", "joins"}:
+        if historical and path.stem in LATER | {"expansion"}:
             continue
         with path.open(encoding="utf-8") as f:
             rows = csv.DictReader(f, delimiter="\t")
             require(rows.fieldnames == ["key","mode","atom"], f"Unexpected columns in {path}")
             entries.extend(Effect(**row) for row in rows)
     for path in sorted(folder.glob("*-links.json")):
-        if not historical or path.name != "joins-links.json":
+        if not historical or path.name.removesuffix("-links.json") not in LATER:
             links.extend(json.loads(path.read_text(encoding="utf-8")))
     by_atom = defaultdict(list)
     for e in sorted(entries):
@@ -367,7 +369,7 @@ def run(dest):
     batch = json.loads((DIRECTORY/"batch.json").read_text())
     additions = sorted(drafts.keys() - previous.keys())
     require(set(batch["added"] + batch["modified"] + batch["repairs"]) <= set(additions), "Unknown batch key")
-    shared = {atom for atom in by_atom if atom.startswith("zjoin.")}
+    shared = {atom for atom in by_atom if atom.startswith(PROJECTIONS)}
     require(all(len(by_atom[a]) == 2 for a in shared), "Expected two-party expansion issues")
     joins = {}
     for path in sorted(DIRECTORY.glob("*bindings.json")):
@@ -438,7 +440,7 @@ def run(dest):
             require(before["verdict"] == pair["verdict"], f"Unreviewed change {pair['id']}")
     # Append after the historical stages, preserving theorem names and review IDs.
     start = len(results)
-    for atom in sorted(shared):
+    for atom in sorted(shared, key=lambda a:(not a.startswith("zjoin."),a)):
         group = sorted(by_atom[atom])
         edge, = [l for l in links if l["atom"] == atom]
         controls = {}
@@ -446,9 +448,16 @@ def run(dest):
             controls[tuple(e.key for e in group)] = {"winner": edge["winner"]}
         test_group(group,drafts,[edge],joins[atom]["conditions"],lines,results,controls)
         require(len(results) > start and results[-1]["atom"] == atom, "Non-opposing expansion")
+    prior = [p for p in results[start:] if p["atom"].startswith("zjoin.")]
     expansion = dict(rules=additions, batch=batch, previous=len(previous),
-                     pairs=[p["id"] for p in results[start:]],
-                     results=Counter(p["verdict"] for p in results[start:]))
+                     pairs=[p["id"] for p in prior],
+                     results=Counter(p["verdict"] for p in prior))
+    new = results[start+len(prior):]
+    earlier = {k for p in results[:start+len(prior)] for k in p["keys"]}
+    reached = {k for p in new for k in p["keys"]}
+    extension = dict(pairs=[p["id"] for p in new],previous=len(earlier),
+                     additional=len(reached-earlier), touched=len(reached),
+                     results=Counter((p["verdict"] for p in new), open=0))
     opposed = {tuple(sorted(r["keys"])) for r in results}
     require(len(opposed) == len(results), "Ambiguous pair permalink")
     for link in links:
@@ -476,7 +485,7 @@ def run(dest):
                    results=Counter((r["verdict"] for r in results), open=0))
     print(json.dumps(summary,indent=2),flush=True)
     subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=1800)
-    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,expansion=expansion,update=update,rules=records,pairs=results,links=links,bindings=joins,
+    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,extension=extension,expansion=expansion,update=update,rules=records,pairs=results,links=links,bindings=joins,
                   z3=z3.get_version_string(),lean=(ROOT/"lean-toolchain").read_text().strip())
     (dest/"audit.json").write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 
