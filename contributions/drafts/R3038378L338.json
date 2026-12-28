@@ -1,0 +1,79 @@
+{
+  "source": "R3038378L338:68581dafdadd161cb13352b16043f65949d24740498cb31e9e971a5312718a4a",
+  "quote": "ולא יותר משלוש שנים מיום שהגיע המידע לידיו",
+  "effect": "Keeping identified financial information more than three years after receipt is not permitted without the client's explicit written consent.",
+  "limits": "Measures the period in whole months (36 months = three years) and assumes receipt date is known. Omits the consent route: a client's explicit written agreement, given toward the end of the three years under the §26 agreement, allows up to seven years, but only where the data is still needed to provide the service. This draft does not check that timing, the need for the data, or the consent's form. Also omits: the minister may shorten the periods under §27(א)(2), and may set different periods for foreign providers, so the true cap can be shorter than three years but not longer by this rule. Reads §27(ג), which excludes legal, internal-audit and regulatory retention from deletion under §27(ב), as not lifting the §27(א)(1) ceiling; this is my reading and is unresolved. Aggregate non-identified statistical information is excluded per §27(ד). Assumes providerIsServiceProvider is true for a נותן שירות as defined elsewhere in the law, not checked here. A failed test leaves other grounds open.",
+  "facts": {
+    "providerIsServiceProvider": "Bool",
+    "identifiedData": "Bool",
+    "monthsSinceReceipt": "Nat",
+    "clientWrittenConsent": "Bool"
+  },
+  "when": "providerIsServiceProvider and identifiedData and monthsSinceReceipt > 36 and not clientWrittenConsent",
+  "requires": "providerIsServiceProvider and identifiedData",
+  "examples": [
+    {
+      "input": {
+        "providerIsServiceProvider": true,
+        "identifiedData": true,
+        "monthsSinceReceipt": 37,
+        "clientWrittenConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providerIsServiceProvider": true,
+        "identifiedData": true,
+        "monthsSinceReceipt": 36,
+        "clientWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsServiceProvider": true,
+        "identifiedData": true,
+        "monthsSinceReceipt": 60,
+        "clientWrittenConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsServiceProvider": true,
+        "identifiedData": false,
+        "monthsSinceReceipt": 60,
+        "clientWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsServiceProvider": false,
+        "identifiedData": true,
+        "monthsSinceReceipt": 60,
+        "clientWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsServiceProvider": true,
+        "identifiedData": true,
+        "monthsSinceReceipt": 12,
+        "clientWrittenConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providerIsServiceProvider": true,
+        "identifiedData": true,
+        "monthsSinceReceipt": 84,
+        "clientWrittenConsent": false
+      },
+      "supports": true
+    }
+  ]
+}
