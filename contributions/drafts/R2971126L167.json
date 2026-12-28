@@ -1,0 +1,97 @@
+{
+  "source": "R2971126L167:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "שכיב מרע וכן מי שרואה עצמו, בנסיבות המצדיקות זאת, מול פני המוות, רשאי לצוות בעל-פה בפני שני עדים השומעים לשונו",
+  "effect": "The testator may make an oral will under section 23(a).",
+  "limits": "Covers only the who and the witness count in section 23(a). Assumes the will is spoken by the testator himself, as section 25(b)(4) describes. Treats 'two witnesses' as exactly two, following the literal words. Does not model section 23(b) (recording, signing, deposit with the registrar), section 23(c) (the will lapses one month after the circumstances end while the testator is alive), section 24 (witnesses must not be minors or legally incapacitated), or section 25 (cure of defects). Whether circumstances justify the will is a judgment left to the facts and is modeled as a Bool. A failed test leaves other grounds open.",
+  "facts": {
+    "dyingPerson": "Bool",
+    "seesSelfFacingDeath": "Bool",
+    "circumstancesJustify": "Bool",
+    "testatorSpeaks": "Bool",
+    "witnessesHearing": "Nat"
+  },
+  "when": "testatorSpeaks and witnessesHearing == 2 and (dyingPerson or (seesSelfFacingDeath and circumstancesJustify))",
+  "requires": "testatorSpeaks",
+  "examples": [
+    {
+      "input": {
+        "dyingPerson": true,
+        "seesSelfFacingDeath": false,
+        "circumstancesJustify": false,
+        "testatorSpeaks": true,
+        "witnessesHearing": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dyingPerson": false,
+        "seesSelfFacingDeath": false,
+        "circumstancesJustify": false,
+        "testatorSpeaks": true,
+        "witnessesHearing": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dyingPerson": false,
+        "seesSelfFacingDeath": true,
+        "circumstancesJustify": false,
+        "testatorSpeaks": true,
+        "witnessesHearing": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dyingPerson": false,
+        "seesSelfFacingDeath": true,
+        "circumstancesJustify": true,
+        "testatorSpeaks": true,
+        "witnessesHearing": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dyingPerson": true,
+        "seesSelfFacingDeath": false,
+        "circumstancesJustify": false,
+        "testatorSpeaks": true,
+        "witnessesHearing": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dyingPerson": true,
+        "seesSelfFacingDeath": false,
+        "circumstancesJustify": false,
+        "testatorSpeaks": true,
+        "witnessesHearing": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dyingPerson": true,
+        "seesSelfFacingDeath": false,
+        "circumstancesJustify": false,
+        "testatorSpeaks": false,
+        "witnessesHearing": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dyingPerson": false,
+        "seesSelfFacingDeath": false,
+        "circumstancesJustify": true,
+        "testatorSpeaks": true,
+        "witnessesHearing": 2
+      },
+      "supports": false
+    }
+  ]
+}
