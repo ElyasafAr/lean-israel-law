@@ -55,6 +55,23 @@ function rule(parent,key) {
   source.dir = "auto";
   add(box,"blockquote",r.quote).dir = "rtl";
   add(box,"p",r.effect).dir = "auto";
+  if (r.priorityAssessment === "no_opposing_mapping") {
+    add(box,"p",tr("לא נמצא מיפוי לתוצאה מנוגדת. לא נקבעה קדימות.","No opposing outcome mapped. No priority assigned."));
+  }
+  if (r.revisionTest) {
+    const t=r.revisionTest, title={
+      equivalent:tr("תנאי הפעלה שקולים","Equivalent triggers"),
+      narrower:tr("תנאי הפעלה מצומצם יותר","Narrower trigger"),
+      broader:tr("תנאי הפעלה רחב יותר","Broader trigger"),
+      both:tr("שינוי בשני הכיוונים","Differences in both directions")
+    };
+    add(box,"strong",title[t.outcome]);
+    if (t.added.length || t.removed.length) add(box,"p",tr("קלטים עצמאיים בגרסה אחת בלבד","Inputs unique to either version")+" · "+[...t.added,...t.removed].join(", "));
+    add(box,"pre","Revisions.lean · Revision."+key+".pair"+t.proof+"_{11,10,01,00}");
+    add(box,"a",tr("גרסה קודמת","Previous draft"),"link").href =
+      "https://github.com/matanpaul/lean-israel-law/blob/"+data.wave.previous+"/contributions/drafts/"+key+".json";
+  }
+  if (["R3099039L1083","R3102746L2463"].includes(key)) add(box,"pre","Consequences.lean · overrun_"+key);
   if (r.basis) add(box,"small",tr("בסיס הסיווג המקומי המוצע · ","Provisional local classification · ") + r.basis);
   const revised = data.pairs.find(p => p.review?.projection?.key === key)?.review.projection;
   if (revised) add(box,"small",tr("תוצאה במיפוי המקורי","Original mapping"));
@@ -148,7 +165,7 @@ function pair(parent,p) {
   if (p.firstWitness) {
     proofs.push("FirstReview.effective" + p.id, "scope" + p.id, p.id === 14 ? "noticeAndKnowledge" : "grossAndPayable");
   }
-  if (p.review?.winner || (/^(zjoin|xplan|xlaw|ydeep)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
+  if (p.review?.winner || (/^(zjoin|xplan|xlaw|ydeep|zwave)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
   if (p.review?.projection) proofs.push("joint" + p.id);
   if (p.review?.condition && !applied) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
   add(parent,"pre","Consequences.lean  ·  " + proofs.join("  ·  "));
@@ -210,10 +227,14 @@ function interactions(row,key) {
   }
 }
 function coverage() {
-  const s=data.summary, c=data.candidates, r=data.references, x=data.followup, t=data.triples.summary;
+  const s=data.summary, c=data.candidates, r=data.references, x=data.wave, t=data.triples.summary;
   el("reach").textContent=tr(
-    `לכל אחת מ־${num(x.investigated)} הטיוטות שנותרו ללא כלל מנוגד בחרנו השוואה נוספת. התקבלו ${num(c.followup.pairs)} זוגות חדשים, ב־${c.followup.linked} מהם קישרנו קלטים לפי שמותיהם. בנפרד, בדיקת המקורות הוסיפה תוצאות מנוגדות ל־${x.additional} טיוטות. הכיסוי עלה מ־${x.previous} ל־${num(s.opposed_rules)}. ל־${num(x.remaining)} אין עדיין כלל מנוגד במודל.`,
-    `Each of the ${num(x.investigated)} previously unmatched drafts received another comparison. That produced ${num(c.followup.pairs)} distinct new pairs, ${c.followup.linked} with proposed input matches. Separately, source review established opposing outcomes for ${x.additional} more drafts, raising coverage from ${x.previous} to ${num(s.opposed_rules)}. We still have no modeled opponent for ${num(x.remaining)} drafts.`);
+    `בדקנו את כל ${num(s.drafts)} הטיוטות, כולל ${num(x.added.length)} חדשות ו־${x.revised.length} שעודכנו. מיפינו תוצאות מנוגדות ל־${x.mappedAdded} מהחדשות ול־${x.mappedRevised} מהמעודכנות. בסך הכול יש כעת מיפוי כזה ל־${num(s.opposed_rules)} טיוטות. ל־${num(s.drafts-s.opposed_rules)} אין עדיין כלל מנוגד במודל.`,
+    `We tested all ${num(s.drafts)} drafts, including ${num(x.added.length)} additions and ${x.revised.length} revisions. We mapped opposing outcomes for ${x.mappedAdded} additions and ${x.mappedRevised} revisions. Across the corpus, ${num(s.opposed_rules)} drafts now have modeled opponents and ${num(s.drafts-s.opposed_rules)} still have none.`);
+  const delta=x.differences;
+  el("changes").textContent=tr(
+    `השווינו כל תנאי הפעלה לגרסה הקודמת. ב־${delta.equivalent} טיוטות התקבלו אותן תשובות, ב־${delta.narrower} התנאי הצטמצם וב־${delta.both} נמצאו הבדלים בשני הכיוונים. קלטים בעלי שם וטיפוס זהים הושוו. קלטים שנוספו או ששמם השתנה נשארו עצמאיים. ההשוואה בוחנת את התנאים בלבד.`,
+    `We compared each trigger with its previous version. ${delta.equivalent} gave the same answers, ${delta.narrower} became narrower and ${delta.both} differed in both directions. We matched inputs by identical name and type. Added or renamed inputs vary independently. This compares the triggers only.`);
   const box=clear("layers");
   for (const [n,title,body] of [
     [c.pairs,tr("זוגות להשוואה","Candidate pairs"),tr(
@@ -223,8 +244,8 @@ function coverage() {
       `הפניות בנוסח או בהערות מקשרות ${num(r.linked)} טיוטות. ב־${r.bridged_pairs} זוגות קישרנו במפורש עובדות ומועדים כדי לבדוק חפיפה וגרירה.`,
       `Citations in the text or scope notes connect ${num(r.linked)} drafts. We explicitly mapped facts or timing in ${r.bridged_pairs} pairs to test overlap and implication.`)],
     [x.pairs.length,tr("זוגות מנוגדים חדשים","New opposing pairs"),tr(
-      `ב־${x.results.exclusive} זוגות התנאים שוללים זה את זה. ב־${x.results.blocked} הקדימות מונעת התנגשות. הקבוצות עשויות לחפוף.`,
-      `In ${x.results.exclusive} pairs the conditions exclude overlap. In ${x.results.blocked} a priority prevents conflict. These groups of comparisons can overlap.`)]
+      `ב־${x.results.exclusive} זוגות התנאים שוללים זה את זה. ב־${x.results.blocked} הקדימות מונעת התנגשות. זוג יכול להופיע גם ברשימת המועמדים או ההפניות.`,
+      `In ${x.results.exclusive} pairs the conditions exclude overlap. In ${x.results.blocked} a priority prevents conflict. A pair can also appear in the candidate or reference screen.`)]
   ]) {
     const item=add(box,"article");
     add(item,"strong",num(n));
@@ -261,7 +282,8 @@ function coverage() {
     ["משטח מדרגות, מעבר וחצר","Landing, passage and yard","עומק המשטח ורוחב המעבר אינם מידות החצר. בהפרדת המידות שלושת התנאים מתקיימים יחד."],
     ["נהג חדש והסעה בשכר","New driver and paid carriage","התנאי להסעה בשכר בטיוטה מוציא רכב נוסעים פרטי. בענף המסחרי דרישת התווית מוגבלת ל־3,500 ק״ג, ואילו מסלול C1 מתחיל מעל לסף זה. הדוגמאות פורמליות בלבד."],
     ["רישיון B ונעלי ביטחון","Class B and wheel chocks","כאשר משקל הרכב זהה, די בשני תנאי המשקל כדי לשלול חפיפה."],
-    ["גרור חקלאי ורכב מנועי","Agricultural trailer and motor vehicle","כאשר משקל הגרור נפרד ממשקל הרכב הגורר, שלושת התנאים יכולים לחול יחד."]
+    ["גרור חקלאי ורכב מנועי","Agricultural trailer and motor vehicle","כאשר משקל הגרור נפרד ממשקל הרכב הגורר, שלושת התנאים יכולים לחול יחד."],
+    ["אישורים בחוק החברות","Company approvals","אישור להקצאה פרטית, אישור למיזוג ואישור לאצילת סמכות מתייחסים להחלטות שונות. בהפרדת הקלטים אפשר להפעיל את שלושת התנאים יחד."]
   ];
   for (const q of data.triples.conflicts) {
     const [he,en,note]=notes[q.proof], row=add(trios,"details");
@@ -277,12 +299,14 @@ function list(keep = new Set()) {
   const x = data.expansion;
   const opposed = new Set(data.pairs.flatMap(p => p.keys));
   const rules = {rules:Object.keys(data.rules),
+                 added:data.wave.added, revised:data.wave.revised,
                  cohort:Object.keys(data.rules).filter(k=>data.rules[k].followup),
                  linked:[...new Set(data.bridges.flatMap(p => p.keys))].sort(),
                  unmapped:Object.keys(data.rules).filter(k => !opposed.has(k)), newRules:data.update.rules, expandedRules:x.rules,
                  batchRules:x.batch.added, repairs:x.batch.repairs}[filter.value];
   const batch = new Set(x.batch.added);
   const items = rules || data.pairs.filter(p => {
+    if (filter.value === "wave") return data.wave.pairs.includes(p.id);
     if (filter.value === "followup") return data.followup.pairs.includes(p.id);
     if (filter.value === "extended") return data.extension.pairs.includes(p.id);
     if (filter.value === "expansion") return x.pairs.includes(p.id);
@@ -297,7 +321,7 @@ function list(keep = new Set()) {
   for (const pair of data.pairs) {
     if (names[pair.atom]) continue;
     const [a,b] = pair.keys.map(byId);
-    const english = pair.atom.replace(/^(zjoin|xlaw|xplan|ydeep)\./, "").replace(/[._]/g," ");
+    const english = pair.atom.replace(/^(zjoin|xlaw|xplan|ydeep|zwave)\./, "").replace(/[._]/g," ");
     const hebrew = a.title + " §" + a.section + " · " + (a.title === b.title ? "" : b.title + " ") + "§" + b.section;
     names[pair.atom] = tr(hebrew, english.charAt(0).toUpperCase() + english.slice(1));
   }
@@ -381,11 +405,11 @@ function render() {
   add(snapshot,"span"," · Z3 " + data.z3 + " · " + data.lean.split(":").pop());
   coverage();
   el("growth").textContent = tr(
-    `מאז הדוח על ${num(x.previous)} טיוטות נוספו ${num(x.rules.length)} טיוטות. בדקנו ${x.pairs.length} זוגות מנוגדים נוספים. ב־${x.results.exclusive} מהם התנאים אינם יכולים להתקיים יחד וב־${x.results.blocked} הקדימות הכריעה.`,
-    `We mapped ${num(x.rules.length)} drafts added since the ${num(x.previous)}-draft report. Of ${x.pairs.length} new opposing pairs, ${x.results.exclusive} cannot trigger together and ${x.results.blocked} need a priority to prevent a conflict.`);
+    `בהרחבה הראשונה של ${num(x.previous)} טיוטות בדקנו ${x.pairs.length} זוגות מנוגדים נוספים. ב־${x.results.exclusive} מהם התנאים אינם יכולים להתקיים יחד וב־${x.results.blocked} הקדימות הכריעה.`,
+    `The original expansion from ${num(x.previous)} drafts tested ${x.pairs.length} opposing pairs. Of those, ${x.results.exclusive} cannot trigger together and ${x.results.blocked} need a priority to prevent a conflict.`);
   el("batch").textContent = tr(
-    `מתוך ${num(batch.size)} התוספות בקבוצה האחרונה, ${linked.size} טיוטות משתתפות ב־${pairs.length} זוגות מנוגדים. ב־${exclusive} התנאים שוללים זה את זה וב־${blocked} הופעלה קדימות. נכללו גם ${x.batch.repairs.length} טיוטות שתוקנו בעקבות משוב.`,
-    `Of the ${num(batch.size)} additions in the latest batch, ${linked.size} participate in ${pairs.length} opposing pairs. In ${exclusive}, the triggers exclude one another. In ${blocked}, a priority applies. The audit also covers ${x.batch.repairs.length} drafts corrected after review.`);
+    `מתוך ${num(batch.size)} התוספות בקבוצה הקודמת, ${linked.size} טיוטות משתתפות ב־${pairs.length} זוגות מנוגדים. ב־${exclusive} התנאים שוללים זה את זה וב־${blocked} הופעלה קדימות. נכללו גם ${x.batch.repairs.length} טיוטות שתוקנו בעקבות משוב.`,
+    `Of the ${num(batch.size)} additions in the earlier batch, ${linked.size} participate in ${pairs.length} opposing pairs. In ${exclusive}, the triggers exclude one another. In ${blocked}, a priority applies. The audit also covers ${x.batch.repairs.length} drafts corrected after review.`);
   el("screen").textContent = tr(
     `מתוך ${num(g.total_pairs)} זוגות אפשריים, ב־${num(g.shared_pairs)} יש קלט באותו שם וטיפוס. בדקנו אותם בהנחה שהקלט משותף. ב־${num(g.factored_pairs)} זוגות אפשר לשלב דוגמאות נפרדות כשהדגל המשותף היחיד כבוי. שם זהה אינו מוכיח זהות משפטית.`,
     `Of ${num(g.total_pairs)} possible pairs, ${num(g.shared_pairs)} share an input name and type. We tested what happens if these inputs refer to the same facts. For ${num(g.factored_pairs)} pairs we could combine individual witnesses with the sole shared flag set to false. A matching name does not establish a legal connection.`);
@@ -452,7 +476,7 @@ try {
   input.oninput = filter.onchange = () => { limit = 30; list(); };
   el("reset").onclick = () => { input.value = ""; filter.value = "reviewed"; filter.onchange(); };
   el("more").onclick = () => { limit += 50; list(expanded()); };
-  for (const [id,value] of [["all","rules"],["linked","linked"],["extended","extended"],["followup","followup"],["cohort","cohort"],["batch-rules","batchRules"],["batch-pairs","batchPairs"],["repairs","repairs"],["expansion","expansion"],["reviewed","reviewed"],["scoped","scoped"],["new-pairs","newPairs"],["new-rules","newRules"]]) {
+  for (const [id,value] of [["all","rules"],["added","added"],["revised","revised"],["wave","wave"],["linked","linked"],["extended","extended"],["followup","followup"],["cohort","cohort"],["batch-rules","batchRules"],["batch-pairs","batchPairs"],["repairs","repairs"],["expansion","expansion"],["reviewed","reviewed"],["scoped","scoped"],["new-pairs","newPairs"],["new-rules","newRules"]]) {
     el(id).onclick = () => {
       input.value = "";
       filter.value = value;

@@ -79,36 +79,45 @@ def search(drafts, triples):
     return count, conflicts
 
 
-def sensitivity(drafts, conflicts, code):
-    """Vary what is considered the same object. Never assert factual identity from a spelling."""
-    plans = {
-        "R3024225L297": (
+def review_plans():
+    """Order by published proof ID. New hypotheses need their own reviewed scope."""
+    return {
+        ("R3024225L297", "R3024225L300", "R3024225L310"): (
             (0,1), {"underEnduringPower":"enduringPower"}, set(), False,
             "For a single appointment, assume the act is under that same enduring power. "
             "The approvals now exclude the first trigger without needing the third draft."),
-        "R3098661L1170": (
+        ("R3098661L1170", "R3098661L1685", "R3098661L498"): (
             (0,1,2), {}, {"widthCm","depthCm"}, True,
             "Measure a stair landing, a mall passage and an external yard independently. "
             "The three triggers can coexist once measurements belong to their own objects."),
-        "R3102746L1158": (
+        ("R3102746L1158", "R3102746L2061", "R3102746L317"): (
             (0,1,2), {}, set(), False,
             "One vehicle, one permitted gross mass and one private passenger classification. "
             "The paid carriage trigger rules out a private passenger car. The new-driver draft "
             "then requires a commercial van at most 3,500 kg, but C1 paragraph (1) needs more. "
             "The pair controls are formal assignments. Some may not describe a registrable vehicle."),
-        "R3102746L2042": (
+        ("R3102746L2042", "R3102746L4676", "R3102746L4685"): (
             (0,2), {"grossWeightKg":"grossKg","isMotorVehicle":"motorVehicle"}, set(), False,
             "Use the same vehicle and permitted gross mass for class B and wheel chocks. "
             "At most 3,500 kg and above 5,000 kg already contradict each other before the lamp test."),
-        "R3102746L3283": (
+        ("R3102746L3283", "R3102746L4676", "R3102746L4685"): (
             (0,1,2), {"grossWeightKg":"grossKg","isMotorVehicle":"motorVehicle"}, {"trailerMass"}, True,
             "Use a light agricultural trailer and a separate motor vehicle. Only the lamp and "
             "wheel-chock requirements share that motor vehicle's permitted gross mass. "
-            "Their joint trigger can coexist with the trailer exemption.")
+            "Their joint trigger can coexist with the trailer exemption."),
+        ("R3088227L1712", "R3088227L1964", "R3088227L821"): (
+            (0,1,2), {}, {"boardApproved","meetingApproved"}, True,
+            "The board approves delegation (§121), and the general meeting approves a merger "
+            "with a petitioner holding 25% of the voting rights (§321). Neither approval covers "
+            "the material private offering (§274). Distinct approvals let all three triggers fire.")
     }
-    require({r["keys"][0] for r in conflicts} == plans.keys(), "Review new triple hypotheses")
+
+
+def sensitivity(drafts, conflicts, code):
+    """Vary what is considered the same object. Never assert factual identity from a spelling."""
+    plans = review_plans()
     for row in conflicts:
-        positions, aliases, split, possible, reason = plans[row["keys"][0]]
+        positions, aliases, split, possible, reason = plans[row["keys"]]
         keys = [row["keys"][i] for i in positions]
         s = z3.Solver()
         s.set(timeout=5000)
@@ -132,6 +141,10 @@ def sensitivity(drafts, conflicts, code):
             inputs[k] = vs
             calls.append(f"Draft.{k}.supports {' '.join(args)} = true")
             s.add(translate(d["when"],d["facts"],vs))
+        if keys[0] == "R3088227L1712":
+            s.add(inputs[keys[1]]["petitionerPercent"] == 25,
+                  z3.Not(inputs[keys[0]]["boardApproved"]),
+                  z3.Not(inputs[keys[0]]["meetingApproved"]))
         # Use physical dimensions in the two positive scope controls.
         if keys[0] == "R3098661L1170":
             s.add(inputs[keys[0]]["depthCm"] == 110, inputs[keys[2]]["depthCm"] == 150,
@@ -196,6 +209,10 @@ def run(dest):
     drafts, packets = read_all()
     triples = candidates(drafts)
     count, conflicts = search(drafts,triples)
+    reviewed = review_plans()
+    found = {r["keys"]:r for r in conflicts}
+    require(found.keys() == reviewed.keys() and len(found) == len(conflicts), "Review new triple hypotheses")
+    conflicts = [dict(found[keys], proof=i) for i,keys in enumerate(reviewed)]
     summary = dict(connected=len(triples), pairwise=count, minimal=len(conflicts),
                    participating=len({k for t in triples for k in t}))
     print(summary,flush=True)

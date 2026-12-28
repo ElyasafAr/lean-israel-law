@@ -158,6 +158,81 @@ CORRECTIONS = {key: mode for mode, keys in OVERRIDES.items() for key in keys}
 if len(CORRECTIONS) != sum(map(len, OVERRIDES.values())):
     raise ValueError('Duplicate mode override')
 
+# Secondary modal verbs can refer to another actor, a conditional permission
+# or a failed prerequisite. These overrides describe the actual positive
+# branch of each submitted predicate. The report includes the reason.
+REVIEWED = (
+    ('holds', 'Ineligibility describes the plea. The result concerns availability of a defence.',
+     ('R2933946L369').split()),
+    ('holds', 'Registration makes the ordinance applicable even where registration was optional.',
+     ('R3086841L50').split()),
+    ('holds', 'A potential restraint of competition triggers classification as a party to the arrangement.',
+     ('R3022225L119').split()),
+    ('holds', 'The result confirms compliance with the specified publication channels.',
+     ('R3022225L626').split()),
+    ('holds', 'The trigger identifies an administrative violation.',
+     ('R3038378L941').split()),
+    ('deny', 'The claimant loses the specified remedy or cannot recover on the stated ground.',
+     ('R2934229L218 R2934229L236 R2934229L437 R2966272L201 R2966272L378 R2966272L403 '
+      'R2971126L304 R3088227L2519').split()),
+    ('deny', 'The modeled actor lacks the exclusive professional right.',
+     ('R3087543L1018').split()),
+    ('right', 'The modeled effect is a scoped right or entitlement.',
+     ('R2933946L225 R2993521L296 R2993521L300 R3081404L49 R3088227L867 R3098664L1056 '
+      'R3099016L35 R3099016L46').split()),
+    ('exempt', 'The stated requirement is waived or is not yet binding.',
+     ('R2934229L311 R3024042L625 R3087543L774 R3102746L2349').split()),
+    ('excludes', 'The stated ground or requirement is inapplicable under these conditions.',
+     ('R2933946L197 R3085773L318 R3088227L565 R3098664L534').split()),
+    ('excludes', 'The disqualifying bar does not apply. Other conditions remain open.',
+     ('R3085773L214 R3087543L1187 R3087543L436').split()),
+    ('permit', 'The provision expressly authorizes the action subject to the conditions tested.',
+     ('R2966272L79 R2971126L736 R2971156L170 R2993521L106 R2993521L193 R2993521L552 '
+      'R2996768L322 R3038378L178 R3039498L125 R3080293L210 R3085768L124 R3085768L133 '
+      'R3085773L271 R3087543L690 R3088227L1818 R3088227L2351 R3098661L4673 R3098661L5185 '
+      'R3099001L105 R3099041L3816 R3099041L3902 R3099041L4995 R3099044L399 R3099044L435 '
+      'R3102746L2092 R3103918L2849 R3103918L4023').split()),
+    ('duty', 'The rule assigns the payment or expense to a specified party.',
+     ('R2935492L184 R2935492L255 R2935710L83 R2966272L253 R2993521L572 R2998976L35 '
+      'R3087543L795 R3088227L1629 R3099001L320 R3099039L215 R3099041L4944').split()),
+    ('duty', 'The rule assigns the obligation to the specified actor.',
+     ('R2932474L115 R2984883L97 R2996768L240 R2998978L67 R3081404L674 R3084725L1154 '
+      'R3085783L566 R3086841L405 R3086841L582 R3087543L273 R3088227L1202 R3088227L1211 '
+      'R3088227L1807 R3088227L2347 R3088227L3282 R3088227L466 R3088227L665 R3099039L1107 '
+      'R3099041L2880 R3099041L756 R3102746L4128').split()),
+    ('duty', 'The procedure requires the specified approval or safeguard.',
+     ('R2966913L206 R3086841L615 R3088227L1671 R3088227L1689 R3088227L1741 R3088227L2460 '
+      'R3088227L2484 R3088227L2488 R3098661L3934').split()),
+    ('forbid', 'The provision blocks the specified action under the modeled conditions.',
+     ('R2934229L428 R2934490L138 R2966272L314 R2966272L95 R2966913L249 R2971156L161 '
+      'R2996768L360 R3038378L392 R3039498L166 R3039498L180 R3039498L853 R3039498L902 '
+      'R3085773L53 R3087543L949 R3088207L970 R3088227L1426 R3088227L1845 R3088227L2416 '
+      'R3088227L681 R3088227L722 R3088227L731 R3088227L742 R3088227L762 R3099010L159 '
+      'R3099016L78 R3102746L2114 R3102746L2333 R3102746L475 R3102746L4843 R3102746L5095 '
+      'R3102746L956').split()),
+    ('forbid', 'The trigger captures a prohibited act performed without a required prerequisite.',
+     ('R3099039L1044 R3099039L1058 R3099039L1639 R3099039L509 R3099039L559 R3099039L567 '
+      'R3102746L1569 R3102746L2354 R3102746L2499 R3102746L2511 R3102746L5054 R3102746L5066 '
+      'R3102746L5106 R3102746L5112').split()),
+    ('excludes', 'The trigger captures an order exceeding 120 days, outside the stated power.',
+     ('R3099039L1083').split()),
+    ('excludes', 'The trigger captures a temporary licence exceeding the stated six-month power.',
+     ('R3102746L2463').split()),
+    ('excludes', 'The decision lacks reasons or a hearing. The stated basis for authority does not cover it.',
+     ('R3099039L1050').split()),
+    ('excludes', 'The modeled employee is acting outside the places specified by regulation.',
+     ('R3099039L1629').split()),
+    ('holds', 'The minister has already imposed the condition. The trigger reports missing proof.',
+     ('R3099039L1615').split()),
+)
+REASONS = {}
+for mode, reason, keys in REVIEWED:
+    for key in keys:
+        if key in CORRECTIONS:
+            raise ValueError(f'Duplicate mode override for {key}')
+        CORRECTIONS[key] = mode
+        REASONS[key] = reason
+
 # Hebrew letters, with final forms, in Unicode order. Only the mnemonic
 # uses transliteration. The original Unicode statement is always retained.
 LETTERS = str.maketrans(dict(zip('אבגדהוזחטיךכלםמןנסעףפץצקרשת',
@@ -173,7 +248,7 @@ def project(key, effect):
     match = MATCH.search(claim)
     mode, basis = (match.lastgroup, match[0]) if match else ('holds', 'whole proposition')
     if key in CORRECTIONS:
-        mode, basis = CORRECTIONS[key], f'reviewed override of {mode} ({basis})'
+        mode, basis = CORRECTIONS[key], REASONS.get(key, f'reviewed override of {mode} ({basis})')
     words = [w.translate(LETTERS) for w in re.findall('[a-z0-9א-ת]+', claim.lower()) if w not in OMIT]
     while len(words) > 1 and len('_'.join(words[:10])) > 80:
         words = words[:min(10, len(words)) - 1]

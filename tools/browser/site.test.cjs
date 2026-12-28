@@ -1376,7 +1376,18 @@ for (const language of ["he", "en"]) {
     const rows = p.locator("#audit-list details");
     assert.equal(await rows.count(), report.summary.baseline.open);
     await p.click("#audit-all");
-    assert.match(await p.innerText("#audit-count"), /7,615/);
+    assert.match(await p.innerText("#audit-count"), /10,639/);
+    await p.click("#audit-added");
+    assert.match(await p.innerText("#audit-count"), /3,024/);
+    await p.click("#audit-revised");
+    assert.match(await p.innerText("#audit-count"), /193/);
+    await rows.first().locator(":scope > summary").click();
+    await rows.first().locator(".audit-rule pre").first().waitFor();
+    assert.match(await rows.first().innerText(), /Revisions.lean/);
+    await p.click("#audit-wave");
+    assert.ok((await p.innerText("#audit-count")).endsWith(String(report.wave.pairs.length)));
+    await p.locator("#audit-trios summary").nth(5).click();
+    assert.match(await p.innerText("#audit-trios"), /scope5/);
     await p.click("#audit-followup");
     assert.ok((await p.innerText("#audit-count")).endsWith(String(report.followup.pairs.length)));
     await p.click("#audit-cohort");
@@ -1385,7 +1396,7 @@ for (const language of ["he", "en"]) {
     await p.click("#audit-extended");
     assert.ok((await p.innerText("#audit-count")).endsWith(String(report.extension.pairs.length)));
     await p.click("#audit-linked");
-    assert.match(await p.innerText("#audit-count"), /84/);
+    assert.match(await p.innerText("#audit-count"), /139/);
     await p.locator("#audit-timing button").first().click();
     assert.match(await p.innerText("#R3099043L1005"), /duringDay_both/);
     assert.match(await p.innerText("#R3099043L1005"), /Candidates.lean/);

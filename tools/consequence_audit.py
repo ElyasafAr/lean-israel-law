@@ -17,9 +17,9 @@ from rule_drafts import compile_rule, expression
 from validation import ROOT, require
 
 TRANSLATION_COMMIT = "4fd681fe9129f130003c508e6f3f1fe84b4cdbcc"
-SOURCE_COMMIT = "62a6dc133ee9ac91a64d9b6ce07f6ce043c40263"
-PROJECTIONS = ("zjoin.", "xlaw.", "xplan.", "ydeep.")
-LATER = {"joins", "extended", "planextra", "deeper"}
+SOURCE_COMMIT = "6526602137c7c11fd113586c817cd41b3e08dfff"
+PROJECTIONS = ("zjoin.", "xlaw.", "xplan.", "ydeep.", "zwave.")
+LATER = {"joins", "extended", "planextra", "deeper", "wave"}
 DIRECTORY = ROOT / "contributions/consequences"
 BITS = dict(duty={2}, forbid={0}, permit={1,2}, exempt={0,1},
             right={1}, deny={0}, holds={1}, excludes={0})
@@ -349,6 +349,24 @@ def apply_review(original, links, joins, filename="review.json"):
     return reviews
 
 
+def limit_checks(drafts, by_key, lines):
+    """The predicate detects an overrun even though the effect text describes the allowance."""
+    for key, limit in (("R3099039L1083",120), ("R3102746L2463",6)):
+        draft = drafts[key]
+        require(any(e.mode=="excludes" and not e.atom.startswith(PROJECTIONS)
+                    for e in by_key[key]), "Review overrun classification")
+        enabled, n = z3.Bool("enabled"), z3.Int("n")
+        trigger = translate(draft["when"], draft["facts"], dict(zip(draft["facts"],[enabled,n])))
+        solver = z3.Solver()
+        solver.add(n >= 0)
+        require(solver.check(trigger, n == limit+1) == z3.sat and
+                solver.check(trigger != z3.And(enabled, n > limit)) == z3.unsat,
+                "Overrun predicate changed")
+        lines.append(f"""theorem overrun_{key} (enabled : Bool) (n : Nat) :
+    Draft.{key}.supports enabled n = true ↔ (enabled = true ∧ {limit} < n) := by
+  simp [Draft.{key}.supports]""")
+
+
 def transition_check(drafts, lines):
     a, b = "R3079192L360", "R3079192L369"
     date = z3.Int("date")
@@ -392,6 +410,10 @@ def run(dest):
     digest = hashlib.sha256(json.dumps(drafts, sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     require(digest == (DIRECTORY/"expanded.sha256").read_text().strip(),
             "Review the expanded mappings, bindings and priorities before renewing expanded.sha256.")
+    from revision_screen import restore
+    changes = json.loads((DIRECTORY/"wave.json").read_bytes())
+    prior_corpus = restore(drafts, changes)
+    touched = set(changes["added"]).union(changes["revised"])
     previous = historical_drafts(drafts)
     batch = json.loads((DIRECTORY/"batch.json").read_text())
     additions = sorted(drafts.keys() - previous.keys())
@@ -480,7 +502,8 @@ def run(dest):
                      pairs=[p["id"] for p in prior],
                      results=Counter(p["verdict"] for p in prior))
     deep = [p for p in results if p["atom"].startswith("ydeep.")]
-    cut = len(results)-len(deep)
+    latest = [p for p in results if p["atom"].startswith("zwave.")]
+    cut = len(results)-len(deep)-len(latest)
     new = results[start+len(prior):cut]
     earlier = {k for p in results[:start+len(prior)] for k in p["keys"]}
     reached = {k for p in new for k in p["keys"]}
@@ -488,7 +511,7 @@ def run(dest):
                      additional=len(reached-earlier), touched=len(reached),
                      results=Counter((p["verdict"] for p in new), open=0))
     previous_keys = {k for p in results[:cut] for k in p["keys"]}
-    subjects = drafts.keys() - previous_keys
+    subjects = prior_corpus.keys() - previous_keys
     require(len(subjects) == 6950 and cut == 606, "Changed follow-up cohort")
     require(all(subjects.intersection(p["keys"]) for p in deep), "Expected a previously unmatched draft")
     reached = subjects.intersection(k for p in deep for k in p["keys"])
@@ -497,7 +520,25 @@ def run(dest):
                     results=Counter((p["verdict"] for p in deep),open=0))
     for k in subjects:
         records[k]["followup"] = "mapped" if k in reached else "unmatched"
+    existing = results[:cut+len(deep)]
+    require(len(existing)==869 and all(touched.intersection(p["keys"]) for p in latest),
+            "Unexpected comparison scope")
+    prior_keys = {k for p in existing for k in p["keys"]}
+    wave_keys = {k for p in latest for k in p["keys"]}
+    mapped = prior_keys | wave_keys
+    wave = dict(previous=changes["previous"], previousDigest=changes["previousDigest"],
+                added=changes["added"], revised=sorted(changes["revised"]),
+                pairs=[p["id"] for p in latest],
+                replayed=[p["id"] for p in existing if touched.intersection(p["keys"])],
+                previousCoverage=len(prior_keys), additional=len(wave_keys-prior_keys),
+                mappedAdded=len(mapped.intersection(changes["added"])),
+                mappedRevised=len(mapped.intersection(changes["revised"])),
+                results=Counter((p["verdict"] for p in latest),open=0))
+    for k in touched:
+        records[k]["change"] = "revised" if k in changes["revised"] else "added"
+        records[k]["priorityAssessment"] = "compared" if k in mapped else "no_opposing_mapping"
     transition_check(drafts, lines)
+    limit_checks(drafts, by_key, lines)
     opposed = {tuple(sorted(r["keys"])) for r in results}
     require(len(opposed) == len(results), "Ambiguous pair permalink")
     for link in links:
@@ -525,7 +566,7 @@ def run(dest):
                    results=Counter((r["verdict"] for r in results), open=0))
     print(json.dumps(summary,indent=2),flush=True)
     subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=1800)
-    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,extension=extension,followup=followup,expansion=expansion,update=update,rules=records,pairs=results,links=links,bindings=joins,
+    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,wave=wave,extension=extension,followup=followup,expansion=expansion,update=update,rules=records,pairs=results,links=links,bindings=joins,
                   z3=z3.get_version_string(),lean=(ROOT/"lean-toolchain").read_text().strip())
     (dest/"audit.json").write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 
