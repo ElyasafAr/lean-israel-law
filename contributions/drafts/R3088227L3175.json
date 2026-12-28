@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L3175:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בחברה ציבורית ובחברה פרטית שהיא חברת איגרות חוב לא יכהנו כדירקטורים מי שכפופים למנהל הכללי, במישרין או בעקיפין, למעט דירקטור שהוא נציג עובדים, אם קיימת בחברה נציגות לעובדים",
+  "effect": "A person subordinate to the general manager may not serve as a director of this company.",
+  "limits": "Covers only the first sentence of the section (lines 3175-3176). Assumes 'public company' and 'private company that is a debenture company' are the covered categories, and that the company is one of them. 'Subordinate to the general manager, directly or indirectly' is treated as a single Bool fact; the Hebrew does not define the reporting line needed, so the reading is left to the user. Employee-representative exception applies only if the company has employee representation (companyHasEmployeeReps). The second sentence (a director of a company controlled by a public or debenture company may serve as director of that same company) is modelled as a separate exception via directorOfControlledCompany; its exact scope is not checked. Unresolved: the schedule is titled recommended corporate governance provisions, and the binding force of this 'may not serve' wording depends on the schedule's comply-or-explain mechanism in §1 of the schedule and the Companies Law, which is not checked here. Ignores other appointment rules (e.g. §239, §240) and any articles of association that differ.",
+  "facts": {
+    "coveredCompany": "Bool",
+    "subordinateToGM": "Bool",
+    "employeeRepresentative": "Bool",
+    "companyHasEmployeeReps": "Bool",
+    "directorOfControlledCompany": "Bool"
+  },
+  "when": "coveredCompany and subordinateToGM and not (employeeRepresentative and companyHasEmployeeReps) and not directorOfControlledCompany",
+  "requires": "coveredCompany and subordinateToGM",
+  "examples": [
+    {
+      "input": {
+        "coveredCompany": true,
+        "subordinateToGM": true,
+        "employeeRepresentative": false,
+        "companyHasEmployeeReps": false,
+        "directorOfControlledCompany": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredCompany": true,
+        "subordinateToGM": true,
+        "employeeRepresentative": true,
+        "companyHasEmployeeReps": true,
+        "directorOfControlledCompany": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredCompany": true,
+        "subordinateToGM": true,
+        "employeeRepresentative": true,
+        "companyHasEmployeeReps": false,
+        "directorOfControlledCompany": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredCompany": true,
+        "subordinateToGM": false,
+        "employeeRepresentative": false,
+        "companyHasEmployeeReps": false,
+        "directorOfControlledCompany": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredCompany": false,
+        "subordinateToGM": true,
+        "employeeRepresentative": false,
+        "companyHasEmployeeReps": false,
+        "directorOfControlledCompany": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredCompany": true,
+        "subordinateToGM": true,
+        "employeeRepresentative": false,
+        "companyHasEmployeeReps": false,
+        "directorOfControlledCompany": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredCompany": true,
+        "subordinateToGM": true,
+        "employeeRepresentative": true,
+        "companyHasEmployeeReps": false,
+        "directorOfControlledCompany": true
+      },
+      "supports": false
+    }
+  ]
+}
