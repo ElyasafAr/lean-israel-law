@@ -1,0 +1,70 @@
+{
+  "source": "R3085768L92:2d6d6381907852a0e6678db4a9f017f06b2680ad098e998da62ed9eafeef67f1",
+  "quote": "נדחתה התובענה או פקע הצו הזמני, יהיה בית המשפט הדן בתובענה רשאי להורות על חילוט הערבון, כולו או מקצתו, לטובת מי שניתן נגדו צו לפי [[סעיפים 16]] [[או 17]], אם שוכנע שבקשת הצו לא היתה סבירה בנסיבות הענין",
+  "effect": "The court may order forfeiture of the deposit for the benefit of the person against whom the interim order was issued.",
+  "limits": "Discretionary power (\"may\"), not a duty; the formula captures only the power, not whether the court will use it. Applies only to interim orders under §16 or §17 and to a deposit given under §19(א). Assumes the deposit was actually made. 'Unreasonable' is a judicial finding of fact, which the model treats as a Bool. Does not model partial forfeiture (\"כולו או מקצתו\"), the case of a bank guarantee instead of cash, the §19(ב) increase, or several beneficiaries. Actual harm is not required (the statute says so), so no fact models harm. §19(ד) preserves a separate damages claim, which this draft does not address. Amounts are assumed to be within the 1,000 to 25,000 NIS range of §19(א). The text is taken from the 2026 amendment as pinned; the scaffold does not confirm whether later amendments exist.",
+  "facts": {
+    "interimOrderUnder16or17": "Bool",
+    "claimDismissedOrOrderExpired": "Bool",
+    "applicationUnreasonable": "Bool",
+    "bondAmount": "Nat"
+  },
+  "when": "interimOrderUnder16or17 and claimDismissedOrOrderExpired and applicationUnreasonable and bondAmount > 0",
+  "requires": "interimOrderUnder16or17",
+  "examples": [
+    {
+      "input": {
+        "interimOrderUnder16or17": true,
+        "claimDismissedOrOrderExpired": true,
+        "applicationUnreasonable": true,
+        "bondAmount": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimOrderUnder16or17": true,
+        "claimDismissedOrOrderExpired": true,
+        "applicationUnreasonable": true,
+        "bondAmount": 25000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interimOrderUnder16or17": true,
+        "claimDismissedOrOrderExpired": false,
+        "applicationUnreasonable": true,
+        "bondAmount": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimOrderUnder16or17": true,
+        "claimDismissedOrOrderExpired": true,
+        "applicationUnreasonable": false,
+        "bondAmount": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimOrderUnder16or17": true,
+        "claimDismissedOrOrderExpired": true,
+        "applicationUnreasonable": true,
+        "bondAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interimOrderUnder16or17": false,
+        "claimDismissedOrOrderExpired": true,
+        "applicationUnreasonable": true,
+        "bondAmount": 5000
+      },
+      "supports": false
+    }
+  ]
+}
