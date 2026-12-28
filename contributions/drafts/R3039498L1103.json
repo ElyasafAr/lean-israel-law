@@ -1,0 +1,71 @@
+{
+  "source": "R3039498L1103:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "שמו של המפר - ככל שהמפר הוא תאגיד",
+  "effect": "The supervisor must publish the violator's name when a sanction was imposed under this chapter and the violator is a corporation.",
+  "limits": "Covers only the corporate-name duty in §104(a)(6) for a sanction imposed under chapter 14. Treats 'sanctionImposed' as a sanction imposed under this chapter, and treats the supervisor as the regulator named in the chapter. The FOI exemption in §104(d) is modeled as a single Bool input (nameBarredByFoi), which is a real-world fact to be determined by the supervisor, not by this rule. Omitted: §104(a) general publication on the Bank of Israel website and transparency duty; §104(b) publication of appeals; §104(c), which lets the supervisor publish an individual's name at discretion (not modeled because the effect concerns corporations only); §104(e) four-year publication period for corporations and two-year for individuals; §104(f) Governor's power to set further publication methods. Does not address whether a sanction later reduced or overturned on appeal requires removal of the name. Unresolved: whether the §104(d) FOI bar could ever apply to a corporation's name; the rule treats it as a valid override when true. A failed test leaves other grounds open.",
+  "facts": {
+    "sanctionImposed": "Bool",
+    "violatorIsCorporation": "Bool",
+    "nameBarredByFoi": "Bool"
+  },
+  "when": "sanctionImposed and violatorIsCorporation and not nameBarredByFoi",
+  "requires": "sanctionImposed",
+  "examples": [
+    {
+      "input": {
+        "sanctionImposed": true,
+        "violatorIsCorporation": true,
+        "nameBarredByFoi": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "violatorIsCorporation": false,
+        "nameBarredByFoi": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "violatorIsCorporation": true,
+        "nameBarredByFoi": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "violatorIsCorporation": true,
+        "nameBarredByFoi": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "violatorIsCorporation": false,
+        "nameBarredByFoi": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": true,
+        "violatorIsCorporation": false,
+        "nameBarredByFoi": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposed": false,
+        "violatorIsCorporation": true,
+        "nameBarredByFoi": true
+      },
+      "supports": false
+    }
+  ]
+}
