@@ -1,0 +1,71 @@
+{
+  "source": "R3088227L1715:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "סך קולות המתנגדים מקרב בעלי המניות האמורים בפסקת משנה (א) לא עלה על שיעור של שני אחוזים מכלל זכויות ההצבעה בחברה",
+  "effect": "For a transaction within §270(4), opposition from non-interested shareholders that does not exceed 2% of the company's voting rights satisfies the general-meeting condition in §275(a)(3).",
+  "limits": "Covers only the alternative in §275(a)(3)(b), which is one of two alternatives joined by 'ובלבד שיתקיים אחד מאלה'. It does not establish the other alternative (majority of non-interested votes cast under (a)(3)(a)), nor the board or audit/compensation committee approvals in §275(a)(1)-(2), which are separate requirements. The text of §270(4) is not in the passage, so the controllingTransaction fact is taken as the passage's own trigger and its contents are assumed. The minister may set a different percentage under §275(b), so the 2% figure is the statutory default and may not apply if such a regulation exists; this draft does not check for one. The rule does not cover §270(4A) transactions under §275(c). Distribution review under §275(d), time limits under §275(a1), and the rule for the 'מנין' and voting-rights counts are not modelled. 'Did not exceed' is read as less than or equal to. The company's total voting rights are taken as the denominator as the text says 'מכלל זכויות ההצבעה בחברה'. The issue number for 'Closes #N' was not provided.",
+  "facts": {
+    "controllingTransaction": "Bool",
+    "opposingVotes": "Nat",
+    "companyVotingRights": "Nat"
+  },
+  "when": "controllingTransaction and companyVotingRights > 0 and opposingVotes * 100 <= companyVotingRights * 2",
+  "requires": "companyVotingRights > 0",
+  "examples": [
+    {
+      "input": {
+        "controllingTransaction": true,
+        "opposingVotes": 2,
+        "companyVotingRights": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controllingTransaction": true,
+        "opposingVotes": 3,
+        "companyVotingRights": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controllingTransaction": true,
+        "opposingVotes": 0,
+        "companyVotingRights": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controllingTransaction": true,
+        "opposingVotes": 20,
+        "companyVotingRights": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controllingTransaction": true,
+        "opposingVotes": 21,
+        "companyVotingRights": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controllingTransaction": true,
+        "opposingVotes": 0,
+        "companyVotingRights": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controllingTransaction": false,
+        "opposingVotes": 5,
+        "companyVotingRights": 1000
+      },
+      "supports": false
+    }
+  ]
+}
