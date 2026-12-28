@@ -1,0 +1,137 @@
+{
+  "source": "R3022225L116:82800399b2a39e4788cf5d0dcd437f85bf094e265dfb6c752bd6693ef0d0abe2",
+  "quote": "לא יהיה אדם צד להסדר כובל, כולו או מקצתו, אלא אם כן קיבל מאת בית הדין אישור",
+  "effect": "Being a party to a restrictive arrangement without valid authorization breaches the section 4 prohibition.",
+  "limits": "Covers only the core prohibition in section 4. Assumes 'restrictive arrangement' (הסדר כובל) is satisfied as defined in sections 1-2, which are not modeled; isRestrictiveArrangement is an input. Authorization is simplified to a set of Bool flags: court approval under section 9, interim permit under section 13, exemption under section 14, and class exemption under section 15A. Time limits, scope limits, revocation, and the exact content of each authorization are not modeled. Conditions are treated as one flag pair (conditionsAttached, conditionsMet); the text says conditioned authorizations have no effect unless their conditions are met, and this draft does not check whether conditions were met in time or what they require. Section 6 (adapting business conduct to a known arrangement) and sections 5 and 10 are not modeled. Penalties and enforcement are excluded. Whether the 'whole or part' wording covers partial participation in every case is treated as given by the text. A failed test leaves other grounds open.",
+  "facts": {
+    "isRestrictiveArrangement": "Bool",
+    "isPartyToArrangement": "Bool",
+    "courtApproval": "Bool",
+    "interimPermit": "Bool",
+    "exemption": "Bool",
+    "classExemption": "Bool",
+    "conditionsAttached": "Bool",
+    "conditionsMet": "Bool"
+  },
+  "when": "isRestrictiveArrangement and isPartyToArrangement and not ((courtApproval or interimPermit or exemption or classExemption) and (not conditionsAttached or conditionsMet))",
+  "requires": "isRestrictiveArrangement",
+  "examples": [
+    {
+      "input": {
+        "isRestrictiveArrangement": true,
+        "isPartyToArrangement": true,
+        "courtApproval": false,
+        "interimPermit": false,
+        "exemption": false,
+        "classExemption": false,
+        "conditionsAttached": false,
+        "conditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRestrictiveArrangement": true,
+        "isPartyToArrangement": true,
+        "courtApproval": true,
+        "interimPermit": false,
+        "exemption": false,
+        "classExemption": false,
+        "conditionsAttached": false,
+        "conditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRestrictiveArrangement": true,
+        "isPartyToArrangement": true,
+        "courtApproval": true,
+        "interimPermit": false,
+        "exemption": false,
+        "classExemption": false,
+        "conditionsAttached": true,
+        "conditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRestrictiveArrangement": true,
+        "isPartyToArrangement": true,
+        "courtApproval": true,
+        "interimPermit": false,
+        "exemption": false,
+        "classExemption": false,
+        "conditionsAttached": true,
+        "conditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRestrictiveArrangement": true,
+        "isPartyToArrangement": false,
+        "courtApproval": false,
+        "interimPermit": false,
+        "exemption": false,
+        "classExemption": false,
+        "conditionsAttached": false,
+        "conditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRestrictiveArrangement": false,
+        "isPartyToArrangement": true,
+        "courtApproval": false,
+        "interimPermit": false,
+        "exemption": false,
+        "classExemption": false,
+        "conditionsAttached": false,
+        "conditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRestrictiveArrangement": true,
+        "isPartyToArrangement": true,
+        "courtApproval": false,
+        "interimPermit": false,
+        "exemption": false,
+        "classExemption": true,
+        "conditionsAttached": false,
+        "conditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRestrictiveArrangement": true,
+        "isPartyToArrangement": true,
+        "courtApproval": false,
+        "interimPermit": true,
+        "exemption": false,
+        "classExemption": false,
+        "conditionsAttached": true,
+        "conditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRestrictiveArrangement": true,
+        "isPartyToArrangement": true,
+        "courtApproval": false,
+        "interimPermit": false,
+        "exemption": true,
+        "classExemption": false,
+        "conditionsAttached": false,
+        "conditionsMet": false
+      },
+      "supports": false
+    }
+  ]
+}
