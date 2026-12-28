@@ -1369,6 +1369,29 @@ for (const language of ["he", "en"]) {
 }
 
 for (const language of ["he", "en"]) {
+  test(language + " candidate review links scope tests and modeled priorities", async t => {
+    const p = await open(t, language, "consequences.html?lead=27621");
+    await p.waitForSelector("#audit-lead-panel[open]");
+    const leads = p.locator("#audit-lead-list > details");
+    assert.equal(await leads.count(), 1);
+    assert.match(await leads.first().innerText(), /release01_27621/);
+    await p.click("#audit-lead-reset");
+    assert.match(await p.innerText("#audit-lead-count"), /1,338/);
+    await p.selectOption("#audit-lead-filter", "priority");
+    assert.equal(await leads.count(), 6);
+    await leads.first().locator(":scope > summary").click();
+    assert.match(await leads.first().innerText(), /Conversion.ownChangeOnly/);
+    await leads.first().locator(".audit-shortcuts button").click();
+    assert.match(await p.innerText("#audit-list"), /override1156|override115[789]|override116[01]/);
+    await p.selectOption("#audit-lead-filter", "unresolved");
+    assert.equal(await leads.count(), 2);
+    await p.fill("#audit-lead-query", "#6061");
+    await leads.first().locator(":scope > summary").click();
+    assert.match(await leads.first().innerText(), /wageScope6061/);
+    await p.setViewportSize({width:375,height:800});
+    await checkLayout(p);
+  });
+
   test(language + " consequence audit traces conflicts to evidence and source drafts", async t => {
     const p = await open(t, language, "consequences.html");
     await p.waitForSelector("#audit-results:not([hidden])");

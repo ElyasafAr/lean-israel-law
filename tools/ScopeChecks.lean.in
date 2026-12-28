@@ -27,3 +27,26 @@ theorem grossAndPayable (hearing ownUse applicable sameFee samePurpose noOther :
   cases hearing <;> cases ownUse <;>
     simp [amendmentAmounts, within76, Draft.R3098661L7956.supports,
       Draft.R3098661L7980.supports, survives]
+
+/- In the 2009/2022 hotel conversion example, varying all five work dates
+   independently cannot disable any item except through its own change.
+   A date of 0 denotes no such work. The case for each numbered item is
+   independent of the decision dates used for the solver witnesses. -/
+namespace Conversion
+
+def kept (item door stairs shaft lift water : Nat) : Bool :=
+  survives
+    (R3098661L4661_zfocus__conversion_fire_item true 20090101 20090201 true 20220101 true false).triggered
+    [(R3098661L4679_zfocus__conversion_fire_item true 20090101 true false item door stairs shaft lift water).triggered]
+
+theorem ownChangeOnly (door stairs shaft lift water : Nat) :
+    (kept 2 door stairs shaft lift water = decide (door ≤ 20210523)) ∧
+    (kept 3 door stairs shaft lift water = decide (stairs ≤ 20210523)) ∧
+    (kept 4 door stairs shaft lift water = decide (shaft ≤ 20210523)) ∧
+    (kept 5 door stairs shaft lift water = decide (lift ≤ 20210523)) ∧
+    (kept 6 door stairs shaft lift water = decide (water ≤ 20210523)) := by
+  simp [kept, survives, R3098661L4661_zfocus__conversion_fire_item,
+        R3098661L4679_zfocus__conversion_fire_item, Draft.R3098661L4661.supports,
+        Draft.R3098661L4679.supports] <;> grind
+
+end Conversion
