@@ -1,0 +1,115 @@
+{
+  "source": "R3082725L941:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "נפסל אדם בידי בית משפט לפי הוראות [[פקודת התעבורה]], מלהחזיק ברישיון נהיגה, רשאי בית המשפט לפסול את אותו אדם גם מלהחזיק ברישיון לנהיגת רכבת מקומית, בתקופת תוקפה של הפסילה מהחזקה ברישיון הנהיגה ברכב, כולה או חלקה.",
+  "effect": "The court may also disqualify this person from holding a local railway driving licence, for a period within the road disqualification.",
+  "limits": "Assume court disqualification under the Traffic Ordinance. Start offset is nonnegative days from the start of that road ban. Both periods use whole days with the end excluded. Compare six days ending at expiry with six ending later or entirely after the ban. Zero duration fails. The power is discretionary.",
+  "facts": {
+    "roadDisqualifiedByCourt": "Bool",
+    "roadDays": "Nat",
+    "railDays": "Nat",
+    "railStartOffsetDays": "Nat"
+  },
+  "when": "roadDisqualifiedByCourt and railDays > 0 and railStartOffsetDays + railDays <= roadDays",
+  "requires": "roadDays > 0",
+  "examples": [
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 12,
+        "railDays": 6,
+        "railStartOffsetDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 12,
+        "railDays": 12,
+        "railStartOffsetDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 12,
+        "railDays": 13,
+        "railStartOffsetDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": false,
+        "roadDays": 12,
+        "railDays": 6,
+        "railStartOffsetDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 0,
+        "railDays": 0,
+        "railStartOffsetDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 5,
+        "railDays": 1,
+        "railStartOffsetDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 3,
+        "railDays": 5,
+        "railStartOffsetDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 12,
+        "railDays": 6,
+        "railStartOffsetDays": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 12,
+        "railDays": 6,
+        "railStartOffsetDays": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 12,
+        "railDays": 6,
+        "railStartOffsetDays": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadDisqualifiedByCourt": true,
+        "roadDays": 12,
+        "railDays": 0,
+        "railStartOffsetDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
