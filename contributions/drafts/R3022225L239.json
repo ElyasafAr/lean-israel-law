@@ -1,0 +1,79 @@
+{
+  "source": "R3022225L239:82800399b2a39e4788cf5d0dcd437f85bf094e265dfb6c752bd6693ef0d0abe2",
+  "quote": "אי מתן הודעה כאמור תוך שלושים הימים האמורים דינו כהודעה על הסכמה",
+  "effect": "Silence after thirty days counts as consent to the merger.",
+  "limits": "Assumes the merger notice was filed under §20(א) and that the fee under §20(ד) was paid; the passage does not say whether an unpaid fee prevents the clock from starting. The clock is assumed to start when notice has been received from all merging companies. The passage does not state the day-counting convention, so the boundary at exactly 30 days is read as still within the period. Extensions under §20(ב1) and §38 are treated as a single input; §38 is not in the pinned section, so its scope is unverified. A decision issued after the 30 days is not modeled. The passage does not say whether a deemed consent must be published under §21(b) or can be appealed under §22(b); those questions are unresolved and outside this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "allCompaniesNotified": "Bool",
+    "daysSinceNotice": "Nat",
+    "periodExtended": "Bool",
+    "decisionIssued": "Bool"
+  },
+  "when": "allCompaniesNotified and daysSinceNotice > 30 and not periodExtended and not decisionIssued",
+  "requires": "allCompaniesNotified",
+  "examples": [
+    {
+      "input": {
+        "allCompaniesNotified": true,
+        "daysSinceNotice": 31,
+        "periodExtended": false,
+        "decisionIssued": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "allCompaniesNotified": true,
+        "daysSinceNotice": 30,
+        "periodExtended": false,
+        "decisionIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "allCompaniesNotified": true,
+        "daysSinceNotice": 45,
+        "periodExtended": true,
+        "decisionIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "allCompaniesNotified": true,
+        "daysSinceNotice": 40,
+        "periodExtended": false,
+        "decisionIssued": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "allCompaniesNotified": false,
+        "daysSinceNotice": 40,
+        "periodExtended": false,
+        "decisionIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "allCompaniesNotified": true,
+        "daysSinceNotice": 10,
+        "periodExtended": false,
+        "decisionIssued": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "allCompaniesNotified": true,
+        "daysSinceNotice": 60,
+        "periodExtended": true,
+        "decisionIssued": false
+      },
+      "supports": false
+    }
+  ]
+}
