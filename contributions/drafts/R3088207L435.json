@@ -1,0 +1,87 @@
+{
+  "source": "R3088207L435:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
+  "quote": "להיכנס למקום שיש לו יסוד סביר להניח שקיים בו מאגר מידע או שנעשה בו שימוש במאגר מידע, ובלבד שלא ייכנס למקום המשמש למגורים אלא על פי צו של בית משפט.",
+  "effect": "The inspector may enter the place under this clause.",
+  "limits": "Covers only the entry power in clause (4) of section 23י(a). Assumes the inspector is authorized under the enforcement provisions in Chapter Simon A and acts for oversight of the listed duties. Does not model the identification duty in section 23יא, which limits when powers may be used, or the notice duty in 23י(b). Treats 'reasonable grounds' as a factual input rather than defining it. 'Residential place' is taken as a plain factual flag. Court orders are modeled as a simple Bool, with no detail on issuance. Other inspection powers in 23י(a)(1)-(3) are not covered. A failed test leaves other grounds open.",
+  "facts": {
+    "inspectorAuthorized": "Bool",
+    "oversightPurpose": "Bool",
+    "databaseGrounds": "Bool",
+    "placeIsResidential": "Bool",
+    "courtOrder": "Bool"
+  },
+  "when": "inspectorAuthorized and oversightPurpose and databaseGrounds and (not placeIsResidential or courtOrder)",
+  "requires": "inspectorAuthorized and oversightPurpose",
+  "examples": [
+    {
+      "input": {
+        "inspectorAuthorized": true,
+        "oversightPurpose": true,
+        "databaseGrounds": true,
+        "placeIsResidential": false,
+        "courtOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorAuthorized": true,
+        "oversightPurpose": true,
+        "databaseGrounds": true,
+        "placeIsResidential": true,
+        "courtOrder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorAuthorized": true,
+        "oversightPurpose": true,
+        "databaseGrounds": true,
+        "placeIsResidential": true,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorAuthorized": true,
+        "oversightPurpose": true,
+        "databaseGrounds": false,
+        "placeIsResidential": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorAuthorized": false,
+        "oversightPurpose": true,
+        "databaseGrounds": true,
+        "placeIsResidential": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorAuthorized": true,
+        "oversightPurpose": false,
+        "databaseGrounds": true,
+        "placeIsResidential": false,
+        "courtOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorAuthorized": true,
+        "oversightPurpose": true,
+        "databaseGrounds": false,
+        "placeIsResidential": true,
+        "courtOrder": true
+      },
+      "supports": false
+    }
+  ]
+}
