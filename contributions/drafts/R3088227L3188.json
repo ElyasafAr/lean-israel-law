@@ -1,0 +1,95 @@
+{
+  "source": "R3088227L3188:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "דירקטורים חיצוניים בחברה ציבורית ימונו באסיפה הכללית ברוב קולות, ובלבד שהתקיימו כל אלה",
+  "effect": "An external director of a public company is appointed by majority vote under this rule, displacing the default of section 239(b), when the counted majority, the minority support threshold and the independence test all hold.",
+  "limits": "Assumes the appointment is made at a general meeting and that section 239(b) is the default being displaced. 'Majority' is read as more counted votes for than against, with controller, interested-party votes and abstentions excluded per clause (1); the tie and quorum rules are not modelled. The 2% test is applied to total voting rights as in clause (2), and the 'personal interest not arising from the controller' carve-out is not modelled. Clause (3) is flattened into one Bool; the definitions of related or competing shareholder and affiliation, the two-year look-back, and the minister's exemptions are not modelled. Clause (3) is treated as a single condition even though it has sub-parts. Only the appointment vote is covered, not director qualifications or other conditions in the Companies Law. A failed test leaves other grounds open.",
+  "facts": {
+    "publicCompany": "Bool",
+    "externalDirectorAppointment": "Bool",
+    "countedFor": "Nat",
+    "countedAgainst": "Nat",
+    "minoritySupportBp": "Nat",
+    "independenceTestMet": "Bool"
+  },
+  "when": "publicCompany and externalDirectorAppointment and countedFor > countedAgainst and minoritySupportBp > 200 and independenceTestMet",
+  "requires": "minoritySupportBp > 200",
+  "examples": [
+    {
+      "input": {
+        "publicCompany": true,
+        "externalDirectorAppointment": true,
+        "countedFor": 500,
+        "countedAgainst": 300,
+        "minoritySupportBp": 250,
+        "independenceTestMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "externalDirectorAppointment": true,
+        "countedFor": 500,
+        "countedAgainst": 300,
+        "minoritySupportBp": 200,
+        "independenceTestMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "externalDirectorAppointment": true,
+        "countedFor": 401,
+        "countedAgainst": 400,
+        "minoritySupportBp": 201,
+        "independenceTestMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "externalDirectorAppointment": true,
+        "countedFor": 300,
+        "countedAgainst": 300,
+        "minoritySupportBp": 250,
+        "independenceTestMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": false,
+        "externalDirectorAppointment": true,
+        "countedFor": 500,
+        "countedAgainst": 100,
+        "minoritySupportBp": 300,
+        "independenceTestMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "externalDirectorAppointment": false,
+        "countedFor": 500,
+        "countedAgainst": 100,
+        "minoritySupportBp": 300,
+        "independenceTestMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicCompany": true,
+        "externalDirectorAppointment": true,
+        "countedFor": 500,
+        "countedAgainst": 100,
+        "minoritySupportBp": 300,
+        "independenceTestMet": false
+      },
+      "supports": false
+    }
+  ]
+}
