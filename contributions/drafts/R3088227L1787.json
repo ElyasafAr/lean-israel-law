@@ -1,0 +1,70 @@
+{
+  "source": "R3088227L1787:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "הדירקטוריון רשאי להנפיק או להקצות מניות וניירות ערך אחרים, המירים או ניתנים למימוש למניות, עד גבול הון המניות הרשום של החברה",
+  "effect": "The board may issue or allot shares and convertible or exercisable securities, provided the total stays within the registered share capital.",
+  "limits": "Assumes the company is governed by the Companies Law, 5759-1999 (the Israeli Companies Law). Counts convertible and exercisable securities as if already converted, per the same subsection. Does not cover delegation to a board committee, the CEO, or others under subsection (ב). Does not address whether the articles of association, a general meeting, or other approvals are required. Does not address the prohibition in §289א on issuing or allotting securities to a category of persons that the section describes. The Hebrew term 'הון המניות הרשום' is read as the registered share capital in the company's records. Only the total-within-limit condition is modeled, not the full mechanics of issuance. A failed test leaves other grounds open.",
+  "facts": {
+    "governedByCompaniesLaw": "Bool",
+    "boardResolves": "Bool",
+    "sharesAfter": "Nat",
+    "registeredCapital": "Nat"
+  },
+  "when": "governedByCompaniesLaw and boardResolves and sharesAfter <= registeredCapital",
+  "requires": "governedByCompaniesLaw",
+  "examples": [
+    {
+      "input": {
+        "governedByCompaniesLaw": true,
+        "boardResolves": true,
+        "sharesAfter": 100,
+        "registeredCapital": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "governedByCompaniesLaw": true,
+        "boardResolves": true,
+        "sharesAfter": 101,
+        "registeredCapital": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governedByCompaniesLaw": true,
+        "boardResolves": true,
+        "sharesAfter": 60,
+        "registeredCapital": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "governedByCompaniesLaw": true,
+        "boardResolves": false,
+        "sharesAfter": 50,
+        "registeredCapital": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governedByCompaniesLaw": false,
+        "boardResolves": true,
+        "sharesAfter": 50,
+        "registeredCapital": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "governedByCompaniesLaw": true,
+        "boardResolves": true,
+        "sharesAfter": 1,
+        "registeredCapital": 0
+      },
+      "supports": false
+    }
+  ]
+}
