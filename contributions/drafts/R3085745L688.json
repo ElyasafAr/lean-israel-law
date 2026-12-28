@@ -1,0 +1,117 @@
+{
+  "source": "R3085745L688:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "חברה שערב יום התחילה היה בידה רישיון סליקה כהגדרתו [[בסעיף 36ט לחוק הבנקאות (רישוי)]] כנוסחו ערב יום התחילה, רשאית להמשיך בעיסוקה לפי הרישיון האמור, אף שאין בידה רישיון שירותי תשלום, עד תום 18 חודשים מיום התחילה",
+  "effect": "A company that held a clearing license on the commencement day may keep operating under that license without a payment services license until 18 months after commencement.",
+  "limits": "Covers only subsection (ג). Assumes the company held the clearing license as defined in section 36ט of the banking licensing law in its pre-commencement wording, and that clearingLicenseAtCommencement reflects that. Treats 'חברה' as a company. Models the three conditions as Bool facts: notice given in the manner the Authority prescribes, application filed within six months, and the Authority's confirmation received to its satisfaction. Does not model whether the clearing license stayed valid during the period, whether the Authority can end the permission earlier, or any exception or rule outside subsection (ג), including the general rule in section 2. Does not cover subsections (א), (ב), (ד) or others. The 18-month count runs from the commencement date. A failed test leaves other grounds open.",
+  "facts": {
+    "clearingLicenseAtCommencement": "Bool",
+    "isCompany": "Bool",
+    "noticeGiven": "Bool",
+    "applicationWithin6Months": "Bool",
+    "applicationConfirmed": "Bool",
+    "monthsSinceCommencement": "Nat"
+  },
+  "when": "clearingLicenseAtCommencement and isCompany and noticeGiven and applicationWithin6Months and applicationConfirmed and monthsSinceCommencement <= 18",
+  "requires": "applicationWithin6Months",
+  "examples": [
+    {
+      "input": {
+        "clearingLicenseAtCommencement": true,
+        "isCompany": true,
+        "noticeGiven": true,
+        "applicationWithin6Months": true,
+        "applicationConfirmed": true,
+        "monthsSinceCommencement": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "clearingLicenseAtCommencement": true,
+        "isCompany": true,
+        "noticeGiven": true,
+        "applicationWithin6Months": true,
+        "applicationConfirmed": true,
+        "monthsSinceCommencement": 18
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "clearingLicenseAtCommencement": true,
+        "isCompany": true,
+        "noticeGiven": true,
+        "applicationWithin6Months": true,
+        "applicationConfirmed": true,
+        "monthsSinceCommencement": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clearingLicenseAtCommencement": false,
+        "isCompany": true,
+        "noticeGiven": true,
+        "applicationWithin6Months": true,
+        "applicationConfirmed": true,
+        "monthsSinceCommencement": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clearingLicenseAtCommencement": true,
+        "isCompany": false,
+        "noticeGiven": true,
+        "applicationWithin6Months": true,
+        "applicationConfirmed": true,
+        "monthsSinceCommencement": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clearingLicenseAtCommencement": true,
+        "isCompany": true,
+        "noticeGiven": false,
+        "applicationWithin6Months": true,
+        "applicationConfirmed": true,
+        "monthsSinceCommencement": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clearingLicenseAtCommencement": true,
+        "isCompany": true,
+        "noticeGiven": true,
+        "applicationWithin6Months": false,
+        "applicationConfirmed": true,
+        "monthsSinceCommencement": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clearingLicenseAtCommencement": true,
+        "isCompany": true,
+        "noticeGiven": true,
+        "applicationWithin6Months": true,
+        "applicationConfirmed": false,
+        "monthsSinceCommencement": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "clearingLicenseAtCommencement": true,
+        "isCompany": true,
+        "noticeGiven": true,
+        "applicationWithin6Months": true,
+        "applicationConfirmed": true,
+        "monthsSinceCommencement": 0
+      },
+      "supports": true
+    }
+  ]
+}
