@@ -1,0 +1,71 @@
+{
+  "source": "R2935492L192:27bfb0d3c2b0fff92a64db20c0767f5157725a2fb6e35780a86d64d8f77bb543",
+  "quote": "לא שולם לבורר שכרו, כולו או מקצתו, במועדו, רשאי הוא לעכב את המשך הדיון ואת מתן פסק הבוררות או מסירתו עד שישולם הסכום שבפיגור.",
+  "effect": "The arbitrator may withhold the continued hearing and the award while an overdue fee remains unpaid.",
+  "limits": "Covers only §33(א). An arbitrator fee that is wholly or partly unpaid past its due date lets the arbitrator suspend the hearing, withhold the award, or hold back its delivery until the overdue amount is paid. §33(ב) lets the court, on a party's request, order the arbitrator to continue or release the award when a party claims the fee is excessive, conditioned on a deposit in court or a guarantee. This is modeled as courtOrdersContinuation, which overrides the effect; the real court power may be narrower or applied differently. Assumes the fee had a fixed due date. Does not model whether the arbitration agreement excludes the right, the procedure under §35, the court's power under §34 over a removed arbitrator, or whether the withholding is a duty rather than a permission. A failed test leaves other grounds open.",
+  "facts": {
+    "dueDatePassed": "Bool",
+    "unpaidAmount": "Nat",
+    "courtOrdersContinuation": "Bool"
+  },
+  "when": "dueDatePassed and unpaidAmount > 0 and not courtOrdersContinuation",
+  "requires": "unpaidAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "dueDatePassed": true,
+        "unpaidAmount": 500,
+        "courtOrdersContinuation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dueDatePassed": true,
+        "unpaidAmount": 1,
+        "courtOrdersContinuation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dueDatePassed": false,
+        "unpaidAmount": 500,
+        "courtOrdersContinuation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDatePassed": true,
+        "unpaidAmount": 0,
+        "courtOrdersContinuation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDatePassed": true,
+        "unpaidAmount": 500,
+        "courtOrdersContinuation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDatePassed": false,
+        "unpaidAmount": 0,
+        "courtOrdersContinuation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDatePassed": true,
+        "unpaidAmount": 2000,
+        "courtOrdersContinuation": true
+      },
+      "supports": false
+    }
+  ]
+}
