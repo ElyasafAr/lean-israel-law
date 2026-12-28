@@ -2,15 +2,16 @@
   "source": "R3102746L1067:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
   "quote": "(ד) אדם המבצע הסעת תלמידים לא יחל בנסיעה אלא לאחר שווידא כי כל הילדים השלימו את ירידתם מהרכב והתרחקו מנתיב נסיעתו.",
   "effect": "תחילת הנסיעה אסורה.",
-  "limits": "נבדקת רק תקנת משנה (ד). performsPupilTransport מציין אדם המבצע הסעת תלמידים, ו-startsDriving תחילת נסיעה. verifiedAllAlighted מציין שהנוהג וידא שכל הילדים השלימו את ירידתם, ו-verifiedAllClear שווידא שהתרחקו מנתיב הנסיעה. הבדיקה היא של הווידוא עצמו, ולא רק של מצב הילדים בפועל. סוג הרכב, השילוט, הפנסים, הדלתות והסריקה בסוף ההסעה אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדקת רק תקנת משנה (ד). performsPupilTransport מציין אדם המבצע הסעת תלמידים, ו-startsDriving תחילת נסיעה. verifiedAllAlighted מציין שהנוהג וידא שכל הילדים השלימו את ירידתם, ו-verifiedAllClear שווידא שהתרחקו מנתיב הנסיעה. הבדיקה היא של הווידוא עצמו, ולא רק של מצב הילדים בפועל. סוג הרכב, השילוט, הפנסים, הדלתות והסריקה בסוף ההסעה אינם נבדקים. pupilsAlightedAtStop מציין שבעצירה זו ירדו או היו אמורים לרדת ילדים; הווידוא נבדק לגביהם בלבד, ולא לגבי ילדים שממשיכים בנסיעה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "performsPupilTransport": "Bool",
     "startsDriving": "Bool",
     "verifiedAllAlighted": "Bool",
     "verifiedAllClear": "Bool",
+    "pupilsAlightedAtStop": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(performsPupilTransport and startsDriving and (not verifiedAllAlighted or not verifiedAllClear)) and not otherArrangement",
+  "when": "((performsPupilTransport and startsDriving and (not verifiedAllAlighted or not verifiedAllClear)) and not otherArrangement) and pupilsAlightedAtStop",
   "requires": "performsPupilTransport and startsDriving",
   "examples": [
     {
@@ -19,6 +20,7 @@
         "startsDriving": true,
         "verifiedAllAlighted": false,
         "verifiedAllClear": true,
+        "pupilsAlightedAtStop": true,
         "otherArrangement": false
       },
       "supports": true
@@ -29,6 +31,7 @@
         "startsDriving": true,
         "verifiedAllAlighted": false,
         "verifiedAllClear": true,
+        "pupilsAlightedAtStop": true,
         "otherArrangement": false
       },
       "supports": false
@@ -39,6 +42,7 @@
         "startsDriving": false,
         "verifiedAllAlighted": false,
         "verifiedAllClear": true,
+        "pupilsAlightedAtStop": true,
         "otherArrangement": false
       },
       "supports": false
@@ -49,6 +53,7 @@
         "startsDriving": true,
         "verifiedAllAlighted": true,
         "verifiedAllClear": true,
+        "pupilsAlightedAtStop": true,
         "otherArrangement": false
       },
       "supports": false
@@ -59,6 +64,7 @@
         "startsDriving": true,
         "verifiedAllAlighted": true,
         "verifiedAllClear": false,
+        "pupilsAlightedAtStop": true,
         "otherArrangement": false
       },
       "supports": true
@@ -69,7 +75,19 @@
         "startsDriving": true,
         "verifiedAllAlighted": false,
         "verifiedAllClear": true,
+        "pupilsAlightedAtStop": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "performsPupilTransport": true,
+        "startsDriving": true,
+        "verifiedAllAlighted": false,
+        "verifiedAllClear": true,
+        "pupilsAlightedAtStop": false,
+        "otherArrangement": false
       },
       "supports": false
     }

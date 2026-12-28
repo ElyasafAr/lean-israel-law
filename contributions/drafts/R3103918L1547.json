@@ -2,7 +2,7 @@
   "source": "R3103918L1547:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "(א) מענק, לרבות מענק חלקי, בסכום האמור בסעיף קטן (ב), ישולם לעובד העובד בעבודה בהיקף משרה של 50% לפחות, ושאינה עבודה מתאימה לגביו לפי [[סעיף 165]], וכן לעובד כאמור שהעבודה שהוצעה לו נחשבת עבודה מתאימה לגביו רק מחמת הוראות [[סעיף 165(ד)]], אם נתמלאו לגביו כל אלה:\n:: (1) הוא עובד 100 ימים לפחות, ולגבי מענק חלקי - 25 ימים לפחות, בתוך שנים עשר החודשים שמהתאריך הקובע, בעבודה כאמור [[בסעיף 165(ד)]] שהציע לו שירות התעסוקה;\n:: (2) השכר בעבודה האמורה בפסקה (1) נמוך מדמי האבטלה אשר להם היה זכאי אילולא הוצעה לו העבודה (להלן - עבודה בשכר נמוך).",
   "effect": "מתקיימים בעובד תנאי סעיף קטן (א) למענק מהסוג הנבדק.",
-  "limits": "נבדק רק סעיף קטן (א). notSuitableWork מציין שהעבודה אינה עבודה מתאימה לעובד לפי סעיף 165, ו-suitableOnlyDueTo165D שהיא מתאימה רק מחמת סעיף 165(ד); די באחד. offeredByEmploymentService מציין שהציע אותה שירות התעסוקה. positionPercent הוא היקף המשרה, 50% לפחות. wageBelowBenefit מציין שהשכר נמוך מדמי האבטלה שלהם היה זכאי אילולא הוצעה העבודה. partialGrant מציין שנבדק מענק חלקי. daysWorked הוא מספר ימי העבודה הזאת בתוך 12 החודשים מהתאריך הקובע: 100 לפחות למענק, 25 לפחות למענק חלקי. ministerRulesMet מציין עמידה בתנאים שקבע השר לפי סעיף קטן (ה). הסכום אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "נבדק רק סעיף קטן (א). notSuitableWork מציין שהעבודה אינה עבודה מתאימה לעובד לפי סעיף 165, ו-suitableOnlyDueTo165D שהיא מתאימה רק מחמת סעיף 165(ד); די באחד. offeredByEmploymentService מציין שהציע אותה שירות התעסוקה. positionPercent הוא היקף המשרה, 50% לפחות. wageBelowBenefit מציין שהשכר נמוך מדמי האבטלה שלהם היה זכאי אילולא הוצעה העבודה. partialGrant מציין שנבדק מענק חלקי. daysWorked הוא מספר ימי העבודה הזאת בתוך 12 החודשים מהתאריך הקובע: 100 לפחות למענק, 25 לפחות למענק חלקי. ministerRulesMet מציין עמידה בתנאים שקבע השר לפי סעיף קטן (ה). הסכום אינו נבדק. work165DAtMinimumWage מציין שימי העבודה היו בעבודה כאמור בסעיף 165(ד), ובכלל זה ששכרה אינו נמוך משכר המינימום. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "notSuitableWork": "Bool",
     "suitableOnlyDueTo165D": "Bool",
@@ -12,9 +12,10 @@
     "partialGrant": "Bool",
     "positionPercent": "Nat",
     "daysWorked": "Nat",
+    "work165DAtMinimumWage": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "((notSuitableWork or suitableOnlyDueTo165D) and offeredByEmploymentService and wageBelowBenefit and ministerRulesMet and positionPercent >= 50 and (daysWorked >= 100 or (partialGrant and daysWorked >= 25))) and not otherArrangement",
+  "when": "(((notSuitableWork or suitableOnlyDueTo165D) and offeredByEmploymentService and wageBelowBenefit and ministerRulesMet and positionPercent >= 50 and (daysWorked >= 100 or (partialGrant and daysWorked >= 25))) and not otherArrangement) and work165DAtMinimumWage",
   "requires": "offeredByEmploymentService and wageBelowBenefit",
   "examples": [
     {
@@ -27,6 +28,7 @@
         "partialGrant": false,
         "positionPercent": 50,
         "daysWorked": 100,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": true
@@ -41,6 +43,7 @@
         "partialGrant": false,
         "positionPercent": 50,
         "daysWorked": 100,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": false
@@ -55,6 +58,7 @@
         "partialGrant": false,
         "positionPercent": 50,
         "daysWorked": 100,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": false
@@ -69,6 +73,7 @@
         "partialGrant": false,
         "positionPercent": 50,
         "daysWorked": 100,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": false
@@ -83,6 +88,7 @@
         "partialGrant": false,
         "positionPercent": 50,
         "daysWorked": 100,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": false
@@ -97,6 +103,7 @@
         "partialGrant": false,
         "positionPercent": 50,
         "daysWorked": 100,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": true
@@ -111,6 +118,7 @@
         "partialGrant": false,
         "positionPercent": 49,
         "daysWorked": 100,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": false
@@ -125,6 +133,7 @@
         "partialGrant": false,
         "positionPercent": 51,
         "daysWorked": 100,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": true
@@ -139,6 +148,7 @@
         "partialGrant": false,
         "positionPercent": 50,
         "daysWorked": 99,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": false
@@ -153,6 +163,7 @@
         "partialGrant": false,
         "positionPercent": 50,
         "daysWorked": 101,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": true
@@ -167,6 +178,7 @@
         "partialGrant": true,
         "positionPercent": 50,
         "daysWorked": 25,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": true
@@ -181,6 +193,7 @@
         "partialGrant": true,
         "positionPercent": 50,
         "daysWorked": 24,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": false
@@ -195,6 +208,7 @@
         "partialGrant": true,
         "positionPercent": 50,
         "daysWorked": 26,
+        "work165DAtMinimumWage": true,
         "otherArrangement": false
       },
       "supports": true
@@ -209,7 +223,23 @@
         "partialGrant": false,
         "positionPercent": 50,
         "daysWorked": 100,
+        "work165DAtMinimumWage": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "notSuitableWork": true,
+        "suitableOnlyDueTo165D": false,
+        "offeredByEmploymentService": true,
+        "wageBelowBenefit": true,
+        "ministerRulesMet": true,
+        "partialGrant": false,
+        "positionPercent": 50,
+        "daysWorked": 100,
+        "work165DAtMinimumWage": false,
+        "otherArrangement": false
       },
       "supports": false
     }

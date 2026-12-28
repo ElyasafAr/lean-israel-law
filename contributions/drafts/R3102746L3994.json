@@ -2,16 +2,17 @@
   "source": "R3102746L3994:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
   "quote": "(א) לא יירשם רכב מן הסוגים המפורטים בתקנה זו, אלא אם כן הספק מנועו ביחס למשקלו הכולל המותר כפי שקבע יצרנו הוא כמפורט להלן:\n:: {|\n! rowspan=\"2\" | סוג הרכב !! colspan=\"2\" | הספק לכל 1((,))000 ק\"ג משקל כולל מותר\n|-\n! לפי תקן DIN 70020 {{ש}} {{מוקטן|(כוח סוס)}} !! לפי תקן I.S.O {{ש}} {{מוקטן|(קילווט)}}\n|-\n| אוטובוס ציבורי || 13 || 9.6\n|-\n| אוטובוס פרטי || 12 || 8.8",
   "effect": "אין לרשום את האוטובוס בשל הספק מנוע נמוך מן הנדרש.",
-  "limits": "מתוך תקנת משנה (א) נבדקות שתי השורות הראשונות בלבד, לפי עמודת הקילוואט. registrationSought מציין שמבקשים לרשום את הרכב. publicBus ו-privateBus מציינים אוטובוס ציבורי או פרטי; אלה סוגים שאינם חופפים. engineWatts הוא הספק המנוע בוואט, ו-permittedTotalWeightKg המשקל הכולל המותר בקילוגרמים, שניהם כפי שקבע היצרן. 9.6 קילוואט ל-1,000 קילוגרם הם 9.6 וואט לקילוגרם. תוספת בשל מזגן אוויר לפי תקנת משנה (ב), עמודת כוח הסוס ויתר סוגי הרכב אינן נבדקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "מתוך תקנת משנה (א) נבדקות שתי השורות הראשונות בלבד, לפי שתי העמודות. registrationSought מציין שמבקשים לרשום את הרכב. publicBus ו-privateBus מציינים אוטובוס ציבורי או פרטי; אלה סוגים שאינם חופפים. engineWatts הוא הספק המנוע בוואט, ו-permittedTotalWeightKg המשקל הכולל המותר בקילוגרמים, שניהם כפי שקבע היצרן. 9.6 קילוואט ל-1,000 קילוגרם הם 9.6 וואט לקילוגרם. תוספת בשל מזגן אוויר לפי תקנת משנה (ב) ויתר סוגי הרכב אינן נבדקות. belowDinColumn מציין שגם לפי תקן DIN 70020 ההספק נמוך מהנדרש: 13 כוחות סוס ל-1,000 ק\"ג באוטובוס ציבורי ו-12 באוטובוס פרטי. כשרק עמודה אחת אינה מתקיימת, הכלל אינו מכריע. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "registrationSought": "Bool",
     "publicBus": "Bool",
     "privateBus": "Bool",
     "engineWatts": "Nat",
     "permittedTotalWeightKg": "Nat",
+    "belowDinColumn": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(registrationSought and ((publicBus and engineWatts * 10 < permittedTotalWeightKg * 96) or (privateBus and engineWatts * 10 < permittedTotalWeightKg * 88))) and not otherArrangement",
+  "when": "((registrationSought and ((publicBus and engineWatts * 10 < permittedTotalWeightKg * 96) or (privateBus and engineWatts * 10 < permittedTotalWeightKg * 88))) and not otherArrangement) and belowDinColumn",
   "requires": "registrationSought",
   "examples": [
     {
@@ -21,6 +22,7 @@
         "privateBus": false,
         "engineWatts": 95999,
         "permittedTotalWeightKg": 10000,
+        "belowDinColumn": true,
         "otherArrangement": false
       },
       "supports": true
@@ -32,6 +34,7 @@
         "privateBus": false,
         "engineWatts": 95999,
         "permittedTotalWeightKg": 10000,
+        "belowDinColumn": true,
         "otherArrangement": false
       },
       "supports": false
@@ -43,6 +46,7 @@
         "privateBus": false,
         "engineWatts": 95999,
         "permittedTotalWeightKg": 10000,
+        "belowDinColumn": true,
         "otherArrangement": false
       },
       "supports": false
@@ -54,6 +58,7 @@
         "privateBus": false,
         "engineWatts": 1000,
         "permittedTotalWeightKg": 10000,
+        "belowDinColumn": true,
         "otherArrangement": false
       },
       "supports": false
@@ -65,6 +70,7 @@
         "privateBus": false,
         "engineWatts": 96000,
         "permittedTotalWeightKg": 10000,
+        "belowDinColumn": true,
         "otherArrangement": false
       },
       "supports": false
@@ -76,6 +82,7 @@
         "privateBus": true,
         "engineWatts": 95999,
         "permittedTotalWeightKg": 10000,
+        "belowDinColumn": true,
         "otherArrangement": false
       },
       "supports": false
@@ -87,6 +94,7 @@
         "privateBus": true,
         "engineWatts": 88000,
         "permittedTotalWeightKg": 10000,
+        "belowDinColumn": true,
         "otherArrangement": false
       },
       "supports": false
@@ -98,6 +106,7 @@
         "privateBus": true,
         "engineWatts": 87999,
         "permittedTotalWeightKg": 10000,
+        "belowDinColumn": true,
         "otherArrangement": false
       },
       "supports": true
@@ -109,7 +118,20 @@
         "privateBus": false,
         "engineWatts": 95999,
         "permittedTotalWeightKg": 10000,
+        "belowDinColumn": true,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrationSought": true,
+        "publicBus": true,
+        "privateBus": false,
+        "engineWatts": 95999,
+        "permittedTotalWeightKg": 10000,
+        "belowDinColumn": false,
+        "otherArrangement": false
       },
       "supports": false
     }
