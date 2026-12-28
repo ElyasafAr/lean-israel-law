@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L1403:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "החליטה ועדת האכיפה המינהלית להטיל על אדם אמצעי אכיפה האוסר עליו לכהן כדירקטור בכל חברה ציבורית, בכל חברה פרטית שהיא חברת איגרות חוב או בחברה שבה הוא מכהן, יודיע על כך לחברה וכהונתו תפקע במועד מתן ההודעה",
+  "effect": "The director's tenure ends on the notice date when the enforcement committee's ban covers the company.",
+  "limits": "Models only the tenure-ending clause of section 232A, not the separate bar on reappointment, which runs until the ban period ends. Assumes the committee's ban is valid and in force, and that the director gives the notice to the company. Treats 'a private company that is a bond issuer' as a single Bool fact. Coverage is modeled as: public company, or private bond issuer, or a company where the person serves. Does not model appeals, stays, or the ban's expiry. Does not address section 233 (court-ordered removal) or section 232 (conviction-based removal), which are separate grounds.",
+  "facts": {
+    "committeeBan": "Bool",
+    "companyPublic": "Bool",
+    "bondCompany": "Bool",
+    "servesThere": "Bool",
+    "noticeGiven": "Bool"
+  },
+  "when": "committeeBan and (companyPublic or bondCompany or servesThere) and noticeGiven",
+  "requires": "committeeBan",
+  "examples": [
+    {
+      "input": {
+        "committeeBan": true,
+        "companyPublic": true,
+        "bondCompany": false,
+        "servesThere": false,
+        "noticeGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeBan": true,
+        "companyPublic": false,
+        "bondCompany": false,
+        "servesThere": false,
+        "noticeGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeBan": true,
+        "companyPublic": false,
+        "bondCompany": true,
+        "servesThere": false,
+        "noticeGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeBan": true,
+        "companyPublic": false,
+        "bondCompany": false,
+        "servesThere": true,
+        "noticeGiven": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeBan": true,
+        "companyPublic": true,
+        "bondCompany": false,
+        "servesThere": false,
+        "noticeGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeBan": false,
+        "companyPublic": true,
+        "bondCompany": false,
+        "servesThere": true,
+        "noticeGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeBan": true,
+        "companyPublic": true,
+        "bondCompany": false,
+        "servesThere": true,
+        "noticeGiven": true
+      },
+      "supports": true
+    }
+  ]
+}
