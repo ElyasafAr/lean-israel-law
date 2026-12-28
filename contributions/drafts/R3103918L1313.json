@@ -1,0 +1,88 @@
+{
+  "source": "R3103918L1313:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "דמי תאונה ישולמו בעד תקופה שלא תעלה על 90 ימים רצופים החל ביום שלאחר יום התאונה, ובלבד שלא ישולמו בשנת כספים אחת בעד יותר מ-90 ימים.",
+  "effect": "היום הנבדק נמצא בתוך מגבלות התקופה לדמי תאונה.",
+  "limits": "accidentAllowance מציין שמדובר בדמי תאונה. dayAfterAccident הוא מספרו הסידורי של היום הנבדק: 1 הוא היום שלאחר יום התאונה, ולכן יום התאונה עצמו אינו נכלל. התקופה היא עד 90 ימים רצופים מאותו יום, גם אם חלק מהימים לא זיכו בתשלום. paidDaysInFiscalYear הוא מספר הימים שבעדם משולמים דמי תאונה באותה שנת כספים, כולל היום הנבדק וכולל תאונות אחרות, עד 90. יתר תנאי הזכאות, והסייג לימים הראשונים לפי סעיף 153, אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "accidentAllowance": "Bool",
+    "dayAfterAccident": "Nat",
+    "paidDaysInFiscalYear": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(accidentAllowance and dayAfterAccident >= 1 and dayAfterAccident <= 90 and paidDaysInFiscalYear <= 90) and not otherArrangement",
+  "requires": "accidentAllowance",
+  "examples": [
+    {
+      "input": {
+        "accidentAllowance": true,
+        "dayAfterAccident": 90,
+        "paidDaysInFiscalYear": 90,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentAllowance": false,
+        "dayAfterAccident": 90,
+        "paidDaysInFiscalYear": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentAllowance": true,
+        "dayAfterAccident": 91,
+        "paidDaysInFiscalYear": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentAllowance": true,
+        "dayAfterAccident": 0,
+        "paidDaysInFiscalYear": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentAllowance": true,
+        "dayAfterAccident": 1,
+        "paidDaysInFiscalYear": 90,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentAllowance": true,
+        "dayAfterAccident": 90,
+        "paidDaysInFiscalYear": 91,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentAllowance": true,
+        "dayAfterAccident": 90,
+        "paidDaysInFiscalYear": 89,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentAllowance": true,
+        "dayAfterAccident": 90,
+        "paidDaysInFiscalYear": 90,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
