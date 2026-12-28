@@ -1,0 +1,128 @@
+{
+  "source": "R3088227L1001:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "כהונתו של המבקר הפנימי לא תופסק שלא בהסכמתו והוא לא יושעה מתפקידו, אלא אם כן החליט על כך הדירקטוריון לאחר שקיבל את עמדת ועדת הביקורת, ולאחר שניתנה למבקר הפנימי הזדמנות סבירה להשמיע עמדתו בפני הדירקטוריון ובפני ועדת הביקורת.",
+  "effect": "The board may end the internal auditor's tenure without his consent.",
+  "limits": "Covers termination and suspension of the internal auditor's tenure only when the auditor has not consented. When the auditor consents, this rule does not restrict termination, so the when clause is false by design. Models the board decision, the audit committee opinion, and the auditor hearing as yes/no facts; their content, timing, and whether the hearing was a 'reasonable opportunity' are judgments not modeled. Subsection (ב) is modeled as a strict majority of directors present at the meeting where the decision is made, comparing presentDirectors*2 > totalDirectors; the Hebrew 'לא יפחת מרוב' is read as requiring more than half, which is a reading not verified against commentary. Section 104 second clause is referenced but not reproduced here. Does not address other remedies, labor or contract law, or whether the internal auditor role is required in the company at all.",
+  "facts": {
+    "consentGiven": "Bool",
+    "boardDecided": "Bool",
+    "auditCommitteeOpinion": "Bool",
+    "auditorHeard": "Bool",
+    "presentDirectors": "Nat",
+    "totalDirectors": "Nat"
+  },
+  "when": "not consentGiven and boardDecided and auditCommitteeOpinion and auditorHeard and presentDirectors * 2 > totalDirectors",
+  "requires": "presentDirectors > 0",
+  "examples": [
+    {
+      "input": {
+        "consentGiven": false,
+        "boardDecided": true,
+        "auditCommitteeOpinion": true,
+        "auditorHeard": true,
+        "presentDirectors": 3,
+        "totalDirectors": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentGiven": true,
+        "boardDecided": true,
+        "auditCommitteeOpinion": true,
+        "auditorHeard": true,
+        "presentDirectors": 3,
+        "totalDirectors": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentGiven": false,
+        "boardDecided": true,
+        "auditCommitteeOpinion": false,
+        "auditorHeard": true,
+        "presentDirectors": 3,
+        "totalDirectors": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentGiven": false,
+        "boardDecided": true,
+        "auditCommitteeOpinion": true,
+        "auditorHeard": false,
+        "presentDirectors": 3,
+        "totalDirectors": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentGiven": false,
+        "boardDecided": true,
+        "auditCommitteeOpinion": true,
+        "auditorHeard": true,
+        "presentDirectors": 2,
+        "totalDirectors": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentGiven": false,
+        "boardDecided": true,
+        "auditCommitteeOpinion": true,
+        "auditorHeard": true,
+        "presentDirectors": 3,
+        "totalDirectors": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentGiven": false,
+        "boardDecided": true,
+        "auditCommitteeOpinion": true,
+        "auditorHeard": true,
+        "presentDirectors": 4,
+        "totalDirectors": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentGiven": false,
+        "boardDecided": false,
+        "auditCommitteeOpinion": true,
+        "auditorHeard": true,
+        "presentDirectors": 3,
+        "totalDirectors": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentGiven": false,
+        "boardDecided": true,
+        "auditCommitteeOpinion": true,
+        "auditorHeard": true,
+        "presentDirectors": 1,
+        "totalDirectors": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentGiven": false,
+        "boardDecided": true,
+        "auditCommitteeOpinion": true,
+        "auditorHeard": true,
+        "presentDirectors": 0,
+        "totalDirectors": 0
+      },
+      "supports": false
+    }
+  ]
+}
