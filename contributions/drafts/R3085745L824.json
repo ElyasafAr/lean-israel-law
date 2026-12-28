@@ -1,0 +1,79 @@
+{
+  "source": "R3085745L824:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "המרת כספים שאינה המרת כספים אגב שירות תשלום, בהיקף שלא יעלה על עשרה אחוזים מהיקף פעילות חברת התשלומים",
+  "effect": "A currency conversion not made as part of a payment service does not need an additional payment-company licence when its volume is at most 10% of the company's activity volume.",
+  "limits": "The quote gives the 10% volume test and the not-incidental condition. The licence exemption itself comes from the section heading ('services that do not require an additional licence for a payment company'), which this draft relies on. Activity volume is defined in the same paragraph as the average monthly value of payment transactions the payment company carried out in Israel for its customers as of 31 December of the previous financial year; the draft takes that figure as the input companyActivityVolume. The text does not say what period or unit the conversion volume is measured in, so the draft assumes it is measured on a comparable monthly-average basis. Assumes the company is a payment company under the Law's definitions. Does not address other licences or rules that may apply to currency conversion under other laws. The zero-activity case (activity volume 0) is not decided by the text and is not used as an example. A failed test leaves other grounds open.",
+  "facts": {
+    "isPaymentCompany": "Bool",
+    "conversionAsPartOfPaymentService": "Bool",
+    "conversionVolume": "Nat",
+    "companyActivityVolume": "Nat"
+  },
+  "when": "isPaymentCompany and not conversionAsPartOfPaymentService and conversionVolume * 10 <= companyActivityVolume",
+  "requires": "isPaymentCompany",
+  "examples": [
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "conversionAsPartOfPaymentService": false,
+        "conversionVolume": 10,
+        "companyActivityVolume": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "conversionAsPartOfPaymentService": false,
+        "conversionVolume": 11,
+        "companyActivityVolume": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "conversionAsPartOfPaymentService": true,
+        "conversionVolume": 5,
+        "companyActivityVolume": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": false,
+        "conversionAsPartOfPaymentService": false,
+        "conversionVolume": 5,
+        "companyActivityVolume": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "conversionAsPartOfPaymentService": false,
+        "conversionVolume": 0,
+        "companyActivityVolume": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "conversionAsPartOfPaymentService": false,
+        "conversionVolume": 50,
+        "companyActivityVolume": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "conversionAsPartOfPaymentService": false,
+        "conversionVolume": 101,
+        "companyActivityVolume": 1000
+      },
+      "supports": false
+    }
+  ]
+}
