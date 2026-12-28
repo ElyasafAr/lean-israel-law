@@ -1,0 +1,79 @@
+{
+  "source": "R2993521L219:6ff0c25b7a0711e919945876f2529293c1f9e0028737d16cf89e848528b52aff",
+  "quote": "סימן מסחר שנמחק מפני שלא שולמה אגרת חידוש, יראוהו בכל זאת, במשך שנה לאחר המחיקה, כאילו הוא סימן מסחר רשום לענין כל בקשה לרישום.",
+  "effect": "For a registration application filed within a year after the mark was deleted for unpaid renewal fee, the deleted mark is treated as a registered mark.",
+  "limits": "Covers only the deeming of §34 for registration applications. Does not address renewal, infringement, restoration under §33, or other rights. §35 exceptions are collapsed into one registrarSatisfied flag, which assumes the registrar has been convinced under §35 (1) or (2); the flag is an external determination, not checked by the rule. 'A year' is read as 12 months; day-level counting is not modeled. Assumes the deletion was for unpaid renewal fee and that the mark was registered before deletion. Based on the pinned 1972 consolidated text; later amendments not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "isRegistrationApplication": "Bool",
+    "deletedForUnpaidRenewal": "Bool",
+    "monthsSinceDeletion": "Nat",
+    "registrarSatisfied": "Bool"
+  },
+  "when": "isRegistrationApplication and deletedForUnpaidRenewal and monthsSinceDeletion < 12 and not registrarSatisfied",
+  "requires": "deletedForUnpaidRenewal",
+  "examples": [
+    {
+      "input": {
+        "isRegistrationApplication": true,
+        "deletedForUnpaidRenewal": true,
+        "monthsSinceDeletion": 6,
+        "registrarSatisfied": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRegistrationApplication": true,
+        "deletedForUnpaidRenewal": true,
+        "monthsSinceDeletion": 0,
+        "registrarSatisfied": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRegistrationApplication": true,
+        "deletedForUnpaidRenewal": true,
+        "monthsSinceDeletion": 11,
+        "registrarSatisfied": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRegistrationApplication": true,
+        "deletedForUnpaidRenewal": true,
+        "monthsSinceDeletion": 12,
+        "registrarSatisfied": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRegistrationApplication": true,
+        "deletedForUnpaidRenewal": true,
+        "monthsSinceDeletion": 6,
+        "registrarSatisfied": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRegistrationApplication": false,
+        "deletedForUnpaidRenewal": true,
+        "monthsSinceDeletion": 6,
+        "registrarSatisfied": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRegistrationApplication": true,
+        "deletedForUnpaidRenewal": false,
+        "monthsSinceDeletion": 3,
+        "registrarSatisfied": false
+      },
+      "supports": false
+    }
+  ]
+}
