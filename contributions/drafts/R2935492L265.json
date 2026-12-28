@@ -1,0 +1,79 @@
+{
+  "source": "R2935492L265:27bfb0d3c2b0fff92a64db20c0767f5157725a2fb6e35780a86d64d8f77bb543",
+  "quote": "הוגש ערעור, רשאים בעלי הדין האחרים להגיש ערעור שכנגד בתוך שלושים ימים מיום שהומצא להם הערעור",
+  "effect": "After an appeal is filed, the other parties may file a cross-appeal within thirty days of service of the appeal on them.",
+  "limits": "Covers only the filing window for a cross-appeal under Schedule 2, section 21A(c). Does not cover the 15-day reasoned response to a cross-appeal (second clause of subsection c), the 45-day response period in subsection (2), the arbitrator's three-month deadline in subsection (ה), or the arbitrator's reasoning duty. Assumes the day of service is the starting point as the text states; the passage does not settle how days are counted (calendar vs. working days, or the first day). The agreement-override fact is an assumption based on subsection (ז): the draft treats any agreed different deadline as taking the rule out of scope, without checking what the agreement actually says. Assumes section 21A applies to the arbitration at issue (scope under the schedule's governing provisions not checked). 'Other parties' is read as parties other than the appellant; multi-party disputes are not analyzed. A failed test leaves other grounds open.",
+  "facts": {
+    "appealFiled": "Bool",
+    "isOtherParty": "Bool",
+    "daysSinceService": "Nat",
+    "agreementSetsOtherDeadline": "Bool"
+  },
+  "when": "appealFiled and isOtherParty and daysSinceService <= 30 and not agreementSetsOtherDeadline",
+  "requires": "appealFiled",
+  "examples": [
+    {
+      "input": {
+        "appealFiled": true,
+        "isOtherParty": true,
+        "daysSinceService": 0,
+        "agreementSetsOtherDeadline": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "isOtherParty": true,
+        "daysSinceService": 30,
+        "agreementSetsOtherDeadline": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "isOtherParty": true,
+        "daysSinceService": 31,
+        "agreementSetsOtherDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": false,
+        "isOtherParty": true,
+        "daysSinceService": 5,
+        "agreementSetsOtherDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "isOtherParty": false,
+        "daysSinceService": 5,
+        "agreementSetsOtherDeadline": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "isOtherParty": true,
+        "daysSinceService": 10,
+        "agreementSetsOtherDeadline": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealFiled": true,
+        "isOtherParty": true,
+        "daysSinceService": 45,
+        "agreementSetsOtherDeadline": false
+      },
+      "supports": false
+    }
+  ]
+}
