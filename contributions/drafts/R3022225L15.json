@@ -1,0 +1,71 @@
+{
+  "source": "R3022225L15:82800399b2a39e4788cf5d0dcd437f85bf094e265dfb6c752bd6693ef0d0abe2",
+  "quote": "רכישת מניות בחברה בידי חברה אחרת המקנות לחברה הרוכשת יותר מרבע מהערך הנקוב של הון המניות המוצא, או מכוח ההצבעה",
+  "effect": "Buying shares in a company that gives the buyer more than a quarter of the voting power is a merger of companies under this law.",
+  "limits": "Models only the voting-power limb of the 'מיזוג חברות' definition. The nominal-capital, director-appointment, profit-share, and substantial-assets ('עיקר נכסי חברה') limbs are omitted. Assumes a direct share purchase; the 'directly, indirectly, or by contract' clause is not modeled. Assumes the acquirer and target are both 'חברה' as defined in the same section. Assumes votingPercent is the whole-number percentage of voting power held after the purchase. Uses the strict 'more than a quarter' threshold, so exactly 25 does not qualify. This is a definitional inclusion only; it does not decide whether any merger is lawful or requires approval, which depends on operative provisions not in this passage. Based on the current amended text (תשע\"ד, תשע\"ט, תשפ\"ד).",
+  "facts": {
+    "acquirerIsCompany": "Bool",
+    "buysShares": "Bool",
+    "votingPercent": "Nat"
+  },
+  "when": "acquirerIsCompany and buysShares and votingPercent > 25",
+  "requires": "votingPercent > 0",
+  "examples": [
+    {
+      "input": {
+        "acquirerIsCompany": true,
+        "buysShares": true,
+        "votingPercent": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquirerIsCompany": true,
+        "buysShares": true,
+        "votingPercent": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerIsCompany": true,
+        "buysShares": true,
+        "votingPercent": 26
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquirerIsCompany": true,
+        "buysShares": true,
+        "votingPercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquirerIsCompany": false,
+        "buysShares": true,
+        "votingPercent": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerIsCompany": true,
+        "buysShares": false,
+        "votingPercent": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquirerIsCompany": true,
+        "buysShares": true,
+        "votingPercent": 0
+      },
+      "supports": false
+    }
+  ]
+}
