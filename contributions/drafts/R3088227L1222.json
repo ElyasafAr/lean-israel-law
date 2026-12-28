@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L1222:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לאורגן החברה המוסמך להחליט על הגשת התביעה, עניין אישי בהחלטה, ואם האורגן כאמור מורכב מכמה יחידים – למחצית או יותר מיחידי האורגן עניין אישי בהחלטה",
+  "effect": "The claimant need not send a written demand to the company under subsection (b).",
+  "limits": "Models only the first alternative of section 194(ד) (personal interest of the organ that decides whether to file). The second alternative (a reasonable fear that a demand would harm the chance of obtaining the remedy, 194(ד)(2)) is not modeled, so a failed test does not show the claimant must make a demand. 'Personal interest' is not defined in the passage and is treated as an input. Reads 'half or more' as conflictedMembers * 2 >= organMembers, and assumes the conflicted members are distinct people in the organ authorized to decide on filing. Assumes the claimant is a shareholder or director under 194(א). Does not decide whether the court approves the claim under section 198, or whether the company must reply under 196. Whether a single-person organ falls under the same wording is a reading of the 'if the organ consists of several individuals' phrase, not an explicit rule.",
+  "facts": {
+    "claimantIsShareholderOrDirector": "Bool",
+    "organMembers": "Nat",
+    "conflictedMembers": "Nat"
+  },
+  "when": "claimantIsShareholderOrDirector and conflictedMembers >= 1 and conflictedMembers <= organMembers and conflictedMembers * 2 >= organMembers",
+  "requires": "organMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "claimantIsShareholderOrDirector": true,
+        "organMembers": 1,
+        "conflictedMembers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantIsShareholderOrDirector": true,
+        "organMembers": 1,
+        "conflictedMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantIsShareholderOrDirector": true,
+        "organMembers": 4,
+        "conflictedMembers": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantIsShareholderOrDirector": true,
+        "organMembers": 5,
+        "conflictedMembers": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantIsShareholderOrDirector": true,
+        "organMembers": 3,
+        "conflictedMembers": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantIsShareholderOrDirector": false,
+        "organMembers": 3,
+        "conflictedMembers": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantIsShareholderOrDirector": true,
+        "organMembers": 2,
+        "conflictedMembers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimantIsShareholderOrDirector": true,
+        "organMembers": 0,
+        "conflictedMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimantIsShareholderOrDirector": true,
+        "organMembers": 0,
+        "conflictedMembers": 1
+      },
+      "supports": false
+    }
+  ]
+}
