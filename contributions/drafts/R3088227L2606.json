@@ -1,0 +1,97 @@
+{
+  "source": "R3088227L2606:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "רשאי בית המשפט, בכפוף להוראות סעיף קטן (ב), לבקשת תורם לחברה, בעל מניה בחברה או רשם ההקדשות, להורות כי יהיה על נושא משרה בחברה שידע או היה עליו לדעת על העברת הנכסים, להשיב לחברה את הנכסים שהועברו כאמור או את שווים, כולם או חלקם.",
+  "effect": "The court may order an office holder to return transferred assets when the transfer was a profit distribution to shareholders in breach of this chapter.",
+  "limits": "Covers only category (3) of §345כח(א), profit distribution to shareholders or the venture promoter in breach of the chapter. Categories (1), (2), (4) and (5) are not covered. The power is discretionary ('רשאי'), so 'may' does not mean an order must issue. Assumes the company is a public-benefit company under this chapter and that 'in breach of this chapter' is established as a separate fact. Excludes the office holder exemptions in §345כח(ב)(1)-(3), modeled as one Bool officerProvesExemption, so a proven exemption blocks the rule. Excludes the return waiver in §345כח(ג) if assets were already returned, and the Registrar's prior notice and hearing requirement in §345כח(ד). The 'knew or ought to have known' test is a judgment left to the court and is modeled as one Bool. The applicant must be a donor, shareholder or Registrar, modeled as applicantEligible. The return amount and the 'directly or indirectly' transfer question are not modeled. §345ל(א) can displace the chapter if another law sets express rules for public-benefit companies. A failed test leaves other grounds open.",
+  "facts": {
+    "profitDistributionInBreach": "Bool",
+    "assetsTransferred": "Nat",
+    "applicantEligible": "Bool",
+    "officerKnewOrShouldHaveKnown": "Bool",
+    "officerProvesExemption": "Bool"
+  },
+  "when": "profitDistributionInBreach and assetsTransferred > 0 and applicantEligible and officerKnewOrShouldHaveKnown and not officerProvesExemption",
+  "requires": "profitDistributionInBreach",
+  "examples": [
+    {
+      "input": {
+        "profitDistributionInBreach": true,
+        "assetsTransferred": 100,
+        "applicantEligible": true,
+        "officerKnewOrShouldHaveKnown": true,
+        "officerProvesExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "profitDistributionInBreach": true,
+        "assetsTransferred": 100,
+        "applicantEligible": false,
+        "officerKnewOrShouldHaveKnown": true,
+        "officerProvesExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "profitDistributionInBreach": true,
+        "assetsTransferred": 100,
+        "applicantEligible": true,
+        "officerKnewOrShouldHaveKnown": false,
+        "officerProvesExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "profitDistributionInBreach": true,
+        "assetsTransferred": 100,
+        "applicantEligible": true,
+        "officerKnewOrShouldHaveKnown": true,
+        "officerProvesExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "profitDistributionInBreach": false,
+        "assetsTransferred": 100,
+        "applicantEligible": true,
+        "officerKnewOrShouldHaveKnown": true,
+        "officerProvesExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "profitDistributionInBreach": true,
+        "assetsTransferred": 0,
+        "applicantEligible": true,
+        "officerKnewOrShouldHaveKnown": true,
+        "officerProvesExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "profitDistributionInBreach": true,
+        "assetsTransferred": 1,
+        "applicantEligible": true,
+        "officerKnewOrShouldHaveKnown": true,
+        "officerProvesExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "profitDistributionInBreach": true,
+        "assetsTransferred": 100,
+        "applicantEligible": false,
+        "officerKnewOrShouldHaveKnown": false,
+        "officerProvesExemption": true
+      },
+      "supports": false
+    }
+  ]
+}
