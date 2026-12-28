@@ -1,0 +1,71 @@
+{
+  "source": "R3088227L454:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "חברה תקיים אסיפה שנתית בכל שנה ולא יאוחר מתום חמישה עשר חודשים לאחר האסיפה השנתית האחרונה",
+  "effect": "The company breaches the section 60(a) deadline to hold an annual meeting.",
+  "limits": "Assumes the company held a previous annual meeting, since the deadline is measured from the last one; first-year companies are not covered (lastAgmHeld must be true for the effect). The fact privateExemptionBylaw is meant to capture the section 61(a) private-company bylaw exemption, but the draft does not check its conditions: the exemption only holds if the bylaw exists and no shareholder or director has demanded an annual meeting. Section 61(b) reporting duties, section 62 court orders and expenses, and any sanctions are omitted. How partial months are counted toward fifteen months is not defined, so monthsWithoutAgm is assumed to be a whole-month count. The requires condition only states that some time has elapsed; it does not check the deadline. The test checks only the stated deadline arithmetic and exemption logic, not whether the company is public or private.",
+  "facts": {
+    "lastAgmHeld": "Bool",
+    "monthsWithoutAgm": "Nat",
+    "privateExemptionBylaw": "Bool"
+  },
+  "when": "lastAgmHeld and monthsWithoutAgm > 15 and not privateExemptionBylaw",
+  "requires": "monthsWithoutAgm > 0",
+  "examples": [
+    {
+      "input": {
+        "lastAgmHeld": true,
+        "monthsWithoutAgm": 16,
+        "privateExemptionBylaw": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lastAgmHeld": true,
+        "monthsWithoutAgm": 15,
+        "privateExemptionBylaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lastAgmHeld": true,
+        "monthsWithoutAgm": 14,
+        "privateExemptionBylaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lastAgmHeld": true,
+        "monthsWithoutAgm": 16,
+        "privateExemptionBylaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lastAgmHeld": true,
+        "monthsWithoutAgm": 40,
+        "privateExemptionBylaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lastAgmHeld": false,
+        "monthsWithoutAgm": 20,
+        "privateExemptionBylaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lastAgmHeld": true,
+        "monthsWithoutAgm": 0,
+        "privateExemptionBylaw": false
+      },
+      "supports": false
+    }
+  ]
+}
