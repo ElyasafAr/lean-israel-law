@@ -1,0 +1,63 @@
+{
+  "source": "R2971156L66:fec9dd0d05b410da928255bbcaed1a0e369b01f89083c4d07e6b6d8b88e34193",
+  "quote": "ולא יאוחר מ-30 ימים מקבלת הבקשה",
+  "effect": "A decision given more than 30 days after receiving the request, with no extension, is outside the default deadline.",
+  "limits": "Counts calendar days from receipt of the request. Models only the default 30-day deadline in §7(b). The head's extension of 30 more days under §7(b), which requires written notice and reasons, is collapsed into one flag, extensionGranted. Any extension, including the further reasoned extension in §7(c) of up to 60 days, is treated as making the conclusion unavailable, so the rule stays silent in those cases. Assumes the body is a public authority subject to the Act. Does not model the duty to decide 'without delay' (שיהוי), the separate execution deadlines in §7(d), or any consequence of lateness. A failed test leaves other grounds open.",
+  "facts": {
+    "requestReceived": "Bool",
+    "decisionDays": "Nat",
+    "extensionGranted": "Bool"
+  },
+  "when": "requestReceived and decisionDays > 30 and not extensionGranted",
+  "requires": "requestReceived",
+  "examples": [
+    {
+      "input": {
+        "requestReceived": true,
+        "decisionDays": 31,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "decisionDays": 30,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "decisionDays": 45,
+        "extensionGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReceived": false,
+        "decisionDays": 40,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "decisionDays": 10,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestReceived": true,
+        "decisionDays": 60,
+        "extensionGranted": false
+      },
+      "supports": true
+    }
+  ]
+}
