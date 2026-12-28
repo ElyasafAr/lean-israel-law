@@ -1,0 +1,70 @@
+{
+  "source": "R2971126L755:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "יורש שהעלים מנכסי העזבון ומנע בכך סילוקם של חובות, אחראי לכל החובות שלא סולקו כדי שוויו של כל העזבון בזמן החלוקה",
+  "effect": "An heir who concealed estate assets and thereby prevented payment of debts is liable for all unpaid debts up to the value of the whole estate at distribution.",
+  "limits": "Applies only to an heir (יורש) under §129(1). Overrides the general rules of §127 and §128 by the phrase 'על אף האמור'. Does not model the causal word 'בכך' (the concealment must have prevented settlement) beyond the Bool fact. Does not model what counts as 'concealing' (העלמה) or the value of the estate at distribution time, which is taken as given. Assumes unpaidDebtExists means some estate debt was not settled before distribution. Omits §129(2) (concealing a debt or obstructing its settlement), §130 (transfer or pledge of an heir's share), §131 (distributee liability), §132 (creditor notice requirements) and §133 (court discretion to exempt an heir in good faith). The court's power under §133 can reduce this liability, so the effect is not a final liability amount. A failed test leaves other grounds open.",
+  "facts": {
+    "isHeir": "Bool",
+    "concealedEstateAssets": "Bool",
+    "preventedDebtSettlement": "Bool",
+    "unpaidDebtExists": "Bool"
+  },
+  "when": "isHeir and concealedEstateAssets and preventedDebtSettlement and unpaidDebtExists",
+  "requires": "unpaidDebtExists",
+  "examples": [
+    {
+      "input": {
+        "isHeir": true,
+        "concealedEstateAssets": true,
+        "preventedDebtSettlement": true,
+        "unpaidDebtExists": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHeir": false,
+        "concealedEstateAssets": true,
+        "preventedDebtSettlement": true,
+        "unpaidDebtExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHeir": true,
+        "concealedEstateAssets": false,
+        "preventedDebtSettlement": true,
+        "unpaidDebtExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHeir": true,
+        "concealedEstateAssets": true,
+        "preventedDebtSettlement": false,
+        "unpaidDebtExists": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHeir": true,
+        "concealedEstateAssets": true,
+        "preventedDebtSettlement": true,
+        "unpaidDebtExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHeir": true,
+        "concealedEstateAssets": true,
+        "preventedDebtSettlement": false,
+        "unpaidDebtExists": false
+      },
+      "supports": false
+    }
+  ]
+}
