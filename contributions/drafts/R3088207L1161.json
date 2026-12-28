@@ -1,0 +1,88 @@
+{
+  "source": "R3088207L1161:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
+  "quote": "עולה על 5% ממחזור העסקאות של המפר, יפחית את סכום העיצום הכספי ל-5% ממחזור העסקאות שלו",
+  "effect": "The penalty must be reduced to 5% of the violator's turnover.",
+  "limits": "Applies only when the violator asked for the reduction and the Authority head found the penalty exceeds 5% of turnover, both taken as given facts. Assumes the penalty amount is the figure after any earlier reductions under sections 2, 3, 4 or 6, and that penalty and turnover use the same currency unit. The threshold is strict: a penalty exactly equal to 5% of turnover is not reduced. Excludes zero turnover, where the proviso bars reducing below the maximum for a micro business under section 6; the rule does not decide that case. Does not model how turnover is certified under subsection (ב) within 30 days, nor how turnover is measured. Does not check later amendments or other provisions of the Act.",
+  "facts": {
+    "requestedByViolator": "Bool",
+    "authorityHeadFinds": "Bool",
+    "penaltyShekels": "Nat",
+    "turnoverShekels": "Nat"
+  },
+  "when": "requestedByViolator and authorityHeadFinds and penaltyShekels * 100 > turnoverShekels * 5 and turnoverShekels > 0",
+  "requires": "penaltyShekels > 0",
+  "examples": [
+    {
+      "input": {
+        "requestedByViolator": true,
+        "authorityHeadFinds": true,
+        "penaltyShekels": 10000,
+        "turnoverShekels": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "authorityHeadFinds": true,
+        "penaltyShekels": 5000,
+        "turnoverShekels": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "authorityHeadFinds": true,
+        "penaltyShekels": 5001,
+        "turnoverShekels": 100000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestedByViolator": false,
+        "authorityHeadFinds": true,
+        "penaltyShekels": 10000,
+        "turnoverShekels": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "authorityHeadFinds": false,
+        "penaltyShekels": 10000,
+        "turnoverShekels": 100000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "authorityHeadFinds": true,
+        "penaltyShekels": 1000,
+        "turnoverShekels": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "authorityHeadFinds": true,
+        "penaltyShekels": 0,
+        "turnoverShekels": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestedByViolator": true,
+        "authorityHeadFinds": true,
+        "penaltyShekels": 40000,
+        "turnoverShekels": 10000
+      },
+      "supports": true
+    }
+  ]
+}
