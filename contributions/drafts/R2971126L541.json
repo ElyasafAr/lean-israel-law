@@ -1,0 +1,70 @@
+{
+  "source": "R2971126L541:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "לסילוקם של חובות העזבון ישתמש מנהל העזבון בראש ובראשונה בכספים הנמצאים בעזבון.",
+  "effect": "The estate administrator must use estate cash first to pay estate debts.",
+  "limits": "Covers only the cash-first ordering in §100(a). Does not cover the offer-to-heirs duty in (ב), the bar on selling a bequeathed asset in (ג), or the court's power to order otherwise in (ד), which is modeled as courtOrdersOtherwise. estateCashAvailable is a yes/no input, not a check that cash covers all debts, so partial cash is not resolved. Does not address priority among debts (§104). Assumes 'מנהל העזבון' maps to executorAppointed and that the debts are estate debts. A failed test leaves other grounds open.",
+  "facts": {
+    "estateDebtsToPay": "Bool",
+    "estateCashAvailable": "Bool",
+    "courtOrdersOtherwise": "Bool",
+    "executorAppointed": "Bool"
+  },
+  "when": "estateDebtsToPay and estateCashAvailable and not courtOrdersOtherwise and executorAppointed",
+  "requires": "executorAppointed",
+  "examples": [
+    {
+      "input": {
+        "estateDebtsToPay": true,
+        "estateCashAvailable": true,
+        "courtOrdersOtherwise": false,
+        "executorAppointed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateDebtsToPay": false,
+        "estateCashAvailable": true,
+        "courtOrdersOtherwise": false,
+        "executorAppointed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateDebtsToPay": true,
+        "estateCashAvailable": false,
+        "courtOrdersOtherwise": false,
+        "executorAppointed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateDebtsToPay": true,
+        "estateCashAvailable": true,
+        "courtOrdersOtherwise": true,
+        "executorAppointed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateDebtsToPay": true,
+        "estateCashAvailable": true,
+        "courtOrdersOtherwise": false,
+        "executorAppointed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateDebtsToPay": false,
+        "estateCashAvailable": false,
+        "courtOrdersOtherwise": true,
+        "executorAppointed": false
+      },
+      "supports": false
+    }
+  ]
+}
