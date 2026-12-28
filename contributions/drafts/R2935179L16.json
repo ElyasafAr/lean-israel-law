@@ -1,0 +1,70 @@
+{
+  "source": "R2935179L16:6377107d855ff35a60d38ac3f237fc0d04e50e2aeb87014cce0ca84e1d7f5f48",
+  "quote": "הומחתה מקצתה של זכות, רשאי החייב לנכות את ההוצאות שנגרמו לו כתוצאה מפיצול הזכות.",
+  "effect": "The debtor may deduct expenses caused by splitting the right when part of the right is assigned.",
+  "limits": "Models only the permission to deduct split-caused expenses, not their amount, proof, reasonableness, or the set-off procedure. 'Caused by splitting' is a real-world input (costsFromSplit). Assumes §1 scope and §10: the law yields to a specific statutory rule, and it does not apply to assignments under negotiable instruments, which this draft does not model. §11 is read as making a partial assignment of a right arising from a pre-law obligation depend on debtor consent; the draft gates the deduction on that reading, which should be checked. Does not decide whether the debtor must give notice or whether a partial assignment is otherwise valid.",
+  "facts": {
+    "partialAssignment": "Bool",
+    "costsFromSplit": "Bool",
+    "obligationPredatesLaw": "Bool",
+    "debtorConsented": "Bool"
+  },
+  "when": "partialAssignment and costsFromSplit and (not obligationPredatesLaw or debtorConsented)",
+  "requires": "partialAssignment",
+  "examples": [
+    {
+      "input": {
+        "partialAssignment": true,
+        "costsFromSplit": true,
+        "obligationPredatesLaw": false,
+        "debtorConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partialAssignment": false,
+        "costsFromSplit": true,
+        "obligationPredatesLaw": false,
+        "debtorConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partialAssignment": true,
+        "costsFromSplit": false,
+        "obligationPredatesLaw": false,
+        "debtorConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partialAssignment": true,
+        "costsFromSplit": true,
+        "obligationPredatesLaw": true,
+        "debtorConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partialAssignment": true,
+        "costsFromSplit": true,
+        "obligationPredatesLaw": true,
+        "debtorConsented": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partialAssignment": true,
+        "costsFromSplit": true,
+        "obligationPredatesLaw": false,
+        "debtorConsented": true
+      },
+      "supports": true
+    }
+  ]
+}
