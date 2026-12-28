@@ -1,0 +1,70 @@
+{
+  "source": "R3088227L2449:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "דירקטור או חבר ועדת ביקורת, וכן תאגיד בשליטת מי מאלה, לא ייתן, במישרין או בעקיפין, שירותים בשכר לחברה לתועלת הציבור שלא כדירקטור או חבר ועדת ביקורת, לפי הענין",
+  "effect": "A director or audit committee member of a public-benefit company may not provide paid services to that company in any capacity other than as director or audit committee member.",
+  "limits": "Models only the person who is themselves the director or audit committee member. The rule also reaches a corporation controlled by such a person (control per §1, including the 25% presumption); this is not modelled. Assumes the company is a public-benefit company and that the person holds the director or audit committee role at the relevant time. The minister's power to permit employees or paid service providers to sit as directors (not as chairman, and capped at a quarter of the board) is modelled as a single Bool, which drops the chairman exclusion and the quarter cap, so the exemption fact is an approximation. Does not model the repayment duty in §345י(ג), the knowledge defence, or any sanction. Does not check the regulations cited in the notes below the section. Reads the 'other than as director' phrase as a binary capacity fact. Relies on the Hebrew text as pinned in the scaffold.",
+  "facts": {
+    "isPublicBenefitCompany": "Bool",
+    "isDirectorOrAuditMember": "Bool",
+    "paidNonDirectorService": "Bool",
+    "ministerExemption": "Bool"
+  },
+  "when": "isPublicBenefitCompany and isDirectorOrAuditMember and paidNonDirectorService and not ministerExemption",
+  "requires": "isPublicBenefitCompany and isDirectorOrAuditMember",
+  "examples": [
+    {
+      "input": {
+        "isPublicBenefitCompany": true,
+        "isDirectorOrAuditMember": true,
+        "paidNonDirectorService": true,
+        "ministerExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicBenefitCompany": true,
+        "isDirectorOrAuditMember": true,
+        "paidNonDirectorService": false,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBenefitCompany": false,
+        "isDirectorOrAuditMember": true,
+        "paidNonDirectorService": true,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBenefitCompany": true,
+        "isDirectorOrAuditMember": false,
+        "paidNonDirectorService": true,
+        "ministerExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBenefitCompany": true,
+        "isDirectorOrAuditMember": true,
+        "paidNonDirectorService": true,
+        "ministerExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicBenefitCompany": true,
+        "isDirectorOrAuditMember": true,
+        "paidNonDirectorService": false,
+        "ministerExemption": true
+      },
+      "supports": false
+    }
+  ]
+}
