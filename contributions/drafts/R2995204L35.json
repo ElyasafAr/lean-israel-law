@@ -1,0 +1,127 @@
+{
+  "source": "R2995204L35:ecb8eabfd6df737b090b374d1cb2cea8ca09d48fafe4d22f286955fa5481dc5b",
+  "quote": "התנה העוסק בעסקה באשראי כי אם יפגר הצרכן בתשלום אחד הנכס יחולט או הסכום הנותר יעמוד במלואו לפרעון מיידי – תקף התנאי אם נתקיימו כל אלה:",
+  "effect": "A seller's clause allowing forfeiture or immediate acceleration on a consumer's late payment is valid when all three statutory conditions are met.",
+  "limits": "Sufficiency only: encodes the three conditions of §4 as one conjunction, so it does not model what happens when the clause is invalid. Assumes the clause is a seller stipulation in a credit sale and that arrears and price are measured in the same units. Reads 'within 14 days' as cure period of at least 14 days (noticeCureDays >= 14); a shorter period is treated as failing. Percent of price is taken as whole percent. Real estate is taken as the realEstate flag, without the statutory definition. Does not cover §5 (indexation), §6 (special sales), §8 (perishables), or other consumer protection law, and does not decide whether the seller may enforce the clause beyond this validity test. A failed test leaves other grounds open.",
+  "facts": {
+    "creditSale": "Bool",
+    "clauseAgreed": "Bool",
+    "arrearsDays": "Nat",
+    "arrearsPercent": "Nat",
+    "realEstate": "Bool",
+    "writtenNoticeWithIntent": "Bool",
+    "noticeCureDays": "Nat"
+  },
+  "when": "creditSale and clauseAgreed and arrearsDays > 30 and writtenNoticeWithIntent and noticeCureDays >= 14 and ((not realEstate and arrearsPercent > 50) or (realEstate and arrearsPercent > 20))",
+  "requires": "creditSale",
+  "examples": [
+    {
+      "input": {
+        "creditSale": true,
+        "clauseAgreed": true,
+        "arrearsDays": 31,
+        "arrearsPercent": 51,
+        "realEstate": false,
+        "writtenNoticeWithIntent": true,
+        "noticeCureDays": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditSale": true,
+        "clauseAgreed": true,
+        "arrearsDays": 30,
+        "arrearsPercent": 51,
+        "realEstate": false,
+        "writtenNoticeWithIntent": true,
+        "noticeCureDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditSale": true,
+        "clauseAgreed": true,
+        "arrearsDays": 31,
+        "arrearsPercent": 50,
+        "realEstate": false,
+        "writtenNoticeWithIntent": true,
+        "noticeCureDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditSale": true,
+        "clauseAgreed": true,
+        "arrearsDays": 45,
+        "arrearsPercent": 21,
+        "realEstate": true,
+        "writtenNoticeWithIntent": true,
+        "noticeCureDays": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditSale": true,
+        "clauseAgreed": true,
+        "arrearsDays": 45,
+        "arrearsPercent": 20,
+        "realEstate": true,
+        "writtenNoticeWithIntent": true,
+        "noticeCureDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditSale": true,
+        "clauseAgreed": true,
+        "arrearsDays": 45,
+        "arrearsPercent": 30,
+        "realEstate": true,
+        "writtenNoticeWithIntent": false,
+        "noticeCureDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditSale": true,
+        "clauseAgreed": true,
+        "arrearsDays": 31,
+        "arrearsPercent": 51,
+        "realEstate": false,
+        "writtenNoticeWithIntent": true,
+        "noticeCureDays": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditSale": true,
+        "clauseAgreed": false,
+        "arrearsDays": 31,
+        "arrearsPercent": 51,
+        "realEstate": false,
+        "writtenNoticeWithIntent": true,
+        "noticeCureDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditSale": false,
+        "clauseAgreed": true,
+        "arrearsDays": 31,
+        "arrearsPercent": 51,
+        "realEstate": false,
+        "writtenNoticeWithIntent": true,
+        "noticeCureDays": 14
+      },
+      "supports": false
+    }
+  ]
+}
