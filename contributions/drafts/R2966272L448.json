@@ -1,0 +1,63 @@
+{
+  "source": "R2966272L448:72b947f0105c13bb37414748402cb1900692acd4bfc64b8a66bc728555641096",
+  "quote": "לא נתגלה הנזק ביום שאירע - היום שבו נתגלה הנזק",
+  "effect": "For a tort claim whose cause is damage not discovered on the day it occurred, the limitation period starts on the day the damage was discovered.",
+  "limits": "Covers only the start date of the limitation period for claims on torts (section 89(2)), not the period length or other limitation rules. The separate ten-year cap in the same sentence (claim barred if not filed within ten years of the damage event) is not modeled, so a claim may still be barred even when the effect holds. Assumes the cause is classified as damage rather than as an act or omission (section 89(1)). 'Discovered' (נתגלה) is read as the day the damage was discovered and is not defined in the passage; the test does not settle whether this means actual or constructive knowledge. Assumes no other statute or special rule changes the start date. Days are counted as integers on a single timeline. A failed test leaves other grounds open.",
+  "facts": {
+    "causeIsDamage": "Bool",
+    "damageDay": "Nat",
+    "discoveryDay": "Nat"
+  },
+  "when": "causeIsDamage and discoveryDay > damageDay",
+  "requires": "discoveryDay > damageDay",
+  "examples": [
+    {
+      "input": {
+        "causeIsDamage": true,
+        "damageDay": 100,
+        "discoveryDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "causeIsDamage": true,
+        "damageDay": 100,
+        "discoveryDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "causeIsDamage": true,
+        "damageDay": 100,
+        "discoveryDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "causeIsDamage": false,
+        "damageDay": 100,
+        "discoveryDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "causeIsDamage": false,
+        "damageDay": 10,
+        "discoveryDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "causeIsDamage": true,
+        "damageDay": 365,
+        "discoveryDay": 730
+      },
+      "supports": true
+    }
+  ]
+}
