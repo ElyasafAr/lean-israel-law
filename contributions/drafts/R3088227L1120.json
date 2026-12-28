@@ -1,0 +1,106 @@
+{
+  "source": "R3088227L1120:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "חברה שאינה תאגיד מדווח תצרף לדין וחשבון השנתי שלה את המאזן הכלול בדוחות, אם מתקיים בה לפחות אחד מהתנאים שלהלן",
+  "effect": "A non-reporting company must attach its balance sheet to its annual report when at least one articles condition holds and the Minister has not excluded it.",
+  "limits": "Assumes 'reporting entity' (תאגיד מדווח) is defined elsewhere in the Law and is supplied as an input. The three articles conditions are modeled as caller-supplied booleans; deciding whether the articles of association meet them requires reading the articles, which is not modeled. Condition (3) is modeled only as 'holders not capped at fifty': the employee exception and the rule that co-holders of one share count as one holder are not modeled, so the caller must apply them. The Minister's power under subsection (b) is modeled only as a flag; the flag is an input and this draft does not establish whether any such regulation exists. The passage does not say what the balance sheet must contain, how the annual report is filed, or what follows from non-compliance. annualReportPrepared is an assumed precondition that the company has an annual report to attach to. A failed test would leave the other grounds open.",
+  "facts": {
+    "reportingEntity": "Bool",
+    "annualReportPrepared": "Bool",
+    "ministerExcluded": "Bool",
+    "transferFreeArticles": "Bool",
+    "offeringNotBanned": "Bool",
+    "holdersNotCapped": "Bool"
+  },
+  "when": "not reportingEntity and annualReportPrepared and not ministerExcluded and (transferFreeArticles or offeringNotBanned or holdersNotCapped)",
+  "requires": "annualReportPrepared",
+  "examples": [
+    {
+      "input": {
+        "reportingEntity": false,
+        "annualReportPrepared": true,
+        "ministerExcluded": false,
+        "transferFreeArticles": true,
+        "offeringNotBanned": false,
+        "holdersNotCapped": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingEntity": false,
+        "annualReportPrepared": true,
+        "ministerExcluded": false,
+        "transferFreeArticles": false,
+        "offeringNotBanned": false,
+        "holdersNotCapped": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingEntity": true,
+        "annualReportPrepared": true,
+        "ministerExcluded": false,
+        "transferFreeArticles": true,
+        "offeringNotBanned": true,
+        "holdersNotCapped": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingEntity": false,
+        "annualReportPrepared": true,
+        "ministerExcluded": true,
+        "transferFreeArticles": true,
+        "offeringNotBanned": true,
+        "holdersNotCapped": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingEntity": false,
+        "annualReportPrepared": true,
+        "ministerExcluded": false,
+        "transferFreeArticles": false,
+        "offeringNotBanned": true,
+        "holdersNotCapped": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingEntity": false,
+        "annualReportPrepared": true,
+        "ministerExcluded": false,
+        "transferFreeArticles": false,
+        "offeringNotBanned": false,
+        "holdersNotCapped": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingEntity": false,
+        "annualReportPrepared": false,
+        "ministerExcluded": false,
+        "transferFreeArticles": true,
+        "offeringNotBanned": true,
+        "holdersNotCapped": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingEntity": false,
+        "annualReportPrepared": true,
+        "ministerExcluded": false,
+        "transferFreeArticles": true,
+        "offeringNotBanned": true,
+        "holdersNotCapped": true
+      },
+      "supports": true
+    }
+  ]
+}
