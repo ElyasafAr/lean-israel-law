@@ -1,0 +1,70 @@
+{
+  "source": "R3039498L812:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "הממונה יברר תלונות ציבור בדבר פעולה של לשכת אשראי",
+  "effect": "The Commissioner's investigative mandate covers a public complaint about a credit bureau's action.",
+  "limits": "Applies to the text in force before 26.1.2027 (line 813). From 26.1.2027 the text in line 814 adds an exception: the Commissioner may not investigate a corporate customer's complaint about a credit bureau action unless the complainant first complained to the respondent and it did not handle the complaint within a reasonable time or rejected it. The model captures this only through amendedRuleInForce and complainantIsCorporation and omits the prior-complaint condition. Line 814 also removes business information bureaus from the list; this draft does not model that fact. Under §78(b) the Commissioner considers pending or decided court or arbitration proceedings in deciding whether to investigate, so the effect is a mandate, not a guaranteed investigation. The effect says nothing about whether the complaint is justified (§81). Assumes 'credit bureau' (לשכת אשראי) is as defined elsewhere in the law and that 'action' is read broadly. A failed test leaves other grounds open.",
+  "facts": {
+    "complaintFiled": "Bool",
+    "aboutCreditBureau": "Bool",
+    "complainantIsCorporation": "Bool",
+    "amendedRuleInForce": "Bool"
+  },
+  "when": "complaintFiled and aboutCreditBureau and (not amendedRuleInForce or not complainantIsCorporation)",
+  "requires": "complaintFiled",
+  "examples": [
+    {
+      "input": {
+        "complaintFiled": true,
+        "aboutCreditBureau": true,
+        "complainantIsCorporation": false,
+        "amendedRuleInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "complaintFiled": true,
+        "aboutCreditBureau": true,
+        "complainantIsCorporation": false,
+        "amendedRuleInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "complaintFiled": true,
+        "aboutCreditBureau": true,
+        "complainantIsCorporation": true,
+        "amendedRuleInForce": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "complaintFiled": true,
+        "aboutCreditBureau": true,
+        "complainantIsCorporation": true,
+        "amendedRuleInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintFiled": true,
+        "aboutCreditBureau": false,
+        "complainantIsCorporation": false,
+        "amendedRuleInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintFiled": false,
+        "aboutCreditBureau": true,
+        "complainantIsCorporation": false,
+        "amendedRuleInForce": false
+      },
+      "supports": false
+    }
+  ]
+}
