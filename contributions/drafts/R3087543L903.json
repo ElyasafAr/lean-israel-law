@@ -1,0 +1,87 @@
+{
+  "source": "R3087543L903:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "ביטול פטנט לפי [[סעיף 129]] ייכנס לתקפו כעבור ששים יום מיום מתן החלטת הרשם",
+  "effect": "A patent cancellation under section 129 is in force once sixty days have passed since the registrar's decision, when no later date was set and no court stay applies.",
+  "limits": "Counts the sixty days from the registrar's decision date; the counting convention is not stated in the passage. Cancellation under §129 is assumed as the input; the rule of §129 is not formalized here. The passage also says the registrar may set a later date, and the court may stay entry into force or attach conditions after an appeal. The draft treats a registrar-set later date and any court stay as outside the effect, so it never claims the cancellation is in force in those cases. The effect of a cancellation on earlier acts, licences and third parties is not addressed. A failed test leaves other grounds open.",
+  "facts": {
+    "cancellationUnderSection129": "Bool",
+    "registrarDecisionIssued": "Bool",
+    "daysSinceDecision": "Nat",
+    "registrarSetLaterDate": "Bool",
+    "courtStayed": "Bool"
+  },
+  "when": "cancellationUnderSection129 and registrarDecisionIssued and daysSinceDecision >= 60 and not registrarSetLaterDate and not courtStayed",
+  "requires": "registrarDecisionIssued",
+  "examples": [
+    {
+      "input": {
+        "cancellationUnderSection129": true,
+        "registrarDecisionIssued": true,
+        "daysSinceDecision": 60,
+        "registrarSetLaterDate": false,
+        "courtStayed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cancellationUnderSection129": true,
+        "registrarDecisionIssued": true,
+        "daysSinceDecision": 59,
+        "registrarSetLaterDate": false,
+        "courtStayed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancellationUnderSection129": true,
+        "registrarDecisionIssued": true,
+        "daysSinceDecision": 61,
+        "registrarSetLaterDate": false,
+        "courtStayed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cancellationUnderSection129": true,
+        "registrarDecisionIssued": true,
+        "daysSinceDecision": 90,
+        "registrarSetLaterDate": true,
+        "courtStayed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancellationUnderSection129": true,
+        "registrarDecisionIssued": true,
+        "daysSinceDecision": 90,
+        "registrarSetLaterDate": false,
+        "courtStayed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancellationUnderSection129": false,
+        "registrarDecisionIssued": true,
+        "daysSinceDecision": 90,
+        "registrarSetLaterDate": false,
+        "courtStayed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancellationUnderSection129": true,
+        "registrarDecisionIssued": false,
+        "daysSinceDecision": 0,
+        "registrarSetLaterDate": false,
+        "courtStayed": false
+      },
+      "supports": false
+    }
+  ]
+}
