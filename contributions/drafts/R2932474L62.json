@@ -1,0 +1,70 @@
+{
+  "source": "R2932474L62:50ae7bd77c58711e820b4ed29b6fb9fabbe039670696b8efc84dcd754abaa855",
+  "quote": "מתום עשרה ימים מהיום שבו נמסרו הטובין לתחנת השירות",
+  "effect": "The manufacturer's repair deadline is ten days after delivery to the service station.",
+  "limits": "Models only the service-station branch of §10(א). The week-from-call branch is not modeled. The point-of-sale branch (two weeks under §9(ב)) and the column A schedule exception under §10(ג) are excluded by the when clause. The 'or ... as applicable' wording is read as selecting the delivery branch when goods went to a service station. The Sabbath and holiday exclusion in §10(ד) is not modeled, so the day count is not calendar-exact. The definition of 'manufacturer' (יצרן) and of 'service station' (תחנת השירות, §9(א)) is not in this passage and is taken as an input. Assumes the goods were actually handed over to the station. §10(ב) dealer repairs under §19 are not modeled.",
+  "facts": {
+    "manufacturerDuty": "Bool",
+    "deliveredToServiceStation": "Bool",
+    "deliveredViaPointOfSale": "Bool",
+    "columnAGoods": "Bool"
+  },
+  "when": "manufacturerDuty and deliveredToServiceStation and not deliveredViaPointOfSale and not columnAGoods",
+  "requires": "deliveredToServiceStation",
+  "examples": [
+    {
+      "input": {
+        "manufacturerDuty": true,
+        "deliveredToServiceStation": true,
+        "deliveredViaPointOfSale": false,
+        "columnAGoods": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "manufacturerDuty": false,
+        "deliveredToServiceStation": true,
+        "deliveredViaPointOfSale": false,
+        "columnAGoods": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "manufacturerDuty": true,
+        "deliveredToServiceStation": false,
+        "deliveredViaPointOfSale": false,
+        "columnAGoods": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "manufacturerDuty": true,
+        "deliveredToServiceStation": true,
+        "deliveredViaPointOfSale": true,
+        "columnAGoods": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "manufacturerDuty": true,
+        "deliveredToServiceStation": true,
+        "deliveredViaPointOfSale": false,
+        "columnAGoods": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "manufacturerDuty": true,
+        "deliveredToServiceStation": false,
+        "deliveredViaPointOfSale": true,
+        "columnAGoods": false
+      },
+      "supports": false
+    }
+  ]
+}
