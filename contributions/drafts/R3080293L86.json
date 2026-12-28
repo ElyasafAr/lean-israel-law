@@ -1,0 +1,79 @@
+{
+  "source": "R3080293L86:20400b455e64c11f040d8b3d0a6c38d23b2632a5892267b403887351f8a4dcaf",
+  "quote": "רשאי בנק לפרוע שיק במשך חמישה עשר ימים מתחילת ההגבלה ובלבד שהתאריך הנקוב בו הוא מוקדם מתאריך תחילת ההגבלה",
+  "effect": "The bank may pay the check despite the restriction.",
+  "limits": "Permission only, not a duty to pay. Applies as an exception to section 5(a), whose text is not in this section; the draft assumes section 5(a) bars payment during a restriction. daysIntoRestriction counts day 1 as the first day of the restriction, and day 0 is treated as outside the window. This counting convention is an unresolved reading, and the boundary examples change if the 15 days are counted differently. Assumes the check date is the date written on the check. Does not model section 6(b), which preserves the holder's right to sue on the check despite non-payment; that is a separate rule. Does not cover other exceptions or later amendments; only the pinned revision was read. A failed test leaves other grounds open.",
+  "facts": {
+    "restrictionActive": "Bool",
+    "checkDatedBeforeRestriction": "Bool",
+    "daysIntoRestriction": "Nat"
+  },
+  "when": "restrictionActive and checkDatedBeforeRestriction and daysIntoRestriction >= 1 and daysIntoRestriction <= 15",
+  "requires": "restrictionActive and daysIntoRestriction >= 1",
+  "examples": [
+    {
+      "input": {
+        "restrictionActive": true,
+        "checkDatedBeforeRestriction": true,
+        "daysIntoRestriction": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restrictionActive": true,
+        "checkDatedBeforeRestriction": true,
+        "daysIntoRestriction": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restrictionActive": true,
+        "checkDatedBeforeRestriction": true,
+        "daysIntoRestriction": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "restrictionActive": true,
+        "checkDatedBeforeRestriction": true,
+        "daysIntoRestriction": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictionActive": true,
+        "checkDatedBeforeRestriction": false,
+        "daysIntoRestriction": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictionActive": false,
+        "checkDatedBeforeRestriction": true,
+        "daysIntoRestriction": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictionActive": true,
+        "checkDatedBeforeRestriction": false,
+        "daysIntoRestriction": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "restrictionActive": true,
+        "checkDatedBeforeRestriction": true,
+        "daysIntoRestriction": 0
+      },
+      "supports": false
+    }
+  ]
+}
