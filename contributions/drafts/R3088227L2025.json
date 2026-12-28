@@ -1,0 +1,97 @@
+{
+  "source": "R3088227L2025:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "התקבלה הצעת רכש מיוחדת, לא יציעו המציע, כל אדם ששלט בו במועד ההצעה, וכל תאגיד בשליטתם, במשך שנה ממועד הצעת הרכש, הצעת רכש נוספת לרכישת מניות החברה, ולא יבצעו מיזוג עם החברה, אלא אם כן התחייבו לעשות כן בהצעת הרכש המיוחדת.",
+  "effect": "A follow-on tender offer or a merger with the company is prohibited for one year from the special offer unless the special offer committed to it.",
+  "limits": "Covers only the one-year prohibition on the offeror, anyone who controlled the offeror at the offer date, and corporations controlled by them, and the exception for an undertaking given in the special offer. The actorBound fact must be determined by the user; the rule does not define control (שליטה) or merger (מיזוג), which are defined elsewhere in the Act and are not checked here. monthsSinceOffer is assumed to be counted from the special offer date at month granularity, and the boundary at 12 months is an interpretive reading of 'במשך שנה'. The rule does not say what happens after one year, nor penalties or other chapter provisions. Assumes the special offer was accepted as defined in the Act. Whether a commitment is valid or was actually made is an input, not verified. A failed test leaves other grounds open.",
+  "facts": {
+    "specialTenderAccepted": "Bool",
+    "actorBound": "Bool",
+    "monthsSinceOffer": "Nat",
+    "proposesFollowOnOrMerger": "Bool",
+    "committedInOffer": "Bool"
+  },
+  "when": "specialTenderAccepted and actorBound and monthsSinceOffer < 12 and proposesFollowOnOrMerger and not committedInOffer",
+  "requires": "specialTenderAccepted",
+  "examples": [
+    {
+      "input": {
+        "specialTenderAccepted": true,
+        "actorBound": true,
+        "monthsSinceOffer": 6,
+        "proposesFollowOnOrMerger": true,
+        "committedInOffer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialTenderAccepted": true,
+        "actorBound": true,
+        "monthsSinceOffer": 6,
+        "proposesFollowOnOrMerger": true,
+        "committedInOffer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialTenderAccepted": true,
+        "actorBound": true,
+        "monthsSinceOffer": 11,
+        "proposesFollowOnOrMerger": true,
+        "committedInOffer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialTenderAccepted": true,
+        "actorBound": true,
+        "monthsSinceOffer": 12,
+        "proposesFollowOnOrMerger": true,
+        "committedInOffer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialTenderAccepted": false,
+        "actorBound": true,
+        "monthsSinceOffer": 6,
+        "proposesFollowOnOrMerger": true,
+        "committedInOffer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialTenderAccepted": true,
+        "actorBound": false,
+        "monthsSinceOffer": 6,
+        "proposesFollowOnOrMerger": true,
+        "committedInOffer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialTenderAccepted": true,
+        "actorBound": true,
+        "monthsSinceOffer": 6,
+        "proposesFollowOnOrMerger": false,
+        "committedInOffer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialTenderAccepted": true,
+        "actorBound": true,
+        "monthsSinceOffer": 3,
+        "proposesFollowOnOrMerger": true,
+        "committedInOffer": false
+      },
+      "supports": true
+    }
+  ]
+}
