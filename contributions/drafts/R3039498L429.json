@@ -1,0 +1,63 @@
+{
+  "source": "R3039498L429:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "הוגשה לבנק ישראל בקשה לקבל נתוני אשראי לגבי לקוח, כאמור [[בסעיף 28]], ימסור בנק ישראל ללשכת אשראי, נתוני אשראי לגבי הלקוח, הכלולים במאגר.",
+  "effect": "Bank of Israel must transmit the customer's credit data held in the database to the credit bureau.",
+  "limits": "Covers only the Bank of Israel duty to transmit database credit data after a bureau request under §28. Assumes the §28 request conditions (including the bureau's §27 conditions) are met; the model takes only the filed request as an input. customerOptedOut stands for a non-transmission request under §30 that has not been withdrawn. §29 does not state this exception itself; it is read in from §30(ב), which overrides §29. Does not model the §30(ג) notice to the bureau, how 'contained in the database' is determined, the content of 'credit data', or transmission timing. Uses the text in force on 2026-12-28; the §28 amendment marked from 26.1.2027 is not applied. A failed test leaves other grounds open.",
+  "facts": {
+    "bureauRequestFiled": "Bool",
+    "dataInDatabase": "Bool",
+    "customerOptedOut": "Bool"
+  },
+  "when": "bureauRequestFiled and dataInDatabase and not customerOptedOut",
+  "requires": "dataInDatabase",
+  "examples": [
+    {
+      "input": {
+        "bureauRequestFiled": true,
+        "dataInDatabase": true,
+        "customerOptedOut": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bureauRequestFiled": false,
+        "dataInDatabase": true,
+        "customerOptedOut": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bureauRequestFiled": true,
+        "dataInDatabase": false,
+        "customerOptedOut": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bureauRequestFiled": true,
+        "dataInDatabase": true,
+        "customerOptedOut": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bureauRequestFiled": false,
+        "dataInDatabase": false,
+        "customerOptedOut": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bureauRequestFiled": true,
+        "dataInDatabase": true,
+        "customerOptedOut": false
+      },
+      "supports": true
+    }
+  ]
+}
