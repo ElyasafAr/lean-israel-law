@@ -1,0 +1,79 @@
+{
+  "source": "R3087543L462:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "חלפה התקופה האמורה [[בסעיף 57]] ולא שולמה האגרה כאמור [[באותו סעיף]], יפרסם הרשם באינטרנט את פקיעת תקפו של הפטנט.",
+  "effect": "The Registrar must publish online the expiry of the patent.",
+  "limits": "Covers only the publication duty in §58, not the expiry itself, which depends on the lapse mechanism in §57 and §56 (not modelled). Assumes the renewal fee was due (renewalFeeDue) and the grace period is the six months stated in §57, counted from the due date; 'passed' is read as strictly more than six months. Ignores the surcharge that §57 requires for late payment, so a late payment with surcharge is treated as feePaid only if it occurs inside the period. Does not model how day-counting or month-counting is done, the time at which publication must occur, or any other statutory or regulatory exceptions. Based on the 2011 amended text as pinned. A failed test leaves other grounds open.",
+  "facts": {
+    "renewalFeeDue": "Bool",
+    "feePaid": "Bool",
+    "monthsSinceDue": "Nat"
+  },
+  "when": "renewalFeeDue and not feePaid and monthsSinceDue > 6",
+  "requires": "renewalFeeDue",
+  "examples": [
+    {
+      "input": {
+        "renewalFeeDue": true,
+        "feePaid": false,
+        "monthsSinceDue": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalFeeDue": true,
+        "feePaid": false,
+        "monthsSinceDue": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalFeeDue": true,
+        "feePaid": true,
+        "monthsSinceDue": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalFeeDue": true,
+        "feePaid": false,
+        "monthsSinceDue": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalFeeDue": false,
+        "feePaid": false,
+        "monthsSinceDue": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalFeeDue": true,
+        "feePaid": false,
+        "monthsSinceDue": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "renewalFeeDue": true,
+        "feePaid": false,
+        "monthsSinceDue": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "renewalFeeDue": true,
+        "feePaid": true,
+        "monthsSinceDue": 6
+      },
+      "supports": false
+    }
+  ]
+}
