@@ -1,0 +1,79 @@
+{
+  "source": "R2993521L238:6ff0c25b7a0711e919945876f2529293c1f9e0028737d16cf89e848528b52aff",
+  "quote": "אם שוכנע שהבקשות לכל אחד מהרישומים כאמור הוגשו באותו מועד",
+  "effect": "The registrar may merge separate registrations into one when satisfied that their applications were filed on the same date.",
+  "limits": "Permissive: 'רשאי' gives the registrar discretion, so the rule does not say a merge must follow. The registrar's satisfaction is a judgment about evidence, not a fact the draft can check, so the Bool is an input the registrar has already decided. Assumes the merge request was filed under §36A(א) by the registered owner of all the registrations; ownership is not in the quoted sentence and is modeled as a separate fact. 'Same date' is read as the same filing date of the applications. Does not model the procedure for filing the request, fees, or the recording duty in §36A(ג). Does not analyze the effect of the 2007 amendment (תשס\"ז). A failed test leaves other grounds for merging open.",
+  "facts": {
+    "mergeRequestFiled": "Bool",
+    "requesterIsOwner": "Bool",
+    "sameFilingDate": "Bool",
+    "separateRegistrations": "Nat"
+  },
+  "when": "mergeRequestFiled and requesterIsOwner and sameFilingDate and separateRegistrations > 1",
+  "requires": "separateRegistrations > 1",
+  "examples": [
+    {
+      "input": {
+        "mergeRequestFiled": true,
+        "requesterIsOwner": true,
+        "sameFilingDate": true,
+        "separateRegistrations": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mergeRequestFiled": true,
+        "requesterIsOwner": true,
+        "sameFilingDate": true,
+        "separateRegistrations": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mergeRequestFiled": true,
+        "requesterIsOwner": true,
+        "sameFilingDate": false,
+        "separateRegistrations": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mergeRequestFiled": false,
+        "requesterIsOwner": true,
+        "sameFilingDate": true,
+        "separateRegistrations": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mergeRequestFiled": true,
+        "requesterIsOwner": false,
+        "sameFilingDate": true,
+        "separateRegistrations": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mergeRequestFiled": true,
+        "requesterIsOwner": true,
+        "sameFilingDate": true,
+        "separateRegistrations": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mergeRequestFiled": true,
+        "requesterIsOwner": true,
+        "sameFilingDate": true,
+        "separateRegistrations": 0
+      },
+      "supports": false
+    }
+  ]
+}
