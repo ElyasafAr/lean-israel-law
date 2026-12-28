@@ -1,0 +1,63 @@
+{
+  "source": "R2996768L322:d1bf50ad84fcd9a286ebfbf5ae7121b7500c5706bad37c597c603e4337314e48",
+  "quote": "כלל ניהול העיזבון פעולות חריגות או שנדרש מאמץ מיוחד לביצוע תפקידיו הרגילים של מנהל העיזבון, רשאי בית המשפט להגדיל את שכרו ובלבד שהשכר שייקבע לא יעלה על 4% משווי העיזבון",
+  "effect": "Extraordinary work lets the court set the administrator's fee above 3% of estate value, up to 4%.",
+  "limits": "Fee is measured in tenths of a percent of estate value (3% = 30, 4% = 40); fractions finer than a tenth are not modeled. 'Extraordinary work' (פעולות חריגות) and 'special effort' (מאמץ מיוחד) are undefined in this passage and are treated as a single boolean fact. The increase is discretionary ('רשאי'), so the rule only permits a fee in this band; it does not require one. Estate value is taken as the §45ז valuation, which is not modeled. Excludes the base 3% rule of §45ב(א) as a standalone ground, separate professional fees under §45ג(ג), VAT under §45ב(ג), partial fees under §45ד(ב), multiple administrators under §45ה, and the §45ו cumulative cap. Assumes the court's fee is evaluated after the work is performed. A failed test leaves other grounds open.",
+  "facts": {
+    "extraordinaryWork": "Bool",
+    "feeTenths": "Nat"
+  },
+  "when": "extraordinaryWork and feeTenths > 30 and feeTenths <= 40",
+  "requires": "feeTenths <= 40",
+  "examples": [
+    {
+      "input": {
+        "extraordinaryWork": true,
+        "feeTenths": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "extraordinaryWork": true,
+        "feeTenths": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "extraordinaryWork": true,
+        "feeTenths": 41
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "extraordinaryWork": true,
+        "feeTenths": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "extraordinaryWork": true,
+        "feeTenths": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "extraordinaryWork": false,
+        "feeTenths": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "extraordinaryWork": false,
+        "feeTenths": 30
+      },
+      "supports": false
+    }
+  ]
+}
