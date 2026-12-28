@@ -1,0 +1,70 @@
+{
+  "source": "R3085745L799:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "חברת תשלומים שנתנה ללקוח ריבית על יתרת זכות בחשבון תשלום או כל הטבה אחרת הנגזרת מתקופת קיומה של יתרת זכות בחשבון תשלום, ללא החזקה או השקעה של הכספים שהתקבלו מלקוחותיה או בעבורם לשם מתן שירותי תשלום בחשבון ייעודי, או שלא בהתאם להוראות [[סעיף 24(ב)]], בניגוד להוראות [[סעיף 24(ד)]].",
+  "effect": "A payment company that gives a customer interest or another benefit on a credit balance, without holding the customer funds in a dedicated account, commits a listed violation under item 7 of Part A of Schedule 6.",
+  "limits": "Models only the branch 'without holding or investing the funds in a dedicated payment account'. The alternative branch 'not in accordance with section 24(b)' is not modelled, so a false result does not mean no violation. Whether the conduct contravenes section 24(d) is supplied as an input (contraryTo24d); sections 24(b) and 24(d) are not in this passage and their content is not modelled. 'Other benefit' is simplified to one Bool (paysBenefitOnCreditBalance) and the recipient and fund-source qualifiers ('received from customers or on their behalf') are omitted. The passage lists a violation; it does not state penalties or enforcement, and the chapter defining the consequences is not modelled. Assumes the schedule item is in force as printed in the pinned revision.",
+  "facts": {
+    "isPaymentCompany": "Bool",
+    "paysBenefitOnCreditBalance": "Bool",
+    "fundsHeldInDedicatedAccount": "Bool",
+    "contraryTo24d": "Bool"
+  },
+  "when": "isPaymentCompany and paysBenefitOnCreditBalance and not fundsHeldInDedicatedAccount and contraryTo24d",
+  "requires": "paysBenefitOnCreditBalance",
+  "examples": [
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "paysBenefitOnCreditBalance": true,
+        "fundsHeldInDedicatedAccount": false,
+        "contraryTo24d": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "paysBenefitOnCreditBalance": true,
+        "fundsHeldInDedicatedAccount": true,
+        "contraryTo24d": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": false,
+        "paysBenefitOnCreditBalance": true,
+        "fundsHeldInDedicatedAccount": false,
+        "contraryTo24d": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "paysBenefitOnCreditBalance": false,
+        "fundsHeldInDedicatedAccount": false,
+        "contraryTo24d": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "paysBenefitOnCreditBalance": true,
+        "fundsHeldInDedicatedAccount": false,
+        "contraryTo24d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPaymentCompany": true,
+        "paysBenefitOnCreditBalance": true,
+        "fundsHeldInDedicatedAccount": true,
+        "contraryTo24d": false
+      },
+      "supports": false
+    }
+  ]
+}
