@@ -1,0 +1,88 @@
+{
+  "source": "R3085745L707:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "לעניין מאגד בתקופה של שנתיים מיום התחילה, ואם דחה השר את המועד לפי [[סעיף 80(ב)(2)]] - בתקופה שמיום התחילה ועד תום המועד שקבע השר לפי [[אותו סעיף]]",
+  "effect": "An aggregate is within the section 83 transitional window at this time.",
+  "limits": "Only the time window is formalized. Does not define 'מאגד' (aggregate), which must come from elsewhere in the law and is not in the pinned excerpt. Does not cover what paragraphs (1) and (2) say or what they incorporate into section 28(a) or the banking law. Assumes monthsSinceCommencement counts whole months from the commencement date and that the minister's postponement under section 80(b)(2) is in force and its deadline is stated in months from commencement. Boundary is ambiguous: the two-year limit is written as an open window (< 24), while the minister's deadline is read as inclusive (<= postponedMonths). Does not decide whether a postponement shortens or extends the window, beyond what the text says. A failed test leaves other grounds open.",
+  "facts": {
+    "aggregate": "Bool",
+    "ministerPostponed": "Bool",
+    "postponedMonths": "Nat",
+    "monthsSinceCommencement": "Nat"
+  },
+  "when": "aggregate and ((not ministerPostponed and monthsSinceCommencement < 24) or (ministerPostponed and monthsSinceCommencement <= postponedMonths))",
+  "requires": "aggregate",
+  "examples": [
+    {
+      "input": {
+        "aggregate": true,
+        "ministerPostponed": false,
+        "postponedMonths": 0,
+        "monthsSinceCommencement": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aggregate": true,
+        "ministerPostponed": false,
+        "postponedMonths": 0,
+        "monthsSinceCommencement": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aggregate": true,
+        "ministerPostponed": false,
+        "postponedMonths": 0,
+        "monthsSinceCommencement": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aggregate": false,
+        "ministerPostponed": false,
+        "postponedMonths": 0,
+        "monthsSinceCommencement": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aggregate": true,
+        "ministerPostponed": false,
+        "postponedMonths": 0,
+        "monthsSinceCommencement": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aggregate": true,
+        "ministerPostponed": true,
+        "postponedMonths": 36,
+        "monthsSinceCommencement": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aggregate": true,
+        "ministerPostponed": true,
+        "postponedMonths": 36,
+        "monthsSinceCommencement": 36
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aggregate": true,
+        "ministerPostponed": true,
+        "postponedMonths": 36,
+        "monthsSinceCommencement": 37
+      },
+      "supports": false
+    }
+  ]
+}
