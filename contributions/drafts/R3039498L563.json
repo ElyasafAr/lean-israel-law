@@ -1,0 +1,70 @@
+{
+  "source": "R3039498L563:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "בנק ישראל לא יכלול בנתוני האשראי שהוא מוסר מהמאגר ללשכת אשראי לפי [[פרק זה]] לשם עריכת דוח אשראי או חיווי אשראי, פרטי מידע מזהים לגבי מקורות המידע, למעט לגבי מקורות המידע המפורטים [[בסעיף 19(א)(1) עד (5)]]",
+  "effect": "Identifying details of information sources must be left out of the credit data passed to a credit bureau.",
+  "limits": "Covers only the version of §46 at source line 563, which has no 26.1.2027 start marker, and assumes that version is in force on 2026-12-28. The later version at line 566 (different 19(a) list, separate rules for individuals and corporations) is not modeled. Assumes the data is passed from the registry under this chapter for a credit report or credit signal; the bulk-data report to a power of attorney is not modeled. Ignores the minister's power to add further items to omit. Does not check what sections 19(a)(1) to (5) cover or what counts as an identifying detail. A failed test leaves other grounds open.",
+  "facts": {
+    "transferredToBureau": "Bool",
+    "forCreditReportOrSignal": "Bool",
+    "sourceInExceptionList": "Bool",
+    "sourceCount": "Nat"
+  },
+  "when": "transferredToBureau and forCreditReportOrSignal and not sourceInExceptionList and sourceCount > 0",
+  "requires": "sourceCount > 0",
+  "examples": [
+    {
+      "input": {
+        "transferredToBureau": true,
+        "forCreditReportOrSignal": true,
+        "sourceInExceptionList": false,
+        "sourceCount": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredToBureau": true,
+        "forCreditReportOrSignal": true,
+        "sourceInExceptionList": false,
+        "sourceCount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferredToBureau": true,
+        "forCreditReportOrSignal": true,
+        "sourceInExceptionList": true,
+        "sourceCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToBureau": true,
+        "forCreditReportOrSignal": false,
+        "sourceInExceptionList": false,
+        "sourceCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToBureau": false,
+        "forCreditReportOrSignal": true,
+        "sourceInExceptionList": false,
+        "sourceCount": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferredToBureau": true,
+        "forCreditReportOrSignal": true,
+        "sourceInExceptionList": false,
+        "sourceCount": 0
+      },
+      "supports": false
+    }
+  ]
+}
