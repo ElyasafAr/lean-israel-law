@@ -1,0 +1,117 @@
+{
+  "source": "R3087543L638:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "לא הוגשה התנגדות לפי סעיף קטן (ג), ימחק הרשם את הפטנט או יבטלו, הכל כפי שביקש בעל הפטנט",
+  "effect": "The registrar must delete or cancel the patent as the owner requested.",
+  "limits": "Applies only from the day regulations under subsection (ג) take effect, per the section heading; the facts model this as regulationsInForce. Treats publication as the internet publication under subsection (ב) and the objection window as the three months from the last publication under subsection (ג). Whether exactly three months still leaves the window open is unresolved, so the when uses monthsSinceLastPublication >= 3 and the examples avoid the boundary value. Assumes no objection was filed; if one was filed, subsection (ה) governs and this rule does not decide. The litigationPending exclusion is a simplification: subsection (ו) (owner request during court proceedings, where the registrar decides and subsections (א)-(ה) apply) and section 74 (registrar may decide only with court leave) are not modeled in detail. Ignores the consequences under section 73א (recording and deemed non-grant or deemed deletion date), and the registrar's publication duty under subsection (ז). Assumes the request came from the patent owner, not from another person (section 73ב).",
+  "facts": {
+    "ownerRequest": "Bool",
+    "regulationsInForce": "Bool",
+    "publishedRequest": "Bool",
+    "objectionFiled": "Bool",
+    "litigationPending": "Bool",
+    "monthsSinceLastPublication": "Nat"
+  },
+  "when": "ownerRequest and regulationsInForce and publishedRequest and not objectionFiled and not litigationPending and monthsSinceLastPublication >= 3",
+  "requires": "ownerRequest and publishedRequest",
+  "examples": [
+    {
+      "input": {
+        "ownerRequest": true,
+        "regulationsInForce": true,
+        "publishedRequest": true,
+        "objectionFiled": false,
+        "litigationPending": false,
+        "monthsSinceLastPublication": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerRequest": true,
+        "regulationsInForce": false,
+        "publishedRequest": true,
+        "objectionFiled": false,
+        "litigationPending": false,
+        "monthsSinceLastPublication": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerRequest": true,
+        "regulationsInForce": true,
+        "publishedRequest": true,
+        "objectionFiled": true,
+        "litigationPending": false,
+        "monthsSinceLastPublication": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerRequest": true,
+        "regulationsInForce": true,
+        "publishedRequest": true,
+        "objectionFiled": false,
+        "litigationPending": false,
+        "monthsSinceLastPublication": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerRequest": false,
+        "regulationsInForce": true,
+        "publishedRequest": true,
+        "objectionFiled": false,
+        "litigationPending": false,
+        "monthsSinceLastPublication": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerRequest": true,
+        "regulationsInForce": true,
+        "publishedRequest": false,
+        "objectionFiled": false,
+        "litigationPending": false,
+        "monthsSinceLastPublication": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerRequest": true,
+        "regulationsInForce": true,
+        "publishedRequest": true,
+        "objectionFiled": false,
+        "litigationPending": true,
+        "monthsSinceLastPublication": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerRequest": true,
+        "regulationsInForce": true,
+        "publishedRequest": true,
+        "objectionFiled": false,
+        "litigationPending": false,
+        "monthsSinceLastPublication": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerRequest": true,
+        "regulationsInForce": true,
+        "publishedRequest": true,
+        "objectionFiled": false,
+        "litigationPending": false,
+        "monthsSinceLastPublication": 3
+      },
+      "supports": true
+    }
+  ]
+}

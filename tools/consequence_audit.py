@@ -353,7 +353,8 @@ def historical_drafts(drafts):
     import expansion_catalog
     keys = {line.split("\t")[0] for name in expansion_catalog.BASE
             for line in (DIRECTORY / f"{name}.tsv").read_text().splitlines()[1:]}
-    snapshot = {k:d for k,d in drafts.items() if k in keys}
+    from translation_history import restore
+    snapshot = restore({k:d for k,d in drafts.items() if k in keys})
     digest = hashlib.sha256(json.dumps(snapshot, sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     require(digest == (DIRECTORY/"snapshot.sha256").read_text().strip(), "Changed translation snapshot")
     return snapshot

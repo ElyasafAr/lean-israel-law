@@ -1,0 +1,163 @@
+{
+  "source": "R3103918L2572:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "(ב)(1) על אף האמור [[בסעיף 273]], עובד שנקרא לשירות מילואים בתקופת חירום, וה-1 בחודש שבו החל שירות המילואים חל פחות מ-90 ימים רצופים לאחר סיום שירות מילואים קודם שלו בתקופת החירום (בסעיף קטן זה - שירות מילואים נוסף בתקופת החירום), יהיה שכר עבודתו הרגיל, לעניין [[סעיף 272]], סכום ההכנסה בעד רבע השנה שקדם ל-1 בחודש שבו החל שירות המילואים הראשון שלו בתקופת החירום, ושכל שירות מילואים בתקופה שמתום שירות מילואים זה ועד שירות המילואים שבעדו ניתן התגמול, הוא שירות מילואים נוסף בתקופת החירום.",
+  "effect": "השכר הרגיל של העובד מחושב לפי רבע השנה שקדם ל-1 בחודש שבו החל שירות המילואים הראשון שלו בתקופת החירום.",
+  "limits": "מתוך סעיף קטן (ב) נבדקת פסקה (1) בלבד. employee מציין עובד. calledInEmergencyPeriod מציין שנקרא לשירות הנבדק בתקופת חירום כהגדרתה בסעיף, ו-earlierServiceInEmergency שסיים באותה תקופה שירות קודם. daysSinceEarlierService הוא מספר הימים הרצופים מסיום השירות הקודם עד 1 בחודש שבו החל השירות הנבדק, פחות מ-90. interveningServicesQualify מציין שגם כל שירות שבין הראשון לנבדק עומד בתנאי הזה. daysWorkedInQuarterBeforeFirstOfMonth הוא מספר ימי העבודה ברבע השנה שקדם ל-1 בחודש שבו החל השירות הראשון. ימי עבודה מן ה-1 בחודש ועד תחילת השירות אינם נספרים: אם השירות החל באמצע מאי, 59 ימים לפני 1 במאי ועוד יום במאי הם 59. בפחות מ-60 חלה פסקה (2). עליית שכר, רצפת ההכנסה וצו לפי סעיף קטן (ה) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן. נוספה השוואת 59 לעומת 60 ימי עבודה עד סוף אפריל גם כשהפער הוא 88 ימים, בהנחה שהשירות הראשון החל באמצע מאי.",
+  "facts": {
+    "employee": "Bool",
+    "calledInEmergencyPeriod": "Bool",
+    "earlierServiceInEmergency": "Bool",
+    "interveningServicesQualify": "Bool",
+    "daysSinceEarlierService": "Nat",
+    "daysWorkedInQuarterBeforeFirstOfMonth": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(employee and calledInEmergencyPeriod and earlierServiceInEmergency and interveningServicesQualify and daysSinceEarlierService < 90 and daysWorkedInQuarterBeforeFirstOfMonth >= 60) and not otherArrangement",
+  "requires": "employee",
+  "examples": [
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 89,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employee": false,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 89,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": false,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 89,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": false,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 89,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": false,
+        "daysSinceEarlierService": 89,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 90,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 91,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 60,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 89,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 59,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 89,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 61,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 89,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 60,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 88,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 59,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "calledInEmergencyPeriod": true,
+        "earlierServiceInEmergency": true,
+        "interveningServicesQualify": true,
+        "daysSinceEarlierService": 88,
+        "daysWorkedInQuarterBeforeFirstOfMonth": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

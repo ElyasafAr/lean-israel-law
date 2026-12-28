@@ -2,15 +2,16 @@
   "source": "R3103918L1316:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "(א) בעד שני הימים הראשונים שלאחר יום התאונה שבהם אבד למבוטח, שהוא עובד או עובד עצמאי, כושר התפקוד כתוצאה מתאונה, לא ישולמו דמי תאונה, אלא אם כן אבד לו כושר התפקוד כאמור 12 ימים לפחות בנוסף ליום התאונה.\n: (ב) בעד 14 הימים הראשונים שלאחר יום התאונה שבהם אבד למבוטח, שאינו עובד ואינו עובד עצמאי, כושר התפקוד כתוצאה מהתאונה, לא ישולמו דמי תאונה.",
   "effect": "לא ישולמו דמי תאונה בעד היום הנבדק.",
-  "limits": "lostCapacityFromAccident מציין שביום הנבדק, אחרי יום התאונה, אבד למבוטח כושר התפקוד כתוצאה מהתאונה. worker מציין שהמבוטח הוא עובד או עובד עצמאי; כשאינו מתקיים, המבוטח אינו זה ואינו זה. lossDayNumber הוא מספרו הסידורי של היום בין הימים שאחרי התאונה שבהם אבד הכושר. totalLossDays הוא מספר כל הימים האלה, נוסף על יום התאונה. לעובד לא משולמים שני הימים הראשונים כשהמספר הכולל קטן מ-12; למי שאינו עובד לא משולמים 14 הימים הראשונים בכל מקרה. אי-תחולת הסייג אינה מוכיחה זכאות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "lostCapacityFromAccident מציין שביום הנבדק, אחרי יום התאונה, אבד למבוטח כושר התפקוד כתוצאה מהתאונה. worker מציין שהמבוטח הוא עובד או עובד עצמאי; כשאינו מתקיים, המבוטח אינו זה ואינו זה. lossDayNumber הוא מספרו הסידורי של היום בין הימים שאחרי התאונה שבהם אבד הכושר. totalLossDays הוא מספר כל הימים האלה, נוסף על יום התאונה. לעובד לא משולמים שני הימים הראשונים כשהמספר הכולל קטן מ-12; למי שאינו עובד לא משולמים 14 הימים הראשונים בכל מקרה. אי-תחולת הסייג אינה מוכיחה זכאות. incapacityEnded מציין שאובדן הכושר הסתיים ומספר ימיו סופי; כל עוד הוא נמשך, הכלל אינו מכריע לגבי עובד. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "lostCapacityFromAccident": "Bool",
     "worker": "Bool",
     "lossDayNumber": "Nat",
     "totalLossDays": "Nat",
+    "incapacityEnded": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(lostCapacityFromAccident and lossDayNumber >= 1 and lossDayNumber <= totalLossDays and ((worker and lossDayNumber <= 2 and totalLossDays < 12) or (not worker and lossDayNumber <= 14))) and not otherArrangement",
+  "when": "(lostCapacityFromAccident and lossDayNumber >= 1 and lossDayNumber <= totalLossDays and ((worker and incapacityEnded and lossDayNumber <= 2 and totalLossDays < 12) or (not worker and lossDayNumber <= 14))) and not otherArrangement",
   "requires": "lostCapacityFromAccident",
   "examples": [
     {
@@ -19,6 +20,7 @@
         "worker": true,
         "lossDayNumber": 2,
         "totalLossDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -29,6 +31,7 @@
         "worker": true,
         "lossDayNumber": 2,
         "totalLossDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -39,6 +42,7 @@
         "worker": true,
         "lossDayNumber": 3,
         "totalLossDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -49,6 +53,7 @@
         "worker": true,
         "lossDayNumber": 2,
         "totalLossDays": 12,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -59,6 +64,7 @@
         "worker": true,
         "lossDayNumber": 0,
         "totalLossDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -69,6 +75,7 @@
         "worker": true,
         "lossDayNumber": 2,
         "totalLossDays": 1,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -79,6 +86,7 @@
         "worker": false,
         "lossDayNumber": 14,
         "totalLossDays": 30,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -89,6 +97,7 @@
         "worker": false,
         "lossDayNumber": 15,
         "totalLossDays": 30,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": false
@@ -99,6 +108,7 @@
         "worker": false,
         "lossDayNumber": 3,
         "totalLossDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -109,6 +119,7 @@
         "worker": true,
         "lossDayNumber": 1,
         "totalLossDays": 1,
+        "incapacityEnded": true,
         "otherArrangement": false
       },
       "supports": true
@@ -119,9 +130,32 @@
         "worker": true,
         "lossDayNumber": 2,
         "totalLossDays": 11,
+        "incapacityEnded": true,
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "lostCapacityFromAccident": true,
+        "worker": true,
+        "lossDayNumber": 1,
+        "totalLossDays": 5,
+        "incapacityEnded": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lostCapacityFromAccident": true,
+        "worker": false,
+        "lossDayNumber": 1,
+        "totalLossDays": 5,
+        "incapacityEnded": false,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }

@@ -1,0 +1,97 @@
+{
+  "source": "R3081404L704:9aacd6603b81bb1d8776eaf2a500842bd54f6c9b6673b8325e7be22da63fe154",
+  "quote": "תורם שנתן לגוף העוסק בתחום הבריאות תרומה בסכום כלשהו, או שנתן לרופא, לרוקח או לחוקר בתחום הרפואה או הבריאות, תרומה בסכום מצטבר העולה על 2,500 שקלים חדשים בשנה, ימסור לשר הבריאות",
+  "effect": "A qualifying donor must report the gift to the Health Minister.",
+  "limits": "Simplifies the defined term 'תורם' (donor) in subsection (ח) to one Bool, giverQualifies; the definition's categories (medical device makers and importers, drug registration holders, drug makers and distributors, and controlling corporations) are not checked. Health-body status (subsection (ח)) is also a Bool and includes non-profit conditions and ministerial-order categories. The 2,500 NIS threshold is the figure in the text; under subsection (ז) it is indexed each 1 January, so the current published amount governs. Assumes the gift amounts are cumulative per calendar year for clinicians and that in-kind gifts are counted by value. Omits the recipients' reporting duties in (ב) and (ג), the publication duties in (ד), (ה), the transfer to the Central Bureau of Statistics in (ו), the 1 March deadline, and any penalty or enforcement. Relies on the pinned Wikisource revision 3081404 and has not checked it against the official Reshumot text or the amendment dates.",
+  "facts": {
+    "giverQualifies": "Bool",
+    "giftToHealthBody": "Bool",
+    "giftToClinician": "Bool",
+    "clinicianGiftSumNIS": "Nat"
+  },
+  "when": "giverQualifies and (giftToHealthBody or (giftToClinician and clinicianGiftSumNIS > 2500))",
+  "requires": "giftToHealthBody or giftToClinician",
+  "examples": [
+    {
+      "input": {
+        "giverQualifies": true,
+        "giftToHealthBody": true,
+        "giftToClinician": false,
+        "clinicianGiftSumNIS": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "giverQualifies": false,
+        "giftToHealthBody": true,
+        "giftToClinician": false,
+        "clinicianGiftSumNIS": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverQualifies": true,
+        "giftToHealthBody": false,
+        "giftToClinician": true,
+        "clinicianGiftSumNIS": 2500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverQualifies": true,
+        "giftToHealthBody": false,
+        "giftToClinician": true,
+        "clinicianGiftSumNIS": 2501
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "giverQualifies": true,
+        "giftToHealthBody": false,
+        "giftToClinician": false,
+        "clinicianGiftSumNIS": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverQualifies": true,
+        "giftToHealthBody": false,
+        "giftToClinician": true,
+        "clinicianGiftSumNIS": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverQualifies": true,
+        "giftToHealthBody": true,
+        "giftToClinician": true,
+        "clinicianGiftSumNIS": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "giverQualifies": false,
+        "giftToHealthBody": false,
+        "giftToClinician": true,
+        "clinicianGiftSumNIS": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverQualifies": true,
+        "giftToHealthBody": false,
+        "giftToClinician": false,
+        "clinicianGiftSumNIS": 2501
+      },
+      "supports": false
+    }
+  ]
+}

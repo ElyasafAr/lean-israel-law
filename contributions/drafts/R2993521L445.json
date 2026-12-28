@@ -1,0 +1,79 @@
+{
+  "source": "R2993521L445:6ff0c25b7a0711e919945876f2529293c1f9e0028737d16cf89e848528b52aff",
+  "quote": "יודיע למשרד הבין-לאומי על החלטתו בהתנגדות",
+  "effect": "The Registrar must notify the International Bureau of his opposition decision.",
+  "limits": "Covers only 56ח(א): an opposition the Registrar notified to the Bureau under 56ו(א) or (ب), decided by him, with no appeal-filing notice under 25(ב1) received within 30 days of the decision. Does not cover 56ח(ב) (appeal branch), where the Bureau is notified of the final court judgment instead. Assumes the decision is not otherwise subject to a further notice rule. The text says the notice must be received 'within 30 days from the date of the decision'; the draft treats day 30 as still inside the window, so the duty starts only after day 30. Counting convention (calendar days, starting day, and holiday or service rules) is not modeled. The content and form of the notice to the Bureau, and the procedure under 56ו and 25(ב1), are omitted. The draft does not test whether the Registrar's notice to the Bureau was itself timely.",
+  "facts": {
+    "bureauNotifiedOfOpposition": "Bool",
+    "decidedOpposition": "Bool",
+    "appealNoticeWithin30Days": "Bool",
+    "daysSinceDecision": "Nat"
+  },
+  "when": "bureauNotifiedOfOpposition and decidedOpposition and not appealNoticeWithin30Days and daysSinceDecision > 30",
+  "requires": "decidedOpposition",
+  "examples": [
+    {
+      "input": {
+        "bureauNotifiedOfOpposition": true,
+        "decidedOpposition": true,
+        "appealNoticeWithin30Days": false,
+        "daysSinceDecision": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bureauNotifiedOfOpposition": true,
+        "decidedOpposition": true,
+        "appealNoticeWithin30Days": false,
+        "daysSinceDecision": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bureauNotifiedOfOpposition": true,
+        "decidedOpposition": true,
+        "appealNoticeWithin30Days": false,
+        "daysSinceDecision": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bureauNotifiedOfOpposition": true,
+        "decidedOpposition": true,
+        "appealNoticeWithin30Days": true,
+        "daysSinceDecision": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bureauNotifiedOfOpposition": false,
+        "decidedOpposition": true,
+        "appealNoticeWithin30Days": false,
+        "daysSinceDecision": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bureauNotifiedOfOpposition": true,
+        "decidedOpposition": false,
+        "appealNoticeWithin30Days": false,
+        "daysSinceDecision": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bureauNotifiedOfOpposition": true,
+        "decidedOpposition": true,
+        "appealNoticeWithin30Days": false,
+        "daysSinceDecision": 90
+      },
+      "supports": true
+    }
+  ]
+}

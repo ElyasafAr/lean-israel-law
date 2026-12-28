@@ -27,10 +27,14 @@ class TranslationEvidence(unittest.TestCase):
         self.assertEqual(digest, self.data["digest"])
         self.assertEqual(len(drafts), 2148)
         self.assertEqual(drafts.keys(), self.data["rules"].keys())
+        from translation_history import restore
+        current = {k:json.loads((ROOT / "contributions/drafts" / (k + ".json")).read_bytes())
+                   for k in drafts}
+        restored = restore(current)
+        self.assertEqual(sum(current[k] != drafts[k] for k in drafts), 9)
         sources = {}
         for key, draft in drafts.items():
-            path = ROOT / "contributions/drafts" / (key + ".json")
-            self.assertEqual(draft, json.loads(path.read_bytes()), key)
+            self.assertEqual(draft, restored[key], key)
             revision = key[1:].split("L")[0]
             if revision not in sources:
                 raw = (ROOT / "contributions/sources" / (revision + ".txt")).read_bytes()

@@ -1,0 +1,71 @@
+{
+  "source": "R3088207L1145:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
+  "quote": "ראש הרשות רשאי להפחית למפר את סכום העיצום הכספי בשל פיצוי ששולם או שנפסק לחובת המפר בשל אותן הפרות - בשיעור שלא יעלה על 30%.",
+  "effect": "The head of the authority may reduce the monetary sanction by at most 30% for compensation paid or awarded against the violator for the same violations.",
+  "limits": "Discretionary: the rule says the head of the authority 'may' reduce, so it does not require a reduction. Covers only compensation paid or awarded against the violator for the same violations; it does not decide what counts as the same violations. The percentage is read as a share of the monetary sanction and is modeled as an integer. Does not model the 70% cumulative cap in section 5 or the interaction with sections 2, 4, 6 and 7. Paid and awarded compensation are merged into one fact. Assumes a monetary sanction has been imposed. A failed test leaves other grounds open.",
+  "facts": {
+    "sameViolations": "Bool",
+    "compensationPaidOrAwarded": "Bool",
+    "reductionPercent": "Nat"
+  },
+  "when": "sameViolations and compensationPaidOrAwarded and reductionPercent <= 30",
+  "requires": "sameViolations",
+  "examples": [
+    {
+      "input": {
+        "sameViolations": true,
+        "compensationPaidOrAwarded": true,
+        "reductionPercent": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameViolations": true,
+        "compensationPaidOrAwarded": true,
+        "reductionPercent": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameViolations": true,
+        "compensationPaidOrAwarded": true,
+        "reductionPercent": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameViolations": true,
+        "compensationPaidOrAwarded": true,
+        "reductionPercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameViolations": true,
+        "compensationPaidOrAwarded": false,
+        "reductionPercent": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameViolations": false,
+        "compensationPaidOrAwarded": true,
+        "reductionPercent": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameViolations": false,
+        "compensationPaidOrAwarded": false,
+        "reductionPercent": 0
+      },
+      "supports": false
+    }
+  ]
+}

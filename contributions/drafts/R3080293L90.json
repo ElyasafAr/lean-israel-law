@@ -1,0 +1,55 @@
+{
+  "source": "R3080293L90:20400b455e64c11f040d8b3d0a6c38d23b2632a5892267b403887351f8a4dcaf",
+  "quote": "שיק שהוצג לפרעון ולא נפרע מחמת הוראת [[סעיף 5(א)]], וכן שיק שסורב, יסמנו הבנק הנמשך, לפי העניין.",
+  "effect": "The drawee bank must mark a cheque that was presented for payment and left unpaid because of a stop order under section 5(a).",
+  "limits": "Covers only the stop-order branch of section 7. The refusal branch (a cheque that was refused) is not formalized. Does not model the form, manner or timing of the marking. Assumes the drawee bank is the bank that must mark (הבנק הנמשך). Does not model the 15-day payment provision just above in the source (line 87); a cheque paid under that provision counts as paid, not unpaid. The meaning of 'לפי העניין' is not resolved here. The content of the section 5(a) stop order is taken from the cited section and not verified. Assumes the section 5(a) stop order is the only cause of non-payment considered. A failed test leaves other grounds open.",
+  "facts": {
+    "bankIsDrawee": "Bool",
+    "presentedForPayment": "Bool",
+    "unpaidByStopOrder": "Bool"
+  },
+  "when": "bankIsDrawee and presentedForPayment and unpaidByStopOrder",
+  "requires": "presentedForPayment",
+  "examples": [
+    {
+      "input": {
+        "bankIsDrawee": true,
+        "presentedForPayment": true,
+        "unpaidByStopOrder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankIsDrawee": false,
+        "presentedForPayment": true,
+        "unpaidByStopOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankIsDrawee": true,
+        "presentedForPayment": true,
+        "unpaidByStopOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankIsDrawee": true,
+        "presentedForPayment": false,
+        "unpaidByStopOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankIsDrawee": true,
+        "presentedForPayment": false,
+        "unpaidByStopOrder": true
+      },
+      "supports": false
+    }
+  ]
+}

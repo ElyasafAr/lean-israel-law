@@ -1,0 +1,128 @@
+{
+  "source": "R3088227L2255:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "האסיפה הכללית רשאית לקבל החלטה מיוחדת בדבר ביטול פירוקה מרצון, אם הדירקטורים, כולם או רובם, או הנאמן, הצהירו כי עם ביטול הפירוק מרצון תוכל החברה לפרוע את חובותיה במועדם",
+  "effect": "A special resolution of the general meeting may cancel a voluntary winding-up when a majority of the directors, or the trustee, declares that the company can pay its debts when due.",
+  "limits": "Covers only subsection (א) of §342לז. Does not model the effects in (ב) to (ד): protection of earlier transactions, notice to the Registrar and creditors, and removal of the voluntary-winding-up note. Assumes the company is in a voluntary winding-up under chapter 3. 'Majority' is read as more than half of the directors; the passage does not define it, and it does not say how vacant seats are counted. Does not check whether the declaration is true, its form, or who may sign it. 'Special resolution' is taken from its definition elsewhere in the Companies Law, which is not included. Does not model the court-winding-up interaction in §342מ. A failed test leaves other grounds open.",
+  "facts": {
+    "voluntaryWinding": "Bool",
+    "specialResolution": "Bool",
+    "trusteeDeclares": "Bool",
+    "declaringDirectors": "Nat",
+    "totalDirectors": "Nat",
+    "declarationPaysDebts": "Bool"
+  },
+  "when": "voluntaryWinding and specialResolution and declarationPaysDebts and (trusteeDeclares or (declaringDirectors * 2 > totalDirectors and declaringDirectors <= totalDirectors))",
+  "requires": "trusteeDeclares or declaringDirectors > 0",
+  "examples": [
+    {
+      "input": {
+        "voluntaryWinding": true,
+        "specialResolution": true,
+        "trusteeDeclares": false,
+        "declaringDirectors": 2,
+        "totalDirectors": 3,
+        "declarationPaysDebts": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "voluntaryWinding": true,
+        "specialResolution": true,
+        "trusteeDeclares": false,
+        "declaringDirectors": 1,
+        "totalDirectors": 3,
+        "declarationPaysDebts": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voluntaryWinding": true,
+        "specialResolution": true,
+        "trusteeDeclares": false,
+        "declaringDirectors": 2,
+        "totalDirectors": 4,
+        "declarationPaysDebts": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voluntaryWinding": true,
+        "specialResolution": true,
+        "trusteeDeclares": false,
+        "declaringDirectors": 3,
+        "totalDirectors": 4,
+        "declarationPaysDebts": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "voluntaryWinding": true,
+        "specialResolution": true,
+        "trusteeDeclares": true,
+        "declaringDirectors": 0,
+        "totalDirectors": 3,
+        "declarationPaysDebts": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "voluntaryWinding": true,
+        "specialResolution": false,
+        "trusteeDeclares": false,
+        "declaringDirectors": 2,
+        "totalDirectors": 3,
+        "declarationPaysDebts": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voluntaryWinding": false,
+        "specialResolution": true,
+        "trusteeDeclares": false,
+        "declaringDirectors": 2,
+        "totalDirectors": 3,
+        "declarationPaysDebts": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voluntaryWinding": true,
+        "specialResolution": true,
+        "trusteeDeclares": false,
+        "declaringDirectors": 2,
+        "totalDirectors": 3,
+        "declarationPaysDebts": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voluntaryWinding": true,
+        "specialResolution": true,
+        "trusteeDeclares": false,
+        "declaringDirectors": 3,
+        "totalDirectors": 2,
+        "declarationPaysDebts": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "voluntaryWinding": true,
+        "specialResolution": true,
+        "trusteeDeclares": false,
+        "declaringDirectors": 1,
+        "totalDirectors": 1,
+        "declarationPaysDebts": true
+      },
+      "supports": true
+    }
+  ]
+}

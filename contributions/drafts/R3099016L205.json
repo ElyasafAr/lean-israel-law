@@ -1,0 +1,97 @@
+{
+  "source": "R3099016L205:4de75b0680f1b34e774a091d672a5736f311e0a346bf1f065a361bc6d6fc9065",
+  "quote": "צו תפיסה שבוצע נגד מי שאינו צד, בטל בתום שלושים ימים מיום שבוצע, זולת אם הוגשה נגדו לפני כן תביעה פלילית או אזרחית בשל ההפרה אשר שימשה עילה להוצאת הצו, או שהוא בוטל לפי סעיף קטן (ה).",
+  "effect": "A seizure order executed against a non-party lapses thirty days after execution, absent a prior criminal or civil suit against that non-party over the underlying breach.",
+  "limits": "Covers only subsection (ג). Assumes the order was issued under §8 and that the person was not a party to the suit (§9(א)). Not modeled: the 90-day lapse for unexecuted orders in §9(ד), the bond and damages mechanism in §9(ב), and the 30-day challenge right and court extension in §9(ה). The text does not say whether a suit counts only if filed before the thirty days end or at any time before the order lapses; the example assumes the first reading. The exception for an order cancelled under §9(ה) is ambiguous, because a cancelled order would already be void. The fact is kept as a separate input and its reading is unresolved. Counting of 'thirty days' (whether day 30 itself counts) is assumed to be day count >= 30. Examples are fictional.",
+  "facts": {
+    "issuedUnderSection8": "Bool",
+    "executedAgainstNonParty": "Bool",
+    "daysSinceExecution": "Nat",
+    "priorSuitAgainstNonParty": "Bool",
+    "cancelledUnderSubsection5": "Bool"
+  },
+  "when": "issuedUnderSection8 and executedAgainstNonParty and daysSinceExecution >= 30 and not priorSuitAgainstNonParty and not cancelledUnderSubsection5",
+  "requires": "issuedUnderSection8 and executedAgainstNonParty",
+  "examples": [
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "executedAgainstNonParty": true,
+        "daysSinceExecution": 30,
+        "priorSuitAgainstNonParty": false,
+        "cancelledUnderSubsection5": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "executedAgainstNonParty": true,
+        "daysSinceExecution": 29,
+        "priorSuitAgainstNonParty": false,
+        "cancelledUnderSubsection5": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "executedAgainstNonParty": true,
+        "daysSinceExecution": 365,
+        "priorSuitAgainstNonParty": false,
+        "cancelledUnderSubsection5": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "executedAgainstNonParty": true,
+        "daysSinceExecution": 45,
+        "priorSuitAgainstNonParty": true,
+        "cancelledUnderSubsection5": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "executedAgainstNonParty": true,
+        "daysSinceExecution": 45,
+        "priorSuitAgainstNonParty": false,
+        "cancelledUnderSubsection5": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": false,
+        "executedAgainstNonParty": true,
+        "daysSinceExecution": 40,
+        "priorSuitAgainstNonParty": false,
+        "cancelledUnderSubsection5": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "executedAgainstNonParty": false,
+        "daysSinceExecution": 45,
+        "priorSuitAgainstNonParty": false,
+        "cancelledUnderSubsection5": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedUnderSection8": true,
+        "executedAgainstNonParty": true,
+        "daysSinceExecution": 0,
+        "priorSuitAgainstNonParty": false,
+        "cancelledUnderSubsection5": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "source": "R3079892L255:51ab70aba221d6f93f58a24a8cee1fb4574e6b1feb723dac80f7b26fb11def6f",
   "quote": "סירוב לאפשר התקשרות בין נותן שירותי ניכיון לבין ספק, שאינו מנומק בכתב בתוך חמישה ימי עסקים, ובלבד שלבקשה לאפשר התקשרות כאמור צורפה הסכמתו של הספק להתקשרות",
-  "effect": "The acquirer’s refusal to allow the discount service provider to engage with the supplier was not reasoned in writing within five business days, so it is deemed a refusal on unreasonable grounds, which §7א(c) prohibits.",
+  "effect": "The acquirer’s refusal to allow the discount service provider to engage with the supplier was not reasoned in writing within five business days, so it is deemed a refusal on unreasonable grounds, which §7א(c) prohibits. Day count assumed: §7א(c) does not say what starts the five business days, and this draft counts them from the acquirer's receipt of the request (day 0), so written reasons on business day 5 are in time and business day 6 is late. A true result depends on that starting point, and with a different one the last day would move.",
   "limits": "actorIsAcquirer and requesterIsDiscountServiceProvider use the §7א(a) definitions (a discount service provider gives discount services by way of business). supplierConsentAttachedToRequest means the supplier’s consent to the engagement was attached to the request to allow it. The section does not say from which event the five business days run; businessDaysSinceRequest and reasonsBusinessDay count business days from the acquirer’s receipt of the request, which is an assumption. reasonsBusinessDay is the business day on which written reasons were given, used only when writtenReasonsGiven. Both counts are on the same timeline, so reasons given on a later business day than businessDaysSinceRequest are inconsistent input and the rule returns false (reasonsBusinessDay <= businessDaysSinceRequest is required). Business days are counted, so Interpretation Law §10(c) is not applied. providerUnlicensedDespiteLicensingDuty applies §7א(c)(2): such a refusal is deemed reasonable. exemptedUnderSection19B means an exemption order under §19ב. A refusal reasoned in time may still be unreasonable on other grounds; that is not modeled here. Refusing to engage with the provider itself ((c)(1)(b), ten business days), discrimination under (b) and conditioning under (d) are not modeled.",
   "facts": {
     "actorIsAcquirer": "Bool",
@@ -140,6 +140,34 @@
         "businessDaysSinceRequest": 6,
         "providerUnlicensedDespiteLicensingDuty": false,
         "exemptedUnderSection19B": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsAcquirer": false,
+        "requesterIsDiscountServiceProvider": true,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": true,
+        "reasonsBusinessDay": 6,
+        "businessDaysSinceRequest": 6,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsAcquirer": true,
+        "requesterIsDiscountServiceProvider": false,
+        "acquirerRefusedToAllowEngagementWithSupplier": true,
+        "supplierConsentAttachedToRequest": true,
+        "writtenReasonsGiven": false,
+        "reasonsBusinessDay": 6,
+        "businessDaysSinceRequest": 6,
+        "providerUnlicensedDespiteLicensingDuty": false,
+        "exemptedUnderSection19B": false
       },
       "supports": false
     }

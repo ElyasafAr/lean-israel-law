@@ -1,0 +1,88 @@
+{
+  "source": "R3088227L188:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "החברה לא אישרה את הפעולה בתוך שנה מיום עשייתה",
+  "effect": "The third party gains the option under §13(a)(1) to hold the promoter to the act or withdraw and claim damages.",
+  "limits": "Covers only the trigger in §13(a)(1): the company did not approve the act within one year of performing it. Does not cover §13(a)(2) (company not expected to incorporate) or §13(a)(3) (no approval within 30 days of the third party's demand), so other grounds stay open. Assumes the act was performed as described in §12 and that the third party knew of the promoter status at the time of the act. Knowledge is an external factual judgment. The year is modeled as 365 days; the Hebrew 'שנה' is read as a calendar year, and leap-day and calendar-year counting are not modeled. Does not cover §13(b) (effects of company approval) or §13(c) (contractual waiver). Does not decide whether the third party actually exercises the option, nor the scope of damages. Does not cover §14 (third party unaware of promoter status).",
+  "facts": {
+    "thirdPartyKnew": "Bool",
+    "actByPromoter": "Bool",
+    "companyApprovedInYear": "Bool",
+    "daysSinceAct": "Nat"
+  },
+  "when": "thirdPartyKnew and actByPromoter and not companyApprovedInYear and daysSinceAct >= 365",
+  "requires": "thirdPartyKnew and actByPromoter",
+  "examples": [
+    {
+      "input": {
+        "thirdPartyKnew": true,
+        "actByPromoter": true,
+        "companyApprovedInYear": false,
+        "daysSinceAct": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "thirdPartyKnew": false,
+        "actByPromoter": true,
+        "companyApprovedInYear": false,
+        "daysSinceAct": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "thirdPartyKnew": true,
+        "actByPromoter": true,
+        "companyApprovedInYear": true,
+        "daysSinceAct": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "thirdPartyKnew": true,
+        "actByPromoter": true,
+        "companyApprovedInYear": false,
+        "daysSinceAct": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "thirdPartyKnew": true,
+        "actByPromoter": true,
+        "companyApprovedInYear": false,
+        "daysSinceAct": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "thirdPartyKnew": true,
+        "actByPromoter": false,
+        "companyApprovedInYear": false,
+        "daysSinceAct": 400
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "thirdPartyKnew": true,
+        "actByPromoter": true,
+        "companyApprovedInYear": false,
+        "daysSinceAct": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "thirdPartyKnew": true,
+        "actByPromoter": true,
+        "companyApprovedInYear": true,
+        "daysSinceAct": 365
+      },
+      "supports": false
+    }
+  ]
+}
