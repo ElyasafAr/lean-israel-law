@@ -1,0 +1,79 @@
+{
+  "source": "R3099010L68:3c0eee014345003fb81c79207e9f361121840f19b6d2e76d018a9e6d6b16e33b",
+  "quote": "לענין תובענה ייצוגית קודמת שהוגשה בשם אותה קבוצה, כולה או חלקה - בית המשפט יורה על מחיקת הבקשה לאישור המאוחרת, כולה או חלקה",
+  "effect": "The later certification request must be struck, in whole or in part, because a prior class action was filed for the same group.",
+  "limits": "Applies only to the court that received the matter by transfer under §7(a) (input 'transferred', assumed true). Covers only §7(b)(3); §7(b)(1)-(2), which concern joinder or substitution in a pending prior request, are omitted. 'Same group' (in whole or in part) is treated as a Bool decided by the court and is not modeled. 'Special reasons' (מטעמים מיוחדים שיירשמו) is a single Bool; the text does not define them and the draft does not decide when they exist. The proviso barring added claims or group members unless the §8 conditions are met is omitted. The rule that a joinder order counts as a decision on the certification request is omitted. partiesHeard reflects the §7(c) hearing requirement. The §7(a) justification test is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "transferred": "Bool",
+    "priorSameGroup": "Bool",
+    "specialReasonsRecorded": "Bool",
+    "partiesHeard": "Bool"
+  },
+  "when": "transferred and priorSameGroup and not specialReasonsRecorded and partiesHeard",
+  "requires": "partiesHeard",
+  "examples": [
+    {
+      "input": {
+        "transferred": true,
+        "priorSameGroup": true,
+        "specialReasonsRecorded": false,
+        "partiesHeard": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferred": true,
+        "priorSameGroup": true,
+        "specialReasonsRecorded": true,
+        "partiesHeard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferred": true,
+        "priorSameGroup": true,
+        "specialReasonsRecorded": false,
+        "partiesHeard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferred": true,
+        "priorSameGroup": false,
+        "specialReasonsRecorded": false,
+        "partiesHeard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferred": false,
+        "priorSameGroup": true,
+        "specialReasonsRecorded": false,
+        "partiesHeard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferred": true,
+        "priorSameGroup": true,
+        "specialReasonsRecorded": true,
+        "partiesHeard": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferred": false,
+        "priorSameGroup": false,
+        "specialReasonsRecorded": false,
+        "partiesHeard": false
+      },
+      "supports": false
+    }
+  ]
+}
