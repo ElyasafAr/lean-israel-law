@@ -1,0 +1,97 @@
+{
+  "source": "R3024042L153:9bd3d3622ae85302b512c2cbfa50053fdc17ea25dbacdd22f72c7853c7a89ce0",
+  "quote": "לא השיב בתוך חמישה עשר ימים - יימסר המידע להיתר בלא תגובתו",
+  "effect": "At assessment after the default 15-working-day period under regulation 16, no response to the referral was made by the deadline. A later response still misses that deadline.",
+  "limits": "Only the timing question in paragraph (ו) is tested. Use adjusted working days for both inputs with applicable regulation 9 pauses excluded. The referral is day zero. The day of response is ignored if no reply was received. Assume the ordinary period applies without requests for additional data. Whether a late reply must be used before delivery and other duties are left open.",
+  "facts": {
+    "referralUnderRegulation16": "Bool",
+    "workingDaysSinceReferral": "Nat",
+    "replyReceived": "Bool",
+    "countedReplyDay": "Nat"
+  },
+  "when": "referralUnderRegulation16 and workingDaysSinceReferral > 15 and not (replyReceived and countedReplyDay <= 15)",
+  "requires": "workingDaysSinceReferral > 15",
+  "examples": [
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "workingDaysSinceReferral": 16,
+        "replyReceived": false,
+        "countedReplyDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "workingDaysSinceReferral": 15,
+        "replyReceived": false,
+        "countedReplyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "workingDaysSinceReferral": 14,
+        "replyReceived": false,
+        "countedReplyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "workingDaysSinceReferral": 30,
+        "replyReceived": true,
+        "countedReplyDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "workingDaysSinceReferral": 20,
+        "replyReceived": true,
+        "countedReplyDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "workingDaysSinceReferral": 20,
+        "replyReceived": true,
+        "countedReplyDay": 16
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": false,
+        "workingDaysSinceReferral": 40,
+        "replyReceived": false,
+        "countedReplyDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "workingDaysSinceReferral": 45,
+        "replyReceived": false,
+        "countedReplyDay": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "referralUnderRegulation16": true,
+        "workingDaysSinceReferral": 20,
+        "replyReceived": false,
+        "countedReplyDay": 0
+      },
+      "supports": true
+    }
+  ]
+}
