@@ -46,28 +46,65 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
+      - name: Identify a single draft-only assignment using trusted base tools
+        if: github.event_name == 'pull_request'
+        id: drafts
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only opt in on an exact PR merge checkout. The classifier sees
+          # the entire diff. Its absence, including on rollout, means full CI.
+          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]] ||
+             ! git rev-parse --verify --quiet "$GITHUB_SHA^2" >/dev/null ||
+             ! base=$(git rev-parse --verify --quiet "$GITHUB_SHA^1") ||
+             ! git cat-file -e "$base:tools/draft_ci.py"; then
+            echo 'Full CI. No trusted scope classifier for this merge.'
+            exit 0
+          fi
+          trusted=$(mktemp -d "$RUNNER_TEMP/draft-scope.XXXXXXXX")
+          git archive "$base" tools contributions/sources docs/data/laws.json \
+            docs/data/search/manifest.json | tar -x -C "$trusted"
+          cd "$trusted"
+          python3 tools/draft_ci.py "$GITHUB_WORKSPACE" "$base" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: 'false'
           use-github-cache: 'false'
           build: 'true'
           build-args: '--wfail'
+      - name: Check every new draft and its examples in Lean
+        if: steps.drafts.outputs.keys != ''
+        env:
+          DRAFT_KEYS: ${{ steps.drafts.outputs.keys }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # All tracked files outside these additions equal the trusted base.
+          # The parallel Rule review job applies pinned Z3 and reviewer cases.
+          read -r -a keys <<< "$DRAFT_KEYS"
+          python3 tools/contribute.py check "${keys[@]}"
       - name: Replay the checked-in calculator statements
+        if: steps.drafts.outputs.keys == ''
         run: lake env lean -DwarningAsError=true docs/data/CalculatorChecks.lean
       - name: Run decoder, record, solver and snapshot tests
+        if: steps.drafts.outputs.keys == ''
         run: |
           python3 -m venv "$RUNNER_TEMP/checks"
           "$RUNNER_TEMP/checks/bin/python" -m pip install --only-binary=:all: --no-deps -r tools/requirements-discovery.txt
           "$RUNNER_TEMP/checks/bin/python" -m unittest discover -s tools -p 'test_*.py' -v
       - name: Check that a clean rebuild matches Git
+        if: steps.drafts.outputs.keys == ''
         run: |
           python3 tools/make-site.py --ui-only
           git status --short
           test -z "$(git status --porcelain)"
       - name: Check the versioned pension API and example responses
+        if: steps.drafts.outputs.keys == ''
         run: node tools/pension-api.mjs
       - name: Run Hebrew and English browser tests
+        if: steps.drafts.outputs.keys == ''
         working-directory: tools/browser
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -76,9 +113,10 @@ jobs:
           FINDING_PREVIEWS: ${{ runner.temp }}/finding-previews
           PENSION_PREVIEWS: ${{ runner.temp }}/pension-previews
       - name: Build the offline source comparison fixture
+        if: steps.drafts.outputs.keys == ''
         run: python3 tools/test_compare_sources.py
       - name: Save bilingual finding previews and synthetic source comparison
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && steps.drafts.outputs.keys == ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: finding-review
@@ -87,7 +125,7 @@ jobs:
             build/openlaw-sample.json
           retention-days: 7
       - name: Save pension design previews for review
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && steps.drafts.outputs.keys == ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pension-previews

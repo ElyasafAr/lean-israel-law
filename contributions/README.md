@@ -6,7 +6,7 @@ and follow feedback in the same browser. Anyone can start. See the
 The instructions below cover the existing local workflow.
 
 [Copy a task for your assistant](https://matanpaul.github.io/lean-israel-law/#contribute)
-or use the [message in the README](../README.md#help-with-one-section).
+or use the [message in the README](../README.md#help-with-related-sections).
 [AGENTS.md](../AGENTS.md) is the common entry point for coding assistants.
 
 ## Choose an assignment
@@ -14,8 +14,8 @@ or use the [message in the README](../README.md#help-with-one-section).
 Run one command in a fresh checkout of the latest main branch.
 
 ```sh
-python3 tools/contribute.py start           # One section (also --size 1)
-python3 tools/contribute.py start --size 5
+python3 tools/contribute.py start           # Five related sections (also --size 5)
+python3 tools/contribute.py start --size 1
 python3 tools/contribute.py start --size 10
 ```
 
@@ -95,8 +95,11 @@ The separate [human review process](../CONTRIBUTING.md) remains unchanged.
 
 ## Rule review
 
+See [draft CI](../tools/DRAFT_CI.md) for the fast checks and the changes that require a full run.
+
 On pull requests, **CI / Rule review** tests added and edited draft JSON against
 the base branch's sources, checker and [reviewer cases](review-cases.json).
+See [how the cases were chosen and how to replay them](REVIEW_CASES.md).
 Run it locally in a virtual environment with the same keys as the Lean check.
 
 ```sh

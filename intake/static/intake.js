@@ -17,7 +17,7 @@ const states = {
 };
 const checking = ["queued", "reserving", "publishing"];
 const editable = ["claimed", "needs_changes", "changes_requested", "in_review"];
-let token = "", preview = false, size = 1, offer, current, historyRows = [], credit = "";
+let token = "", preview = false, size = 5, offer, current, historyRows = [], credit = "";
 let timer, background, failures = 0, dirty = false, pending = false;
 let publicAccess = false, session = false;
 const reportStates = {

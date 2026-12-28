@@ -113,7 +113,7 @@ class Application:
             return 202, service.report(account, body(env))
         if path == "/tasks" and method == "GET":
             params = parse_qs(env.get("QUERY_STRING", ""), keep_blank_values=True)
-            value = params.get("size", ["1"])
+            value = params.get("size", [str(contribute.DEFAULT_SIZE)])
             require(len(value) == 1 and value[0] in ("1", "5", "10"), "Choose size 1, 5 or 10.")
             return 200, service.tasks(int(value[0]))
         if path == "/claim" and method == "POST":

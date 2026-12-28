@@ -377,3 +377,21 @@ test("guest finding, consent, reviewer reply, correction, history, closure and m
   assert.equal(writes.length,3);
   assert.deepEqual(errors,[]);
 });
+
+test("workspace requests five by default and respects explicit sizes", async t => {
+  const {page} = await historyFixture(t, "en");
+  const offers = [];
+  await page.route(origin + "/tasks?*", route => {
+    offers.push(new URL(route.request().url()).searchParams.get("size"));
+    return route.fulfill({json:{title:"Example", sections:[], keys:[]}});
+  });
+  for (const [query, expected] of [["","5"],["&size=1","1"],["&size=10","10"]]) {
+    await page.goto(origin + "/?lang=en" + query);
+    await page.waitForSelector("#pick");
+    assert.equal(await page.getAttribute('#sizes [aria-pressed="true"]', "value"), expected);
+    await page.click("#pick");
+    await page.waitForSelector("#offer");
+    assert.equal(offers.at(-1), expected);
+  }
+  assert.deepEqual(offers, ["5","1","10"]);
+});

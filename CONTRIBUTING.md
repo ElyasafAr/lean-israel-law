@@ -12,8 +12,8 @@ one section at a time. The team handles GitHub and the review. See the
 ## Let a coding assistant do the setup
 
 [Choose a task size](https://matanpaul.github.io/lean-israel-law/#contribute),
-copy the prompt and paste it into your assistant. The default is one section.
-Choose **5 or 10** to submit related sections in one PR. Your assistant will show you
+copy the prompt and paste it into your assistant. The default is five related sections in one PR.
+Choose **1 or 10** for a different size. Your assistant will show you
 each draft and the checks it ran. See the [CLI commands](contributions/README.md#choose-an-assignment).
 GitHub posts are public. Only share a draft you are comfortable publishing.
 Once you approve sharing, your assistant opens completed submissions that pass

@@ -22,6 +22,7 @@ SOURCES = ROOT / "contributions/sources"
 DRAFTS = ROOT / "contributions/drafts"
 REPO = "matanpaul/lean-israel-law"
 SIZES = (1, 5, 10)
+DEFAULT_SIZE = 5
 KEY = r"R[1-9][0-9]*L[1-9][0-9]*"
 # The corpus parser stops at the first period. Keep the full schedule number
 # for volunteer packets without changing corpus references or line-based keys.
@@ -230,7 +231,7 @@ def batches(queue, available, size):
                 yield keys[i:i + size]
 
 
-def choose(queue, existing, taken, who, size=1):
+def choose(queue, existing, taken, who, size=DEFAULT_SIZE):
     # Local files can be the result of a previous successful start, even if
     # that run stopped partway through writing the templates.
     if who:
@@ -286,7 +287,7 @@ def confirm_claim(queue, keys):
     claim_assignment(queue, keys, claims(), who)
 
 
-def start(queue, existing, offline, claim, size=1):
+def start(queue, existing, offline, claim, size=DEFAULT_SIZE):
     taken = {} if offline else claims()
     who = gh("api", "user", "--jq", ".login") if claim else None
     keys = choose(queue, existing, taken, who, size)
@@ -432,8 +433,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     begin = actions.add_parser("start", help="Prepare one section or a related batch for one PR")
-    begin.add_argument("--size", type=int, choices=SIZES, default=1,
-                       help="Consecutive sections under one heading in one law (default 1)")
+    begin.add_argument("--size", type=int, choices=SIZES, default=DEFAULT_SIZE,
+                       help="Consecutive sections under one heading in one law (default %(default)s)")
     modes = begin.add_mutually_exclusive_group()
     modes.add_argument("--offline", action="store_true", help="No GitHub access or reservation")
     modes.add_argument("--claim", action="store_true", help="Open or resume one PUBLIC GitHub issue")

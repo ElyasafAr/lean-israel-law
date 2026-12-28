@@ -97,6 +97,8 @@ class TestIntake(IntakeRequests):
         self.assertEqual(self.browser("POST", "/session", {})[0], 401)
         self.app = Application(self.service, public=True, railway=True)
         self.assertEqual(self.browser("GET", "/mode")[1], dict(public=True, session=False, preview=False))
+        status, default_offer = self.browser("GET", "/tasks")
+        self.assertEqual((status, len(default_offer["keys"])), (200, 5))
         status, offer = self.browser("GET", "/tasks", query="size=5")
         self.assertEqual((status, len(offer["keys"])), (200, 5))
         self.assertNotIn("Set-Cookie", self.headers)
