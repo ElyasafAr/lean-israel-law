@@ -1,0 +1,128 @@
+{
+  "source": "R3103918L1665:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
+  "quote": "[[בפרק זה]] -\n:- \"עובד\" - מי שמבוטח או היה מבוטח כעובד לפי [[פרק ה']];\n:- \"מעביד של עובד\" - לרבות מי שהיה מעבידו;\n:- \"שכר עבודה\" - כמשמעותו [[בסעיף 1 לחוק הגנת השכר]], לרבות סכום שלפי כל דין רואים אותו כשכר עבודה ולהוציא תגמול לפי [[פרק י\"ב]]; פחת שכר העבודה של עובד פלוני משכר המינימום שלו הוא זכאי לפי [[חוק שכר מינימום]], יהיה שכר העבודה שכר המינימום האמור;",
+  "effect": "הסכום הנבדק הוא שכר העבודה לעניין הפרק.",
+  "limits": "נבדק רק הכלל על שכר מינימום שבהגדרת \"שכר עבודה\". wageUnderDefinition מציין סכום שהוא שכר עבודה לפי חוק הגנת השכר או סכום שרואים אותו ככזה לפי דין, ואינו תגמול לפי פרק י\"ב. entitledToMinimumWage מציין עובד הזכאי לשכר מינימום. actualWage הוא שכרו, minimumWage שכר המינימום שהוא זכאי לו, ו-testedWage הסכום הנבדק, לאותה תקופה ובאותה יחידת כסף. כשהשכר פחות משכר המינימום, שכר המינימום בא במקומו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "wageUnderDefinition": "Bool",
+    "entitledToMinimumWage": "Bool",
+    "actualWage": "Nat",
+    "minimumWage": "Nat",
+    "testedWage": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(wageUnderDefinition and entitledToMinimumWage and ((actualWage >= minimumWage and testedWage == actualWage) or (actualWage < minimumWage and testedWage == minimumWage))) and not otherArrangement",
+  "requires": "wageUnderDefinition",
+  "examples": [
+    {
+      "input": {
+        "wageUnderDefinition": true,
+        "entitledToMinimumWage": true,
+        "actualWage": 5000,
+        "minimumWage": 6000,
+        "testedWage": 6000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageUnderDefinition": false,
+        "entitledToMinimumWage": true,
+        "actualWage": 5000,
+        "minimumWage": 6000,
+        "testedWage": 6000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageUnderDefinition": true,
+        "entitledToMinimumWage": false,
+        "actualWage": 5000,
+        "minimumWage": 6000,
+        "testedWage": 6000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageUnderDefinition": true,
+        "entitledToMinimumWage": true,
+        "actualWage": 5000,
+        "minimumWage": 6000,
+        "testedWage": 5000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageUnderDefinition": true,
+        "entitledToMinimumWage": true,
+        "actualWage": 5000,
+        "minimumWage": 6000,
+        "testedWage": 6001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageUnderDefinition": true,
+        "entitledToMinimumWage": true,
+        "actualWage": 6000,
+        "minimumWage": 6000,
+        "testedWage": 6000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageUnderDefinition": true,
+        "entitledToMinimumWage": true,
+        "actualWage": 7000,
+        "minimumWage": 6000,
+        "testedWage": 6000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageUnderDefinition": true,
+        "entitledToMinimumWage": true,
+        "actualWage": 7000,
+        "minimumWage": 6000,
+        "testedWage": 7000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageUnderDefinition": true,
+        "entitledToMinimumWage": true,
+        "actualWage": 5999,
+        "minimumWage": 6000,
+        "testedWage": 6000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageUnderDefinition": true,
+        "entitledToMinimumWage": true,
+        "actualWage": 5000,
+        "minimumWage": 6000,
+        "testedWage": 6000,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
