@@ -1,7 +1,7 @@
 {
   "source": "R3099043L289:31f3002c58351b4905de177ddf2cb648882a5eab8cb7becaff9f2e17edb32f68",
   "quote": "בטרם חלפו 14 ימים מיום שליחת הודעת חוב",
-  "effect": "The dealer may not take this debt-collection action on this day.",
+  "effect": "The dealer may not take this debt-collection action on this day. Day count assumed: the day the debt notice was sent is day 0 and the 14 days are counted from the following day, so an action on day 14 is still barred and day 15 is the first allowed day. A true result on day 14 depends on that reading; on the competing reading, which counts the sending day as the first of the 14, an action on day 14 is allowed.",
   "limits": "consumerTransaction means the debt arises from a transaction between a dealer and a consumer under §1. excludedBySec39 is true when the service is given by a banking corporation, insurer or insurance agent, financial services provider or payment company (§39); then the law does not apply. dealerClaimsUnpaid means the dealer claims the consumer did not pay a charge on its due date. collectionAction means an action whose purpose is collecting that debt, including a warning before legal proceedings; annualStatement is true when the action is only sending the annual charges statement under §13B(b1), which is excepted. noticeSent means a debt notice for this debt was sent in a way that meets §13B2(d) (writing, separate document, registered address or consented electronic means, sent directly). noticeDay is the day it was sent and actionDay the day of the action. The 14 days are counted from the day after sending, so an action on noticeDay + 14 is still too early and noticeDay + 15 is allowed; this reading is unresolved. With no debt notice sent the 14 days never pass, so the action is barred. The four-month deadline in (a), collection costs in (c), the documentation duty in (e) and the court's power in (f) are not modeled. §36 makes the rule apply despite any waiver or contrary agreement, so no contracting-out fact is modeled.",
   "facts": {
     "consumerTransaction": "Bool",
@@ -117,6 +117,19 @@
         "noticeSent": true,
         "noticeDay": 100,
         "actionDay": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consumerTransaction": false,
+        "excludedBySec39": false,
+        "dealerClaimsUnpaid": true,
+        "collectionAction": true,
+        "annualStatement": false,
+        "noticeSent": false,
+        "noticeDay": 1,
+        "actionDay": 15
       },
       "supports": false
     }
