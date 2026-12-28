@@ -1,0 +1,71 @@
+{
+  "source": "R2971126L775:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "יורש שסילק לנושה יותר מכפי שמוטל עליו בינו לבין היורשים האחרים, רשאי לדרוש מן האחרים החזרת היתרה במידה שסילקו פחות מכפי שמוטל עליהם.",
+  "effect": "An heir who paid a creditor more than his imposed share may claim the excess from co-heirs, up to their shortfall.",
+  "limits": "Applies only to heirs under Chapter 6 of the Succession Law 1965 and to estate debts. The 'imposed share' is the amount fixed under §134(א): the inheritance-share ratio, or a different split if the testator's will sets one. This draft does not model will reallocations, so the caller must supply the imposed share. Assumes the payment was made on an estate debt and that the amounts are in one currency. Does not model the §134(א) cap on an heir's liability to creditors, the §133 release, limitation periods, procedure, or how the claim is brought. The claim is capped at the others' shortfall, which the 'when' condition checks only as positive, not as a full cap. A failed test leaves other grounds open.",
+  "facts": {
+    "paidToCreditor": "Nat",
+    "ownImposedShare": "Nat",
+    "othersShortfall": "Nat"
+  },
+  "when": "paidToCreditor > ownImposedShare and othersShortfall > 0",
+  "requires": "paidToCreditor > 0",
+  "examples": [
+    {
+      "input": {
+        "paidToCreditor": 100,
+        "ownImposedShare": 60,
+        "othersShortfall": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidToCreditor": 60,
+        "ownImposedShare": 60,
+        "othersShortfall": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidToCreditor": 100,
+        "ownImposedShare": 60,
+        "othersShortfall": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidToCreditor": 50,
+        "ownImposedShare": 60,
+        "othersShortfall": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidToCreditor": 0,
+        "ownImposedShare": 0,
+        "othersShortfall": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidToCreditor": 100,
+        "ownImposedShare": 60,
+        "othersShortfall": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidToCreditor": 80,
+        "ownImposedShare": 20,
+        "othersShortfall": 60
+      },
+      "supports": true
+    }
+  ]
+}
