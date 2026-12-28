@@ -1,0 +1,63 @@
+{
+  "source": "R2932879L21:0238be9b8e31db5ebfb20b669ef48531f32b4d72badd78e667b510cd63b06814",
+  "quote": "יחושב שיעור הריבית השנתי באחת משתי דרכים אלה בלבד: על פי הנוסחה או לוח מקדמי סילוקין",
+  "effect": "For a single-payment credit transaction, the annual interest rate must be computed by the formula or the settlement-factor table, not by another method.",
+  "limits": "Applies only where the credit amount is repaid in a single payment; the passage does not define 'single payment', so installmentCount == 1 is an assumed simplification. The passage says the rate is computed 'in one of two ways only' and this draft reads that as exclusive. The formula and the table in the First Appendix are not reviewed here, and their contents are omitted. Under §6, indexed credit is computed ignoring the indexation, which this draft does not model. §7 assumptions and §8 guidance (interpretive, subordinate to the text) are not modeled. Installment credit falls under §4 and other credit under §5, which are outside this rule. The usesFormulaOrTable fact is a binary simplification of the method actually used. A failed test leaves other grounds open.",
+  "facts": {
+    "singlePaymentCredit": "Bool",
+    "installmentCount": "Nat",
+    "usesFormulaOrTable": "Bool"
+  },
+  "when": "singlePaymentCredit and installmentCount == 1 and usesFormulaOrTable",
+  "requires": "installmentCount > 0",
+  "examples": [
+    {
+      "input": {
+        "singlePaymentCredit": true,
+        "installmentCount": 1,
+        "usesFormulaOrTable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "singlePaymentCredit": true,
+        "installmentCount": 1,
+        "usesFormulaOrTable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singlePaymentCredit": true,
+        "installmentCount": 12,
+        "usesFormulaOrTable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singlePaymentCredit": false,
+        "installmentCount": 1,
+        "usesFormulaOrTable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singlePaymentCredit": true,
+        "installmentCount": 2,
+        "usesFormulaOrTable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singlePaymentCredit": false,
+        "installmentCount": 1,
+        "usesFormulaOrTable": false
+      },
+      "supports": false
+    }
+  ]
+}
