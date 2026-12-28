@@ -16,7 +16,8 @@ from interaction_screen import read_all, terms
 from rule_drafts import compile_rule, expression
 from validation import ROOT, require
 
-SOURCE_COMMIT = "4fd681fe9129f130003c508e6f3f1fe84b4cdbcc"
+TRANSLATION_COMMIT = "4fd681fe9129f130003c508e6f3f1fe84b4cdbcc"
+SOURCE_COMMIT = "f61e54fe4d8f6e915fa83bb1ba6ab3a7ca9ac982"
 DIRECTORY = ROOT / "contributions/consequences"
 BITS = dict(duty={2}, forbid={0}, permit={1,2}, exempt={0,1},
             right={1}, deny={0}, holds={1}, excludes={0})
@@ -34,15 +35,18 @@ class Effect:
         return f"{self.key}_{self.atom.replace('.', '__')}"
 
 
-def read_catalog(drafts, folder=DIRECTORY):
+def read_catalog(drafts, folder=DIRECTORY, historical=False):
     entries, links = [], []
     for path in sorted(folder.glob("*.tsv")):
+        if historical and path.stem in {"expansion", "joins"}:
+            continue
         with path.open(encoding="utf-8") as f:
             rows = csv.DictReader(f, delimiter="\t")
             require(rows.fieldnames == ["key","mode","atom"], f"Unexpected columns in {path}")
             entries.extend(Effect(**row) for row in rows)
     for path in sorted(folder.glob("*-links.json")):
-        links.extend(json.loads(path.read_text(encoding="utf-8")))
+        if not historical or path.name != "joins-links.json":
+            links.extend(json.loads(path.read_text(encoding="utf-8")))
     by_atom = defaultdict(list)
     for e in sorted(entries):
         require(e.key in drafts and e.mode in BITS, f"Unknown key or mode {e}")
@@ -260,7 +264,7 @@ def test_group(group, drafts, links, joins, lines, results, reviews=None):
                 lines.append(f"theorem reachable{index}_{side} : {instantiate(statement,values)} := by decide +kernel")
         if "scope" in review:
             check_scope(index,review,solver,raw,above,lines)
-        if "winner" in review:
+        if "winner" in review and before is not None:
             winner = review["winner"]
             loser = l if k == winner else k
             # Exclude vacuous priorities. Both must survive in the appropriate cases.
@@ -343,12 +347,28 @@ def apply_review(original, links, joins, filename="review.json"):
     return reviews
 
 
+def historical_drafts(drafts):
+    import expansion_catalog
+    keys = {line.split("\t")[0] for name in expansion_catalog.BASE
+            for line in (DIRECTORY / f"{name}.tsv").read_text().splitlines()[1:]}
+    snapshot = {k:d for k,d in drafts.items() if k in keys}
+    digest = hashlib.sha256(json.dumps(snapshot, sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    require(digest == (DIRECTORY/"snapshot.sha256").read_text().strip(), "Changed translation snapshot")
+    return snapshot
+
+
 def run(dest):
     drafts,packets = read_all()
     entries, by_atom, links = read_catalog(drafts)
     digest = hashlib.sha256(json.dumps(drafts, sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-    require(digest == (DIRECTORY/"snapshot.sha256").read_text().strip(),
-            "Drafts have changed. Review the mappings, bindings and priorities before renewing snapshot.sha256.")
+    require(digest == (DIRECTORY/"expanded.sha256").read_text().strip(),
+            "Review the expanded mappings, bindings and priorities before renewing expanded.sha256.")
+    previous = historical_drafts(drafts)
+    batch = json.loads((DIRECTORY/"batch.json").read_text())
+    additions = sorted(drafts.keys() - previous.keys())
+    require(set(batch["added"] + batch["modified"] + batch["repairs"]) <= set(additions), "Unknown batch key")
+    shared = {atom for atom in by_atom if atom.startswith("zjoin.")}
+    require(all(len(by_atom[a]) == 2 for a in shared), "Expected two-party expansion issues")
     joins = {}
     for path in sorted(DIRECTORY.glob("*bindings.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -366,15 +386,20 @@ def run(dest):
             for b in sorted(domain):
                 ok = str(bool(BITS[a] & BITS[b])).lower()
                 lines.append(f"example : compatible .{a} .{b} = {ok} := by decide +kernel")
+    import expansion_catalog
     records = {}
     for k,d in drafts.items():
         lines.extend(definition(k,d,packets[k],by_key[k]))
         records[k] = dict(title=packets[k]["title"],section=packets[k]["label"],effect=d["effect"],
                           when=d["when"],source=d["source"],limits=d["limits"],quote=d["quote"],conclusions=[[e.mode,e.atom] for e in by_key[k]])
+        if k not in previous:
+            mode, atom, basis = expansion_catalog.project(k, d["effect"])
+            require(Effect(k, mode, atom) in by_key[k], f"Stale local mapping {k}")
+            records[k]["basis"] = basis
     def scan(reviews=None):
         pairs = []
         for atom,group in sorted(by_atom.items()):
-            if len(group)>1:
+            if len(group)>1 and atom not in shared:
                 test_group(group,drafts,[l for l in links if l["atom"]==atom],
                            joins.get(atom,{}).get("conditions",[]),lines,pairs,reviews)
         return pairs
@@ -382,7 +407,7 @@ def run(dest):
     lines.append("namespace Original")
     original = scan()
     lines.append("end Original")
-    update = compare_snapshot(drafts, entries, original)
+    update = compare_snapshot(previous, [e for e in entries if e.key in previous and e.atom not in shared], original)
     reviews = apply_review(original, links, joins)
     projections = {Effect(**r["projection"]) for r in reviews.values() if "projection" in r}
     for e in sorted(projections):
@@ -411,7 +436,21 @@ def run(dest):
             require(pair["verdict"] == expected, f"Unexpected review result {pair['id']}")
         else:
             require(before["verdict"] == pair["verdict"], f"Unreviewed change {pair['id']}")
+    # Append after the historical stages, preserving theorem names and review IDs.
+    start = len(results)
+    for atom in sorted(shared):
+        group = sorted(by_atom[atom])
+        edge, = [l for l in links if l["atom"] == atom]
+        controls = {}
+        if edge["basis"] == "express":
+            controls[tuple(e.key for e in group)] = {"winner": edge["winner"]}
+        test_group(group,drafts,[edge],joins[atom]["conditions"],lines,results,controls)
+        require(len(results) > start and results[-1]["atom"] == atom, "Non-opposing expansion")
+    expansion = dict(rules=additions, batch=batch, previous=len(previous),
+                     pairs=[p["id"] for p in results[start:]],
+                     results=Counter(p["verdict"] for p in results[start:]))
     opposed = {tuple(sorted(r["keys"])) for r in results}
+    require(len(opposed) == len(results), "Ambiguous pair permalink")
     for link in links:
         require(tuple(sorted([link["winner"],link["loser"]])) in opposed,
                 f"Priority without opposing consequences {link}")
@@ -430,13 +469,14 @@ def run(dest):
                    opposed_issues=len({r["atom"] for r in results}),
                    opposed_rules=len({k for r in results for k in r["keys"]}),
                    cross_revision=sum(r["keys"][0].split("L")[0]!=r["keys"][1].split("L")[0] for r in results),
+                   vectors=sum(2**len(by_atom[a]) for a in joins),
                    baseline=Counter(p["verdict"] for p in original),
                    firstReview=Counter(p["verdict"] for p in first),
                    reviews=Counter(r["treatment"] for r in reviews.values()),
                    results=Counter((r["verdict"] for r in results), open=0))
     print(json.dumps(summary,indent=2),flush=True)
-    subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=480)
-    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,update=update,rules=records,pairs=results,links=links,bindings=joins,
+    subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=1800)
+    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,expansion=expansion,update=update,rules=records,pairs=results,links=links,bindings=joins,
                   z3=z3.get_version_string(),lean=(ROOT/"lean-toolchain").read_text().strip())
     (dest/"audit.json").write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 

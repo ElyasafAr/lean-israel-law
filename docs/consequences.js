@@ -8,6 +8,8 @@ const labels = () => ({
   exclusive:tr("לא חלים יחד","Cannot fire together")
 });
 const topics = () => ({
+  "zjoin.unemployment_voluntary_stop":tr("עזיבה מרצון ודמי אבטלה","Voluntary departure and unemployment benefits"),
+  "zjoin.guided_tour_hearing_system":tr("מערכת עזר לשמיעה בסיור","Hearing assistance on a guided tour"),
   "planning_member.cast_vote_on_matter":tr("הצבעה מכרעת ועניין אישי","A tie-breaking vote and a personal interest"),
   "permit_applicant.pay_permit_fee":tr("אגרת שינוי תוכנית ופטור לרשות מקומית","An amendment fee and a local authority exemption"),
   "stair_door.allow_reentry_under_32114":tr("חזרה מחדר מדרגות בבניין מגורים","Reentry from a residential stairwell"),
@@ -53,6 +55,7 @@ function rule(parent,key) {
   source.dir = "auto";
   add(box,"blockquote",r.quote).dir = "rtl";
   add(box,"p",r.effect).dir = "auto";
+  if (r.basis) add(box,"small",tr("בסיס הסיווג המקומי המוצע · ","Provisional local classification · ") + r.basis);
   const revised = data.pairs.find(p => p.review?.projection?.key === key)?.review.projection;
   if (revised) add(box,"small",tr("תוצאה במיפוי המקורי","Original mapping"));
   add(box,"pre",r.when + "\n→ " + r.conclusions.map(([m,a]) => m + "  " + a).join("\n→ "));
@@ -145,7 +148,7 @@ function pair(parent,p) {
   if (p.firstWitness) {
     proofs.push("FirstReview.effective" + p.id, "scope" + p.id, p.id === 14 ? "noticeAndKnowledge" : "grossAndPayable");
   }
-  if (p.review?.winner) proofs.push("override" + p.id, "control" + p.id);
+  if (p.review?.winner || (p.atom.startsWith("zjoin.") && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
   if (p.review?.projection) proofs.push("joint" + p.id);
   if (p.review?.condition && !applied) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
   add(parent,"pre","Consequences.lean  ·  " + proofs.join("  ·  "));
@@ -153,9 +156,13 @@ function pair(parent,p) {
 }
 function list(keep = new Set()) {
   const needle = input.value.toLowerCase().trim();
-  const rules = ["rules","newRules"].includes(filter.value);
-  const newKeys = new Set(data.update.rules);
-  const items = rules ? Object.keys(data.rules) : data.pairs.filter(p => {
+  const x = data.expansion;
+  const rules = {rules:Object.keys(data.rules), newRules:data.update.rules, expandedRules:x.rules,
+                 batchRules:x.batch.added, repairs:x.batch.repairs}[filter.value];
+  const batch = new Set(x.batch.added);
+  const items = rules || data.pairs.filter(p => {
+    if (filter.value === "expansion") return x.pairs.includes(p.id);
+    if (filter.value === "batchPairs") return p.keys.some(k => batch.has(k));
     if (filter.value === "scoped") return !!p.firstWitness;
     if (filter.value === "reviewed") return !!p.review;
     if (filter.value === "newPairs") return data.update.pairs.includes(p.id);
@@ -163,11 +170,17 @@ function list(keep = new Set()) {
     return filter.value === "pairs" || filter.value === p.verdict;
   });
   const names = topics();
+  for (const pair of data.pairs) {
+    if (names[pair.atom]) continue;
+    const [a,b] = pair.keys.map(byId);
+    const english = pair.atom.replace(/^zjoin\./, "").replace(/[._]/g," ");
+    const hebrew = a.title + " §" + a.section + " · " + (a.title === b.title ? "" : b.title + " ") + "§" + b.section;
+    names[pair.atom] = tr(hebrew, english.charAt(0).toUpperCase() + english.slice(1));
+  }
   const hits = items.filter(item => {
-    if (filter.value === "newRules" && !newKeys.has(item)) return false;
     if (!needle) return true;
     const keys = rules ? [item] : item.keys;
-    const parts = rules ? [] : [names[item.atom],pairLink(item).reason,JSON.stringify(item.review)];
+    const parts = rules ? [] : [names[item.atom],pairLink(item).reason,data.bindings[item.atom].reason,JSON.stringify(item.review)];
     for (const k of keys) {
       const r = byId(k);
       parts.push(k,r.title,r.section,r.effect,r.when,r.conclusions.flat().join(" "));
@@ -231,6 +244,44 @@ function render() {
     add(row,"span",label);
     add(row,"strong",num(n));
   }
+  const x = data.expansion, g = data.screen, d = data.discovery;
+  const batch = new Set(x.batch.added);
+  const pairs = data.pairs.filter(p => p.keys.some(k => batch.has(k)));
+  const linked = new Set(pairs.flatMap(p => p.keys).filter(k => batch.has(k)));
+  const blocked = pairs.filter(p => p.verdict === "blocked").length;
+  const exclusive = pairs.filter(p => p.verdict === "exclusive").length;
+  const snapshot = clear("snapshot");
+  const repository = "https://github.com/matanpaul/lean-israel-law/";
+  add(snapshot,"a",tr("גרסת הקורפוס","Corpus snapshot") + " · " + data.revision.slice(0,8),"link").href = repository + "tree/" + data.revision + "/contributions/drafts";
+  add(snapshot,"span"," · Z3 " + data.z3 + " · " + data.lean.split(":").pop());
+  el("growth").textContent = tr(
+    `מאז הדוח על ${num(x.previous)} טיוטות נוספו ${num(x.rules.length)} טיוטות. בדקנו ${x.pairs.length} זוגות מנוגדים נוספים. ב־${x.results.exclusive} מהם התנאים אינם יכולים להתקיים יחד וב־${x.results.blocked} הקדימות הכריעה.`,
+    `We mapped ${num(x.rules.length)} drafts added since the ${num(x.previous)}-draft report. Of ${x.pairs.length} new opposing pairs, ${x.results.exclusive} cannot trigger together and ${x.results.blocked} need a priority to prevent a conflict.`);
+  el("batch").textContent = tr(
+    `מתוך ${num(batch.size)} התוספות בקבוצה האחרונה, ${linked.size} טיוטות משתתפות ב־${pairs.length} זוגות מנוגדים. ב־${exclusive} התנאים שוללים זה את זה וב־${blocked} הופעלה קדימות. נכללו גם ${x.batch.repairs.length} טיוטות שתוקנו בעקבות משוב.`,
+    `Of the ${num(batch.size)} additions in the latest batch, ${linked.size} participate in ${pairs.length} opposing pairs. In ${exclusive}, the triggers exclude one another. In ${blocked}, a priority applies. The audit also covers ${x.batch.repairs.length} drafts corrected after review.`);
+  el("screen").textContent = tr(
+    `מתוך ${num(g.total_pairs)} זוגות אפשריים, ב־${num(g.shared_pairs)} יש קלט באותו שם וטיפוס. בדקנו אותם בהנחה שהקלט משותף. ב־${num(g.factored_pairs)} זוגות אפשר לשלב דוגמאות נפרדות כשהדגל המשותף היחיד כבוי. שם זהה אינו מוכיח זהות משפטית.`,
+    `Of ${num(g.total_pairs)} possible pairs, ${num(g.shared_pairs)} share an input name and type. We tested what happens if these inputs refer to the same facts. For ${num(g.factored_pairs)} pairs we could combine individual witnesses with the sole shared flag set to false. A matching name does not establish a legal connection.`);
+  el("mutations").textContent = tr(
+    `Lean בדקה ${num(d.examples)} דוגמאות ואת התנאים ההכרחיים בכל הטיוטות. Z3 בדק ${num(d.inequalities)} שינויים בגבולות. הדוגמאות זיהו ${num(d.mutations.covered)} שינויים ו־${d.mutations.equivalent} היו שקולים למקור.`,
+    `Lean checked ${num(d.examples)} examples and every draft’s necessary condition. Z3 tested ${num(d.inequalities)} boundary edits. Examples caught ${num(d.mutations.covered)} and ${d.mutations.equivalent} were equivalent to the original.`);
+  const cards = clear("examples");
+  for (const [atom,body] of [
+    ["zjoin.unemployment_voluntary_stop",tr(
+      "במודל, מבוטח שעומד בתנאי הזכאות הכלליים ועזב מרצונו ללא הצדקה מפעיל גם את החריג בימים 1–90. החריג גובר רק לגבי היום שנבדק.",
+      "A worker meets the general eligibility test and left voluntarily without justification. On days 1–90 the modeled exclusion defeats the general claim for the day under review.")],
+    ["zjoin.guided_tour_hearing_system",tr(
+      "באותו סיור, הפטור חל במודל עד 200 מ״ר או בפחות מ־30 סיורים בשנה. החובה שנבדקה דורשת שטח גדול יותר ולפחות 30 סיורים. אין חפיפה.",
+      "The modeled exemption covers up to 200 m² or fewer than 30 tours a year. The duty requires a larger area and at least 30 tours. Using the same area and count rules out overlap.")]
+  ]) {
+    const p = data.pairs.find(pair => pair.atom === atom);
+    const card = add(cards,"article",undefined,"audit-paper");
+    add(card,"small",labels()[p.verdict],p.verdict);
+    add(card,"h3",topics()[atom]);
+    add(card,"p",body);
+    add(card,"button",tr("בדיקת הזוג ←","Inspect pair →"),"link").onclick = () => focusPair(p);
+  }
   el("delta").textContent = tr(
     "הבדיקה הראשונה צמצמה את מספר הסתירות מ־"+s.baseline.open+" ל־"+s.firstReview.open+". בעקבות עיון נוסף בפסיקה, בתקנות ובהיסטוריה החקיקתית הוספנו שתי קדימויות מותנות. בתנאים שנבדקו לא נותרה סתירה. אם תנאי חסר, המקרה דורש בדיקה נוספת.",
     "The first review reduced "+s.baseline.open+" conflicts to "+s.firstReview.open+". After checking judgments, regulations and legislative history, we added two conditional priorities. No conflict remains within those conditions. Cases outside them still need review.");
@@ -275,7 +326,7 @@ try {
   input.oninput = filter.onchange = () => { limit = 30; list(); };
   el("reset").onclick = () => { input.value = ""; filter.value = "reviewed"; filter.onchange(); };
   el("more").onclick = () => { limit += 50; list(expanded()); };
-  for (const [id,value] of [["reviewed","reviewed"],["scoped","scoped"],["new-pairs","newPairs"],["new-rules","newRules"]]) {
+  for (const [id,value] of [["batch-rules","batchRules"],["batch-pairs","batchPairs"],["repairs","repairs"],["expansion","expansion"],["reviewed","reviewed"],["scoped","scoped"],["new-pairs","newPairs"],["new-rules","newRules"]]) {
     el(id).onclick = () => {
       input.value = "";
       filter.value = value;
@@ -286,7 +337,16 @@ try {
   }
   render();
   el("results").hidden = false;
-  const target = new URL(location.href).searchParams.get("pair");
+  const params = new URL(location.href).searchParams;
+  const view = params.get("view");
+  if ([...filter.options].some(o => o.value === view)) {
+    filter.value = view;
+    filter.onchange();
+    el("explore").scrollIntoView();
+  } else if (location.hash === "#audit-latest") {
+    el("latest").scrollIntoView();
+  }
+  const target = params.get("pair");
   const selected = data.pairs.find(p => p.keys.join("-") === target);
   if (selected) focusPair(selected);
   document.addEventListener("langchange",render);
