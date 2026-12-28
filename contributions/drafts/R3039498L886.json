@@ -1,0 +1,71 @@
+{
+  "source": "R3039498L886:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "יימחק ממאגרי המידע של בנק ישראל לאחר סיום הליכי הפיקוח שלשמם נאסף, אך לא יאוחר משישה חודשים ממועד מסירתו או איסופו או במועד מאוחר יותר שיקבע השר",
+  "effect": "The six-month deletion deadline for this sample data has passed.",
+  "limits": "Applies only to sample data collected under section 85(3) or (4), as the text states. Assumes the in-force text of §87(ב) (line 888 of the pinned source), not the amended §87 with effect from 26.1.2027 (which sets a three-year limit for individuals and is not yet in force on the draft date). Treats 'not later than six months from delivery or collection' as a hard cap that applies even while supervisory proceedings are still open; the text is ambiguous on this, since deletion is stated to follow the end of proceedings. Treats 'a later date set by the Minister' as a binary exception: the test is only whether such a later date has been set, not its value or whether it was validly set. Does not model the deletion duty's timing relative to the end of proceedings, the mechanics of deletion, or any exceptions outside this section. A failed test leaves other grounds open.",
+  "facts": {
+    "sampleCollected": "Bool",
+    "monthsSinceCollection": "Nat",
+    "ministerLaterDate": "Bool"
+  },
+  "when": "sampleCollected and not ministerLaterDate and monthsSinceCollection > 6",
+  "requires": "sampleCollected",
+  "examples": [
+    {
+      "input": {
+        "sampleCollected": true,
+        "monthsSinceCollection": 7,
+        "ministerLaterDate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sampleCollected": true,
+        "monthsSinceCollection": 6,
+        "ministerLaterDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sampleCollected": true,
+        "monthsSinceCollection": 3,
+        "ministerLaterDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sampleCollected": true,
+        "monthsSinceCollection": 9,
+        "ministerLaterDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sampleCollected": false,
+        "monthsSinceCollection": 9,
+        "ministerLaterDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sampleCollected": true,
+        "monthsSinceCollection": 12,
+        "ministerLaterDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sampleCollected": true,
+        "monthsSinceCollection": 0,
+        "ministerLaterDate": false
+      },
+      "supports": false
+    }
+  ]
+}
