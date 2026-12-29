@@ -1,0 +1,217 @@
+{
+  "source": "R3088554L339:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "(ב) נמכרו ניירות הערך המוצעים במחירים שונים שלא בהתאם לתקנות שהותקנו לפי סעיף קטן (א), יהיה המציע, חתם או מפיץ להצעה, אשר מכר ניירות ערך במחיר נמוך מהמחיר הקבוע בהודעה המשלימה או בתשקיף, אם לא נמסרה הודעה משלימה, אחראי בהתאם לחלקו היחסי, כלפי כל מי שרכש ניירות ערך במסגרת המכירה על פי התשקיף, לתשלום ההפרש שבין המחיר ששילם רוכש כאמור לבין המחיר הנמוך ביותר ששילם רוכש אחר שרכש ניירות ערך במסגרת המכירה על פי התשקיף.",
+  "effect": "המוכר אחראי כלפי הרוכש, בהתאם לחלקו היחסי של המוכר, לתשלום ההפרש שבין המחיר ששילם הרוכש לבין המחיר הנמוך ביותר ששילם רוכש אחר במכירה.",
+  "limits": "listedOrMeantForListing מציין שניירות הערך רשומים או מיועדים להירשם למסחר בבורסה. soldBelowStatedPrice מציין שהמוכר מכר ניירות ערך במכירה על פי התשקיף במחיר נמוך מהמחיר שבהודעה המשלימה, ואם לא נמסרה הודעה כזאת, מהמחיר שבתשקיף. isOfferor, isUnderwriter ו-isDistributor מציינים שהמוכר הוא המציע, חתם או מפיץ להצעה; די באחד. buyerBoughtInSale מציין שהרוכש קנה ניירות ערך באותה מכירה. pricePaid הוא המחיר ליחידה ששילם הרוכש, ו-lowestPricePaid המחיר הנמוך ביותר ליחידה ששילם רוכש אחר, באגורות שלמות. \"מחיר\" כולל תנאי תשלום, הנחה והטבה, בניכוי עמלת הפצה סבירה ומקובלת. differentPricesAllowed מציין שהמכירה במחירים שונים הייתה בהתאם לתקנות. גודל החלק היחסי אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "listedOrMeantForListing": "Bool",
+    "soldBelowStatedPrice": "Bool",
+    "buyerBoughtInSale": "Bool",
+    "isOfferor": "Bool",
+    "isUnderwriter": "Bool",
+    "isDistributor": "Bool",
+    "pricePaid": "Nat",
+    "lowestPricePaid": "Nat",
+    "differentPricesAllowed": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "listedOrMeantForListing and soldBelowStatedPrice and buyerBoughtInSale and ((isOfferor or isUnderwriter or isDistributor) and (pricePaid > lowestPricePaid)) and not differentPricesAllowed and not otherArrangement",
+  "requires": "listedOrMeantForListing",
+  "examples": [
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 1000,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": false,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 1000,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": false,
+        "buyerBoughtInSale": true,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 1000,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": false,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 1000,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 1000,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 1000,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": false,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 1000,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": false,
+        "isUnderwriter": true,
+        "isDistributor": false,
+        "pricePaid": 1000,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": false,
+        "isUnderwriter": false,
+        "isDistributor": true,
+        "pricePaid": 1000,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 950,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 951,
+        "lowestPricePaid": 950,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 1000,
+        "lowestPricePaid": 0,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedOrMeantForListing": true,
+        "soldBelowStatedPrice": true,
+        "buyerBoughtInSale": true,
+        "isOfferor": true,
+        "isUnderwriter": false,
+        "isDistributor": false,
+        "pricePaid": 0,
+        "lowestPricePaid": 0,
+        "differentPricesAllowed": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
