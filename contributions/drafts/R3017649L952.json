@@ -1,0 +1,79 @@
+{
+  "source": "R3017649L952:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "תשלום לפי חוק זה שלא שולם במועד החיוב ישולם בתוספת הפרשי הצמדה וריבית.",
+  "effect": "A payment under this law that is still unpaid after its due date is owed with linkage differentials and interest added.",
+  "limits": "Covers only subsection (א) of §124ט. Subsection (ג) overrides it for special payments under §124א and the production levy under §116, which accrue Accountant General interest instead; the draft excludes those via specialOrLevy. Does not decide whether the payment is owed at all, nor the due date (מועד החיוב), linkage, or interest rates, which are defined elsewhere in the law or in other sources. Does not cover refunds of excess payments under §124י. Assumes daysUnpaid counts days past the due date and that dueDateSet is true whenever a due date exists. A failed test leaves other grounds open.",
+  "facts": {
+    "payUnderThisLaw": "Bool",
+    "dueDateSet": "Bool",
+    "specialOrLevy": "Bool",
+    "daysUnpaid": "Nat"
+  },
+  "when": "payUnderThisLaw and dueDateSet and not specialOrLevy and daysUnpaid > 0",
+  "requires": "dueDateSet",
+  "examples": [
+    {
+      "input": {
+        "payUnderThisLaw": true,
+        "dueDateSet": true,
+        "specialOrLevy": false,
+        "daysUnpaid": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payUnderThisLaw": true,
+        "dueDateSet": true,
+        "specialOrLevy": false,
+        "daysUnpaid": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payUnderThisLaw": true,
+        "dueDateSet": true,
+        "specialOrLevy": false,
+        "daysUnpaid": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payUnderThisLaw": false,
+        "dueDateSet": true,
+        "specialOrLevy": false,
+        "daysUnpaid": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payUnderThisLaw": true,
+        "dueDateSet": false,
+        "specialOrLevy": false,
+        "daysUnpaid": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payUnderThisLaw": true,
+        "dueDateSet": true,
+        "specialOrLevy": true,
+        "daysUnpaid": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payUnderThisLaw": true,
+        "dueDateSet": true,
+        "specialOrLevy": false,
+        "daysUnpaid": 90
+      },
+      "supports": true
+    }
+  ]
+}
