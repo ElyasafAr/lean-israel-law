@@ -1,0 +1,71 @@
+{
+  "source": "R3099011L2103:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא יישא חייב שאינו תאגיד בשכר טרחת עורך דין המייצג את העירייה במסלול גבייה אזרחי, בסכום העולה על 236 שקלים חדשים או בשיעור העולה על 10% מסכום החוב, לפי הגבוה",
+  "effect": "A non-corporate debtor does not bear attorney fees above the higher of 236 NIS or 10% of the debt in municipal civil collection.",
+  "limits": "Applies only to payments collected under section 330ה whose amount does not exceed 4,500 NIS. The 236 NIS and 10% figures are the enacted values; under subsection (ב) they are indexed annually to the CPI, and this draft does not model indexation. The registrar may decide otherwise where representation by a lawyer is justified by the complexity of the matter, which this draft does not model. The draft reads 'debt amount' as the debt principal, and reads the claim amount as the payment amount per the text. It does not address corporate debtors, which are excluded by the text, or fees recoverable by other routes. Assumes the fee is being charged in the civil collection route. A failed test leaves other grounds open.",
+  "facts": {
+    "municipalCollection": "Bool",
+    "debtorIsCorporate": "Bool",
+    "claimAmount": "Nat"
+  },
+  "when": "municipalCollection and not debtorIsCorporate and claimAmount > 0 and claimAmount <= 4500",
+  "requires": "claimAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "municipalCollection": true,
+        "debtorIsCorporate": false,
+        "claimAmount": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalCollection": true,
+        "debtorIsCorporate": false,
+        "claimAmount": 4500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalCollection": true,
+        "debtorIsCorporate": false,
+        "claimAmount": 4501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalCollection": true,
+        "debtorIsCorporate": true,
+        "claimAmount": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalCollection": false,
+        "debtorIsCorporate": false,
+        "claimAmount": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalCollection": true,
+        "debtorIsCorporate": false,
+        "claimAmount": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalCollection": true,
+        "debtorIsCorporate": false,
+        "claimAmount": 0
+      },
+      "supports": false
+    }
+  ]
+}
