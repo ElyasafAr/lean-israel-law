@@ -395,18 +395,18 @@ function legalReview(parent, review) {
   add(panel,"pre","PairReview.lean · "+review.proofs.join(" · "));
 }
 
-function followupReport(review, titles, practice) {
-  const {counts}=practice;
-  const cases={...review.cases,...practice.cases};
-  const theorems=review.theorems+practice.theorems;
+function followupReport(review, titles, practice, record) {
+  const {counts}=record;
+  const cases={...review.cases,...practice.cases,...record.cases};
+  const theorems=review.theorems+practice.theorems+record.theorems;
   const headings={
     lift:tr("הפרש של 250 ס״מ בדיוק בדרך נגישה","An accessible route with exactly 250 cm of rise"),
     rail:tr("הרכבת המקומית בימים 31–45","Local rail charges on days 31–45"),
     fee:tr("בקשה לפי תקנה 3(5) בבית הדין לשכירות","A regulation 3(5) application in the rental tribunal")
   };
   el("deep-counts").textContent=tr(
-    `שאלות שנבדקו שוב: ${Object.keys(cases).length} · הכרעה בתנאים שצוינו: ${counts.resolved||0} · נותרו פתוחות: ${counts.open||0} · משפטים בשתי בדיקות ההמשך: ${theorems}`,
-    `${Object.keys(cases).length} questions revisited · ${counts.resolved||0} resolved within scope · ${counts.open||0} still open · ${theorems} Lean theorems across both follow-ups`);
+    `שאלות שנבדקו שוב: ${Object.keys(cases).length} · הכרעה בתנאים שצוינו: ${counts.resolved||0} · נותרו פתוחות: ${counts.open||0} · משפטים בבדיקות ההמשך: ${theorems}`,
+    `${Object.keys(cases).length} questions revisited · ${counts.resolved||0} resolved within scope · ${counts.open||0} still open · ${theorems} Lean theorems across all follow-ups`);
   const box=clear("deep-list");
   for (const r of Object.values(cases)) {
     const article=add(box,"article");
@@ -416,11 +416,8 @@ function followupReport(review, titles, practice) {
     add(article,"p",tr(r.summaryHe,r.summary));
     if (r.comparison) {
       const detail=add(article,"p",undefined,"audit-insight");
-      detail.textContent=r.topic==="rail"
-        ? tr("בהנחה שהשגה הוגשה כדין ביום ה־30, היא עשויה להיות תלויה ועומדת גם ביום ה־46. תקופת ההחלטה הרגילה יכולה להימשך עד היום ה־75.",
-             "An objection validly filed on day 30 can still be pending on day 46. The ordinary decision period can run through day 75.")
-        : tr("הפרש של 250 ס״מ נמצא בטווח שבטבלת האכיפה. עדיין צריך להוכיח הפרה של חובת נגישות החלה במקום.",
-             "The enforcement schedule includes a rise of 250 cm. A violation still requires an independent accessibility duty and evidence of its breach.");
+      add(detail,"strong",tr(r.comparison.titleHe,r.comparison.title));
+      add(detail,"span"," · "+tr(r.comparison.findingHe,r.comparison.finding));
     }
     add(article,"a",tr("לנימוקים, למקורות ולהוכחות ←","Reasoning, sources and proofs →"),"link").href="?gap="+r.proof;
   }
@@ -447,8 +444,53 @@ function practiceDetail(panel, record) {
     add(li,"small",source.kind+" · "+source.note).dir="auto";
   }
 }
-function followupDetail(box, entry, practice) {
+function eventTimeline(box,events,offsets) {
+  const timeline=add(box,"ol",undefined,"audit-events");
+  events.forEach(([date,en,he],i)=>{
+    const row=add(timeline,"li");
+    const time=add(row,"time",date);
+    time.dateTime=date;
+    time.dir="ltr";
+    add(row,"span",tr(he,en));
+    add(row,"small",tr("יום ","Day ")+offsets[i]);
+  });
+}
+function recordDetail(panel, entry) {
+  const box=add(panel,"div",undefined,"audit-record");
+  add(box,"h3",tr("פסיקה והחלטות אכיפה","Judgments and enforcement decisions"));
+  add(box,"strong",tr(entry.summaryHe,entry.summary));
+  add(box,"p",entry.reason).dir="auto";
+  add(box,"h3",tr("מה הראיות אינן מכריעות","What the evidence leaves open"));
+  add(box,"p",entry.limits).dir="auto";
+  const c=entry.comparison;
+  if (c.appeal36) {
+    add(box,"h3",tr("ערר 36 · הספירה מתחילה בהגשת ההשגה","Appeal 36 · days since the objection"));
+    const origin=Date.parse(c.appeal36[0][0]);
+    eventTimeline(box,c.appeal36,c.appeal36.map(([day])=>(Date.parse(day)-origin)/86400000));
+    add(box,"p",tr("יום מסירת הדרישה אינו מופיע בהחלטה. ימי ההמתנה לביצוע נמנים ממסירת הדרישה.",
+      "The decision omits the demand service date. The civil waiting period runs from that separate date."));
+  }
+  add(box,"h3",tr(c.titleHe,c.title));
+  eventTimeline(box,c.events,c.offsets);
+  add(box,"p",tr(c.findingHe,c.finding));
+  add(box,"h3",tr("בדיקה מותנית לגבי מידע חסר","Conditional test for missing facts"));
+  add(box,"p",c.test).dir="auto";
+  add(box,"pre","RecordReview.lean · "+[...entry.checks,...c.checks].join(" · "));
+  const sources=entry.sources.concat(c.sources);
+  const refs=add(box,"details");
+  add(refs,"summary",tr("החלטות, מסמכים והפניות","Decisions, records and citations")+" · "+sources.length);
+  const ul=add(refs,"ul");
+  for (const s of sources) {
+    const li=add(ul,"li");
+    li.dir="auto";
+    add(li,"a",s.title,"link").href=s.url;
+    add(li,"small",s.kind+" · "+s.note).dir="auto";
+  }
+}
+
+function followupDetail(box, entry, practice, record) {
   const panel=add(box,"div",undefined,"audit-followup");
+  if (record) recordDetail(panel,record);
   if (practice) practiceDetail(panel,practice);
   add(panel,"h3",practice?tr("ממצאי הבדיקה הקודמת","Earlier review"):tr("ממצאי בדיקת ההמשך","Follow-up findings"));
   add(panel,"strong",tr(entry.summaryHe,entry.summary));
@@ -468,22 +510,24 @@ function followupDetail(box, entry, practice) {
 }
 
 function gapReview() {
-  const v=data.gapReview, q=el("gap-query"), select=clear("gap-filter"), c=v.practice.counts;
+  const v=data.gapReview, q=el("gap-query"), select=clear("gap-filter"), c=v.record.counts;
   const prior=r=>v.followup.cases[r.proof];
   const practice=r=>v.practice.cases[r.proof];
-  const latest=r=>practice(r)||prior(r);
+  const record=r=>v.record.cases[r.proof];
+  const latest=r=>record(r)||practice(r)||prior(r);
   const outcome=r=>latest(r)?.decision||r.decision;
   const titles={
     all:tr("כל התוצאות","All results"), single:tr("יחידה אחת","Single unit"), wide:tr("טווח רחב","Wider interval"),
     boundary:tr("גבול מפורש","Defined boundary"), scope:tr("תחולה או קלט","Scope or input"),
     model:tr("דיוק המודל","Model refinement"), resolved:tr("הוכרע בתחום שנבדק","Resolved within scope"), open:tr("שאלה פתוחה","Open question")
   };
-  followupReport(v.followup,titles,v.practice);
+  followupReport(v.followup,titles,v.practice,v.record);
   const counts={resolved:0,open:0,...c,all:v.rows.length,single:v.single,wide:v.rows.length-v.single};
   el("gap-stats").textContent=tr(
     `בדקנו תחילה ${v.single} פערים של יחידה אחת ואחר כך ${counts.wide} טווחים רחבים יותר. ב־${c.boundary} מצאנו גבול מוגדר וב־${c.scope} שאלה של קלט או תחולה. ב־${c.model} בדקנו דיוק של המודל בהנחות נוספות. ${v.controls} משפטים נוספים מכסים ${v.supplemental} מקרים.`,
     `We checked ${v.single} single-unit gaps first, then ${counts.wide} wider intervals. We found ${c.boundary} defined boundaries and ${c.scope} input or scope issues. In ${c.model} cases we tested narrower models under additional assumptions. ${v.controls} extra theorems cover ${v.supplemental} cases.`);
-  const sources=r=>r.sources.concat(prior(r)?.sources||[],practice(r)?.sources||[],practice(r)?.comparison.sources||[]);
+  const reviews=r=>[prior(r),practice(r),record(r)].filter(Boolean);
+  const sources=r=>r.sources.concat(reviews(r).flatMap(x=>x.sources.concat(x.comparison?.sources||[])));
   const cited=kind=>v.rows.filter(r=>sources(r).some(s=>s.kind===kind)).length;
   el("gap-coverage").textContent=tr(
     `ב־${cited("case")} בדיקות יש הפניה לפסיקה, ב־${cited("history")} להיסטוריה חקיקתית וב־${cited("regulation")} לתקנות. הקבוצות חופפות.`,
@@ -496,8 +540,10 @@ function gapReview() {
       if (choice!=="all" && choice!==outcome(r) && choice!==(r.bounds[1]-r.bounds[0]===2?"single":"wide")) return false;
       return !term || [r.proof,r.reason,r.field,r.key,byId(r.key).title,...r.checks,
         ...sources(r).flatMap(s=>[s.title,s.note,s.kind]),
-        ...[prior(r),practice(r)].filter(Boolean).flatMap(x=>[x.summary,x.summaryHe,x.reason,x.limits,...x.checks]),
-        ...(practice(r)?[practice(r).comparison.reason,...practice(r).comparison.checks]:[])]
+        ...reviews(r).flatMap(x=>[x.summary,x.summaryHe,x.reason,x.limits,...x.checks]),
+        ...(practice(r)?[practice(r).comparison.reason,...practice(r).comparison.checks]:[]),
+        ...(record(r)?[record(r).comparison.title,record(r).comparison.titleHe,record(r).comparison.finding,
+          record(r).comparison.findingHe,record(r).comparison.test,...record(r).comparison.events.flat(),...(record(r).comparison.appeal36||[]).flat(),...record(r).comparison.checks]:[])]
         .some(x=>x.toLowerCase().includes(term));
     });
     el("gap-count").textContent=Math.min(limit,found.length)+tr(" מתוך "," of ")+found.length;
@@ -507,7 +553,7 @@ function gapReview() {
       d.open=term===r.proof.toLowerCase();
       const label=add(head,"span",rule.title+" §"+rule.section);
       add(label,"small",r.field+" · "+titles[outcome(r)],outcome(r)==="open"?"open":"").dir="auto";
-      if (prior(r)) followupDetail(d,prior(r),practice(r));
+      if (prior(r)) followupDetail(d,prior(r),practice(r),record(r));
       add(d,"p",r.reason).dir="auto";
       const interval=b-a===2?String(a+1):[a+1,b-1].join(" … ");
       add(d,"pre",r.field+" · "+tr("דוגמה מקורית","Original sample")+"  "+r.values.join(" → ")+"\n"+

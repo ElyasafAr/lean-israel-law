@@ -4,7 +4,7 @@ import z3
 from validation import require
 
 
-def check_boundaries(topic, parsed, code):
+def check_boundaries(topic, _comparison, parsed, code):
     def draft(key, *args):
         variables, _, trigger = parsed[key]
         return z3.substitute(trigger, *[

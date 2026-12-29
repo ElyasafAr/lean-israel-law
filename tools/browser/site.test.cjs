@@ -1406,6 +1406,12 @@ for (const language of ["he", "en"]) {
     await detail.waitFor();
     assert.match(await detail.innerText(),/DeepReview\.lean/);
     assert.match(await detail.innerText(),/shopExceptionDelta/);
+    const events = detail.locator(".audit-record time");
+    assert.equal(await events.count(),4);
+    assert.equal(await events.nth(2).innerText(),"2017-01-05");
+    await detail.locator(".audit-record summary").click();
+    assert.ok(await detail.locator(".audit-record li a").count() >= 3);
+    await checkLayout(p);
     const sources = detail.locator(".audit-practice details");
     await sources.locator("summary").click();
     assert.ok(await sources.locator("li a").count() >= 4);
@@ -1414,6 +1420,10 @@ for (const language of ["he", "en"]) {
     await p.locator("#audit-gap-list > details > summary").click();
     assert.match(await detail.innerText(),/PracticeReview\.lean/);
     assert.match(await detail.innerText(),/day 32/);
+    assert.match(await detail.innerText(),/RecordReview\.lean/);
+    assert.equal(await events.first().innerText(),"2013-11-22");
+    assert.equal(await events.nth(5).innerText(),"2016-12-21");
+    assert.equal(await events.last().innerText(),"2019-11-12");
     await checkLayout(p);
   });
 
