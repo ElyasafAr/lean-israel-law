@@ -1,0 +1,117 @@
+{
+  "source": "R3088554L544:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "מי שרכש מן המציע ניירות ערך בהתאם לתשקיף ועשה זאת בהסתמך על פרט מטעה שבו, רשאי לבטל את הרכישה ולדרוש החזרת הכספים ששילם",
+  "effect": "The buyer may cancel the purchase and demand a refund of the price paid.",
+  "limits": "Covers only the first sentence of section 35(a) and the cancellation right it grants. 'Reasonable time' is an open standard, modeled as the external Bool noticeWithinReasonableTime, which must already fold in both triggers: a reasonable time after learning of the misleading detail, or after the immediate report under section 36(c) that corrected it. The two-year cap is read as 24 months from purchase, using the Nat input monthsSincePurchase. 'Misleading detail' and 'offeror' (המציע) are not defined in this passage; the draft takes them as given facts. The draft does not decide whether the prospectus was in fact misleading, whether reliance was proven, or the refund amount and any defenses. Section 35(b) (issuer in liquidation or under insolvency-related orders) does not change the rule and is omitted. Other remedies and liability provisions, and any exceptions elsewhere in the Act, are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "boughtFromOfferor": "Bool",
+    "boughtPerProspectus": "Bool",
+    "misleadingDetailInProspectus": "Bool",
+    "relied": "Bool",
+    "noticeWithinReasonableTime": "Bool",
+    "monthsSincePurchase": "Nat"
+  },
+  "when": "boughtFromOfferor and boughtPerProspectus and misleadingDetailInProspectus and relied and noticeWithinReasonableTime and monthsSincePurchase <= 24",
+  "requires": "misleadingDetailInProspectus and relied",
+  "examples": [
+    {
+      "input": {
+        "boughtFromOfferor": true,
+        "boughtPerProspectus": true,
+        "misleadingDetailInProspectus": true,
+        "relied": true,
+        "noticeWithinReasonableTime": true,
+        "monthsSincePurchase": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boughtFromOfferor": false,
+        "boughtPerProspectus": true,
+        "misleadingDetailInProspectus": true,
+        "relied": true,
+        "noticeWithinReasonableTime": true,
+        "monthsSincePurchase": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boughtFromOfferor": true,
+        "boughtPerProspectus": true,
+        "misleadingDetailInProspectus": true,
+        "relied": false,
+        "noticeWithinReasonableTime": true,
+        "monthsSincePurchase": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boughtFromOfferor": true,
+        "boughtPerProspectus": true,
+        "misleadingDetailInProspectus": false,
+        "relied": true,
+        "noticeWithinReasonableTime": true,
+        "monthsSincePurchase": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boughtFromOfferor": true,
+        "boughtPerProspectus": false,
+        "misleadingDetailInProspectus": true,
+        "relied": true,
+        "noticeWithinReasonableTime": true,
+        "monthsSincePurchase": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boughtFromOfferor": true,
+        "boughtPerProspectus": true,
+        "misleadingDetailInProspectus": true,
+        "relied": true,
+        "noticeWithinReasonableTime": false,
+        "monthsSincePurchase": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boughtFromOfferor": true,
+        "boughtPerProspectus": true,
+        "misleadingDetailInProspectus": true,
+        "relied": true,
+        "noticeWithinReasonableTime": true,
+        "monthsSincePurchase": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boughtFromOfferor": true,
+        "boughtPerProspectus": true,
+        "misleadingDetailInProspectus": true,
+        "relied": true,
+        "noticeWithinReasonableTime": true,
+        "monthsSincePurchase": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boughtFromOfferor": true,
+        "boughtPerProspectus": true,
+        "misleadingDetailInProspectus": true,
+        "relied": true,
+        "noticeWithinReasonableTime": true,
+        "monthsSincePurchase": 0
+      },
+      "supports": true
+    }
+  ]
+}
