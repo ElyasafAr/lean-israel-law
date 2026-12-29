@@ -1,0 +1,87 @@
+{
+  "source": "R3099017L432:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "מחזיק במקרקעין הרואה עצמו נפגע מכוונת בעל רישיון כללי לעשות שימוש בסמכויות המנויות [[בסעיף 71]], רשאי להשיג על ההודעה בפני בעל הרישיון הכללי תוך ארבעה עשר ימים מיום מסירת ההודעה.",
+  "effect": "A land holder who sees himself harmed may object to the notice before the general licensee within fourteen days of its delivery.",
+  "limits": "Covers only the objection step in §73(b), not the appeal to the magistrate court in §73(c) or the court's powers in §73(d). 'Notice' means a notice under §72, whose content and service rules are not modeled. Assumes the notice was delivered and that the days are counted as whole days from delivery; the Hebrew text does not say how delivery is proved or how days are counted, so those rules are taken from elsewhere and not verified. 'Sees himself harmed' is subjective and is modeled as a plain Boolean. The rule says nothing about whether the objection succeeds. Unresolved: under §75 (not modeled) the licensee may publish a notice when the holder cannot be found, so the fourteen-day start point may differ in that case.",
+  "facts": {
+    "landHolder": "Bool",
+    "seesHarmed": "Bool",
+    "licenseeIntendsUse": "Bool",
+    "noticeDelivered": "Bool",
+    "daysSinceDelivery": "Nat"
+  },
+  "when": "landHolder and seesHarmed and licenseeIntendsUse and noticeDelivered and daysSinceDelivery <= 14",
+  "requires": "licenseeIntendsUse",
+  "examples": [
+    {
+      "input": {
+        "landHolder": true,
+        "seesHarmed": true,
+        "licenseeIntendsUse": true,
+        "noticeDelivered": true,
+        "daysSinceDelivery": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landHolder": true,
+        "seesHarmed": true,
+        "licenseeIntendsUse": true,
+        "noticeDelivered": true,
+        "daysSinceDelivery": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landHolder": true,
+        "seesHarmed": true,
+        "licenseeIntendsUse": true,
+        "noticeDelivered": true,
+        "daysSinceDelivery": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "landHolder": false,
+        "seesHarmed": true,
+        "licenseeIntendsUse": true,
+        "noticeDelivered": true,
+        "daysSinceDelivery": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landHolder": true,
+        "seesHarmed": false,
+        "licenseeIntendsUse": true,
+        "noticeDelivered": true,
+        "daysSinceDelivery": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landHolder": true,
+        "seesHarmed": true,
+        "licenseeIntendsUse": false,
+        "noticeDelivered": true,
+        "daysSinceDelivery": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "landHolder": true,
+        "seesHarmed": true,
+        "licenseeIntendsUse": true,
+        "noticeDelivered": false,
+        "daysSinceDelivery": 0
+      },
+      "supports": false
+    }
+  ]
+}
