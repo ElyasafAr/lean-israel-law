@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Rescreened 9,425 drafts across 142 source texts. Added 141 comparisons covering 152 more drafts and three complementary interactions, with Z3 checks and Lean proofs. 9,273 drafts still lack a modeled opponent.
+- בדקנו שוב 9,425 טיוטות מ־142 מקורות. הוספנו 141 השוואות שמכסות עוד 152 טיוטות ושלוש בדיקות של הוראות משלימות, עם בדיקות ב־Z3 והוכחות ב־Lean. ל־9,273 טיוטות עדיין אין כלל מנוגד במודל.
+
 - Revisited the two remaining leads with legislation and case law. A wage comparison now distinguishes agreed advances, and the electricity credit provision has no effective day under the enacted schedule. Both include Lean proofs and counterfactual checks.
 - בדקנו מחדש את שני המקרים שנותרו בעזרת חקיקה ופסיקה. השוואת השכר מבחינה בין מסלולים לפי מקדמות מוסכמות. לפי לוח הזמנים שנקבע אין יום תחולה להוראת חיווי האשראי לחברת חשמל. לשניהם נוספו הוכחות ובדיקות ב־Lean.
 

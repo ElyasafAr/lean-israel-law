@@ -3,7 +3,7 @@
 ## Full corpus at [65266021](https://github.com/matanpaul/lean-israel-law/tree/6526602137c7c11fd113586c817cd41b3e08dfff/contributions/drafts)
 
 The [interactive report](https://matanpaul.github.io/lean-israel-law/consequences.html) covers 10,639 drafts from 142 source revisions.
-Lean checked 73,860 examples, the necessary condition of every draft and both trigger outcomes for 12,894 modeled consequences.
+Lean checked 73,860 examples, the necessary condition of every draft and both trigger outcomes for 13,176 modeled consequences.
 Z3 tested 6,038 inequality edits. Existing examples caught 5,966 and 72 were equivalent. No query was unresolved.
 Two drafts contain an input that cannot affect the result. See Inactive.lean for the propositions.
 
@@ -15,7 +15,30 @@ Two drafts contain an input that cannot affect the result. See Inactive.lean for
 | Previously unmatched drafts | 263 | 208 | 55 | 0 | 0 |
 | Changed drafts | 287 | 63 | 224 | 0 | 0 |
 | Candidate review | 23 | 17 | 6 | 0 | 0 |
-| Total | 1,179 | 751 | 426 | 2 | 0 |
+| Second search for unmatched drafts | 141 | 70 | 71 | 0 | 0 |
+| Total | 1,320 | 821 | 497 | 2 | 0 |
+
+## [Second search across 9,425 drafts](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-rescreen)
+
+We froze the first 1,179 comparisons and the 34,632 original screening pairs.
+Each of the 9,425 drafts outside those comparisons received one new comparison outside
+both lists. We also retained 1,034 pairs linked by named references between texts.
+After deduplication, 8,378 pairs remained, 8,303 of them outside the earlier screen.
+This is a directed search for leads. It does not cover every pairing or establish that a proposed input match is legally correct.
+
+Z3 and Lean checked joint activation and the three controls for every pair in opponents.json.
+Of 4,035 pairs with proposed input matches, 383 excluded joint activation and 23 others
+lost at least one control. Releasing the matches restored all 408 missing states.
+The 671 linked pairs admitting joint activation with potentially opposing modes are leads only.
+See OpponentSearch.lean, pairN_11 through pairN_00 and pairIndependentN_* for the controls.
+The same file checks three complementary interactions separately (committeeRange and
+committeeBoundary, maintenanceAttachment, twoNotices and noticeControls).
+
+The four zz*.tsv tables record the 141 comparisons supported by a separate reading of the provisions.
+They cover 152 previously unmatched drafts. Forty comparisons apply the same full exclusion of
+the international sales convention under Article 6. The count of 71 priority outcomes includes
+repeated applications of the same exception. For the conditions and provenance of each
+comparison see its bindings, links and the interactive report.
 
 ## [Review of 1,338 leads](https://matanpaul.github.io/lean-israel-law/consequences.html?view=leads)
 
@@ -129,9 +152,9 @@ and the draft’s day-count assumption. No other collection power is determined 
 
 [3,024 additions](https://matanpaul.github.io/lean-israel-law/consequences.html?view=added) · [193 revisions](https://matanpaul.github.io/lean-israel-law/consequences.html?view=revised) · [287 new comparisons](https://matanpaul.github.io/lean-israel-law/consequences.html?view=wave)
 
-All 3,217 changed drafts have provisional local consequences. After the candidate review, 250 additions and 16 revisions have an
-explicitly modeled opponent. Across all stages, coverage rose from 908 to 1,214 drafts. For the remaining
-9,425 we have no opposing mapping and infer no priority. Zero open cases applies only to the comparisons above.
+All 3,217 changed drafts have provisional local consequences. After both reviews, 331 additions and 18 revisions have an
+explicitly modeled opponent. Across all stages, coverage rose from 908 to 1,366 drafts. For the remaining
+9,273 we have no opposing mapping and infer no priority. Zero open cases applies only to the comparisons above.
 
 [wave.tsv](wave.tsv) identifies the new shared decisions. Check [wave-bindings.json](wave-bindings.json)
 for the assumptions and [wave-links.json](wave-links.json) for priority directions and reasons. A condition
@@ -317,7 +340,7 @@ The ordinary graph is evaluated with the new conditions satisfied. For the two n
 the two modeled conclusions survive together exactly when at least one condition is missing.
 That counterfactual tests sensitivity to the interpretation, without deciding any out-of-scope case.
 
-An independent regression enumerates all 4,772 Boolean trigger combinations on the 1,143 opposed issues, including the previous 412 combinations on 53 issues.
+An independent regression enumerates all 5,336 Boolean trigger combinations on the 1,284 opposed issues, including the previous 412 combinations on 53 issues.
 It derives possible survivor sets from the authored priority directions and checks the production Z3
 evaluator against them, including four tests that omit or reverse the new priorities. Some trigger
 combinations are unreachable once factual constraints apply. Run it after regenerating the report with
@@ -411,6 +434,7 @@ lean -DwarningAsError=true Consequences.lean
 lean -DwarningAsError=true Scenarios.lean
 lean -DwarningAsError=true Pairs.lean
 lean -DwarningAsError=true Candidates.lean
+lean -DwarningAsError=true OpponentSearch.lean
 lean -DwarningAsError=true PairReview.lean
 lean -DwarningAsError=true References.lean
 lean -DwarningAsError=true Triples.lean

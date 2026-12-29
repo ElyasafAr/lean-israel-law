@@ -126,10 +126,10 @@ class PairReviewEvidence(unittest.TestCase):
 
     def test_projections_have_reachable_branches(self):
         self.assertIn(b"ownChangeOnly", self.proofs["Consequences"])
-        extra = self.pairs[1156:]
+        extra = self.pairs[1156:1179]
         projected = [r for r in self.review["rows"] if "pair" in r]
         self.assertCountEqual([r["atom"] for r in projected], list(self.projections))
-        ids = list(range(1156, len(self.pairs)))
+        ids = list(range(1156, 1179))
         self.assertEqual(self.review["pairs"], ids)
         self.assertCountEqual([r["pair"] for r in projected], ids)
         self.assertEqual(self.review["additional"], len({k for p in extra for k in p["keys"]} - self.covered))
