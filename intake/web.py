@@ -95,6 +95,8 @@ class Application:
                     mode["series"] = bool(getattr(service, "series", None))
                 if hasattr(service,"hosted_series"):
                     mode["courtPilot"] = True
+                if getattr(service, "section_ai", False):
+                    mode["sectionAI"] = True
                 if getattr(service, "ruling_ai", False):
                     mode["rulingAI"] = True
                 if getattr(service, "gantz_ai", False):

@@ -12,11 +12,21 @@ WEIGHTS = LOCAL / "gantz-model"
 REVISION = "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"
 
 
+def revision():
+    if os.environ.get("INTAKE_HEBREW_MODEL"):
+        from . import cpu_model
+        return cpu_model.REVISION
+    return REVISION
+
+
 def available():
     return PYTHON.is_file() and (WEIGHTS / "model.safetensors").is_file()
 
 
 def infer(instructions, data):
+    if os.environ.get("INTAKE_HEBREW_MODEL"):
+        from . import cpu_model
+        return cpu_model.infer(instructions, data)
     env = {k: os.environ[k] for k in ("HOME", "PATH", "TMPDIR", "LANG") if k in os.environ}
     env.update(HF_HUB_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1", TOKENIZERS_PARALLELISM="false")
     result = subprocess.run([str(PYTHON), "-I", "-B", __file__],

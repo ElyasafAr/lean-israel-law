@@ -42,7 +42,9 @@ def run(service, args, preview_key=None):
                                   railway=bool(os.environ.get("RAILWAY_ENVIRONMENT_ID")),
                                   legal=public and os.environ.get("INTAKE_LEGAL") == "1")
         if application.legal:
-            from . import layers, opinions
+            from . import layers, opinions, cpu_model
+            service.section_ai = bool(cpu_model.configured())
+            service.ruling_ai = service.section_ai
             opinions.first_reviewer(service, os.environ.get("INTAKE_FIRST_LEGAL_REVIEWER_SHA256"))
             layers.start(service)
             if service.gantz:

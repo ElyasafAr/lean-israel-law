@@ -67,7 +67,7 @@ def index(db, identifier, record):
     section = record["source"].split(":")[0]
     pin = section, record["source"], record["draft"]
     db.execute("INSERT OR IGNORE INTO statute_versions VALUES(?,?,?)", pin)
-    if record["track"] == "statute":
+    if record["track"] in ("statute", "opinion"):
         return
     remove(db, identifier)
     fields = {k: record.get(k, "") for k in ("court", "case", "date", "citation", "reference", "passage")}
@@ -194,7 +194,7 @@ def discover(pool, record, generate=None):
                 matches.setdefault(key, ("uncertain", int(i)))
                 break
     return dict(pool=digest(sorted(pool)), partial=partial, count=len(pool), links=matches, missing=missing,
-                version=local_ai.REVISION)
+                version=local_ai.revision())
 
 
 def save(db, identifier, report):
@@ -260,7 +260,7 @@ def infer(service, record, info, draft, pool, report):
                        or plan["sentence"] != report["links"][target][1]):
             raise ruling_ai.Clarify("scope")
         record.update(interpretation={k: plan[k] for k in ("effect", "sentence", "conditions", "logic", "fact", "result")},
-                      extractor=local_ai.REVISION)
+                      extractor=local_ai.revision())
         return ruling_ai.candidate(service, record, info, draft)
     except ruling_ai.Clarify as exc:
         if not report or not (report["links"] or report["missing"] or report["partial"]

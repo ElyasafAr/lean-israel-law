@@ -27,7 +27,7 @@ def search(service, query, section, offset):
     require(len(query) <= 100 and len(section) <= 30 and offset.isdecimal() and len(offset) <= 6,
             "Check search fields.")
     terms = query.casefold().split()
-    label = section.strip().casefold().lstrip("§")
+    label = re.sub(r"^(?:סעיף|§)\s*", "", section.strip().casefold())
     matches = [dict(key=k, title=service.queue[k]["title"], heading=h[:130])
                for k, title, number, h in service.sections
                if (not label or number == label) and
@@ -50,6 +50,18 @@ def read(service, key):
                 title=packet["title"], label=packet["label"], sourceUrl=packet["url"],
                 quote=draft["quote"], effect=draft["effect"], limits=draft["limits"])
     return info, draft
+
+
+def section_opinion(service, data, clean):
+    require(getattr(service, "section_ai", False), "Opinion model unavailable.", 409)
+    require(set(data) == {"track", "target", "source", "draft", "language", "opinion"}
+            and data["language"] in ("he", "en"), "Check opinion fields.")
+    info, _ = read(service, data["target"])
+    require(all(data[k] == info[k] for k in ("source", "draft")), "Reload the section.", 409)
+    text = clean(data, "opinion", 3000, True)
+    require(re.search("[א-ת]", text), "Paste a Hebrew opinion.")
+    return dict(data, opinion=text, title=info["title"], label=info["label"], position="infer",
+                passage="", citation="", pins=[])
 
 
 def validate(service, data, clean):
@@ -165,12 +177,12 @@ def work(service):
             require(getattr(service, "ruling_ai", False), "Local model unavailable.")
             info, draft = read(service, record["target"])
             require(all(record[k] == info[k] for k in ("source", "draft")), "Stale draft.", 409)
-            with service.transaction() as db:
-                pool = precedents.candidates(db, identifier, record)
-            if "parent" in record:
-                # Older clients explicitly selected the worked comparison.
+            if record["track"] == "opinion" or "parent" in record:
+                # An opinion alone is not a judgment. Older clients may also pin a parent.
                 source, model = precedents.infer(service, record, info, draft, {}, None)
             else:
+                with service.transaction() as db:
+                    pool = precedents.candidates(db, identifier, record)
                 report = precedents.discover(pool, record)
                 source, model = precedents.infer(service, record, info, draft, pool, report)
         elif record["position"] == "translate":

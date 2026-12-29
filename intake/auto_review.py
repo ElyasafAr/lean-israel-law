@@ -47,11 +47,16 @@ def route(service,owner,section,cited,data=None):
             change = None
             if hasattr(service,"hosted_series") and data.get("answer")=="revise":
                 from . import hosted
-                fields.add("change")
-                try:
-                    change = hosted.correction(data.get("change"))
-                except ruling_ai.Clarify:
-                    require(False,"Invalid correction.")
+                if "change" in data:
+                    fields.add("change")
+                    try:
+                        change = hosted.correction(data["change"])
+                    except ruling_ai.Clarify:
+                        require(False, "Invalid correction.")
+                else:
+                    require(getattr(service, "section_ai", False), "Choose an effect.")
+                    require(isinstance(data.get("note"), str) and any(
+                        "א" <= c <= "ת" for c in data["note"]), "Paste a Hebrew opinion.")
             require(set(data)==fields and type(data["version"]) is int,
                     "Invalid review.")
             require(status!="checking" and data["digest"]==digest and data["version"]==version,
@@ -84,7 +89,7 @@ def route(service,owner,section,cited,data=None):
     for item,plan,examples in zip(items,automatic.plans(items,changes),run["frames"]):
         item.update(current=plan,examples=examples,review=reviews.get(item["id"]),
                     corrected=item["id"] in changes)
-    return dict(hosted=hasattr(service,"hosted_series"),items=items,status=status,version=version,digest=digest,context=ctx,
+    return dict(hosted=hasattr(service,"hosted_series"),sectionAI=bool(getattr(service,"section_ai",False)),items=items,status=status,version=version,digest=digest,context=ctx,
                 checks=run["checks"],program=run["program"],pending=state.get("pending"),
                 sourceUrl=info["sourceUrl"],witnesses=run["witnesses"],
                 gantz=section==opinions.KEY and cited==auto_read.GANTZ,
@@ -110,7 +115,7 @@ def work(service, generate=None):
         require(items[offset]["date"],"Missing date.",409)
         if pending["answer"]=="withdraw":
             changes.pop(key)
-        elif hasattr(service,"hosted_series"):
+        elif hasattr(service,"hosted_series") and pending.get("change") is not None:
             from . import hosted
             changes[key] = hosted.correction(pending["change"])
         else:
