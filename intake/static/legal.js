@@ -54,7 +54,52 @@ function sources(){
  ${refs().slice(1,4).map(([,title,text])=>`<details><summary>${title}</summary><p>${text}</p></details>`).join('')}</div>`;
  return `<section class="sheet pad stack">${court?baseline()+judgment+`<details class="rule"><summary>${t('Read §9','לקריאת סעיף 9')}</summary>${law}</details>`:law+'<div class="rule">'+baseline()+'</div>'}</section>`;
 }
+let judgmentURL='';
+document.addEventListener('input',e=>{
+ if(e.target.matches('#judgmentURL input'))problem('');
+});
+function importForm(){
+ return `<form id="judgmentURL" class="picker sheet pad stack"><div class="stack tight">
+ <h2>${t('Start with a judgment link','התחילו מקישור לפסק דין')}</h2>
+ <p>${t('Paste a public Bagats link. We’ll find passages, match encoded provisions and check the proposed obligations privately.','הדביקו קישור פומבי מאתר בג״ץ AI. נאתר קטעים מפסק הדין, נציע סעיפים מתאימים ונבדוק את החובות שעולות מהפסיקה.')}</p></div>
+ <div class="row"><label>${t('Judgment URL','קישור לפסק הדין')}<input type="url" name="url" required dir="ltr" maxlength="800" placeholder="https://bagats.org.il/judgments/…" value="${esc(judgmentURL)}" autocomplete="off"></label>
+ <button type="submit" class="primary">${t('Analyze judgment','ניתוח פסק הדין')} ${icon('arrow')}</button></div>
+ <small class="privacy">${icon('lock')}${t('Only you see the draft until you confirm. For other sites, choose a provision and paste the text.','הטיוטה נשארת פרטית עד לאישור שלכם. למקור אחר, בחרו סעיף והדביקו את הטקסט.')}</small>
+ <span role="status" hidden>${t('Reading the judgment and locating references…','קוראים את פסק הדין ומאתרים הפניות…')}</span></form>`;
+}
+
+function importedSource(r){
+ if(!r.imported)return '';
+ const parts=r.passage.split('\n');
+ return `<section class="note stack tight">
+ <div class="spread"><b>${t('Passages selected from the judgment','קטעים שאותרו בפסק הדין')}</b>
+ ${link(esc(r.reference)+'#raw-judgment-text',t('Open full judgment','לקריאת פסק הדין המלא'))}</div>
+ <details><summary>${t('Review the selected passages','בדיקת הקטעים שנבחרו')} · ${esc(r.citation)}</summary>
+ ${parts.map((x,i)=>`<div dir="rtl" class="entry">${r.imported.paragraphs[i]?`<b>¶${esc(r.imported.paragraphs[i])}</b> `:''}${esc(x)}</div>`).join('')}</details>
+ <small>${t('Check the source and any missing context before confirming. You can edit the excerpt or the proposed relationship.','לפני האישור בדקו את המקור ואת ההקשר. אפשר לערוך את הקטעים או לתקן את הקשר לסעיפים.')}</small></section>`;
+}
+
+async function startImport(f,fd){
+ const status=f.querySelector('[role=status]');
+ status.hidden=false;
+ try{
+   if(mode.public)await api('/session',{});
+   const saved=await api('/opinions/from-link',{reference:fd.get('url').trim(),language:he?'he':'en'});
+   items=[saved];view='list';focused=saved.id;notice='';cursor='';filterSection='';judgmentURL='';
+ }catch(err){
+   const messages={
+     400:t('Use a direct public Bagats judgment URL without query parameters. For other sources, paste the text after choosing a section.','נדרש קישור ישיר לפסק דין פומבי באתר בג״ץ AI ללא פרמטרים. למקורות אחרים בחרו סעיף והדביקו את הטקסט.'),
+     422:t('The judgment or an encoded provision could not be identified reliably. Choose a section and paste the passage below.','לא ניתן לזהות בביטחון את פסק הדין או סעיף מקודד. בחרו סעיף והדביקו את הקטע הרלוונטי.'),
+     502:t('The source did not respond. Retry or choose a section and paste the passage.','המקור לא זמין כרגע. נסו שוב או בחרו סעיף והדביקו את הקטע.')
+   };
+   throw messages[err.status]?Error(messages[err.status]):err;
+ }finally{status.hidden=true}
+}
+
 function form(){
+ if(mode.sectionAI&&['link','opinion'].includes(track)&&!selected&&!matches&&!scope){
+   return importForm()+`<h2 class="picker manualHeading">${t('Or choose a provision','או בחרו סעיף')}</h2>`+lawSearch();
+ }
  if(track==='opinion')return selected?opinionForm():lawSearch();
  if(track==='link')return discoveryPage?discoveryView():courtMenu()+linkForm();
  const court=track==='judgment', d=drafts[track];
@@ -94,7 +139,8 @@ function card(r){
  <div><b>${section||(inferred&&r.opinion)?t('Your interpretation','הפרשנות שלך'):inferred?t('AI interpretation of the ruling','ניתוח הפסיקה בעזרת בינה מלאכותית'):ai?t('Hebrew opinion · Gantz','חוות דעת בעברית · גנז'):linked?operations()[r.position]:options()[r.track][r.position]}</b><div class="entry" dir="auto">${esc(r.opinion)}</div></div>
  <small>${linked?`${esc(r.court)} · <bdi>${esc(r.case)}</bdi> · ${esc(r.date)} · `:''}${new Date(r.updated*1000).toLocaleDateString(he?'he-IL':'en-GB')} · v${r.version}</small>
  ${linked?`<div class="row">${link('/legal?track=link&amp;lang='+(he?'he':'en')+'&amp;section='+r.target,t('Open section','לפתיחת הסעיף'))}${btn('related:'+r.target,staff?t('Rulings on this section','פסיקה על הסעיף'):t('My rulings on this section','הפסיקה שלי על סעיף זה'),'subtle')}</div>`:''}
- ${r.pins.length?`<p>${names(r.pins)}</p>`:''}${r.citation?`<div dir="auto" class="entry">${esc(r.citation)}</div>`:''}
+ ${importedSource(r)}
+ ${r.pins.length?`<p>${names(r.pins)}</p>`:''}${r.citation&&!r.imported?`<div dir="auto" class="entry">${esc(r.citation)}</div>`:''}
  ${r.feedback?`<div class="note"><b>${t('Reviewer feedback','תגובת צוות הבדיקה')}</b><div class="entry" dir="auto">${esc(r.feedback)}</div></div>`:''}
  ${generic&&!r.comparison&&r.condition?`<div dir="auto">${esc(r.condition)} ${esc(r.consequence||'')}</div>`:''}
  ${scopePanel(r)}
@@ -132,8 +178,10 @@ function workspaceHeading(){
  if(selected){
    return `<div class="spread"><div class="provisionTitle"><div lang="he" dir="rtl">${esc(selected.title)}</div>
    <h1>${provisionTitle(selected)}</h1></div>
+   ${mode.sectionAI&&!drafts[track].id?btn('byLink',t('Find provisions from a judgment URL','איתור סעיפים מקישור לפסק דין'),'subtle'):''}
    ${drafts[track].id?'':btn('change',t('Change section',regulation(selected)?'החלפת תקנה':'החלפת סעיף'))}</div>`;
  }
+ if(mode.sectionAI&&!matches&&!scope)return `<div class="picker"><h1>${t('Review a judgment or a law','בדיקת פסק דין או סעיף חוק')}</h1></div>`;
  return `<div class="picker"><h1>${track==='link'?t('Which section does the judgment address?','לאיזה סעיף מתייחס פסק הדין?'):t('Which section would you like to interpret?','על איזה סעיף תרצו לחוות דעה?')}</h1>
  <p>${track==='link'?t('Select a provision to attach a judgment and explain its effect.','בחרו סעיף כדי לצרף אליו פסק דין ולהסביר את השפעתו.'):t('Find a law or regulation, choose a provision and test your interpretation with examples.','חפשו חוק או תקנות, בחרו סעיף ובדקו את הפרשנות שלכם בעזרת דוגמאות.')}</p></div>`;
 }
@@ -205,6 +253,7 @@ async function refreshChecks(){
  }catch{problem(t('Refresh to see the check result.','יש לרענן לצפייה בתוצאות הבדיקה.'))}
 }
 function sync(){
+ if($('judgmentURL'))judgmentURL=$('judgmentURL').elements.url.value;
  const search=$('search');
  if(search){query=search.elements.q.value;number=search.elements.section.value}
  const f=$('opinionForm');if(!f)return;
@@ -239,7 +288,7 @@ document.addEventListener('click',e=>{
     !confirm(t('Discard unchecked changes to the relationships?','למחוק את תיקוני הקשר שטרם נבדקו?')))return;
  if([...document.querySelectorAll('[name=why],[name=feedback]')].some(el=>el.value.trim())&&
     !confirm(t('Discard unsent feedback on this page?','למחוק משוב שטרם נשלח בעמוד הזה?')))return;
- if(a==='change'&&view==='form'){
+ if((a==='change'||a==='byLink')&&view==='form'){
    sync();
    if(dirty()&&!confirm(t('Discard this draft?','למחוק את הטיוטה לסעיף זה?')))return;
  }
@@ -274,6 +323,11 @@ document.addEventListener('click',e=>{
    if(a==='citation')await loadDiscovery(id===''?'':discoveryPage.filters[Number(id)].case,0);
    if(a==='results')await loadDiscovery(discoveryPage.cited,Number(id));
    if(a==='closeDiscovery')discoveryPage=null;
+   if(a==='byLink'){
+     judgmentURL=drafts.link.reference||'';
+     selected=null;matches=null;scope=null;previousSearch=null;offset=0;query='';number='';
+     track='opinion';discoveryPage=null;drafts.opinion=empty();drafts.link=empty();
+   }
    if(a==='change'){
      if(selected&&!matches){
        previousSearch={query:'',number:'',matches:null,offset:0};
@@ -300,7 +354,7 @@ document.addEventListener('click',e=>{
    }
    if(a==='page')await searchLaw(Number(id));
    if(a==='form'){focused='';view='form';filterSection=''}
-   if(['choose','law','browse','page'].includes(a))history.pushState(null,'',url);
+   if(['choose','law','browse','page','byLink'].includes(a))history.pushState(null,'',url);
    if(a==='related'||a==='all'){filterSection=id||'';await list()}
    if(a==='list'||a==='more')await list(a==='more');
    if(a==='logout'){filterSection='';token='';items=[];view='login'}
@@ -343,6 +397,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,fd=new FormData(f);
  run(async()=>{
+   if(f.id==='judgmentURL')return startImport(f,fd);
    if(f.id==='search'){await searchLaw(0);history.pushState(null,'',url);return}
    if(f.id==='login'){token=fd.get('key').trim();await list();return}
    if(f.dataset.relations){

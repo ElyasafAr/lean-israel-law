@@ -345,6 +345,83 @@ class TestOpinions(unittest.TestCase):
                     date="2023-02-01", reference="https://example.org/synthetic", passage=text, opinion="",
                     **{k: info[k] for k in ("target", "source", "draft")})
 
+    def test_public_link_to_private_grounded_duty(self):
+        from intake import judgment_url, obligations
+        self.service.section_ai = self.service.ruling_ai = True
+        reference = "https://bagats.org.il/judgments/העליון/בגץ-110-03.html"
+        form = dict(reference=reference, language="he")
+        page = """<time datetime="2003-02-01">date</time>
+        <p>outside the full judgment</p>
+        <div class="full-text-body">
+        בבית המשפט העליון
+        בג&#34;ץ 110/03
+        פסק-דין
+        <script>ignore me</script>
+        1. נא לדון בסעיף 9(ב)(3) לחוק ביטוח בריאות ממלכתי.
+        5. איזון תקציבי של קופות החולים נזכר בסעיף 32(ב) לחוק הבריאות.
+        6. מועצת הבריאות פעלה לפי סעיף 9(ב)(3) לחוק הבריאות.
+        8. מורים אנו את שר הבריאות ושר האוצר לדון בהמלצת מועצת הבריאות, ולפרסם החלטה.
+        יש לבצע את הצו תוך חודשיים מהיום.
+        המשיבים ישלמו הוצאות.
+        </div>"""
+        path = "/opinions/from-link"
+        with patch.object(judgment_url, "download", return_value=page) as download:
+            self.call(path, form, status=401)
+            self.call(path, form, self.person, origin="https://example.com", status=403)
+            self.call(path, dict(form, generatedRelations=True), self.person, status=400)
+            download.assert_not_called()
+            saved = self.call(path, form, self.person, status=201)
+        self.assertEqual(saved["target"], "R3081404L199")
+        self.assertEqual(saved["case"], 'בג"ץ 110/03')
+        self.assertEqual(saved["date"], "2003-02-01")
+        self.assertEqual(saved["citation"], "פסקאות 5, 6, 8")
+        self.assertEqual(saved["imported"]["paragraphs"], ["5", "6", "8", "8"])
+        for unwanted in ("outside", "ignore me", "ישלמו הוצאות"):
+            self.assertNotIn(unwanted, saved["passage"])
+        self.assertFalse(saved["opinion"])
+        self.assertNotIn("sharePassage", saved)
+
+        def model(prompt, request):
+            if prompt == obligations.PROMPT:
+                self.assertIn("מועצת הבריאות", request["law"])
+                return dict(order=3, deadline=4)
+            # A bare word overlap must not attach the order to the spending rule.
+            return dict(matches=[dict(id=1, role="context"), dict(id=2, role="separate")])
+
+        with patch.object(obligations.local_ai, "infer", side_effect=model):
+            self.assertTrue(layers.work(self.service))
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual([x["effect"] for x in row["relations"]], ["separate", "keep"])
+        self.assertIn("חודשיים", row["relations"][0]["result"])
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"], [])
+        self.assertEqual(self.call("/opinions", cookie=self.peer)["items"], [])
+        self.call("/opinions/"+saved["id"]+"/withdraw", dict(version=row["version"]), self.person)
+
+    def test_link_rejects_unsupported_or_incomplete_sources(self):
+        from intake import judgment_url
+        from intake.service import Error
+        from urllib.parse import quote
+        self.service.section_ai = self.service.ruling_ai = True
+        path = "/judgments/העליון/בגץ-110-03.html"
+        url = "https://bagats.org.il"+path
+        self.assertEqual(judgment_url.location("https://bagats.org.il"+quote(path)+"#raw-judgment-text"), path)
+        for bad in ("http://bagats.org.il"+path, "https://example.com"+path, url+"?id=2",
+                    url.replace("העליון", ".."), url.replace("העליון", "%2F"), url.replace(".html", ".pdf")):
+            with self.assertRaises(Error):
+                judgment_url.location(bad)
+        with patch.object(judgment_url, "download", return_value="<p>Summary only</p>"):
+            self.call("/opinions/from-link", dict(language="he", reference=url), self.person, status=422)
+        with patch.object(judgment_url, "HTTPSConnection") as client:
+            client.return_value.getresponse.return_value.status = 302
+            with self.assertRaises(Error):
+                judgment_url.download(path)
+            client.return_value.request.assert_called_once()
+            client.return_value.close.assert_called_once()
+        with self.assertRaises(Error):
+            judgment_url.principal(self.service, "העתירה נדחתה מחמת שיהוי")
+        self.assertEqual(judgment_url.principal(self.service, "לפי סעיף 9 לחוק המקרקעין."), opinions.KEY)
+        self.assertEqual(self.call("/opinions", cookie=self.person)["items"], [])
+
     def test_judgment_alone_generates_private_examples_and_keeps_deadline(self):
         from intake import obligations, ruling_ai
         self.service.section_ai = self.service.ruling_ai = True
