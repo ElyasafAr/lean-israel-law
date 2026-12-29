@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L718:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "על פי בקשה של 20% מבין התושבים של הישוב שהוגשה לשר לא יאוחר מהיום ה-64 שלפני יום הבחירות",
+  "effect": "A request by at least 20% of the residents, filed no later than the 64th day before election day, requires the minister to order local council elections in a cooperative settlement that is not a kibbutz or group.",
+  "limits": "Covers only the general 20% request route in paragraph (2) of section 91B. Does not cover the kibbutz or group route in paragraph (3), which requires 50% and is excluded by the kibbutzOrGroup fact, and does not cover the non-member majority route in paragraph (1). Does not model the override phrase 'notwithstanding sections 91(a) and 91A(d)', the rule in section 91B1, or the minister's discretion over timing. Assumes the requesters are residents of the settlement and that their share is given as a whole percentage with no rounding rule. Does not model the filing rules in sections 91E and 91F: written form, filing through the election administrator, signatures, voiding of double signatures, and the bar on withdrawal. Does not model the review under section 91G or the minister's decision deadline. This is one sufficient condition; it does not say the minister may refuse a valid request. A failed test leaves other grounds open.",
+  "facts": {
+    "settlementCooperative": "Bool",
+    "settlementKibbutzOrGroup": "Bool",
+    "requesterPercent": "Nat",
+    "filedDaysBeforeElection": "Nat"
+  },
+  "when": "settlementCooperative and not settlementKibbutzOrGroup and requesterPercent >= 20 and filedDaysBeforeElection >= 64",
+  "requires": "settlementCooperative",
+  "examples": [
+    {
+      "input": {
+        "settlementCooperative": true,
+        "settlementKibbutzOrGroup": false,
+        "requesterPercent": 20,
+        "filedDaysBeforeElection": 64
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "settlementCooperative": true,
+        "settlementKibbutzOrGroup": false,
+        "requesterPercent": 19,
+        "filedDaysBeforeElection": 64
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "settlementCooperative": true,
+        "settlementKibbutzOrGroup": false,
+        "requesterPercent": 20,
+        "filedDaysBeforeElection": 63
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "settlementCooperative": true,
+        "settlementKibbutzOrGroup": false,
+        "requesterPercent": 25,
+        "filedDaysBeforeElection": 70
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "settlementCooperative": true,
+        "settlementKibbutzOrGroup": true,
+        "requesterPercent": 20,
+        "filedDaysBeforeElection": 64
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "settlementCooperative": true,
+        "settlementKibbutzOrGroup": true,
+        "requesterPercent": 50,
+        "filedDaysBeforeElection": 64
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "settlementCooperative": false,
+        "settlementKibbutzOrGroup": false,
+        "requesterPercent": 30,
+        "filedDaysBeforeElection": 70
+      },
+      "supports": false
+    }
+  ]
+}
