@@ -1,0 +1,71 @@
+{
+  "source": "R2977131L969:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "לגבי נכסי נפט שהחלה לגביהם הפקה [On Production] רשאי התאגיד לכלול את נכסי הנפט במקבץ נכסי נפט ולהביא פרטים בדבר נכסים אלה כאילו היו נכס נפט אחד ובלבד שהנכסים המקובצים הם בעלי מאפיינים דומים מבחינת מיקום גאוגרפי, אופי הפעילות והסיכונים שכרוכים בהם וכן כי כמות העתודות (רזרבות) המוכחות בנכס האמור קטנה מ-5% מכמות העתודות המוכחות הכוללת של הקבוצה כהגדרתה",
+  "effect": "The company may report a group of producing oil assets as one oil asset.",
+  "limits": "Covers only the permission to group assets under Schedule 3 section 6, not the disclosure content, which follows Schedule 3 with sections 14 and 17-20 excluded (those are disclosure-by-permit items). 'Similar' characteristics (geography, type of activity, risks) is a qualitative judgment and is not modeled; the facts assume it has been settled as Bool. The 5% test is read as applying to each asset ('בנכס האמור'); the text is ambiguous on whether the test is per asset or per group, and the percentage is assumed to be a whole number. 'The group' (הקבוצה) is defined in Schedule 1, which is not reproduced here. Section 7 (negligible assets), section 10 (exemption) and the rules for partnerships are omitted. Assumes the company is subject to these regulations. A failed test leaves other grouping routes or disclosure rules open.",
+  "facts": {
+    "onProduction": "Bool",
+    "similarAssets": "Bool",
+    "reserveSharePct": "Nat"
+  },
+  "when": "onProduction and similarAssets and reserveSharePct < 5",
+  "requires": "onProduction",
+  "examples": [
+    {
+      "input": {
+        "onProduction": true,
+        "similarAssets": true,
+        "reserveSharePct": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onProduction": true,
+        "similarAssets": true,
+        "reserveSharePct": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onProduction": true,
+        "similarAssets": true,
+        "reserveSharePct": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onProduction": true,
+        "similarAssets": true,
+        "reserveSharePct": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onProduction": false,
+        "similarAssets": true,
+        "reserveSharePct": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onProduction": true,
+        "similarAssets": false,
+        "reserveSharePct": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onProduction": false,
+        "similarAssets": false,
+        "reserveSharePct": 1
+      },
+      "supports": false
+    }
+  ]
+}
