@@ -1,0 +1,71 @@
+{
+  "source": "R3017649L901:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "מי ששילם לספק דמי מים למעלה מן הקבוע בתעריף רשאי, תוך שנה מיום התשלום, לדרוש החזרת העודף או לנכותו מן המגיע ממנו לספק, על אף האמור בכל הסכם.",
+  "effect": "A consumer who overpaid a water supplier may demand the excess back or set it off within one year of payment, despite any agreement.",
+  "limits": "Assumes a tariff under §114(a) was set and that the excess is measured against that tariff. Counts whole months since the payment date as a proxy for the one-year limit; the exact day-count rule is not modelled. Does not decide how the excess is calculated, whether the consumer must first request it, or how the set-off interacts with other debts. Does not address §114(c) (agreements made before a tariff, where the supplier may revise the agreement), and does not cover local authorities' payment rules in §114A. Reads 'תוך שנה מיום התשלום' as a limitation on the consumer's right; the passage does not state the consequence of missing the deadline. A failed test leaves other grounds open.",
+  "facts": {
+    "tariffSet": "Bool",
+    "excessPaid": "Nat",
+    "monthsSincePayment": "Nat"
+  },
+  "when": "tariffSet and excessPaid > 0 and monthsSincePayment < 12",
+  "requires": "tariffSet",
+  "examples": [
+    {
+      "input": {
+        "tariffSet": true,
+        "excessPaid": 50,
+        "monthsSincePayment": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "excessPaid": 50,
+        "monthsSincePayment": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "excessPaid": 50,
+        "monthsSincePayment": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "excessPaid": 200,
+        "monthsSincePayment": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "excessPaid": 0,
+        "monthsSincePayment": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tariffSet": false,
+        "excessPaid": 50,
+        "monthsSincePayment": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "excessPaid": 1,
+        "monthsSincePayment": 0
+      },
+      "supports": true
+    }
+  ]
+}
