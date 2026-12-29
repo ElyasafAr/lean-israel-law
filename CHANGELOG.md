@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reviewed all 671 joint triggers across 917 drafts. The report distinguishes 619 different questions, 51 complementary interactions and one internet accessibility exemption. Added input and outcome controls for each pair and 76 named Z3 and Lean checks across 58 pairs.
+- בדקנו את כל 671 החפיפות בין 917 טיוטות. ב־619 מקרים מדובר בשאלות שונות, ב־51 בהוראות משלימות ובמקרה אחד בפטור מנגישות בשירות אינטרנט. הוספנו בדיקות קלט ותוצאה לכל זוג ו־76 בדיקות תרחישים ב־Z3 וב־Lean עבור 58 זוגות.
+
 - Rescreened 9,425 drafts across 142 source texts. Added 141 comparisons covering 152 more drafts and three complementary interactions, with Z3 checks and Lean proofs. 9,273 drafts still lack a modeled opponent.
 - בדקנו שוב 9,425 טיוטות מ־142 מקורות. הוספנו 141 השוואות שמכסות עוד 152 טיוטות ושלוש בדיקות של הוראות משלימות, עם בדיקות ב־Z3 והוכחות ב־Lean. ל־9,273 טיוטות עדיין אין כלל מנוגד במודל.
 

@@ -171,9 +171,9 @@ function pair(parent,p) {
   if (p.firstWitness) {
     proofs.push("FirstReview.effective" + p.id, "scope" + p.id, p.id === 14 ? "noticeAndKnowledge" : "grossAndPayable");
   }
-  if (p.review?.winner || (/^(zjoin|xplan|xlaw|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
+  if (p.review?.winner || (/^(zjoin|xplan|xlaw|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta|zzza|zzzb|zzzc)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
   if (p.review?.projection) proofs.push("joint" + p.id);
-  if ((p.review?.condition && !applied) || (/^z(same|focus|cross|legal|zalpha|zbeta|zgamma|zdelta)\./.test(p.atom) && p.verdict === "exclusive")) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
+  if ((p.review?.condition && !applied) || (/^z(same|focus|cross|legal|zalpha|zbeta|zgamma|zdelta|zza|zzb|zzc)\./.test(p.atom) && p.verdict === "exclusive")) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
   add(parent,"pre","Consequences.lean  ·  " + proofs.join("  ·  "));
   for (const key of p.keys) rule(parent,key);
 }
@@ -194,6 +194,10 @@ function jump(parent,key) {
 function interactions(row,key) {
   const r = byId(key);
   add(row,"a",tr("קישור לכלל","Link to rule"),"link").href = "?rule=" + key;
+  for (const o of data.overlaps.rows.filter(o=>o.keys.includes(key))) {
+    add(row,"br");
+    add(row,"a",tr("בדיקת חפיפה מס׳ ","Review overlap #")+o.proof,"link").href="?overlap="+o.proof;
+  }
   if (r.opponents?.length) {
     add(row,"h3",tr("בדיקה נוספת של טיוטות ללא כלל מנוגד","Second search for unmatched drafts"));
     add(row,"p",tr("קישורי הקלט הם השערות. כל ספרה מציינת אם התנאי מתקיים, לפי סדר הכללים המוצג.",
@@ -268,6 +272,77 @@ function legalReview(parent, review) {
   const sources=add(panel,"ul");
   for (const [he,en,url] of review.sources) add(add(sources,"li"),"a",tr(he,en),"link").href=url;
   add(panel,"pre","PairReview.lean · "+review.proofs.join(" · "));
+}
+
+function overlaps() {
+  const v=data.overlaps, c=v.counts, query=el("overlap-query"), filter=el("overlap-filter");
+  const names={
+    all:tr("כל ההכרעות","All decisions"),priority:tr("קדימות","Priority"),
+    exclusive:tr("תנאים סותרים","Exclusive conditions"),cumulative:tr("הוראות משלימות","Complementary rules"),
+    distinct:tr("שאלות שונות","Different questions"),unresolved:tr("לבדיקה נוספת","Unresolved"),
+    scenario:tr("בדיקת תרחיש נוספת","Additional scenario"),same:tr("אותו מקור","Same source"),
+    cross:tr("בין מקורות","Across sources"),different:tr("ערכים שונים אפשריים","Different values possible"),
+    forced:tr("שוויון מתחייב","Equal values forced")
+  };
+  el("overlap-report").textContent=tr(
+    `בדקנו 671 זוגות שבהם שני התנאים התקיימו יחד. ב־${c.distinct} מדובר בשאלות שונות וב־${c.cumulative} ההוראות משלימות זו את זו. במקרה אחד מיפינו פטור מצומצם. לא נותרה סתירה פתוחה בהשוואות שבמודל.`,
+    `We reviewed 671 pairs where both triggers could fire. ${c.distinct} concern different questions and ${c.cumulative} have complementary effects. One narrow exemption qualified a deadline. No conflict remains open in the modeled comparisons.`);
+  const forcedDistinct=v.rows.filter(r=>!r.different && r.decision==="distinct").length;
+  el("overlap-controls").textContent=tr(
+    `ב־${v.different} זוגות שני התנאים עדיין מתקיימים כשערכי קלט שהשוונו שונים זה מזה. ב־${v.rows.length-v.different} הנותרים נדרש שוויון. גם מתוכם, ${forcedDistinct} עוסקים בשאלות שונות. לכל זוג יש בדיקת Z3 והוכחה ב־Lean. ב־${v.scenarios} זוגות בדקנו גם תרחישים מפורטים. הנימוקים באנגלית.`,
+    `In ${v.different} pairs, both triggers can still fire when at least one matched value differs. The remaining ${v.rows.length-v.different} require equality. Even then, ${forcedDistinct} of those pairs address different questions. Every pair has a Z3 check and a Lean proof. We also tested detailed scenarios for ${v.scenarios} pairs. The legal classifications are provisional.`);
+  const matches=(r,f)=>!f || f==="all" || r.decision===f || (f==="scenario" && r.checks.length) ||
+    (r.same?"same":"cross")===f || (r.different?"different":"forced")===f;
+  const prior=filter.value;
+  filter.replaceChildren();
+  for (const [f,name] of Object.entries(names)) {
+    const n=v.rows.filter(r=>matches(r,f)).length;
+    if (n) add(filter,"option",name+" ("+n+")").value=f;
+  }
+  filter.value=prior || "all";
+  let limit=12;
+  function show() {
+    const box=clear("overlap-list"), term=query.value.trim().toLowerCase();
+    const found=v.rows.filter(r=>{
+      if (!matches(r,filter.value)) return false;
+      if (/^#?\d+$/.test(term)) return String(r.proof)===term.replace("#","");
+      return !term || [r.reason,...r.keys,...r.checks,...r.links.flat(),...r.keys.map(k=>byId(k).title)]
+        .join(" ").toLowerCase().includes(term);
+    });
+    el("overlap-count").textContent=Math.min(limit,found.length)+tr(" מתוך "," of ")+found.length;
+    el("overlap-more").hidden=found.length<=limit;
+    for (const r of found.slice(0,limit)) {
+      const d=add(box,"details"), s=add(d,"summary"), i=r.proof;
+      const [a,b]=r.keys.map(byId);
+      add(s,"small","#"+i).dir="ltr";
+      add(s,"span",a.title+" §"+a.section+" · "+(a.title===b.title?"":b.title+" ")+"§"+b.section).dir="auto";
+      add(s,"strong",names[r.decision],r.decision==="priority"?"blocked":"");
+      add(d,"p",r.reason).dir="auto";
+      if (r.pair!==undefined) add(d,"button",tr("לתנאי הקדימות ולבדיקת הביקורת","Priority conditions and control"),"link")
+        .onclick=()=>focusPair(data.pairs[r.pair]);
+      for (const k of r.keys) {
+        const [rev,line]=k.slice(1).split("L");
+        jump(d,k);
+        add(d,"span"," · ");
+        add(d,"a",tr("נוסח המקור","Source text"),"link").href=linkRoot()+"sources/"+rev+".txt#L"+line;
+        add(d,"p",byId(k).effect).dir="auto";
+      }
+      add(d,"small",tr("שוויון מוצע בין קלטים","Proposed input matches"));
+      add(d,"pre",r.links.map(x=>x.join(" = ")).join("\n"));
+      add(d,"p",r.different?tr("שני התנאים אפשריים גם כשערך אחד לפחות שונה.","Both triggers can fire with at least one unequal match."):
+        tr("אם שני התנאים מתקיימים, כל הערכים שהושוו שווים.","Joint activation forces all the matched values to agree."));
+      add(d,"small",tr("תוצאות שאינן תואמות רק אם מאלצים הכרעה משותפת","Modes that conflict if forced onto a single decision"));
+      add(d,"p",r.opposing.map(([a,b])=>modes()[a]+" / "+modes()[b]).join(" · "));
+      add(d,"pre","OpponentSearch.lean · pair"+i+"_11\nOverlapReview.lean · "+
+        [(r.different?"different":"forced")+i,...r.outcomes.map(o=>o.proof),...r.checks].join(" · "));
+      add(d,"a",tr("קישור לבדיקה","Link to review"),"link").href="?overlap="+i;
+      d.open=found.length===1;
+    }
+  }
+  query.oninput=filter.onchange=()=>{limit=12; show();};
+  el("overlap-more").onclick=()=>{limit+=24; show();};
+  el("overlap-reset").onclick=()=>{filter.value="all"; query.value=""; query.oninput();};
+  show();
 }
 
 function leads() {
@@ -363,8 +438,8 @@ function leads() {
 function coverage() {
   const u=data.unmatched, screen=u.screen;
   el("second-report").textContent=tr(
-    `מצאנו כללים מנוגדים לעוד ${u.additional} טיוטות. ב־${u.results.blocked} השוואות חריג גובר על הכלל וב־${u.results.exclusive} תנאי התחולה מונעים חפיפה. ל־${num(u.remaining)} טיוטות עדיין אין כלל מנוגד במודל.`,
-    `We mapped opponents for ${u.additional} more drafts. In ${u.results.blocked} comparisons an exception overrides the general rule. In ${u.results.exclusive} the conditions prevent joint activation. ${num(u.remaining)} drafts still have no modeled opponent.`);
+    `מצאנו כללים מנוגדים לעוד ${u.additional} טיוטות. ב־${u.results.blocked} השוואות חריג גובר על הכלל וב־${u.results.exclusive} תנאי התחולה מונעים חפיפה. ל־${num(u.remaining)} טיוטות לא היה כלל מנוגד בתום שלב זה.`,
+    `We mapped opponents for ${u.additional} more drafts. In ${u.results.blocked} comparisons an exception overrides the general rule. In ${u.results.exclusive} the conditions prevent joint activation. ${num(u.remaining)} drafts had no modeled opponent at the end of that stage.`);
   el("second-screen").textContent=tr(
     `בדקנו ב־Z3 וב־Lean ארבעה מצבים לכל אחד מ־${num(screen.pairs)} זוגות, מהם ${num(screen.citations)} עם הפניות בין מקורות. ב־${num(screen.linked)} זוגות קישרנו קלטים לפי שמותיהם. הקישור מנע תחולה משותפת ב־${screen.excluded} זוגות ומנע מצב ביקורת ב־${screen.implicated} נוספים. ללא הקישור כל ${screen.releases} המצבים חזרו להיות אפשריים. ב־${screen.opposingOverlap} זוגות מקושרים עם סוגי תוצאה שעשויים להתנגש נמצאה אפשרות לחפיפה.`,
     `Z3 and Lean checked four states for each of ${num(screen.pairs)} pairs, including ${num(screen.citations)} with cross-text references. We matched inputs by name in ${num(screen.linked)} pairs. This prevented joint activation in ${screen.excluded} pairs and ruled out controls in ${screen.implicated} others. Removing the matches restored all ${screen.releases} missing states. In ${screen.opposingOverlap} linked pairs with potentially opposed outcomes both triggers could fire.`);
@@ -465,7 +540,7 @@ function list(keep = new Set()) {
   for (const pair of data.pairs) {
     if (names[pair.atom]) continue;
     const [a,b] = pair.keys.map(byId);
-    const english = pair.atom.replace(/^(zjoin|xlaw|xplan|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta)\./, "").replace(/[._]/g," ");
+    const english = pair.atom.replace(/^(zjoin|xlaw|xplan|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta|zzza|zzzb|zzzc)\./, "").replace(/[._]/g," ");
     const hebrew = a.title + " §" + a.section + " · " + (a.title === b.title ? "" : b.title + " ") + "§" + b.section;
     names[pair.atom] = tr(hebrew, english.charAt(0).toUpperCase() + english.slice(1));
   }
@@ -548,6 +623,7 @@ function render() {
   add(snapshot,"a",tr("גרסת הקורפוס","Corpus snapshot") + " · " + data.revision.slice(0,8),"link").href = repository + "tree/" + data.revision + "/contributions/drafts";
   add(snapshot,"span"," · Z3 " + data.z3 + " · " + data.lean.split(":").pop());
   coverage();
+  overlaps();
   leads();
   el("growth").textContent = tr(
     `בהרחבה הראשונה של ${num(x.previous)} טיוטות בדקנו ${x.pairs.length} זוגות מנוגדים נוספים. ב־${x.results.exclusive} מהם התנאים אינם יכולים להתקיים יחד וב־${x.results.blocked} הקדימות הכריעה.`,
@@ -634,6 +710,12 @@ try {
   el("results").hidden = false;
   const params = new URL(location.href).searchParams;
   const view = params.get("view");
+  const overlap=params.get("overlap");
+  if (view==="overlaps" || data.overlaps.rows.some(r=>String(r.proof)===overlap)) {
+    el("overlap-panel").open=true;
+    if (overlap) { el("overlap-query").value="#"+overlap; overlaps(); }
+    el("overlap-panel").scrollIntoView();
+  } else if (location.hash==="#audit-overlaps") el("overlaps").scrollIntoView();
   const lead=params.get("lead");
   if (view==="leads" || data.investigation.rows.some(r=>String(r.proof)===lead)) {
     el("lead-panel").open=true;

@@ -67,7 +67,7 @@ class SecondSearch(unittest.TestCase):
                          "twoNotices", "noticeControls"}.issubset(self.proofs))
 
     def test_modeled_subset_has_priority_or_reachability_controls(self):
-        pairs = self.report["pairs"][1179:]
+        pairs = self.report["pairs"][1179:1320]
         screened = {tuple(sorted(r["keys"])) for r in self.search["pairs"]}
         self.assertEqual(sum(tuple(sorted(p["keys"])) in screened for p in pairs), 5)
         counts = self.report["unmatched"]

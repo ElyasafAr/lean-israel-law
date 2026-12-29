@@ -19,7 +19,8 @@ from validation import ROOT, require
 TRANSLATION_COMMIT = "4fd681fe9129f130003c508e6f3f1fe84b4cdbcc"
 SOURCE_COMMIT = "6526602137c7c11fd113586c817cd41b3e08dfff"
 PAIR_STAGES = ("zfocus.", "zsame.", "zcross.", "zlegal.")
-NEW_STAGES = ("zzalpha.", "zzbeta.", "zzgamma.", "zzdelta.")
+OVERLAP_STAGES = ('zzza.', 'zzzb.', 'zzzc.')
+NEW_STAGES = ("zzalpha.", "zzbeta.", "zzgamma.", "zzdelta.") + OVERLAP_STAGES
 PROJECTIONS = ("zjoin.", "xlaw.", "xplan.", "ydeep.", "zwave.") + PAIR_STAGES + NEW_STAGES
 LATER = {"joins", "extended", "planextra", "deeper", "wave", "zfocus", "zsame", "zcross", "zlegal"} | {x[:-1] for x in NEW_STAGES}
 DIRECTORY = ROOT / "contributions/consequences"
@@ -540,12 +541,15 @@ def run(dest):
     require(len(existing)+len(latest)==1156 and len(mapped)==1176,"Pre-review baseline drift")
     mapped.update(k for p in examined for k in p["keys"])
     before = {k for p in results[:1179] for k in p["keys"]}
-    added_pairs = results[1179:]
+    added_pairs = results[1179:1320]
+    second_keys = before | {k for p in added_pairs for k in p["keys"]}
+    require(len(second_keys) == 1366 and all(p["atom"].startswith(OVERLAP_STAGES) for p in results[1320:]),
+            "Unexpected overlap stage")
     require(len(before)==1214 and len(drafts)-len(before)==9425, "Unmatched cohort drift")
     require(all(p["atom"].startswith(NEW_STAGES) and set(p["keys"])-before for p in added_pairs),
             "All additional comparisons must involve a previously unmatched draft")
     unmatched = dict(pairs=[p["id"] for p in added_pairs], investigated=len(drafts)-len(before),
-                     previous=len(before), additional=len(mapped-before), remaining=len(drafts)-len(mapped),
+                     previous=len(before), additional=len(second_keys-before), remaining=len(drafts)-len(second_keys),
                      results=Counter((p["verdict"] for p in added_pairs),open=0,blocked=0,exclusive=0))
     for k in touched:
         records[k]["change"] = "revised" if k in changes["revised"] else "added"

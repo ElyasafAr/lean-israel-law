@@ -3,7 +3,7 @@
 ## Full corpus at [65266021](https://github.com/matanpaul/lean-israel-law/tree/6526602137c7c11fd113586c817cd41b3e08dfff/contributions/drafts)
 
 The [interactive report](https://matanpaul.github.io/lean-israel-law/consequences.html) covers 10,639 drafts from 142 source revisions.
-Lean checked 73,860 examples, the necessary condition of every draft and both trigger outcomes for 13,176 modeled consequences.
+Lean checked 73,860 examples, the necessary condition of every draft and both trigger outcomes for 13,178 modeled consequences.
 Z3 tested 6,038 inequality edits. Existing examples caught 5,966 and 72 were equivalent. No query was unresolved.
 Two drafts contain an input that cannot affect the result. See Inactive.lean for the propositions.
 
@@ -16,7 +16,41 @@ Two drafts contain an input that cannot affect the result. See Inactive.lean for
 | Changed drafts | 287 | 63 | 224 | 0 | 0 |
 | Candidate review | 23 | 17 | 6 | 0 | 0 |
 | Second search for unmatched drafts | 141 | 70 | 71 | 0 | 0 |
-| Total | 1,320 | 821 | 497 | 2 | 0 |
+| Joint trigger review | 1 | 0 | 1 | 0 | 0 |
+| Total | 1,321 | 821 | 498 | 2 | 0 |
+
+## [Review of all 671 overlaps](https://matanpaul.github.io/lean-israel-law/consequences.html?view=overlaps)
+
+These are the 671 pairs from opponents.json with proposed input matches, potentially
+opposed local modes and a joint trigger. They involve 917 drafts. Of the pairs, 209
+are within one source and 462 cross sources. Each note in overlap-{a,b,c}.json uses
+the original proof ID. We compared the draft effects and their scope using the pinned
+texts. The explanations are provisional. Lean checks consequences of encoded assumptions,
+and cannot establish that two provisions address the same legal question.
+
+* 619 pairs address distinct questions. We did not infer a priority between them.
+* 51 have complementary effects. Each has a named scenario under the relevant assumptions.
+* One pair, #4746, qualifies the opening deadline in regulation 105(b) for an internet
+  adjustment that is exempt under regulation 35ו(ז). We tested two turnover values under
+  the pinned text. No conclusion is drawn about the current threshold, other adjustments
+  or other exemptions. Compare [the regulations](https://www.gov.il/BlobFolder/guide/accommodating_service_providing_rules/he/sitedocs_service_acessibility_regulations.pdf#page=71)
+  and [the Commission guidance](https://www.gov.il/he/pages/website_accessibility?chapterIndex=8).
+  See raw1320, effective1320, override1320 and control1320 in Consequences.lean.
+
+For each pair N, compare OpponentSearch.lean pairN_11 with OverlapReview.lean differentN
+or forcedN. For 329 cases, both triggers still fire with at least one proposed equality
+violated. The other 342 imply equality, which does not identify a common actor or event.
+For each opposed mode combination, decisionsN_i checks that two separate values can
+satisfy the modes and one common value cannot. This last test is conditional on treating
+both outcomes as active. It does not decide whether the outcomes should share a variable.
+
+The 76 named scenario checks cover 58 pairs, including all 51 complementary cases.
+See overlaps.json for the theorem index and counterexamples. For example, #1013 separates
+the buyer's notice rejecting excess goods from a later debt notice sent by the dealer.
+We assume seven days is a reasonable rejection period for this example and that payment
+is overdue. With the dealer's notice on day 10, the payment rule fires on both days 12
+and 26, but the modeled collection bar fires only on day 12. This is not a general right
+to collect or a ruling on the exact endpoint of the waiting period.
 
 ## [Second search across 9,425 drafts](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-rescreen)
 
@@ -34,7 +68,7 @@ See OpponentSearch.lean, pairN_11 through pairN_00 and pairIndependentN_* for th
 The same file checks three complementary interactions separately (committeeRange and
 committeeBoundary, maintenanceAttachment, twoNotices and noticeControls).
 
-The four zz*.tsv tables record the 141 comparisons supported by a separate reading of the provisions.
+The four zzalpha through zzdelta tables record the 141 comparisons supported by a separate reading of the provisions.
 They cover 152 previously unmatched drafts. Forty comparisons apply the same full exclusion of
 the international sales convention under Article 6. The count of 71 priority outcomes includes
 repeated applications of the same exception. For the conditions and provenance of each
@@ -152,9 +186,9 @@ and the draft’s day-count assumption. No other collection power is determined 
 
 [3,024 additions](https://matanpaul.github.io/lean-israel-law/consequences.html?view=added) · [193 revisions](https://matanpaul.github.io/lean-israel-law/consequences.html?view=revised) · [287 new comparisons](https://matanpaul.github.io/lean-israel-law/consequences.html?view=wave)
 
-All 3,217 changed drafts have provisional local consequences. After both reviews, 331 additions and 18 revisions have an
-explicitly modeled opponent. Across all stages, coverage rose from 908 to 1,366 drafts. For the remaining
-9,273 we have no opposing mapping and infer no priority. Zero open cases applies only to the comparisons above.
+All 3,217 changed drafts have provisional local consequences. After the reviews, 331 additions and 18 revisions have an
+explicitly modeled opponent. Across all stages, coverage rose from 908 to 1,367 drafts. For the remaining
+9,272 we have no opposing mapping and infer no priority. Zero open cases applies only to the comparisons above.
 
 [wave.tsv](wave.tsv) identifies the new shared decisions. Check [wave-bindings.json](wave-bindings.json)
 for the assumptions and [wave-links.json](wave-links.json) for priority directions and reasons. A condition
@@ -340,7 +374,7 @@ The ordinary graph is evaluated with the new conditions satisfied. For the two n
 the two modeled conclusions survive together exactly when at least one condition is missing.
 That counterfactual tests sensitivity to the interpretation, without deciding any out-of-scope case.
 
-An independent regression enumerates all 5,336 Boolean trigger combinations on the 1,284 opposed issues, including the previous 412 combinations on 53 issues.
+An independent regression enumerates all 5,340 Boolean trigger combinations on the 1,285 opposed issues, including the previous 412 combinations on 53 issues.
 It derives possible survivor sets from the authored priority directions and checks the production Z3
 evaluator against them, including four tests that omit or reverse the new priorities. Some trigger
 combinations are unreachable once factual constraints apply. Run it after regenerating the report with
@@ -435,6 +469,7 @@ lean -DwarningAsError=true Scenarios.lean
 lean -DwarningAsError=true Pairs.lean
 lean -DwarningAsError=true Candidates.lean
 lean -DwarningAsError=true OpponentSearch.lean
+lean -DwarningAsError=true OverlapReview.lean
 lean -DwarningAsError=true PairReview.lean
 lean -DwarningAsError=true References.lean
 lean -DwarningAsError=true Triples.lean
