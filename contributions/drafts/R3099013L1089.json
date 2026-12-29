@@ -1,0 +1,183 @@
+{
+  "source": "R3099013L1089:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(א) רשם ההוצאה לפועל רשאי להכריז על חייב, שהגיש בקשה למתן צו תשלומים לפי חוק זה, כחייב מוגבל באמצעים (להלן - חייב מוגבל באמצעים), אם ביקש לפרוס את תשלום חובו לתקופה העולה על אחת מהמפורטות להלן, לפי הענין:\n:: (1) שנתיים - אם סכום החוב אינו עולה על 20,000 שקלים חדשים;\n:: (2) 3 שנים - אם סכום החוב עולה על 20,000 שקלים חדשים ואינו עולה על 100,000 שקלים חדשים;\n:: (3) 4 שנים - אם סכום החוב עולה על 100,000 שקלים חדשים.",
+  "effect": "רשם ההוצאה לפועל רשאי להכריז על החייב כמוגבל באמצעים.",
+  "limits": "נבדק רק סעיף קטן (א). paymentOrderRequested מציין שהחייב הגיש בקשה למתן צו תשלומים לפי החוק, בצירוף ההצהרה וכתב הוויתור שבסעיף קטן (ב). debtAgorot הוא סכום החוב באגורות, לרבות יתרתו, ריבית והצמדה עד למועד ההכרזה. requestedMonths הוא מספר החודשים בתקופת הפריסה שביקש; חלק של חודש נספר כחודש שלם. התקופה צריכה לעלות על שנתיים בחוב של עד 20,000 שקלים חדשים, על שלוש שנים בחוב גבוה מזה ועד 100,000, ועל ארבע שנים בחוב גבוה יותר. declarationBeforeInsolvencyLaw מציין שההכרזה נעשית לפני יום התחילה של חוק חדלות פירעון ושיקום כלכלי; מאותו יום סעיף 69י1 אוסר הכרזה חדשה. maintenanceDebt מציין חוב מזונות, שסעיף 74(ב) מוציא מכאן. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "paymentOrderRequested": "Bool",
+    "declarationBeforeInsolvencyLaw": "Bool",
+    "debtAgorot": "Nat",
+    "requestedMonths": "Nat",
+    "maintenanceDebt": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "paymentOrderRequested and declarationBeforeInsolvencyLaw and (debtAgorot >= 1 and ((debtAgorot <= 2000000 and requestedMonths > 24) or (debtAgorot <= 10000000 and requestedMonths > 36) or requestedMonths > 48)) and not maintenanceDebt and not otherArrangement",
+  "requires": "paymentOrderRequested",
+  "examples": [
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 2000000,
+        "requestedMonths": 25,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOrderRequested": false,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 2000000,
+        "requestedMonths": 25,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": false,
+        "debtAgorot": 2000000,
+        "requestedMonths": 25,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 2000000,
+        "requestedMonths": 25,
+        "maintenanceDebt": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 2000000,
+        "requestedMonths": 25,
+        "maintenanceDebt": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 2000000,
+        "requestedMonths": 24,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 2000001,
+        "requestedMonths": 25,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 2000001,
+        "requestedMonths": 37,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 2000001,
+        "requestedMonths": 36,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 10000000,
+        "requestedMonths": 37,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 10000001,
+        "requestedMonths": 37,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 10000001,
+        "requestedMonths": 49,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 10000001,
+        "requestedMonths": 48,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 0,
+        "requestedMonths": 25,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrderRequested": true,
+        "declarationBeforeInsolvencyLaw": true,
+        "debtAgorot": 1,
+        "requestedMonths": 25,
+        "maintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
