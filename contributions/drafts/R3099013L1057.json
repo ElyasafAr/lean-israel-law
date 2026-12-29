@@ -1,0 +1,139 @@
+{
+  "source": "R3099013L1057:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(ג) בלי לגרוע מהוראות סעיף קטן (ב), חייב שלא שילם במועד את מספר התשלומים כאמור [[בסעיף 69ב13]], ושילם בתיק תשלום אחד בסכום השווה לכל התשלומים שלא שולמו במועד לפי הוראה לתשלום בשיעורים, יורה רשם ההוצאה לפועל שלא לבטל את ההכרה בו.",
+  "effect": "על רשם ההוצאה לפועל להורות שלא לבטל את ההכרה בחייב.",
+  "limits": "נבדק רק סעיף קטן (ג). debtorRecognised מציין שהחייב הוכר כחייב המשלם לפי הוראה לתשלום בשיעורים וההכרה טרם בוטלה. missedPaymentsUnder69b13 מציין שהחייב לא שילם במועד את מספר התשלומים שבסעיף 69ב13. madeOneCatchUpPayment מציין ששילם בתיק, בתשלום אחד, סכום להשלמת הפיגור. catchUpAgorot הוא סכומו של אותו תשלום, ו-totalMissedAgorot סכום כל התשלומים שלא שולמו במועד לפי ההוראה, באגורות; הסעיף מדבר בסכום השווה להם. תשלום גבוה מזה הוא מקרה פתוח. orderAlreadyGiven מציין שהרשם כבר הורה שלא לבטל את ההכרה בשל תשלום זה. חידוש ההכרה לאחר שהביטול נכנס לתוקף אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "debtorRecognised": "Bool",
+    "missedPaymentsUnder69b13": "Bool",
+    "madeOneCatchUpPayment": "Bool",
+    "catchUpAgorot": "Nat",
+    "totalMissedAgorot": "Nat",
+    "orderAlreadyGiven": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "debtorRecognised and missedPaymentsUnder69b13 and madeOneCatchUpPayment and (totalMissedAgorot >= 1 and catchUpAgorot == totalMissedAgorot) and not orderAlreadyGiven and not otherArrangement",
+  "requires": "debtorRecognised",
+  "examples": [
+    {
+      "input": {
+        "debtorRecognised": true,
+        "missedPaymentsUnder69b13": true,
+        "madeOneCatchUpPayment": true,
+        "catchUpAgorot": 90000,
+        "totalMissedAgorot": 90000,
+        "orderAlreadyGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorRecognised": false,
+        "missedPaymentsUnder69b13": true,
+        "madeOneCatchUpPayment": true,
+        "catchUpAgorot": 90000,
+        "totalMissedAgorot": 90000,
+        "orderAlreadyGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRecognised": true,
+        "missedPaymentsUnder69b13": false,
+        "madeOneCatchUpPayment": true,
+        "catchUpAgorot": 90000,
+        "totalMissedAgorot": 90000,
+        "orderAlreadyGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRecognised": true,
+        "missedPaymentsUnder69b13": true,
+        "madeOneCatchUpPayment": false,
+        "catchUpAgorot": 90000,
+        "totalMissedAgorot": 90000,
+        "orderAlreadyGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRecognised": true,
+        "missedPaymentsUnder69b13": true,
+        "madeOneCatchUpPayment": true,
+        "catchUpAgorot": 90000,
+        "totalMissedAgorot": 90000,
+        "orderAlreadyGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRecognised": true,
+        "missedPaymentsUnder69b13": true,
+        "madeOneCatchUpPayment": true,
+        "catchUpAgorot": 90000,
+        "totalMissedAgorot": 90000,
+        "orderAlreadyGiven": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRecognised": true,
+        "missedPaymentsUnder69b13": true,
+        "madeOneCatchUpPayment": true,
+        "catchUpAgorot": 89999,
+        "totalMissedAgorot": 90000,
+        "orderAlreadyGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRecognised": true,
+        "missedPaymentsUnder69b13": true,
+        "madeOneCatchUpPayment": true,
+        "catchUpAgorot": 90001,
+        "totalMissedAgorot": 90000,
+        "orderAlreadyGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRecognised": true,
+        "missedPaymentsUnder69b13": true,
+        "madeOneCatchUpPayment": true,
+        "catchUpAgorot": 0,
+        "totalMissedAgorot": 0,
+        "orderAlreadyGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorRecognised": true,
+        "missedPaymentsUnder69b13": true,
+        "madeOneCatchUpPayment": true,
+        "catchUpAgorot": 1,
+        "totalMissedAgorot": 1,
+        "orderAlreadyGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
