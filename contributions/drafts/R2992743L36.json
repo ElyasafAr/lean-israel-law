@@ -1,0 +1,117 @@
+{
+  "source": "R2992743L36:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "(א) התפטר מועמד לראש הרשות ביום ה־10 לפני יום הבחירות או לפני כן, רשאי מי שהציע את מועמדותו, לא יאוחר מהיום ה־7 שלפני יום הבחירות, להציע מתוך הכלולים ברשימת המועמדים למועצה מועמד אחר שהוא אזרח ישראלי, במקומו.",
+  "effect": "The original proposer may nominate a replacement mayoral candidate.",
+  "limits": "Covers only the replacement right in §6(א). Does not model §6(ב) or §6(ג), the exemption from the notice duty in §41 and §42 of the Elections Act, the status of the replacement under §41א(ב) of that Act, or §6א (death of a candidate) and §6ג (postponement). Assumes the replacement proposal is filed after the resignation, so filingDays is at most resignDays. Counts days before election day as integers and treats the 10-day and 7-day thresholds as inclusive, as the Hebrew 'או לפני כן' and 'לא יאוחר מ' suggest. Does not model the form or place of filing, or the rules for proposals by groups of voters in §5. Does not decide whether a replacement is valid beyond these conditions. A failed test leaves other grounds open.",
+  "facts": {
+    "proposerIsOriginalProposer": "Bool",
+    "resignDays": "Nat",
+    "filingDays": "Nat",
+    "replacementIsCitizen": "Bool",
+    "replacementOnCouncilList": "Bool"
+  },
+  "when": "proposerIsOriginalProposer and resignDays >= 10 and filingDays >= 7 and filingDays <= resignDays and replacementIsCitizen and replacementOnCouncilList",
+  "requires": "filingDays <= resignDays",
+  "examples": [
+    {
+      "input": {
+        "proposerIsOriginalProposer": true,
+        "resignDays": 10,
+        "filingDays": 7,
+        "replacementIsCitizen": true,
+        "replacementOnCouncilList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proposerIsOriginalProposer": true,
+        "resignDays": 12,
+        "filingDays": 7,
+        "replacementIsCitizen": true,
+        "replacementOnCouncilList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proposerIsOriginalProposer": true,
+        "resignDays": 10,
+        "filingDays": 10,
+        "replacementIsCitizen": true,
+        "replacementOnCouncilList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proposerIsOriginalProposer": true,
+        "resignDays": 10,
+        "filingDays": 8,
+        "replacementIsCitizen": true,
+        "replacementOnCouncilList": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proposerIsOriginalProposer": true,
+        "resignDays": 9,
+        "filingDays": 7,
+        "replacementIsCitizen": true,
+        "replacementOnCouncilList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposerIsOriginalProposer": true,
+        "resignDays": 10,
+        "filingDays": 6,
+        "replacementIsCitizen": true,
+        "replacementOnCouncilList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposerIsOriginalProposer": false,
+        "resignDays": 10,
+        "filingDays": 7,
+        "replacementIsCitizen": true,
+        "replacementOnCouncilList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposerIsOriginalProposer": true,
+        "resignDays": 10,
+        "filingDays": 7,
+        "replacementIsCitizen": false,
+        "replacementOnCouncilList": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposerIsOriginalProposer": true,
+        "resignDays": 10,
+        "filingDays": 7,
+        "replacementIsCitizen": true,
+        "replacementOnCouncilList": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proposerIsOriginalProposer": true,
+        "resignDays": 10,
+        "filingDays": 11,
+        "replacementIsCitizen": true,
+        "replacementOnCouncilList": true
+      },
+      "supports": false
+    }
+  ]
+}
