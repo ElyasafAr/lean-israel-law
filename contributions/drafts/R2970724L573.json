@@ -1,0 +1,79 @@
+{
+  "source": "R2970724L573:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "בעל הבית זכאי לארבעים אחוזים מהסכום העולה בחלקו של דייר המחלק עם דייר משנה יוצא בדמי-מפתח שניתנו מאת דייר משנה מוצע, או בשבילו",
+  "effect": "The landlord is entitled to 40% of the amount by which the key money paid by or for the incoming subtenant exceeds the sharing tenant's share.",
+  "limits": "Covers only the landlord's 40% entitlement under §114 for key money paid by or for an incoming subtenant (דייר משנה מוצע) to a tenant who shares with an outgoing subtenant. Assumes the sharing tenant's share is already fixed under the sharing rules (§§74-82 and the subtenant provisions). Does not state how that share is computed, so the amount input is taken as given. Does not cover the second clause, under which the incoming subtenant may not take possession until the landlord is paid or the amount is deposited to the landlord's credit; that is a separate condition. Does not cover court-ordered housing cases (§§115-119), which have their own rules. Does not address key money paid by others not on behalf of the incoming subtenant, or how the amount is measured when payment is in kind. Amounts are treated as whole-number shekels. A failed test leaves other grounds open.",
+  "facts": {
+    "tenantSharesWithOutgoing": "Bool",
+    "incomingPaidKeyMoney": "Bool",
+    "keyMoney": "Nat",
+    "tenantShare": "Nat"
+  },
+  "when": "tenantSharesWithOutgoing and incomingPaidKeyMoney and keyMoney > tenantShare",
+  "requires": "keyMoney > 0",
+  "examples": [
+    {
+      "input": {
+        "tenantSharesWithOutgoing": true,
+        "incomingPaidKeyMoney": true,
+        "keyMoney": 100000,
+        "tenantShare": 60000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantSharesWithOutgoing": true,
+        "incomingPaidKeyMoney": true,
+        "keyMoney": 60000,
+        "tenantShare": 60000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantSharesWithOutgoing": true,
+        "incomingPaidKeyMoney": true,
+        "keyMoney": 60001,
+        "tenantShare": 60000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantSharesWithOutgoing": true,
+        "incomingPaidKeyMoney": true,
+        "keyMoney": 50000,
+        "tenantShare": 60000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantSharesWithOutgoing": true,
+        "incomingPaidKeyMoney": false,
+        "keyMoney": 100000,
+        "tenantShare": 60000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantSharesWithOutgoing": false,
+        "incomingPaidKeyMoney": true,
+        "keyMoney": 100000,
+        "tenantShare": 60000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantSharesWithOutgoing": true,
+        "incomingPaidKeyMoney": true,
+        "keyMoney": 0,
+        "tenantShare": 0
+      },
+      "supports": false
+    }
+  ]
+}
