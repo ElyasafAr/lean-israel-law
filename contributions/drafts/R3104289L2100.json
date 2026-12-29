@@ -1,0 +1,88 @@
+{
+  "source": "R3104289L2100:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "על העוסק להחזיק בהצהרת יצרן כהגדרתה [[בסעיף 10ה]], או בהצהרה של ספק שיש לו מקום עסקים בתחום אספקת המוצרים במדינה מוכרת, כי המוצר משווק כדין במדינה ממדינות האיחוד האירופי",
+  "effect": "Holding a qualifying declaration satisfies the section 4 condition for applying EU Regulation 10/2011 to the business.",
+  "limits": "Assumes the business is 'העוסק' under the Act and the EU regulation is otherwise in force under section 4(א). The §10ה definition of a manufacturer's declaration is not checked here. 'מדינה מוכרת' (recognized country) is not defined in this passage and is taken as a given input. The supplier declaration must also state that the product is lawfully marketed in an EU member state; this is assumed to be captured by supplierDeclaration. Does not address the importer duty to keep the supplier's name and address, nor any other condition of the regulation or of other sections. Start date taken from the text (1 March 2025). The effect is only the declaration condition, not overall compliance. A failed test leaves other grounds open.",
+  "facts": {
+    "startPassed": "Bool",
+    "manufacturerDeclaration": "Bool",
+    "supplierDeclaration": "Bool",
+    "supplierInRecognizedCountry": "Bool"
+  },
+  "when": "startPassed and (manufacturerDeclaration or (supplierDeclaration and supplierInRecognizedCountry))",
+  "requires": "manufacturerDeclaration or supplierDeclaration",
+  "examples": [
+    {
+      "input": {
+        "startPassed": true,
+        "manufacturerDeclaration": true,
+        "supplierDeclaration": false,
+        "supplierInRecognizedCountry": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startPassed": false,
+        "manufacturerDeclaration": true,
+        "supplierDeclaration": false,
+        "supplierInRecognizedCountry": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startPassed": true,
+        "manufacturerDeclaration": false,
+        "supplierDeclaration": true,
+        "supplierInRecognizedCountry": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startPassed": true,
+        "manufacturerDeclaration": false,
+        "supplierDeclaration": true,
+        "supplierInRecognizedCountry": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startPassed": true,
+        "manufacturerDeclaration": false,
+        "supplierDeclaration": false,
+        "supplierInRecognizedCountry": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startPassed": true,
+        "manufacturerDeclaration": false,
+        "supplierDeclaration": false,
+        "supplierInRecognizedCountry": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startPassed": true,
+        "manufacturerDeclaration": true,
+        "supplierDeclaration": true,
+        "supplierInRecognizedCountry": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startPassed": false,
+        "manufacturerDeclaration": false,
+        "supplierDeclaration": true,
+        "supplierInRecognizedCountry": true
+      },
+      "supports": false
+    }
+  ]
+}
