@@ -1,0 +1,79 @@
+{
+  "source": "R2907268L119:7ecb010b10c2ce2d67eac9ff4a195c52dda73f0742370eb5209a4448c7a5d4a1",
+  "quote": "ובכלל זה לא יגבה בעד תיווך במקרקעין דמי קדימה או דמי רצינות לצורך קבלת שירותי התיווך",
+  "effect": "A broker may not collect advance or seriousness money for brokerage services unless section 14 of the law permits it.",
+  "limits": "The quote is the specific advance and seriousness money clause within the general prohibition in §26(א). The general wording says 'ובכלל זה' (including), so this clause illustrates rather than limits the prohibition. The exception 'אלא בהתאם לסעיף 14 לחוק' is not in this passage; the fact section14Permits is an external input that must be checked against the text of §14, which is not pinned here. Assumes the regulation is in force (published 9.9.2024, effective 9.3.2025). Whether a given payment is labeled or functions as advance or seriousness money is a factual reading not settled by this rule. The rule covers payments from any person ('מאדם'), including non-clients. §26(ב), which bars conditioning services on such payments, is not formalized here. A failed test leaves other grounds open.",
+  "facts": {
+    "isBroker": "Bool",
+    "collectsAdvanceOrSeriousness": "Bool",
+    "section14Permits": "Bool",
+    "amountCollected": "Nat"
+  },
+  "when": "isBroker and collectsAdvanceOrSeriousness and not section14Permits and amountCollected > 0",
+  "requires": "isBroker",
+  "examples": [
+    {
+      "input": {
+        "isBroker": true,
+        "collectsAdvanceOrSeriousness": true,
+        "section14Permits": false,
+        "amountCollected": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBroker": true,
+        "collectsAdvanceOrSeriousness": true,
+        "section14Permits": true,
+        "amountCollected": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBroker": false,
+        "collectsAdvanceOrSeriousness": true,
+        "section14Permits": false,
+        "amountCollected": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBroker": true,
+        "collectsAdvanceOrSeriousness": false,
+        "section14Permits": false,
+        "amountCollected": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBroker": true,
+        "collectsAdvanceOrSeriousness": true,
+        "section14Permits": false,
+        "amountCollected": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBroker": true,
+        "collectsAdvanceOrSeriousness": false,
+        "section14Permits": true,
+        "amountCollected": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBroker": true,
+        "collectsAdvanceOrSeriousness": true,
+        "section14Permits": false,
+        "amountCollected": 1
+      },
+      "supports": true
+    }
+  ]
+}
