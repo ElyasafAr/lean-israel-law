@@ -1,0 +1,150 @@
+{
+  "source": "R3079007L132:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "לא הגיש חבר המועצה הארצית, תוך תקופה שנקבעה בכללים לענין זה, בקשה ליושב ראש המועצה לביטול ההודעה לפי סעיף קטן (ג), יחדל מכהונתו כחבר המועצה הארצית בתום תקופה זו",
+  "effect": "A council member who was absent without prior permission for three consecutive months ceases to serve at the end of the regulation period, if the notice was sent, no cancellation request was filed, the chairman did not cancel the notice, and a replacement was chosen under §9א(א).",
+  "limits": "Models only the three-consecutive-months branch; the alternative of three consecutive meetings for shorter periods is omitted. The length of the period is set by regulations (1980) that were not reviewed, so periodEnded is an external input. Treats 'replacementArrived' as the replacement under §9א(א) and reads subsection (ו) as blocking cessation when no such replacement came; this reading is not fully settled. Does not cover a filed request that is rejected (cessation on the decision date under §9ב(ד)), the chairman's cancellation timing beyond the boolean fact, or the §9ז route. Assumes the notice was sent right after the second missed meeting as §9ב(ב)(2) requires, which is not separately modelled. Assumes the absence is total for each month counted.",
+  "facts": {
+    "isCouncilMember": "Bool",
+    "noPriorPermission": "Bool",
+    "consecutiveAbsentMonths": "Nat",
+    "noticeSent": "Bool",
+    "periodEnded": "Bool",
+    "cancelRequestFiled": "Bool",
+    "chairmanCancelled": "Bool",
+    "replacementArrived": "Bool"
+  },
+  "when": "isCouncilMember and noPriorPermission and noticeSent and consecutiveAbsentMonths >= 3 and periodEnded and not cancelRequestFiled and not chairmanCancelled and replacementArrived",
+  "requires": "isCouncilMember",
+  "examples": [
+    {
+      "input": {
+        "isCouncilMember": true,
+        "noPriorPermission": true,
+        "consecutiveAbsentMonths": 3,
+        "noticeSent": true,
+        "periodEnded": true,
+        "cancelRequestFiled": false,
+        "chairmanCancelled": false,
+        "replacementArrived": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "noPriorPermission": true,
+        "consecutiveAbsentMonths": 4,
+        "noticeSent": true,
+        "periodEnded": true,
+        "cancelRequestFiled": false,
+        "chairmanCancelled": false,
+        "replacementArrived": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "noPriorPermission": true,
+        "consecutiveAbsentMonths": 2,
+        "noticeSent": true,
+        "periodEnded": true,
+        "cancelRequestFiled": false,
+        "chairmanCancelled": false,
+        "replacementArrived": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "noPriorPermission": true,
+        "consecutiveAbsentMonths": 4,
+        "noticeSent": true,
+        "periodEnded": true,
+        "cancelRequestFiled": false,
+        "chairmanCancelled": false,
+        "replacementArrived": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "noPriorPermission": false,
+        "consecutiveAbsentMonths": 3,
+        "noticeSent": true,
+        "periodEnded": true,
+        "cancelRequestFiled": false,
+        "chairmanCancelled": false,
+        "replacementArrived": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "noPriorPermission": true,
+        "consecutiveAbsentMonths": 3,
+        "noticeSent": false,
+        "periodEnded": true,
+        "cancelRequestFiled": false,
+        "chairmanCancelled": false,
+        "replacementArrived": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "noPriorPermission": true,
+        "consecutiveAbsentMonths": 3,
+        "noticeSent": true,
+        "periodEnded": false,
+        "cancelRequestFiled": false,
+        "chairmanCancelled": false,
+        "replacementArrived": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "noPriorPermission": true,
+        "consecutiveAbsentMonths": 3,
+        "noticeSent": true,
+        "periodEnded": true,
+        "cancelRequestFiled": true,
+        "chairmanCancelled": false,
+        "replacementArrived": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "noPriorPermission": true,
+        "consecutiveAbsentMonths": 3,
+        "noticeSent": true,
+        "periodEnded": true,
+        "cancelRequestFiled": false,
+        "chairmanCancelled": true,
+        "replacementArrived": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": false,
+        "noPriorPermission": true,
+        "consecutiveAbsentMonths": 3,
+        "noticeSent": true,
+        "periodEnded": true,
+        "cancelRequestFiled": false,
+        "chairmanCancelled": false,
+        "replacementArrived": true
+      },
+      "supports": false
+    }
+  ]
+}
