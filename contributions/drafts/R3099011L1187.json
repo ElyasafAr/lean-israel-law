@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L1187:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "תתקשר בחוזה ביטוח תאונות אישיות לתלמידים עם מי שזכה במכרז פומבי שתערוך חברה משותפת",
+  "effect": "The student accident insurance contract is governed by the joint-company public tender route instead of section 197.",
+  "limits": "Models only the threshold conditions of the route: municipal education authority status, a student accident insurance contract, a public tender run by a joint company, and a total term of at least 1 and at most 3 years. Omits the content of section 197 and the default rules it would otherwise apply. Omits the premium and commission caps set by the Minister of Education under section 6(d1) of the Compulsory Education Law, the duty to act in good faith for insureds (clause 4), and the liability carve-out for the joint company and its agent subsidiary (clause 5). Does not model the definition of a joint company as one whose shares are mostly held by local authorities; the input is assumed to be correctly determined. Does not model the rule that the tender organizer may renew for up to two further periods of at most one year each within the total cap, so the total term input must already include renewals. Assumes the Compulsory Education Law and the Insurance Supervision Law definitions are not needed for the threshold. A total term of zero is treated as outside the rule, since the text describes a period of insurance. The text does not say what happens if a condition fails, so the case where the route is not met is left open and must not be read as a conclusion that section 197 applies. Wikisource link markup in the source has been stripped from the quote.",
+  "facts": {
+    "municipalEducationAuthority": "Bool",
+    "studentAccidentContract": "Bool",
+    "jointCompanyRunsTender": "Bool",
+    "termYearsTotal": "Nat"
+  },
+  "when": "municipalEducationAuthority and studentAccidentContract and jointCompanyRunsTender and termYearsTotal > 0 and termYearsTotal <= 3",
+  "requires": "termYearsTotal > 0",
+  "examples": [
+    {
+      "input": {
+        "municipalEducationAuthority": true,
+        "studentAccidentContract": true,
+        "jointCompanyRunsTender": true,
+        "termYearsTotal": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalEducationAuthority": true,
+        "studentAccidentContract": true,
+        "jointCompanyRunsTender": true,
+        "termYearsTotal": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalEducationAuthority": true,
+        "studentAccidentContract": true,
+        "jointCompanyRunsTender": true,
+        "termYearsTotal": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalEducationAuthority": true,
+        "studentAccidentContract": true,
+        "jointCompanyRunsTender": false,
+        "termYearsTotal": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalEducationAuthority": false,
+        "studentAccidentContract": true,
+        "jointCompanyRunsTender": true,
+        "termYearsTotal": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalEducationAuthority": true,
+        "studentAccidentContract": false,
+        "jointCompanyRunsTender": true,
+        "termYearsTotal": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalEducationAuthority": true,
+        "studentAccidentContract": true,
+        "jointCompanyRunsTender": true,
+        "termYearsTotal": 0
+      },
+      "supports": false
+    }
+  ]
+}
