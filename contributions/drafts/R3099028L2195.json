@@ -1,0 +1,87 @@
+{
+  "source": "R3099028L2195:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "ביטל מנוי את הסכם ההתקשרות, לא יגבה ממנו ספק מורשה או ממפעיל רט״ן, לפי העניין, תשלום",
+  "effect": "The provider may not charge a payment to a subscriber who cancelled an authorized-provider agreement, unless the charge is an equipment balance or arrears.",
+  "limits": "Covers only agreements with an authorized provider, not combined agreements (§51ד(א) 'הסכם התקשרות משולב') or radio-telephone subscribers. Subscriber status is modeled as a monthly-average bill below 5,000 NIS (the monthly average is taken as an input, already computed per the definition of 'ממוצע החשבונות החודשיים' that excludes equipment rental or loan). 'Payment' includes refund of a benefit given at signing (not modeled as a separate fact). Exceptions are modeled only as flags: the equipment balance under §51ה and accrued debts, both of which the provider may still collect. §51ד(ג) preserves other rights under any law, which is not modeled and can only add rights. The 'cancelled' input assumes a valid cancellation. Deleted definitions of 'בעל רישיון' are ignored. Whether the subscriber owes other amounts outside this section is not decided.",
+  "facts": {
+    "authorizedProviderAgreement": "Bool",
+    "monthlyAverageNis": "Nat",
+    "cancelledAgreement": "Bool",
+    "chargeIsEquipmentBalance": "Bool",
+    "chargeIsArrears": "Bool"
+  },
+  "when": "cancelledAgreement and authorizedProviderAgreement and monthlyAverageNis < 5000 and not chargeIsEquipmentBalance and not chargeIsArrears",
+  "requires": "authorizedProviderAgreement",
+  "examples": [
+    {
+      "input": {
+        "authorizedProviderAgreement": true,
+        "monthlyAverageNis": 4999,
+        "cancelledAgreement": true,
+        "chargeIsEquipmentBalance": false,
+        "chargeIsArrears": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedProviderAgreement": true,
+        "monthlyAverageNis": 5000,
+        "cancelledAgreement": true,
+        "chargeIsEquipmentBalance": false,
+        "chargeIsArrears": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProviderAgreement": true,
+        "monthlyAverageNis": 0,
+        "cancelledAgreement": true,
+        "chargeIsEquipmentBalance": false,
+        "chargeIsArrears": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedProviderAgreement": true,
+        "monthlyAverageNis": 800,
+        "cancelledAgreement": false,
+        "chargeIsEquipmentBalance": false,
+        "chargeIsArrears": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProviderAgreement": true,
+        "monthlyAverageNis": 800,
+        "cancelledAgreement": true,
+        "chargeIsEquipmentBalance": true,
+        "chargeIsArrears": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProviderAgreement": true,
+        "monthlyAverageNis": 800,
+        "cancelledAgreement": true,
+        "chargeIsEquipmentBalance": false,
+        "chargeIsArrears": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedProviderAgreement": false,
+        "monthlyAverageNis": 800,
+        "cancelledAgreement": true,
+        "chargeIsEquipmentBalance": false,
+        "chargeIsArrears": false
+      },
+      "supports": false
+    }
+  ]
+}
