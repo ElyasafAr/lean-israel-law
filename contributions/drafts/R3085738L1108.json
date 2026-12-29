@@ -1,0 +1,79 @@
+{
+  "source": "R3085738L1108:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "רשאי לטעון את טענותיו, בכתב או בעל פה, לפני המפקח או לפני מי שהוא הסמיכו לכך מבין עובדיו לעניין זה, לעניין הכוונה להטיל עליו עיצום כספי ולעניין סכומו, בתוך 30 ימים ממועד מסירת ההודעה, ורשאי המפקח להאריך את התקופה האמורה בתקופה נוספת שלא תעלה על 30 ימים",
+  "effect": "The violator's submission of arguments on the intended penalty is timely.",
+  "limits": "Covers only a violator who received a notice of intended imposition under §74 (subsection (א)). Assumes the notice delivery date is known and that days are counted from delivery. The supervisor's extension is modeled as a single Bool; the total period is read as at most 60 days (30 + an extension of at most 30). Does not cover the form of the hearing, the duty to keep minutes (§75(ב)), the right to receive information (§75(ג)), or the deemed-demand rule for late arguments (§76(ד)). Does not decide whether 'days' means calendar days; the text does not say. Relies on the Wikisource rendering of the statute, not the official Reshumot text. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "extensionGranted": "Bool",
+    "daysSinceDelivery": "Nat"
+  },
+  "when": "noticeDelivered and (daysSinceDelivery <= 30 or (extensionGranted and daysSinceDelivery <= 60))",
+  "requires": "daysSinceDelivery <= 60",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "extensionGranted": false,
+        "daysSinceDelivery": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "extensionGranted": false,
+        "daysSinceDelivery": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "extensionGranted": false,
+        "daysSinceDelivery": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "extensionGranted": false,
+        "daysSinceDelivery": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "extensionGranted": true,
+        "daysSinceDelivery": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "extensionGranted": true,
+        "daysSinceDelivery": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "extensionGranted": true,
+        "daysSinceDelivery": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "extensionGranted": false,
+        "daysSinceDelivery": 10
+      },
+      "supports": false
+    }
+  ]
+}
