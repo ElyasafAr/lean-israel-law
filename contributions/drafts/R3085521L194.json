@@ -1,0 +1,97 @@
+{
+  "source": "R3085521L194:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "נפטר מועמד לראשות המועצה, רשאי מי שהציע את מועמדותו של הנפטר, לא יאוחר מהיום ה-10 שלאחר הפטירה, להציע במקומו מועמד אחר הזכאי להיבחר לראש המועצה.",
+  "effect": "The original proposer may propose an eligible replacement for a deceased regional council head candidate within the modeled ten-day window.",
+  "limits": "Covers only the right to propose a replacement under §28(א) of the order for regional councils. Does not model the §29 exception in full: §29 also covers cases where no candidate was filed or approved, or where a candidate withdrew, and it applies to a sole candidate who dies after the 10th day before the election. The fact singleCandidateLateDeath is a simplified proxy for that case. Assumes the proposer is the person who proposed the deceased's candidacy and that the death date is known. Does not model the filing requirements in §28(ד) (days, hours and place set by the election officer), the election-date consequences in §28(ב) and (ג), or how to determine the eligibility of the replacement candidate, supplied by replacementEligible. Day counting is taken as inclusive of the 10th day. The effect says the proposer may propose, not that the proposal is valid.",
+  "facts": {
+    "candidateDied": "Bool",
+    "proposerOfDeceased": "Bool",
+    "daysSinceDeath": "Nat",
+    "singleCandidateLateDeath": "Bool",
+    "replacementEligible": "Bool"
+  },
+  "when": "candidateDied and proposerOfDeceased and daysSinceDeath <= 10 and not singleCandidateLateDeath and replacementEligible",
+  "requires": "candidateDied and proposerOfDeceased",
+  "examples": [
+    {
+      "input": {
+        "candidateDied": true,
+        "proposerOfDeceased": true,
+        "daysSinceDeath": 5,
+        "singleCandidateLateDeath": false,
+        "replacementEligible": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateDied": true,
+        "proposerOfDeceased": true,
+        "daysSinceDeath": 10,
+        "singleCandidateLateDeath": false,
+        "replacementEligible": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateDied": true,
+        "proposerOfDeceased": true,
+        "daysSinceDeath": 11,
+        "singleCandidateLateDeath": false,
+        "replacementEligible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateDied": true,
+        "proposerOfDeceased": false,
+        "daysSinceDeath": 3,
+        "singleCandidateLateDeath": false,
+        "replacementEligible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateDied": false,
+        "proposerOfDeceased": true,
+        "daysSinceDeath": 3,
+        "singleCandidateLateDeath": false,
+        "replacementEligible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateDied": true,
+        "proposerOfDeceased": true,
+        "daysSinceDeath": 4,
+        "singleCandidateLateDeath": true,
+        "replacementEligible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateDied": true,
+        "proposerOfDeceased": true,
+        "daysSinceDeath": 0,
+        "singleCandidateLateDeath": false,
+        "replacementEligible": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateDied": true,
+        "proposerOfDeceased": true,
+        "daysSinceDeath": 5,
+        "singleCandidateLateDeath": false,
+        "replacementEligible": false
+      },
+      "supports": false
+    }
+  ]
+}
