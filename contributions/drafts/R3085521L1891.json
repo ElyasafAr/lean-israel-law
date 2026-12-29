@@ -1,0 +1,88 @@
+{
+  "source": "R3085521L1891:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "לפני תום המועד להגשת ההצעות יפקיד יושב ראש הועדה או מי שהוא הסמיך בתיבת המכרזים האמורה [[פרט 14|בסעיף 14(א)]], אומדן מפורט של ההוצאות או ההכנסות הכרוכות בחוזה המוצע.",
+  "effect": "The estimate deposit required by §11(a) is timely.",
+  "limits": "Covers only §11(a), the detailed estimate of costs or revenues. Does not cover §11(b) (land appraisal by a licensed appraiser where the tender is a land transfer) or §11(c). Assumes the deposit is made by the chair or a person he authorized and that the tender box is the one described in §14(a); neither is checked. 'Detailed' is not defined in the text and is taken as a yes/no input. Timing is modelled as a whole-day comparison: a deposit on the same day as the deadline is not decided by this draft, and time-of-day rules are not modelled. Does not check whether the estimate is accurate. Assumes the order applies to the tender (regional councils). A failed test leaves other grounds open, including the bid-documents deadline rule in §12 and the sanctions for late or missing estimates, which are not in this passage. The same-day example falls outside this sufficient condition even if the actual deposit might have preceded the cutoff time.",
+  "facts": {
+    "detailedEstimate": "Bool",
+    "depositedInBox": "Bool",
+    "depositDay": "Nat",
+    "bidDeadlineDay": "Nat"
+  },
+  "when": "detailedEstimate and depositedInBox and depositDay < bidDeadlineDay",
+  "requires": "bidDeadlineDay > 0",
+  "examples": [
+    {
+      "input": {
+        "detailedEstimate": true,
+        "depositedInBox": true,
+        "depositDay": 5,
+        "bidDeadlineDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detailedEstimate": true,
+        "depositedInBox": true,
+        "depositDay": 12,
+        "bidDeadlineDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedEstimate": false,
+        "depositedInBox": true,
+        "depositDay": 5,
+        "bidDeadlineDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedEstimate": true,
+        "depositedInBox": false,
+        "depositDay": 5,
+        "bidDeadlineDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedEstimate": true,
+        "depositedInBox": true,
+        "depositDay": 1,
+        "bidDeadlineDay": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detailedEstimate": true,
+        "depositedInBox": true,
+        "depositDay": 3,
+        "bidDeadlineDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detailedEstimate": false,
+        "depositedInBox": false,
+        "depositDay": 30,
+        "bidDeadlineDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detailedEstimate": true,
+        "depositedInBox": true,
+        "depositDay": 10,
+        "bidDeadlineDay": 10
+      },
+      "supports": false
+    }
+  ]
+}
