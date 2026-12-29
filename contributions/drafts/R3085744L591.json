@@ -1,0 +1,97 @@
+{
+  "source": "R3085744L591:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "חזקה כי שתי הרכישות נעשו במסגרת עסקה אחת שבה קיבל מנהל הקרן תשלום בעד יחידות הקרן שלא במזומנים, אלא אם כן הוכח אחרת",
+  "effect": "The statutory presumption applies that the two purchases were one deal in which the manager accepted non-cash payment for fund units.",
+  "limits": "This is a rebuttable presumption, not a finding that non-cash payment occurred. The draft models rebuttal only as the noProofOtherwise flag; what counts as proof to the contrary is not defined in this passage. The passage does not define coordinated transaction or off-exchange transaction beyond the terms themselves, so offMarketOrCoordinated is a judgment call. The 30-day window is read as an inclusive limit on days between the two purchases; the passage does not say how the days are counted. The effect does not state the legal consequence of breaching the cash-only rule, which must be found elsewhere in the Act or regulations. Other parts of §44 (distribution duties in subsections א and ב, including the 2.2.2027 transitional wording) are out of scope. The Hebrew text includes amendment notes (תשפ\"ו-2) that were not checked against the current consolidated version.",
+  "facts": {
+    "personBoughtFundUnits": "Bool",
+    "securitiesFromSamePerson": "Bool",
+    "offMarketOrCoordinated": "Bool",
+    "daysBetween": "Nat",
+    "noProofOtherwise": "Bool"
+  },
+  "when": "personBoughtFundUnits and securitiesFromSamePerson and offMarketOrCoordinated and daysBetween <= 30 and noProofOtherwise",
+  "requires": "personBoughtFundUnits",
+  "examples": [
+    {
+      "input": {
+        "personBoughtFundUnits": true,
+        "securitiesFromSamePerson": true,
+        "offMarketOrCoordinated": true,
+        "daysBetween": 10,
+        "noProofOtherwise": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personBoughtFundUnits": true,
+        "securitiesFromSamePerson": true,
+        "offMarketOrCoordinated": true,
+        "daysBetween": 31,
+        "noProofOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personBoughtFundUnits": true,
+        "securitiesFromSamePerson": true,
+        "offMarketOrCoordinated": true,
+        "daysBetween": 30,
+        "noProofOtherwise": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personBoughtFundUnits": true,
+        "securitiesFromSamePerson": true,
+        "offMarketOrCoordinated": true,
+        "daysBetween": 0,
+        "noProofOtherwise": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personBoughtFundUnits": true,
+        "securitiesFromSamePerson": true,
+        "offMarketOrCoordinated": false,
+        "daysBetween": 5,
+        "noProofOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personBoughtFundUnits": true,
+        "securitiesFromSamePerson": true,
+        "offMarketOrCoordinated": true,
+        "daysBetween": 5,
+        "noProofOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personBoughtFundUnits": true,
+        "securitiesFromSamePerson": false,
+        "offMarketOrCoordinated": true,
+        "daysBetween": 5,
+        "noProofOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personBoughtFundUnits": false,
+        "securitiesFromSamePerson": true,
+        "offMarketOrCoordinated": true,
+        "daysBetween": 5,
+        "noProofOtherwise": true
+      },
+      "supports": false
+    }
+  ]
+}
