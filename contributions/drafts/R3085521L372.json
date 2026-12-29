@@ -1,0 +1,106 @@
+{
+  "source": "R3085521L372:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "ראש המועצה חייב לכנס ישיבת מועצה שלא מן המנין, אם הוגשה לו על כך דרישה חתומה בידי שליש, לפחות, מחברי המועצה ובה פורט סדר היום הנדרש",
+  "effect": "The council chair must convene an extraordinary council meeting on a written demand signed by at least a third of council members that specifies the agenda.",
+  "limits": "Counts signatures from distinct council members and treats the one-third threshold as the exact fraction (signed * 3 >= members), without a rounding rule. Assumes the demand was actually submitted to the chair and the signatures are valid. Omits the alternative trigger of a demand from the executive committee or audit committee, the 14-day rule under which the signing members may call the meeting themselves, and any enforcement or remedy. Assumes section 1 applies. A failed test leaves other grounds for a duty to convene open. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "demandSubmitted": "Bool",
+    "agendaListed": "Bool",
+    "signedMembers": "Nat",
+    "councilMembers": "Nat"
+  },
+  "when": "demandSubmitted and agendaListed and councilMembers > 0 and signedMembers <= councilMembers and signedMembers * 3 >= councilMembers",
+  "requires": "signedMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "demandSubmitted": true,
+        "agendaListed": true,
+        "signedMembers": 2,
+        "councilMembers": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandSubmitted": true,
+        "agendaListed": true,
+        "signedMembers": 1,
+        "councilMembers": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSubmitted": true,
+        "agendaListed": true,
+        "signedMembers": 3,
+        "councilMembers": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandSubmitted": true,
+        "agendaListed": true,
+        "signedMembers": 2,
+        "councilMembers": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSubmitted": false,
+        "agendaListed": true,
+        "signedMembers": 3,
+        "councilMembers": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSubmitted": true,
+        "agendaListed": false,
+        "signedMembers": 3,
+        "councilMembers": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSubmitted": true,
+        "agendaListed": true,
+        "signedMembers": 0,
+        "councilMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSubmitted": true,
+        "agendaListed": true,
+        "signedMembers": 4,
+        "councilMembers": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandSubmitted": true,
+        "agendaListed": true,
+        "signedMembers": 6,
+        "councilMembers": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandSubmitted": true,
+        "agendaListed": true,
+        "signedMembers": 7,
+        "councilMembers": 6
+      },
+      "supports": false
+    }
+  ]
+}
