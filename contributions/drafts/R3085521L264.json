@@ -1,0 +1,87 @@
+{
+  "source": "R3085521L264:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "חבר מועצה שנעדר מישיבות המועצה שלושה חודשים רצופים או שנעדר משלוש ישיבות רצופות - אם היו בשלושה חודשים פחות משלוש ישיבות - יחדל להיות חבר המועצה",
+  "effect": "The council member ceases to be a council member because of unexcused absence, once the required notice was sent.",
+  "limits": "Covers only the absence threshold in subsection (א) and the notice condition from the same subsection's proviso. Subsection (ב) excludes absences with prior council permission, illness, IDF service or a public mission; this draft treats those as excused, but does not fully model what counts as each. Ignores the notice procedure and cure periods in §37ה (30 days, petition to the administrative court, cancellation), so cessation timing is not formalized. The reading of the mixed meeting/month test is an interpretation: the meeting prong is taken to apply only when fewer than three meetings fell in the three months. Months are treated as consecutive calendar months and meetings as consecutive meetings, supplied as inputs. A failed test leaves other grounds for ceasing membership (e.g. §37ג disqualification) open.",
+  "facts": {
+    "noticeSent": "Bool",
+    "excused": "Bool",
+    "monthsAbsent": "Nat",
+    "missedConsecutive": "Nat",
+    "meetingsInThreeMonths": "Nat"
+  },
+  "when": "noticeSent and not excused and (monthsAbsent >= 3 or (missedConsecutive >= 3 and meetingsInThreeMonths < 3))",
+  "requires": "not excused",
+  "examples": [
+    {
+      "input": {
+        "noticeSent": true,
+        "excused": false,
+        "monthsAbsent": 3,
+        "missedConsecutive": 0,
+        "meetingsInThreeMonths": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeSent": false,
+        "excused": false,
+        "monthsAbsent": 3,
+        "missedConsecutive": 0,
+        "meetingsInThreeMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "excused": true,
+        "monthsAbsent": 3,
+        "missedConsecutive": 0,
+        "meetingsInThreeMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "excused": false,
+        "monthsAbsent": 2,
+        "missedConsecutive": 3,
+        "meetingsInThreeMonths": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "excused": false,
+        "monthsAbsent": 2,
+        "missedConsecutive": 3,
+        "meetingsInThreeMonths": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "excused": false,
+        "monthsAbsent": 2,
+        "missedConsecutive": 2,
+        "meetingsInThreeMonths": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "excused": false,
+        "monthsAbsent": 3,
+        "missedConsecutive": 1,
+        "meetingsInThreeMonths": 6
+      },
+      "supports": true
+    }
+  ]
+}
