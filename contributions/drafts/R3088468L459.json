@@ -1,0 +1,106 @@
+{
+  "source": "R3088468L459:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "הוגשה בקשה לחידוש היתר פליטה בהתאם לסעיף קטן (ב), והממונה לא קבע, לפני תום תקופת תוקפו של היתר הפליטה, כי הוא מסרב לחדשו, יעמוד ההיתר בתוקפו עד להחלטת הממונה בבקשה או עד תום שנה מתום תקופת תוקפו של ההיתר, לפי המוקדם",
+  "effect": "After expiry, the permit stays in force while a timely renewal application is pending, with no earlier refusal notice, no decision yet, and under one year since expiry.",
+  "limits": "Models only the amended subsection (ג)(1), which applies from 5.9.2027. Before that date the superseded four-month text (pinned source line 456) governs, and this draft does not model it. Assumes the renewal application meets the filing window in subsection (ב); the minister may set other filing dates, which are not modeled. 'Refusal notice' and 'decision issued' are simplified to Bool facts; the draft does not distinguish a grant from a refusal once a decision is issued. monthsSinceExpiry is treated as whole months, and the one-year limit is counted from the end of the permit's validity period. The clause does not apply once the regulator decides, and the draft says nothing about what follows that decision. Ignores the explanation-request rule in section 20(d)(1), which the text says does not extend the period. Does not decide whether the permit counts as 'expired' for the end-of-activity duty in subsection (ה) while this clause keeps it in force. Does not check the statutory definition of 'ממונה'.",
+  "facts": {
+    "amendedRuleInForce": "Bool",
+    "renewalTimelyFiled": "Bool",
+    "refusalNoticedBeforeExpiry": "Bool",
+    "decisionIssued": "Bool",
+    "permitExpired": "Bool",
+    "monthsSinceExpiry": "Nat"
+  },
+  "when": "amendedRuleInForce and renewalTimelyFiled and not refusalNoticedBeforeExpiry and not decisionIssued and permitExpired and monthsSinceExpiry < 12",
+  "requires": "renewalTimelyFiled and not refusalNoticedBeforeExpiry",
+  "examples": [
+    {
+      "input": {
+        "amendedRuleInForce": true,
+        "renewalTimelyFiled": true,
+        "refusalNoticedBeforeExpiry": false,
+        "decisionIssued": false,
+        "permitExpired": true,
+        "monthsSinceExpiry": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedRuleInForce": true,
+        "renewalTimelyFiled": true,
+        "refusalNoticedBeforeExpiry": false,
+        "decisionIssued": false,
+        "permitExpired": true,
+        "monthsSinceExpiry": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedRuleInForce": true,
+        "renewalTimelyFiled": true,
+        "refusalNoticedBeforeExpiry": false,
+        "decisionIssued": false,
+        "permitExpired": true,
+        "monthsSinceExpiry": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedRuleInForce": true,
+        "renewalTimelyFiled": true,
+        "refusalNoticedBeforeExpiry": false,
+        "decisionIssued": true,
+        "permitExpired": true,
+        "monthsSinceExpiry": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedRuleInForce": true,
+        "renewalTimelyFiled": true,
+        "refusalNoticedBeforeExpiry": true,
+        "decisionIssued": false,
+        "permitExpired": true,
+        "monthsSinceExpiry": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedRuleInForce": true,
+        "renewalTimelyFiled": false,
+        "refusalNoticedBeforeExpiry": false,
+        "decisionIssued": false,
+        "permitExpired": true,
+        "monthsSinceExpiry": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedRuleInForce": false,
+        "renewalTimelyFiled": true,
+        "refusalNoticedBeforeExpiry": false,
+        "decisionIssued": false,
+        "permitExpired": true,
+        "monthsSinceExpiry": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedRuleInForce": true,
+        "renewalTimelyFiled": true,
+        "refusalNoticedBeforeExpiry": false,
+        "decisionIssued": false,
+        "permitExpired": false,
+        "monthsSinceExpiry": 0
+      },
+      "supports": false
+    }
+  ]
+}
