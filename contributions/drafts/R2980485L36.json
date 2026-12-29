@@ -1,0 +1,79 @@
+{
+  "source": "R2980485L36:2f56fb5c5f41b613f97f7b9c60e56baaaaf121a2ba1d15ff4661e87b48d44a37",
+  "quote": "רשאי העוסק לגבות מהצרכן דמי ביטול בשיעור של 5% ממחיר הטובין או מערך השירות או 100 שקלים חדשים לפי הנמוך מביניהם",
+  "effect": "The supplier may charge a cancellation fee not exceeding the lower of 5% of the price and 100 NIS.",
+  "limits": "Applies only where the consumer cancelled the purchase agreement under regulation 2; the fact cancelledUnderReg2 is an input that this draft does not derive from regulation 2. Price means the price of the goods or the value of the service, taken as a whole-shekel amount. The 'lower of' wording is read as a cap; whether the supplier may charge less, or whether a zero fee is in scope, is not settled, so feeRequested > 0 is required. Omitted: regulation 6 exclusions (which can remove the cancellation right altogether), regulation 5(b) on credit-card charges, and any other fee rules. A failed test leaves other grounds open.",
+  "facts": {
+    "cancelledUnderReg2": "Bool",
+    "price": "Nat",
+    "feeRequested": "Nat"
+  },
+  "when": "cancelledUnderReg2 and feeRequested > 0 and feeRequested * 20 <= price and feeRequested <= 100",
+  "requires": "price > 0",
+  "examples": [
+    {
+      "input": {
+        "cancelledUnderReg2": true,
+        "price": 1000,
+        "feeRequested": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cancelledUnderReg2": true,
+        "price": 1000,
+        "feeRequested": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancelledUnderReg2": true,
+        "price": 5000,
+        "feeRequested": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cancelledUnderReg2": true,
+        "price": 5000,
+        "feeRequested": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancelledUnderReg2": false,
+        "price": 1000,
+        "feeRequested": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancelledUnderReg2": true,
+        "price": 2000,
+        "feeRequested": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cancelledUnderReg2": true,
+        "price": 1000,
+        "feeRequested": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancelledUnderReg2": true,
+        "price": 10000,
+        "feeRequested": 100
+      },
+      "supports": true
+    }
+  ]
+}
