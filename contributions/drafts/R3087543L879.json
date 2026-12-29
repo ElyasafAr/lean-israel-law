@@ -1,0 +1,88 @@
+{
+  "source": "R3087543L879:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "תחילתו של רשיון לפי [[פרק זה]] היא כעבור שלושים יום מיום מתן החלטת הרשם",
+  "effect": "A compulsory license under this chapter takes effect once thirty days have passed since the registrar's decision, when the registrar set no later date and no court has suspended it.",
+  "limits": "Models only the default start rule in section 125 for licenses under this chapter. The passage says 'after thirty days' without stating how days are counted; the examples treat exactly 30 days as having passed (>= 30), which is an interpretation to verify. laterDateSet covers a later start date fixed by the registrar; it does not model the actual later date or whether it has passed. courtSuspended stands for a court ordering suspension on appeal; the mere filing of an appeal is not modeled as a suspension, and the court's power to set conditions on entry into force is not modeled. Does not cover license terms (section 126), transfer (126A), review (127), the treatment of licenses as contracts (128), or the cancellation of patents (sections 129-130). Assumes the decision date is known and the license was granted under this chapter. A failed test leaves other grounds open.",
+  "facts": {
+    "decisionIssued": "Bool",
+    "daysSinceDecision": "Nat",
+    "laterDateSet": "Bool",
+    "courtSuspended": "Bool"
+  },
+  "when": "decisionIssued and daysSinceDecision >= 30 and not laterDateSet and not courtSuspended",
+  "requires": "decisionIssued",
+  "examples": [
+    {
+      "input": {
+        "decisionIssued": true,
+        "daysSinceDecision": 30,
+        "laterDateSet": false,
+        "courtSuspended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionIssued": true,
+        "daysSinceDecision": 29,
+        "laterDateSet": false,
+        "courtSuspended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionIssued": true,
+        "daysSinceDecision": 31,
+        "laterDateSet": false,
+        "courtSuspended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionIssued": true,
+        "daysSinceDecision": 60,
+        "laterDateSet": true,
+        "courtSuspended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionIssued": true,
+        "daysSinceDecision": 60,
+        "laterDateSet": false,
+        "courtSuspended": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionIssued": false,
+        "daysSinceDecision": 30,
+        "laterDateSet": false,
+        "courtSuspended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionIssued": true,
+        "daysSinceDecision": 0,
+        "laterDateSet": false,
+        "courtSuspended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionIssued": true,
+        "daysSinceDecision": 90,
+        "laterDateSet": false,
+        "courtSuspended": false
+      },
+      "supports": true
+    }
+  ]
+}
