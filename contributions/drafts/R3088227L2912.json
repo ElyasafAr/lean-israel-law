@@ -1,0 +1,95 @@
+{
+  "source": "R3088227L2912:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "הרשם רשאי למחוק חברה ממרשמי הרשם בכפוף להוראות [[פרק זה]] אם מצא כי מתקיימים כל אלה",
+  "effect": "The Registrar may strike a company that is not a public-benefit company once all five statutory conditions are found to hold.",
+  "limits": "Covers only the Registrar's power under section 351C(a) for companies that are not public-benefit companies. Section 351C(b) changes the rule for public-benefit companies and requires the Endowments Registrar's consent; that case is excluded here, not modeled. 'Assets and debts' takes the chapter's definitions (lines 2909-2910), which exclude fees under section 44(6) and low-value items under criteria the Registrar publishes under section 351C(c). Those criteria are not in this passage, so hasAssetsOrDebts must be read as already net of them. Condition (4) combines three requirements (annual fee, three years, annual report under section 141) into one fact. Condition (5) is an 'or' (not in the tax database, or file closed), collapsed into one fact. The rule says 'may', so the conditions are necessary to the Registrar's power but do not force deletion; the Registrar still has to make the finding. Does not model the section 351D preliminary checks, the section 351E notice and 90-day objection stage that must run before actual deletion, or the consequences under section 351F. Other rules in the chapter may still block the deletion.",
+  "facts": {
+    "publicBenefit": "Bool",
+    "activeBusiness": "Bool",
+    "hasAssetsOrDebts": "Bool",
+    "flaggedOneYear": "Bool",
+    "unpaidThreeYears": "Bool",
+    "taxRecordAbsentOrClosed": "Bool"
+  },
+  "when": "not publicBenefit and not activeBusiness and not hasAssetsOrDebts and flaggedOneYear and unpaidThreeYears and taxRecordAbsentOrClosed",
+  "requires": "flaggedOneYear",
+  "examples": [
+    {
+      "input": {
+        "publicBenefit": false,
+        "activeBusiness": false,
+        "hasAssetsOrDebts": false,
+        "flaggedOneYear": true,
+        "unpaidThreeYears": true,
+        "taxRecordAbsentOrClosed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBenefit": false,
+        "activeBusiness": true,
+        "hasAssetsOrDebts": false,
+        "flaggedOneYear": true,
+        "unpaidThreeYears": true,
+        "taxRecordAbsentOrClosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefit": false,
+        "activeBusiness": false,
+        "hasAssetsOrDebts": true,
+        "flaggedOneYear": true,
+        "unpaidThreeYears": true,
+        "taxRecordAbsentOrClosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefit": false,
+        "activeBusiness": false,
+        "hasAssetsOrDebts": false,
+        "flaggedOneYear": false,
+        "unpaidThreeYears": true,
+        "taxRecordAbsentOrClosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefit": false,
+        "activeBusiness": false,
+        "hasAssetsOrDebts": false,
+        "flaggedOneYear": true,
+        "unpaidThreeYears": false,
+        "taxRecordAbsentOrClosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefit": false,
+        "activeBusiness": false,
+        "hasAssetsOrDebts": false,
+        "flaggedOneYear": true,
+        "unpaidThreeYears": true,
+        "taxRecordAbsentOrClosed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefit": true,
+        "activeBusiness": false,
+        "hasAssetsOrDebts": false,
+        "flaggedOneYear": true,
+        "unpaidThreeYears": true,
+        "taxRecordAbsentOrClosed": true
+      },
+      "supports": false
+    }
+  ]
+}
