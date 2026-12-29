@@ -1,0 +1,71 @@
+{
+  "source": "R3024580L72:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "אדם המייצר חשמל בהספק שאינו עולה על 16 מגוואט או בהספק גבוה יותר שקבעה הרשות בכללים באישור השר, ואינו מוכרו לאחר למעט מכירה כאמור בפסקת משנה (ג) או (ד)",
+  "effect": "Generating electricity at up to 16 MW, without selling it to a non-licensee outside sub-paragraphs (ג) or (ד), is exempt from the licence requirement of section 3(a).",
+  "limits": "Assumes the capacity is measured in whole MW (fractional values are not modelled). The term 'אחר' is read as any person who is not a licence holder, per the definition in the same clause. The fact saleUnderSubparaCOrD stands for whether a sale falls under sub-paragraph (ג) or (ד) and does not check those sub-paragraphs' own conditions. The regulator may set a higher capacity threshold with ministerial approval; this draft only claims that up to 16 MW suffices and says nothing about larger units. Exemption from section 3(a) only; other licence or permit requirements, storage exemptions in (ב), and the later sub-paragraphs (ה) to (ז) are not analysed. Definitions in other sections and the 2026 regulations referenced in the amendment note are not checked.",
+  "facts": {
+    "capacityMW": "Nat",
+    "soldToNonLicensee": "Bool",
+    "saleUnderSubparaCOrD": "Bool"
+  },
+  "when": "capacityMW > 0 and capacityMW <= 16 and (not soldToNonLicensee or saleUnderSubparaCOrD)",
+  "requires": "capacityMW > 0",
+  "examples": [
+    {
+      "input": {
+        "capacityMW": 10,
+        "soldToNonLicensee": false,
+        "saleUnderSubparaCOrD": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "capacityMW": 16,
+        "soldToNonLicensee": false,
+        "saleUnderSubparaCOrD": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "capacityMW": 17,
+        "soldToNonLicensee": false,
+        "saleUnderSubparaCOrD": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "capacityMW": 16,
+        "soldToNonLicensee": true,
+        "saleUnderSubparaCOrD": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "capacityMW": 16,
+        "soldToNonLicensee": true,
+        "saleUnderSubparaCOrD": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "capacityMW": 5,
+        "soldToNonLicensee": true,
+        "saleUnderSubparaCOrD": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "capacityMW": 0,
+        "soldToNonLicensee": false,
+        "saleUnderSubparaCOrD": false
+      },
+      "supports": false
+    }
+  ]
+}
