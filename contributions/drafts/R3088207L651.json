@@ -1,0 +1,63 @@
+{
+  "source": "R3088207L651:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
+  "quote": "רשאי לטעון את טענותיו, לפני ראש הרשות, בכתב או בעל פה",
+  "effect": "A violator who received a notice of intent to impose a monetary sanction may present arguments to the head of the authority within 45 days of delivery.",
+  "limits": "Counts days from delivery of the notice under §23כז; the passage does not define delivery mechanics. The head of the authority may extend the period for special reasons that must be recorded; the extension is modeled only as a Bool and the strictness of the 'special reasons' requirement is not checked. The passage leaves to the head of the authority whether arguments are written or oral; this is not modeled. The rule grants a right to argue only and does not fix the sanction outcome (§23כט) or any reduction (§23לא). If the 45 days pass without argument, §23כט(ד) treats the notice as a payment demand; that consequence is not modeled. Notices outside §23כז are not covered. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeReceived": "Bool",
+    "daysSinceDelivery": "Nat",
+    "periodExtended": "Bool"
+  },
+  "when": "noticeReceived and (daysSinceDelivery <= 45 or periodExtended)",
+  "requires": "noticeReceived",
+  "examples": [
+    {
+      "input": {
+        "noticeReceived": true,
+        "daysSinceDelivery": 30,
+        "periodExtended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "daysSinceDelivery": 45,
+        "periodExtended": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "daysSinceDelivery": 46,
+        "periodExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "daysSinceDelivery": 46,
+        "periodExtended": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeReceived": false,
+        "daysSinceDelivery": 10,
+        "periodExtended": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceived": true,
+        "daysSinceDelivery": 0,
+        "periodExtended": false
+      },
+      "supports": true
+    }
+  ]
+}
