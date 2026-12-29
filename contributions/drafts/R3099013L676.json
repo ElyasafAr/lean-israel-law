@@ -1,0 +1,79 @@
+{
+  "source": "R3099013L676:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "יחול צו העיקול על נכסי החייב הנמצאים בכל אחד מסניפי התאגיד הבנקאי, במועד שבו הגיעה הודעה על צו העיקול ממרכז התאגיד הבנקאי לסניף האמור, או בתום שלושה ימי עסקים מיום המצאת צו העיקול למרכז התאגיד הבנקאי, לפי המוקדם",
+  "effect": "Once three business days have passed since the order was served on a bank's central office, the order covers the debtor's assets at every branch of that bank.",
+  "limits": "Uses only the three-business-day prong, which is a sufficient condition: under the rule the order can attach earlier, when notice reaches the relevant branch, and this draft does not model that earlier trigger. Assumes the bank is a banking corporation as defined in section 1 of the Banking (Licensing) Law, that it has branches at the time of service, and that service was made on the main office or registered office. Does not cover service on a single branch under subsection (ב), nor the separate rule for management companies in section 45ב. 'Business day' is not defined in the passage and is taken as an input. Does not decide whether particular assets are located at a particular branch, nor the consequences for a third party who fails to comply (sections 46 and 48).",
+  "facts": {
+    "bankCorporation": "Bool",
+    "hasBranches": "Bool",
+    "servedAtCentral": "Bool",
+    "businessDaysSinceCentral": "Nat"
+  },
+  "when": "bankCorporation and hasBranches and servedAtCentral and businessDaysSinceCentral >= 3",
+  "requires": "bankCorporation",
+  "examples": [
+    {
+      "input": {
+        "bankCorporation": true,
+        "hasBranches": true,
+        "servedAtCentral": true,
+        "businessDaysSinceCentral": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankCorporation": true,
+        "hasBranches": true,
+        "servedAtCentral": true,
+        "businessDaysSinceCentral": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankCorporation": true,
+        "hasBranches": true,
+        "servedAtCentral": true,
+        "businessDaysSinceCentral": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankCorporation": true,
+        "hasBranches": true,
+        "servedAtCentral": true,
+        "businessDaysSinceCentral": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankCorporation": true,
+        "hasBranches": true,
+        "servedAtCentral": false,
+        "businessDaysSinceCentral": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankCorporation": false,
+        "hasBranches": true,
+        "servedAtCentral": true,
+        "businessDaysSinceCentral": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankCorporation": true,
+        "hasBranches": false,
+        "servedAtCentral": true,
+        "businessDaysSinceCentral": 3
+      },
+      "supports": false
+    }
+  ]
+}
