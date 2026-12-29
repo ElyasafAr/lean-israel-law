@@ -15,6 +15,8 @@ function sharingChoice(d){
 function treatmentPanel(r){
  const p=r.precedents;
  if(!p)return '';
+ if(!staff&&!p.count&&!p.partial&&!p.missing.length&&!p.shared&&!r.linksOnly)
+   return `<small>${t('No earlier decisions found in this collection.','לא נמצאו במאגר פסקי דין קודמים להשוואה.')}</small>`;
  const kinds={
    builds_on:t('Builds on','ממשיך או מרחיב'),
    limits:t('Limits or distinguishes','מצמצם או מאבחן'),
@@ -46,10 +48,7 @@ function treatmentPanel(r){
 
 function earlierResults(r){
  const m=r.comparison;
- const actions=r.confirmation?`<b>${t('Contributor confirmed','אושר על ידי התורם')}</b>`:staff?'':`<form class="row" data-effects="${r.id}">
- <button type="submit" class="primary" value="match">${t('This matches my view','הניתוח תואם את עמדתי')}</button>
- ${btn('edit:'+r.id,t('Correct and check again','תיקון ובדיקה חוזרת'))}</form>`;
- if(m.linksOnly)return `<div class="note">${t('Review the citation and proposed links only. A single executable change could not be established. No Lean example was generated.','בדיקת אסמכתה וקשרים בלבד. הטקסט אינו מבסס שינוי יחיד שניתן להריץ. לא נוצרה דוגמה ב־Lean.')}</div>${actions}`;
+ if(m.linksOnly)return `<div class="note">${t('Review the citation and proposed links only. A single executable change could not be established. No Lean example was generated.','בדיקת אסמכתה וקשרים בלבד. הטקסט אינו מבסס שינוי יחיד שניתן להריץ. לא נוצרה דוגמה ב־Lean.')}</div>`;
  const v=b=>b===null?t('Unknown','לא ידוע'):b?t('Yes','כן'):t('No','לא');
  return `<section class="stack rule">
  <h2>${t('Test the earlier ruling’s conclusion','בחינת המסקנה של הפסיקה הקודמת')}</h2>
@@ -59,5 +58,5 @@ function earlierResults(r){
  <table class="effects"><thead><tr><th>${t('Earlier ground applies','העילה הקודמת חלה')}</th><th>${t('New findings','תנאים חדשים')}</th><th>${t('Still applies','עדיין חלה')}</th></tr></thead>
  <tbody>${m.cases.map(c=>`<tr><th scope="row">${v(c.original)}</th><td>${c.values.map((x,i)=>`${i+1} · ${v(x)}`).join('<br>')}</td><td>${v(c.result)}</td></tr>`).join('')}</tbody></table>
  <details><summary>${t('Statutory source and Lean check','מקור החוק ובדיקת Lean')}</summary><p dir="rtl">${esc(m.quote)}</p><pre class="entry" dir="ltr">${esc(m.code)}</pre></details>
- ${actions}</section>`;
+ </section>`;
 }

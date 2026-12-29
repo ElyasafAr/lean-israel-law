@@ -111,6 +111,11 @@ def comparison(service, record):
         if "interpretation" not in record:
             return None
         return gantz_ai.candidate(service, record)[1]
+    if record["track"] == "link" and record["position"] == "note":
+        info, _ = layers.read(service, record["target"])
+        require(all(record[k] == info[k] for k in ("source", "draft")), "Stale draft.", 409)
+        fields = {k: v for k, v in record.items() if k not in ("proposal", "confirmation")}
+        return dict(noteOnly=True, digest=precedents.digest(fields))
     if structured(record):
         return layers.candidate(service, record)[1]
     if eligible(record):
@@ -156,8 +161,7 @@ def listing(service, owner, staff=False, before="", section=""):
         if staff:
             require(db.execute("SELECT 1 FROM opinion_staff WHERE owner=?", (owner,)).fetchone(),
                     "Reviewer access required.", 403)
-            where, args = ("owner<>? AND (track!='opinion' OR reviewer IS NOT NULL OR "
-                           "json_extract(payload,'$.confirmation.answer')='match')"), [owner]
+            where = "owner<>? AND id IN (SELECT id FROM submitted_opinions)"
         if section:
             require(section in service.queue, "Unknown section.", 404)
             where += " AND (target=? OR (target=? AND track='judgment'))"
@@ -183,8 +187,9 @@ def write(service, owner, data, identifier=None, action=None):
                         "Reviewer access required.", 403)
                 require(row and row[0] != owner, "Cannot review this opinion.", 403)
                 current = json.loads(row[4])
-                if current["track"] == "opinion":
-                    require(action == "triage" and current.get("confirmation", {}).get("answer") == "match",
+                if current["track"] in ("opinion", "link"):
+                    require(current.get("confirmation", {}).get("answer") == "match"
+                            and (action == "triage" or (current["track"] == "link" and action == "verify")),
                             "Confirm before review.", 403)
             else:
                 require(row and row[0] == owner, "Opinion unavailable.", 404)
@@ -233,7 +238,7 @@ def write(service, owner, data, identifier=None, action=None):
             else:
                 require(record.get("proposal") == model["digest"] and "confirmation" not in record,
                         "No outstanding proposal.", 409)
-                if record["position"] == "infer":
+                if record["track"] in ("opinion", "link"):
                     answers = ("match",)
                 else:
                     answers = ("required", "evidence", "revise") if eligible(record) else ("match", "revise")
@@ -267,6 +272,10 @@ def write(service, owner, data, identifier=None, action=None):
                 require(getattr(service, "gantz_ai", False), "Local model unavailable.", 409)
                 require(any("א" <= c <= "ת" for c in record["opinion"]), "Enter a Hebrew opinion.")
                 state = "checking"
+            elif record["track"] == "link" and record["position"] == "note":
+                # Citation-only notes still need an explicit, version-bound send.
+                record["proposal"] = comparison(service, record)["digest"]
+                state = "model_review"
             elif structured(record):
                 state = "checking"
             elif eligible(record) and getattr(service, "gantz", None):
