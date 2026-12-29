@@ -1,0 +1,63 @@
+{
+  "source": "R3079189L1408:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "המבטח ישלם לקופת החולים את סכום התשלום שנדרש בהודעת התשלום בתוך 90 ימים ממועד קבלת ההודעה",
+  "effect": "A payment of the full amount named in the payment notice, made within 90 days of the insurer receiving the notice, meets the insurer's payment deadline under this subsection.",
+  "limits": "Assumes the notice was sent under §78כז(ג) and the insurer is the one it binds. The text says 'ימים' without specifying calendar or business days, so the counting convention is unresolved; this draft treats the count as the number of days after receipt, as written. Does not cover the amount itself: under §78כז(ה) the amount may be split among several insurers, and under §78כח the insurer may challenge the notice. Per §78כח(ב), filing an appeal does not suspend payment, so the deadline still runs. Does not model consequences of late payment, which are not in this passage.",
+  "facts": {
+    "noticeReceivedByInsurer": "Bool",
+    "paidDaysAfterNotice": "Nat",
+    "paidFullNoticeAmount": "Bool"
+  },
+  "when": "noticeReceivedByInsurer and paidDaysAfterNotice <= 90 and paidFullNoticeAmount",
+  "requires": "noticeReceivedByInsurer",
+  "examples": [
+    {
+      "input": {
+        "noticeReceivedByInsurer": true,
+        "paidDaysAfterNotice": 90,
+        "paidFullNoticeAmount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeReceivedByInsurer": true,
+        "paidDaysAfterNotice": 91,
+        "paidFullNoticeAmount": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceivedByInsurer": true,
+        "paidDaysAfterNotice": 0,
+        "paidFullNoticeAmount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeReceivedByInsurer": true,
+        "paidDaysAfterNotice": 30,
+        "paidFullNoticeAmount": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceivedByInsurer": false,
+        "paidDaysAfterNotice": 10,
+        "paidFullNoticeAmount": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeReceivedByInsurer": true,
+        "paidDaysAfterNotice": 89,
+        "paidFullNoticeAmount": false
+      },
+      "supports": false
+    }
+  ]
+}
