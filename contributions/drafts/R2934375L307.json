@@ -1,0 +1,107 @@
+{
+  "source": "R2934375L307:f7689bf096145098eb633beae2ef3f06648803316d53d6826aea1d2b9322b459",
+  "quote": "ואולם לא יוסמך לכך בן משפחתו שלצד בהליך או כל אדם מטעמו, למעט עורך דינו אם זה הסכים לכך",
+  "effect": "A relative or agent of a party cannot be authorized to serve documents under this section, except the party's lawyer who agreed.",
+  "limits": "Applies only to documents under this law served under section 9 by written authorization of the court or court administrator. The text does not define 'relative' (בן משפחה) or 'anyone on his behalf' (כל אדם מטעמו); the draft treats them as opaque facts supplied by the user. Reads 'agent' as any person acting for the party, which is an interpretive choice. The lawyer exception is read as carving the lawyer out of the whole prohibition, so a lawyer who is also a relative and agreed is treated as allowed; the text does not state this expressly. The text does not say whether the lawyer's agreement must be in writing, so lawyerAgreed is a plain Bool. Does not model the clerk route, validity of service, consequences of defective service, or other service rules in the statute or regulations. A failed test leaves other grounds open. Consent given by a different lawyer does not exempt a server who is not the party’s lawyer.",
+  "facts": {
+    "documentUnderThisLaw": "Bool",
+    "serverIsRelative": "Bool",
+    "serverActsForParty": "Bool",
+    "serverIsLawyerOfParty": "Bool",
+    "lawyerAgreed": "Bool"
+  },
+  "when": "documentUnderThisLaw and (serverIsRelative or serverActsForParty) and not (serverIsLawyerOfParty and lawyerAgreed)",
+  "requires": "serverIsRelative or serverActsForParty",
+  "examples": [
+    {
+      "input": {
+        "documentUnderThisLaw": true,
+        "serverIsRelative": true,
+        "serverActsForParty": false,
+        "serverIsLawyerOfParty": false,
+        "lawyerAgreed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "documentUnderThisLaw": true,
+        "serverIsRelative": false,
+        "serverActsForParty": false,
+        "serverIsLawyerOfParty": false,
+        "lawyerAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentUnderThisLaw": true,
+        "serverIsRelative": false,
+        "serverActsForParty": true,
+        "serverIsLawyerOfParty": false,
+        "lawyerAgreed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "documentUnderThisLaw": true,
+        "serverIsRelative": false,
+        "serverActsForParty": true,
+        "serverIsLawyerOfParty": true,
+        "lawyerAgreed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentUnderThisLaw": true,
+        "serverIsRelative": false,
+        "serverActsForParty": true,
+        "serverIsLawyerOfParty": true,
+        "lawyerAgreed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "documentUnderThisLaw": true,
+        "serverIsRelative": true,
+        "serverActsForParty": true,
+        "serverIsLawyerOfParty": true,
+        "lawyerAgreed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentUnderThisLaw": true,
+        "serverIsRelative": true,
+        "serverActsForParty": false,
+        "serverIsLawyerOfParty": true,
+        "lawyerAgreed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "documentUnderThisLaw": false,
+        "serverIsRelative": true,
+        "serverActsForParty": false,
+        "serverIsLawyerOfParty": false,
+        "lawyerAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentUnderThisLaw": true,
+        "serverIsRelative": true,
+        "serverActsForParty": false,
+        "serverIsLawyerOfParty": false,
+        "lawyerAgreed": true
+      },
+      "supports": true
+    }
+  ]
+}
