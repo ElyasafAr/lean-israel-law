@@ -1,0 +1,97 @@
+{
+  "source": "R3038378L949:68581dafdadd161cb13352b16043f65949d24740498cb31e9e971a5312718a4a",
+  "quote": "לא מחק את המידע הפיננסי על אודות לקוח שקיבל מנותן השירות בתוך 30 ימים מיום קבלת המידע כאמור, בניגוד להוראות [[סעיף 29(ג)(4)]].",
+  "effect": "Keeping a customer's financial information received from an information provider for more than 30 days without deleting it is a violation under item 4 of Schedule 9.",
+  "limits": "The passage only defines the violation for administrative enforcement (Schedule 9, item 4). It does not state the content of section 29(c)(4), so the deletion duty is assumed to apply when deletionRequired is true; any exceptions to that duty in section 29 are not modeled. The reading of 'within 30 days' is that a record undeleted at exactly day 30 is not yet a violation, so the rule uses strictly more than 30 days. The date of receipt is assumed to be known and counted in days. Partial deletion, backups and archival copies are not addressed. The passage does not decide liability, penalty, or which authority enforces it (see Schedule 10 and section 52). A failed test leaves other grounds open.",
+  "facts": {
+    "financialBody": "Bool",
+    "customerDataFromProvider": "Bool",
+    "deletionRequired": "Bool",
+    "deleted": "Bool",
+    "daysSinceReceipt": "Nat"
+  },
+  "when": "financialBody and customerDataFromProvider and deletionRequired and not deleted and daysSinceReceipt > 30",
+  "requires": "daysSinceReceipt > 30",
+  "examples": [
+    {
+      "input": {
+        "financialBody": true,
+        "customerDataFromProvider": true,
+        "deletionRequired": true,
+        "deleted": false,
+        "daysSinceReceipt": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financialBody": true,
+        "customerDataFromProvider": true,
+        "deletionRequired": true,
+        "deleted": false,
+        "daysSinceReceipt": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialBody": true,
+        "customerDataFromProvider": true,
+        "deletionRequired": true,
+        "deleted": true,
+        "daysSinceReceipt": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialBody": false,
+        "customerDataFromProvider": true,
+        "deletionRequired": true,
+        "deleted": false,
+        "daysSinceReceipt": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialBody": true,
+        "customerDataFromProvider": false,
+        "deletionRequired": true,
+        "deleted": false,
+        "daysSinceReceipt": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialBody": true,
+        "customerDataFromProvider": true,
+        "deletionRequired": false,
+        "deleted": false,
+        "daysSinceReceipt": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialBody": true,
+        "customerDataFromProvider": true,
+        "deletionRequired": true,
+        "deleted": false,
+        "daysSinceReceipt": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financialBody": true,
+        "customerDataFromProvider": true,
+        "deletionRequired": true,
+        "deleted": true,
+        "daysSinceReceipt": 31
+      },
+      "supports": false
+    }
+  ]
+}
