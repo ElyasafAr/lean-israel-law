@@ -1,0 +1,71 @@
+{
+  "source": "R3088227L2036:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "כך שלאחר הרכישה תהיה לו החזקה של למעלה מתשעים אחוזים ממניות החברה הציבורית או מסוג המניות, אלא בדרך של הצעת רכש לכלל המניות או לסוג המניות",
+  "effect": "A purchase that would leave the buyer holding more than 90 percent of a public company, outside a full tender offer, is prohibited.",
+  "limits": "Models only the first sentence of §336(א). Assumes the company is a public company as defined elsewhere in the Act; that definition is not modeled. The percentage is treated as the holding of the whole company; class-level holdings under the 'or of a class of shares' wording are not modeled. resultingPercent must be the post-purchase holding rounded up to a whole percent, because the test is strictly above 90 and Nat cannot represent fractions. 'viaFullTenderOffer' is a single flag: it assumes the offer is a valid full tender offer under §336 and the other sections, and does not check acceptance rules, §336(ג) grandfathering conditions, or §337 forced sale. §336(ג) lets a holder who was above 90 percent on 1 February 2000 buy more only through a full tender offer, so it does not change the conclusion here. Related-party aggregation and voting-right counting are not modeled. §336(ב) (no further purchases while above 90 percent) and §340 (consequences of prohibited purchases) are omitted. The requires condition is a separate necessary condition; the input range above 100 percent is not excluded by the rule and is left to the caller. A failed test leaves other grounds open.",
+  "facts": {
+    "isPublicCompany": "Bool",
+    "resultingPercent": "Nat",
+    "viaFullTenderOffer": "Bool"
+  },
+  "when": "isPublicCompany and resultingPercent > 90 and not viaFullTenderOffer",
+  "requires": "isPublicCompany",
+  "examples": [
+    {
+      "input": {
+        "isPublicCompany": true,
+        "resultingPercent": 95,
+        "viaFullTenderOffer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicCompany": true,
+        "resultingPercent": 90,
+        "viaFullTenderOffer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicCompany": true,
+        "resultingPercent": 91,
+        "viaFullTenderOffer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicCompany": true,
+        "resultingPercent": 100,
+        "viaFullTenderOffer": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicCompany": true,
+        "resultingPercent": 95,
+        "viaFullTenderOffer": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicCompany": false,
+        "resultingPercent": 95,
+        "viaFullTenderOffer": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicCompany": true,
+        "resultingPercent": 85,
+        "viaFullTenderOffer": false
+      },
+      "supports": false
+    }
+  ]
+}
