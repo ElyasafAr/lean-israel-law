@@ -1,0 +1,106 @@
+{
+  "source": "R2966913L161:d6cbc333c3b899b0fefa222b1ad6ac1255d93f2680a8415419384299a95b95b7",
+  "quote": "מי שקבל דרישה להתייצב כאמור בסעיף קטן (ב) ולא עשה כן, ולא הראה טעם צודק לכך, דינו - קנס.",
+  "effect": "A person who received a valid demand to appear under §18א(ב) and did not appear, without showing just cause, is liable to a fine.",
+  "limits": "Models only the liability conclusion in §18א(ד). The fine amount is not stated here and is set by general penal law, which is not modelled. Liability is not conviction; prosecution and proof are assumed. 'Valid demand' stands for the form requirements in §18א(ב): written, signed by the committee chair, copy of the report attached, and delivered at least ten days before the appearance date. Assumes the committee demand was adopted by a majority of its members. The invitation under §18א(א) is modelled as the 'invited' fact because §18א(ב) applies only to a person who was invited and did not appear. 'Just cause' is treated as a Bool fact; its legal standard is not modelled. Exemptions in §18א(ה) (President of the State, Speaker of the Knesset, judicial officer in a judicial matter) are modelled as one 'exempt' fact without checking their scope. Mental state, defences, and whether the demand was within the report's scope are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "invited": "Bool",
+    "demandFormValid": "Bool",
+    "noticeDays": "Nat",
+    "exempt": "Bool",
+    "appeared": "Bool",
+    "justCauseShown": "Bool"
+  },
+  "when": "invited and demandFormValid and noticeDays >= 10 and not exempt and not appeared and not justCauseShown",
+  "requires": "invited",
+  "examples": [
+    {
+      "input": {
+        "invited": true,
+        "demandFormValid": true,
+        "noticeDays": 10,
+        "exempt": false,
+        "appeared": false,
+        "justCauseShown": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invited": true,
+        "demandFormValid": true,
+        "noticeDays": 9,
+        "exempt": false,
+        "appeared": false,
+        "justCauseShown": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invited": true,
+        "demandFormValid": true,
+        "noticeDays": 14,
+        "exempt": false,
+        "appeared": false,
+        "justCauseShown": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invited": true,
+        "demandFormValid": true,
+        "noticeDays": 10,
+        "exempt": false,
+        "appeared": true,
+        "justCauseShown": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invited": true,
+        "demandFormValid": true,
+        "noticeDays": 10,
+        "exempt": false,
+        "appeared": false,
+        "justCauseShown": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invited": true,
+        "demandFormValid": true,
+        "noticeDays": 10,
+        "exempt": true,
+        "appeared": false,
+        "justCauseShown": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invited": false,
+        "demandFormValid": true,
+        "noticeDays": 10,
+        "exempt": false,
+        "appeared": false,
+        "justCauseShown": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invited": true,
+        "demandFormValid": false,
+        "noticeDays": 10,
+        "exempt": false,
+        "appeared": false,
+        "justCauseShown": false
+      },
+      "supports": false
+    }
+  ]
+}
