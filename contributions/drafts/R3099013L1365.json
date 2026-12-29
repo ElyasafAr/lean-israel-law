@@ -1,0 +1,127 @@
+{
+  "source": "R3099013L1365:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(ד) עד להחלטה בבקשת האיחוד, ישלם החייב סכום נוסף בגובה השיעור שציין כאמור בסעיף קטן (ב), מדי חודש בחודשו, אלא אם כן קבע רשם ההוצאה לפועל אחרת, מטעמים שיירשמו.",
+  "effect": "החייב לא שילם את התשלום החודשי שהיה עליו לשלם עד להחלטה בבקשת האיחוד.",
+  "limits": "נבדק רק סעיף קטן (ד). consolidationRequested מציין שהחייב הגיש בקשת איחוד וציין בה שיעור תשלום חודשי. decisionPending מציין שבמועד שבו היה על החייב לשלם טרם ניתנה החלטה בבקשה. monthlyPaymentDatePassed מציין שהמועד לתשלום בעד החודש הנבדק חלף; יום התשלום בחודש נקבע מחוץ למודל. paidAgorot הוא הסכום ששולם בעד אותו חודש, ו-statedRateAgorot השיעור שהחייב ציין בבקשתו, באגורות. registrarSetOtherwise מציין שהרשם קבע אחרת מטעמים שנרשמו. התשלום הראשון, עם הגשת הבקשה, אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "consolidationRequested": "Bool",
+    "decisionPending": "Bool",
+    "monthlyPaymentDatePassed": "Bool",
+    "paidAgorot": "Nat",
+    "statedRateAgorot": "Nat",
+    "registrarSetOtherwise": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "consolidationRequested and decisionPending and monthlyPaymentDatePassed and (paidAgorot < statedRateAgorot) and not registrarSetOtherwise and not otherArrangement",
+  "requires": "consolidationRequested",
+  "examples": [
+    {
+      "input": {
+        "consolidationRequested": true,
+        "decisionPending": true,
+        "monthlyPaymentDatePassed": true,
+        "paidAgorot": 49999,
+        "statedRateAgorot": 50000,
+        "registrarSetOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidationRequested": false,
+        "decisionPending": true,
+        "monthlyPaymentDatePassed": true,
+        "paidAgorot": 49999,
+        "statedRateAgorot": 50000,
+        "registrarSetOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationRequested": true,
+        "decisionPending": false,
+        "monthlyPaymentDatePassed": true,
+        "paidAgorot": 49999,
+        "statedRateAgorot": 50000,
+        "registrarSetOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationRequested": true,
+        "decisionPending": true,
+        "monthlyPaymentDatePassed": false,
+        "paidAgorot": 49999,
+        "statedRateAgorot": 50000,
+        "registrarSetOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationRequested": true,
+        "decisionPending": true,
+        "monthlyPaymentDatePassed": true,
+        "paidAgorot": 49999,
+        "statedRateAgorot": 50000,
+        "registrarSetOtherwise": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationRequested": true,
+        "decisionPending": true,
+        "monthlyPaymentDatePassed": true,
+        "paidAgorot": 49999,
+        "statedRateAgorot": 50000,
+        "registrarSetOtherwise": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationRequested": true,
+        "decisionPending": true,
+        "monthlyPaymentDatePassed": true,
+        "paidAgorot": 50000,
+        "statedRateAgorot": 50000,
+        "registrarSetOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationRequested": true,
+        "decisionPending": true,
+        "monthlyPaymentDatePassed": true,
+        "paidAgorot": 50001,
+        "statedRateAgorot": 50000,
+        "registrarSetOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidationRequested": true,
+        "decisionPending": true,
+        "monthlyPaymentDatePassed": true,
+        "paidAgorot": 0,
+        "statedRateAgorot": 50000,
+        "registrarSetOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
