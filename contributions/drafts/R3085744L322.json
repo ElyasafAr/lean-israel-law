@@ -1,0 +1,71 @@
+{
+  "source": "R3085744L322:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "לא יעלה על שני שלישים ממספרם הכולל של חברי ועדת ההשקעות של מנהל הקרן",
+  "effect": "The fund manager's investment committee meets the two-thirds cap on members who also sit on another investment management company's committee.",
+  "limits": "Counts distinct individuals who serve concurrently on the investment committee of another investment management company. Assumes the committee was appointed under §20(א). The quote covers only the total-membership cap in §20(ב1); it does not cover the meeting-level cap in §20(ד), the two-other-companies limit in §20(ב2), the monthly meeting rule in §20(ג), or the cross-reference to §19(ג). The passage does not state a consequence for breach, and this draft does not model one. The comparison is exact with no rounding rule stated. Whether 'belongs to another company's committee' is read as holding a seat at the time of the count is an unresolved reading.",
+  "facts": {
+    "committeeAppointed": "Bool",
+    "dualRoleMembers": "Nat",
+    "totalMembers": "Nat"
+  },
+  "when": "committeeAppointed and totalMembers > 0 and dualRoleMembers * 3 <= totalMembers * 2",
+  "requires": "totalMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "committeeAppointed": true,
+        "dualRoleMembers": 2,
+        "totalMembers": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeAppointed": true,
+        "dualRoleMembers": 3,
+        "totalMembers": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeAppointed": true,
+        "dualRoleMembers": 4,
+        "totalMembers": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeAppointed": true,
+        "dualRoleMembers": 5,
+        "totalMembers": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeAppointed": true,
+        "dualRoleMembers": 3,
+        "totalMembers": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeAppointed": true,
+        "dualRoleMembers": 0,
+        "totalMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeAppointed": false,
+        "dualRoleMembers": 1,
+        "totalMembers": 3
+      },
+      "supports": false
+    }
+  ]
+}
