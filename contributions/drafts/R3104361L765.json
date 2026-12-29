@@ -1,0 +1,106 @@
+{
+  "source": "R3104361L765:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "ייחשב כשותף לעבירה וניתן להרשיעו בה, אם לא הוכיח אחד משני אלה:",
+  "effect": "A bank director or general manager may be convicted as an accomplice to the entity's offense.",
+  "limits": "Covers only directors and general managers of a bank or a stable payment-service licensee. The institutional-investor branch (offenses under section 49(b)) is not modeled, so the entityIsBankOrPaymentLicensee fact is false for those cases and the rule is not tested there. Both defenses are burdens on the accused (the text says 'unless he proved'). The first defense is modeled as committed without knowledge AND the role did not require knowing; the second requires taking all possible means after learning of the impending offense, which is modeled only as a single Bool, so the sufficiency of the measures taken is not assessed. The rule does not decide whether the entity actually committed the offense, the offense elements, the sentence, or liability of other officers or employees. Assumes the entity's offense under this law is established. A failed test leaves other grounds open.",
+  "facts": {
+    "isDirectorOrGM": "Bool",
+    "entityIsBankOrPaymentLicensee": "Bool",
+    "entityOffenseUnderLaw": "Bool",
+    "committedWithoutKnowledge": "Bool",
+    "roleRequiredKnowing": "Bool",
+    "tookAllMeansAfterWarning": "Bool"
+  },
+  "when": "isDirectorOrGM and entityIsBankOrPaymentLicensee and entityOffenseUnderLaw and not (committedWithoutKnowledge and not roleRequiredKnowing) and not tookAllMeansAfterWarning",
+  "requires": "entityOffenseUnderLaw",
+  "examples": [
+    {
+      "input": {
+        "isDirectorOrGM": true,
+        "entityIsBankOrPaymentLicensee": true,
+        "entityOffenseUnderLaw": true,
+        "committedWithoutKnowledge": false,
+        "roleRequiredKnowing": false,
+        "tookAllMeansAfterWarning": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDirectorOrGM": true,
+        "entityIsBankOrPaymentLicensee": true,
+        "entityOffenseUnderLaw": true,
+        "committedWithoutKnowledge": true,
+        "roleRequiredKnowing": false,
+        "tookAllMeansAfterWarning": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrGM": true,
+        "entityIsBankOrPaymentLicensee": true,
+        "entityOffenseUnderLaw": true,
+        "committedWithoutKnowledge": true,
+        "roleRequiredKnowing": true,
+        "tookAllMeansAfterWarning": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDirectorOrGM": true,
+        "entityIsBankOrPaymentLicensee": true,
+        "entityOffenseUnderLaw": true,
+        "committedWithoutKnowledge": false,
+        "roleRequiredKnowing": false,
+        "tookAllMeansAfterWarning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrGM": true,
+        "entityIsBankOrPaymentLicensee": true,
+        "entityOffenseUnderLaw": true,
+        "committedWithoutKnowledge": false,
+        "roleRequiredKnowing": true,
+        "tookAllMeansAfterWarning": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrGM": false,
+        "entityIsBankOrPaymentLicensee": true,
+        "entityOffenseUnderLaw": true,
+        "committedWithoutKnowledge": false,
+        "roleRequiredKnowing": false,
+        "tookAllMeansAfterWarning": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrGM": true,
+        "entityIsBankOrPaymentLicensee": false,
+        "entityOffenseUnderLaw": true,
+        "committedWithoutKnowledge": false,
+        "roleRequiredKnowing": false,
+        "tookAllMeansAfterWarning": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDirectorOrGM": true,
+        "entityIsBankOrPaymentLicensee": true,
+        "entityOffenseUnderLaw": false,
+        "committedWithoutKnowledge": false,
+        "roleRequiredKnowing": false,
+        "tookAllMeansAfterWarning": false
+      },
+      "supports": false
+    }
+  ]
+}
