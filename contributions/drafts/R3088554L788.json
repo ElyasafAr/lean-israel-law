@@ -1,0 +1,106 @@
+{
+  "source": "R3088554L788:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "מניין חוקי כעבור מחצית השעה לאחר המועד שנקבע לה, תתקיים האסיפה בכל מספר משתתפים שהוא, אלא אם כן נקבעה דרישה אחרת בחוק זה.",
+  "effect": "The adjourned meeting is held despite the lack of a quorum, whatever the number of attendees.",
+  "limits": "Covers only subsection (א), the quorum rule for an adjourned meeting under §35יב13 that was not convened on holders' demand. Subsection (ב) is excluded: a meeting convened on holders' demand under §35יב1(א) needs the number required to convene under that section. §35יב19 lets the trust deed vary §35יב14(א), so trustDeedOverride is a separate gate. otherRequirementInAct models the 'unless another requirement is set in this law' clause. Assumes the half-hour has elapsed without a quorum. Does not model vote counting, the chair's role, or what counts as a quorum for an adjourned meeting; the passage relies on §35יב13 for that, so quorumReached is read as the quorum that §35יב13 sets. This reading is unresolved in the source excerpt.",
+  "facts": {
+    "adjournedMeeting": "Bool",
+    "halfHourPassed": "Bool",
+    "quorumReached": "Bool",
+    "convenedOnHoldersDemand": "Bool",
+    "otherRequirementInAct": "Bool",
+    "trustDeedOverride": "Bool"
+  },
+  "when": "adjournedMeeting and halfHourPassed and not quorumReached and not convenedOnHoldersDemand and not otherRequirementInAct and not trustDeedOverride",
+  "requires": "halfHourPassed",
+  "examples": [
+    {
+      "input": {
+        "adjournedMeeting": true,
+        "halfHourPassed": true,
+        "quorumReached": false,
+        "convenedOnHoldersDemand": false,
+        "otherRequirementInAct": false,
+        "trustDeedOverride": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "adjournedMeeting": false,
+        "halfHourPassed": true,
+        "quorumReached": false,
+        "convenedOnHoldersDemand": false,
+        "otherRequirementInAct": false,
+        "trustDeedOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adjournedMeeting": true,
+        "halfHourPassed": false,
+        "quorumReached": false,
+        "convenedOnHoldersDemand": false,
+        "otherRequirementInAct": false,
+        "trustDeedOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adjournedMeeting": true,
+        "halfHourPassed": true,
+        "quorumReached": true,
+        "convenedOnHoldersDemand": false,
+        "otherRequirementInAct": false,
+        "trustDeedOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adjournedMeeting": true,
+        "halfHourPassed": true,
+        "quorumReached": false,
+        "convenedOnHoldersDemand": true,
+        "otherRequirementInAct": false,
+        "trustDeedOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adjournedMeeting": true,
+        "halfHourPassed": true,
+        "quorumReached": false,
+        "convenedOnHoldersDemand": false,
+        "otherRequirementInAct": true,
+        "trustDeedOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adjournedMeeting": true,
+        "halfHourPassed": true,
+        "quorumReached": false,
+        "convenedOnHoldersDemand": false,
+        "otherRequirementInAct": false,
+        "trustDeedOverride": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "adjournedMeeting": true,
+        "halfHourPassed": true,
+        "quorumReached": false,
+        "convenedOnHoldersDemand": true,
+        "otherRequirementInAct": true,
+        "trustDeedOverride": true
+      },
+      "supports": false
+    }
+  ]
+}
