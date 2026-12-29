@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L133:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "אינו זכאי להיכלל ברשימת מועמדים ולהיבחר חבר המועצה מי שנידון בפסק דין סופי לעונש מאסר בפועל לתקופה העולה על שלושה חודשים וביום הגשת רשימת המועמדים טרם עברו שבע שנים מהיום שגמר לשאת את עונש המאסר בפועל, אלא אם כן קבע יושב ראש ועדת הבחירות המרכזית כי אין עם העבירה שבה הורשע, בנסיבות הענין, משום קלון.",
+  "effect": "A candidate with a final prison sentence over three months, fewer than seven completed years since finishing it on the filing day, and no moral-turpitude waiver is ineligible to be listed or elected.",
+  "limits": "Models only the disqualification in section 19(b) for a final sentence of actual imprisonment over three months, with fewer than seven completed years since serving it on the filing day. waiverGranted stands for either the Central Elections Committee chairman's finding of no moral turpitude under 19(b) or the court's finding under 19(d). Section 19(c) (sentence becoming final after filing) is not modeled. Section 19(e) defines actual imprisonment as the aggregate consecutive term, including activated suspended sentences; the model takes sentenceMonths as that aggregate in whole months and does not model fractional months or exact days (yearsSinceServed counts completed years). Ignores the other eligibility conditions in 19(a), 19(a2), the procedure in section 19A, and later amendments. Assumes the filing day is the reference date. Examples are fictional.",
+  "facts": {
+    "finalPrisonSentence": "Bool",
+    "sentenceMonths": "Nat",
+    "yearsSinceServed": "Nat",
+    "waiverGranted": "Bool"
+  },
+  "when": "finalPrisonSentence and sentenceMonths > 3 and yearsSinceServed < 7 and not waiverGranted",
+  "requires": "finalPrisonSentence",
+  "examples": [
+    {
+      "input": {
+        "finalPrisonSentence": true,
+        "sentenceMonths": 4,
+        "yearsSinceServed": 6,
+        "waiverGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalPrisonSentence": true,
+        "sentenceMonths": 3,
+        "yearsSinceServed": 1,
+        "waiverGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalPrisonSentence": true,
+        "sentenceMonths": 4,
+        "yearsSinceServed": 7,
+        "waiverGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalPrisonSentence": true,
+        "sentenceMonths": 4,
+        "yearsSinceServed": 2,
+        "waiverGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalPrisonSentence": false,
+        "sentenceMonths": 12,
+        "yearsSinceServed": 0,
+        "waiverGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "finalPrisonSentence": true,
+        "sentenceMonths": 12,
+        "yearsSinceServed": 0,
+        "waiverGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "finalPrisonSentence": true,
+        "sentenceMonths": 1,
+        "yearsSinceServed": 0,
+        "waiverGranted": false
+      },
+      "supports": false
+    }
+  ]
+}
