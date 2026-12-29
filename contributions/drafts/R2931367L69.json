@@ -1,0 +1,223 @@
+{
+  "source": "R2931367L69:b2d51f9c0906032e736b78e7eb2730f9d584aa42842e8af1b4329731d2f9f02d",
+  "quote": "(ב) מדידת מפלס של רעש משתנה ורעש מעורב תיעשה בתנאים אלה:\n:: (1) מכשיר המדידה יכוון למצב \"מהיר\" (fast);\n:: (2) רווחי הזמן שבין כל שתי קריאות רצופות של הרעש יהיו שווים במשך כל תקופת המדידה והם לא יעלו על 5 שניות ולא יפחתו משניה אחת.\n: (ג) כאשר משך הרעש הוא לפחות 8 דקות ו-20 שניות יבוצעו במשך המדידה לפחות 500 קריאות רצופות.\n: (ד) כאשר משך הרעש קטן מ-8 דקות ו-20 שניות יהיה רווח הזמן בין כל שתי קריאות רצופות שניה אחת.",
+  "effect": "הקריאות עומדות בדרישות תקנות משנה (ב)(2), (ג) ו-(ד).",
+  "limits": "נבדקות תקנות משנה (ב)(2), (ג) ו-(ד) בלבד; כיוון המכשיר ומשך המדידה אינם נבדקים. הרעש: varyingNoise משתנה, או mixedNoise מעורב, כמשמעותם בתקנה 10; די באחד. equalIntervals מציין שרווחי הזמן שווים במשך כל המדידה. intervalTenths הוא הרווח בין שתי קריאות רצופות בעשיריות שנייה; שנייה אחת היא 10 ו-5 שניות הן 50. noiseSeconds הוא משך הרעש בשניות שלמות, ו-8 דקות ו-20 שניות הן 500; ברעש קצר מזה הרווח הוא שנייה אחת. readings הוא מספר הקריאות הרצופות שבוצעו בפועל במשך המדידה; ברעש של 500 שניות או יותר נדרשות 500 לפחות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "equalIntervals": "Bool",
+    "varyingNoise": "Bool",
+    "mixedNoise": "Bool",
+    "intervalTenths": "Nat",
+    "noiseSeconds": "Nat",
+    "readings": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "equalIntervals and ((varyingNoise or mixedNoise) and (intervalTenths >= 10 and intervalTenths <= 50 and ((noiseSeconds >= 500 and readings >= 500) or (noiseSeconds < 500 and readings >= 2 and intervalTenths == 10)))) and not otherArrangement",
+  "requires": "equalIntervals",
+  "examples": [
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 10,
+        "noiseSeconds": 500,
+        "readings": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "equalIntervals": false,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 10,
+        "noiseSeconds": 500,
+        "readings": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 10,
+        "noiseSeconds": 500,
+        "readings": 500,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": false,
+        "mixedNoise": false,
+        "intervalTenths": 10,
+        "noiseSeconds": 500,
+        "readings": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": false,
+        "mixedNoise": true,
+        "intervalTenths": 10,
+        "noiseSeconds": 500,
+        "readings": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 50,
+        "noiseSeconds": 3000,
+        "readings": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 51,
+        "noiseSeconds": 3000,
+        "readings": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 9,
+        "noiseSeconds": 500,
+        "readings": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 0,
+        "noiseSeconds": 500,
+        "readings": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 10,
+        "noiseSeconds": 500,
+        "readings": 499,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 50,
+        "noiseSeconds": 600,
+        "readings": 121,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 10,
+        "noiseSeconds": 499,
+        "readings": 499,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 11,
+        "noiseSeconds": 499,
+        "readings": 499,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 50,
+        "noiseSeconds": 499,
+        "readings": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 10,
+        "noiseSeconds": 20,
+        "readings": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 10,
+        "noiseSeconds": 20,
+        "readings": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "equalIntervals": true,
+        "varyingNoise": true,
+        "mixedNoise": false,
+        "intervalTenths": 10,
+        "noiseSeconds": 0,
+        "readings": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
