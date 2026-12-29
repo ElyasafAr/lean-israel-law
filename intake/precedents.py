@@ -39,6 +39,11 @@ def setup(db):
             section TEXT, source TEXT, draft TEXT, PRIMARY KEY(section,source,draft));
         CREATE VIEW IF NOT EXISTS statutory_reviews AS
             SELECT * FROM opinions WHERE track='statute';
+        -- An edit clears both reviewer and confirmation. Keep previously
+        -- triaged submissions visible while feedback is pending.
+        CREATE VIEW IF NOT EXISTS submitted_opinions AS
+            SELECT * FROM opinions WHERE track NOT IN ('opinion','link')
+                OR reviewer IS NOT NULL OR json_extract(payload,'$.confirmation.answer')='match';
         CREATE TABLE IF NOT EXISTS court_decisions(
             submission TEXT PRIMARY KEY, section TEXT NOT NULL, decided TEXT NOT NULL,
             source TEXT NOT NULL, draft TEXT NOT NULL, citation_data TEXT NOT NULL,
@@ -81,12 +86,13 @@ def mentions(item, text):
 
 
 def candidates(db, identifier, record):
-    # Always scope visibility to the contributor even when staff opens the receipt.
+    # Receipts can go to staff. Never embed a separate unsubmitted draft,
+    # including the author's own private passage, in another receipt.
     owner, = db.execute("SELECT owner FROM opinions WHERE id=?", (identifier,)).fetchone()
     items = json.loads(CASES.read_text(encoding="utf-8"))
     for key, data, author, payload in db.execute("""
         SELECT d.section,d.citation_data,o.owner,CASE WHEN o.owner=? THEN o.payload END
-        FROM court_decisions d JOIN opinions o ON d.submission=o.id
+        FROM court_decisions d JOIN submitted_opinions o ON d.submission=o.id
         WHERE d.decided<? AND d.submission<>? AND (o.owner=? OR d.shared=1)""",
             (owner, record["date"], identifier, owner)):
         item = json.loads(data)

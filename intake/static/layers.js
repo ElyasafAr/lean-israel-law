@@ -42,6 +42,10 @@ function interpretation(d){
  <textarea name="opinion" lang="he" dir="rtl" rows="5" ${track==='opinion'?'required':''} maxlength="${track==='opinion'?3000:5000}" placeholder="מה לדעתך צריך להשתנות ובאילו נסיבות?">${esc(d.opinion)}</textarea></label>
  <small>${t('Focus on one change. Leave out personal or confidential details.','התמקדו בשינוי אחד. אין לכלול מידע אישי או חסוי.')}</small>`;
 }
+function previewControls(manual=false){
+ return ` <button class="primary" type="submit">${manual?t('Preview draft','תצוגה מקדימה של הטיוטה'):t('Generate examples to review','יצירת דוגמאות לבדיקה')} ${icon('arrow')}</button>
+ <small class="privacy">${icon('lock')} ${t('Only you see the draft until you confirm and send it to the review team.','רק אתם רואים את הטיוטה עד שתאשרו ותשלחו אותה לצוות הבדיקה.')}</small>`;
+}
 function opinionForm(){
  const d=drafts.opinion;
  return `<div class="grid">${provisionCard(selected)}
@@ -49,8 +53,7 @@ function opinionForm(){
  ${interpretation(d)}
  ${d.id?'':`<div class="citationChoice">${btn('attach',t('Cite a judgment (optional)','צירוף פסק דין כמקור (לא חובה)'),'subtle')}
  <small>${t('Only if your interpretation relies on a specific judgment.','רק אם חוות הדעת מבוססת על פסק דין מסוים.')}</small></div>`}
- <button class="primary" type="submit">${t('Generate examples to review','יצירת דוגמאות לבדיקה')} ${icon('arrow')}</button>
- <small class="privacy">${icon('lock')} ${t('Only you see the draft until you confirm and send it to the review team.','רק אתם רואים את הטיוטה עד שתאשרו ותשלחו אותה לצוות הבדיקה.')}</small>
+ ${previewControls()}
  </form></div>`;
 }
 let scope=null, previousSearch=null;
@@ -133,7 +136,6 @@ function linkForm(){
  ${infer&&mode.sectionAI?interpretation(d):''}
  <div class="spread rule"><h3>${t('Judgment supporting this interpretation','פסק הדין שעליו מבוססת הפרשנות')}</h3>
  ${mode.sectionAI&&!d.id?btn('detach',t('Continue without a judgment','המשך ללא פסק דין'),'subtle'):''}</div>
- <small>${t('Submitting a judgment sends the citation and opinion to the review team for checking.','בשליחה עם פסק דין, פרטי ההליך וחוות הדעת יועברו יחד לצוות הבדיקה.')}</small>
  <div class="choices">${field('court',t('Court','בית משפט'),t('Supreme Court','בית המשפט העליון'),150)}
  ${field('case',t('Case number','מספר הליך'),t('Proceeding and number','סוג הליך ומספר'),100)}</div>
  <label>${t('Decision date','תאריך ההחלטה')}<input type="date" dir="ltr" name="date" required value="${esc(d.date||'')}" max="${new Date().toISOString().slice(0,10)}"></label>
@@ -142,7 +144,7 @@ function linkForm(){
 
  ${infer?(mode.sectionAI?citationFields(d):rulingFields(d))+sharingChoice(d):`${operationFields(d)}
  <label>${t('Your reasoning (required for a citation only)','הנמקה (חובה בקישור ללא בדיקה)')}<textarea dir="auto" name="opinion" rows="3" maxlength="5000">${esc(d.opinion)}</textarea></label>`}</div>
- <div class="sheetEnd spread"><small>${t('Visible to you and reviewers','גלוי לך ולצוות הבדיקה')}</small><button class="primary" type="submit">${icon('lock')} ${infer?t('Send for review and check examples','שליחה לצוות ובדיקת דוגמאות'):t('Submit privately','שליחה פרטית')}</button></div></form></div>`;
+ <div class="sheetEnd stack">${previewControls(!infer)}</div></form></div>`;
 }
 function linkedBody(d){
  const {target,source,draft}=selected;
@@ -153,7 +155,7 @@ function linkedBody(d){
 }
 function layerResults(r){
  const m=r.comparison;
- if(!m)return '';
+ if(!m||m.noteOnly)return '';
  const yes=t('Yes','כן'),no=t('No','לא'),unknown=t('Unresolved','טרם הוכרע');
  const answer=x=>x===null?t('Needs a finding','נדרשת הכרעה'):x?t('Supported','יש תמיכה'):t('Not established','לא הוכח');
  const title=m.operation==='separate'?t('Separate conclusion','מסקנה נפרדת'):t('With the proposal','לפי ההצעה');
@@ -173,7 +175,7 @@ function layerResults(r){
  <small>${t('Two existing examples, each with three variations. Assume the proposed interpretation applies. A missing basis here leaves other legal grounds open.','שתי דוגמאות קיימות, כל אחת בשלוש גרסאות. ההנחה היא שהפרשנות המוצעת חלה. היעדר תמיכה במסלול זה משאיר עילות אחרות פתוחות.')}</small>
  <details><summary>${t('Facts in the two draft examples','נתוני שתי הדוגמאות בטיוטה')}</summary>
  ${m.examples.map((ex,i)=>`<p><b>${answer(!i)}</b></p><dl dir="ltr">${Object.entries(ex).map(([k,v])=>`<dt>${esc(k.replace(/([A-Z])/g,' $1'))}</dt><dd>${v===true?yes:v===false?no:v}</dd>`).join('')}</dl>`).join('')}</details>
- ${r.confirmation?`<div class="note">${r.confirmation.answer==='match'?t('Confirmed by contributor','התורם אישר התאמה'):t('Correction requested','התבקש תיקון')}<div dir="auto">${esc(r.confirmation.why)}</div></div>`:
+ ${r.track==='link'?'':r.confirmation?`<div class="note">${r.confirmation.answer==='match'?t('Confirmed by contributor','התורם אישר התאמה'):t('Correction requested','התבקש תיקון')}<div dir="auto">${esc(r.confirmation.why)}</div></div>`:
  staff?`<p>${t('Awaiting contributor response','ממתינים לתשובת התורם')}</p>`:
  `<form class="stack" data-effects="${r.id}"><label>${t('What should change? Required for a correction.','מה צריך לשנות? חובה בבקשת תיקון.')}<textarea dir="auto" name="why" rows="2" maxlength="2000"></textarea></label>
  <div class="row"><button type="submit" class="primary" value="match">${t('This matches my opinion','זה תואם את עמדתי')}</button>

@@ -209,10 +209,15 @@ class TestOpinions(unittest.TestCase):
             self.assertEqual([c["result"] for c in item["comparison"]["cases"]], expected)
             self.assertEqual(item["case"], form.get("case"))
         note = self.call("/opinions", self.link("note"), self.person, status=201)
-        self.assertEqual(note["state"], "pending")
+        self.assertTrue(note["comparison"]["noteOnly"])
         section = "?section=R2974734L50"
         self.assertEqual(len(self.call("/opinions" + section, cookie=self.person)["items"]), 2)
-        self.assertEqual(len(self.call("/opinions/inbox" + section, key=self.staff)["items"]), 2)
+        self.assertEqual(self.call("/opinions/inbox" + section, key=self.staff)["items"], [])
+        self.call("/opinions/" + note["id"] + "/respond",
+                  dict(version=note["version"], digest=note["comparison"]["digest"], answer="match", why=""),
+                  self.person)
+        self.assertEqual([r["id"] for r in self.call("/opinions/inbox" + section, key=self.staff)["items"]],
+                         [note["id"]])
         self.assertEqual(self.call("/opinions" + section, cookie=self.peer)["items"], [])
         self.assertEqual(self.call("/opinions?section=" + opinions.KEY, cookie=self.person)["items"], [])
         self.assertFalse(layers.work(self.service))
@@ -339,6 +344,48 @@ class TestOpinions(unittest.TestCase):
                     court="Synthetic court", case="TEST 101/23", citation="Test paragraph 4",
                     date="2023-02-01", reference="https://example.org/synthetic", passage=text, opinion="",
                     **{k: info[k] for k in ("target", "source", "draft")})
+
+    def test_cited_opinion_stays_private_through_corrections(self):
+        from intake import ruling_ai
+        self.service.ruling_ai = True
+        form = dict(self.inferred(), opinion="פיצויים ייפסקו רק אם נמסרה הודעה מראש.", passage="")
+        saved = self.call("/opinions", form, self.person, status=201)
+        path = "/opinions/" + saved["id"]
+
+        def private(row):
+            for query in ("", "?section=" + form["target"]):
+                self.assertEqual(self.call("/opinions/inbox" + query, key=self.staff)["items"], [])
+            for action in ("triage", "propose", "verify"):
+                self.call(path + "/" + action, dict(version=row["version"], action="retain", feedback="x"),
+                          key=self.staff, status=403)
+
+        def generate():
+            with patch.object(ruling_ai, "infer", return_value=dict(effect="require", sentence=1)):
+                self.assertTrue(layers.work(self.service))
+            row = self.call("/opinions", cookie=self.person)["items"][0]
+            private(row)
+            self.assertEqual(len(row["comparison"]["cases"]), 6)
+            return dict(version=row["version"], digest=row["comparison"]["digest"], answer="match", why="")
+
+        private(saved)
+        first = generate()
+        form.update(opinion="פיצויים ייפסקו רק אם הצד השני הסתמך על ההבטחה.")
+        private(self.call(path, dict(form, version=first["version"]), self.person))
+        corrected = generate()
+        self.assertNotEqual(first["digest"], corrected["digest"])
+        self.call(path + "/respond", first, self.person, status=409)
+        self.call(path + "/respond", dict(corrected, digest=first["digest"]), self.person, status=409)
+        sent = self.call(path + "/respond", corrected, self.person)
+        inbox = self.call("/opinions/inbox", key=self.staff)["items"]
+        self.assertEqual([x["opinion"] for x in inbox], [form["opinion"]])
+        self.assertEqual(inbox[0]["case"], form["case"])
+        reviewed = self.call(path + "/triage", dict(version=sent["version"], action="clarify", feedback="x"),
+                             key=self.staff)
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"][0]["feedback"], "x")
+        private(self.call(path, dict(form, version=reviewed["version"], opinion="האם זה נכון?"), self.person))
+        with patch.object(ruling_ai, "infer", return_value=dict(effect="clarify")):
+            self.assertTrue(layers.work(self.service))
+        private(self.call("/opinions", cookie=self.person)["items"][0])
 
     def test_ruling_from_text_then_edit(self):
         from intake import ruling_ai
@@ -489,7 +536,7 @@ class TestOpinions(unittest.TestCase):
         row = self.call("/opinions", cookie=self.person)["items"][0]
         self.assertEqual(row["precedents"]["count"], 0)
         digest = row["comparison"]["digest"]
-        self.call(path+"/verify", dict(version=2, digest=digest), key=self.staff, status=409)
+        self.call(path+"/verify", dict(version=2, digest=digest), key=self.staff, status=403)
         self.call(path+"/respond", dict(version=2, answer="match", digest=digest, why=""), self.person)
         self.call(path+"/verify", dict(version=3, digest=digest), self.peer, status=403)
         new = self.call("/opinions", later, self.peer, status=201)
@@ -523,6 +570,13 @@ class TestOpinions(unittest.TestCase):
         self.call("/opinions", old, self.person, status=201)
         with patch.object(ruling_ai, "infer", return_value=dict(effect="require", sentence=1)):
             self.assertTrue(layers.work(self.service))
+        def submit_prior():
+            prior = self.call("/opinions", cookie=self.person)["items"][0]
+            self.call("/opinions/" + prior["id"] + "/respond",
+                      dict(version=prior["version"], digest=prior["comparison"]["digest"], answer="match", why=""),
+                      self.person)
+
+        submit_prior()
         self.call("/opinions", later, self.person, status=201)
         with patch.object(precedents.local_ai, "infer", return_value={"links":[dict(id=1, relation="limits")]}), \
                 patch.object(ruling_ai, "infer", return_value=dict(effect="exclude", sentence=1)):
@@ -543,8 +597,15 @@ class TestOpinions(unittest.TestCase):
             self.assertFalse(db.execute("SELECT 1 FROM jobs").fetchone())
         response = dict(version=2, digest=model["digest"], answer="match", why="")
         self.call("/opinions/"+row["id"]+"/respond", response, self.person)
-        # A previously missing earlier decision invalidates even a confirmed proposal.
+        # An earlier private draft cannot leak through another receipt or invalidate it.
         self.call("/opinions", dict(old, case="ע״א 4545/16", date="2016-02-01"), self.person, status=201)
+        with patch.object(ruling_ai, "infer", return_value=dict(effect="require", sentence=1)):
+            self.assertTrue(layers.work(self.service))
+        receipt = self.call("/opinions/inbox", key=self.staff)["items"][0]
+        self.assertEqual(receipt["id"], row["id"])
+        self.assertEqual(receipt["precedents"]["count"], 1)
+        self.assertNotIn("4545/16", json.dumps(receipt, ensure_ascii=False))
+        submit_prior()
         stale = self.call("/opinions", cookie=self.person)["items"][1]
         self.assertTrue(stale["stale"])
         self.assertNotIn("confirmation", stale)

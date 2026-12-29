@@ -38,7 +38,7 @@ function caseReview(d){
  ${['court','case','date','reference','position','citation','passage'].map(k=>`<input type="hidden" name="${k}" value="${esc(d[k])}">`).join('')}
  <label>${t('Proposed interpretation · editable in Hebrew','פרשנות מוצעת · אפשר לערוך בעברית')}<textarea required name="opinion" dir="rtl" lang="he" rows="5" maxlength="5000">${esc(d.opinion)}</textarea></label>
  <div class="note">${t('Consider a buyer who checked close to signing but ignored the warning note. Would the answer change? Review this example before confirming.','חשבו על רוכש שבדק בסמוך לחתימה אך התעלם מההערה. האם התוצאה משתנה? בדקו גם את הדוגמה הזו לפני האישור.')}</div>
- <small>${t('Use public information only. Your opinion and examples stay in the private review queue.','השתמשו במידע פומבי בלבד. חוות הדעת והדוגמאות יישמרו בתור הבדיקה הפרטי.')}</small></div>
+ <small>${t('Use public information only. Only you see this draft until you confirm and send it.','השתמשו במידע פומבי בלבד. רק אתם רואים את הטיוטה עד שתאשרו ותשלחו אותה.')}</small></div>
  <div class="sheetEnd spread">${btn('change',t('Choose another ruling','בחירת פסק דין אחר'),'subtle')}
  <button class="primary" type="submit" ${mode.rulingAI?'':'disabled'}>${mode.rulingAI?t('Generate examples for my review','יצירת דוגמאות לבדיקה'):t('Local AI unavailable','המודל המקומי אינו זמין')}</button></div></form></div>`;
 }
@@ -66,6 +66,5 @@ function rollingResults(r){
  <tbody>${cases.map(c=>`<tr><th scope="row">${c.values.map(finding).join('<br>')}${c.faith==='yes'?'':`<br>${t('Prior good faith','תום לב קודם')} · ${value(c.faith==='no'?false:null)}`}</th><td>${answer(c.previous)}</td><td><b>${answer(c.result)}</b></td></tr>`).join('')}</tbody></table>
  <small>${t('Our model leaves incomplete matches for review. This is a design choice. Lean checks consistency. You decide whether the legal interpretation holds.','במודל שלנו התאמה חלקית נשארת לבחינה. זו בחירה שלנו במידול. Lean בודק עקביות. את נכונות הפרשנות המשפטית יש לבחון בנפרד.')}</small>
  ${isExample(r)?`<div class="note">${t('2021 follow-up · Registration in 2019 puts the remedy outside these examples. A separate review is needed.','החלטת 2021 · הרישום בשנת 2019 מוציא את שאלת הסעד מגדר הדוגמאות האלה. נדרשת בדיקה נפרדת.')} ${link(r.reference+'/19014050-e11',t('Read decision','להחלטה'))}</div>`:''}
- <details><summary>${t('Generated Lean','הקוד שנוצר ב־Lean')}</summary><pre dir="ltr" class="entry">${esc(code)}</pre></details>
- ${r.confirmation?`<b>${t('Confirmed by contributor · pending human review','אושרה התאמה · ממתין לבדיקה אנושית')}</b>`:staff?'':`<form class="row" data-effects="${r.id}"><button type="submit" class="primary" value="match">${t('These examples match my view','הדוגמאות תואמות את עמדתי')}</button>${btn('edit:'+r.id,t('Revise and retest','תיקון ובדיקה חוזרת'))}</form>`}</section>`;
+ <details><summary>${t('Generated Lean','הקוד שנוצר ב־Lean')}</summary><pre dir="ltr" class="entry">${esc(code)}</pre></details></section>`;
 }

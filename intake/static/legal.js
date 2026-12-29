@@ -71,15 +71,27 @@ function form(){
  <small>${t('The project review team can read your opinion. Omit client details and confidential information. Nothing is posted publicly.','צוות הבדיקה של המיזם יוכל לקרוא את חוות הדעת. אין לכלול פרטי לקוחות או מידע חסוי. התוכן אינו מתפרסם בציבור.')}</small>
  </div><div class="sheetEnd spread"><small>${court?t('Attached · §9 + Gantz','מצורפים · סעיף 9 וגנז'):t('Attached · §9 + current draft','מצורפים · סעיף 9 והטיוטה')}</small><button class="primary" type="submit">${d.id?t('Update opinion','עדכון חוות הדעת'):t('Submit privately','שליחה פרטית')} ${icon('lock')}</button></div></form></div>`;
 }
+function draftReview(r){
+ if(r.confirmation)return `<div class="note">${t('Confirmed by contributor','התורם אישר התאמה')}</div>`;
+ if(staff||r.feedback||r.stale)return '';
+ const m=r.comparison;
+ const privacy=`<small class="privacy">${icon('lock')} ${t('Private draft · Only you can see it.','טיוטה פרטית · רק אתם רואים אותה.')}</small>`;
+ if(!m)return privacy;
+ const send=m.noteOnly||m.linksOnly?t('Send for review without examples','שליחה לבדיקה ללא דוגמאות'):t('Confirm and send for review','אישור ושליחה לבדיקה');
+ const edit=m.noteOnly?t('Edit draft','עריכת הטיוטה'):t('Correct and check again','תיקון ובדיקה חוזרת');
+ return `<form class="stack" data-effects="${r.id}">${privacy}
+ <div class="row"><button type="submit" class="primary" value="match">${send}</button>${btn('edit:'+r.id,edit)}</div></form>`;
+}
 function card(r){
  const section=r.track==='opinion',linked=r.track==='link', generic=linked||section||r.operation;
  const heading=linked||section?esc(r.title)+' · '+provision(r):r.track==='judgment'?t('Gantz · §9','גנז · סעיף 9'):t('Land Law §9','חוק המקרקעין · סעיף 9');
  const inferred=r.position==='infer', ai=r.position==='translate';
- const status=(ai||inferred)&&r.state==='checking'?t('Preparing examples…','הדוגמאות בהכנה…'):r.state==='checking'?t('Checking examples in Lean…','בדיקת דוגמאות ב־Lean…'):
+ const status=r.stale?t('Check again','נדרשת בדיקה חוזרת'):(ai||inferred)&&r.state==='checking'?t('Preparing examples…','הדוגמאות בהכנה…'):r.state==='checking'?t('Checking examples in Lean…','בדיקת דוגמאות ב־Lean…'):
  r.state==='unchecked'?t('Check unavailable · revise to retry','הבדיקה לא הושלמה · אפשר לעדכן ולנסות שוב'):
- r.linksOnly&&!r.confirmation?t('Review proposed links','בדיקת קשרים מוצעים'):r.confirmation?t('Response received','התקבלה תשובה'):r.comparison?t('Examples ready','הדוגמאות מוכנות'):states()[r.state];
+ (linked||section)&&r.confirmation?t('Sent for review','נשלח לבדיקה'):
+ r.comparison?.noteOnly?t('Preview','תצוגה מקדימה'):r.linksOnly&&!r.confirmation?t('Review proposed links','בדיקת קשרים מוצעים'):r.confirmation?t('Response received','התקבלה תשובה'):r.comparison?t('Examples ready','הדוגמאות מוכנות'):states()[r.state];
  return `<article class="sheet pad stack"><div class="spread"><h3>${heading}${staff?` · <bdi>${esc(r.id.slice(0,8))}</bdi>`:''}</h3><span class="badge">${status}</span></div>
- <div><b>${section?t('Your interpretation','הפרשנות שלך'):inferred?t('AI interpretation of the ruling','ניתוח הפסיקה בעזרת בינה מלאכותית'):ai?t('Hebrew opinion · Gantz','חוות דעת בעברית · גנז'):linked?operations()[r.position]:options()[r.track][r.position]}</b><div class="entry" dir="auto">${esc(r.opinion)}</div></div>
+ <div><b>${section||(inferred&&r.opinion)?t('Your interpretation','הפרשנות שלך'):inferred?t('AI interpretation of the ruling','ניתוח הפסיקה בעזרת בינה מלאכותית'):ai?t('Hebrew opinion · Gantz','חוות דעת בעברית · גנז'):linked?operations()[r.position]:options()[r.track][r.position]}</b><div class="entry" dir="auto">${esc(r.opinion)}</div></div>
  <small>${linked?`${esc(r.court)} · <bdi>${esc(r.case)}</bdi> · ${esc(r.date)} · `:''}${new Date(r.updated*1000).toLocaleDateString(he?'he-IL':'en-GB')} · v${r.version}</small>
  ${linked?`<div class="row">${link('/legal?track=link&amp;lang='+(he?'he':'en')+'&amp;section='+r.target,t('Open section','לפתיחת הסעיף'))}${btn('related:'+r.target,staff?t('Rulings on this section','פסיקה על הסעיף'):t('My rulings on this section','הפסיקה שלי על סעיף זה'),'subtle')}</div>`:''}
  ${r.pins.length?`<p>${names(r.pins)}</p>`:''}${r.citation?`<div dir="auto" class="entry">${esc(r.citation)}</div>`:''}
@@ -87,18 +99,19 @@ function card(r){
  ${generic&&!r.comparison&&r.condition?`<div dir="auto">${esc(r.condition)} ${esc(r.consequence||'')}</div>`:''}
  ${treatmentPanel(r)}
  ${r.comparison&&(r.linksOnly||r.courtTarget)?earlierResults(r):r.parent&&r.comparison&&!r.stale?rollingResults(r):inferred?rulingResults(r):ai?aiResults(r):generic&&!r.stale?layerResults(r):effects(r)}
+ ${(section||linked)?draftReview(r):''}
  ${staff?`<details><summary>${t('Review this opinion','בדיקת חוות הדעת')}</summary>
  <form class="stack" data-review="${r.id}"><small><bdi>${esc(r.source.split(":")[0])} · ${esc(r.draft.slice(0,10))}</bdi> · ${linked||section||!data?'':link(data.sourceUrl,t('Source','מקור'))} ${!linked&&data&&r.case?link(data.judgmentUrl,t('Judgment','פסק דין')):''}</small>
  <label>${t('Next step','הצעד הבא')}<select name="action" required><option value="">—</option>${Object.entries(states()).slice(1).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
  <label>${t('Feedback visible to the contributor','משוב שיוצג לתורם')}<textarea name="feedback" required maxlength="3000" dir="auto" rows="3" placeholder="${t('Explain the decision. For model review, identify a fact to vary and an expected result.','נמקו את ההחלטה. לבדיקת המודל ציינו עובדה לשינוי ותוצאה צפויה.')}"></textarea></label>
  <button type="submit" class="primary">${t('Record feedback','שמירת המשוב')}</button></form></details>`:
- `<div class="row">${(ai||inferred)&&r.comparison&&!r.confirmation?'':btn('edit:'+r.id,(ai||inferred)?t('Revise and check again','עדכון ובדיקה חוזרת'):t('Revise','עדכון'))}${btn('withdraw:'+r.id,t('Withdraw','משיכה'),'subtle')}</div>`}</article>`;
+ `<div class="row">${(ai||inferred||linked)&&r.comparison&&!r.confirmation?'':btn('edit:'+r.id,(ai||inferred)?t('Revise and check again','עדכון ובדיקה חוזרת'):t('Revise','עדכון'))}${btn('withdraw:'+r.id,t('Withdraw','משיכה'),'subtle')}</div>`}</article>`;
 }
 function inbox(){
  return `<div class="stack">${notice?`<div class="note">${notice}</div>`:''}
  ${staff&&mode.series?link('/legal/series?staff=1&amp;lang='+(he?'he':'en'),t('Gantz series responses','תגובות לסדרת גנז')):''}
  <div class="spread"><h2>${staff?t('Private review queue','תור בדיקה פרטי'):t('My opinions','חוות הדעת שלי')}</h2>${btn('list',t('Refresh','רענון'))}</div>
- <p>${staff?t('Check citations and later treatment before referring a question. Referrals do not change a rule.','בדקו אסמכתאות ופסיקה מאוחרת לפני הפניה. הפניה אינה משנה את הכלל.'):t('Return here in the same browser for feedback. Revising replaces the previous opinion and reopens review.','חזרו לכאן באותו דפדפן לצפייה במשוב. עדכון מחליף את חוות הדעת הקודמת ופותח בדיקה מחדש.')}</p>
+ <p>${staff?t('Check citations and later treatment before referring a question. Referrals do not change a rule.','בדקו אסמכתאות ופסיקה מאוחרת לפני הפניה. הפניה אינה משנה את הכלל.'):t('Return here in the same browser for feedback. Editing replaces the previous version. Send the revised draft when ready.','חזרו לכאן באותו דפדפן לצפייה במשוב. עדכון מחליף את הגרסה הקודמת. שלחו את הטיוטה המתוקנת כשתהיה מוכנה.')}</p>
  ${filterSection?`<div class="note spread"><bdi>${t('Case law','פסיקה')} · ${esc(filterSection)}</bdi>${btn('all',t('All opinions','כל חוות הדעת'))}</div>`:''}
  ${items.length?items.map(card).join(''):`<p>${t('No opinions yet.','אין עדיין חוות דעת.')}</p>`}
  ${cursor?btn('more',t('Load more','לטעון עוד')):''}${staff?'':btn('form',t('Return to review','חזרה לבדיקה'))}</div>`;
@@ -107,7 +120,11 @@ let poll;
 function workspaceHeading(){
  const legacy=track==='statute'||track==='judgment';
  if(view!=='form'){
-   if(focused)return `<div class="spread"><h1>${t('Check your examples','בדיקת הדוגמאות')}</h1>${btn('change',t('Choose another section','בחירת סעיף אחר'),'subtle')}</div>`;
+   if(focused){
+     const r=items.find(x=>x.id===focused);
+     const title=r?.confirmation?t('Your submission','ההגשה שלך'):r?.linksOnly||r?.position==='note'?t('Review the citation','בדיקת האסמכתה'):t('Check your examples','בדיקת הדוגמאות');
+     return `<div class="spread"><h1>${title}</h1>${btn('change',t('Choose another section','בחירת סעיף אחר'),'subtle')}</div>`;
+   }
    return `<h1>${staff?t('Review workspace','מרחב הבדיקה'):t('Your contributions','ההגשות שלך')}</h1>`;
  }
  if(legacy)return `<h1>${t('Competing land transactions','עסקאות נוגדות במקרקעין')}</h1><p>${t('Land Law, 1969 · Section 9','חוק המקרקעין, תשכ״ט–1969 · סעיף 9')}</p>`;
@@ -317,7 +334,7 @@ document.addEventListener('submit',e=>{
      const answer=e.submitter.value, why=(fd.get('why')||'').trim();
      if(answer==='revise'&&!why)throw Error(t('Please explain the correction.','נא להסביר את התיקון.'));
      items[i]=await api('/opinions/'+id+'/respond',{version:r.version,digest:r.comparison.digest,answer,why});
-     notice=t('Response recorded for the reviewer.','התשובה נרשמה לצוות הבדיקה.');
+     notice=['link','opinion'].includes(r.track)?'':t('Response recorded for the reviewer.','התשובה נרשמה לצוות הבדיקה.');
      return;
    }
    if(f.id==='opinionForm'){
@@ -336,7 +353,7 @@ document.addEventListener('submit',e=>{
      if(d.id)body.version=d.version;
      const saved=await api('/opinions'+(d.id?'/'+d.id:''),body);
      filterSection='';drafts[track]=empty();items=[saved];view='list';cursor='';
-     notice=track==='opinion'?'':['translate','infer'].includes(d.position)?t('Saved privately. The check runs automatically.','נשמר באופן פרטי. הבדיקה מתבצעת אוטומטית.'):mode.preview?t('Saved to the local review queue on this computer.','חוות הדעת נשמרה בתור הבדיקה המקומי במחשב זה.'):t('Opinion received privately. The review team can now read it.','חוות הדעת התקבלה באופן פרטי וזמינה לצוות הבדיקה.');
+     notice=['opinion','link'].includes(track)?'':['translate','infer'].includes(d.position)?t('Saved privately. The check runs automatically.','נשמר באופן פרטי. הבדיקה מתבצעת אוטומטית.'):mode.preview?t('Saved to the local review queue on this computer.','חוות הדעת נשמרה בתור הבדיקה המקומי במחשב זה.'):t('Opinion received privately. The review team can now read it.','חוות הדעת התקבלה באופן פרטי וזמינה לצוות הבדיקה.');
      if(['opinion','link'].includes(track)){focused=saved.id;return}
      try{await list();items=[items.find(x=>x.id===saved.id)||saved,...items.filter(x=>x.id!==saved.id)]}catch{ /* The write succeeded. Keep its receipt visible. */ }
    }else{
