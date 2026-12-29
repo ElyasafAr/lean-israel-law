@@ -1,0 +1,97 @@
+{
+  "source": "R3099013L271:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "רשאי זוכה לקבל מידע על דבר קיומו של חוב פסוק הנובע ממזונות המגיעים לפי פסק דין למזונות (בסעיף זה - חוב מזונות) בתיק הוצאה לפועל אחר המתנהל נגד החייב, אם מתקיימים כל אלה",
+  "effect": "The creditor may obtain information on a maintenance debt in another enforcement file against the debtor when all three conditions hold.",
+  "limits": "Applies only for the stated purpose: weighing whether to start or continue enforcement against the debtor, and only for that purpose. Does not model the cross-reference to section 76(a3). Does not model the shortened-track route in subsection (c), where the registrar may pass the information. Does not model the website-query channel in subsection (b) or any rules the Minister may set under subsection (d), which may add limits. Reads 'לפי הנמוך' as the lower of the two amounts (minimum), and 'עולה על' as strictly greater. Assumes the creditor's claim against the debtor is the amount in the 'חובו של החייב לזוכה' condition. Assumes the 30 days are counted from full service (המצאה מלאה) of the warning. Amounts are treated as NIS figures supplied by the user. The rule supports only the permission to receive information, not that the information will in fact be delivered. A failed test leaves other grounds open.",
+  "facts": {
+    "otherFileAgainstDebtor": "Bool",
+    "daysSinceWarning": "Nat",
+    "maintenanceDebt": "Nat",
+    "threeMonthsSupport": "Nat",
+    "creditorDebt": "Nat"
+  },
+  "when": "otherFileAgainstDebtor and daysSinceWarning >= 30 and creditorDebt > 5000 and (maintenanceDebt > threeMonthsSupport or maintenanceDebt > 15000)",
+  "requires": "maintenanceDebt > 0",
+  "examples": [
+    {
+      "input": {
+        "otherFileAgainstDebtor": true,
+        "daysSinceWarning": 30,
+        "maintenanceDebt": 20000,
+        "threeMonthsSupport": 6000,
+        "creditorDebt": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherFileAgainstDebtor": true,
+        "daysSinceWarning": 29,
+        "maintenanceDebt": 20000,
+        "threeMonthsSupport": 6000,
+        "creditorDebt": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherFileAgainstDebtor": true,
+        "daysSinceWarning": 30,
+        "maintenanceDebt": 20000,
+        "threeMonthsSupport": 6000,
+        "creditorDebt": 5000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherFileAgainstDebtor": true,
+        "daysSinceWarning": 30,
+        "maintenanceDebt": 15000,
+        "threeMonthsSupport": 6000,
+        "creditorDebt": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherFileAgainstDebtor": true,
+        "daysSinceWarning": 30,
+        "maintenanceDebt": 5000,
+        "threeMonthsSupport": 6000,
+        "creditorDebt": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherFileAgainstDebtor": true,
+        "daysSinceWarning": 30,
+        "maintenanceDebt": 15001,
+        "threeMonthsSupport": 20000,
+        "creditorDebt": 6000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "otherFileAgainstDebtor": true,
+        "daysSinceWarning": 30,
+        "maintenanceDebt": 15000,
+        "threeMonthsSupport": 20000,
+        "creditorDebt": 6000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "otherFileAgainstDebtor": false,
+        "daysSinceWarning": 30,
+        "maintenanceDebt": 20000,
+        "threeMonthsSupport": 6000,
+        "creditorDebt": 6000
+      },
+      "supports": false
+    }
+  ]
+}
