@@ -1,0 +1,150 @@
+{
+  "source": "R3085738L728:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "לקוח רשאי לדחות מועדי פירעון לפי סעיף זה לתקופה שיבקש, שלא תעלה על שלושה חודשים, לא יותר מפעם אחת ב-12 חודשים רצופים ולא יותר משלוש פעמים במשך תקופת ההלוואה לדיור",
+  "effect": "The borrower may defer the monthly repayment dates of a home loan by the requested period.",
+  "limits": "Models one sufficient condition only. The three alternative qualifying events in §44ג(א)(1) (ended work within the prior year and not working since; illness or injury preventing work for over three consecutive months; childbirth within six months and not working) are collapsed into one qualifyingEvent Bool, and the document requirement is reduced to documentShown. The right exists only if the loan agreement includes the deferral clause, which subsection (א) makes optional for the lender (modeled as agreementIncludesDeferral). Terms the lender sets under 'בתנאים שיקבע המלווה' are not modeled. The 12-month rule is read as zero deferrals in the preceding 12 months; the measuring window is unclear and not fully captured. The cap of three deferrals over the loan is read as allowing a request when fewer than three deferrals have occurred before it. Not modeled: the lender's duty to notify (א), the written explanation and cost disclosure (ב), the no-harm-to-rights rule (ג), the non-waiver rule (ד), the definition of home loan in (ה) and its cross-reference to the Banking (Customer Service) Law, and the interest and cost consequences of a deferral. Assumes the facts are as described and no other statute overrides this section.",
+  "facts": {
+    "homeLoan": "Bool",
+    "agreementIncludesDeferral": "Bool",
+    "eventAfterSigning": "Bool",
+    "qualifyingEvent": "Bool",
+    "documentShown": "Bool",
+    "requestedMonths": "Nat",
+    "deferralsInLast12Months": "Nat",
+    "deferralsInLoanPeriod": "Nat"
+  },
+  "when": "homeLoan and agreementIncludesDeferral and eventAfterSigning and qualifyingEvent and documentShown and requestedMonths >= 1 and requestedMonths <= 3 and deferralsInLast12Months == 0 and deferralsInLoanPeriod < 3",
+  "requires": "requestedMonths >= 1",
+  "examples": [
+    {
+      "input": {
+        "homeLoan": true,
+        "agreementIncludesDeferral": true,
+        "eventAfterSigning": true,
+        "qualifyingEvent": true,
+        "documentShown": true,
+        "requestedMonths": 3,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoanPeriod": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "homeLoan": true,
+        "agreementIncludesDeferral": true,
+        "eventAfterSigning": true,
+        "qualifyingEvent": true,
+        "documentShown": true,
+        "requestedMonths": 4,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoanPeriod": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeLoan": true,
+        "agreementIncludesDeferral": true,
+        "eventAfterSigning": true,
+        "qualifyingEvent": true,
+        "documentShown": true,
+        "requestedMonths": 0,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoanPeriod": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeLoan": true,
+        "agreementIncludesDeferral": true,
+        "eventAfterSigning": true,
+        "qualifyingEvent": true,
+        "documentShown": true,
+        "requestedMonths": 2,
+        "deferralsInLast12Months": 1,
+        "deferralsInLoanPeriod": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeLoan": true,
+        "agreementIncludesDeferral": true,
+        "eventAfterSigning": true,
+        "qualifyingEvent": true,
+        "documentShown": true,
+        "requestedMonths": 2,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoanPeriod": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "homeLoan": true,
+        "agreementIncludesDeferral": true,
+        "eventAfterSigning": true,
+        "qualifyingEvent": true,
+        "documentShown": true,
+        "requestedMonths": 2,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoanPeriod": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeLoan": true,
+        "agreementIncludesDeferral": false,
+        "eventAfterSigning": true,
+        "qualifyingEvent": true,
+        "documentShown": true,
+        "requestedMonths": 2,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoanPeriod": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeLoan": true,
+        "agreementIncludesDeferral": true,
+        "eventAfterSigning": true,
+        "qualifyingEvent": true,
+        "documentShown": false,
+        "requestedMonths": 2,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoanPeriod": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeLoan": false,
+        "agreementIncludesDeferral": true,
+        "eventAfterSigning": true,
+        "qualifyingEvent": true,
+        "documentShown": true,
+        "requestedMonths": 2,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoanPeriod": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeLoan": true,
+        "agreementIncludesDeferral": true,
+        "eventAfterSigning": false,
+        "qualifyingEvent": true,
+        "documentShown": true,
+        "requestedMonths": 2,
+        "deferralsInLast12Months": 0,
+        "deferralsInLoanPeriod": 0
+      },
+      "supports": false
+    }
+  ]
+}
