@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L1865:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "עליה להפוך להון מניות חלק מרווחיה, כמשמעותם [[בסעיף 302(ב)]], מפרמיה על מניות, או מכל מקור אחר הכלול בהונה העצמי",
+  "effect": "The shortfall between par value and the allotment price must be capitalized from the company's own equity sources.",
+  "limits": "Covers only subsection (א), the company-initiated allotment of par-value shares below par. Subsection (ב) court approval is modeled only as a flag that removes the duty; its conditions are not modeled. Assumes equitySourceAmount is the amount available in the company's latest financial statements, as the text requires, and that those sources are not already committed. The 'must' reading is inferred from 'עליה להפוך' (it shall convert). The rule does not say what happens if sources are insufficient, so the when clause requires sufficiency and is silent otherwise. Does not model section 302(b) profit definitions, the distribution-approval regulations, creditor rights under §303, or any articles-of-association variation. Bonus shares are included by the text but not modeled separately. Amounts are assumed to be in one currency unit.",
+  "facts": {
+    "decidedAllotment": "Bool",
+    "parValue": "Nat",
+    "allotmentPrice": "Nat",
+    "courtExempted": "Bool",
+    "equitySourceAmount": "Nat"
+  },
+  "when": "decidedAllotment and allotmentPrice < parValue and not courtExempted and equitySourceAmount + allotmentPrice >= parValue",
+  "requires": "decidedAllotment",
+  "examples": [
+    {
+      "input": {
+        "decidedAllotment": true,
+        "parValue": 100,
+        "allotmentPrice": 60,
+        "courtExempted": false,
+        "equitySourceAmount": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedAllotment": true,
+        "parValue": 100,
+        "allotmentPrice": 60,
+        "courtExempted": false,
+        "equitySourceAmount": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedAllotment": true,
+        "parValue": 100,
+        "allotmentPrice": 60,
+        "courtExempted": false,
+        "equitySourceAmount": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedAllotment": true,
+        "parValue": 100,
+        "allotmentPrice": 100,
+        "courtExempted": false,
+        "equitySourceAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedAllotment": true,
+        "parValue": 100,
+        "allotmentPrice": 120,
+        "courtExempted": false,
+        "equitySourceAmount": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedAllotment": true,
+        "parValue": 100,
+        "allotmentPrice": 60,
+        "courtExempted": true,
+        "equitySourceAmount": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedAllotment": false,
+        "parValue": 100,
+        "allotmentPrice": 60,
+        "courtExempted": false,
+        "equitySourceAmount": 50
+      },
+      "supports": false
+    }
+  ]
+}
