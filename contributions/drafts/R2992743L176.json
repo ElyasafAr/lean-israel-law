@@ -1,0 +1,70 @@
+{
+  "source": "R2992743L176:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "לא יעסוק בכל עסק או בכל עיסוק נוסף, למעט עיסוק כאמור בהתנדבות ובלא תמורה.",
+  "effect": "Subsection (א) bars this additional engagement for a salaried head or deputy head of a local authority.",
+  "limits": "Only the bar in subsection (א) is modeled. The caller must set additionalEngagement to false for roles exempt under subsection (ה), such as membership or director roles on a planning institution, an association of local authorities, or a municipal company, holding shares only, receiving income from property, or receiving income from a literary or artistic work. The 'entitled to salary' fact depends on section 15א1, which is not in this passage. The exception in subsection (ב) for a deputy with reduced pay is not modeled: reducedDeputy is excluded from the rule, so the rule says nothing about that deputy, even if the (ב) conditions (single engagement, pay cap, notice, ministerial approval) are met. Subsection (ג) can bar even unpaid volunteer engagements and is not modeled here. The notice duty in subsection (ד) is not modeled. The definition of 'יעסוק' covers sharing with others and work as an employee or agent, and 'עיסוק נוסף' covers one-off work, representation, advice and lobbying; the caller must decide these facts. The rule does not decide whether a given engagement is 'paid'; volunteerUnpaid is the caller's judgment under the definition of 'תמורה'.",
+  "facts": {
+    "entitledToSalary": "Bool",
+    "additionalEngagement": "Bool",
+    "volunteerUnpaid": "Bool",
+    "reducedDeputy": "Bool"
+  },
+  "when": "entitledToSalary and additionalEngagement and not volunteerUnpaid and not reducedDeputy",
+  "requires": "additionalEngagement",
+  "examples": [
+    {
+      "input": {
+        "entitledToSalary": true,
+        "additionalEngagement": true,
+        "volunteerUnpaid": false,
+        "reducedDeputy": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToSalary": true,
+        "additionalEngagement": true,
+        "volunteerUnpaid": true,
+        "reducedDeputy": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToSalary": false,
+        "additionalEngagement": true,
+        "volunteerUnpaid": false,
+        "reducedDeputy": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToSalary": true,
+        "additionalEngagement": true,
+        "volunteerUnpaid": false,
+        "reducedDeputy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToSalary": true,
+        "additionalEngagement": false,
+        "volunteerUnpaid": false,
+        "reducedDeputy": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToSalary": true,
+        "additionalEngagement": true,
+        "volunteerUnpaid": true,
+        "reducedDeputy": true
+      },
+      "supports": false
+    }
+  ]
+}
