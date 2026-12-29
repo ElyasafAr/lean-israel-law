@@ -1,0 +1,79 @@
+{
+  "source": "R2966272L411:72b947f0105c13bb37414748402cb1900692acd4bfc64b8a66bc728555641096",
+  "quote": "אם תוך ששה חדשים לאחר מות הנפגע לא הוגשה תובענה כאמור - כל מי שלטובתו אפשר היה להגישה רשאי להגישה בשם כולם או בשם מקצתם",
+  "effect": "After six months from the injured person's death with no claim filed by the listed claimants, a beneficiary may file the section 78 claim on behalf of all or some of the beneficiaries.",
+  "limits": "Assumes the section 78 claim itself is available, so the death must have been caused by a tort; this is modeled as a fact, not as a legal test. Treats exactly six months as not yet past the window (the text says 'within six months'); the boundary is not resolved by the text. Does not address whether a late filing by the estate or heirs after six months bars a beneficiary's claim, nor any limitation period under other law. Does not model section 81 exclusions or section 82 National Insurance offsets, which affect the amount, not who may file. Assumes 'beneficiary' means a spouse, parent, or child of the deceased, as listed in section 79 and section 78. Court apportionment under section 80 is not covered.",
+  "facts": {
+    "deathCausedByTort": "Bool",
+    "isBeneficiary": "Bool",
+    "claimFiledInSixMonths": "Bool",
+    "monthsSinceDeath": "Nat"
+  },
+  "when": "deathCausedByTort and isBeneficiary and not claimFiledInSixMonths and monthsSinceDeath > 6",
+  "requires": "deathCausedByTort",
+  "examples": [
+    {
+      "input": {
+        "deathCausedByTort": true,
+        "isBeneficiary": true,
+        "claimFiledInSixMonths": false,
+        "monthsSinceDeath": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deathCausedByTort": true,
+        "isBeneficiary": true,
+        "claimFiledInSixMonths": false,
+        "monthsSinceDeath": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deathCausedByTort": true,
+        "isBeneficiary": true,
+        "claimFiledInSixMonths": false,
+        "monthsSinceDeath": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathCausedByTort": true,
+        "isBeneficiary": true,
+        "claimFiledInSixMonths": false,
+        "monthsSinceDeath": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathCausedByTort": true,
+        "isBeneficiary": true,
+        "claimFiledInSixMonths": true,
+        "monthsSinceDeath": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathCausedByTort": true,
+        "isBeneficiary": false,
+        "claimFiledInSixMonths": false,
+        "monthsSinceDeath": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathCausedByTort": false,
+        "isBeneficiary": true,
+        "claimFiledInSixMonths": false,
+        "monthsSinceDeath": 8
+      },
+      "supports": false
+    }
+  ]
+}
