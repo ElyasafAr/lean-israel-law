@@ -12,9 +12,25 @@ function courtMenu(){
  ${btn('manual',t('Gantz · guided review','גנז · בדיקה מודרכת'),track==='judgment'&&(!mode.gantzAI||!aiInput)?'primary':'')}
  ${btn('link',t('Find a section and add a ruling','איתור סעיף והוספת פסיקה'),track==='link'?'primary':'')}</div>`;
 }
+function opinionForm(){
+ const d=drafts.opinion,s=selected;
+ return `<div class="grid"><section class="sheet pad stack">
+ <div class="spread"><span class="label">${icon('book')} ${t('Selected section','הסעיף שנבחר')}</span>${d.id?'':btn('change',t('Change section','החלפת סעיף'),'subtle')}</div>
+ <h2 dir="rtl">${esc(s.title)} · סעיף ${esc(s.label)}</h2>
+ <blockquote lang="he" dir="rtl">${esc(s.quote)}</blockquote>
+ ${link(s.sourceUrl,t('Read the source','לקריאת המקור'))}
+ <details><summary>${t('Current model and limits','המודל הקיים ומגבלותיו באנגלית')}</summary><p dir="ltr">${esc(s.effect)}</p><p dir="ltr">${esc(s.limits)}</p></details></section>
+ <form class="sheet pad stack" id="opinionForm">
+ <label>${t('Your opinion in Hebrew','חוות הדעת שלך בעברית')}
+ <textarea name="opinion" lang="he" dir="rtl" rows="6" required maxlength="3000" placeholder="לדעתי יש להחיל את הסעיף רק אם…">${esc(d.opinion)}</textarea></label>
+ <small>${t('Describe one change and when it applies. No case number needed. Omit personal and confidential information.','תארו שינוי אחד ומתי הוא חל. אין צורך במספר תיק. אל תכללו מידע אישי או חסוי.')}</small>
+ <div class="note">${t('The AI proposes an interpretation. Lean checks examples against the draft. Reviewers see your opinion only if you confirm and send it.','הבינה המלאכותית תציע פרשנות ו־Lean יבדוק את הדוגמאות מול הטיוטה. צוות הבדיקה יראה את חוות הדעת רק לאחר אישור ושליחה.')}</div>
+ <button class="primary" type="submit">${icon('lock')} ${t('Generate examples','יצירת דוגמאות לבדיקה')}</button>
+ </form></div>`;
+}
 function lawSearch(){
  return `<div class="sheet pad stack">
- <h2>${t('Which section does the ruling affect?','על איזה סעיף משפיעה הפסיקה?')}</h2>
+ <h2>${track==='opinion'?t('Which section would you like to check?','איזה סעיף תרצו לבדוק?'):t('Which section does the ruling affect?','על איזה סעיף משפיעה הפסיקה?')}</h2>
  <form id="search" class="row find"><label>${t('Law or heading in Hebrew','שם החוק או כותרת הסעיף')}<input type="text" name="q" dir="auto" value="${esc(query)}" maxlength="100" placeholder="חוק החוזים"></label>
  <label>${t('Section','סעיף')}<input type="text" name="section" dir="auto" value="${esc(number)}" maxlength="30" placeholder="9"></label>
  <button type="submit" class="primary">${t('Search drafts','חיפוש בטיוטות')}</button></form>
@@ -22,7 +38,7 @@ function lawSearch(){
  ${matches.items.map(r=>btn('choose:'+r.key,`<span dir="rtl"><b>${esc(r.title)}</b> · ${esc(r.heading)}</span> ${icon('arrow')}`,'hit')).join('')}
  <div class="row">${offset?btn('page:'+(offset-20),t('Previous','הקודם')):''}
  ${offset+20<matches.total?btn('page:'+(offset+20),t('Next','הבא')):''}</div>`:
- `<div class="note">${t('Start with a section already modeled by the community. You can attach a public ruling and check its effect privately.','מתחילים בסעיף שהקהילה כבר מידלה. אפשר לקשר פסק דין פומבי ולבדוק את השפעתו באופן פרטי.')}</div>
+ `<div class="note">${track==='opinion'?t('Search the encoded sections or start with an example below.','חפשו בסעיפים המקודדים או בחרו אחת מהדוגמאות למטה.'):t('Start with a section already modeled by the community. You can attach a public ruling and check its effect privately.','מתחילים בסעיף שהקהילה כבר מידלה. אפשר לקשר פסק דין פומבי ולבדוק את השפעתו באופן פרטי.')}</div>
  <div class="row">${btn('choose:R2974734L50',t('Contracts §12','חוק החוזים · סעיף 12'))}
  ${btn('choose:R2971156L66',t('Freedom of Information §7','חוק חופש המידע · סעיף 7'))}
  ${btn('choose:R2962156L47',t('Land Law §9','חוק המקרקעין · סעיף 9'))}</div>`}</div>`;

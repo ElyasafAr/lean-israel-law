@@ -103,7 +103,7 @@ def eligible(record):
 
 
 def structured(record):
-    return "operation" in record or (record["track"] == "link" and record["position"] != "note")
+    return "operation" in record or (record["track"] in ("link", "opinion") and record["position"] != "note")
 
 
 def comparison(service, record):
@@ -156,7 +156,8 @@ def listing(service, owner, staff=False, before="", section=""):
         if staff:
             require(db.execute("SELECT 1 FROM opinion_staff WHERE owner=?", (owner,)).fetchone(),
                     "Reviewer access required.", 403)
-            where, args = "owner<>?", [owner]
+            where, args = ("owner<>? AND (track!='opinion' OR reviewer IS NOT NULL OR "
+                           "json_extract(payload,'$.confirmation.answer')='match')"), [owner]
         if section:
             require(section in service.queue, "Unknown section.", 404)
             where += " AND (target=? OR (target=? AND track='judgment'))"
@@ -181,6 +182,10 @@ def write(service, owner, data, identifier=None, action=None):
                 require(db.execute("SELECT 1 FROM opinion_staff WHERE owner=?", (owner,)).fetchone(),
                         "Reviewer access required.", 403)
                 require(row and row[0] != owner, "Cannot review this opinion.", 403)
+                current = json.loads(row[4])
+                if current["track"] == "opinion":
+                    require(action == "triage" and current.get("confirmation", {}).get("answer") == "match",
+                            "Confirm before review.", 403)
             else:
                 require(row and row[0] == owner, "Opinion unavailable.", 404)
             require(type(data.get("version")) is int and data.pop("version") == row[1],
@@ -190,7 +195,7 @@ def write(service, owner, data, identifier=None, action=None):
                 precedents.remove(db, identifier)
                 db.execute("DELETE FROM opinions WHERE id=?", (identifier,))
                 return {"withdrawn": True}
-        linked = (json.loads(row[4]) if identifier else data).get("track") == "link"
+        linked = (json.loads(row[4]) if identifier else data).get("track") in ("link", "opinion")
         if not linked:
             require(not identifier or row[3] == QUESTION, "This question has changed.", 409)
             context(service)
@@ -253,7 +258,10 @@ def write(service, owner, data, identifier=None, action=None):
                           payload=?,updated=? WHERE id=?""",
                        (data["action"], feedback, owner, json.dumps(record, ensure_ascii=False), now, identifier))
         else:
-            record = layers.validate(service, data, clean) if data.get("track") == "link" else validate(data)
+            if data.get("track") == "opinion":
+                record = layers.section_opinion(service, data, clean)
+            else:
+                record = layers.validate(service, data, clean) if data.get("track") == "link" else validate(data)
             state = "pending"
             if record["position"] == "translate":
                 require(getattr(service, "gantz_ai", False), "Local model unavailable.", 409)

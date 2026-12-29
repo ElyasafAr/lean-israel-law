@@ -40,6 +40,9 @@ def grammar(sentence):
     m = NECESSARY.search(sentence)
     if m:
         return "require", sentence[m.end():].strip(), ""
+    m = re.search(r"(?:^|[,–:]\s*)(?:נדרש(?:ת|ים|ות)?|דרוש(?:ה|ים|ות)?)\s+(.+)$", sentence)
+    if m:
+        return "require", m[1].strip(), ""
     m = DEFINITION.search(sentence)
     if m:
         return ("setFalse" if m[1] else "setTrue"), sentence[:m.start()].strip(), ""
@@ -95,13 +98,16 @@ def validate(raw, record, draft):
     if type(index) is not int or not 1 <= index <= len(rows):
         raise Clarify("source")
     origin, quote = rows[index-1]
-    if UNCLEAR.search(quote) or len(quote) > 1200:
+    if UNCLEAR.search(quote) or len(quote) > 1200 or (record.get('track') == 'opinion' and any(UNCLEAR.search(s) for _, s in rows)):
         raise Clarify("scope")
     if not record.get("courtTarget") and not words(quote) & words(record["title"] + " " + draft["quote"]):
         raise Clarify("topic")
     effect = raw["effect"]
     marker, trigger, outcome = grammar(quote)
     if any(grammar(s)[0] and grammar(s)[0] != effect for _, s in rows if s != quote):
+        raise Clarify("scope")
+    if record.get("track") == "opinion" and any(
+            s != quote and (grammar(s)[0] or grammar(s)[2]) for _, s in rows):
         raise Clarify("scope")
     if marker and marker != effect:
         raise Clarify("polarity")
@@ -258,5 +264,6 @@ def candidate(service, record, info, draft):
     identity = [program, cases, plan, {k: v for k, v in record.items() if k not in ("proposal", "confirmation")},
                 (ROOT / "intake/static/ruling.js").read_text(encoding="utf-8")]
     digest = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
-    return program, dict(digest=digest, cases=cases, plan=plan, code=code, examples=examples,
+    return program, dict(digest=digest, cases=cases, plan=plan,
+                         code=program if record.get("track") == "opinion" else code, examples=examples,
                          effect=draft["effect"], quote=draft["quote"])

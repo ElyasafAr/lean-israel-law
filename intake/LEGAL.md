@@ -4,7 +4,13 @@
 
 [Automatic interpretations and correction replay](../case_law/AUTOMATIC.md) covers the AI review, verified examples and the ten-case local test.
 
-## Two ways to contribute
+## Opinion on any encoded section
+
+[Choose a section](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion) or use a direct link such as [Contracts §12](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion&section=R2974734L50). Paste one proposed interpretation in Hebrew, without private facts. No ruling or citation is required. The server stores the text in the browser account, compares it with the pinned statute and checks examples in Lean. Correct and rerun as needed. **Confirm and send for review** admits the current version to the staff inbox. Revision clears confirmation. Withdrawal deletes the active opinion. Personal interpretations never create court records or change the statute.
+
+The production image includes checksum-pinned Qwen3-4B-Instruct-2507 Q4_K_M weights and a CPU runtime. Only the build downloads weights. A subprocess reads one request with a limited environment, bounded context and timeout. The model proposes a structured operation. Validation checks its evidence against the text, and the typed compiler produces Lean from the validated operation and trusted draft. Ambiguous and unsupported opinions can require clarification. Lean verifies the computation only. Set INTAKE_HEBREW_MODEL to an empty value to disable the hosted AI on restart. The guided forms remain available.
+
+## Other ways to contribute
 
 1. [Review the existing §9 draft](http://127.0.0.1:8796/legal?track=statute&lang=he). Compare the Hebrew text with the draft's scope, assumptions and exclusions. Explain your view. For a missing condition or an overbroad conclusion, optionally select a necessary condition or exception and describe it. The service checks six examples automatically.
 2. [Link a ruling to an encoded section](http://127.0.0.1:8796/legal?track=link&lang=he). Paste the relevant Hebrew text or describe your interpretation and review the suggested effect. A manual form remains available for unsupported readings.
@@ -133,7 +139,7 @@ Run `python -m unittest discover -s tools -p test_legal_opinions.py` and `python
 
 ## Hosted review pilot
 
-Open [Zarik](https://volunteer-production-9d45eae4.up.railway.app/legal/overlay?case=3180%2F05) to test a correction. The hosted form takes an explicit operation and a Hebrew condition. The ten readings come from the versioned pilot. Lean checks the modeled examples. A lawyer must confirm the examples, preview the proposal against the shared version, add a pinpoint and opt in to sharing. The statutory draft stays separate.
+Open [Zarik](https://volunteer-production-9d45eae4.up.railway.app/legal/overlay?case=3180%2F05) to test a correction. The hosted form accepts a Hebrew correction or an explicit operation and condition. The ten readings come from the versioned pilot. Lean checks the modeled examples. A lawyer must confirm the examples, preview the proposal against the shared version, add a pinpoint and opt in to sharing. The statutory draft stays separate.
 
 For the first reviewer on a host without shell access, create a new high-entropy key locally and place its lowercase SHA-256 digest in `INTAKE_FIRST_LEGAL_REVIEWER_SHA256` for one deployment. Keep the key private and separate from contributor credentials. The app creates a fresh staff account only when none has ever been issued. Clear the variable after provisioning. Existing reviewer rows, including revoked ones, prevent reactivation on restart. Additional reviewers use the CLI above.
 

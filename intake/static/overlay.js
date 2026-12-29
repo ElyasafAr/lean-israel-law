@@ -53,7 +53,10 @@ function form(r){
  const note=drafts.get(r.id)??(page.pending?.id===r.id?page.pending.note:r.review?.note||'');
  return `<form class="stack rule" id="feedback"><h3>${t('Does this capture the court’s reasoning?','האם ההצעה משקפת את הנמקת בית המשפט?')}</h3>
  ${r.review?`<div class="note">${r.review.stale?t('Earlier steps changed. Review the examples again.','שלבים קודמים השתנו. יש לבדוק שוב את הדוגמאות.'):({agree:t('Confirmed','אושר'),defer:t('Left open','נותר פתוח'),revise:t('Proposed correction · confirm the examples','תיקון מוצע · יש לאשר את הדוגמאות')})[r.review.answer]}</div>`:''}
- ${page.hosted?hostedFields(r):`<label>${t('Propose a replacement in Hebrew · one legal change','הציעו תיקון בעברית · שינוי משפטי אחד')}
+ ${page.sectionAI?`<label>${t('Your interpretation in Hebrew','חוות הדעת שלך בעברית')}
+ <textarea name="note" dir="rtl" maxlength="3000" rows="4" placeholder="לדעתי העילה לא תחול אם…">${esc(note)}</textarea></label>
+ <small>${t('Paste one change. AI will propose an interpretation and Lean will check the examples. Omit personal and confidential details. Sharing requires a separate step.','הדביקו שינוי אחד. הבינה המלאכותית תציע פרשנות ו־Lean יבדוק את הדוגמאות. אין לכלול מידע אישי או חסוי. השיתוף דורש אישור נפרד.')}</small>
+ <details id="manual"><summary>${t('Or set the condition manually','או הגדירו את התנאי ידנית')}</summary>${hostedFields(r)}</details>`:page.hosted?hostedFields(r):`<label>${t('Propose a replacement in Hebrew · one legal change','הציעו תיקון בעברית · שינוי משפטי אחד')}
  <textarea dir="auto" maxlength="3000" name="note" rows="3" placeholder="לדעתי העילה לא תחול אם …">${esc(note)}</textarea></label>
  <small>${t('Private to this local account. Omit confidential facts. Corrections rerun the later examples and reopen their reviews. No change is published.','פרטי לחשבון המקומי. אין לציין מידע חסוי. תיקון מחשב מחדש את הדוגמאות המאוחרות ופותח את הבדיקות שלהן מחדש. דבר אינו מתפרסם.')}</small>`}
  <div class="row"><button value="revise" class="primary">${t('Regenerate examples','חישוב הדוגמאות מחדש')}</button>
@@ -67,7 +70,7 @@ function render(){
  document.title=t('Review court proposals','בדיקת הצעות פסיקה')+' · Lean Israel Law';
  query.set('lang',lang);query.set('case',r.case.split(' ').pop());query.set('decision',r.id);
  history.replaceState(null,'',url);
- $('actions').innerHTML=`<a href="/legal?${esc(new URLSearchParams({track:'link',lang,section,discover:1,cites}))}">${page.hosted?t('Add another ruling','להוספת פסק דין אחר'):t('Discovery','לאיתור פסיקה')}</a><button id="lang">${t('עברית','English')}</button>`;
+ $('actions').innerHTML=`${page.sectionAI?`<a href="/legal?track=opinion&amp;lang=${lang}">${t('Check any section','בדיקת סעיף אחר')}</a>`:''}<a href="/legal?${esc(new URLSearchParams({track:'link',lang,section,discover:1,cites}))}">${page.hosted?t('Add another ruling','להוספת פסק דין אחר'):t('Discovery','לאיתור פסיקה')}</a><button id="lang">${t('עברית','English')}</button>`;
  $('intro').innerHTML=`<div class="label">${phrase(ctx.law)} · §${esc(ctx.section)} · ${council.summary()}</div>
  <h1>${page.hosted?t('Ten judgments after Gantz','עשרה פסקי דין אחרי גנז'):t('Review the rolling overlay','בדיקת הפסיקה המצטברת')} ${cites?'· '+phrase(cites):''}</h1>
  <div class="row"><b>${t('Ground under review','העילה הנבדקת')}</b> ${phrase(ctx.target)} <a href="${esc(page.sourceUrl)}" target="_blank" rel="noreferrer">${t('Statute','לחוק')} ↗</a></div>${council.heading()}`;
@@ -120,7 +123,7 @@ async function request(data){
   if(index<0)index=Math.max(0,page.items.findIndex(x=>x.case.split(' ').pop()===query.get('case')));
   if(data){drafts.delete(data.id);proposed.delete(data.id)}
   render();
-  if(page.status==='checking')poll=setTimeout(()=>request(),1500);
+  if(page.status==='checking')poll=setTimeout(()=>request(),page.sectionAI?4000:1500);
  }catch(e){
   $('error').hidden=false;
   $('error').textContent=t('Unable to verify this version. Reload or recheck discovery.','לא ניתן לאמת גרסה זו. יש לרענן או לבדוק שוב את מקורות הפסיקה.')+' ('+e.message+')';
@@ -145,15 +148,20 @@ document.addEventListener('submit',e=>{
  e.preventDefault();
  const answer=e.submitter.value,field=e.target.elements.note;
  if(page.hosted){
+   const automatic=page.sectionAI&&!$('manual').open;
+   const note=automatic?field.value.trim():'';
    const change=hostedChange(e.target);
+   if(answer==='revise'&&automatic&&!/[א-ת]/.test(note)){
+     field.setCustomValidity(t('Enter your opinion in Hebrew','נא להזין חוות דעת בעברית'));field.reportValidity();return;
+   }
    if(answer==='withdraw'&&!confirm(t('Withdraw your response?','למשוך את התגובה?')))return;
-   if(answer==='revise'&&((change.effect!=='keep'&&!change.condition.trim())||(change.effect==='separate'&&!change.result.trim()))){
+   if(answer==='revise'&&!automatic&&((change.effect!=='keep'&&!change.condition.trim())||(change.effect==='separate'&&!change.result.trim()))){
      $('error').hidden=false;$('error').textContent=t('Complete the proposed condition.','נא להשלים את התנאי המוצע.');window.scrollTo(0,0);return;
    }
-   if(answer==='agree'&&proposed.has(page.items[index].id)){
+   if(answer==='agree'&&(proposed.has(page.items[index].id)||drafts.has(page.items[index].id)||page.pending?.id===page.items[index].id)){
      $('error').hidden=false;$('error').textContent=t('Check the edited examples before confirming.','יש לחשב מחדש את הדוגמאות לאחר עריכה.');window.scrollTo(0,0);return;
    }
-   request({id:page.items[index].id,digest:page.digest,answer,note:'',version:page.version,...(answer==='revise'?{change}:{})});return;
+   request({id:page.items[index].id,digest:page.digest,answer,note,version:page.version,...(answer==='revise'&&!automatic?{change}:{})});return;
  }
  if(answer==='agree'&&drafts.has(page.items[index].id)&&field.value.trim()){
    $('error').hidden=false;$('error').textContent=t('Regenerate before confirming an edited interpretation.','לאחר עריכת התיקון יש לחשב מחדש לפני האישור.');window.scrollTo(0,0);return
@@ -182,8 +190,9 @@ function hostedFields(r){
 }
 document.addEventListener('input',e=>{
  if(!page?.hosted||e.target.form?.id!=='feedback')return;
+ if($('offer'))$('offer').hidden=true;
+ if(e.target.name==='note'){if($('manual'))$('manual').open=false;return}
  const p=hostedChange(e.target.form);
  proposed.set(page.items[index].id,p);
  $('trigger').hidden=p.effect==='keep';$('otherGround').hidden=p.effect!=='separate';
- if($('offer'))$('offer').hidden=true;
 });

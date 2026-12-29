@@ -27,6 +27,61 @@ class HostedLawyers(unittest.TestCase):
                 with self.assertRaises(Error):
                     service.auth(key)
 
+    def test_section_opinion_is_private_until_confirmed(self):
+        from unittest.mock import patch
+        from intake import layers
+        t = test_legal_opinions.TestOpinions()
+        t.setUpClass()
+        t.setUp()
+        self.addCleanup(t.doCleanups)
+        t.service.section_ai = t.service.ruling_ai = True
+        inbox = lambda: t.call("/opinions/inbox", key=t.staff)["items"]
+        cases = (
+            ("R2974734L50", "פיצויים בשל חוסר תום לב במשא ומתן ייפסקו רק אם נמסרה הודעה מראש", "require"),
+            ("R2971156L66", "מגבלת שלושים הימים לא תחול אם הבקשה למידע הוגשה בעילום שם", "exclude"),
+        )
+        for key, text, effect in cases:
+            info = t.call("/legal/sections?key=" + key)
+            data = dict(track="opinion", target=key, draft=info["draft"], language="he",
+                        source=info["source"], opinion=text)
+            t.call("/opinions", dict(data, opinion=""), t.person, status=400)
+            t.call("/opinions", dict(data, draft="changed"), t.person, status=409)
+            saved = t.call("/opinions", data, t.person, status=201)
+            path = "/opinions/" + saved["id"]
+            self.assertEqual(inbox(), [])
+            with patch("intake.ruling_ai.infer", return_value=dict(sentence=1, effect=effect)):
+                self.assertTrue(layers.work(t.service))
+            row = t.call("/opinions", cookie=t.person)["items"][0]
+            self.assertEqual(row["state"], "model_review")
+            model = row["comparison"]
+            self.assertEqual(model["plan"]["effect"], effect)
+            self.assertIn("Draft." + key + ".supports", model["code"])
+            self.assertNotIn(text, model["code"])
+            self.assertEqual(len(model["cases"]), 6)
+            self.assertEqual([x["result"] for x in model["cases"][:3]],
+                             [True, False, None] if effect == "require" else [False, True, None])
+            self.assertEqual(inbox(), [])
+            self.assertEqual(t.call("/opinions", cookie=t.peer)["items"], [])
+            with t.service.transaction() as db:
+                self.assertIsNone(db.execute("SELECT 1 FROM court_decisions WHERE submission=?",
+                                             (saved["id"],)).fetchone())
+            t.call(path + "/triage", dict(action="retain", version=row["version"], feedback="x"),
+                   key=t.staff, status=403)
+            response = dict(version=row["version"], digest=model["digest"], answer="match", why="")
+            t.call(path + "/respond", dict(response, digest="stale"), t.person, status=409)
+            confirmed = t.call(path + "/respond", response, t.person)
+            self.assertEqual(inbox()[0]["id"], row["id"])
+            revised = t.call(path, dict(data, version=confirmed["version"], opinion="האם זה נכון?"), t.person)
+            self.assertNotIn("confirmation", revised)
+            self.assertEqual(inbox(), [])
+            with patch("intake.ruling_ai.infer", return_value=dict(effect="clarify")):
+                layers.work(t.service)
+            revised = t.call("/opinions", cookie=t.person)["items"][0]
+            self.assertEqual(revised["state"], "clarify")
+            self.assertNotIn("comparison", revised)
+            t.call(path + "/withdraw", dict(version=revised["version"]), t.person)
+
+
     def test_guest_flow(self):
         t = test_legal_opinions.TestOpinions()
         t.setUpClass()

@@ -1,6 +1,7 @@
 'use strict';
 
 function invitation(){
+ if(track==='opinion'||track==='link'&&selected&&mode.courtPilot)return '';
  if(mode.courtPilot)return `<aside class="inviteLaw spread"><div><div class="label">${t('For lawyers and legal scholars','לעורכי דין ולחוקרי משפט')}</div><h2>${t('The second buyer knew. Does that change the result?','הרוכש השני ידע. האם התוצאה משתנה?')}</h2><p>${t('Check one interpretation, try a correction and see the examples.','בחרו פסק דין, הציעו תיקון בעברית ובדקו את הדוגמאות.')}</p></div><a class="primary" href="/legal/overlay?case=3180%2F05&amp;lang=${he?'he':'en'}">${t('Review Zarik','לבדיקת פרשת זריק')} ${icon('arrow')}</a></aside>`;
  if(!data?.chain||track==='link'&&selected&&(selected.target!==data.chain.target||isExample(drafts.link)))return '';
  return `<aside class="inviteLaw spread">
