@@ -1,0 +1,70 @@
+{
+  "source": "R2977131L748:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "אין חובה לתאר הליך, אשר עיקרו תביעה בגין נזק, אם הסכום הנתבע, בלא ריבית והוצאות, אינו עולה על 10% מהרכוש השוטף של התאגיד על בסיס דוחות מאוחדים.",
+  "effect": "A proceeding whose main claim is for damages need not be described under §32 when the claimed amount is at most 10% of current assets.",
+  "limits": "Assumes the claimed amount excludes interest and expenses, and that it is the combined amount required by §32(ד) when related proceedings share issues; the caller must compute that combined figure. currentAssets is taken as the consolidated current assets of the corporation. excludedKind covers proceedings that fall under §32(ז) (liquidation or receivership) or §32(ח) (an insider is an adverse party); those duties are not modeled further. The rule does not decide whether a proceeding is material under §32(א) or whether any other subsection requires description. It states only that description is not required, not that it is prohibited. A failed test leaves other grounds open.",
+  "facts": {
+    "isDamagesClaim": "Bool",
+    "claimedAmount": "Nat",
+    "currentAssets": "Nat",
+    "excludedKind": "Bool"
+  },
+  "when": "isDamagesClaim and not excludedKind and claimedAmount * 10 <= currentAssets",
+  "requires": "isDamagesClaim",
+  "examples": [
+    {
+      "input": {
+        "isDamagesClaim": true,
+        "claimedAmount": 10,
+        "currentAssets": 100,
+        "excludedKind": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDamagesClaim": true,
+        "claimedAmount": 9,
+        "currentAssets": 100,
+        "excludedKind": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDamagesClaim": true,
+        "claimedAmount": 11,
+        "currentAssets": 100,
+        "excludedKind": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDamagesClaim": true,
+        "claimedAmount": 10,
+        "currentAssets": 99,
+        "excludedKind": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDamagesClaim": false,
+        "claimedAmount": 1,
+        "currentAssets": 100,
+        "excludedKind": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDamagesClaim": true,
+        "claimedAmount": 5,
+        "currentAssets": 100,
+        "excludedKind": true
+      },
+      "supports": false
+    }
+  ]
+}
