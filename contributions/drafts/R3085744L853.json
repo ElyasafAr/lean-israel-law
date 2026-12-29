@@ -1,0 +1,79 @@
+{
+  "source": "R3085744L853:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "יחייב או יזכה את חשבון הקרן בסכום ששילם או שקיבל בפועל, ביום שבו שילם או קיבל את תמורת הנכס",
+  "effect": "The fund account entry must equal the amount actually paid or received, dated the day of payment or receipt.",
+  "limits": "Applies only where a fund manager buys an asset for the fund or sells a fund asset. Assumes the trade is a genuine transaction and that 'actually paid or received' means the realized cash amount. The phrase 'לפי הענין' (as the case may be) is left open and is not formalized. Calendar-day timing is assumed, and payment and receipt dates are treated as the same concept. Does not decide whether the trade itself was lawful, nor address conflict-of-interest rules, s.71 reporting, or regulations under s.72 that may add accounting detail. A failed test leaves other grounds open.",
+  "facts": {
+    "managerTrade": "Bool",
+    "actualAmount": "Nat",
+    "entryAmount": "Nat",
+    "entryOnPaymentDay": "Bool"
+  },
+  "when": "managerTrade and actualAmount > 0 and entryAmount == actualAmount and entryOnPaymentDay",
+  "requires": "managerTrade",
+  "examples": [
+    {
+      "input": {
+        "managerTrade": true,
+        "actualAmount": 1000,
+        "entryAmount": 1000,
+        "entryOnPaymentDay": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerTrade": true,
+        "actualAmount": 1000,
+        "entryAmount": 900,
+        "entryOnPaymentDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerTrade": true,
+        "actualAmount": 1000,
+        "entryAmount": 1000,
+        "entryOnPaymentDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerTrade": false,
+        "actualAmount": 1000,
+        "entryAmount": 1000,
+        "entryOnPaymentDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerTrade": true,
+        "actualAmount": 0,
+        "entryAmount": 0,
+        "entryOnPaymentDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerTrade": true,
+        "actualAmount": 500,
+        "entryAmount": 500,
+        "entryOnPaymentDay": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerTrade": true,
+        "actualAmount": 1000,
+        "entryAmount": 1200,
+        "entryOnPaymentDay": true
+      },
+      "supports": false
+    }
+  ]
+}
