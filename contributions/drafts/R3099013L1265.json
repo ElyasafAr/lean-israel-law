@@ -1,0 +1,87 @@
+{
+  "source": "R3099013L1265:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "רשאי רשם ההוצאה לפועל כעבור 30 ימים, מיוזמתו או לבקשת הזוכה, להזמין את החייב לבירור",
+  "effect": "The registrar may summon the debtor to a hearing.",
+  "limits": "Covers only the power in subsection (א) to summon the debtor to a hearing (בירור). The power is discretionary (רשאי), so this states permission, not a duty. Assumes a warning under §7(א) was served on the debtor. Counts 30 days from service of that warning, which the text does not state explicitly. The three grounds in (1)-(3) are alternatives. The fact debtUnpaidOrEvasive merges limb (1): not paying the judgment debt in full or by installments, OR being an evasive debtor under §7ג; §7ג's definition of evasive ability is not modeled. Omits subsection (ג) on notice to the creditor and holding the hearing without the creditor, and subsection (ד), which deems a debtor who fails to appear at a summoned hearing to be evasive. Omits §69יב (arrest order, two-month wait, 14-day notice). The examples are fictional and the test is not yet run.",
+  "facts": {
+    "warningServed": "Bool",
+    "daysSinceWarning": "Nat",
+    "debtUnpaidOrEvasive": "Bool",
+    "missedDocuments": "Bool",
+    "ignoredPaymentOrder": "Bool"
+  },
+  "when": "warningServed and daysSinceWarning >= 30 and (debtUnpaidOrEvasive or missedDocuments or ignoredPaymentOrder)",
+  "requires": "warningServed",
+  "examples": [
+    {
+      "input": {
+        "warningServed": true,
+        "daysSinceWarning": 30,
+        "debtUnpaidOrEvasive": true,
+        "missedDocuments": false,
+        "ignoredPaymentOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "daysSinceWarning": 29,
+        "debtUnpaidOrEvasive": true,
+        "missedDocuments": false,
+        "ignoredPaymentOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": false,
+        "daysSinceWarning": 45,
+        "debtUnpaidOrEvasive": true,
+        "missedDocuments": false,
+        "ignoredPaymentOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "daysSinceWarning": 40,
+        "debtUnpaidOrEvasive": false,
+        "missedDocuments": false,
+        "ignoredPaymentOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "daysSinceWarning": 31,
+        "debtUnpaidOrEvasive": false,
+        "missedDocuments": true,
+        "ignoredPaymentOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "daysSinceWarning": 35,
+        "debtUnpaidOrEvasive": false,
+        "missedDocuments": false,
+        "ignoredPaymentOrder": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "daysSinceWarning": 120,
+        "debtUnpaidOrEvasive": false,
+        "missedDocuments": false,
+        "ignoredPaymentOrder": false
+      },
+      "supports": false
+    }
+  ]
+}
