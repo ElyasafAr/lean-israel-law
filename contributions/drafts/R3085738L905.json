@@ -1,0 +1,63 @@
+{
+  "source": "R3085738L905:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "נותן שירותים פיננסיים שהחליט על פירוקו מרצון או על חיסול עסקיו, דרך כלל או בתחום עיסוק מסוים, שנפתחו נגדו הליכי פירוק או פשיטת רגל או שלא עסק במתן שירותים פיננסיים במשך שנתיים רצופות, יודיע על כך למפקח בתוך שבעה ימים.",
+  "effect": "A notice to the supervisor within seven days of a liquidation decision satisfies the duty under section 61.",
+  "limits": "Models only the branch where the provider decided on voluntary winding-up or liquidation of its business, generally or in a specific field. Omits the other triggers in the same sentence: opened insolvency or bankruptcy proceedings, and two consecutive years without providing financial services. Assumes the seven days run from the decision date; the passage does not say whether days are calendar or business days, or when the clock starts. Does not model the form or content of the notice. Does not cover the sanctions for late or missing notice. Does not cover sections 62 and 63 (supervisor's directions and liquidation after licence revocation). The daysToNotify fact uses 0 for no notice given yet, which is an encoding choice and not text from the law.",
+  "facts": {
+    "decidedLiquidation": "Bool",
+    "daysToNotify": "Nat"
+  },
+  "when": "decidedLiquidation and daysToNotify >= 1 and daysToNotify <= 7",
+  "requires": "decidedLiquidation",
+  "examples": [
+    {
+      "input": {
+        "decidedLiquidation": true,
+        "daysToNotify": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedLiquidation": true,
+        "daysToNotify": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedLiquidation": true,
+        "daysToNotify": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedLiquidation": true,
+        "daysToNotify": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedLiquidation": true,
+        "daysToNotify": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedLiquidation": false,
+        "daysToNotify": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedLiquidation": false,
+        "daysToNotify": 0
+      },
+      "supports": false
+    }
+  ]
+}
