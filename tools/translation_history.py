@@ -16,6 +16,8 @@ def restore(drafts):
         digest = sha256(json.dumps(current, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         require(digest == record["digest"], f"Unreviewed change to {key}")
         snapshot[key] = {**current, **record["prior"]}
+        # A changed input list must be recorded with the prior facts. The archive digest still pins them.
         require(snapshot[key]["source"] == current["source"] and snapshot[key]["quote"] == current["quote"]
-                and snapshot[key]["facts"] == current["facts"], f"Changed source or domain for {key}")
+                and (snapshot[key]["facts"] == current["facts"] or
+                     (key == "R3079892L118" and "facts" in record["prior"])), f"Changed source or domain for {key}")
     return snapshot

@@ -39,6 +39,22 @@ example (day : Nat) :
    Current.Draft.R2966242L200.supports true day false false false) ↔ day = 31 := by
   simp [Prior.Draft.R2966242L200.supports, Current.Draft.R2966242L200.supports]
   omega""")
+            elif key == "R3079892L118":
+                # Each required delivery now has its own count, with 0 for a delivery that was not made.
+                self.assertEqual(set(current[key]["facts"]) - set(prior[key]["facts"]),
+                                 {"businessDaysFromUsualDeliveryToAction", "businessDaysFromPersonalDeliveryToAction"})
+                self.assertEqual(set(prior[key]["facts"]) - set(current[key]["facts"]),
+                                 {"deliveredInUsualManner", "deliveredPersonallyToRegisteredAddress",
+                                  "businessDaysFromDeliveryToAction"})
+                code.append("""
+example (a b c d w r x y z : Bool) (usual personal : Nat) :
+  Current.Draft.R3079892L118.supports a b c d w r usual personal x y z =
+  Prior.Draft.R3079892L118.supports a b c d w r true true (min usual personal) x y z := by
+  simp [Prior.Draft.R3079892L118.supports, Current.Draft.R3079892L118.supports, Nat.le_min]
+example (a b c d w r u p x y z : Bool) (n : Nat) :
+  Prior.Draft.R3079892L118.supports a b c d w r u p n x y z =
+  Current.Draft.R3079892L118.supports a b c d w r (if u then n else 0) (if p then n else 0) x y z := by
+  cases u <;> cases p <;> simp [Prior.Draft.R3079892L118.supports, Current.Draft.R3079892L118.supports]""")
             else:
                 self.assertLessEqual(set(changes[key]["prior"]), {"effect","examples"})
                 code.append(f"example : Prior.Draft.{key}.supports = Current.Draft.{key}.supports := rfl")
