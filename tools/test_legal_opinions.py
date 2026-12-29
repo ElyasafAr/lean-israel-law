@@ -1,0 +1,578 @@
+"""Exercise both legal paths through the real public-session WSGI boundary."""
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from intake import opinions, layers
+from intake.service import Service
+from intake.web import Application
+import contribute
+
+
+class Backend:
+    demo = False
+
+
+class TestOpinions(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.queue = contribute.inventory()
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "data.sqlite"
+        self.service = Service(self.path, Backend(), queue=self.queue)
+        self.app = Application(self.service, public=True, legal=True)
+        self.staff = opinions.invite(self.service)[1]
+        self.person = self.guest()
+        self.peer = self.guest()
+        self.form = dict(track="statute", target=opinions.QUESTION, position="omission", language="he",
+                         opinion="חסר תנאי", citation="", pins=[])
+
+    def call(self, path, data=None, cookie="", key="", status=200, origin="https://example.org"):
+        raw = json.dumps(data).encode()
+        path, _, query = path.partition("?")
+        env = dict(QUERY_STRING=query, PATH_INFO=path, REQUEST_METHOD="GET" if data is None else "POST",
+                   CONTENT_TYPE="application/json", CONTENT_LENGTH=str(len(raw)), HTTP_COOKIE=cookie,
+                   HTTP_ORIGIN=origin, HTTP_HOST="example.org", REMOTE_ADDR="127.0.0.1")
+        if key:
+            env["HTTP_AUTHORIZATION"] = "Bearer " + key
+        env.update({"wsgi.input": io.BytesIO(raw), "wsgi.url_scheme": "https"})
+        response = []
+        payload, = self.app(env, lambda code, headers: response.append((int(code[:3]), dict(headers))))
+        code, self.headers = response[0]
+        self.assertEqual(status, code, payload)
+        self.assertEqual(self.headers["Cache-Control"], "no-store")
+        return json.loads(payload)
+
+    def guest(self):
+        self.call("/session", {})
+        return self.headers["Set-Cookie"].split(";")[0]
+
+    def test_private_and_distinct(self):
+        self.assertEqual(self.call("/legal/context")["source"], opinions.SOURCE)
+        self.call("/opinions", self.form, status=401)
+        self.call("/opinions", self.form, self.person, status=403, origin="https://other.org")
+        first = self.call("/opinions", self.form, self.person, status=201)
+        self.assertIsNone(first["case"])
+        second = self.call("/opinions", dict(self.form, track="judgment", position="separate",
+                                            pins=["Barak 27"]), self.person, status=201)
+        self.assertEqual(second["case"], "CA 2643/97")
+        self.assertEqual(first["draft"], second["draft"])
+        self.assertEqual(self.call("/opinions", cookie=self.peer)["items"], [])
+        self.call("/opinions/inbox", cookie=self.person, status=403)
+        self.assertEqual(len(self.call("/opinions/inbox", key=self.staff)["items"]), 2)
+        self.assertFalse(self.service.work())
+        with self.service.transaction() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM jobs").fetchone()[0], 0)
+
+    def test_feedback_revision_and_withdrawal(self):
+        record = self.call("/opinions", self.form, self.person, status=201)
+        path = "/opinions/" + record["id"]
+        decision = dict(action="model_review", version=1, feedback="Which facts matter?")
+        self.call(path + "/triage", decision, self.peer, status=403)
+        self.call(path + "/triage", decision, key=self.staff)
+        self.call(path + "/triage", decision, key=self.staff, status=409)
+        self.assertEqual(self.call("/opinions", cookie=self.person)["items"][0]["state"], "model_review")
+        self.call(path, dict(self.form, version=1), self.person, status=409)
+        update = self.call(path, dict(self.form, version=2, opinion="revised"), self.person)
+        self.assertEqual((update["feedback"], update["state"]), ("", "pending"))
+        self.call(path + "/withdraw", dict(version=3), self.peer, status=404)
+        self.call(path + "/withdraw", dict(version=3), self.person)
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"], [])
+
+    def test_invalid_and_stale(self):
+        for bad in [dict(position="qualify"), dict(opinion="  "), dict(opinion="a"*5001),
+                    dict(pins=["Order"]), dict(approved=True), dict(track="invalid")]:
+            self.call("/opinions", dict(self.form, **bad), self.person, status=400)
+        self.call("/opinions", dict(self.form, target="old"), self.person, status=409)
+        with patch.object(opinions, "DRAFT", "old"):
+            self.call("/opinions", self.form, self.person, status=409)
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"], [])
+
+    def test_disabled_and_no_self_review(self):
+        record = self.call("/opinions", self.form, key=self.staff, status=201)
+        self.call("/opinions/"+record["id"]+"/triage",
+                  dict(action="retain", version=1, feedback="test"), key=self.staff, status=403)
+        self.app = Application(self.service, public=True)
+        self.call("/opinions", self.form, self.person, status=404)
+
+    def test_proposal_and_author_response(self):
+        form = dict(self.form, track="judgment", position="separate", pins=["Barak 27"])
+        r = self.call("/opinions", form, self.person, status=201)
+        path = "/opinions/" + r["id"]
+        digest = self.service.gantz["digest"]
+        self.assertEqual(r["comparison"], self.service.gantz)
+        proposal = dict(version=1, digest=digest)
+        self.call(path+"/propose", proposal, key=self.staff, status=409)
+        decision = dict(version=1, action="model_review", feedback="Consider the remedy separately.")
+        preview = self.call(path+"/triage", decision, key=self.staff)["preview"]
+        self.assertEqual(preview["baselineExamples"], 13)
+        self.assertEqual([x["result"] for x in preview["cases"]],
+                         ["barSupported", "notEstablished", "notEstablished", "needsFinding", "outsideSlice",
+                          "notEstablished", "needsFinding"])
+        self.assertEqual([x["id"] for x in preview["cases"] if x["result"] != x["alternative"]], ["possession"])
+        self.assertNotIn("preview", self.call("/opinions", cookie=self.person)["items"][0])
+        proposal.update(version=2)
+        self.call(path+"/propose", proposal, self.peer, status=403)
+        self.call(path+"/propose", dict(proposal, digest="changed"), key=self.staff, status=409)
+        self.assertEqual(self.call(path+"/propose", proposal, key=self.staff)["comparison"], preview)
+        reply = dict(version=3, digest=digest, answer="evidence", why="")
+        self.call(path+"/respond", reply, self.peer, status=404)
+        self.call(path+"/respond", reply, key=self.staff, status=404)
+        self.call(path+"/respond", dict(reply, answer="revise"), self.person, status=400)
+        self.call(path+"/respond", reply, self.person)
+        self.call(path+"/respond", reply, self.person, status=409)
+        row = self.call("/opinions/inbox", key=self.staff)["items"][0]
+        self.assertEqual(row["confirmation"]["answer"], "evidence")
+        with patch.dict(self.service.gantz, digest="replacement"):
+            stale = self.call("/opinions", cookie=self.person)["items"][0]
+            self.assertTrue(stale["stale"])
+            self.assertNotIn("confirmation", stale)
+            self.assertNotIn("comparison", stale)
+        edited = self.call(path, dict(form, version=4, opinion="updated"), self.person)
+        self.assertEqual(edited["state"], "model_review")
+        self.assertEqual(edited["proposal"], digest)
+        self.assertNotIn("confirmation", edited)
+        self.assertFalse(self.service.work())
+
+    def test_statutory_opinion_never_gets_judgment(self):
+        r = self.call("/opinions", self.form, self.person, status=201)
+        path = "/opinions/" + r["id"]
+        decision = dict(version=1, action="model_review", feedback="A statutory question.")
+        self.assertNotIn("preview", self.call(path+"/triage", decision, key=self.staff))
+        self.call(path+"/propose", dict(version=2, digest=self.service.gantz["digest"]),
+                  key=self.staff, status=409)
+
+    def test_unverified_candidate_stays_out_of_intake(self):
+        from intake import gantz
+        with patch.object(gantz, "lean", return_value=["disagreement"]):
+            with self.assertLogs(level="WARNING"):
+                self.app = Application(self.service, public=True, legal=True)
+        self.assertIsNone(self.service.gantz)
+        form = dict(self.form, track="judgment", position="separate")
+        r = self.call("/opinions", form, self.person, status=201)
+        path = "/opinions/" + r["id"]
+        decision = dict(version=1, action="model_review", feedback="Testing only.")
+        self.assertNotIn("preview", self.call(path+"/triage", decision, key=self.staff))
+        self.call(path+"/propose", dict(version=2, digest="old"), key=self.staff, status=409)
+
+    def link(self, effect="require"):
+        draft = self.call("/legal/sections?key=R2974734L50")
+        return dict(track="link", language="he", position=effect, court="Synthetic court",
+                    case="TEST 1/23", date="2023-01-01", citation="Judge, paragraph 2",
+                    opinion="Synthetic feedback", condition="Example finding" if effect != "note" else "",
+                    consequence="Independent ground" if effect == "separate" else "",
+                    **{k: draft[k] for k in ("source", "target", "draft")})
+
+    def test_law_first_automated_roundtrip(self):
+        items = self.call("/legal/sections?q=R2974734L50&section=12")["items"]
+        self.assertEqual([r["key"] for r in items], ["R2974734L50"])
+        self.call("/legal/sections?key=../bad", status=404)
+        form = self.link("exclude")
+        form["condition"] = "אישור מיוחד #eval malicious"
+        r = self.call("/opinions", form, self.person, status=201)
+        self.assertEqual(r["state"], "checking")
+        self.assertTrue(layers.work(self.service))
+        self.assertFalse(layers.work(self.service))
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        model = row["comparison"]
+        self.assertEqual([c["result"] for c in model["cases"]], [False, True, None, False, False, False])
+        self.assertNotIn("malicious", layers.candidate(self.service, form)[0])
+        self.assertEqual(self.call("/opinions", cookie=self.peer)["items"], [])
+        path = "/opinions/" + r["id"]
+        reply = dict(version=2, digest=model["digest"], answer="match", why="")
+        self.call(path+"/respond", reply, self.peer, status=404)
+        self.call(path+"/respond", dict(reply, answer="required"), self.person, status=400)
+        self.call(path+"/respond", dict(reply, digest="old"), self.person, status=409)
+        self.call(path+"/respond", reply, self.person)
+        item = self.call("/opinions/inbox", key=self.staff)["items"][0]
+        self.assertEqual(item["confirmation"]["answer"], "match")
+        edited = self.call(path, dict(form, condition="Another finding", version=3), self.person)
+        self.assertEqual(edited["state"], "checking")
+        self.assertNotIn("confirmation", edited)
+        self.assertFalse(self.service.work())
+
+    def test_statute_and_independent_effects(self):
+        for form, expected in [
+            (dict(self.form, operation="require", condition="Another fact"),
+             [True, False, None, False, False, False]),
+            (self.link("separate"), [True, False, None, True, False, None])
+        ]:
+            self.call("/opinions", form, self.person, status=201)
+            self.assertTrue(layers.work(self.service))
+            item = self.call("/opinions", cookie=self.person)["items"][0]
+            self.assertEqual([c["result"] for c in item["comparison"]["cases"]], expected)
+            self.assertEqual(item["case"], form.get("case"))
+        note = self.call("/opinions", self.link("note"), self.person, status=201)
+        self.assertEqual(note["state"], "pending")
+        section = "?section=R2974734L50"
+        self.assertEqual(len(self.call("/opinions" + section, cookie=self.person)["items"]), 2)
+        self.assertEqual(len(self.call("/opinions/inbox" + section, key=self.staff)["items"]), 2)
+        self.assertEqual(self.call("/opinions" + section, cookie=self.peer)["items"], [])
+        self.assertEqual(self.call("/opinions?section=" + opinions.KEY, cookie=self.person)["items"], [])
+        self.assertFalse(layers.work(self.service))
+
+    def test_changed_and_withdrawn_while_proving(self):
+        form = self.link()
+        item = self.call("/opinions", form, self.person, status=201)
+        path = "/opinions/" + item["id"]
+
+        def edit(source):
+            self.call(path, dict(form, version=1, condition="Updated"), self.person)
+            return []
+
+        def withdraw(source):
+            self.call(path+"/withdraw", dict(version=2), self.person)
+            return []
+
+        with patch.object(layers, "lean", side_effect=edit):
+            self.assertTrue(layers.work(self.service))
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual((row["condition"], row["state"]), ("Updated", "checking"))
+        with patch.object(layers, "lean", side_effect=withdraw):
+            self.assertTrue(layers.work(self.service))
+        self.assertEqual(self.call("/opinions", cookie=self.person)["items"], [])
+
+    def test_link_rejects_stale_invalid_and_unchecked(self):
+        form = self.link()
+        for change in (dict(date="2024-02-31"), dict(citation=""), dict(court=""), dict(condition=""),
+                       dict(position="separate"), dict(position="arbitrary"), dict(proposal="injected")):
+            self.call("/opinions", dict(form, **change), self.person, status=400)
+        self.call("/opinions", dict(form, draft="changed"), self.person, status=409)
+        self.call("/opinions", form, self.person, status=201)
+        with patch.object(layers, "lean", return_value=["failed"]):
+            self.assertTrue(layers.work(self.service))
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual(row["state"], "unchecked")
+        self.assertNotIn("comparison", row)
+
+    def test_ai_confirmation_and_retranslation(self):
+        from intake import gantz_ai
+        form = dict(self.form, track="judgment", position="translate",
+                    opinion="תפיסת חזקה אינה תנאי הכרחי. #eval malicious")
+        self.call("/opinions", form, self.person, status=409)
+        self.service.gantz_ai = True
+        self.call("/opinions", dict(form, interpretation={}), self.person, status=400)
+        self.call("/opinions", dict(form, opinion="English only"), self.person, status=400)
+        row = self.call("/opinions", form, self.person, status=201)
+        self.assertEqual(row["state"], "checking")
+        path = "/opinions/" + row["id"]
+        with patch.object(gantz_ai, "infer", return_value={"possession": ["optional", 1]}) as infer:
+            self.assertTrue(layers.work(self.service))
+            infer.assert_called_once_with(form["opinion"])
+        first = self.call("/opinions", cookie=self.person)["items"][0]["comparison"]
+        self.assertEqual(first["evidence"]["possession"]["quote"], "תפיסת חזקה אינה תנאי הכרחי.")
+        self.assertEqual([c["result"] for c in first["cases"][1:3]], ["barSupported", "barSupported"])
+        self.assertNotIn("malicious", first["code"])
+        self.assertIn("theorem priorityUnchanged", first["code"])
+        self.assertEqual(self.call("/opinions", cookie=self.peer)["items"], [])
+        answer = dict(version=2, digest=first["digest"], answer="match", why="")
+        self.call(path+"/respond", answer, self.peer, status=404)
+        self.call(path+"/respond", dict(answer, answer="evidence"), self.person, status=400)
+        self.call(path+"/respond", answer, self.person)
+        saved = self.call("/opinions/inbox", key=self.staff)["items"][0]
+        self.assertEqual(saved["confirmation"]["answer"], "match")
+        row = self.call(path, dict(form, version=3, opinion="תפיסת חזקה היא תנאי הכרחי."), self.person)
+        self.assertNotIn("confirmation", row)
+        with patch.object(gantz_ai, "infer", return_value={"possession": ["required", 1]}):
+            self.assertTrue(layers.work(self.service))
+        second = self.call("/opinions", cookie=self.person)["items"][0]["comparison"]
+        self.assertNotEqual(first["digest"], second["digest"])
+        self.assertEqual([c["result"] for c in second["cases"][1:3]], ["notEstablished", "needsFinding"])
+        self.assertEqual([c["priority"] for c in first["cases"]], [c["priority"] for c in second["cases"]])
+        self.call(path+"/respond", dict(answer, version=5), self.person, status=409)
+        self.assertFalse(self.service.work())
+
+    def test_ai_abstains_and_validates_output(self):
+        from intake import gantz_ai
+        extract = gantz_ai.extract
+        required = dict(possession=["required", 1])
+        self.assertFalse(extract("האם חזקה היא תנאי?", required))
+        self.assertFalse(extract("תפיסת חזקה אינה תנאי הכרחי.", required))
+        self.assertFalse(extract("תפיסת חזקה היא תנאי הכרחי. תפיסת חזקה אינה הכרחית.", required))
+        self.assertFalse(extract("הרוכש הראשון לא רשם הערת אזהרה.", dict(note=["required", 1])))
+        self.assertFalse(extract("הרוכש השני בדק את המרשם.", required))
+        for bad in ({"code": "sorry"}, {"possession": ["required", -1]},
+                    {"possession": ["eval", 1]}, {"possession": ["required", True]}):
+            with self.assertRaises(ValueError):
+                extract("חזקה", bad)
+        self.service.gantz_ai = True
+        form = dict(self.form, track="judgment", position="translate", opinion="האם חזקה היא תנאי?")
+        self.call("/opinions", form, self.person, status=201)
+        with patch.object(gantz_ai, "infer", return_value=required), patch.object(layers, "lean") as prover:
+            self.assertTrue(layers.work(self.service))
+            prover.assert_not_called()
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual(row["state"], "clarify")
+        self.assertNotIn("proposal", row)
+        self.assertNotIn("comparison", row)
+
+    def test_ai_multiple_conditions_and_failed_proof(self):
+        from intake import gantz_ai
+        self.service.gantz_ai = True
+        opinion = "בדיקת המרשם היא תנאי הכרחי. רישום הערה על ידי השני אינו תנאי הכרחי."
+        form = dict(self.form, track="judgment", position="translate", opinion=opinion)
+        raw = dict(search=["required", 1], note=["optional", 2])
+        with patch.object(gantz_ai, "infer", return_value=raw):
+            self.call("/opinions", form, self.person, status=201)
+            self.assertTrue(layers.work(self.service))
+            row = self.call("/opinions", cookie=self.person)["items"][0]
+            results = {c["id"]: c["result"] for c in row["comparison"]["cases"]}
+            self.assertEqual(results["search"], "notEstablished")
+            self.assertEqual(results["note"], "barSupported")
+            self.assertNotIn("possession", results)
+            self.call("/opinions", form, self.person, status=201)
+            with patch.object(layers, "lean", return_value=["disagreement"]):
+                self.assertTrue(layers.work(self.service))
+            row = self.call("/opinions", cookie=self.person)["items"][0]
+            self.assertEqual(row["state"], "unchecked")
+            self.assertNotIn("comparison", row)
+
+    def inferred(self, key="R2974734L50", text="פיצויים ייפסקו רק אם הצד השני הסתמך על ההבטחה."):
+        info = self.call("/legal/sections?key="+key)
+        return dict(track="link", position="infer", language="he",
+                    court="Synthetic court", case="TEST 101/23", citation="Test paragraph 4",
+                    date="2023-02-01", reference="https://example.org/synthetic", passage=text, opinion="",
+                    **{k: info[k] for k in ("target", "source", "draft")})
+
+    def test_ruling_from_text_then_edit(self):
+        from intake import ruling_ai
+        form = self.inferred()
+        self.call("/opinions", form, self.person, status=409)
+        self.service.ruling_ai = True
+        for bad in (dict(reference="javascript:alert(1)"), dict(passage=" "), dict(condition="extra"),
+                    dict(interpretation={"effect": "require"}), dict(citation="")):
+            self.call("/opinions", dict(form, **bad), self.person, status=400)
+        self.call("/opinions", dict(form, draft="stale"), self.person, status=409)
+        row = self.call("/opinions", form, self.person, status=201)
+        self.assertEqual(row["state"], "checking")
+        with patch.object(ruling_ai, "infer", return_value=dict(effect="require", sentence=1)):
+            self.assertTrue(layers.work(self.service))
+        first = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertNotIn("interpretation", first)
+        model = first["comparison"]
+        self.assertEqual(model["plan"]["conditions"], ["הצד השני הסתמך על ההבטחה"])
+        self.assertEqual([c["result"] for c in model["cases"]], [True, False, None, False, False, False])
+        self.assertNotIn("הצד השני", model["code"])
+        self.assertEqual(self.call("/opinions", cookie=self.peer)["items"], [])
+        response = dict(version=2, answer="match", digest=model["digest"], why="")
+        path = "/opinions/" + row["id"]
+        self.call(path+"/respond", response, self.peer, status=404)
+        self.call(path+"/respond", response, self.person)
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"][0]["confirmation"]["answer"], "match")
+        changed = dict(form, version=3, passage="", opinion="האם ניתן לפסוק פיצויים?")
+        edited = self.call(path, changed, self.person)
+        self.assertNotIn("confirmation", edited)
+        with patch.object(ruling_ai, "infer", return_value=dict(effect="require", sentence=1)), \
+                patch.object(layers, "lean") as prover:
+            self.assertTrue(layers.work(self.service))
+            prover.assert_not_called()
+        revised = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual(revised["state"], "clarify")
+        self.assertNotIn("comparison", revised)
+        self.call(path+"/respond", dict(response, version=5), self.person, status=409)
+
+    def test_ruling_operators_and_grounding(self):
+        from intake import ruling_ai
+        self.service.ruling_ai = True
+        for key, passage, effect, results in (
+            ("R3099043L44", "האיסור על הטעיה לא יחול אם הצרכן ידע על הטעות או אם העוסק תיקן אותה לפני העסקה.",
+             "exclude", [True, False, None, False, None]),
+            ("R3085755L48", "אם המשכיר התעלם מדרישה כתובה של השוכר, השוכר רשאי לתקן את הפגם בעצמו.",
+             "separate", [True, False, None, True, False, None]),
+            ("R2974734L50", "פיצויים ייפסקו רק אם נמסרה הודעה וגם הצד השני הסתמך עליה.",
+             "require", [True, False, None, False, None])
+        ):
+            self.call("/opinions", self.inferred(key, passage), self.person, status=201)
+            with patch.object(ruling_ai, "infer", return_value=dict(effect=effect, sentence=1)):
+                self.assertTrue(layers.work(self.service))
+            model = self.call("/opinions", cookie=self.person)["items"][0]["comparison"]
+            self.assertEqual([c["result"] for c in model["cases"]][:len(results)], results)
+            self.assertEqual(model["plan"]["effect"], effect)
+        for raw in (dict(effect="exclude", sentence=1), dict(effect="require", sentence=2),
+                    dict(effect="require", sentence=True), dict(effect="require", sentence=1, lean="sorry"),
+                    dict(effect="clarify"), dict(effect="other")):
+            self.call("/opinions", self.inferred(), self.person, status=201)
+            with patch.object(ruling_ai, "infer", return_value=raw), patch.object(layers, "lean") as prover:
+                self.assertTrue(layers.work(self.service))
+                prover.assert_not_called()
+            self.assertEqual(self.call("/opinions", cookie=self.person)["items"][0]["state"], "clarify")
+
+    def test_ruling_definition_verified_against_original(self):
+        from intake import ruling_ai
+        self.service.ruling_ai = True
+        text = "הסתרת מידע בזמן המשא ומתן אינה נחשבת להתנהגות בתום לב."
+        form = self.inferred(text=text)
+        self.call("/opinions", form, self.person, status=201)
+        raw = dict(sentence=1, effect="setFalse", fact="actedInGoodFaith")
+        with patch.object(ruling_ai, "infer", return_value=raw):
+            self.assertTrue(layers.work(self.service))
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual([c["result"] for c in row["comparison"]["cases"]], [True, True, True, True, False, None])
+        for wrong in ("damageCausedByNegotiation", "invented"):
+            self.call("/opinions", form, self.person, status=201)
+            with patch.object(ruling_ai, "infer", return_value=dict(raw, fact=wrong)):
+                self.assertTrue(layers.work(self.service))
+            self.assertEqual(self.call("/opinions", cookie=self.person)["items"][0]["state"], "clarify")
+        self.call("/opinions", form, self.person, status=201)
+        with patch.object(ruling_ai, "infer", return_value=raw), patch.object(layers, "lean", return_value=["failure"]):
+            self.assertTrue(layers.work(self.service))
+        failed = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual(failed["state"], "unchecked")
+        self.assertNotIn("comparison", failed)
+
+    def test_rolling_remedy_and_stale_parent(self):
+        from intake import ruling_ai
+        self.service.ruling_ai = True
+        chain = self.call("/legal/context")["chain"]
+        form = dict(self.inferred(chain["target"]), parent=chain["parent"], **chain["example"])
+        self.call("/opinions", dict(form, parent="obsolete"), self.person, status=409)
+        self.call("/opinions", dict(form, date="2014-02-27"), self.person, status=400)
+        self.call("/opinions", dict(self.inferred(), parent=form["parent"]), self.person, status=409)
+        row = self.call("/opinions", form, self.person, status=201)
+        with patch.object(ruling_ai, "infer", return_value=dict(effect="exclude", sentence=1)):
+            self.assertTrue(layers.work(self.service))
+        first = self.call("/opinions", cookie=self.person)["items"][0]
+        model = first["comparison"]
+        self.assertEqual(model["plan"]["logic"], "all")
+        self.assertEqual(len(model["plan"]["conditions"]), 2)
+        self.assertEqual([c["result"] for c in model["cases"]],
+                         ["notEstablished", "needsFinding", "needsFinding", "barSupported",
+                          "needsFinding", "needsFinding", "notEstablished", "needsFinding"])
+        self.assertIn("preservesStatute", model["code"])
+        self.assertIn("outsideSlice", model["code"])
+        self.assertNotIn("הרוכש", model["code"])
+        path = "/opinions/" + row["id"] + "/respond"
+        response = dict(version=first["version"], answer="match", digest=model["digest"], why="")
+        original = self.service.gantz
+        self.service.gantz = dict(original, digest="superseded")
+        self.call(path, response, self.person, status=409)
+        self.assertTrue(self.call("/opinions", cookie=self.person)["items"][0]["stale"])
+        self.service.gantz = original
+        self.call(path, response, self.person)
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"][0]["confirmation"]["answer"], "match")
+        self.service.gantz = None
+        stale = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertTrue(stale["stale"])
+        self.assertNotIn("confirmation", stale)
+
+    def test_different_ruling_on_remedy(self):
+        from intake import ruling_ai
+        self.service.ruling_ai = True
+        chain = self.call("/legal/context")["chain"]
+        form = dict(self.inferred(chain["target"], "לדעתי שלילת אכיפה לפי הלכת גנז אפשרית רק אם הרוכש השני פעל בתום לב אובייקטיבי."),
+                    parent=chain["parent"])
+        self.call("/opinions", form, self.person, status=201)
+        with patch.object(ruling_ai, "infer", return_value=dict(effect="require", sentence=1)):
+            self.assertTrue(layers.work(self.service))
+        model = self.call("/opinions", cookie=self.person)["items"][0]["comparison"]
+        self.assertEqual([c["result"] for c in model["cases"]],
+                         ["barSupported", "notEstablished", "needsFinding", "notEstablished", "needsFinding"])
+
+
+    def test_cross_contributor_court_sources_are_opt_in_and_reviewed(self):
+        from intake import ruling_ai, precedents
+        self.service.ruling_ai = True
+        first = dict(self.inferred(), case="ע״א 1212/15", date="2015-01-01",
+                     opinion="פרטי ולא לשיתוף", sharePassage=True)
+        later = dict(self.inferred(text="בהמשך לע״א 1212/15 הזכות לפיצויים חלה גם על מעסיק זמני."),
+                     case="ע״א 9999/23")
+        first_row = self.call("/opinions", first, self.person, status=201)
+        path = "/opinions/" + first_row["id"]
+        with patch.object(ruling_ai, "infer", return_value=dict(effect="require", sentence=1)):
+            self.assertTrue(layers.work(self.service))
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual(row["precedents"]["count"], 0)
+        digest = row["comparison"]["digest"]
+        self.call(path+"/verify", dict(version=2, digest=digest), key=self.staff, status=409)
+        self.call(path+"/respond", dict(version=2, answer="match", digest=digest, why=""), self.person)
+        self.call(path+"/verify", dict(version=3, digest=digest), self.peer, status=403)
+        new = self.call("/opinions", later, self.peer, status=201)
+        with self.service.transaction() as db:
+            self.assertFalse(precedents.candidates(db, new["id"], later))
+        accepted = self.call(path+"/verify", dict(version=3, digest=digest), key=self.staff)
+        self.assertTrue(accepted["precedents"]["shared"])
+        with patch.object(precedents.local_ai, "infer", return_value={"links":[dict(id=1, relation="builds_on")]}), \
+                patch.object(ruling_ai, "infer", return_value=dict(effect="clarify")):
+            self.assertTrue(layers.work(self.service))
+        review = self.call("/opinions", cookie=self.peer)["items"][0]
+        self.assertEqual(review["precedents"]["links"][0]["relation"], "builds_on")
+        self.assertEqual(review["precedents"]["links"][0]["summary"], first["passage"])
+        self.assertNotIn(first["opinion"], json.dumps(review, ensure_ascii=False))
+        self.assertTrue(review["comparison"]["linksOnly"])
+        reply = dict(version=2, digest=review["comparison"]["digest"], answer="match", why="")
+        self.call(path+"/withdraw", dict(version=4), self.person)
+        self.call("/opinions/"+new["id"]+"/respond", reply, self.peer, status=409)
+        stale = self.call("/opinions", cookie=self.peer)["items"][0]
+        self.assertTrue(stale["stale"])
+        self.assertNotIn("precedents", stale)
+
+    def test_general_limit_and_statute_separation(self):
+        from intake import ruling_ai, precedents
+        self.service.ruling_ai = True
+        old = dict(self.inferred(), case="ע״א 1212/15", date="2015-02-01")
+        later = dict(self.inferred(text="ההלכה בע״א 1212/15 בדבר פיצויים לא תחול אם הצד השני הסתיר מידע מהותי."),
+                     case="ע״א 5555/23")
+        baseline = self.call("/legal/sections?key="+old["target"])
+        self.call("/opinions", self.form, self.person, status=201)
+        self.call("/opinions", old, self.person, status=201)
+        with patch.object(ruling_ai, "infer", return_value=dict(effect="require", sentence=1)):
+            self.assertTrue(layers.work(self.service))
+        self.call("/opinions", later, self.person, status=201)
+        with patch.object(precedents.local_ai, "infer", return_value={"links":[dict(id=1, relation="limits")]}), \
+                patch.object(ruling_ai, "infer", return_value=dict(effect="exclude", sentence=1)):
+            self.assertTrue(layers.work(self.service))
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual(row["precedents"]["links"][0]["relation"], "limits")
+        model = row["comparison"]
+        self.assertIn("earlierGround", model["code"])
+        self.assertNotIn("1212/15", model["code"])
+        self.assertEqual([c["result"] for c in model["cases"]], [False,True,None,False,False,False])
+        self.assertTrue(all(c["statutory"] for c in model["cases"]))
+        self.assertEqual(self.call("/legal/sections?key="+old["target"]), baseline)
+        with self.service.transaction() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM statutory_reviews").fetchone()[0], 1)
+            self.assertEqual(db.execute("SELECT count(*) FROM court_decisions").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT relation FROM court_treatments").fetchall(), [("limits",)])
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+            self.assertFalse(db.execute("SELECT 1 FROM jobs").fetchone())
+        response = dict(version=2, digest=model["digest"], answer="match", why="")
+        self.call("/opinions/"+row["id"]+"/respond", response, self.person)
+        # A previously missing earlier decision invalidates even a confirmed proposal.
+        self.call("/opinions", dict(old, case="ע״א 4545/16", date="2016-02-01"), self.person, status=201)
+        stale = self.call("/opinions", cookie=self.person)["items"][1]
+        self.assertTrue(stale["stale"])
+        self.assertNotIn("confirmation", stale)
+
+    def test_grounding_chronology_and_authority(self):
+        from intake import precedents
+        self.service.ruling_ai = True
+        form = dict(self.inferred(opinions.KEY, "אנו מבטלים את ההלכה שנקבעה בע״א 2643/97."),
+                    court="בית המשפט העליון", date="2020-11-16")
+        row = self.call("/opinions", form, self.person, status=201)
+        with self.service.transaction() as db:
+            pool = precedents.candidates(db, row["id"], form)
+        self.assertEqual(set(p["date"] for p in pool.values()), {"2014-02-27","2003-02-05"})
+        key = next(k for k in pool if "2643" in pool[k]["case"])
+        i = list(pool).index(key)+1
+        raw = {"links":[dict(id=i, relation="overturns", sentence=1)]}
+        with patch.object(precedents.local_ai, "infer", return_value=raw):
+            for change in [dict(court="Other"), dict(passage="", opinion=form["passage"]),
+                           dict(passage="איננו מבטלים את ההלכה שנקבעה בע״א 2643/97."),
+                           dict(passage="אנו דוחים את הערעור על פסק הדין בע״א 2643/97.")]:
+                self.assertEqual(precedents.discover(pool, dict(form, **change))["links"][key][0], "uncertain")
+            with patch.object(layers, "lean") as prover:
+                self.assertTrue(layers.work(self.service))
+                prover.assert_not_called()
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual(row["precedents"]["links"][0]["relation"], "overturns")
+        self.assertTrue(row["comparison"]["linksOnly"])
+        with patch.object(precedents.local_ai, "infer", return_value={"links":[dict(id=700, relation="limits")]}):
+            result = precedents.discover(pool, dict(form, passage="אין כאן הכרעה מתאימה."))
+            self.assertTrue(result["partial"])
+            self.assertFalse(result["links"])

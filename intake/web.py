@@ -8,7 +8,7 @@ from urllib.parse import parse_qs
 
 import contribute
 import rule_drafts
-from . import ROOT
+from . import ROOT, opinions, gantz, layers, rolling
 from .service import Error, require
 from .visitors import Visitors
 
@@ -21,6 +21,24 @@ FILES = {
     "/reading.webp": (ROOT / "site-src/reading.webp", "image/webp"),
     "/rubik.woff2": (ROOT / "site-src/fonts/rubik.woff2", "font/woff2"),
     "/dm-sans.woff2": (ROOT / "site-src/fonts/dm-sans.woff2", "font/woff2"),
+}
+OPINION_FILES = {
+    "/legal/overlay": (STATIC / "overlay.html", "text/html; charset=utf-8"),
+    "/shared.js": (STATIC / "shared.js", "text/javascript; charset=utf-8"),
+    "/overlay.js": (STATIC / "overlay.js", "text/javascript; charset=utf-8"),
+    "/legal/series": (STATIC / "series.html", "text/html; charset=utf-8"),
+    "/series.js": (STATIC / "series.js", "text/javascript; charset=utf-8"),
+    "/legal": (STATIC / "legal.html", "text/html; charset=utf-8"),
+    "/legal/review": (STATIC / "legal.html", "text/html; charset=utf-8"),
+    "/legaleffects.js": (STATIC / "legaleffects.js", "text/javascript; charset=utf-8"),
+    "/gantzai.js": (STATIC / "gantzai.js", "text/javascript; charset=utf-8"),
+    "/discovery.js": (STATIC / "discovery.js", "text/javascript; charset=utf-8"),
+    "/precedents.js": (STATIC / "precedents.js", "text/javascript; charset=utf-8"),
+    "/rolling.js": (STATIC / "rolling.js", "text/javascript; charset=utf-8"),
+    "/ruling.js": (STATIC / "ruling.js", "text/javascript; charset=utf-8"),
+    "/layers.js": (STATIC / "layers.js", "text/javascript; charset=utf-8"),
+    "/legal.js": (STATIC / "legal.js", "text/javascript; charset=utf-8"),
+    "/legal.css": (STATIC / "legal.css", "text/css; charset=utf-8"),
 }
 LIMIT = 400 * 1024
 PAGES = "https://matanpaul.github.io"
@@ -44,7 +62,18 @@ def body(env):
 
 
 class Application:
-    def __init__(self, service, preview_key=None, *, public=False, railway=False):
+    def __init__(self, service, preview_key=None, *, public=False, railway=False, legal=False):
+        self.legal = legal and not service.standalone
+        if self.legal:
+            opinions.setup(service)
+            service.sections = layers.catalog(service)
+            # Verify maintained code once, outside the request path. Ordinary
+            # feedback stays available if the optional model cannot be checked.
+            service.gantz = None
+            try:
+                service.gantz = gantz.verify(service)
+            except Exception as exc:
+                logging.warning("Gantz candidate unavailable (%s)", type(exc).__name__)
         self.service = service
         self.preview_key = preview_key
         if preview_key and not service.backend.demo:
@@ -59,6 +88,17 @@ class Application:
         visitors = self.visitors
         if path == "/mode" and method == "GET":
             mode = {"standalone": True} if service.standalone else {}
+            if self.legal:
+                mode["legal"] = True
+                if getattr(service, "discovery_index", None) and not visitors and service.backend.demo:
+                    mode["discovery"] = service.discovery_index.is_file()
+                    mode["series"] = bool(getattr(service, "series", None))
+                if hasattr(service,"hosted_series"):
+                    mode["courtPilot"] = True
+                if getattr(service, "ruling_ai", False):
+                    mode["rulingAI"] = True
+                if getattr(service, "gantz_ai", False):
+                    mode["gantzAI"] = True
             if visitors:
                 return 200, dict(mode, preview=False, public=True, session=bool(visitors.account(env)))
             return 200, dict(mode, preview=service.backend.demo)
@@ -70,6 +110,27 @@ class Application:
             return 200, {"count": visitors.badge_count(env)}
         require(not origin or origin == env["wsgi.url_scheme"] + "://" + env.get("HTTP_HOST", ""),
                 "Use the service origin.", 403)
+        if self.legal and path == "/legal/discovery" and method == "GET":
+            from . import discovery
+            index = getattr(service, "discovery_index", None)
+            require(index and index.is_file() and not visitors and service.backend.demo, "Local only.", 404)
+            params = parse_qs(env.get("QUERY_STRING", ""))
+            key = params.get("section", [""])[0]
+            info, _ = layers.read(service,key)
+            cited = params.get("cites", [""])[0]
+            offset = params.get("offset", ["0"])[0]
+            require(len(cited) <= 100 and offset.isdecimal() and len(offset) < 7, "Invalid search.")
+            return 200, discovery.browse(index,key,info["source"],cited,int(offset))
+        if self.legal and path in ("/legal/context", "/legal/sections") and method == "GET":
+            if visitors:
+                visitors.limit(env, "browse")
+            if path == "/legal/sections":
+                params = parse_qs(env.get("QUERY_STRING", ""))
+                if "key" in params:
+                    return 200, layers.read(service, params["key"][0])[0]
+                return 200, layers.search(service, params.get("q", [""])[0],
+                                          params.get("section", [""])[0], params.get("offset", ["0"])[0])
+            return 200, dict(opinions.context(service), chain=rolling.context(service))
         auth = env.get("HTTP_AUTHORIZATION", "")
         catalog = service.standalone and re.fullmatch(
             rf"/(rules|baseline|sources)(?:/({contribute.KEY}))?", path)
@@ -88,13 +149,51 @@ class Application:
                 visitors.limit(env, "browse")
             else:
                 account = visitors.account(env)
+                if (not account and method=="GET" and self.legal and hasattr(service,"hosted_series")
+                        and path in ("/opinions/overlay","/opinions/overlay/shared")):
+                    account = (-1,"")
                 require(account, "Please enable cookies and reopen the workspace.", 401)
+                if self.legal and path.startswith("/opinions"):
+                    visitors.limit(env, "browse" if method == "GET" else "submit")
                 if not read and method in {"POST", "PATCH"} and (path in {"/claim", "/submit", "/findings"}
                                                     or path.startswith("/submissions/")):
                     visitors.limit(env, "claim" if path in {"/claim", "/findings"} else "submit")
         else:
             token = auth[7:] if auth.startswith("Bearer ") else ""
             account = service.auth(self.preview_key or token)
+        if self.legal and path.startswith("/opinions"):
+            if path in ("/opinions/overlay","/opinions/overlay/shared","/opinions/overlay/panel"):
+                require(((not visitors and service.backend.demo) or (visitors and hasattr(service,"hosted_series"))) and getattr(service,"auto_review",False),
+                        "Local only.",404)
+                require(method in ("GET","POST"),"Unsupported method.",405)
+                if visitors and path.endswith("/panel"):
+                    require(auth,"Reviewer key required.",403)
+                from . import auto_review
+                params = parse_qs(env.get("QUERY_STRING",""))
+                if path != "/opinions/overlay":
+                    from . import shared_overlay
+                    return 200, shared_overlay.route(service,account[0],params.get("section",[""])[0],
+                                                    params.get("cites",[""])[0],body(env) if method=="POST" else None,
+                                                    staff=path.endswith("/panel"))
+                return 200, auto_review.route(service,account[0],params.get("section",[""])[0],
+                                              params.get("cites",[""])[0],body(env) if method=="POST" else None)
+            if path in ("/opinions/series", "/opinions/series/inbox"):
+                require(not visitors and service.backend.demo and getattr(service, "series", None),
+                        "Local only.", 404)
+                require(method in ("GET", "POST"), "Unsupported method.", 405)
+                from . import series
+                return 200, series.route(service, account[0], body(env) if method == "POST" else None,
+                                         path.endswith("/inbox"))
+            if path in {"/opinions", "/opinions/inbox"} and method == "GET":
+                params = parse_qs(env.get("QUERY_STRING", ""))
+                cursor = params.get("before", [""])[0]
+                section = params.get("section", [""])[0]
+                return 200, opinions.listing(service, account[0], path.endswith("inbox"), cursor, section)
+            if path == "/opinions" and method == "POST":
+                return 201, opinions.write(service, account[0], body(env))
+            target = re.fullmatch(r"/opinions/([0-9a-f]{32})(?:/(withdraw|triage|propose|respond|verify))?", path)
+            if target and method == "POST":
+                return 200, opinions.write(service, account[0], body(env), target[1], target[2])
         if service.standalone:
             after = parse_qs(env.get("QUERY_STRING", "")).get("after", [""])[0]
             if method == "GET" and catalog:
@@ -141,8 +240,9 @@ class Application:
         path = env["PATH_INFO"]
         headers = []
         mime = "application/json; charset=utf-8"
-        if not self.service.standalone and path in FILES and env["REQUEST_METHOD"] == "GET":
-            file, mime = FILES[path]
+        files = OPINION_FILES if self.legal and path in OPINION_FILES else FILES
+        if not self.service.standalone and path in files and env["REQUEST_METHOD"] == "GET":
+            file, mime = files[path]
             code, payload = 200, file.read_bytes()
         else:
             try:

@@ -1,0 +1,140 @@
+# Private legal opinions and case law
+
+[Shared review and conflicting interpretations](../case_law/SHARED.md) explains how to submit a confirmed reading and compare alternatives.
+
+[Automatic interpretations and correction replay](../case_law/AUTOMATIC.md) covers the AI review, verified examples and the ten-case local test.
+
+## Two ways to contribute
+
+1. [Review the existing §9 draft](http://127.0.0.1:8796/legal?track=statute&lang=he). Compare the Hebrew text with the draft's scope, assumptions and exclusions. Explain your view. For a missing condition or an overbroad conclusion, optionally select a necessary condition or exception and describe it. The service checks six examples automatically.
+2. [Link a ruling to an encoded section](http://127.0.0.1:8796/legal?track=link&lang=he). Paste the relevant Hebrew text or describe your interpretation and review the suggested effect. A manual form remains available for unsupported readings.
+
+[Land Law §9](http://127.0.0.1:8796/legal?track=link&section=R2962156L47&lang=he) also has a [guided Gantz review](http://127.0.0.1:8796/legal?track=judgment&input=manual&lang=he). Change `lang=he` to `lang=en` for English controls. Community draft descriptions retain their original language.
+
+Contributors need no code or GitHub account. Use fictional examples and public citations. Omit personal information, private links and confidential material. The review team can read each submission. The original browser session can see its own linked decisions for a section and all responses in **My opinions**. Anyone using that same session can see them. No email is sent. Revision replaces the opinion and clears prior feedback and confirmation. Withdrawal deletes the active record. Infrastructure backups may persist.
+
+## Start from any encoded section
+
+Open [פסיקה לפי סעיף](http://127.0.0.1:8796/legal?track=link&lang=he). Search by law name, heading or project key and optionally section number. Check the quote, especially when a schedule repeats a section number. The URL includes the selected draft key. In the local AI workspace, **הסקה מהטקסט** is the default. The existing guided Gantz comparison remains available under Land Law §9.
+
+1. Enter the court, case number, judgment date and pinpoint. An optional public HTTPS address is stored as a reference. The service never opens the link or retrieves court documents.
+2. Paste a short Hebrew passage, an interpretation, or both. The fields stay separate. Omit private details. Focus on one operative proposition and its relationship to the section.
+3. Submit. [Precedent discovery](precedents.py) compares the submitted sentences with earlier decisions. The [local model](local_ai.py) sees the supplied text, earlier case numbers, aliases and short readings. A separate pass proposes a logical effect on the statute or the identified earlier ground. Neither pass retrieves documents from links.
+4. [The validator and compiler](ruling_ai.py) check the reference, topical word overlap, Hebrew connectives, selected inputs and source spans. The compiler uses only typed operations and the unchanged community draft. A citation, statement of facts, unsupported classification or insufficient connection may produce a request for clarification. Edit the text and retry, or use **הגדרה ידנית** to submit a manually structured interpretation.
+5. The author receives the selected sentence, whether it came from the judgment or the opinion, the proposed effect and examples. Review the examples and qualifications before confirming. A revision invalidates the previous confirmation. Use **הפסיקה שלי על סעיף זה** to revisit private submissions about the same section.
+
+### How earlier decisions are found
+
+The service considers strictly earlier decisions in the [court collection](../case_law/README.md), the author's own case submissions and public passages explicitly released for comparison after review. It searches the same provision, other sections of that statute with matching terms, and explicit case references. It ranks cited decisions first and compares up to 16 in groups of four. The model sees up to 900 characters of each earlier reading. Later sentences over 1,200 characters are omitted and a partial search is marked. Missing slash-style citations can be flagged. This is a local collection, with no automatic Net HaMishpat retrieval or guarantee of exhaustive coverage.
+
+The review shows which earlier decision the new text may build on, limit or overturn, the earlier reading, and the supporting Hebrew sentence. Unsupported citations remain uncertain. Possible overruling requires explicit language in a submitted judgment passage, an identified earlier case and matching court labels. A reviewer must still check the actual authority, dates and scope. The classifier can miss connections or misinterpret legal language.
+
+For a single supported requirement or exception to an earlier ruling, Lean varies the assumed applicability of the earlier ground while keeping the statutory inputs fixed. It proves the statutory projection is unchanged. Applicability of the prior judgment is an explicit assumption. Multiple possible parents, uncertain treatment, possible overruling and incomplete matches can yield a links-only review. No legal conclusion is silently removed. When no earlier link is found, the comparison addresses the statute.
+
+**Sharing** is off by default. To make a public source available for future comparisons, paste the public passage and opt in. Confirm the proposal, then a separate reviewer can approve it from the private queue. The public passage, citation and reference become available for matching. The contributor's opinion stays private. Changed or removed evidence makes dependent receipts stale. Use **Revise and check again** to regenerate them.
+
+### How the general translation works
+
+The model can add a prerequisite, exclude a situation, introduce a separate consequence, or classify an existing Boolean fact as true or false under stated circumstances. Classification of an existing input requires a pair of opposite draft examples differing only in that input. The compiler recomputes the rule using the proposed interpretation. The first component of every overlay is proved equal to the original result for all inputs.
+
+The current implementation handles one effect with up to three findings combined by a single AND or OR. Each finding is an external judgment. A complex phrase may be treated as one finding. Two example inputs from the selected rule are tested with each new finding present, absent and unresolved at the boundary. Six to fourteen cases are checked in Lean. An unresolved finding leaves the outcome open when its value could change the result.
+
+These are candidate readings. Language checks can miss negation, disagree about scope or reject valid synonyms. The service does not verify a citation, decide whether a statement is binding, resolve conflicts between authorities, or apply a judgment automatically. The current intake handles excerpts. Split multiple holdings into separate submissions and review their relationship separately.
+
+### Reproduce the general test
+
+After the local model setup below, run `RULING_TEST_LOCAL=1 python3 -B -m unittest discover -s tools -p test_ruling_ai_local.py`. The [test](../tools/test_ruling_ai_local.py) uses fictional Hebrew text with real encoded sections. It checks four supported examples and two cases requiring clarification. It writes self-contained Lean programs under `build/ruling-ai/`. The model is enabled only on the local service. Without weights the manual path remains available.
+
+
+## Test the effect of a later ruling on an earlier one
+
+Open [מגנז לנעאמנה](http://127.0.0.1:8796/legal?track=link&follow=1405&lang=he). The editable text is a proposed interpretation. Check it against the linked judgments. The timeline distinguishes the following steps.
+
+| Source | Question for the reviewer |
+| --- | --- |
+| Land Law §9, draft `R2962156L47` | Does the second buyer meet the statutory requirements for priority? A negative result leaves the outcome open. |
+| [CA 2643/97, Barak ¶¶26–27](https://www.court.org.il/din/damage/damage24.htm) | Did the first buyer’s omission cause the collision in circumstances justifying denial of enforcement against the second buyer? |
+| [CA 7113/11, Amit ¶13](https://psikan.com/rulings/עא-7113-11) | How does the second buyer’s own conduct affect reliance on the omission? The candidate adds a test of objective good faith. |
+| [CA 1405/19, Amit ¶¶9, 12–16](https://psikan.com/rulings/עא-1405-19) | The buyer failed to check close to signing and overlooked a conflicting warning note. The earlier estate division agreement prevailed. Would either failure alone change the result? The proposal leaves that open. There is no fixed day limit in this model. |
+| [CA 1405/19, decision of 10 February 2021](https://psikan.com/rulings/עא-1405-19/19014050-e11) | Registration on 7 July 2019 emerged at execution. Cancellation by clerical correction was refused. A registered transaction is outside the modeled remedy. Reassess the relief separately. |
+
+Submit the proposed reading or edit it in Hebrew. The local model compares the text with the earlier remedy. [The compiler](rolling.py) maps the inferred requirement or exclusion to [a restriction on the previous Lean result](../tools/Rolling.lean). The checked statutory result is preserved on the same inputs. In these examples the unregistered second transaction cannot establish §9 priority. All other original Gantz findings start in favor of the argument, including possession, recording a note and a causal link. These are controlled examples, not findings about the actual litigants.
+
+The suggested text generates eight comparisons. Both failures together defeat the proposed ground, neither leaves it available on the earlier assumptions, and partial or unresolved combinations need judgment. Two controls test earlier adverse and unresolved good faith findings. A further Lean check keeps the registered transaction outside this comparison. Confirmation records agreement with this version only. A changed parent invalidates the confirmation.
+
+To try a different decision, open [any encoded section](http://127.0.0.1:8796/legal?track=link&lang=he), enter the citation and paste the passage or your opinion. The general form asks for no earlier case selection. The extra Gantz proof is specific to the worked example. Other cases use the general comparison.
+
+
+## Paste a Hebrew opinion on Gantz
+
+The [local Gantz form](http://127.0.0.1:8796/legal?track=judgment&input=ai&lang=he) asks for one Hebrew opinion. No prior classification is needed. One fictional example follows.
+
+> לדעתי יש לבחון את שאלת האכיפה בנפרד מהעדיפות לפי סעיף 9. תפיסת חזקה על ידי הרוכש השני היא ראיה להסתמכות בלבד ואינה תנאי הכרחי לשלילת האכיפה.
+
+Select **יצירת דוגמאות לבדיקה**. In **חוות הדעת שלי**, compare the highlighted sentence, proposed interpretation and examples. Confirm with **כן, הדוגמאות תואמות** or use **תיקון ובדיקה חוזרת** to edit the text and start again. If the interpretation is unclear, specify which action is required or serves as evidence. The result comes back in this browser session. No email is sent.
+
+### What is translated
+
+The [local model and compiler](gantz_ai.py) cover one narrow question about enforcement. The model proposes which actions by the second buyer are prerequisites, which are optional and where the opinion says so. These actions are possession, a register check and recording a cautionary note. The code validates sentence references and checks for some inconsistent or negated statements. It can still misread Hebrew or miss qualifications. The highlighted text is always taken directly from the submission.
+
+The compiler selects known fields from [the Gantz model](../tools/Gantz.lean). It holds unaddressed actions fixed as present in these examples. It assumes the first buyer could have recorded a note and omitted it, fault-free causation and bad-faith enforcement as prerequisites. The test varies those background assumptions separately. It cannot formalize an opinion changing the statutory priority rule or introducing arbitrary new grounds. Use the guided review or a private interpretive note to record other views.
+
+Each translation has a new proposed Lean definition, a proof preserving the original priority result, and kernel-checked examples. A single classified action produces eight cases. Two more are added per additional action. Lean receives only code built from trusted templates. It checks the modeled implications. The lawyer checks fidelity to the opinion. Approval never modifies the underlying statute.
+
+### Reproducing the local pilot
+
+The loopback launcher detects the optional model on Apple Silicon. The hosted service has it disabled. Set up the ignored local runtime once from the repository root with Python 3.12 and uv. The pinned [MLX Qwen3 4B Instruct model](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit) uses about 2.3 GB for weights. The model and inference dependencies stay outside the release bundle.
+
+```sh
+uv venv --python 3.12 .intake-state/gantz-mlx
+uv pip install --python .intake-state/gantz-mlx/bin/python mlx-lm==0.32.2
+.intake-state/gantz-mlx/bin/python -c 'from huggingface_hub import snapshot_download; from intake.local_ai import REVISION, WEIGHTS; snapshot_download("mlx-community/Qwen3-4B-Instruct-2507-4bit",revision=REVISION,local_dir=WEIGHTS,allow_patterns=["*.json","*.safetensors","*.txt","*.jinja"])'
+GANTZ_TEST_LOCAL=1 python3 -B -m unittest discover -s tools -p test_gantz_ai_local.py
+python3 -B -m intake.legal_local
+```
+
+The opt-in test uses fictional Hebrew input and generates both checked Lean programs under `build/gantz-ai/`. The service launches an isolated model process per submission, sends only the opinion over stdin and disables Hub lookups and telemetry. Model unavailability, malformed output or failed Lean checks leave the opinion unconfirmed. An uncertain reading asks for clarification. The reviewer key and GitHub credentials are excluded from the model environment.
+
+
+## Automatic examples
+
+**Guided Gantz.** Select **Separate remedy test** and explain your reasoning. Submission immediately returns seven examples under both maintained readings from [Gantz.lean](../tools/Gantz.lean). The service checks them on startup against the pinned §9 draft. A failed check leaves ordinary feedback available. Other positions are saved for discussion.
+
+Both readings preserve the second buyer's priority result and separately test one possible ground against enforcement by the first buyer. Remove possession while holding causation fixed to distinguish them. Leave causation unresolved and both ask for a finding. Neither grants enforcement or decides damages. Confirm possession as a requirement or evidence, or describe a correction. The reply applies to these specific hypotheses. Check [Barak ¶¶26–27 and Strasberg-Cohen ¶8](https://www.court.org.il/din/damage/damage24.htm), later treatment and applicability independently.
+
+**Manually structured opinions.** [The compiler](layers.py) attaches the selected operation to the original draft. The lawyer's sentence labels one finding with three possible values. If it includes several facts, the model treats those facts as a single combined finding. Reasoning stays private and is never interpolated into Lean. A reviewer must check for inconsistent assumptions, unsupported readings and facts that cannot vary independently.
+
+| Operation | What the second result means |
+| --- | --- |
+| Necessary condition | The existing route succeeds and the new finding holds. |
+| Exception | The existing route succeeds and the exception does not hold. |
+| Separate consequence | The finding supports the separately named conclusion independently of the statutory result. Include all prerequisites in the finding. |
+| Interpretation only | The citation and comment are saved without a formal test. |
+
+Assume the interpretation applies. The compiler picks two existing examples with opposite outcomes and as few differing inputs as possible. It checks each with the finding true, false and unknown. A failed statutory route stays unsupported under either restriction, even with an unknown finding. A negative result leaves other legal grounds open.
+
+One local worker reads the private SQLite queue, regenerates the draft with `compile_rule`, proves preservation of the original result and runs the six examples in Lean. There is no GitHub job. An interrupted check resumes on restart. A late result cannot replace a revised or withdrawn opinion. If checking fails the opinion stays visible and can be revised to retry. The page checks for completed examples. The author's confirmation is bound to the version and candidate digest. Changes to the draft, generated program, opinion or readback invalidate the comparison. No process promotes an opinion into the shared rule or combines conflicting decisions.
+
+## Decision references
+
+The project key, source digest and draft digest identify the section under discussion. Court, docket, decision date and pinpoint identify the cited passage as supplied by the author. They are unverified. Each link records a proposed effect on one draft. Use a new link for a second authority. No court service is contacted and no case file is ingested.
+
+If authorized reference data becomes available, keep official law, clause and decision IDs in a separate mapping with provenance and effective dates. Check renumbering, schedules, decision status and revisions before suggesting matches. A cancellation reference between decisions does not establish a link to a statute. The [Courts Administration response, §§5–9](https://www.gov.il/BlobFolder/dynamiccollectorresultitem/info_269/he/info269.pdf#page=2) describes separate access arrangements for recent published rulings and represented cases.
+
+## Operation and review
+
+Run `python3 -B -m intake.legal_local` from the checkout root. The loopback-only server uses `.intake-state/legal/opinions.sqlite` and a session cookie for each browser profile. Closing the browser may end access. Use the private key in `.intake-state/legal/reviewer.key` only in the [local inbox](http://127.0.0.1:8796/legal/review). Keep the key private and the server on loopback.
+
+Hosted operation is disabled by default. The existing HTTPS service needs `INTAKE_PUBLIC=1` and `INTAKE_LEGAL=1`, a persistent database, and the committed bundle including the draft corpus. Run `python -m intake --db PATH invite-legal-reviewer` and provide the displayed key privately. Rotation and revocation apply. A reviewer cannot assess their own account's submission. Before opening to contributors, designate reviewers and establish retention, expiry and removal procedures. Guest opinions persist after session expiry. Keep private data out of logs and public reports.
+
+Read the original judgment and check dates, court, pinpoint, later treatment, dissent and the distinction between the order and reasons. Confirmations indicate fidelity to an author's view. They do not verify credentials, authority, consensus or legal validity. Record feedback after the author has responded. Repeating triage clears earlier proposals and responses. A new human-reviewed release is required to change a shared rule. Keep private submissions out of public pull requests.
+
+Run `python -m unittest discover -s tools -p test_legal_opinions.py` and `python -m intake.gantz` for the public-session tests and the guided proof and axiom checks.
+
+## Hosted review pilot
+
+Open [Zarik](https://volunteer-production-9d45eae4.up.railway.app/legal/overlay?case=3180%2F05) to test a correction. The hosted form takes an explicit operation and a Hebrew condition. The ten readings come from the versioned pilot. Lean checks the modeled examples. A lawyer must confirm the examples, preview the proposal against the shared version, add a pinpoint and opt in to sharing. The statutory draft stays separate.
+
+For the first reviewer on a host without shell access, create a new high-entropy key locally and place its lowercase SHA-256 digest in `INTAKE_FIRST_LEGAL_REVIEWER_SHA256` for one deployment. Keep the key private and separate from contributor credentials. The app creates a fresh staff account only when none has ever been issued. Clear the variable after provisioning. Existing reviewer rows, including revoked ones, prevent reactivation on restart. Additional reviewers use the CLI above.
+
+Use **Shared overlay → Reviewer access** on the ruling to review proposals, and [the opinion inbox](https://volunteer-production-9d45eae4.up.railway.app/legal/review) for other submissions.
