@@ -1,0 +1,139 @@
+{
+  "source": "R3085521L659:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "לא ישתתף בדיונים על החוזה, העסק או הענין במועצה או בוועדה ולא יצביע בהצבעה על כל שאלה בקשר להם",
+  "effect": "A council member with a qualifying interest in a matter before the council must not take part in discussion of it or vote on it.",
+  "limits": "Models only the abstention duty in subsection (a)(2). The disclosure duty in (a)(1), the definition of 'relative' by reference to the Betterment Tax Law, and the criminal sanction in (c) are omitted. The 'personalInterest' fact merges direct interest with interest held through a relative, agent or partner, and does not model the relative definition. Subsection (b) is simplified: the exception covers a member whose interest is only as a shareholder or member of a corporate body, unless the member is a manager or responsible officer or the stake exceeds 5 percent. The 'stakePercent' fact is one number and does not separate capital from profit shares. The public-service exception in (a) is treated as a full exclusion. Assumes the matter is before the council or a committee. Other grounds, such as subsection 89B, are not addressed. A failed test would leave the rule open.",
+  "facts": {
+    "councilMember": "Bool",
+    "matterBeforeCouncil": "Bool",
+    "publicServiceContract": "Bool",
+    "personalInterest": "Bool",
+    "corporateOnlyInterest": "Bool",
+    "managerOrOfficer": "Bool",
+    "stakePercent": "Nat"
+  },
+  "when": "councilMember and matterBeforeCouncil and not publicServiceContract and (personalInterest or (corporateOnlyInterest and (managerOrOfficer or stakePercent > 5)))",
+  "requires": "councilMember",
+  "examples": [
+    {
+      "input": {
+        "councilMember": true,
+        "matterBeforeCouncil": true,
+        "publicServiceContract": false,
+        "personalInterest": true,
+        "corporateOnlyInterest": false,
+        "managerOrOfficer": false,
+        "stakePercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "matterBeforeCouncil": true,
+        "publicServiceContract": false,
+        "personalInterest": false,
+        "corporateOnlyInterest": true,
+        "managerOrOfficer": false,
+        "stakePercent": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "matterBeforeCouncil": true,
+        "publicServiceContract": false,
+        "personalInterest": false,
+        "corporateOnlyInterest": true,
+        "managerOrOfficer": true,
+        "stakePercent": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "matterBeforeCouncil": true,
+        "publicServiceContract": false,
+        "personalInterest": false,
+        "corporateOnlyInterest": true,
+        "managerOrOfficer": false,
+        "stakePercent": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "matterBeforeCouncil": true,
+        "publicServiceContract": false,
+        "personalInterest": false,
+        "corporateOnlyInterest": true,
+        "managerOrOfficer": false,
+        "stakePercent": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "matterBeforeCouncil": true,
+        "publicServiceContract": true,
+        "personalInterest": true,
+        "corporateOnlyInterest": false,
+        "managerOrOfficer": false,
+        "stakePercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": false,
+        "matterBeforeCouncil": true,
+        "publicServiceContract": false,
+        "personalInterest": true,
+        "corporateOnlyInterest": false,
+        "managerOrOfficer": false,
+        "stakePercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "matterBeforeCouncil": false,
+        "publicServiceContract": false,
+        "personalInterest": true,
+        "corporateOnlyInterest": false,
+        "managerOrOfficer": false,
+        "stakePercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "matterBeforeCouncil": true,
+        "publicServiceContract": false,
+        "personalInterest": false,
+        "corporateOnlyInterest": false,
+        "managerOrOfficer": false,
+        "stakePercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "matterBeforeCouncil": true,
+        "publicServiceContract": false,
+        "personalInterest": false,
+        "corporateOnlyInterest": false,
+        "managerOrOfficer": true,
+        "stakePercent": 2
+      },
+      "supports": false
+    }
+  ]
+}
