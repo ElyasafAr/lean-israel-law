@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Revisited the two remaining leads with legislation and case law. A wage comparison now distinguishes agreed advances, and the electricity credit provision has no effective day under the enacted schedule. Both include Lean proofs and counterfactual checks.
+- בדקנו מחדש את שני המקרים שנותרו בעזרת חקיקה ופסיקה. השוואת השכר מבחינה בין מסלולים לפי מקדמות מוסכמות. לפי לוח הזמנים שנקבע אין יום תחולה להוראת חיווי האשראי לחברת חשמל. לשניהם נוספו הוכחות ובדיקות ב־Lean.
+
 - Reviewed 1,338 candidate pairs. The report adds six priorities, 16 mutually exclusive cases, two remaining interpretation questions and Lean evidence for the input checks.
 - בדקנו 1,338 זוגות מועמדים. בדוח נוספו שש הכרעות לפי קדימות, 16 מקרים של תנאים השוללים זה את זה, שתי שאלות פרשנות שנותרו פתוחות והוכחות ב־Lean לבדיקות הקלט.
 

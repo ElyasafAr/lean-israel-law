@@ -3,7 +3,7 @@
 ## Full corpus at [65266021](https://github.com/matanpaul/lean-israel-law/tree/6526602137c7c11fd113586c817cd41b3e08dfff/contributions/drafts)
 
 The [interactive report](https://matanpaul.github.io/lean-israel-law/consequences.html) covers 10,639 drafts from 142 source revisions.
-Lean checked 73,860 examples, the necessary condition of every draft and both trigger outcomes for 12,892 modeled consequences.
+Lean checked 73,860 examples, the necessary condition of every draft and both trigger outcomes for 12,894 modeled consequences.
 Z3 tested 6,038 inequality edits. Existing examples caught 5,966 and 72 were equivalent. No query was unresolved.
 Two drafts contain an input that cannot affect the result. See Inactive.lean for the propositions.
 
@@ -14,8 +14,8 @@ Two drafts contain an input that cannot affect the result. See Inactive.lean for
 | Wider screen | 439 | 368 | 71 | 0 | 0 |
 | Previously unmatched drafts | 263 | 208 | 55 | 0 | 0 |
 | Changed drafts | 287 | 63 | 224 | 0 | 0 |
-| Candidate review | 22 | 16 | 6 | 0 | 0 |
-| Total | 1,178 | 750 | 426 | 2 | 0 |
+| Candidate review | 23 | 17 | 6 | 0 | 0 |
+| Total | 1,179 | 751 | 426 | 2 | 0 |
 
 ## [Review of 1,338 leads](https://matanpaul.github.io/lean-israel-law/consequences.html?view=leads)
 
@@ -30,10 +30,10 @@ independently of the comparison numbers in Consequences.lean.
 | Disposition | Pairs | What the result means |
 | --- | ---: | --- |
 | Priority | 6 | Both triggers can hold. Only the stronger result survives, with a control for the other rule. |
-| Exclusive conditions | 16 | The shared facts prevent overlap. Each side remains reachable on its own. |
+| Exclusive conditions | 17 | The shared facts prevent overlap. Each side remains reachable on its own. |
 | Separate decisions | 898 | The proposed outcomes differ in object, action, scope or direction. |
 | Scope to check | 416 | The available connection does not establish one legal decision. |
-| Unresolved interpretation | 2 | A legal classification is missing. Both readings are tested below. |
+| Empty effective period | 1 | The scheduled repeal precedes the delayed start. The original predicates remain available for counterfactuals. |
 
 The last three categories have no new priority. A screen is an initial relevance assessment.
 The zero in the comparison table concerns only modeled opposing decisions. It cannot settle the
@@ -68,31 +68,70 @@ The released models test independent input values, without imposing calendar chr
   [Regulation 18(a)](../sources/3073765.txt#L231) supplies one for the modeled independent
   eligibility branch. Linking that fact prevents simultaneous application without adding an override.
 
-See the zfocus, zsame and zcross TSV files, their bindings and links for the full assumptions.
+See the zfocus, zsame, zcross and zlegal TSV files, their bindings and links for the full assumptions.
 The direction marked candidate in a guard is inactive. The proofs check the consequences of
 the proposed bindings. They cannot determine whether a legal interpretation is authoritative.
 
-### Two questions for reviewers
+### Follow-up on the two interpretation questions
 
-* [Wage payment](https://matanpaul.github.io/lean-israel-law/consequences.html?lead=6061).
-  Can the same wage fall under both [§§10 and 11](../sources/2966242.txt#L58) when agreed
-  advances were paid? wageExample6061 tests 15 days and two advances. wageScope6061 proves
-  that overlap needs both classifications and partial-month employment in these drafts.
-  Neither theorem fixes an actual due date.
-* [Electricity collection](https://matanpaul.github.io/lean-israel-law/consequences.html?lead=30325).
-  Does requesting a [credit opinion](../sources/3039498.txt#L489) count as a [collection
-  step](../sources/3099043.txt#L289)? creditScope30325 assumes the two distinct notices were sent,
-  the snapshot version of §37 is in force and all other stated conditions hold. The modeled bar
-  then depends on that classification and the day-14 boundary. The source notes repeal on
-  26 January 2027.
+**[Wage payment, 6061](https://matanpaul.github.io/lean-israel-law/consequences.html?lead=6061).**
+The original witness allowed the same wage both a unit basis and a fixed-job basis. Both drafts
+already caution against this. [Sections 10–11](https://www.btl.gov.il/Laws1/00_0106_000000.pdf#page=3)
+and [Form 2876, item 5](https://www.gov.il/BlobFolder/dynamiccollectorresultitem/form-2876/he/2876.pdf#page=1)
+support separating those bases. The [1958 text](https://fs.knesset.gov.il/3/law/3_lsr_209693.pdf#page=2)
+already included the no-advance output rule. [Amendment 16 §§4–5](https://fs.knesset.gov.il/11/law/11_lsr_210421.pdf#page=1)
+made the agreed-advance condition explicit for completion payment in 1985.
+The [special timing regulations](https://www.btl.gov.il/Laws1/02_0012_100001.pdf) fill gaps
+where §§9–12 set no date. See [Haifa University ¶39](https://he.afiklaw.com/caselaw/7559/5)
+and [¶¶45–47](https://he.afiklaw.com/caselaw/7559/6) on the ordinary route.
+
+The [binding](zlegal-bindings.json) tests one fixed job lasting 15–27 complete days within a
+partial month of continuing employment. No independent unit pay or alternative agreed payment
+date applies. All agreed advances were paid during that job. With none, §11 deems output pay
+and opens §10. With two or more, §11 supplies the completion route. Cases 15 days/zero and
+15 days/two exercise each path. The upper duration limit keeps the scenario within one month.
+This is one additional guarded comparison, without a priority. See wageRoutes6061,
+wageControls6061 and the original unbound witness wageExample6061.
+
+The threshold of two is conservative. For one advance, singleAdvance6061 checks
+[Interpretation Law §§1 and 5](https://fs.knesset.gov.il/9/law/9_lsr_209361.pdf#page=1)
+using the existing drafts. Plural wording can include the singular absent contrary text or
+context. That test cannot decide whether the context permits this reading. Mixed bargains
+also remain outside the binding. [Segev ¶¶43–45](https://img.haarets.co.il/bs/00000180-f6c7-d18b-a787-f7ef41bd0000/42/f7/98e0a3abd9a542464747cd31cb99/20220523-143832.pdf#page=16)
+observes that earlier payment is possible. It does not settle mixed classification. If both
+deadlines are upper bounds on one already payable amount, wageDeadlines6061 proves that
+paying by the earlier one meets both. No calendar date or late-payment damages are computed.
+
+**[Electricity credit inquiries, 30325](https://matanpaul.github.io/lean-israel-law/consequences.html?lead=30325).**
+The original [§37 predicate](../drafts/R3039498L489.json) assumes the provision is in force.
+[Section 123(c)](../sources/3039498.txt#L1205) explicitly defers it. The note in the snapshot
+omits the latest of the [successive orders](https://creditdata.org.il/legislation/).
+The [2025 Governor’s Order §1](https://www.creditdata.org.il/media/obld3nh3/%D7%A6%D7%95-%D7%A0%D7%AA%D7%95%D7%A0%D7%99-%D7%90%D7%A9%D7%A8%D7%90%D7%99-%D7%97%D7%A9%D7%9E%D7%9C-2025.pdf#page=2)
+postpones commencement to 12 April 2027. [Bill 1924, p. 896](https://fs.knesset.gov.il/25/law/25_ls_bk_12972310.pdf#page=5)
+discusses data quality and the delayed rollout. The enacted
+[Amendment 6 §30](https://fs.knesset.gov.il/25/law/25_lsr_14253576.pdf#page=15) repeals §37.
+[Sections 73 and 77](https://fs.knesset.gov.il/25/law/25_lsr_14253576.pdf#page=30) also
+remove §123(c) and set commencement six months after publication on 26 July 2026.
+Neither repeal is deferred further, so both take effect on 26 January 2027.
+
+Under that published schedule no day is both on or after commencement and before repeal.
+creditWindow30325 and creditUnavailable30325 prove this for every ordered day key and all
+request inputs. creditControls30325 restores hypothetical overlap by moving either boundary
+alone. This empty interval cannot count as a two-sided guard, which requires both sides
+to be separately reachable. It adds no priority or modeled opponent.
+[HCJ 4988/19 ¶¶106–108](https://www.gov.il/BlobFolder/dynamiccollectorresultitem/decision4988-19/he/4988-19.pdf#page=34)
+addresses safeguards for disconnection. We found no controlling ruling equating a bureau
+inquiry with a collection action under [§13ב2(b)](../sources/3099043.txt#L291).
+creditScope30325 preserves this counterfactual question, with separate notice predicates
+and the draft’s day-count assumption. No other collection power is determined here.
 
 ## Changes since [62a6dc13](https://github.com/matanpaul/lean-israel-law/tree/62a6dc133ee9ac91a64d9b6ce07f6ce043c40263/contributions/drafts)
 
 [3,024 additions](https://matanpaul.github.io/lean-israel-law/consequences.html?view=added) · [193 revisions](https://matanpaul.github.io/lean-israel-law/consequences.html?view=revised) · [287 new comparisons](https://matanpaul.github.io/lean-israel-law/consequences.html?view=wave)
 
 All 3,217 changed drafts have provisional local consequences. After the candidate review, 250 additions and 16 revisions have an
-explicitly modeled opponent. Across all stages, coverage rose from 908 to 1,212 drafts. For the remaining
-9,427 we have no opposing mapping and infer no priority. Zero open cases applies only to the comparisons above.
+explicitly modeled opponent. Across all stages, coverage rose from 908 to 1,214 drafts. For the remaining
+9,425 we have no opposing mapping and infer no priority. Zero open cases applies only to the comparisons above.
 
 [wave.tsv](wave.tsv) identifies the new shared decisions. Check [wave-bindings.json](wave-bindings.json)
 for the assumptions and [wave-links.json](wave-links.json) for priority directions and reasons. A condition
@@ -278,7 +317,7 @@ The ordinary graph is evaluated with the new conditions satisfied. For the two n
 the two modeled conclusions survive together exactly when at least one condition is missing.
 That counterfactual tests sensitivity to the interpretation, without deciding any out-of-scope case.
 
-An independent regression enumerates all 4,768 Boolean trigger combinations on the 1,142 opposed issues, including the previous 412 combinations on 53 issues.
+An independent regression enumerates all 4,772 Boolean trigger combinations on the 1,143 opposed issues, including the previous 412 combinations on 53 issues.
 It derives possible survivor sets from the authored priority directions and checks the production Z3
 evaluator against them, including four tests that omit or reverse the new priorities. Some trigger
 combinations are unreachable once factual constraints apply. Run it after regenerating the report with

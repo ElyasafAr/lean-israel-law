@@ -18,9 +18,9 @@ from validation import ROOT, require
 
 TRANSLATION_COMMIT = "4fd681fe9129f130003c508e6f3f1fe84b4cdbcc"
 SOURCE_COMMIT = "6526602137c7c11fd113586c817cd41b3e08dfff"
-PAIR_STAGES = ("zfocus.", "zsame.", "zcross.")
+PAIR_STAGES = ("zfocus.", "zsame.", "zcross.", "zlegal.")
 PROJECTIONS = ("zjoin.", "xlaw.", "xplan.", "ydeep.", "zwave.") + PAIR_STAGES
-LATER = {"joins", "extended", "planextra", "deeper", "wave", "zfocus", "zsame", "zcross"}
+LATER = {"joins", "extended", "planextra", "deeper", "wave", "zfocus", "zsame", "zcross", "zlegal"}
 DIRECTORY = ROOT / "contributions/consequences"
 BITS = dict(duty={2}, forbid={0}, permit={1,2}, exempt={0,1},
             right={1}, deny={0}, holds={1}, excludes={0})

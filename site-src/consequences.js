@@ -55,6 +55,12 @@ function rule(parent,key) {
   source.dir = "auto";
   add(box,"blockquote",r.quote).dir = "rtl";
   add(box,"p",r.effect).dir = "auto";
+  if (key==="R3039498L489") {
+    add(box,"a",tr("סייג תחולה · הסעיף מתבטל לפני תחילתו","Timing limitation · repeal precedes commencement"),"link").href="?lead=30325";
+  }
+  if (key==="R2966242L58" || key==="R2966242L61") {
+    add(box,"a",tr("לבדיקה של בסיס השכר והמקדמות","Review the wage basis and advances"),"link").href="?lead=6061";
+  }
   if (r.priorityAssessment === "no_opposing_mapping") {
     add(box,"p",tr("לא נמצא מיפוי לתוצאה מנוגדת. לא נקבעה קדימות.","No opposing outcome mapped. No priority assigned."));
   }
@@ -165,9 +171,9 @@ function pair(parent,p) {
   if (p.firstWitness) {
     proofs.push("FirstReview.effective" + p.id, "scope" + p.id, p.id === 14 ? "noticeAndKnowledge" : "grossAndPayable");
   }
-  if (p.review?.winner || (/^(zjoin|xplan|xlaw|ydeep|zwave|zsame|zfocus|zcross)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
+  if (p.review?.winner || (/^(zjoin|xplan|xlaw|ydeep|zwave|zsame|zfocus|zcross|zlegal)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
   if (p.review?.projection) proofs.push("joint" + p.id);
-  if ((p.review?.condition && !applied) || (/^z(same|focus|cross)\./.test(p.atom) && p.verdict === "exclusive")) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
+  if ((p.review?.condition && !applied) || (/^z(same|focus|cross|legal)\./.test(p.atom) && p.verdict === "exclusive")) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
   add(parent,"pre","Consequences.lean  ·  " + proofs.join("  ·  "));
   for (const key of p.keys) rule(parent,key);
 }
@@ -226,6 +232,17 @@ function interactions(row,key) {
       "\n"+q.classification.replaceAll("_"," ")+"\nReferences.lean · "+q.proof);
   }
 }
+function legalReview(parent, review) {
+  const panel=add(parent,"div",undefined,"audit-review");
+  add(panel,"h3",tr("בדיקת המשך לפי הדין","Legal follow-up"));
+  add(panel,"p",tr(review.he,review.en));
+  add(panel,"p",tr(review.limitsHe,review.limitsEn));
+  add(panel,"h3",tr("חקיקה, תקנות ופסיקה","Legislation, regulations and judgments"));
+  const sources=add(panel,"ul");
+  for (const [he,en,url] of review.sources) add(add(sources,"li"),"a",tr(he,en),"link").href=url;
+  add(panel,"pre","PairReview.lean · "+review.proofs.join(" · "));
+}
+
 function leads() {
   const v=data.investigation, query=el("lead-query"), choice=el("lead-filter");
   el("lead-report").textContent=tr(
@@ -237,12 +254,13 @@ function leads() {
   const names={
     all:tr("כל הזוגות","All checks"),cited:tr("עם הפניה","Citation leads"),
     same:tr("אותו מקור ללא הפניה","Same source, no citation"),cross:tr("מקורות שונים","Different sources"),
+    legal:tr("בדיקת המשך לפי הדין","Legal follow-up"),timing:tr("אין תקופת תחולה","No effective period"),
     priority:tr("קדימות","Priority"),guard:tr("תנאים סותרים","Exclusive conditions"),
     separate:labels().separate,scope:tr("נדרש בירור תחולה","Scope to check"),
     unresolved:tr("נדרש בירור נוסף","Unresolved lead"),close:tr("בדיקה מעמיקה","Close review"),
     screen:tr("סינון ראשוני","Screening"),release:tr("גרירה תלויה בהשוואה","Link-dependent implication")
   };
-  const counts={all:v.rows.length,...v.buckets,...v.depths,...v.verdicts,release:v.releases};
+  const counts={all:v.rows.length,legal:v.rows.filter(r=>r.legalReview).length,...v.buckets,...v.depths,...v.verdicts,release:v.releases};
   const prior=choice.value;
   choice.replaceChildren();
   for (const [k,label] of Object.entries(names)) {
@@ -253,7 +271,7 @@ function leads() {
   function display(openId) {
     const box=clear("lead-list"), term=query.value.trim().toLowerCase(), k=choice.value;
     const matches=v.rows.filter(r=>{
-      if (!["all",r.depth,r.bucket,r.decision].includes(k) && !(k==="release" && r.release.length)) return false;
+      if (!["all",r.depth,r.bucket,r.decision,r.legalReview && "legal"].includes(k) && !(k==="release" && r.release.length)) return false;
       if (!term) return true;
       if (/^#\d+$/.test(term)) return term==="#"+r.proof;
       return [r.proof,r.reason,r.atom,...r.links.flat(),...r.keys,...r.keys.flatMap(id=>{
@@ -270,7 +288,8 @@ function leads() {
       add(s,"span",a.title+" §"+a.section+" · "+(a.title===b.title?"":b.title+" ")+"§"+b.section).dir="auto";
       add(s,"strong",names[r.decision],r.decision==="priority"?"blocked":"");
       add(d,"small",names[r.bucket]+" · "+names[r.depth]);
-      add(d,"p",r.reason).dir="auto";
+      if (r.legalReview) legalReview(d,r.legalReview);
+      else add(d,"p",r.reason).dir="auto";
       const nav=add(d,"div",undefined,"audit-shortcuts");
       add(nav,"a",tr("קישור לבדיקה","Link to check"),"link").href="?lead="+i;
       if (r.atom) add(nav,"button",tr("תנאים והוכחת ההכרעה","Conditions and proof"),"link").onclick=()=>focusPair(data.pairs[r.pair]);
@@ -281,6 +300,7 @@ function leads() {
         add(d,"a",tr("נוסח המקור","Source text"),"link").href=linkRoot()+"sources/"+revision+".txt#L"+line;
         add(d,"p",byId(key).effect).dir="auto";
       }
+      if (r.legalReview) add(d,"p",tr("הבדיקה המקורית להלן אינה כוללת את מגבלות התחולה שנוספו.","The original screen below omits the follow-up conditions."));
       add(d,"h3",tr("התאמות מוצעות בין קלטים","Proposed input matches"));
       add(d,"pre",r.links.map(l=>l.join(" = ")).join("\n"));
       add(d,"p",r.different?tr("תיתכן חפיפה גם בערכים שונים.","Overlap remains possible with unequal values."):
@@ -407,7 +427,7 @@ function list(keep = new Set()) {
   for (const pair of data.pairs) {
     if (names[pair.atom]) continue;
     const [a,b] = pair.keys.map(byId);
-    const english = pair.atom.replace(/^(zjoin|xlaw|xplan|ydeep|zwave|zsame|zfocus|zcross)\./, "").replace(/[._]/g," ");
+    const english = pair.atom.replace(/^(zjoin|xlaw|xplan|ydeep|zwave|zsame|zfocus|zcross|zlegal)\./, "").replace(/[._]/g," ");
     const hebrew = a.title + " §" + a.section + " · " + (a.title === b.title ? "" : b.title + " ") + "§" + b.section;
     names[pair.atom] = tr(hebrew, english.charAt(0).toUpperCase() + english.slice(1));
   }

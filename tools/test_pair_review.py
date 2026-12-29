@@ -28,7 +28,7 @@ class PairReviewEvidence(unittest.TestCase):
                 file: set(re.findall(rb"(?m)^theorem (\w+) ", z.read(file + ".lean")))
                 for file in ("PairReview", "Candidates", "Consequences")
             }
-            cls.projections = {atom for atom in report["bindings"] if atom.startswith(("zfocus.", "zsame.", "zcross."))}
+            cls.projections = {atom for atom in report["bindings"] if atom.startswith(("zfocus.", "zsame.", "zcross.", "zlegal."))}
 
     def test_cohort_and_pinned_reviews(self):
         rows = self.review["rows"]
@@ -90,7 +90,7 @@ class PairReviewEvidence(unittest.TestCase):
                         self.assertTrue(any(w[a][x] != w[b][y] for x, y in r["links"]))
                 self.assertEqual(r.get("independentWitness"), different)
                 self.assertEqual(r.get("counterexamples", {}), control["released"])
-        self.assertEqual({r["proof"] for r in self.review["rows"] if r["decision"]=="unresolved"}, {6061,30325})
+        self.assertEqual({r["proof"] for r in self.review["rows"] if r["decision"]=="timing"}, {30325})
         for name in (b"wageExample6061", b"wageScope6061", b"creditScope30325"):
             self.assertIn(name, self.proofs["PairReview"])
         self.assertEqual(releases, {19298: ["01"], 27621: ["01"]})
@@ -101,6 +101,29 @@ class PairReviewEvidence(unittest.TestCase):
         actual = {x.decode() for x in self.proofs["PairReview"] if x.startswith(prefixes)}
         self.assertEqual(actual, expected)
 
+    def test_legal_review_preserves_the_original_overlaps(self):
+        indexed = {r["proof"]: r for r in self.review["rows"] if "legalReview" in r}
+        self.assertEqual(set(indexed), {6061, 30325})
+        wage, credit = indexed[6061], indexed[30325]
+        self.assertEqual((wage["decision"], wage["atom"]), ("guard", "zlegal.ordinary_half_month_basis"))
+        self.assertEqual(self.pairs[wage["pair"]]["verdict"], "exclusive")
+        self.assertNotIn("pair", credit)
+        self.assertNotIn("unresolved", self.review["verdicts"])
+        for row in indexed.values():
+            self.assertIsNotNone(row["sharedWitness"])
+            review = row["legalReview"]
+            for k in ("en", "he", "limitsEn", "limitsHe"):
+                self.assertTrue(review[k].strip())
+            self.assertGreaterEqual(len(review["sources"]), 6)
+            for he, en, url in review["sources"]:
+                self.assertTrue(he and en and url.startswith("https://"))
+            for name in review["proofs"]:
+                self.assertIn(name.encode(), self.proofs["PairReview"])
+        self.assertEqual(wage["legalReview"]["proofs"],
+                         ["wageRoutes6061","wageControls6061","singleAdvance6061","wageDeadlines6061"])
+        self.assertEqual(credit["legalReview"]["proofs"],
+                         ["creditWindow30325","creditUnavailable30325","creditControls30325"])
+
     def test_projections_have_reachable_branches(self):
         self.assertIn(b"ownChangeOnly", self.proofs["Consequences"])
         extra = self.pairs[1156:]
@@ -110,13 +133,13 @@ class PairReviewEvidence(unittest.TestCase):
         self.assertEqual(self.review["pairs"], ids)
         self.assertCountEqual([r["pair"] for r in projected], ids)
         self.assertEqual(self.review["additional"], len({k for p in extra for k in p["keys"]} - self.covered))
-        self.assertEqual(self.review["results"], dict(open=0, blocked=6, exclusive=16))
-        self.assertEqual(self.review["verdicts"]["guard"], 16)
+        self.assertEqual(self.review["results"], dict(open=0, blocked=6, exclusive=17))
+        self.assertEqual(self.review["verdicts"]["guard"], 17)
         self.assertEqual(self.review["verdicts"]["priority"], 6)
         for r in self.review["rows"]:
             if "pair" not in r:
                 self.assertNotIn("atom", r)
-                self.assertIn(r["decision"], ("separate", "scope", "unresolved"))
+                self.assertIn(r["decision"], ("separate", "scope", "unresolved", "timing"))
                 continue
             i = r["pair"]
             with self.subTest(pair=i):
@@ -134,4 +157,4 @@ class PairReviewEvidence(unittest.TestCase):
                     names = [f"effective{i}", f"override{i}", f"control{i}"]
                 for name in [f"raw{i}", *names]:
                     self.assertIn(name.encode(), self.proofs["Consequences"])
-        self.assertEqual(Counter(p["verdict"] for p in extra), dict(blocked=6, exclusive=16))
+        self.assertEqual(Counter(p["verdict"] for p in extra), dict(blocked=6, exclusive=17))
