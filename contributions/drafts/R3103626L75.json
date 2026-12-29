@@ -1,0 +1,163 @@
+{
+  "source": "R3103626L75:4f985e14e3c9e431b5f255a5f06b104929b960344241b3775b1f85ee56253a9b",
+  "quote": "נציג ציבור רשאי להתפטר מתפקידו במתן הודעה בכתב לשר המשפטים; כהונתו תופסק כתום שלושים יום מהגשת כתב ההתפטרות, אם לא הסכים שר המשפטים למועד קצר יותר.",
+  "effect": "כהונתו של נציג הציבור הופסקה בשל התפטרותו.",
+  "limits": "personIsRepresentative מציין שהאדם כיהן כנציג ציבור. writtenNoticeToJusticeMinister מציין שהוא מסר לשר המשפטים כתב התפטרות. daysSinceResignation הם הימים המלאים שחלפו מהגשת כתב ההתפטרות. ministerAgreedShorterDate מציין ששר המשפטים הסכים למועד קצר יותר, ו-shorterDateArrived שאותו מועד הגיע. resignationWithdrawn מציין שההתפטרות בוטלה כדין לפני שנכנסה לתוקף. termEndedEarlier מציין שכהונתו הסתיימה מסיבה אחרת לפני שההתפטרות נכנסה לתוקף, למשל בתום תקופת המינוי. סיום דיון שכבר החל, לפי סעיף 14, אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "personIsRepresentative": "Bool",
+    "writtenNoticeToJusticeMinister": "Bool",
+    "ministerAgreedShorterDate": "Bool",
+    "shorterDateArrived": "Bool",
+    "daysSinceResignation": "Nat",
+    "resignationWithdrawn": "Bool",
+    "termEndedEarlier": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "personIsRepresentative and writtenNoticeToJusticeMinister and (daysSinceResignation >= 30 or (ministerAgreedShorterDate and shorterDateArrived)) and not resignationWithdrawn and not termEndedEarlier and not otherArrangement",
+  "requires": "personIsRepresentative",
+  "examples": [
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": false,
+        "shorterDateArrived": false,
+        "daysSinceResignation": 30,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personIsRepresentative": false,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": false,
+        "shorterDateArrived": false,
+        "daysSinceResignation": 30,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": false,
+        "ministerAgreedShorterDate": false,
+        "shorterDateArrived": false,
+        "daysSinceResignation": 30,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": false,
+        "shorterDateArrived": false,
+        "daysSinceResignation": 30,
+        "resignationWithdrawn": true,
+        "termEndedEarlier": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": false,
+        "shorterDateArrived": false,
+        "daysSinceResignation": 30,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": false,
+        "shorterDateArrived": false,
+        "daysSinceResignation": 30,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": false,
+        "shorterDateArrived": false,
+        "daysSinceResignation": 29,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": false,
+        "shorterDateArrived": false,
+        "daysSinceResignation": 0,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": true,
+        "shorterDateArrived": false,
+        "daysSinceResignation": 10,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": false,
+        "shorterDateArrived": true,
+        "daysSinceResignation": 10,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsRepresentative": true,
+        "writtenNoticeToJusticeMinister": true,
+        "ministerAgreedShorterDate": true,
+        "shorterDateArrived": true,
+        "daysSinceResignation": 10,
+        "resignationWithdrawn": false,
+        "termEndedEarlier": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
