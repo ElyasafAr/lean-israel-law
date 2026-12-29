@@ -1,0 +1,175 @@
+{
+  "source": "R3104289L420:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "(ב) החלטות הוועדה יתקבלו ברוב דעות של החברים הנוכחים בהצבעה, ובלבד שיושב ראש הוועדה נמנה עם הנוכחים בהצבעה; היו הקולות שקולים, יהיה ליושב ראש קול נוסף.",
+  "effect": "ההחלטה מתקבלת בוועדת האימוץ.",
+  "limits": "נבדק סעיף קטן (ב) בלבד. quorumPresent מציין שהתקיים מניין חוקי לפי סעיף קטן (א). chairPresentAtVote מציין שיושב ראש הוועדה נמנה עם הנוכחים בהצבעה. membersPresentAtVote הוא מספר החברים הנוכחים בהצבעה, ארבעה לכל היותר, בלי משקיפים. votesFor ו-votesAgainst הם מספר הקולות בעד ונגד, בלי הקול הנוסף. chairVotedFor מציין שיושב הראש הצביע בעד; כשהקולות שקולים יש לו קול נוסף. הרוב נמדד מתוך כל החברים הנוכחים בהצבעה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "quorumPresent": "Bool",
+    "chairPresentAtVote": "Bool",
+    "chairVotedFor": "Bool",
+    "membersPresentAtVote": "Nat",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "quorumPresent and chairPresentAtVote and (membersPresentAtVote <= 4 and votesFor + votesAgainst <= membersPresentAtVote and (votesFor * 2 > membersPresentAtVote or (votesFor == votesAgainst and votesFor * 2 == membersPresentAtVote and votesFor >= 1 and chairVotedFor))) and not otherArrangement",
+  "requires": "quorumPresent",
+  "examples": [
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": false,
+        "membersPresentAtVote": 4,
+        "votesFor": 3,
+        "votesAgainst": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quorumPresent": false,
+        "chairPresentAtVote": true,
+        "chairVotedFor": false,
+        "membersPresentAtVote": 4,
+        "votesFor": 3,
+        "votesAgainst": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": false,
+        "chairVotedFor": false,
+        "membersPresentAtVote": 4,
+        "votesFor": 3,
+        "votesAgainst": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": false,
+        "membersPresentAtVote": 4,
+        "votesFor": 3,
+        "votesAgainst": 1,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": false,
+        "membersPresentAtVote": 4,
+        "votesFor": 2,
+        "votesAgainst": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": true,
+        "membersPresentAtVote": 4,
+        "votesFor": 2,
+        "votesAgainst": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": true,
+        "membersPresentAtVote": 4,
+        "votesFor": 2,
+        "votesAgainst": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": true,
+        "membersPresentAtVote": 4,
+        "votesFor": 1,
+        "votesAgainst": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": false,
+        "membersPresentAtVote": 3,
+        "votesFor": 2,
+        "votesAgainst": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": true,
+        "membersPresentAtVote": 2,
+        "votesFor": 1,
+        "votesAgainst": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": false,
+        "membersPresentAtVote": 5,
+        "votesFor": 3,
+        "votesAgainst": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": false,
+        "membersPresentAtVote": 4,
+        "votesFor": 3,
+        "votesAgainst": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quorumPresent": true,
+        "chairPresentAtVote": true,
+        "chairVotedFor": true,
+        "membersPresentAtVote": 0,
+        "votesFor": 0,
+        "votesAgainst": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
