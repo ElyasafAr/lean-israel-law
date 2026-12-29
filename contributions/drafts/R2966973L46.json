@@ -1,0 +1,87 @@
+{
+  "source": "R2966973L46:9c2de35e22cd11151e2c8e7e993899aaf64dd2c1ce103ccb377454698b4cc6ea",
+  "quote": "לפחות שני שלישים מהם יהיו בעלי מעמד בשדה ההשכלה הגבוהה",
+  "effect": "At least two-thirds of the government-proposed seats must be held by persons with standing in the higher education field, and this requirement is met.",
+  "limits": "Counts only the seats the government proposes under the first clause of 4א(א); the two student seats (chair of the recognized student organization and one other representative) are assumed excluded from the count, and if they are included the result can differ. Assumes 'at least two-thirds' is inclusive, so the test is seatsWithStanding * 3 >= seatsProposedByGovernment * 2. Does not check the content of the standing qualification, the minister's recommendation after consultation with recognized institutions, the size range in section 4, the alternative in 4א(ב) when no recognized student organization exists, or the 'appropriate representation' requirement for institution types. The boardFormedUnder4A fact is a real-world input: the board was formed through the 4א(א) procedure. Vacancies and replacements under section 5 are not modeled. A failed test leaves other grounds open. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "boardFormedUnder4A": "Bool",
+    "seatsProposedByGovernment": "Nat",
+    "seatsWithStanding": "Nat"
+  },
+  "when": "boardFormedUnder4A and seatsProposedByGovernment > 0 and seatsWithStanding <= seatsProposedByGovernment and seatsWithStanding * 3 >= seatsProposedByGovernment * 2",
+  "requires": "seatsWithStanding <= seatsProposedByGovernment",
+  "examples": [
+    {
+      "input": {
+        "boardFormedUnder4A": true,
+        "seatsProposedByGovernment": 9,
+        "seatsWithStanding": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardFormedUnder4A": true,
+        "seatsProposedByGovernment": 9,
+        "seatsWithStanding": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardFormedUnder4A": true,
+        "seatsProposedByGovernment": 10,
+        "seatsWithStanding": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardFormedUnder4A": true,
+        "seatsProposedByGovernment": 10,
+        "seatsWithStanding": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardFormedUnder4A": true,
+        "seatsProposedByGovernment": 3,
+        "seatsWithStanding": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardFormedUnder4A": true,
+        "seatsProposedByGovernment": 0,
+        "seatsWithStanding": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardFormedUnder4A": false,
+        "seatsProposedByGovernment": 9,
+        "seatsWithStanding": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "boardFormedUnder4A": true,
+        "seatsProposedByGovernment": 9,
+        "seatsWithStanding": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "boardFormedUnder4A": true,
+        "seatsProposedByGovernment": 3,
+        "seatsWithStanding": 6
+      },
+      "supports": false
+    }
+  ]
+}
