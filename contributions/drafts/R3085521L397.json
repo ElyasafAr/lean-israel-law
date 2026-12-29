@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L397:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "רוב חברי המועצה או הועדה הם מנין חוקי בישיבותיהן",
+  "effect": "A meeting attended by more than half of the council's or committee's members has a legal quorum.",
+  "limits": "Counts members present at the meeting. Assumes the matter has no special majority under §53(ב); if one applies, that majority is the quorum instead. Does not model the fallback rules in §53(א) for an inquorate meeting (one-hour delay, one-third quorum, seven-day postponement). Does not address whether members who abstain or are recused count as present. §56 may preserve decisions despite quorum defects, which is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "membersTotal": "Nat",
+    "membersPresent": "Nat",
+    "specialMajorityForMatter": "Bool"
+  },
+  "when": "membersPresent * 2 > membersTotal and membersPresent <= membersTotal and not specialMajorityForMatter",
+  "requires": "membersTotal > 0",
+  "examples": [
+    {
+      "input": {
+        "membersTotal": 7,
+        "membersPresent": 4,
+        "specialMajorityForMatter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "membersTotal": 7,
+        "membersPresent": 3,
+        "specialMajorityForMatter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "membersTotal": 6,
+        "membersPresent": 4,
+        "specialMajorityForMatter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "membersTotal": 6,
+        "membersPresent": 3,
+        "specialMajorityForMatter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "membersTotal": 5,
+        "membersPresent": 6,
+        "specialMajorityForMatter": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "membersTotal": 7,
+        "membersPresent": 4,
+        "specialMajorityForMatter": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "membersTotal": 1,
+        "membersPresent": 1,
+        "specialMajorityForMatter": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "membersTotal": 0,
+        "membersPresent": 0,
+        "specialMajorityForMatter": false
+      },
+      "supports": false
+    }
+  ]
+}
