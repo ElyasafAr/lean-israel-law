@@ -1,0 +1,87 @@
+{
+  "source": "R3104289L2148:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "ההוראה לא תחול על דודי קיטור ומכלי לחץ, אלא אם כן מתקיימים כל התנאים המפורטים להלן",
+  "effect": "The directive does not apply to this steam boiler or pressure vessel when not all three listed conditions are met.",
+  "limits": "Applies only to the transitional sub-paragraph (ב)(1), which is marked as a temporary provision (הוראת שעה) until 1.7.2027, so the transitionPeriodActive fact must reflect that date. Assumes the three conditions are cumulative because the text says כל התנאים. Models the three conditions as Bool facts, so the sub-items (1) and (2) of paragraph (ג) (approved laboratory for steam boilers, testing laboratory for pressure vessels) are omitted and treated as satisfied or not by the hasLabCertificate fact. Does not cover LPG products (מוצרי גפ\"מ, sub-paragraph (2)), the effective date in (א), the 1.10.2026 deadline, or the separate rules for other products in §14. Does not settle what 'not applying' the directive means for other legal duties. Assumes the Bool facts are determined by the user's real-world compliance evidence. A failed test leaves other grounds open.",
+  "facts": {
+    "transitionPeriodActive": "Bool",
+    "steamBoilerOrPressureVessel": "Bool",
+    "hasManufacturerDeclarationAndTechFile": "Bool",
+    "hasNotifiedBodyApproval": "Bool",
+    "hasLabCertificate": "Bool"
+  },
+  "when": "transitionPeriodActive and steamBoilerOrPressureVessel and not (hasManufacturerDeclarationAndTechFile and hasNotifiedBodyApproval and hasLabCertificate)",
+  "requires": "transitionPeriodActive",
+  "examples": [
+    {
+      "input": {
+        "transitionPeriodActive": true,
+        "steamBoilerOrPressureVessel": true,
+        "hasManufacturerDeclarationAndTechFile": false,
+        "hasNotifiedBodyApproval": false,
+        "hasLabCertificate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transitionPeriodActive": true,
+        "steamBoilerOrPressureVessel": true,
+        "hasManufacturerDeclarationAndTechFile": true,
+        "hasNotifiedBodyApproval": true,
+        "hasLabCertificate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transitionPeriodActive": true,
+        "steamBoilerOrPressureVessel": true,
+        "hasManufacturerDeclarationAndTechFile": true,
+        "hasNotifiedBodyApproval": true,
+        "hasLabCertificate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transitionPeriodActive": true,
+        "steamBoilerOrPressureVessel": true,
+        "hasManufacturerDeclarationAndTechFile": false,
+        "hasNotifiedBodyApproval": true,
+        "hasLabCertificate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transitionPeriodActive": true,
+        "steamBoilerOrPressureVessel": false,
+        "hasManufacturerDeclarationAndTechFile": false,
+        "hasNotifiedBodyApproval": false,
+        "hasLabCertificate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transitionPeriodActive": false,
+        "steamBoilerOrPressureVessel": true,
+        "hasManufacturerDeclarationAndTechFile": false,
+        "hasNotifiedBodyApproval": false,
+        "hasLabCertificate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transitionPeriodActive": true,
+        "steamBoilerOrPressureVessel": true,
+        "hasManufacturerDeclarationAndTechFile": true,
+        "hasNotifiedBodyApproval": false,
+        "hasLabCertificate": true
+      },
+      "supports": true
+    }
+  ]
+}
