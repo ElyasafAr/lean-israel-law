@@ -1,0 +1,71 @@
+{
+  "source": "R3017649L350:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "ביטול רישיון יעמוד בתקפו במשך שנתיים מיום החלטת בית הדין",
+  "effect": "A license cancellation approved by the tribunal stays in force for two years from the tribunal's decision.",
+  "limits": "Covers only the two-year period in §32(b). Assumes the tribunal approved a cancellation decision by the Authority head under §32(a). Does not model the §32(a) power to postpone a cancellation's effect until the licensee returns to compliant operation within a tribunal-set period. Does not model the automatic renewal after the period ends, or the one-year extension, which the rule allows only on the Authority head's request and which the when clause excludes. Months are counted from the tribunal's decision date; the text does not say how partial months count. A failed test leaves other grounds open.",
+  "facts": {
+    "tribunalApproved": "Bool",
+    "extensionOrdered": "Bool",
+    "monthsSinceDecision": "Nat"
+  },
+  "when": "tribunalApproved and not extensionOrdered and monthsSinceDecision < 24",
+  "requires": "tribunalApproved",
+  "examples": [
+    {
+      "input": {
+        "tribunalApproved": true,
+        "extensionOrdered": false,
+        "monthsSinceDecision": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalApproved": true,
+        "extensionOrdered": false,
+        "monthsSinceDecision": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalApproved": true,
+        "extensionOrdered": false,
+        "monthsSinceDecision": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tribunalApproved": true,
+        "extensionOrdered": false,
+        "monthsSinceDecision": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalApproved": true,
+        "extensionOrdered": true,
+        "monthsSinceDecision": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalApproved": false,
+        "extensionOrdered": false,
+        "monthsSinceDecision": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tribunalApproved": false,
+        "extensionOrdered": true,
+        "monthsSinceDecision": 30
+      },
+      "supports": false
+    }
+  ]
+}
