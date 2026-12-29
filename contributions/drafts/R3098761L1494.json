@@ -1,0 +1,106 @@
+{
+  "source": "R3098761L1494:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "לא נתנה החברה כל טעם, בתוך 30 ימים מיום המצאת ההודעה או פרק זמן ארוך יותר שנכלל בהודעה, ייסגר התיק",
+  "effect": "The case shall be closed.",
+  "limits": "Covers only §125א(א)(2): the creditor is a company that the Companies Registrar struck off or dissolved, the notice under (א)(1) was served, the company gave no reason within 30 days of service, and the notice did not set a longer period. If the notice sets a longer period, this draft gives no verdict. If the company gives any reason, the registrar decides under (א)(1) and this draft does not conclude closure. Not modeled: the debtor-company branch (ב), the analogous-entity branch (ג), the reopening request under (א)(3), the registrar's decision on a reason, the meaning of 'served', and the interaction with §126. Assumes the (א)(2) closure is mandatory ('ייסגר'). Facts are simplified to Bool and Nat inputs. A failed test leaves other grounds for closure open.",
+  "facts": {
+    "companyIsCreditor": "Bool",
+    "companyStruckOffOrLiquidated": "Bool",
+    "noticeServed": "Bool",
+    "reasonGiven": "Bool",
+    "daysSinceNotice": "Nat",
+    "noticeGivesLongerPeriod": "Bool"
+  },
+  "when": "companyIsCreditor and companyStruckOffOrLiquidated and noticeServed and not reasonGiven and daysSinceNotice >= 30 and not noticeGivesLongerPeriod",
+  "requires": "daysSinceNotice >= 30",
+  "examples": [
+    {
+      "input": {
+        "companyIsCreditor": true,
+        "companyStruckOffOrLiquidated": true,
+        "noticeServed": true,
+        "reasonGiven": false,
+        "daysSinceNotice": 30,
+        "noticeGivesLongerPeriod": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsCreditor": true,
+        "companyStruckOffOrLiquidated": true,
+        "noticeServed": true,
+        "reasonGiven": false,
+        "daysSinceNotice": 29,
+        "noticeGivesLongerPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsCreditor": true,
+        "companyStruckOffOrLiquidated": true,
+        "noticeServed": true,
+        "reasonGiven": true,
+        "daysSinceNotice": 45,
+        "noticeGivesLongerPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsCreditor": false,
+        "companyStruckOffOrLiquidated": true,
+        "noticeServed": true,
+        "reasonGiven": false,
+        "daysSinceNotice": 45,
+        "noticeGivesLongerPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsCreditor": true,
+        "companyStruckOffOrLiquidated": false,
+        "noticeServed": true,
+        "reasonGiven": false,
+        "daysSinceNotice": 45,
+        "noticeGivesLongerPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsCreditor": true,
+        "companyStruckOffOrLiquidated": true,
+        "noticeServed": false,
+        "reasonGiven": false,
+        "daysSinceNotice": 45,
+        "noticeGivesLongerPeriod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsCreditor": true,
+        "companyStruckOffOrLiquidated": true,
+        "noticeServed": true,
+        "reasonGiven": false,
+        "daysSinceNotice": 60,
+        "noticeGivesLongerPeriod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsCreditor": true,
+        "companyStruckOffOrLiquidated": true,
+        "noticeServed": true,
+        "reasonGiven": false,
+        "daysSinceNotice": 45,
+        "noticeGivesLongerPeriod": false
+      },
+      "supports": true
+    }
+  ]
+}
