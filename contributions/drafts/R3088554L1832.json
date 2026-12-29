@@ -1,0 +1,77 @@
+{
+  "source": "R3088554L1832:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "ימציא העתק מהבקשה או מההודעה למסלקה ולרשות מיד עם הגשתה",
+  "effect": "The applicant must deliver a copy of the application to the clearing house and the Authority immediately upon filing.",
+  "limits": "Applies to a court application that is one of the listed kinds (winding-up order, opening of proceedings under Part 10 of the Insolvency Law, interim stay, or receiver appointment under section 194 of the Companies Ordinance) and targets a clearing house member. The list of covered application kinds is reduced to one Boolean, so the exact list is not checked. Assumes 'the Authority' means the Securities Authority. Banking corporations are excluded under subsection (ד)(1) unless the Governor of the Bank of Israel directed otherwise; that direction is treated as an external input. The rule does not cover the notice duty in subsection (ב), the Authority's party status in subsection (ג), the meaning of 'immediately' beyond the word 'מיד', or any consequence of non-compliance. The subsection (ד)(2) carve-out for banking-corporation orders is not modeled.",
+  "facts": {
+    "courtApplicationFiled": "Bool",
+    "coveredApplication": "Bool",
+    "targetClearingMember": "Bool",
+    "bankingCorporation": "Bool",
+    "governorDirectedOtherwise": "Bool"
+  },
+  "when": "courtApplicationFiled and coveredApplication and targetClearingMember and (not bankingCorporation or governorDirectedOtherwise)",
+  "requires": "courtApplicationFiled",
+  "examples": [
+    {
+      "input": {
+        "courtApplicationFiled": true,
+        "coveredApplication": true,
+        "targetClearingMember": true,
+        "bankingCorporation": false,
+        "governorDirectedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtApplicationFiled": false,
+        "coveredApplication": true,
+        "targetClearingMember": true,
+        "bankingCorporation": false,
+        "governorDirectedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtApplicationFiled": true,
+        "coveredApplication": false,
+        "targetClearingMember": true,
+        "bankingCorporation": false,
+        "governorDirectedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtApplicationFiled": true,
+        "coveredApplication": true,
+        "targetClearingMember": false,
+        "bankingCorporation": false,
+        "governorDirectedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtApplicationFiled": true,
+        "coveredApplication": true,
+        "targetClearingMember": true,
+        "bankingCorporation": true,
+        "governorDirectedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtApplicationFiled": true,
+        "coveredApplication": true,
+        "targetClearingMember": true,
+        "bankingCorporation": true,
+        "governorDirectedOtherwise": true
+      },
+      "supports": true
+    }
+  ]
+}
