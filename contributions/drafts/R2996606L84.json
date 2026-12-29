@@ -1,0 +1,71 @@
+{
+  "source": "R2996606L84:36bf0990a87e9a0659cf5745e725626893d91a7ea9a709ec68d5450a7bb57f9c",
+  "quote": "על אף האמור בפסקה (1) לא תפחת האגרה בשום מקרה מ-50 שקלים חדשים",
+  "effect": "The filing fee owed is 50 new shekels.",
+  "limits": "Models only the 50-shekel floor in (א)(2), applied when the claim or third-party notice value is at most 5000 NIS, where 1% of the value is at most 50. The 1% rule in (א)(1) and the rounding to multiples of 5 in (א)(3) are not modeled separately. Assumes the claim value is known and that a third-party notice uses the same value. Exemption is a Bool standing in for the fee exemption in (ב) and assumes that exemption applies as stated. Omits (א)(4), which says non-payment does not nullify the court's act retroactively, and (ג) and (ד). The parenthetical note on copy fees is treated as not in force and is not relevant here. A failed test leaves other grounds open.",
+  "facts": {
+    "isClaimOrThirdPartyNotice": "Bool",
+    "exemptFromCourtFee": "Bool",
+    "claimValueNIS": "Nat"
+  },
+  "when": "isClaimOrThirdPartyNotice and not exemptFromCourtFee and claimValueNIS <= 5000",
+  "requires": "isClaimOrThirdPartyNotice",
+  "examples": [
+    {
+      "input": {
+        "isClaimOrThirdPartyNotice": true,
+        "exemptFromCourtFee": false,
+        "claimValueNIS": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isClaimOrThirdPartyNotice": true,
+        "exemptFromCourtFee": false,
+        "claimValueNIS": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isClaimOrThirdPartyNotice": true,
+        "exemptFromCourtFee": false,
+        "claimValueNIS": 5001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimOrThirdPartyNotice": true,
+        "exemptFromCourtFee": false,
+        "claimValueNIS": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isClaimOrThirdPartyNotice": true,
+        "exemptFromCourtFee": true,
+        "claimValueNIS": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimOrThirdPartyNotice": false,
+        "exemptFromCourtFee": false,
+        "claimValueNIS": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isClaimOrThirdPartyNotice": true,
+        "exemptFromCourtFee": false,
+        "claimValueNIS": 1000
+      },
+      "supports": true
+    }
+  ]
+}
