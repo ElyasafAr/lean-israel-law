@@ -1,0 +1,97 @@
+{
+  "source": "R3085738L886:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "המנהל המורשה רשאי, באישור המפקח, להורות כי בתוך תקופה שלא תעלה על עשרה ימים מיום מינויו לפי [[סעיף 56(א)(4)]] לא יקיים בעל הרישיון התחייבויות שמועד קיומן חל באותה תקופה או קודם לכן.",
+  "effect": "Under an order the administrative manager issues with supervisor approval, the licensee need not perform obligations due within the order window, provided the window is 1 to 10 days from the manager's appointment and the obligation falls due inside it.",
+  "limits": "Covers only the power in 58A(d)(1). Treats the order window as calendar days counted from the appointment under section 56(a)(4). Overdue or same-day obligations are modelled as due day 0. Assumes the licensee is a deposit and credit services licensee and that the appointment was made under 56(a)(4). Does not model the supervisor extension in 58A(d)(2), the duty to publish orders in 58A(d)(3), the no-liability rule in 58A(d)(4), or the supervisor's instructions in 58A(a). Does not decide whether an order may name only some obligation types, or whether the rule is calendar or business days in practice. A failed check leaves the other grounds open.",
+  "facts": {
+    "managerAppointedUnder56a4": "Bool",
+    "supervisorApproved": "Bool",
+    "orderWindowDays": "Nat",
+    "dueDaysAfterAppointment": "Nat"
+  },
+  "when": "managerAppointedUnder56a4 and supervisorApproved and orderWindowDays > 0 and orderWindowDays <= 10 and dueDaysAfterAppointment <= orderWindowDays",
+  "requires": "managerAppointedUnder56a4",
+  "examples": [
+    {
+      "input": {
+        "managerAppointedUnder56a4": true,
+        "supervisorApproved": true,
+        "orderWindowDays": 10,
+        "dueDaysAfterAppointment": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerAppointedUnder56a4": true,
+        "supervisorApproved": true,
+        "orderWindowDays": 10,
+        "dueDaysAfterAppointment": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerAppointedUnder56a4": true,
+        "supervisorApproved": true,
+        "orderWindowDays": 10,
+        "dueDaysAfterAppointment": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerAppointedUnder56a4": true,
+        "supervisorApproved": true,
+        "orderWindowDays": 5,
+        "dueDaysAfterAppointment": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerAppointedUnder56a4": true,
+        "supervisorApproved": true,
+        "orderWindowDays": 0,
+        "dueDaysAfterAppointment": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerAppointedUnder56a4": true,
+        "supervisorApproved": false,
+        "orderWindowDays": 10,
+        "dueDaysAfterAppointment": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerAppointedUnder56a4": false,
+        "supervisorApproved": true,
+        "orderWindowDays": 10,
+        "dueDaysAfterAppointment": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerAppointedUnder56a4": true,
+        "supervisorApproved": true,
+        "orderWindowDays": 10,
+        "dueDaysAfterAppointment": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerAppointedUnder56a4": true,
+        "supervisorApproved": true,
+        "orderWindowDays": 12,
+        "dueDaysAfterAppointment": 5
+      },
+      "supports": false
+    }
+  ]
+}
