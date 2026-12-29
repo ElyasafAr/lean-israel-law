@@ -1,0 +1,71 @@
+{
+  "source": "R3085521L228:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "לא נקראה הישיבה הראשונה כאמור בסעיף קטן (א), יכנס השר את המועצה לישיבה הראשונה",
+  "effect": "The minister convenes the council's first meeting when it was not called within the time set by subsection (a).",
+  "limits": "Reads 'not called' as no invitation by the head of council within 14 days of term start (subsection (a)). Counts days from term start under §22 as the 14-day clock. Ignores the 48-hour notice rule and whether the meeting was actually held. If the eldest member convened the meeting in time under the second part of (a), the fact meetingCalled must be true; this draft does not model that case separately. Assumes the head of council is the only inviter for the 14-day rule. Does not model the minister's chairing role or what follows the meeting. Assumes the council is an elected council under §35(a). A failed test leaves other grounds open.",
+  "facts": {
+    "electedCouncil": "Bool",
+    "meetingCalled": "Bool",
+    "daysSinceTermStart": "Nat"
+  },
+  "when": "electedCouncil and not meetingCalled and daysSinceTermStart > 14",
+  "requires": "electedCouncil",
+  "examples": [
+    {
+      "input": {
+        "electedCouncil": true,
+        "meetingCalled": false,
+        "daysSinceTermStart": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electedCouncil": true,
+        "meetingCalled": false,
+        "daysSinceTermStart": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electedCouncil": true,
+        "meetingCalled": true,
+        "daysSinceTermStart": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electedCouncil": true,
+        "meetingCalled": false,
+        "daysSinceTermStart": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electedCouncil": false,
+        "meetingCalled": false,
+        "daysSinceTermStart": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electedCouncil": true,
+        "meetingCalled": false,
+        "daysSinceTermStart": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electedCouncil": true,
+        "meetingCalled": true,
+        "daysSinceTermStart": 5
+      },
+      "supports": false
+    }
+  ]
+}
