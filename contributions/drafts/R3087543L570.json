@@ -1,0 +1,63 @@
+{
+  "source": "R3087543L570:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "אם בעל הפטנט הבסיסי לא שילם אגרה",
+  "effect": "An extension order or notice of intent to grant one expires on the fee deadline when the base patent holder has not paid the fee.",
+  "limits": "Covers only ground (2) of §64יב. Grounds (1), (3) and (4) are not modeled, so the order may also expire on other grounds. The fee amounts and deadlines are set by regulations under §64יג(א), which are not in this section, so the deadline is a bare input. The text says expiry is on the day the deadline ends. The model treats the deadline-ended fact as a Bool and does not model the exact day count. It assumes §64יג(א) applies to the fee and that the payer is the base patent holder. A failed test leaves the other grounds open.",
+  "facts": {
+    "orderOrNoticeIssued": "Bool",
+    "baseFeeUnpaid": "Bool",
+    "feeDeadlineEnded": "Bool"
+  },
+  "when": "orderOrNoticeIssued and baseFeeUnpaid and feeDeadlineEnded",
+  "requires": "baseFeeUnpaid",
+  "examples": [
+    {
+      "input": {
+        "orderOrNoticeIssued": true,
+        "baseFeeUnpaid": true,
+        "feeDeadlineEnded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderOrNoticeIssued": true,
+        "baseFeeUnpaid": false,
+        "feeDeadlineEnded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderOrNoticeIssued": true,
+        "baseFeeUnpaid": true,
+        "feeDeadlineEnded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderOrNoticeIssued": false,
+        "baseFeeUnpaid": true,
+        "feeDeadlineEnded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderOrNoticeIssued": true,
+        "baseFeeUnpaid": true,
+        "feeDeadlineEnded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderOrNoticeIssued": true,
+        "baseFeeUnpaid": false,
+        "feeDeadlineEnded": false
+      },
+      "supports": false
+    }
+  ]
+}
