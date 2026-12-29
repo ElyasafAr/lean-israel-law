@@ -1,0 +1,79 @@
+{
+  "source": "R3085744L682:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "לא נרשמו יחידות של קרן סגורה למסחר בבורסה או לא הוגשו הזמנות ליחידות תוך התקופה שנקבעה להגשתן כדי הסכום שנקבע בתשקיף כסכום מזערי להצעה, תתבטל ההצעה.",
+  "effect": "A closed-fund offering is cancelled when, after the period for orders ends, orders submitted fall below the minimum amount set in the prospectus.",
+  "limits": "Models only the order-shortfall branch of subsection (א). The alternative trigger (units not listed on the exchange) is omitted, so a listing failure is not modelled here. Assumes the prospectus sets a minimum amount and that the order period is fixed by the prospectus or regulations, neither of which is in this passage. Reads 'כדי הסכום' as a comparison of units ordered against the prospectus minimum; if the text means a monetary sum, the comparison changes. Does not model the reporting duty in subsection (ב), the consequences for funds or orders already received, or any rule under §54א that could alter the procedure. A failed test leaves other grounds open.",
+  "facts": {
+    "closedFundOffering": "Bool",
+    "periodEnded": "Bool",
+    "ordersInPeriod": "Nat",
+    "prospectusMinimum": "Nat"
+  },
+  "when": "closedFundOffering and periodEnded and ordersInPeriod < prospectusMinimum",
+  "requires": "closedFundOffering",
+  "examples": [
+    {
+      "input": {
+        "closedFundOffering": true,
+        "periodEnded": true,
+        "ordersInPeriod": 900,
+        "prospectusMinimum": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "closedFundOffering": true,
+        "periodEnded": true,
+        "ordersInPeriod": 1000,
+        "prospectusMinimum": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedFundOffering": true,
+        "periodEnded": true,
+        "ordersInPeriod": 999,
+        "prospectusMinimum": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "closedFundOffering": true,
+        "periodEnded": true,
+        "ordersInPeriod": 0,
+        "prospectusMinimum": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "closedFundOffering": true,
+        "periodEnded": true,
+        "ordersInPeriod": 1200,
+        "prospectusMinimum": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedFundOffering": true,
+        "periodEnded": false,
+        "ordersInPeriod": 500,
+        "prospectusMinimum": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "closedFundOffering": false,
+        "periodEnded": true,
+        "ordersInPeriod": 500,
+        "prospectusMinimum": 1000
+      },
+      "supports": false
+    }
+  ]
+}
