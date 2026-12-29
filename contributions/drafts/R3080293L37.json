@@ -1,0 +1,63 @@
+{
+  "source": "R3080293L37:20400b455e64c11f040d8b3d0a6c38d23b2632a5892267b403887351f8a4dcaf",
+  "quote": "סירב הבנק לפרוע שיק מחמת עיקול שהוטל על החשבון, לא ייחשב השיק כמסורב אם הוצג תוך ששים ימים מהיום שבו קיבל הבנק את הודעת העיקול.",
+  "effect": "A check the bank refused to pay because of a lien on the account is not treated as dishonored if it is presented within sixty days from the day the bank received notice of the lien.",
+  "limits": "Covers only the dishonored-status question for a check refused because of a lien (עיקול) on the account. Does not decide whether a check refused for other reasons is dishonored, nor any other consequence of dishonor under this law. Assumes the lien was in force and was the actual reason for refusal. Assumes 'הוצג' means presented for payment. The day-counting convention is unresolved: the text does not say whether the notice day counts, so the boundary at 60 days is read as inclusive, which is an interpretive assumption. Based on the pinned revision (oldid 3080293) as amended by תשנ\"ב; later amendments or related regulations are not checked. Does not model the bank's other duties under §3 and §3א.",
+  "facts": {
+    "refusedDueToLien": "Bool",
+    "lienNoticeReceived": "Bool",
+    "daysSinceLienNotice": "Nat"
+  },
+  "when": "refusedDueToLien and lienNoticeReceived and daysSinceLienNotice <= 60",
+  "requires": "lienNoticeReceived",
+  "examples": [
+    {
+      "input": {
+        "refusedDueToLien": true,
+        "lienNoticeReceived": true,
+        "daysSinceLienNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedDueToLien": true,
+        "lienNoticeReceived": true,
+        "daysSinceLienNotice": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedDueToLien": true,
+        "lienNoticeReceived": true,
+        "daysSinceLienNotice": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedDueToLien": true,
+        "lienNoticeReceived": true,
+        "daysSinceLienNotice": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "refusedDueToLien": false,
+        "lienNoticeReceived": true,
+        "daysSinceLienNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "refusedDueToLien": true,
+        "lienNoticeReceived": false,
+        "daysSinceLienNotice": 0
+      },
+      "supports": false
+    }
+  ]
+}
