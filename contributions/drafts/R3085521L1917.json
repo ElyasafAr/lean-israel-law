@@ -1,0 +1,56 @@
+{
+  "source": "R3085521L1917:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "הפרוטוקול ינוהל בשני עותקים",
+  "effect": "A regional council tender protocol kept in a number of copies other than two does not meet the two-copy requirement of §16.",
+  "limits": "Assumes the tender falls under Schedule 2 of the regional councils order, so the regionalCouncilTender fact is a legal classification the caller must supply. Reads 'two copies' as exactly two; a protocol with three or more copies is treated here as non-compliant, which is an interpretive choice. Requires a protocol to exist (protocolCopies > 0); a tender with no protocol is outside this rule. §16 attaches no stated consequence to non-compliance, so the effect is only a finding of non-compliance, not invalidity. Does not address the custody requirement (one copy handed to the designated regional council employee), the protocol's content, or timing. Context in §§14-15 was not reviewed.",
+  "facts": {
+    "regionalCouncilTender": "Bool",
+    "protocolCopies": "Nat"
+  },
+  "when": "regionalCouncilTender and protocolCopies > 0 and protocolCopies != 2",
+  "requires": "protocolCopies > 0",
+  "examples": [
+    {
+      "input": {
+        "regionalCouncilTender": true,
+        "protocolCopies": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilTender": true,
+        "protocolCopies": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCouncilTender": true,
+        "protocolCopies": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCouncilTender": true,
+        "protocolCopies": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilTender": false,
+        "protocolCopies": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilTender": false,
+        "protocolCopies": 2
+      },
+      "supports": false
+    }
+  ]
+}
