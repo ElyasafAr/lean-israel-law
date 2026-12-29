@@ -1,0 +1,79 @@
+{
+  "source": "R3087543L842:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "לא השיב בעל הפטנט על הדרישה תוך ששים יום מיום הדרישה, או תוך תקופה נוספת שקבע הרשם, יראו בכך הודאה מצד בעל הפטנט כי הוא מנצל לרעה את המונופולין שיש לו בפטנט על האמצאה שלגביה נשלחה ההודעה.",
+  "effect": "A patentee who did not answer the registrar's demand in time is deemed to admit abuse of the patent monopoly.",
+  "limits": "Covers only the deemed-admission sentence in §118(ג). Assumes the registrar's demand was validly made under §118(א)-(ב) (form used and fee paid); validity is not modeled. The deadline is 60 days from the demand plus any extra period the registrar sets; the extra period is an input. The boundary is unresolved: the draft treats day 60 as still timely and day 61 as the first expired day, which is a reading of 'תוך ששים יום'. Written reply is simplified to a yes/no fact; partial or late replies are not analyzed. The deemed admission is an evidentiary consequence and does not itself grant a license; §117 timing and the §119 abuse grounds are not modeled. Whether the admission binds later proceedings, and how it interacts with the patentee's right to dispute it, is not addressed here.",
+  "facts": {
+    "demandIssued": "Bool",
+    "replied": "Bool",
+    "daysElapsed": "Nat",
+    "extraDays": "Nat"
+  },
+  "when": "demandIssued and not replied and daysElapsed > 60 + extraDays",
+  "requires": "daysElapsed >= 60",
+  "examples": [
+    {
+      "input": {
+        "demandIssued": true,
+        "replied": false,
+        "daysElapsed": 61,
+        "extraDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "replied": false,
+        "daysElapsed": 60,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "replied": true,
+        "daysElapsed": 90,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "replied": false,
+        "daysElapsed": 61,
+        "extraDays": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "replied": false,
+        "daysElapsed": 75,
+        "extraDays": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandIssued": false,
+        "replied": false,
+        "daysElapsed": 100,
+        "extraDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandIssued": true,
+        "replied": false,
+        "daysElapsed": 30,
+        "extraDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
