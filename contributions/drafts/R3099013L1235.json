@@ -1,0 +1,71 @@
+{
+  "source": "R3099013L1235:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "רשות האכיפה והגבייה תשלח לחייבים שמתקיים לגביהם התנאי [[שבסעיף 69י3(א)(1)]], ויתרת החובות בתיקי ההוצאה לפועל התלויים ועומדים נגדם אינה עולה על 800,000 שקלים חדשים, הודעה על האפשרות להגיש בקשת הפטר לפי הוראות [[סימן זה]].",
+  "effect": "The enforcement and collection authority must send a notice of the option to file a discharge application to a debtor who meets condition 69י3(a)(1) and whose remaining debts in pending enforcement files do not exceed 800,000 NIS.",
+  "limits": "Treats condition 69י3(a)(1) as an opaque input; its content is in another section and was not checked. Reads the 800,000 NIS threshold as the total remaining debt across the debtor's pending enforcement files, as the text describes. Models only the authority's duty to send notice. Does not model the annual check in subsection (b), the notice content, the timing or delivery of the notice, or whether the notice is a precondition for filing a discharge application. The source page marks the parent heading of this chapter as an expired temporary provision, so current legal force is unverified and must be checked before relying on this draft. Assumes the threshold is applied as stated when the notice is sent. A failed test leaves other grounds open.",
+  "facts": {
+    "meetsCondition69i3a1": "Bool",
+    "debtsTotal": "Nat",
+    "pendingFiles": "Nat"
+  },
+  "when": "meetsCondition69i3a1 and pendingFiles > 0 and debtsTotal <= 800000",
+  "requires": "pendingFiles > 0",
+  "examples": [
+    {
+      "input": {
+        "meetsCondition69i3a1": true,
+        "debtsTotal": 500000,
+        "pendingFiles": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetsCondition69i3a1": true,
+        "debtsTotal": 800000,
+        "pendingFiles": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetsCondition69i3a1": true,
+        "debtsTotal": 800001,
+        "pendingFiles": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetsCondition69i3a1": false,
+        "debtsTotal": 500000,
+        "pendingFiles": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetsCondition69i3a1": true,
+        "debtsTotal": 0,
+        "pendingFiles": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meetsCondition69i3a1": true,
+        "debtsTotal": 100000,
+        "pendingFiles": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meetsCondition69i3a1": false,
+        "debtsTotal": 900000,
+        "pendingFiles": 2
+      },
+      "supports": false
+    }
+  ]
+}
