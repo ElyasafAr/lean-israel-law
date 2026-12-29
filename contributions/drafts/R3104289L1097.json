@@ -1,0 +1,71 @@
+{
+  "source": "R3104289L1097:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "ושלא תעלה על שישים ימים מיום שניתן",
+  "effect": "Without court approval, an administrative order cannot remain in force beyond sixty days after it was issued.",
+  "limits": "Assumes the order was issued under §17ג(א) and §17ג(ב) applies. The sixty-day cap limits the period the Commissioner sets, which may be shorter. A 30-day extension needs court approval; the text does not say when approval must be given, so the rule assumes it is in place before the sixty days end. The rule does not address any period beyond ninety days, and the text gives no further extension. Court powers under §17ד are not modelled. Urgent orders under §17ג(א2) issued without a hearing are not separately modelled. Assumes daysSinceIssued counts from the issue date.",
+  "facts": {
+    "orderInForce": "Bool",
+    "daysSinceIssued": "Nat",
+    "courtApproved": "Bool"
+  },
+  "when": "orderInForce and daysSinceIssued > 60 and not courtApproved",
+  "requires": "daysSinceIssued > 60",
+  "examples": [
+    {
+      "input": {
+        "orderInForce": true,
+        "daysSinceIssued": 61,
+        "courtApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "daysSinceIssued": 60,
+        "courtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "daysSinceIssued": 61,
+        "courtApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "daysSinceIssued": 90,
+        "courtApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": false,
+        "daysSinceIssued": 100,
+        "courtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "daysSinceIssued": 30,
+        "courtApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "daysSinceIssued": 75,
+        "courtApproved": false
+      },
+      "supports": true
+    }
+  ]
+}
