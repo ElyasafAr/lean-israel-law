@@ -1,0 +1,106 @@
+{
+  "source": "R3079189L1568:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "מפר שנמסרה לו הודעה על כוונת חיוב רשאי לטעון את טענותיו, בכתב או בעל פה, לפני הממונה או לפני מי שהוא הסמיך לעניין זה, לעניין הכוונה להטיל עליו עיצום כספי ולעניין סכומו, בתוך 45 ימים ממועד מסירת ההודעה, או במועד מאוחר יותר שיורה הממונה.",
+  "effect": "A violator who was given a notice of intended charge may present arguments within 45 days of delivery of that notice, or on a later date the Commissioner sets.",
+  "limits": "Covers only the right to argue (orally or in writing, before the Commissioner or a delegate) on whether to impose the charge and on its amount. Does not cover the Commissioner's decision (§92א7), the deemed-demand rule when no arguments are filed (§92א7(ד)), the right to information (§92א5), or minutes (§92א6). Assumes 'violator' means the person to whom the notice was delivered, and that 45 days are calendar days counted from delivery. laterDayDirected means the particular later day specified by the Commissioner, counted from delivery, or zero if none. The additional branch tests only a submission on that day. Other dates outside the ordinary window, delivery disputes and counting conventions remain open.",
+  "facts": {
+    "violator": "Bool",
+    "noticeOfIntentDelivered": "Bool",
+    "daysSinceNotice": "Nat",
+    "laterDayDirected": "Nat"
+  },
+  "when": "violator and noticeOfIntentDelivered and (daysSinceNotice <= 45 or daysSinceNotice == laterDayDirected)",
+  "requires": "noticeOfIntentDelivered",
+  "examples": [
+    {
+      "input": {
+        "violator": true,
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 30,
+        "laterDayDirected": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violator": true,
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 45,
+        "laterDayDirected": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violator": true,
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 46,
+        "laterDayDirected": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violator": true,
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 60,
+        "laterDayDirected": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violator": false,
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 10,
+        "laterDayDirected": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violator": true,
+        "noticeOfIntentDelivered": false,
+        "daysSinceNotice": 0,
+        "laterDayDirected": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violator": true,
+        "noticeOfIntentDelivered": false,
+        "daysSinceNotice": 10,
+        "laterDayDirected": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violator": true,
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 0,
+        "laterDayDirected": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "violator": true,
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 59,
+        "laterDayDirected": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "violator": true,
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 61,
+        "laterDayDirected": 60
+      },
+      "supports": false
+    }
+  ]
+}
