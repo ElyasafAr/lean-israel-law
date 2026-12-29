@@ -1,0 +1,139 @@
+{
+  "source": "R3104361L310:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "(א) תאגיד בנקאי לא יחזיק יותר מאחוז אחד מסוג מסוים של אמצעי שליטה בתאגיד ריאלי משמעותי או במבטח שהוא גוף פיננסי משמעותי.",
+  "effect": "אסור לתאגיד הבנקאי להחזיק בשיעור הנבדק.",
+  "limits": "נבדקים סעיפים קטנים (א) ו-(ב). holderIsBankingCorporation מציין שהמחזיק הוא תאגיד בנקאי. significantRealCorporation מציין שההחזקה היא בתאגיד ריאלי משמעותי. significantInsurer מציין שהיא במבטח שהוא גוף פיננסי משמעותי. די באחד. holdingBasisPoints הוא שיעור ההחזקה בסוג מסוים של אמצעי שליטה, במאיות האחוז, וחלק מהן מעוגל כלפי מעלה; 100 הם אחוז אחד. usesSingleException מציין שזהו התאגיד הריאלי המשמעותי האחד, או המבטח האחד, שלגביו התאגיד הבנקאי מנצל את החריג שבסעיף קטן (ב), עד עשרה אחוזים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "holderIsBankingCorporation": "Bool",
+    "significantRealCorporation": "Bool",
+    "significantInsurer": "Bool",
+    "usesSingleException": "Bool",
+    "holdingBasisPoints": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "holderIsBankingCorporation and ((significantRealCorporation or significantInsurer) and (holdingBasisPoints > 1000 or (holdingBasisPoints > 100 and not usesSingleException))) and not otherArrangement",
+  "requires": "holderIsBankingCorporation",
+  "examples": [
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": true,
+        "significantInsurer": false,
+        "usesSingleException": false,
+        "holdingBasisPoints": 101,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": false,
+        "significantRealCorporation": true,
+        "significantInsurer": false,
+        "usesSingleException": false,
+        "holdingBasisPoints": 101,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": true,
+        "significantInsurer": false,
+        "usesSingleException": false,
+        "holdingBasisPoints": 101,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": false,
+        "significantInsurer": false,
+        "usesSingleException": false,
+        "holdingBasisPoints": 101,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": false,
+        "significantInsurer": true,
+        "usesSingleException": false,
+        "holdingBasisPoints": 101,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": true,
+        "significantInsurer": false,
+        "usesSingleException": false,
+        "holdingBasisPoints": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": true,
+        "significantInsurer": false,
+        "usesSingleException": false,
+        "holdingBasisPoints": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": true,
+        "significantInsurer": false,
+        "usesSingleException": true,
+        "holdingBasisPoints": 101,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": true,
+        "significantInsurer": false,
+        "usesSingleException": true,
+        "holdingBasisPoints": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": true,
+        "significantInsurer": false,
+        "usesSingleException": true,
+        "holdingBasisPoints": 1001,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "significantRealCorporation": true,
+        "significantInsurer": false,
+        "usesSingleException": false,
+        "holdingBasisPoints": 1001,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

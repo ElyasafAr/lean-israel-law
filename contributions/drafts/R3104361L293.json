@@ -1,0 +1,97 @@
+{
+  "source": "R3104361L293:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "(א) סך כל אמצעי השליטה שתאגיד בנקאי מחזיק, כמותר לו לפי חוק זה, בתאגידים ריאליים, לא יעלה על השיעורים הבאים מהון התאגיד הבנקאי כפי שיוגדר לענין זה בהוראות ניהול בנקאי תקין שייתן המפקח בהתאם לסמכותו מכוח [[סעיף 5(ג1) לפקודה]], לעניין מדידה והלימות הון -\n:: (1) עד חמישה עשר אחוזים מהונו - בתאגידים ריאליים כלשהם;",
+  "effect": "ההחזקות בתאגידים ריאליים הן בתוך התקרה של פסקה (1).",
+  "limits": "נבדקת פסקה (1) של סעיף קטן (א) בלבד. holderIsBankingCorporation מציין שהמחזיק הוא תאגיד בנקאי. holdingsLawfulOtherwise מציין שהחזקות אלה מותרות לו לפי יתר הוראות החוק. holdingsValue הוא סך כל אמצעי השליטה שהוא מחזיק בתאגידים ריאליים, בלי אלה שסעיף קטן (ב) מוציא, ו-definedCapital הוא הונו כהגדרתו בהוראות ניהול בנקאי תקין שנתן המפקח לפי הפקודה; שניהם בשקלים חדשים שלמים ולאותו מועד. שיעורים נוספים לפי פסקאות (2) ו-(3) או היתר הנגיד אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "holderIsBankingCorporation": "Bool",
+    "holdingsLawfulOtherwise": "Bool",
+    "holdingsValue": "Nat",
+    "definedCapital": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "holderIsBankingCorporation and holdingsLawfulOtherwise and (definedCapital >= 1 and holdingsValue * 100 <= definedCapital * 15) and not otherArrangement",
+  "requires": "holderIsBankingCorporation",
+  "examples": [
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "holdingsLawfulOtherwise": true,
+        "holdingsValue": 150,
+        "definedCapital": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": false,
+        "holdingsLawfulOtherwise": true,
+        "holdingsValue": 150,
+        "definedCapital": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "holdingsLawfulOtherwise": false,
+        "holdingsValue": 150,
+        "definedCapital": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "holdingsLawfulOtherwise": true,
+        "holdingsValue": 150,
+        "definedCapital": 1000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "holdingsLawfulOtherwise": true,
+        "holdingsValue": 151,
+        "definedCapital": 1000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "holdingsLawfulOtherwise": true,
+        "holdingsValue": 0,
+        "definedCapital": 1000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "holdingsLawfulOtherwise": true,
+        "holdingsValue": 0,
+        "definedCapital": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingCorporation": true,
+        "holdingsLawfulOtherwise": true,
+        "holdingsValue": 0,
+        "definedCapital": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
