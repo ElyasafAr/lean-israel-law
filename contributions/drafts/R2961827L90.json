@@ -1,0 +1,71 @@
+{
+  "source": "R2961827L90:9d052ba54289e7819f6dd8017ddecdaad8ea347d519812b3acdb01647d346ba8",
+  "quote": "כתב התביעה המתוקן יוגש בתוך 15 ימים מיום החלטת בית המשפט לפי תקנת משנה (א), זולת אם קבע בית המשפט מועד אחר",
+  "effect": "A filing within 15 days of the approval decision is timely for the amended claim when the court set no other date.",
+  "limits": "Counts the 15 days from the date of the court's approval decision to the filing date. Does not model the day-counting rules of the Interpretation Law, holidays, or service-based counting. Assumes the decision approved the class action with changes under §13 and that the decision date is known. A court-set date displaces the 15-day period, and this draft does not model that date or whether it is later extended. Does not cover the 45-day defense deadline in §6(ג) or any consequence of late filing. Assumes the rule is read as a filing deadline rather than a service deadline.",
+  "facts": {
+    "approvedWithChanges": "Bool",
+    "courtSetOtherDate": "Bool",
+    "daysToFile": "Nat"
+  },
+  "when": "approvedWithChanges and not courtSetOtherDate and daysToFile <= 15",
+  "requires": "approvedWithChanges",
+  "examples": [
+    {
+      "input": {
+        "approvedWithChanges": true,
+        "courtSetOtherDate": false,
+        "daysToFile": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvedWithChanges": true,
+        "courtSetOtherDate": false,
+        "daysToFile": 16
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedWithChanges": true,
+        "courtSetOtherDate": false,
+        "daysToFile": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvedWithChanges": true,
+        "courtSetOtherDate": true,
+        "daysToFile": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedWithChanges": false,
+        "courtSetOtherDate": false,
+        "daysToFile": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedWithChanges": true,
+        "courtSetOtherDate": true,
+        "daysToFile": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedWithChanges": false,
+        "courtSetOtherDate": false,
+        "daysToFile": 40
+      },
+      "supports": false
+    }
+  ]
+}
