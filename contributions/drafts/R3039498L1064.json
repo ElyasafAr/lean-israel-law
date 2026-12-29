@@ -1,0 +1,79 @@
+{
+  "source": "R3039498L1064:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "לא טען המפר את טענותיו לפי הוראות [[סעיף 94]], בתוך התקופה האמורה [[באותו סעיף]], יראו את ההודעה על כוונת חיוב, בתום אותה תקופה, כדרישת תשלום שנמסרה למפר במועד האמור.",
+  "effect": "A notice of intent is treated as a payment demand when the violator has not argued within the period.",
+  "limits": "Assumes the notice of intent was validly delivered; this rule does not check delivery. periodLimit must be the period actually applicable under §94 (45 days, plus any extension the Commissioner granted under §94); §94 text is not in this draft and is not tested here. The deeming applies at the end of the period, so daysElapsed counts from the notice of intent. Argument is treated as a binary fact: any argument made within the period is assumed to avoid deeming, and the rule does not address whether partial or defective arguments count. Does not cover the amount update (§98) or the payment deadline (§99). A failed test leaves other grounds open.",
+  "facts": {
+    "noticeGiven": "Bool",
+    "argued": "Bool",
+    "daysElapsed": "Nat",
+    "periodLimit": "Nat"
+  },
+  "when": "noticeGiven and not argued and daysElapsed >= periodLimit",
+  "requires": "noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "noticeGiven": true,
+        "argued": false,
+        "daysElapsed": 45,
+        "periodLimit": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "argued": false,
+        "daysElapsed": 44,
+        "periodLimit": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "argued": false,
+        "daysElapsed": 46,
+        "periodLimit": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "argued": true,
+        "daysElapsed": 50,
+        "periodLimit": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": false,
+        "argued": false,
+        "daysElapsed": 50,
+        "periodLimit": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "argued": false,
+        "daysElapsed": 60,
+        "periodLimit": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeGiven": true,
+        "argued": false,
+        "daysElapsed": 90,
+        "periodLimit": 90
+      },
+      "supports": true
+    }
+  ]
+}
