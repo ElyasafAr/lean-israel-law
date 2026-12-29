@@ -1,0 +1,71 @@
+{
+  "source": "R3103626L37:4f985e14e3c9e431b5f255a5f06b104929b960344241b3775b1f85ee56253a9b",
+  "quote": "כהונה בפועל, ברציפות או לסירוגין, לא תארך יותר משנה אחת מתוך תקופה של שלוש שנים.",
+  "effect": "The acting appointment satisfies the duration cap.",
+  "limits": "Assumes the appointment is made under §7 (Minister's appointment of a district court judge or a district labor court judge to act in the other post). The cap is read as applying to any three-year window, with acting months counted cumulatively, continuous or intermittent. The input maxActingMonthsInThreeYears is the worst-case total over any 36-month window and must be computed by the user. The rule does not cover the consultation duties, the consent of the National Labor Court president, or how months are counted (calendar months versus days). It is treated here as a separate condition from appointeeConsented, which the text also requires. The issue number in 'Closes #N' still needs to be filled in at submit time.",
+  "facts": {
+    "appointmentUnderSection7": "Bool",
+    "appointeeConsented": "Bool",
+    "maxActingMonthsInThreeYears": "Nat"
+  },
+  "when": "appointmentUnderSection7 and appointeeConsented and maxActingMonthsInThreeYears <= 12",
+  "requires": "appointeeConsented",
+  "examples": [
+    {
+      "input": {
+        "appointmentUnderSection7": true,
+        "appointeeConsented": true,
+        "maxActingMonthsInThreeYears": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentUnderSection7": true,
+        "appointeeConsented": true,
+        "maxActingMonthsInThreeYears": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentUnderSection7": true,
+        "appointeeConsented": true,
+        "maxActingMonthsInThreeYears": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointmentUnderSection7": true,
+        "appointeeConsented": false,
+        "maxActingMonthsInThreeYears": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentUnderSection7": false,
+        "appointeeConsented": true,
+        "maxActingMonthsInThreeYears": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentUnderSection7": true,
+        "appointeeConsented": true,
+        "maxActingMonthsInThreeYears": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointmentUnderSection7": false,
+        "appointeeConsented": false,
+        "maxActingMonthsInThreeYears": 0
+      },
+      "supports": false
+    }
+  ]
+}
