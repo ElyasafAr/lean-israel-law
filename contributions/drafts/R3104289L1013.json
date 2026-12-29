@@ -1,0 +1,79 @@
+{
+  "source": "R3104289L1013:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "נמסרה למפר התראה מינהלית והמפר חזר והפר את ההוראה שבשלה נשלחה לו ההתראה, בתוך שנתיים מיום מסירת ההתראה, יראו את ההפרה הנוספת כאמור כהפרה חוזרת לעניין [[סעיף 16ו(ב)]], והממונה ימסור למפר הודעה על כוונת חיוב בשל ההפרה החוזרת",
+  "effect": "A repeat breach within two years of a delivered warning must be treated as a repeat breach, and the supervisor must issue a notice of intent to charge.",
+  "limits": "The term 'repeat breach' is defined in §16ו(ב), which is not reproduced here; this draft only encodes the cross-reference and the notice duty. The two-year window is modeled as whole months since delivery (24 months), which approximates 'two years' and leaves day-level boundary cases unresolved. 'Same instruction' is taken from the words 'the instruction for which the warning was sent'; the text says 'נשלחה' here while §16יד(א) says 'נמסרה', and this draft assumes both refer to the same warning. The new violation is assumed to be distinct from a continuing violation, which falls under §16יד(א) and is not modeled here. The draft assumes the warning was validly delivered and not cancelled under the cancellation procedure in §16יג. The right to argue before the supervisor (cross-referenced to §§16ד–16ה) and the charge amount are not modeled. The single-charge rule in §16טו is not applied.",
+  "facts": {
+    "warningServed": "Bool",
+    "sameInstruction": "Bool",
+    "newViolation": "Bool",
+    "monthsSinceWarning": "Nat"
+  },
+  "when": "warningServed and sameInstruction and newViolation and monthsSinceWarning <= 24",
+  "requires": "warningServed",
+  "examples": [
+    {
+      "input": {
+        "warningServed": true,
+        "sameInstruction": true,
+        "newViolation": true,
+        "monthsSinceWarning": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "sameInstruction": true,
+        "newViolation": true,
+        "monthsSinceWarning": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "sameInstruction": true,
+        "newViolation": true,
+        "monthsSinceWarning": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": false,
+        "sameInstruction": true,
+        "newViolation": true,
+        "monthsSinceWarning": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "sameInstruction": false,
+        "newViolation": true,
+        "monthsSinceWarning": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "sameInstruction": true,
+        "newViolation": false,
+        "monthsSinceWarning": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningServed": true,
+        "sameInstruction": true,
+        "newViolation": true,
+        "monthsSinceWarning": 1
+      },
+      "supports": true
+    }
+  ]
+}
