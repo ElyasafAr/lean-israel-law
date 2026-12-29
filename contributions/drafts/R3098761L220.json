@@ -1,0 +1,97 @@
+{
+  "source": "R3098761L220:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "תשלומי חייב על חשבון החוב הפסוק, המתבצעים עד להחלטת רשם ההוצאה לפועל בבקשתו למתן צו תשלומים כאמור [[בסעיף 7א(ד) לחוק]], לא יפחתו מסכום של 150 שקלים חדשים כל אחד.",
+  "effect": "סכום התשלום אינו נמוך מן הסכום המזערי.",
+  "limits": "paymentOnJudgmentDebt מציין תשלום של החייב על חשבון החוב הפסוק. paymentOrderRequested מציין שהחייב ביקש צו תשלומים כאמור בסעיף 7א(ד) לחוק ההוצאה לפועל. madeBeforeDecision מציין שהתשלום בוצע לפני החלטת רשם ההוצאה לפועל בבקשה. paymentAgorot הוא סכום התשלום הבודד באגורות; 150 שקלים חדשים הם 15,000 אגורות. תדירות התשלומים וסכום גבוה יותר שנקבע בהוראה אחרת אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "paymentOnJudgmentDebt": "Bool",
+    "paymentOrderRequested": "Bool",
+    "madeBeforeDecision": "Bool",
+    "paymentAgorot": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "paymentOnJudgmentDebt and paymentOrderRequested and madeBeforeDecision and (paymentAgorot >= 15000) and not otherArrangement",
+  "requires": "paymentOnJudgmentDebt",
+  "examples": [
+    {
+      "input": {
+        "paymentOnJudgmentDebt": true,
+        "paymentOrderRequested": true,
+        "madeBeforeDecision": true,
+        "paymentAgorot": 15000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOnJudgmentDebt": false,
+        "paymentOrderRequested": true,
+        "madeBeforeDecision": true,
+        "paymentAgorot": 15000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOnJudgmentDebt": true,
+        "paymentOrderRequested": false,
+        "madeBeforeDecision": true,
+        "paymentAgorot": 15000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOnJudgmentDebt": true,
+        "paymentOrderRequested": true,
+        "madeBeforeDecision": false,
+        "paymentAgorot": 15000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOnJudgmentDebt": true,
+        "paymentOrderRequested": true,
+        "madeBeforeDecision": true,
+        "paymentAgorot": 15000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOnJudgmentDebt": true,
+        "paymentOrderRequested": true,
+        "madeBeforeDecision": true,
+        "paymentAgorot": 14999,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOnJudgmentDebt": true,
+        "paymentOrderRequested": true,
+        "madeBeforeDecision": true,
+        "paymentAgorot": 20000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOnJudgmentDebt": true,
+        "paymentOrderRequested": true,
+        "madeBeforeDecision": true,
+        "paymentAgorot": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
