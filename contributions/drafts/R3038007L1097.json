@@ -1,0 +1,97 @@
+{
+  "source": "R3038007L1097:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "המנהל המיוחד רשאי, באישור הממונה, להורות כי בתוך תקופה שלא תעלה על ארבעה עשר ימים מיום מינויו לא תקיים החברה התחייבויות כספיות שמועד קיומן חל באותה תקופה או קודם לכן.",
+  "effect": "With Commissioner approval, the special manager may order the company not to perform monetary obligations due within 14 days of appointment or earlier.",
+  "limits": "Covers only subsection (a) and assumes the special manager was validly appointed under this Part. Does not decide whether an obligation is monetary, nor how the 14-day count is made from the appointment day. Assumes the order is actually issued by the special manager with Commissioner approval; the rule does not say the company is in breach while the order applies. Extensions under subsection (b) are omitted. Subsection (e) (no liability for acting under the order in good faith) and the bar on winding-up orders in subsection (c) are not part of this effect. Facts are simplified: 'due within 14 days' is modelled as a day count after appointment, and earlier obligations as a separate flag.",
+  "facts": {
+    "specialManagerAppointed": "Bool",
+    "commissionerApproved": "Bool",
+    "monetaryObligation": "Bool",
+    "dueBeforeAppointment": "Bool",
+    "daysAfterAppointmentWhenDue": "Nat"
+  },
+  "when": "specialManagerAppointed and commissionerApproved and monetaryObligation and (dueBeforeAppointment or daysAfterAppointmentWhenDue <= 14)",
+  "requires": "specialManagerAppointed",
+  "examples": [
+    {
+      "input": {
+        "specialManagerAppointed": true,
+        "commissionerApproved": true,
+        "monetaryObligation": true,
+        "dueBeforeAppointment": false,
+        "daysAfterAppointmentWhenDue": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialManagerAppointed": true,
+        "commissionerApproved": true,
+        "monetaryObligation": true,
+        "dueBeforeAppointment": false,
+        "daysAfterAppointmentWhenDue": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialManagerAppointed": true,
+        "commissionerApproved": true,
+        "monetaryObligation": true,
+        "dueBeforeAppointment": false,
+        "daysAfterAppointmentWhenDue": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialManagerAppointed": true,
+        "commissionerApproved": true,
+        "monetaryObligation": true,
+        "dueBeforeAppointment": true,
+        "daysAfterAppointmentWhenDue": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialManagerAppointed": true,
+        "commissionerApproved": true,
+        "monetaryObligation": true,
+        "dueBeforeAppointment": true,
+        "daysAfterAppointmentWhenDue": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialManagerAppointed": true,
+        "commissionerApproved": false,
+        "monetaryObligation": true,
+        "dueBeforeAppointment": false,
+        "daysAfterAppointmentWhenDue": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialManagerAppointed": false,
+        "commissionerApproved": true,
+        "monetaryObligation": true,
+        "dueBeforeAppointment": false,
+        "daysAfterAppointmentWhenDue": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialManagerAppointed": true,
+        "commissionerApproved": true,
+        "monetaryObligation": false,
+        "dueBeforeAppointment": false,
+        "daysAfterAppointmentWhenDue": 5
+      },
+      "supports": false
+    }
+  ]
+}
