@@ -1,0 +1,79 @@
+{
+  "source": "R3038007L1359:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "יחס המינוף המרבי על פי הדוחות השנתיים האחרונים שחברה מחויבת להגיש לפי חוק זה, והוגשו לפני מועד בדיקת המסמכים לצורך הבקשה לפטור לפי [[סעיף 6ו]], לא יעלה על 65%;",
+  "effect": "The company meets the financial conditions of section 2 for the section 6ו exemption.",
+  "limits": "Only the conditions in section 2 are formalized, not the exemption itself, which is granted under section 6ו, not reproduced here. The definitions of maximum leverage ratio and average debt coverage ratio are in the schedule's definitions above line 1356 and are not in the pinned excerpt. The averaging period and calculation method for average debt coverage are not stated here. Ratios are encoded as integers: leverage in percent (65% = 65) and coverage in hundredths (1.15 = 115). reportsFiled stands for the annual reports being filed before the document-check date. Condition (2) is read as an either-or of (a) and (b), and both (1) and (2) must hold. Other conditions elsewhere in the law are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "reportsFiled": "Bool",
+    "leveragePct": "Nat",
+    "coverageHundredths": "Nat"
+  },
+  "when": "reportsFiled and leveragePct <= 65 and (coverageHundredths > 115 or (coverageHundredths > 100 and leveragePct <= 55))",
+  "requires": "coverageHundredths > 0",
+  "examples": [
+    {
+      "input": {
+        "reportsFiled": true,
+        "leveragePct": 60,
+        "coverageHundredths": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportsFiled": true,
+        "leveragePct": 70,
+        "coverageHundredths": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportsFiled": true,
+        "leveragePct": 65,
+        "coverageHundredths": 115
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportsFiled": true,
+        "leveragePct": 65,
+        "coverageHundredths": 116
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportsFiled": true,
+        "leveragePct": 60,
+        "coverageHundredths": 105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportsFiled": true,
+        "leveragePct": 55,
+        "coverageHundredths": 105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportsFiled": true,
+        "leveragePct": 55,
+        "coverageHundredths": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportsFiled": false,
+        "leveragePct": 50,
+        "coverageHundredths": 130
+      },
+      "supports": false
+    }
+  ]
+}
