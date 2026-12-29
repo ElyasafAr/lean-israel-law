@@ -1,0 +1,70 @@
+{
+  "source": "R2977131L501:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "מנפיק שנתקיים בו אחד משני תנאים אלה, יכלול גם את כל הפרטים המפורטים בתקנת משנה (ד)",
+  "effect": "A reporting issuer that meets one of the two conditions in subregulation (ג) must also include all details listed in subregulation (ד) in its offering prospectus.",
+  "limits": "Covers only subregulation (ג) and its override of (א) and (ב). Assumes the issuer is a reporting entity or subject to chapter 5'3, which the facts model as reportingEntity. Non-reporting issuers fall under (ד) and are not modeled. The list of details in (ד) is not reproduced or checked here. The 36-month windows, including the 'shorter of the two periods' rule in condition (1), are assumed to be already reflected in the Bool facts. authorityFoundBreach merges three triggers: an Authority finding under (1)(א), a conviction under (1)(ב), and a civil finding under (1)(ב). officerConvictedBreach covers condition (2) only. The editorial note '[צ\"ל: החוק]' in the source is not resolved, so the reference to 'this law' is taken as the Securities Law. Offering prospectus status is an assumed input. A failed test leaves other grounds open.",
+  "facts": {
+    "offeringProspectus": "Bool",
+    "reportingEntity": "Bool",
+    "authorityFoundBreach": "Bool",
+    "officerConvictedBreach": "Bool"
+  },
+  "when": "offeringProspectus and reportingEntity and (authorityFoundBreach or officerConvictedBreach)",
+  "requires": "reportingEntity",
+  "examples": [
+    {
+      "input": {
+        "offeringProspectus": true,
+        "reportingEntity": true,
+        "authorityFoundBreach": true,
+        "officerConvictedBreach": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offeringProspectus": true,
+        "reportingEntity": true,
+        "authorityFoundBreach": false,
+        "officerConvictedBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offeringProspectus": true,
+        "reportingEntity": true,
+        "authorityFoundBreach": false,
+        "officerConvictedBreach": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offeringProspectus": true,
+        "reportingEntity": false,
+        "authorityFoundBreach": true,
+        "officerConvictedBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offeringProspectus": false,
+        "reportingEntity": true,
+        "authorityFoundBreach": true,
+        "officerConvictedBreach": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offeringProspectus": true,
+        "reportingEntity": true,
+        "authorityFoundBreach": true,
+        "officerConvictedBreach": true
+      },
+      "supports": true
+    }
+  ]
+}
