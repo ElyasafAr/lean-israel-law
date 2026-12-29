@@ -1,0 +1,79 @@
+{
+  "source": "R2992745L463:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "והשר רשאי להפחית את מספר חברי המועצה כדי מספר המועמדים שהוצעו, ובלבד שמספר המועמדים אינו פחות ממחצית מספר חברי המועצה העומדת לבחירה",
+  "effect": "The minister may reduce the council seat count to the number of validly proposed candidates.",
+  "limits": "Permissive only: the minister may reduce, and the section does not require it. The reduction is conditioned on the election manager having notified the minister that fewer valid candidates were proposed than seats; the notification is modeled as a single Bool and its timing and form are not analyzed. Candidates must be validly proposed (הוצעו כדין); the model takes that count as an input and does not model the validity rules. The half threshold is read as candidates*2 >= seats, which matches 'not less than half' for odd seat counts (for 9 seats, 5 candidates passes and 4 fails). The text does not say what happens if the minister declines, if candidates equal or exceed seats, or if candidates are below half; the rule is silent there and no conclusion is drawn. Other chapters (withdrawal under §43, list agreements under §45, and any later steps for the reduced council) are omitted. The source is the Wikisource revision 2992745, which may differ from the current consolidated statute.",
+  "facts": {
+    "candidatesProposed": "Nat",
+    "seatsForElection": "Nat",
+    "managerNotified": "Bool"
+  },
+  "when": "managerNotified and candidatesProposed < seatsForElection and candidatesProposed * 2 >= seatsForElection",
+  "requires": "candidatesProposed >= 1",
+  "examples": [
+    {
+      "input": {
+        "candidatesProposed": 5,
+        "seatsForElection": 9,
+        "managerNotified": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidatesProposed": 4,
+        "seatsForElection": 9,
+        "managerNotified": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidatesProposed": 9,
+        "seatsForElection": 9,
+        "managerNotified": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidatesProposed": 2,
+        "seatsForElection": 4,
+        "managerNotified": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidatesProposed": 5,
+        "seatsForElection": 9,
+        "managerNotified": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidatesProposed": 0,
+        "seatsForElection": 9,
+        "managerNotified": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidatesProposed": 6,
+        "seatsForElection": 5,
+        "managerNotified": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidatesProposed": 1,
+        "seatsForElection": 3,
+        "managerNotified": true
+      },
+      "supports": false
+    }
+  ]
+}
