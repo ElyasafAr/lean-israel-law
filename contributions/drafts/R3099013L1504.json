@@ -1,0 +1,88 @@
+{
+  "source": "R3099013L1504:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "נתקבלו כספים כאמור עקב הליך שנקטו כמה זוכים - ייזקפו הכספים שנתקבלו בתחילה לחשבון ההוצאות והאגרות",
+  "effect": "When several creditors took the enforcement proceeding that produced the money, the money is first credited to their expense and fee accounts, not to their debt accounts.",
+  "limits": "Applies only to the first-sentence rule of §76(א) for money from a proceeding taken by two or more distinct creditors. Excluded: consolidated files under a consolidation order (§76(א1) changes the cap, modeled by the consolidated fact), and maintenance judgment debts (§76(א3) changes the order, modeled by the maintenance fact). Not modeled: the pro-rata split between expense accounts and debt accounts, the surplus rule in §76(א2), the §75 cascade that applies after crediting (§76(ב)), and the priority or preference rights of other law preserved by §76(ג), including the wage-claim cap of 26,000 NIS. Assumes a single debtor and that 'several creditors' means distinct creditors who each filed a request. The text of the section is the 1967 law as amended per the wikisource revision; later amendments are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "consolidated": "Bool",
+    "maintenance": "Bool",
+    "procCreditors": "Nat",
+    "moneyReceived": "Nat"
+  },
+  "when": "not consolidated and not maintenance and procCreditors >= 2 and moneyReceived > 0",
+  "requires": "moneyReceived > 0",
+  "examples": [
+    {
+      "input": {
+        "consolidated": false,
+        "maintenance": false,
+        "procCreditors": 2,
+        "moneyReceived": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidated": false,
+        "maintenance": false,
+        "procCreditors": 3,
+        "moneyReceived": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consolidated": false,
+        "maintenance": false,
+        "procCreditors": 1,
+        "moneyReceived": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidated": false,
+        "maintenance": false,
+        "procCreditors": 0,
+        "moneyReceived": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidated": true,
+        "maintenance": false,
+        "procCreditors": 2,
+        "moneyReceived": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidated": false,
+        "maintenance": true,
+        "procCreditors": 2,
+        "moneyReceived": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidated": false,
+        "maintenance": false,
+        "procCreditors": 2,
+        "moneyReceived": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consolidated": true,
+        "maintenance": true,
+        "procCreditors": 2,
+        "moneyReceived": 1000
+      },
+      "supports": false
+    }
+  ]
+}
