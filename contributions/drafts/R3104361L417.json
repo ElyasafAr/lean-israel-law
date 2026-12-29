@@ -1,0 +1,71 @@
+{
+  "source": "R3104361L417:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "התאגיד הבנקאי יהיה רשאי לסגור את הסניף בחלוף 60 ימים מיום מסירת ההודעה בכתב כאמור",
+  "effect": "After a consent decision, the bank may close the permanent branch once 60 days have passed since delivery of written notice to customers.",
+  "limits": "Permissive rule: it sets the earliest date on which the bank may close, not an obligation to close. Applies only where a consent decision was issued under §28א (not under other sections). Conditions the supervisor attached under §28א(ג), such as a deferred closing date, can postpone closing and are not modeled. The customer notice and the website publication required by §28א(ה) are not modeled; the test assumes the notice was delivered. Assumes the 60 days run from delivery (מסירת), per the text. Assumes the branch is a permanent branch (סניף קבוע) under §28א(א).",
+  "facts": {
+    "consentDecision": "Bool",
+    "writtenNoticeGiven": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "consentDecision and writtenNoticeGiven and daysSinceNotice >= 60",
+  "requires": "consentDecision",
+  "examples": [
+    {
+      "input": {
+        "consentDecision": true,
+        "writtenNoticeGiven": true,
+        "daysSinceNotice": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentDecision": true,
+        "writtenNoticeGiven": true,
+        "daysSinceNotice": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDecision": true,
+        "writtenNoticeGiven": true,
+        "daysSinceNotice": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "consentDecision": true,
+        "writtenNoticeGiven": true,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDecision": false,
+        "writtenNoticeGiven": true,
+        "daysSinceNotice": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDecision": true,
+        "writtenNoticeGiven": false,
+        "daysSinceNotice": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "consentDecision": false,
+        "writtenNoticeGiven": false,
+        "daysSinceNotice": 100
+      },
+      "supports": false
+    }
+  ]
+}
