@@ -1,0 +1,87 @@
+{
+  "source": "R2991092L858:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "זומנה אסיפה של תאגיד, יגיש התאגיד דו\"ח מיידי",
+  "effect": "The company must file an immediate report on the meeting it convened.",
+  "limits": "Covers only the duty in §36ב(א) to file an immediate report when a meeting is convened. Excludes the (א1) bondholder variant, the content items (1) to (11), the filing-day rule in (ג), and the adjournment rule in (ד); these are not modeled. The carve-out in (b) for shareholder meetings of a company whose shares are not held by the public is reduced to two Bool facts, and whether shares are held by the public is an external judgment. The exemption in (ה) is reduced to one Bool covering a report filed under the related-party or private-placement regulations; the draft does not check that the exempt report covers the same meeting. Assumes 'convened' is a factual input the user can determine. Bondholder and other non-shareholder meetings are not excluded by the private-company carve-out. A failed test leaves other grounds open.",
+  "facts": {
+    "isCorporation": "Bool",
+    "meetingConvened": "Bool",
+    "shareholdersMeeting": "Bool",
+    "sharesHeldByPublic": "Bool",
+    "exemptReportFiled": "Bool"
+  },
+  "when": "isCorporation and meetingConvened and not (shareholdersMeeting and not sharesHeldByPublic) and not exemptReportFiled",
+  "requires": "isCorporation",
+  "examples": [
+    {
+      "input": {
+        "isCorporation": true,
+        "meetingConvened": true,
+        "shareholdersMeeting": true,
+        "sharesHeldByPublic": true,
+        "exemptReportFiled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "meetingConvened": true,
+        "shareholdersMeeting": true,
+        "sharesHeldByPublic": false,
+        "exemptReportFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "meetingConvened": true,
+        "shareholdersMeeting": false,
+        "sharesHeldByPublic": false,
+        "exemptReportFiled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "meetingConvened": false,
+        "shareholdersMeeting": true,
+        "sharesHeldByPublic": true,
+        "exemptReportFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "meetingConvened": true,
+        "shareholdersMeeting": true,
+        "sharesHeldByPublic": true,
+        "exemptReportFiled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": false,
+        "meetingConvened": true,
+        "shareholdersMeeting": false,
+        "sharesHeldByPublic": true,
+        "exemptReportFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "meetingConvened": true,
+        "shareholdersMeeting": false,
+        "sharesHeldByPublic": false,
+        "exemptReportFiled": true
+      },
+      "supports": false
+    }
+  ]
+}
