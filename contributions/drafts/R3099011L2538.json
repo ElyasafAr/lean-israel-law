@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L2538:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "למעט ישיבה שראש העיריה הורה על קיומה, כולה או מקצתה, בדלתיים סגורות לאחר שראה כי טעמים שבביטחון המדינה או טעמים שבצנעת הפרט מחייבים לעשות כן, בהתאם לחוות דעת של היועץ המשפטי לעיריה, שתונח לפני חברי המועצה",
+  "effect": "A council meeting is exempt from the public-meeting requirement when the mayor ordered it closed on security or privacy grounds with a legal adviser opinion tabled.",
+  "limits": "Models only the closed-door exception in §18(א), not the general public-meeting rule itself. Treats the four facts as jointly sufficient for the exemption. Does not assess whether the security or privacy reasons are genuinely met, which is a judgment for the mayor and the legal adviser. Collapses 'security of the state or privacy of an individual' into one Bool. Reads 'שתונח לפני חברי המועצה' as the opinion being presented to council members, without modeling timing. Does not model partial closure ('מקצתה') as a separate case. Ignores §19 (non-disclosure) and §20 (venue). Assumes the pinned revision oldid 3099011 is the operative text. A failed test leaves other grounds open.",
+  "facts": {
+    "isCouncilMeeting": "Bool",
+    "mayorOrdered": "Bool",
+    "securityOrPrivacyReason": "Bool",
+    "legalOpinionTabled": "Bool"
+  },
+  "when": "isCouncilMeeting and mayorOrdered and securityOrPrivacyReason and legalOpinionTabled",
+  "requires": "isCouncilMeeting",
+  "examples": [
+    {
+      "input": {
+        "isCouncilMeeting": true,
+        "mayorOrdered": true,
+        "securityOrPrivacyReason": true,
+        "legalOpinionTabled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCouncilMeeting": true,
+        "mayorOrdered": true,
+        "securityOrPrivacyReason": false,
+        "legalOpinionTabled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMeeting": true,
+        "mayorOrdered": true,
+        "securityOrPrivacyReason": true,
+        "legalOpinionTabled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMeeting": true,
+        "mayorOrdered": false,
+        "securityOrPrivacyReason": true,
+        "legalOpinionTabled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMeeting": false,
+        "mayorOrdered": true,
+        "securityOrPrivacyReason": true,
+        "legalOpinionTabled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMeeting": true,
+        "mayorOrdered": true,
+        "securityOrPrivacyReason": true,
+        "legalOpinionTabled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCouncilMeeting": true,
+        "mayorOrdered": false,
+        "securityOrPrivacyReason": false,
+        "legalOpinionTabled": false
+      },
+      "supports": false
+    }
+  ]
+}
