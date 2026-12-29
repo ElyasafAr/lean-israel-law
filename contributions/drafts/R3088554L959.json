@@ -1,0 +1,97 @@
+{
+  "source": "R3088554L959:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "נמחקו מהמסחר בבורסה בחו\"ל ניירות הערך של תאגיד חוץ שנרשמו למסחר בבורסה לפי [[פרק זה]], בטרם עברה שנה מיום רישומם בבורסה, יימחקו ניירות הערך של התאגיד גם מהרישום למסחר בבורסה, חודשיים לאחר מועד המחיקה מהמסחר בבורסה בחו\"ל, זולת אם פרסם התאגיד במהלך חודשיים אלה תשקיף לפיו יירשמו מחדש ניירות הערך שלו למסחר בבורסה.",
+  "effect": "The securities are also deleted from the TASE listing two months after a foreign delisting that occurred within a year of their TASE registration.",
+  "limits": "Covers only subsection (א) first sentence. Assumes the securities were registered on TASE under this chapter and the issuer is a foreign company as defined elsewhere in the Act (not in the pinned passage). The one-year test is approximated by whole months at the foreign delisting date. The two-month window is taken from the foreign delisting date. The exception applies only if a prospectus re-registering the securities on TASE is published within that window; the rule does not check whether the prospectus is approved or valid. Omitted: section 35כח (deletion at the issuer's request), section 35ל(ג), and subsection (ב) consequences under Part 6 for public holders. The text is from the pinned Wikisource revision, which may differ from the current consolidated law.",
+  "facts": {
+    "foreignCompany": "Bool",
+    "registeredUnderChapter": "Bool",
+    "foreignDelisted": "Bool",
+    "monthsAtForeignDelisting": "Nat",
+    "prospectusInWindow": "Bool"
+  },
+  "when": "foreignCompany and registeredUnderChapter and foreignDelisted and monthsAtForeignDelisting < 12 and not prospectusInWindow",
+  "requires": "foreignDelisted",
+  "examples": [
+    {
+      "input": {
+        "foreignCompany": true,
+        "registeredUnderChapter": true,
+        "foreignDelisted": true,
+        "monthsAtForeignDelisting": 8,
+        "prospectusInWindow": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignCompany": true,
+        "registeredUnderChapter": true,
+        "foreignDelisted": true,
+        "monthsAtForeignDelisting": 12,
+        "prospectusInWindow": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCompany": true,
+        "registeredUnderChapter": true,
+        "foreignDelisted": true,
+        "monthsAtForeignDelisting": 11,
+        "prospectusInWindow": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignCompany": true,
+        "registeredUnderChapter": true,
+        "foreignDelisted": true,
+        "monthsAtForeignDelisting": 6,
+        "prospectusInWindow": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCompany": true,
+        "registeredUnderChapter": true,
+        "foreignDelisted": false,
+        "monthsAtForeignDelisting": 6,
+        "prospectusInWindow": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCompany": false,
+        "registeredUnderChapter": true,
+        "foreignDelisted": true,
+        "monthsAtForeignDelisting": 6,
+        "prospectusInWindow": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCompany": true,
+        "registeredUnderChapter": false,
+        "foreignDelisted": true,
+        "monthsAtForeignDelisting": 6,
+        "prospectusInWindow": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignCompany": true,
+        "registeredUnderChapter": true,
+        "foreignDelisted": true,
+        "monthsAtForeignDelisting": 0,
+        "prospectusInWindow": false
+      },
+      "supports": true
+    }
+  ]
+}
