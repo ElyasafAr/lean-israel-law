@@ -1,0 +1,87 @@
+{
+  "source": "R3099011L475:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "הם יועמדו לרשותו לפי בקשתו לא יאוחר משלושה ימים מיום פנייתו אל ראש העיריה או מי שהוא הסמיכו לכך",
+  "effect": "The three-day deadline in subsection (א) governs this council member's request for municipal records.",
+  "limits": "Assumes the requester is a member of the municipal council and the request went to the mayor or a person the mayor authorized in writing. Assumes the records are in municipal custody; removal from custody needs the mayor's written consent and is not covered. The personal-record exception in subsection (ב) is simplified: the committee-member qualifier is omitted, and the model treats 'discussed in council' as the only exception. Records forbidden from disclosure by any law are excluded without exception. Does not cover the enforcement steps in (א1) after the deadline is missed, the committee chair's right in (ג), or the saving clause in (ד). Does not decide whether the deadline was met on a given date. Definitions of 'ledger or document' are not modeled.",
+  "facts": {
+    "isCouncilMember": "Bool",
+    "requestedToMayorOrDesignee": "Bool",
+    "recordSecretByLaw": "Bool",
+    "personalRecord": "Bool",
+    "discussedInCouncil": "Bool"
+  },
+  "when": "isCouncilMember and requestedToMayorOrDesignee and not recordSecretByLaw and (not personalRecord or discussedInCouncil)",
+  "requires": "isCouncilMember",
+  "examples": [
+    {
+      "input": {
+        "isCouncilMember": true,
+        "requestedToMayorOrDesignee": true,
+        "recordSecretByLaw": false,
+        "personalRecord": false,
+        "discussedInCouncil": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCouncilMember": false,
+        "requestedToMayorOrDesignee": true,
+        "recordSecretByLaw": false,
+        "personalRecord": false,
+        "discussedInCouncil": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "requestedToMayorOrDesignee": false,
+        "recordSecretByLaw": false,
+        "personalRecord": false,
+        "discussedInCouncil": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "requestedToMayorOrDesignee": true,
+        "recordSecretByLaw": true,
+        "personalRecord": false,
+        "discussedInCouncil": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "requestedToMayorOrDesignee": true,
+        "recordSecretByLaw": false,
+        "personalRecord": true,
+        "discussedInCouncil": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "requestedToMayorOrDesignee": true,
+        "recordSecretByLaw": false,
+        "personalRecord": true,
+        "discussedInCouncil": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "requestedToMayorOrDesignee": true,
+        "recordSecretByLaw": true,
+        "personalRecord": false,
+        "discussedInCouncil": true
+      },
+      "supports": false
+    }
+  ]
+}
