@@ -1,0 +1,87 @@
+{
+  "source": "R3079189L357:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "לא יחזיק אדם יותר מחמישה אחוזים מסוג מסוים של אמצעי שליטה במבטח, אלא על פי היתר שנתן הממונה",
+  "effect": "Holding more than 5% of a class of control instruments in a domestic insurer is barred without a Commissioner's permit.",
+  "limits": "Covers only subsection (א) of §32, read as a bar on holding above 5% of a specific class without a permit. Assumes pctOfClass is the holder's percentage of that specific class of control instruments and that domesticInsurer means a domestic insurer (foreign insurers are governed by §32(ו), which depends on the holder's residence; not modelled, so such cases are out of scope). The permit is treated as a Bool and its conditions, including any additional conditions set by the Minister under the same subsection, are assumed met. Exemptions in §32(ד) are modelled only as Bool inputs; their legal meaning (transfer by law, purchase from a controlling party) is not checked. The collateral extension in §32(ז) and the separate control-permit rules in §32(ב) to (ב3) and §32(א1) are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "domesticInsurer": "Bool",
+    "pctOfClass": "Nat",
+    "commissionerPermit": "Bool",
+    "exemptTransfer": "Bool",
+    "exemptFromController": "Bool"
+  },
+  "when": "domesticInsurer and pctOfClass > 5 and not commissionerPermit and not exemptTransfer and not exemptFromController",
+  "requires": "pctOfClass > 0",
+  "examples": [
+    {
+      "input": {
+        "domesticInsurer": true,
+        "pctOfClass": 6,
+        "commissionerPermit": false,
+        "exemptTransfer": false,
+        "exemptFromController": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "domesticInsurer": true,
+        "pctOfClass": 5,
+        "commissionerPermit": false,
+        "exemptTransfer": false,
+        "exemptFromController": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "domesticInsurer": true,
+        "pctOfClass": 100,
+        "commissionerPermit": false,
+        "exemptTransfer": false,
+        "exemptFromController": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "domesticInsurer": true,
+        "pctOfClass": 6,
+        "commissionerPermit": true,
+        "exemptTransfer": false,
+        "exemptFromController": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "domesticInsurer": true,
+        "pctOfClass": 10,
+        "commissionerPermit": false,
+        "exemptTransfer": true,
+        "exemptFromController": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "domesticInsurer": true,
+        "pctOfClass": 10,
+        "commissionerPermit": false,
+        "exemptTransfer": false,
+        "exemptFromController": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "domesticInsurer": false,
+        "pctOfClass": 10,
+        "commissionerPermit": false,
+        "exemptTransfer": false,
+        "exemptFromController": false
+      },
+      "supports": false
+    }
+  ]
+}
