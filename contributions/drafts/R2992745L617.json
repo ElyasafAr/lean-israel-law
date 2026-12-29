@@ -1,0 +1,71 @@
+{
+  "source": "R2992745L617:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "ובלבד שכל אחת מהן בפני עצמה קיבלה את מספר הקולות האמור",
+  "effect": "Two lists bound by a seat-sharing agreement are treated as one list for the seat-allocation steps of section 67(4) to (7), with their valid votes and seats combined.",
+  "limits": "Applies to the local authority elections law only. Assumes the agreement is one under section 45(a), and the source does not define what makes it valid, so that is not tested here. The quoted proviso requires each list on its own to reach the section 67(2) vote count, but the Hebrew does not say how that count is measured, so the fact eachListMetThreshold is an external input. The rule does not cover section 67(2) and (3) themselves, does not cover the section 70a deposit, and does not cover how section 68(b) divides the seats between the two linked lists. A failed test leaves other grounds open. No Z3 check has been run.",
+  "facts": {
+    "seatAgreement": "Bool",
+    "eachListMetThreshold": "Bool",
+    "agreedLists": "Nat"
+  },
+  "when": "seatAgreement and agreedLists == 2 and eachListMetThreshold",
+  "requires": "seatAgreement",
+  "examples": [
+    {
+      "input": {
+        "seatAgreement": true,
+        "eachListMetThreshold": true,
+        "agreedLists": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seatAgreement": true,
+        "eachListMetThreshold": false,
+        "agreedLists": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatAgreement": false,
+        "eachListMetThreshold": true,
+        "agreedLists": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatAgreement": true,
+        "eachListMetThreshold": true,
+        "agreedLists": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatAgreement": true,
+        "eachListMetThreshold": true,
+        "agreedLists": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatAgreement": false,
+        "eachListMetThreshold": false,
+        "agreedLists": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seatAgreement": true,
+        "eachListMetThreshold": false,
+        "agreedLists": 1
+      },
+      "supports": false
+    }
+  ]
+}
