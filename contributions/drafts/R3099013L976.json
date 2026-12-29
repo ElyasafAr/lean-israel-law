@@ -1,0 +1,71 @@
+{
+  "source": "R3099013L976:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "תשלום בתוך 30 ימים מהמועד שבו נדרש החייב לשלם את התשלום",
+  "effect": "A payment made within 30 days after the date the debtor was required to pay counts as a timely payment under this subsection.",
+  "limits": "Only the definition in section 69ב2 is formalized, not the obligation to pay or how the due date is set. The due date comes from the order or rules, which are not in this passage (dueDateSet is an external input). The passage does not say whether early payments count, so the draft models only payments made on or after the due date through paidDaysLate, and paidDaysLate is 0 on the due date. It is unclear whether 30 days means calendar days or working days; the draft assumes calendar days. The definition applies only within this subsection (בסימן זה). Partial payments and whether the full installment must be paid are not addressed. A failed test leaves other grounds open.",
+  "facts": {
+    "dueDateSet": "Bool",
+    "paymentMade": "Bool",
+    "paidDaysLate": "Nat"
+  },
+  "when": "paymentMade and dueDateSet and paidDaysLate <= 30",
+  "requires": "paymentMade",
+  "examples": [
+    {
+      "input": {
+        "dueDateSet": true,
+        "paymentMade": true,
+        "paidDaysLate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dueDateSet": true,
+        "paymentMade": true,
+        "paidDaysLate": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dueDateSet": true,
+        "paymentMade": true,
+        "paidDaysLate": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dueDateSet": true,
+        "paymentMade": true,
+        "paidDaysLate": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDateSet": true,
+        "paymentMade": true,
+        "paidDaysLate": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDateSet": true,
+        "paymentMade": false,
+        "paidDaysLate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dueDateSet": false,
+        "paymentMade": true,
+        "paidDaysLate": 5
+      },
+      "supports": false
+    }
+  ]
+}
