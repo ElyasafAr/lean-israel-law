@@ -36,6 +36,7 @@ OPINION_FILES = {
     "/precedents.js": (STATIC / "precedents.js", "text/javascript; charset=utf-8"),
     "/rolling.js": (STATIC / "rolling.js", "text/javascript; charset=utf-8"),
     "/ruling.js": (STATIC / "ruling.js", "text/javascript; charset=utf-8"),
+    "/provisions.js": (STATIC / "provisions.js", "text/javascript; charset=utf-8"),
     "/layers.js": (STATIC / "layers.js", "text/javascript; charset=utf-8"),
     "/legal.js": (STATIC / "legal.js", "text/javascript; charset=utf-8"),
     "/legal.css": (STATIC / "legal.css", "text/css; charset=utf-8"),
@@ -194,7 +195,7 @@ class Application:
                 return 200, opinions.listing(service, account[0], path.endswith("inbox"), cursor, section)
             if path == "/opinions" and method == "POST":
                 return 201, opinions.write(service, account[0], body(env))
-            target = re.fullmatch(r"/opinions/([0-9a-f]{32})(?:/(withdraw|triage|propose|respond|verify))?", path)
+            target = re.fullmatch(r"/opinions/([0-9a-f]{32})(?:/(withdraw|triage|propose|respond|verify|relations))?", path)
             if target and method == "POST":
                 return 200, opinions.write(service, account[0], body(env), target[1], target[2])
         if service.standalone:

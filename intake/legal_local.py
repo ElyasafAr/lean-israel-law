@@ -30,7 +30,7 @@ def main():
         with key.open("x") as stream:
             stream.write(opinions.invite(service)[1])
     app = Application(service, legal=True)
-    service.ruling_ai = service.gantz_ai = local_ai.available()
+    service.scope_ai = service.ruling_ai = service.gantz_ai = local_ai.available()
     if service.discovery_index.is_file():
         from . import series, auto_review
         auto_review.start(service)

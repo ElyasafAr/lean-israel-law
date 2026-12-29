@@ -345,6 +345,74 @@ class TestOpinions(unittest.TestCase):
                     date="2023-02-01", reference="https://example.org/synthetic", passage=text, opinion="",
                     **{k: info[k] for k in ("target", "source", "draft")})
 
+    def test_correct_relationships_without_replacing_evidence(self):
+        from intake import ruling_ai, provisions
+        self.service.section_ai = self.service.ruling_ai = True
+        form = dict(self.inferred("R3081404L548", "לפי סעיף 32(ב) על הקופה לשמור על איזון תקציבי."),
+                    sharePassage=True, opinion="שר הבריאות ושר האוצר רשאים לדחות את המלצת מועצת הבריאות "
+                    "לעדכון עלות סל שירותי הבריאות רק אם דנו בה לגופה ונימקו את החלטתם.")
+        saved = self.call("/opinions", form, self.person, status=201)
+        path = "/opinions/" + saved["id"]
+        roles = dict(matches=[dict(id=1, role="context"), dict(id=2, role="separate"),
+                              dict(id=99, role="direct")])
+        with patch.object(provisions.local_ai, "infer", return_value=roles), patch.object(
+                ruling_ai, "infer", return_value=dict(effect="require", sentence=2)):
+            self.assertTrue(layers.work(self.service))
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual(row["clarification"], "target")
+        self.assertNotIn("comparison", row)
+        matches = row["scope"]["items"]
+        self.assertEqual([(m["target"], m["clause"], m["origin"]) for m in matches],
+                         [("R3081404L548", "(ב)", "passage"), ("R3081404L199", "(ב)(3)", "opinion")])
+        changes = [dict(effect="keep", condition="", result="",
+                        **{k: m[k] for k in ("target", "source", "draft")}) for m in matches]
+        changes[1].update(effect="separate", condition="הוגשה ההמלצה", result="חובה לנמק את ההחלטה")
+        data = dict(version=row["version"], relations=changes)
+        route = path + "/relations"
+        self.call(route, data, self.peer, status=404)
+        self.call(route, dict(data, passage=""), self.person, status=400)
+        self.call(route, dict(data, relations=changes[::-1]), self.person, status=400)
+        for bad, code in [(dict(effect="bogus"), 400), (dict(result=""), 400), (dict(draft="old"), 409)]:
+            self.call(route, dict(data, relations=[changes[0], dict(changes[1], **bad)]),
+                      self.person, status=code)
+        self.call(route, data, self.person)
+        self.call(route, data, self.person, status=409)
+        self.assertTrue(layers.work(self.service))
+        section = "?section=" + matches[1]["target"]
+        row = self.call("/opinions" + section, cookie=self.person)["items"][0]
+        for field, value in form.items():
+            self.assertEqual(row[field], value)
+        model = row["comparison"]
+        base, separate = model["sections"]
+        self.assertEqual([c["result"] for c in base["cases"]], [True, False])
+        self.assertEqual([c["result"] for c in separate["cases"]], [True, False, None]*2)
+        self.assertNotIn(changes[1]["condition"], model["code"])
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"], [])
+        confirm = dict(version=row["version"], answer="match", why="", digest=model["digest"])
+        sent = self.call(path + "/respond", confirm, self.person)
+        self.assertEqual(self.call("/opinions/inbox" + section, key=self.staff)["items"][0]["relations"], changes)
+        self.call(path + "/verify", dict(version=sent["version"], digest=model["digest"]), key=self.staff)
+        reviewed = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertTrue(reviewed["precedents"]["shared"])
+        changes[1].update(effect="exclude", result="")
+        updated = self.call(route, dict(data, version=reviewed["version"]), self.person)
+        self.assertFalse(updated["precedents"]["shared"])
+        self.assertNotIn("confirmation", updated)
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"], [])
+        self.assertTrue(layers.work(self.service))
+        latest = self.call("/opinions", cookie=self.person)["items"][0]
+        self.call(path + "/respond", dict(confirm, version=latest["version"]), self.person, status=409)
+
+    def test_provision_matches_distinguish_named_laws_and_model_failure(self):
+        from intake import provisions
+        form = self.inferred("R3081404L548", "סעיף 9 לחוק המקרקעין. סעיף 32(ב).")
+        self.assertEqual([x[1] for x in provisions.references("ראו סעיפים 9, 12 ו־32(ב).")], ["9", "12", "32"])
+        result = provisions.discover(self.service, form, generate=lambda *_: {})
+        self.assertTrue(result["partial"])
+        self.assertEqual([(m["target"], m["role"]) for m in result["items"]],
+                         [(form["target"], "possible"), (opinions.KEY, "possible")])
+
+
     def test_cited_opinion_stays_private_through_corrections(self):
         from intake import ruling_ai
         self.service.ruling_ai = True

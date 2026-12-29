@@ -9,7 +9,7 @@ import time
 
 import contribute
 from rule_drafts import compile_rule
-from . import ROOT, gantz_ai, ruling_ai, local_ai, precedents
+from . import ROOT, gantz_ai, ruling_ai, local_ai, precedents, provisions
 from .service import require
 from .validation import lean
 
@@ -155,10 +155,13 @@ OPERATORS = {
     "require": "if original then finding else some false",
     "exclude": "if original then finding.map Bool.not else some false",
     "separate": "finding",
+    "keep": "some original",
 }
 
 
 def candidate(service, record):
+    if "relations" in record:
+        return provisions.compare(service, record)
     key = record["source"].split(":")[0]
     info, draft = read(service, key)
     require(all(record[k] == info[k] for k in ("source", "draft")), "Stale draft.", 409)
@@ -170,8 +173,9 @@ def candidate(service, record):
     baseline = compile_rule(key, service.queue[key], draft)
     params = " ".join(f"(f{i} : {kind})" for i, kind in enumerate(draft["facts"].values()))
     args = " ".join(f"f{i}" for i in range(len(draft["facts"])))
+    arg = "_finding" if effect == "keep" else "finding"
     lines = ["import Std", baseline, "namespace Proposed",
-             f"def overlay {params} (finding : Option Bool) : Bool × Option Bool :=",
+             f"def overlay {params} ({arg} : Option Bool) : Bool × Option Bool :=",
              f"  let original := Draft.{key}.supports {args}",
              f"  (original, {OPERATORS[effect]})",
              f"theorem preserved {params} (finding : Option Bool) :",
@@ -185,9 +189,9 @@ def candidate(service, record):
         key=lambda pair: sum(pair[0][k] != pair[1][k] for k in draft["facts"]))
     for supported, inputs in ((True, positive), (False, negative)):
         values = " ".join(str(inputs[k]).lower() for k in draft["facts"])
-        for finding in (True, False, None):
-            result = finding
-            if effect != "separate":
+        for finding in ((None,) if effect == "keep" else (True, False, None)):
+            result = supported if effect == "keep" else finding
+            if effect not in ("separate", "keep"):
                 if not supported:
                     result = False
                 elif effect == "exclude" and finding is not None:
@@ -215,7 +219,9 @@ def work(service):
     report = None
     try:
         record = json.loads(payload)
-        if record["position"] == "infer":
+        if "relations" in record:
+            source, model = candidate(service, record)
+        elif record["position"] == "infer":
             require(getattr(service, "ruling_ai", False), "Local model unavailable.")
             info, draft = read(service, record["target"])
             require(all(record[k] == info[k] for k in ("source", "draft")), "Stale draft.", 409)
@@ -225,6 +231,8 @@ def work(service):
             else:
                 with service.transaction() as db:
                     pool = precedents.candidates(db, identifier, record)
+                if getattr(service, "section_ai", False) or getattr(service, "scope_ai", False):
+                    record["scope"] = provisions.discover(service, record)
                 report = precedents.discover(pool, record)
                 source, model = precedents.infer(service, record, info, draft, pool, report)
         elif record["position"] == "translate":
@@ -242,14 +250,21 @@ def work(service):
             state = "model_review"
     except ruling_ai.Clarify as exc:
         state = "clarify"
-        payload = json.dumps(dict(json.loads(row[2]), clarification=str(exc)), ensure_ascii=False)
+        saved = dict(json.loads(row[2]), clarification=str(exc))
+        if "scope" in record:
+            saved["scope"] = record["scope"]
+            if "blockedReading" in record:
+                saved["blockedReading"] = record["blockedReading"]
+            if "history" in record:
+                saved["history"] = record["history"]
+        payload = json.dumps(saved, ensure_ascii=False)
     except Exception as exc:
         logging.warning("Opinion check unavailable (%s)", type(exc).__name__)
     with service.transaction() as db:
         written = db.execute("""UPDATE opinions SET payload=?,state=?,version=version+1,updated=?
                       WHERE id=? AND version=? AND state='checking'""",
                    (payload, state, int(service.now()), identifier, version))
-        if written.rowcount and report and state == "model_review":
+        if written.rowcount and report and state in ("model_review", "clarify"):
             precedents.save(db, identifier, report)
     return True
 
