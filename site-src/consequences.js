@@ -248,6 +248,10 @@ function riskPanel() {
     const h=add(d,"summary");
     add(h,"span",tr(f.titleHe,f.title));
     add(d,"p",tr(f.reasonHe,f.reason));
+    if (currentRisk==="gaps") {
+      const match=data.gapReview.rows.find(r=>r.key===f.keys[0]);
+      if (match) add(d,"a",tr("עיון בבדיקת הטווח ובמקורות","See interval review and sources"),"link").href="?gap="+match.proof;
+    }
     for (const key of f.keys) {
       const [rev,line]=key.slice(1).split("L"), r=byId(key);
       const p=add(d,"p");
@@ -290,6 +294,7 @@ function riskRule(row,key) {
         for (const w of hits) {
           const test=isGap?w.values.join(" → "):w.parts.join(" + ")+" = "+(w.parts[0]+w.parts[1])+
             (w.totalFires?tr(" · רק הסכום"," · total only"):tr(" · רק החלקים"," · parts only"));
+          if (isGap) add(panel,"a",tr("בדיקת הטווח והמקורות","Interval review and sources"),"link").href="?gap="+w.proof;
           add(panel,"pre",w.field+" · "+test+"\n"+scan.file+" · "+w.proof);
         }
       }
@@ -388,6 +393,66 @@ function legalReview(parent, review) {
   const sources=add(panel,"ul");
   for (const [he,en,url] of review.sources) add(add(sources,"li"),"a",tr(he,en),"link").href=url;
   add(panel,"pre","PairReview.lean · "+review.proofs.join(" · "));
+}
+
+function gapReview() {
+  const v=data.gapReview, q=el("gap-query"), select=clear("gap-filter"), c=v.counts;
+  const titles={
+    all:tr("כל התוצאות","All results"), single:tr("יחידה אחת","Single unit"), wide:tr("טווח רחב","Wider interval"),
+    boundary:tr("גבול מפורש","Defined boundary"), scope:tr("תחולה או קלט","Scope or input"),
+    model:tr("דיוק המודל","Model refinement"), open:tr("שאלה פתוחה","Open question")
+  };
+  const counts={...c,all:v.rows.length,single:v.single,wide:v.rows.length-v.single};
+  el("gap-stats").textContent=tr(
+    `בדקנו תחילה ${v.single} פערים של יחידה אחת ואחר כך ${counts.wide} טווחים רחבים יותר. ב־${c.boundary} מצאנו גבול מוגדר וב־${c.scope} שאלה של קלט או תחולה. ב־${c.model} בדקנו דיוק של המודל בהנחות נוספות. ${v.controls} משפטים נוספים מכסים ${v.supplemental} מקרים.`,
+    `We checked ${v.single} single-unit gaps first, then ${counts.wide} wider intervals. We found ${c.boundary} defined boundaries and ${c.scope} input or scope issues. In ${c.model} cases we tested narrower models under additional assumptions. ${v.controls} extra theorems cover ${v.supplemental} cases.`);
+  const cited=kind=>v.rows.filter(r=>r.sources.some(s=>s.kind===kind)).length;
+  el("gap-coverage").textContent=tr(
+    `ב־${cited("case")} בדיקות יש הפניה לפסיקה, ב־${cited("history")} להיסטוריה חקיקתית וב־${cited("regulation")} לתקנות. הקבוצות חופפות.`,
+    `Of these reviews, ${cited("case")} cite case law, ${cited("history")} cite legislative history and ${cited("regulation")} cite regulations. The groups overlap.`);
+  for (const [id,title] of Object.entries(titles)) add(select,"option",title+" · "+counts[id]).value=id;
+  let limit=12;
+  function show() {
+    const box=clear("gap-list"), term=q.value.trim().toLowerCase(), choice=select.value;
+    const found=v.rows.filter(r=>{
+      if (choice!=="all" && choice!==r.decision && choice!==(r.bounds[1]-r.bounds[0]===2?"single":"wide")) return false;
+      return !term || [r.proof,r.reason,r.field,r.key,byId(r.key).title,...r.checks,...r.sources.flatMap(s=>[s.title,s.note,s.kind])]
+        .some(x=>x.toLowerCase().includes(term));
+    });
+    el("gap-count").textContent=Math.min(limit,found.length)+tr(" מתוך "," of ")+found.length;
+    el("gap-more").hidden=found.length<=limit;
+    for (const r of found.slice(0,limit)) {
+      const [a,b]=r.bounds, rule=byId(r.key), d=add(box,"details"), head=add(d,"summary");
+      d.open=term===r.proof.toLowerCase();
+      const label=add(head,"span",rule.title+" §"+rule.section);
+      add(label,"small",r.field+" · "+titles[r.decision],r.decision==="open"?"open":"").dir="auto";
+      add(d,"p",r.reason).dir="auto";
+      const interval=b-a===2?String(a+1):[a+1,b-1].join(" … ");
+      add(d,"pre",r.field+" · "+tr("דוגמה מקורית","Original sample")+"  "+r.values.join(" → ")+"\n"+
+        tr("פעיל","On")+"  "+a+"    "+tr("לא פעיל","Off")+"  "+interval+"    "+tr("פעיל","On")+"  "+b);
+      const inputs=add(d,"details");
+      add(inputs,"summary",tr("יתר הנתונים הקבועים","Other inputs held fixed"));
+      add(inputs,"pre",JSON.stringify(r.inputs,null,2));
+      const refs=add(d,"ul");
+      for (const s of r.sources) {
+        const li=add(refs,"li");
+        li.dir="auto";
+        add(li,"a",s.title,"link").href=s.url;
+        add(li,"small",s.kind+" · "+s.note).dir="auto";
+      }
+      add(d,"pre","GapReview.lean · "+[r.band,...r.checks].join(" · "));
+      const [rev,line]=r.key.slice(1).split("L");
+      jump(d,r.key);
+      add(d,"span"," · ");
+      add(d,"a",tr("נוסח המקור","Source text"),"link").href=linkRoot()+"sources/"+rev+".txt#L"+line;
+      add(d,"span"," · ");
+      add(d,"a",tr("קישור לבדיקה","Link to review"),"link").href="?gap="+r.proof;
+    }
+  }
+  q.oninput=select.onchange=()=>{limit=12; show();};
+  el("gap-more").onclick=()=>{limit+=24; show();};
+  el("gap-reset").onclick=()=>{select.value="all"; q.value=""; q.oninput();};
+  show();
 }
 
 function overlaps() {
@@ -746,6 +811,7 @@ function render() {
   add(snapshot,"span"," · Z3 " + data.z3 + " · " + data.lean.split(":").pop());
   coverage();
   riskPanel();
+  gapReview();
   overlaps();
   leads();
   el("growth").textContent = tr(
@@ -847,6 +913,12 @@ try {
     el("risks").scrollIntoView();
     if (currentCase) el("risk-cases").querySelector("details[open]").scrollIntoView({block:"nearest"});
   }
+  const gap=params.get("gap");
+  if (view==="gaps" || data.gapReview.rows.some(r=>r.proof===gap)) {
+    el("gap-panel").open=true;
+    if (gap) { el("gap-query").value=gap; el("gap-query").oninput(); }
+    el("gap-panel").scrollIntoView();
+  } else if (location.hash==="#audit-gap-review") el("gap-review").scrollIntoView();
   const overlap=params.get("overlap");
   if (view==="overlaps" || data.overlaps.rows.some(r=>String(r.proof)===overlap)) {
     el("overlap-panel").open=true;

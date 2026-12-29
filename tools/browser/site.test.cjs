@@ -1369,6 +1369,23 @@ for (const language of ["he", "en"]) {
 }
 
 for (const language of ["he", "en"]) {
+  test(language + " numerical gap sources, intervals and filters", async t => {
+    const p = await open(t, language, "consequences.html?gap=gap_R3098661L6024_1");
+    const panel = p.locator("#audit-gap-list");
+    await panel.locator("details[open]").first().waitFor();
+    assert.match(await panel.innerText(),/band_gap_R3098661L6024_1/);
+    assert.match(await panel.innerText(),/2500/);
+    assert.ok(await panel.locator("li a").count() >= 2);
+    await checkLayout(p);
+    await p.locator("#audit-gap-reset").click();
+    await p.locator("#audit-gap-filter").selectOption("open");
+    assert.equal(await panel.locator(":scope > details").count(),3);
+    await p.locator("#audit-gap-query").fill("R3082725L569");
+    await panel.locator("summary").first().click();
+    assert.match(await panel.innerText(),/31–45/);
+    await checkLayout(p);
+  });
+
   test(language + " risk report distinguishes witnesses from hypotheses", async t => {
     const p = await open(t, language, "consequences.html?risk=gapLiftEndpoint");
     const panel = p.locator("#audit-risk-cases");
