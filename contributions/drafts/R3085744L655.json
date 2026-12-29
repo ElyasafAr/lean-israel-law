@@ -1,0 +1,79 @@
+{
+  "source": "R3085744L655:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "היה המחיר שנקבע במכרז נמוך ממחיר היחידה ביום שבו נקבעו תוצאות המכרז - תתבטל ההצעה",
+  "effect": "The offer is cancelled when the tender price is below the unit price on the day the tender results were set.",
+  "limits": "Applies only to a non-first offer (בהצעה אחרת) under §50(א)(2). Does not apply to a first offer under §50(א)(1), where the price is fixed in the prospectus. Compares the tender price with the unit price on the day the tender results were set, as the text says; the text does not define how that day is determined. The comparison is strict: equal prices are not covered. The unit price itself is computed under §50(ב) and regulations, which are not modelled; the facts take both prices as given integers in the same units. §50(א)(2) also defines 'unit price' as acquisition price of fund assets divided by units, which this draft does not check. The draft does not model other consequences or procedural steps. Assumes the tender was held and its results were set. A failed test leaves other grounds open.",
+  "facts": {
+    "firstOffer": "Bool",
+    "tenderResultsSet": "Bool",
+    "tenderPrice": "Nat",
+    "unitPrice": "Nat"
+  },
+  "when": "not firstOffer and tenderResultsSet and tenderPrice < unitPrice",
+  "requires": "unitPrice > 0",
+  "examples": [
+    {
+      "input": {
+        "firstOffer": true,
+        "tenderResultsSet": true,
+        "tenderPrice": 90,
+        "unitPrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOffer": false,
+        "tenderResultsSet": true,
+        "tenderPrice": 90,
+        "unitPrice": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstOffer": false,
+        "tenderResultsSet": true,
+        "tenderPrice": 100,
+        "unitPrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOffer": false,
+        "tenderResultsSet": true,
+        "tenderPrice": 105,
+        "unitPrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOffer": false,
+        "tenderResultsSet": false,
+        "tenderPrice": 90,
+        "unitPrice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstOffer": false,
+        "tenderResultsSet": true,
+        "tenderPrice": 99,
+        "unitPrice": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstOffer": false,
+        "tenderResultsSet": true,
+        "tenderPrice": 0,
+        "unitPrice": 0
+      },
+      "supports": false
+    }
+  ]
+}
