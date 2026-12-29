@@ -1,0 +1,87 @@
+{
+  "source": "R3038007L814:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "לועדה של שלושה לפחות מבין חבריו, ואשר בה לפחות דירקטור חיצוני אחד",
+  "effect": "A committee receiving delegated board powers under §67(a) is valid in composition when it has at least three members, all board members, including at least one external director.",
+  "limits": "Covers only the composition condition in §67(a). Assumes the delegation itself is made by the board. Does not address the §64 exclusion beyond the fact that it is an input, and does not interpret which powers fall under §64. Does not address quorum, voting, procedure, or how the committee is appointed. Assumes 'members' means board members and that the external-director count is over distinct people on the committee. Does not cover §67(b), any investment committee, or other statutes such as the Government Companies Law that may impose further conditions. A failed test leaves other grounds open.",
+  "facts": {
+    "delegatedPower": "Bool",
+    "excludedBySection64": "Bool",
+    "allBoardMembers": "Bool",
+    "committeeSize": "Nat",
+    "externalOnCommittee": "Nat"
+  },
+  "when": "delegatedPower and not excludedBySection64 and allBoardMembers and committeeSize >= 3 and externalOnCommittee >= 1",
+  "requires": "committeeSize > 0",
+  "examples": [
+    {
+      "input": {
+        "delegatedPower": true,
+        "excludedBySection64": false,
+        "allBoardMembers": true,
+        "committeeSize": 3,
+        "externalOnCommittee": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "delegatedPower": true,
+        "excludedBySection64": false,
+        "allBoardMembers": true,
+        "committeeSize": 4,
+        "externalOnCommittee": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "delegatedPower": true,
+        "excludedBySection64": false,
+        "allBoardMembers": true,
+        "committeeSize": 2,
+        "externalOnCommittee": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "delegatedPower": true,
+        "excludedBySection64": false,
+        "allBoardMembers": true,
+        "committeeSize": 3,
+        "externalOnCommittee": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "delegatedPower": true,
+        "excludedBySection64": true,
+        "allBoardMembers": true,
+        "committeeSize": 3,
+        "externalOnCommittee": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "delegatedPower": false,
+        "excludedBySection64": false,
+        "allBoardMembers": true,
+        "committeeSize": 3,
+        "externalOnCommittee": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "delegatedPower": true,
+        "excludedBySection64": false,
+        "allBoardMembers": false,
+        "committeeSize": 3,
+        "externalOnCommittee": 1
+      },
+      "supports": false
+    }
+  ]
+}
