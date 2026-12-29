@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Checked permit and enforcement practice at exactly 250 cm and the local rail waiting period. Added 15 Lean theorems covering conditional outcomes and alternative readings. Both general questions remain open.
+- בדקנו את הליכי הרישוי והאכיפה בהפרש של 250 ס״מ בדיוק ואת תקופת ההמתנה ברכבת המקומית. הוספנו 15 משפטים ב־Lean לבדיקת תוצאות מותנות ופרשנויות חלופיות. שתי השאלות הכלליות נותרו פתוחות.
+
 - Revisited the three numerical questions using legislative records, regulations and case law. The rental tribunal issue is resolved within the modeled jurisdiction. The lift and rail questions remain open with narrower findings and 15 new Lean theorems across the three reviews.
 - בדקנו מחדש את שלוש השאלות המספריות לפי הליכי החקיקה, התקנות והפסיקה. סוגיית האגרה בבית הדין לשכירות הוכרעה בגבולות הסמכות שנבדקו. שאלות המעלית והרכבת נותרו פתוחות עם ממצאים ממוקדים יותר. הוספנו 15 משפטים ב־Lean.
 
