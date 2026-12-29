@@ -1,0 +1,88 @@
+{
+  "source": "R3088227L3044:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "הרשם רשאי לבקש את פירוקה של חברה לפי [[פרק ב' לחלק שמיני א']], אם עיצום כספי שהטיל על החברה לפי [[סעיף 354]], לא שולם על ידיה, ובתוך שלוש שנים ממועד הטלת העיצום הכספי שב הרשם והטיל עיצום כספי נוסף, שאף הוא לא שולם במועד, ובלבד שלא שולמו עד למועד הגשת הבקשה לפירוק.",
+  "effect": "The Registrar may request the winding-up of the company.",
+  "limits": "Covers only the Registrar's power to request winding-up under this section, not the court's decision on the petition or the grounds in chapter B of part 8A. Assumes both fines were imposed under section 354. Reads 'within three years' as a count of months from the first fine's imposition, with 36 months as the limit (leap years and exact dates not modelled). Reads the proviso as requiring both fines to be unpaid at the filing date; the second fine's unpaid-at-due-date condition is treated as implied by non-payment at filing. Assumes the second fine is imposed after the first. Partial payments, appeals, stays of fines, and fines under other sections are not addressed. A failed test leaves other grounds for winding-up open.",
+  "facts": {
+    "secondFineImposed": "Bool",
+    "monthsBetweenFines": "Nat",
+    "firstFinePaidByFiling": "Bool",
+    "secondFinePaidByFiling": "Bool"
+  },
+  "when": "secondFineImposed and monthsBetweenFines <= 36 and not firstFinePaidByFiling and not secondFinePaidByFiling",
+  "requires": "secondFineImposed",
+  "examples": [
+    {
+      "input": {
+        "secondFineImposed": true,
+        "monthsBetweenFines": 12,
+        "firstFinePaidByFiling": false,
+        "secondFinePaidByFiling": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "secondFineImposed": true,
+        "monthsBetweenFines": 36,
+        "firstFinePaidByFiling": false,
+        "secondFinePaidByFiling": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "secondFineImposed": true,
+        "monthsBetweenFines": 37,
+        "firstFinePaidByFiling": false,
+        "secondFinePaidByFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "secondFineImposed": true,
+        "monthsBetweenFines": 12,
+        "firstFinePaidByFiling": true,
+        "secondFinePaidByFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "secondFineImposed": true,
+        "monthsBetweenFines": 12,
+        "firstFinePaidByFiling": false,
+        "secondFinePaidByFiling": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "secondFineImposed": false,
+        "monthsBetweenFines": 0,
+        "firstFinePaidByFiling": false,
+        "secondFinePaidByFiling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "secondFineImposed": true,
+        "monthsBetweenFines": 6,
+        "firstFinePaidByFiling": true,
+        "secondFinePaidByFiling": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "secondFineImposed": true,
+        "monthsBetweenFines": 1,
+        "firstFinePaidByFiling": false,
+        "secondFinePaidByFiling": false
+      },
+      "supports": true
+    }
+  ]
+}
