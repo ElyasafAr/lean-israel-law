@@ -1,0 +1,87 @@
+{
+  "source": "R3085744L1155:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "בתקופה של 90 ימים רצופים או במשך 120 ימים בתקופה של 180 ימים, יפרק מנהל הקרן את הקרן",
+  "effect": "The fund manager must liquidate or merge the fund.",
+  "limits": "Applies only when the net asset value stayed below half the minimum value set under section 46(7) for 90 consecutive days or 120 days within a 180-day period. The minimum value under section 46(7) is an external input and is not modelled. Section 104A(5) applies the rule only one year after the units were first offered to the public, and it excludes certain index funds; the fundOneYearOld fact covers the timing condition only, and the index-fund exclusion is not modelled. Subsection (b) lets the manager continue the fund if its fee conditions and period limits (120 consecutive or 150 within 210 days) are met; this is folded into the single exceptionConditionsMet fact, which is assumed to be true or false as a whole. Subsection (c) lets the chair of the Authority or a delegate extend the periods on request, which is modelled as extensionGranted. The rule does not choose between liquidation and merger, and it omits the seven-day notice duty in (a). The text is read as calendar days, since it does not say trading days. A failed test leaves other grounds open.",
+  "facts": {
+    "fundOneYearOld": "Bool",
+    "consecutiveDaysBelowHalf": "Nat",
+    "daysBelowHalfIn180": "Nat",
+    "extensionGranted": "Bool",
+    "exceptionConditionsMet": "Bool"
+  },
+  "when": "fundOneYearOld and (consecutiveDaysBelowHalf >= 90 or daysBelowHalfIn180 >= 120) and not extensionGranted and not exceptionConditionsMet",
+  "requires": "fundOneYearOld",
+  "examples": [
+    {
+      "input": {
+        "fundOneYearOld": true,
+        "consecutiveDaysBelowHalf": 90,
+        "daysBelowHalfIn180": 90,
+        "extensionGranted": false,
+        "exceptionConditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundOneYearOld": true,
+        "consecutiveDaysBelowHalf": 89,
+        "daysBelowHalfIn180": 89,
+        "extensionGranted": false,
+        "exceptionConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOneYearOld": true,
+        "consecutiveDaysBelowHalf": 0,
+        "daysBelowHalfIn180": 120,
+        "extensionGranted": false,
+        "exceptionConditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundOneYearOld": true,
+        "consecutiveDaysBelowHalf": 0,
+        "daysBelowHalfIn180": 119,
+        "extensionGranted": false,
+        "exceptionConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOneYearOld": false,
+        "consecutiveDaysBelowHalf": 100,
+        "daysBelowHalfIn180": 100,
+        "extensionGranted": false,
+        "exceptionConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOneYearOld": true,
+        "consecutiveDaysBelowHalf": 90,
+        "daysBelowHalfIn180": 90,
+        "extensionGranted": true,
+        "exceptionConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundOneYearOld": true,
+        "consecutiveDaysBelowHalf": 90,
+        "daysBelowHalfIn180": 90,
+        "extensionGranted": false,
+        "exceptionConditionsMet": true
+      },
+      "supports": false
+    }
+  ]
+}
