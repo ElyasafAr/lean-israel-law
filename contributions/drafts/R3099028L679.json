@@ -1,0 +1,77 @@
+{
+  "source": "R3099028L679:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "דרש בעל הרישיון תשלומים נלווים ממנויים לחבילות אחרות, לא יעלה תשלום כאמור שיגבה בעל הרישיון ממנויי חבילת היסוד על התשלום שיגבה ממנויי חבילות שידורים אחרות בעבור אותם שירותים נלווים, אלא באישור המועצה.",
+  "effect": "The licensee may not charge basic-package subscribers a higher ancillary fee for the same services than it charges other package subscribers, unless the Council approved it.",
+  "limits": "Models only the second clause of subsection (ד) (ancillary fees for basic-package subscribers versus other package subscribers, when the licensee charges such fees to other package subscribers). The first clause of (ד), which bars extra ancillary payments from basic-package subscribers when the licensee does not charge them to others, is not modeled. Assumes the fees compare the same ancillary services over comparable periods, and that ancillary fees are the connection, installation and end-equipment payments defined in the subsection. Council approval is a yes/no fact; the text does not set the form or standard of approval. Does not model the minister's price and package orders under (א), the Council's implementing rules under (ג), or subsection (ה). Assumes the pinned revision is the operative text. A failed test would leave other readings open.",
+  "facts": {
+    "licenseeIsCableLicensee": "Bool",
+    "ancillaryDemandedFromOthers": "Bool",
+    "basicAncillaryFee": "Nat",
+    "otherAncillaryFee": "Nat",
+    "councilApproved": "Bool"
+  },
+  "when": "licenseeIsCableLicensee and ancillaryDemandedFromOthers and basicAncillaryFee > otherAncillaryFee and not councilApproved",
+  "requires": "basicAncillaryFee > 0",
+  "examples": [
+    {
+      "input": {
+        "licenseeIsCableLicensee": true,
+        "ancillaryDemandedFromOthers": true,
+        "basicAncillaryFee": 50,
+        "otherAncillaryFee": 30,
+        "councilApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenseeIsCableLicensee": true,
+        "ancillaryDemandedFromOthers": true,
+        "basicAncillaryFee": 50,
+        "otherAncillaryFee": 30,
+        "councilApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseeIsCableLicensee": true,
+        "ancillaryDemandedFromOthers": true,
+        "basicAncillaryFee": 30,
+        "otherAncillaryFee": 30,
+        "councilApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseeIsCableLicensee": true,
+        "ancillaryDemandedFromOthers": true,
+        "basicAncillaryFee": 20,
+        "otherAncillaryFee": 30,
+        "councilApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseeIsCableLicensee": true,
+        "ancillaryDemandedFromOthers": false,
+        "basicAncillaryFee": 50,
+        "otherAncillaryFee": 30,
+        "councilApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenseeIsCableLicensee": false,
+        "ancillaryDemandedFromOthers": true,
+        "basicAncillaryFee": 50,
+        "otherAncillaryFee": 30,
+        "councilApproved": false
+      },
+      "supports": false
+    }
+  ]
+}
