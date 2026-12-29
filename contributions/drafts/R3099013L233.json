@@ -1,0 +1,63 @@
+{
+  "source": "R3099013L233:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "צו לפי סעיפים קטנים (א2) או (א3) לא יוצא אלא לאחר שנשלחה לחייב בדואר התראה בכתב וחלפו שבעה ימים מיום המצאת ההתראה",
+  "effect": "The mailed written warning and seven-day wait required before an order under subsection (a2) or (a3) is met.",
+  "limits": "Covers only the precondition in (א4): a written warning sent to the debtor by post, and seven days from service of that warning. Does not check the other conditions for (a2) or (a3) orders: the debtor's ability to evade payment or the deemed-status routes, the 45-day and 15-day periods, and for (a3) the recorded reasons, privacy weighing and necessity. Assumes the days are calendar days counted from service (המצאה) of the warning and that 'sent by post' is the mailing requirement. Does not model the file-level bar on sending a second warning, which the text leaves separate from the seven-day wait. A failed test leaves other grounds open.",
+  "facts": {
+    "ordersUnderA2OrA3": "Bool",
+    "warningSentByMail": "Bool",
+    "daysSinceWarningServed": "Nat"
+  },
+  "when": "ordersUnderA2OrA3 and warningSentByMail and daysSinceWarningServed >= 7",
+  "requires": "warningSentByMail",
+  "examples": [
+    {
+      "input": {
+        "ordersUnderA2OrA3": true,
+        "warningSentByMail": true,
+        "daysSinceWarningServed": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ordersUnderA2OrA3": true,
+        "warningSentByMail": true,
+        "daysSinceWarningServed": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ordersUnderA2OrA3": true,
+        "warningSentByMail": true,
+        "daysSinceWarningServed": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ordersUnderA2OrA3": true,
+        "warningSentByMail": false,
+        "daysSinceWarningServed": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ordersUnderA2OrA3": true,
+        "warningSentByMail": true,
+        "daysSinceWarningServed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ordersUnderA2OrA3": false,
+        "warningSentByMail": true,
+        "daysSinceWarningServed": 9
+      },
+      "supports": false
+    }
+  ]
+}
