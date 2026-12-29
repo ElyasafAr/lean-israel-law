@@ -1,0 +1,71 @@
+{
+  "source": "R3017649L236:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "ניתן הצו בטרם הוגש כתב אישום, יפקע תקפו בתום שלושים ימים מיום שניתן, אלא אם כן הוגש כתב אישום בתוך התקופה האמורה",
+  "effect": "An interim order issued before any indictment expires after thirty days unless an indictment is filed within that period.",
+  "limits": "Covers only orders issued before an indictment, under section 20כג(ג). Orders issued after an indictment follow the period set by the court, which this rule does not cover. Assumes the days are counted from the issue date and that the order was not revoked earlier under subsections (ד), (ה) or (ז). Does not address whether an appeal or a revision request suspends expiry. Does not address the meaning of 'indictment filed within that period' when the indictment is filed on the thirtieth day itself. A failed test leaves other grounds open.",
+  "facts": {
+    "orderIssuedBeforeIndictment": "Bool",
+    "indictmentFiledWithinPeriod": "Bool",
+    "daysSinceOrder": "Nat"
+  },
+  "when": "orderIssuedBeforeIndictment and not indictmentFiledWithinPeriod and daysSinceOrder >= 30",
+  "requires": "orderIssuedBeforeIndictment",
+  "examples": [
+    {
+      "input": {
+        "orderIssuedBeforeIndictment": true,
+        "indictmentFiledWithinPeriod": false,
+        "daysSinceOrder": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssuedBeforeIndictment": true,
+        "indictmentFiledWithinPeriod": false,
+        "daysSinceOrder": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssuedBeforeIndictment": true,
+        "indictmentFiledWithinPeriod": true,
+        "daysSinceOrder": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssuedBeforeIndictment": true,
+        "indictmentFiledWithinPeriod": false,
+        "daysSinceOrder": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssuedBeforeIndictment": false,
+        "indictmentFiledWithinPeriod": false,
+        "daysSinceOrder": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssuedBeforeIndictment": true,
+        "indictmentFiledWithinPeriod": true,
+        "daysSinceOrder": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssuedBeforeIndictment": true,
+        "indictmentFiledWithinPeriod": false,
+        "daysSinceOrder": 0
+      },
+      "supports": false
+    }
+  ]
+}
