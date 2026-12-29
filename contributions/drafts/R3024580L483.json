@@ -1,0 +1,79 @@
+{
+  "source": "R3024580L483:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "לא תבוצע פעולה דחופה לפרק זמן העולה על 96 שעות, אלא באישור המנהל.",
+  "effect": "An urgent action by a licensee may not continue beyond 96 hours without Administrator approval.",
+  "limits": "Covers only the 96-hour cap in subsection (ב)(1), which applies to urgent actions under subsection (א). Does not model the urgency conditions in (א)(1) and (א)(2), the 48-hour notice, or whether the action qualifies as urgent; isUrgentAction is taken as given. Assumes hours are counted from the start of the urgent action and that the licensee is the actor. Does not model the form, conditions, or timing of Administrator approval, which subsection (ג) allows the Administrator to attach or withdraw at any time. Does not model the separate rule in (ב)(2) for security facilities, which refers to section 46(ד). Does not cover section 46 consent rules outside this section. A failed test leaves other grounds open.",
+  "facts": {
+    "isUrgentAction": "Bool",
+    "licensee": "Bool",
+    "hoursElapsed": "Nat",
+    "administratorApproved": "Bool"
+  },
+  "when": "isUrgentAction and licensee and hoursElapsed > 96 and not administratorApproved",
+  "requires": "licensee",
+  "examples": [
+    {
+      "input": {
+        "isUrgentAction": true,
+        "licensee": true,
+        "hoursElapsed": 97,
+        "administratorApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isUrgentAction": true,
+        "licensee": true,
+        "hoursElapsed": 96,
+        "administratorApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isUrgentAction": true,
+        "licensee": true,
+        "hoursElapsed": 120,
+        "administratorApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isUrgentAction": true,
+        "licensee": true,
+        "hoursElapsed": 97,
+        "administratorApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isUrgentAction": false,
+        "licensee": true,
+        "hoursElapsed": 200,
+        "administratorApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isUrgentAction": true,
+        "licensee": false,
+        "hoursElapsed": 100,
+        "administratorApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isUrgentAction": true,
+        "licensee": true,
+        "hoursElapsed": 50,
+        "administratorApproved": false
+      },
+      "supports": false
+    }
+  ]
+}
