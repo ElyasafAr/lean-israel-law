@@ -1,0 +1,71 @@
+{
+  "source": "R3099011L788:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "מי שהוא בעל אדמה חקלאית שהיא בתחום העיריה ושטחה שני דונם לפחות ואינה מוחזקת על ידי אחר",
+  "effect": "A person who owns agricultural land within the municipality, of at least 2 dunams and not held by another, is a farmer under paragraph (1).",
+  "limits": "Covers only the ownership limb of paragraph (1) of the definition of 'farmer' in §151, as used in this chapter (בסימן זה). Assumes the land qualifies as 'agricultural land' under the separate definition (used for an orchard, nursery, livestock, crops, flowers or forestry). Paragraph (2), which covers a person who cultivated the land for one year before the last council election, is omitted. The exclusion of a building not used for farming (§269) is handled by the netAreaDunam fact, which must already exclude that building area. Area is recorded in whole dunams, so fractional dunams below 2 cannot be represented. The Hebrew 'בעל' (owner) and 'מוחזקת על ידי אחר' (held by another) are not defined in this passage, so the reading that a tenant holding the land defeats ownership is an interpretation. No other chapter rules are considered.",
+  "facts": {
+    "ownsAgriLandInMunicipality": "Bool",
+    "netAreaDunam": "Nat",
+    "heldByOther": "Bool"
+  },
+  "when": "ownsAgriLandInMunicipality and netAreaDunam >= 2 and not heldByOther",
+  "requires": "ownsAgriLandInMunicipality",
+  "examples": [
+    {
+      "input": {
+        "ownsAgriLandInMunicipality": true,
+        "netAreaDunam": 2,
+        "heldByOther": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsAgriLandInMunicipality": true,
+        "netAreaDunam": 1,
+        "heldByOther": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsAgriLandInMunicipality": true,
+        "netAreaDunam": 5,
+        "heldByOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsAgriLandInMunicipality": false,
+        "netAreaDunam": 5,
+        "heldByOther": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsAgriLandInMunicipality": true,
+        "netAreaDunam": 3,
+        "heldByOther": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsAgriLandInMunicipality": true,
+        "netAreaDunam": 0,
+        "heldByOther": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsAgriLandInMunicipality": true,
+        "netAreaDunam": 10,
+        "heldByOther": false
+      },
+      "supports": true
+    }
+  ]
+}
