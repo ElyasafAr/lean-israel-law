@@ -1,0 +1,79 @@
+{
+  "source": "R3088468L1052:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "רשאי להמשיך בהפעלתו אף בלא היתר לפי חוק זה",
+  "effect": "An existing active emission source may keep operating without a permit under this law while its permit application is pending and before the cutoff date.",
+  "limits": "Assumes the source was lawfully operating before commencement under a business license or a Ministry order, and that the activity is listed in the third schedule. The per-activity application deadlines in §95(א)(1)-(5) are reduced to a single true/false input (appliedByDeadline). The earlier-of rule for multi-activity sources (§95(ב)(2)) and the conditions attached to continued operation are not modeled. The power-station exception in §95(ג)-(ד) and the Supervisor's power under §95(ב)(3) are excluded. Facts are simplified to Booleans. A failed test leaves other grounds open.",
+  "facts": {
+    "activeSource": "Bool",
+    "appliedByDeadline": "Bool",
+    "supervisorDecided": "Bool",
+    "beforeCutoff": "Bool"
+  },
+  "when": "activeSource and appliedByDeadline and not supervisorDecided and beforeCutoff",
+  "requires": "appliedByDeadline",
+  "examples": [
+    {
+      "input": {
+        "activeSource": true,
+        "appliedByDeadline": true,
+        "supervisorDecided": false,
+        "beforeCutoff": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeSource": false,
+        "appliedByDeadline": true,
+        "supervisorDecided": false,
+        "beforeCutoff": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeSource": true,
+        "appliedByDeadline": false,
+        "supervisorDecided": false,
+        "beforeCutoff": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeSource": true,
+        "appliedByDeadline": true,
+        "supervisorDecided": true,
+        "beforeCutoff": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeSource": true,
+        "appliedByDeadline": true,
+        "supervisorDecided": false,
+        "beforeCutoff": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeSource": false,
+        "appliedByDeadline": false,
+        "supervisorDecided": false,
+        "beforeCutoff": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeSource": true,
+        "appliedByDeadline": true,
+        "supervisorDecided": true,
+        "beforeCutoff": false
+      },
+      "supports": false
+    }
+  ]
+}
