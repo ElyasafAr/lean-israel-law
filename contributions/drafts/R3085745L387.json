@@ -1,0 +1,88 @@
+{
+  "source": "R3085745L387:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "הוא סולק שסלק 20 אחוזים או יותר ממספר העסקאות בכרטיסי חיוב שנסלקו בישראל על ידי סולקים או מסכום התמורה הכולל ששולם לספקים בישראל על ידי סולקים, בשנה הקלנדרית הקודמת",
+  "effect": "A supervised clearing entity whose prior-year share of card transactions or supplier-paid amount reaches 20 percent must be on the large-scope clearing list.",
+  "limits": "Applies only to the entity's own share under §29(א)(1). Does not model Minister-directed aggregation of affiliates (paragraphs (א) to (ג) of (1)), which could raise a share but is not needed for this sufficient condition. Assumes percentages are whole numbers and that 20 means at least 20, with no rounding rule stated in the text. Assumes the entity is a 'סולק' under §29(ג). Does not cover the publication timing or the Reshumot and website duties in §29(א) and (ב). Does not model any exemption outside this section. Share is measured over the previous calendar year. A failed test leaves other grounds open.",
+  "facts": {
+    "supervised": "Bool",
+    "isSulek": "Bool",
+    "cardTxCountSharePct": "Nat",
+    "cardAmountSharePct": "Nat"
+  },
+  "when": "supervised and isSulek and (cardTxCountSharePct >= 20 or cardAmountSharePct >= 20)",
+  "requires": "isSulek",
+  "examples": [
+    {
+      "input": {
+        "supervised": true,
+        "isSulek": true,
+        "cardTxCountSharePct": 20,
+        "cardAmountSharePct": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervised": true,
+        "isSulek": true,
+        "cardTxCountSharePct": 19,
+        "cardAmountSharePct": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervised": true,
+        "isSulek": true,
+        "cardTxCountSharePct": 5,
+        "cardAmountSharePct": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervised": true,
+        "isSulek": true,
+        "cardTxCountSharePct": 0,
+        "cardAmountSharePct": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervised": false,
+        "isSulek": true,
+        "cardTxCountSharePct": 30,
+        "cardAmountSharePct": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervised": true,
+        "isSulek": false,
+        "cardTxCountSharePct": 30,
+        "cardAmountSharePct": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervised": true,
+        "isSulek": true,
+        "cardTxCountSharePct": 0,
+        "cardAmountSharePct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervised": true,
+        "isSulek": true,
+        "cardTxCountSharePct": 100,
+        "cardAmountSharePct": 100
+      },
+      "supports": true
+    }
+  ]
+}
