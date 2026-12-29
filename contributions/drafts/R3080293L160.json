@@ -1,0 +1,70 @@
+{
+  "source": "R3080293L160:20400b455e64c11f040d8b3d0a6c38d23b2632a5892267b403887351f8a4dcaf",
+  "quote": "אם סורבו בחשבון הבנק הקולט שיקים שסורבו קודם לכן בחשבון הבנק המקורי, לא יימנו שיקים אלה בידי הבנק הקולט לעניין [[סעיפים 2(א) ו-(א1)]] [[ו-3א1(ב)(1)]]",
+  "effect": "A cheque bounced first at the original bank is not counted by the receiving bank for the limit rules of §2(a), §2(a1) and §3א1(b)(1) during the transition period.",
+  "limits": "Assumes the customer's activity was transferred under section 5ב1 of the Banking (Customer Service) Law and that the transition period set by the Governor has not ended; the end date is not in this passage. The passage does not state whether 'earlier' means before the transfer or at any earlier time, so the bouncedAtOriginalFirst fact is a reading. This draft covers only the not-counting step; sections 2, 2(a1) and 3א1(b)(1) are not reproduced and their thresholds are not modelled. Omitted: §15א(א)(2) and (3) (Bank of Israel disclosure and account-publication rules), §15א(ב) (the receiving bank treated as drawee under the Cheque Clearing Law section 5ב(א)(1)), and the definitions in §15א(ג) beyond the bank-role terms. The meaning of 'counted' is taken as not included in the counts those sections use. A failed test leaves other grounds open.",
+  "facts": {
+    "transferred": "Bool",
+    "inTransitionPeriod": "Bool",
+    "bouncedAtOriginalFirst": "Bool",
+    "bouncedAtReceiving": "Bool"
+  },
+  "when": "transferred and inTransitionPeriod and bouncedAtOriginalFirst and bouncedAtReceiving",
+  "requires": "bouncedAtReceiving",
+  "examples": [
+    {
+      "input": {
+        "transferred": true,
+        "inTransitionPeriod": true,
+        "bouncedAtOriginalFirst": true,
+        "bouncedAtReceiving": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transferred": false,
+        "inTransitionPeriod": true,
+        "bouncedAtOriginalFirst": true,
+        "bouncedAtReceiving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferred": true,
+        "inTransitionPeriod": false,
+        "bouncedAtOriginalFirst": true,
+        "bouncedAtReceiving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferred": true,
+        "inTransitionPeriod": true,
+        "bouncedAtOriginalFirst": false,
+        "bouncedAtReceiving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferred": true,
+        "inTransitionPeriod": true,
+        "bouncedAtOriginalFirst": true,
+        "bouncedAtReceiving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transferred": false,
+        "inTransitionPeriod": false,
+        "bouncedAtOriginalFirst": false,
+        "bouncedAtReceiving": false
+      },
+      "supports": false
+    }
+  ]
+}
