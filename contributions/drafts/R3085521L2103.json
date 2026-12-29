@@ -1,0 +1,63 @@
+{
+  "source": "R3085521L2103:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "תנאי הבטיחות במחסן ייבדקו, אחת לשנה לפחות, בידי מהנדס בטיחות.",
+  "effect": "The storage fails the annual safety-inspection requirement of §22(ד).",
+  "limits": "Assumes the storage is a council storage covered by these regulations (councilStorage). monthsSinceSafetyInspection counts whole months since the last inspection by a safety engineer. A storage never inspected is not covered because no fact models that case. Does not decide what counts as an inspection, whether the engineer must be licensed, or what follows from non-compliance. Reads 'אחת לשנה לפחות' as a maximum gap of 12 months. A failed test leaves other grounds open.",
+  "facts": {
+    "councilStorage": "Bool",
+    "monthsSinceSafetyInspection": "Nat"
+  },
+  "when": "councilStorage and monthsSinceSafetyInspection > 12",
+  "requires": "monthsSinceSafetyInspection > 0",
+  "examples": [
+    {
+      "input": {
+        "councilStorage": true,
+        "monthsSinceSafetyInspection": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilStorage": true,
+        "monthsSinceSafetyInspection": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilStorage": true,
+        "monthsSinceSafetyInspection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilStorage": true,
+        "monthsSinceSafetyInspection": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilStorage": true,
+        "monthsSinceSafetyInspection": 18
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilStorage": false,
+        "monthsSinceSafetyInspection": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilStorage": false,
+        "monthsSinceSafetyInspection": 13
+      },
+      "supports": false
+    }
+  ]
+}
