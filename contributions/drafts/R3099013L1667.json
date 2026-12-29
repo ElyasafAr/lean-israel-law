@@ -1,0 +1,95 @@
+{
+  "source": "R3099013L1667:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(א) בקשה לפי [[סעיף 6]] לביצוע משכנתה על דירת מגורים המשמשת למגורים של יחיד או למימוש משכון על זכויות לגבי דירת מגורים כאמור (בסעיף זה - משכנתה), לא תוגש ללשכת ההוצאה לפועל אלא אם כן חלפו שישה חודשים מהמועד כמפורט להלן:\n:: (1) אם נקבע בהסכם ההלוואה המובטח במשכנתה כי החוב ייפרע בתשלומים - ממועד התשלום הראשון שלא שולם בידי החייב, והתשלום האמור לא שולם עד תום ששת החודשים האמורים; לענין זה תשלום ששולם בתוך ששת החודשים האמורים ייזקף על חשבון התשלום הראשון שלא שולם בידי החייב;\n:: (2) אם לא נקבע בהסכם ההלוואה המובטח במשכנתה כי החוב ייפרע בתשלומים - מהמועד שבו היה על החייב לפרוע את החוב שלהבטחת פירעונו נרשמה המשכנתה, והחוב לא נפרע במלואו עד תום ששת החודשים האמורים.",
+  "effect": "אסור להגיש עדיין את הבקשה ללשכת ההוצאה לפועל.",
+  "limits": "נבדק רק סעיף קטן (א), במסלול של פסקה (1). homeMortgageRequest מציין בקשה לביצוע משכנתה על דירת מגורים המשמשת למגורים של יחיד, או למימוש משכון על זכויות לגביה. loanPaidInInstalments מציין שנקבע בהסכם ההלוואה שהחוב ייפרע בתשלומים. testedDay הוא היום הנבדק, ו-sixMonthsEndDay היום האחרון של שישה חודשים ממועד התשלום הראשון שלא שולם, באותו מניין; תשלום ששולם בתוך התקופה נזקף על חשבון אותו תשלום ראשון, ואם כיסה אותו, המועד מחושב מחדש. immediateEnforcementGround מציין אחד המקרים שבסעיף קטן (ג), המאפשרים בקשה מיידית. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "homeMortgageRequest": "Bool",
+    "loanPaidInInstalments": "Bool",
+    "testedDay": "Nat",
+    "sixMonthsEndDay": "Nat",
+    "immediateEnforcementGround": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "homeMortgageRequest and loanPaidInInstalments and (testedDay <= sixMonthsEndDay) and not immediateEnforcementGround and not otherArrangement",
+  "requires": "homeMortgageRequest",
+  "examples": [
+    {
+      "input": {
+        "homeMortgageRequest": true,
+        "loanPaidInInstalments": true,
+        "testedDay": 300,
+        "sixMonthsEndDay": 300,
+        "immediateEnforcementGround": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "homeMortgageRequest": false,
+        "loanPaidInInstalments": true,
+        "testedDay": 300,
+        "sixMonthsEndDay": 300,
+        "immediateEnforcementGround": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeMortgageRequest": true,
+        "loanPaidInInstalments": false,
+        "testedDay": 300,
+        "sixMonthsEndDay": 300,
+        "immediateEnforcementGround": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeMortgageRequest": true,
+        "loanPaidInInstalments": true,
+        "testedDay": 300,
+        "sixMonthsEndDay": 300,
+        "immediateEnforcementGround": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeMortgageRequest": true,
+        "loanPaidInInstalments": true,
+        "testedDay": 300,
+        "sixMonthsEndDay": 300,
+        "immediateEnforcementGround": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeMortgageRequest": true,
+        "loanPaidInInstalments": true,
+        "testedDay": 301,
+        "sixMonthsEndDay": 300,
+        "immediateEnforcementGround": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "homeMortgageRequest": true,
+        "loanPaidInInstalments": true,
+        "testedDay": 299,
+        "sixMonthsEndDay": 300,
+        "immediateEnforcementGround": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
