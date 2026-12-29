@@ -1,0 +1,150 @@
+{
+  "source": "R3099013L77:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "רשם הוצאה לפועל שתקופת כהונתו הסתיימה מחמת מינויו לרשם בית משפט או לשופט בית משפט, יהיה מוסמך לסיים דיון שהחל בו בתוך שלושה חודשים מיום שהסתיימה תקופת כהונתו כרשם הוצאה לפועל.",
+  "effect": "הרשם לשעבר מוסמך לסיים את הדיון ביום הנבדק.",
+  "limits": "startedByHim מציין שהדיון הנבדק הוא דיון שאותו רשם החל בו לפני שהסתיימה כהונתו, והוא טרם הסתיים. termEndedByAppointment מציין שכהונתו כרשם הוצאה לפועל הסתיימה מחמת מינוי. appointedCourtRegistrar מציין מינוי לרשם בית משפט, ו-appointedJudge מינוי לשופט בית משפט; די באחד. testedDay, termEndDay ו-threeMonthsEndDay הם מספרי ימים מאותה נקודת מוצא: היום הנבדק, יום סיום הכהונה, והיום האחרון של שלושת החודשים מאותו יום, כפי שחושב מחוץ למודל. סיום כהונה מסיבה אחרת אינו נכלל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "startedByHim": "Bool",
+    "termEndedByAppointment": "Bool",
+    "appointedCourtRegistrar": "Bool",
+    "appointedJudge": "Bool",
+    "testedDay": "Nat",
+    "termEndDay": "Nat",
+    "threeMonthsEndDay": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "startedByHim and termEndedByAppointment and ((appointedCourtRegistrar or appointedJudge) and testedDay >= termEndDay and testedDay <= threeMonthsEndDay) and not otherArrangement",
+  "requires": "startedByHim",
+  "examples": [
+    {
+      "input": {
+        "startedByHim": true,
+        "termEndedByAppointment": true,
+        "appointedCourtRegistrar": false,
+        "appointedJudge": true,
+        "testedDay": 190,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedByHim": false,
+        "termEndedByAppointment": true,
+        "appointedCourtRegistrar": false,
+        "appointedJudge": true,
+        "testedDay": 190,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedByHim": true,
+        "termEndedByAppointment": false,
+        "appointedCourtRegistrar": false,
+        "appointedJudge": true,
+        "testedDay": 190,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedByHim": true,
+        "termEndedByAppointment": true,
+        "appointedCourtRegistrar": false,
+        "appointedJudge": true,
+        "testedDay": 190,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedByHim": true,
+        "termEndedByAppointment": true,
+        "appointedCourtRegistrar": false,
+        "appointedJudge": false,
+        "testedDay": 190,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedByHim": true,
+        "termEndedByAppointment": true,
+        "appointedCourtRegistrar": true,
+        "appointedJudge": false,
+        "testedDay": 190,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedByHim": true,
+        "termEndedByAppointment": true,
+        "appointedCourtRegistrar": false,
+        "appointedJudge": true,
+        "testedDay": 191,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startedByHim": true,
+        "termEndedByAppointment": true,
+        "appointedCourtRegistrar": false,
+        "appointedJudge": true,
+        "testedDay": 189,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedByHim": true,
+        "termEndedByAppointment": true,
+        "appointedCourtRegistrar": false,
+        "appointedJudge": true,
+        "testedDay": 100,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startedByHim": true,
+        "termEndedByAppointment": true,
+        "appointedCourtRegistrar": false,
+        "appointedJudge": true,
+        "testedDay": 99,
+        "termEndDay": 100,
+        "threeMonthsEndDay": 190,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
