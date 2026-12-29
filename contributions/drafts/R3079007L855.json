@@ -1,0 +1,87 @@
+{
+  "source": "R3079007L855:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "לא יתנה ולא יקבל עורך דין שכר גבוה ממנו, אלא ברשות שניתנה על ידי הועד המחוזי לענין מסויים",
+  "effect": "A fee above the set maximum tariff for a service is barred absent District Committee permission for that matter.",
+  "limits": "Applies only to services for which the Minister of Justice has required a maximum tariff by regulations and the National Council has set one. Treats the maximum as a per-service cap on the total fee, in the same units as the tariff. Assumes the permission is a permission for a specific matter, as the quote says; this draft does not check whether a given permission was validly granted. Does not decide the consequences: §86 makes breach a disciplinary offence and §87 gives the client a right to recover the excess, which are separate rules. §84(c) and other tariff rules are not applied. The quote is the operative prohibition; the regulation-making steps in the first sentence are assumed to have occurred. A failed test leaves other grounds open.",
+  "facts": {
+    "tariffSet": "Bool",
+    "maxTariff": "Nat",
+    "fee": "Nat",
+    "districtPermission": "Bool",
+    "feeAgreed": "Bool"
+  },
+  "when": "tariffSet and feeAgreed and fee > maxTariff and not districtPermission",
+  "requires": "feeAgreed",
+  "examples": [
+    {
+      "input": {
+        "tariffSet": true,
+        "maxTariff": 1000,
+        "fee": 1500,
+        "districtPermission": false,
+        "feeAgreed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "maxTariff": 1000,
+        "fee": 1001,
+        "districtPermission": false,
+        "feeAgreed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "maxTariff": 1000,
+        "fee": 1000,
+        "districtPermission": false,
+        "feeAgreed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "maxTariff": 1000,
+        "fee": 900,
+        "districtPermission": false,
+        "feeAgreed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "maxTariff": 1000,
+        "fee": 1500,
+        "districtPermission": true,
+        "feeAgreed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tariffSet": false,
+        "maxTariff": 0,
+        "fee": 1500,
+        "districtPermission": false,
+        "feeAgreed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tariffSet": true,
+        "maxTariff": 1000,
+        "fee": 1500,
+        "districtPermission": false,
+        "feeAgreed": false
+      },
+      "supports": false
+    }
+  ]
+}
