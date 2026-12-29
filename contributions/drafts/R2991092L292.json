@@ -1,0 +1,106 @@
+{
+  "source": "R2991092L292:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "יובאו בדוח התקופתי בצירוף חוות דעת רואה החשבון המבקר נתוני פרופורמה אלה",
+  "effect": "The periodic report must include the proforma data for this event unless the company uses an alternative reporting route.",
+  "limits": "Assumes the event meets the §1 definition of a proforma event; that definition is not in this section, so isProformaEvent is an input. Models §9א(א) with the company's election under (א1) (immediate report within 90 days, or the quarterly report for the period, whichever is earlier) and under (ד1) (acquiree financial statements in place of proforma data, which applies only to a shell-company acquirer) as one fact, usesAlternativeReport. The caller must set that fact correctly. 'Very likely' (קרוב לוודאי) and 'material conditions' (תנאים מהותיים) are judgments captured as Bool inputs. Does not model the chairman's power to order proforma data without an event (ב), extensions (ג), waivers or conditions (ד), the shell-company route in (6) that substitutes other statements, the (ה) demand for acquiree statements, the auditor opinion requirement, or the table format in (א2). A failed test leaves other grounds open.",
+  "facts": {
+    "isProformaEvent": "Bool",
+    "occurredInReportYear": "Bool",
+    "afterBalanceSheetDate": "Bool",
+    "likelyCompletedWithin3Months": "Bool",
+    "materialCompletionConditions": "Bool",
+    "usesAlternativeReport": "Bool"
+  },
+  "when": "isProformaEvent and occurredInReportYear and (afterBalanceSheetDate or likelyCompletedWithin3Months) and not materialCompletionConditions and not usesAlternativeReport",
+  "requires": "occurredInReportYear",
+  "examples": [
+    {
+      "input": {
+        "isProformaEvent": true,
+        "occurredInReportYear": true,
+        "afterBalanceSheetDate": true,
+        "likelyCompletedWithin3Months": false,
+        "materialCompletionConditions": false,
+        "usesAlternativeReport": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isProformaEvent": true,
+        "occurredInReportYear": true,
+        "afterBalanceSheetDate": false,
+        "likelyCompletedWithin3Months": true,
+        "materialCompletionConditions": false,
+        "usesAlternativeReport": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isProformaEvent": true,
+        "occurredInReportYear": true,
+        "afterBalanceSheetDate": false,
+        "likelyCompletedWithin3Months": false,
+        "materialCompletionConditions": false,
+        "usesAlternativeReport": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProformaEvent": true,
+        "occurredInReportYear": true,
+        "afterBalanceSheetDate": true,
+        "likelyCompletedWithin3Months": false,
+        "materialCompletionConditions": true,
+        "usesAlternativeReport": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProformaEvent": true,
+        "occurredInReportYear": true,
+        "afterBalanceSheetDate": true,
+        "likelyCompletedWithin3Months": false,
+        "materialCompletionConditions": false,
+        "usesAlternativeReport": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProformaEvent": true,
+        "occurredInReportYear": false,
+        "afterBalanceSheetDate": true,
+        "likelyCompletedWithin3Months": false,
+        "materialCompletionConditions": false,
+        "usesAlternativeReport": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProformaEvent": false,
+        "occurredInReportYear": true,
+        "afterBalanceSheetDate": true,
+        "likelyCompletedWithin3Months": false,
+        "materialCompletionConditions": false,
+        "usesAlternativeReport": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isProformaEvent": true,
+        "occurredInReportYear": true,
+        "afterBalanceSheetDate": false,
+        "likelyCompletedWithin3Months": true,
+        "materialCompletionConditions": true,
+        "usesAlternativeReport": false
+      },
+      "supports": false
+    }
+  ]
+}
