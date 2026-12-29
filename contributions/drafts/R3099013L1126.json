@@ -1,0 +1,70 @@
+{
+  "source": "R3099013L1126:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "קבע רשם ההוצאה לפועל כי החייב אינו מוגבל באמצעים, רשאי הוא לקבוע כי ההגבלות שהוטלו על החייב בצו הביניים, כולן או מקצתן, יעמדו בתוקפן כל עוד לא נפרע החוב או לתקופה שיקבע, אם ראה כי החייב עלול לסכל את פרעון החוב או כי הדבר דרוש מטעם אחר להבטחת תשלום החוב.",
+  "effect": "The registrar may keep the interim-order restrictions in force for this debtor.",
+  "limits": "Applies only after the registrar has found the debtor is not means-restricted (§69ט). The power is discretionary (רשאי): the rule permits continuation but does not require it. The effect covers only the power to continue restrictions; it does not model whether all or only some restrictions continue, the duration (until payment or a set period), or the reasons the registrar must record. 'Frustrate payment' (לסכל את פרעון החוב) is a judgment the registrar makes; the draft treats it as a Bool input and does not define it. 'Another reason required to secure payment' is an open-ended category, also a Bool input. Does not model §69י (cancellation of a means-restricted declaration) or §69י1. Assumes the restrictions were imposed in an interim order. A failed test leaves other grounds for continuing restrictions open.",
+  "facts": {
+    "registrarFoundNotRestricted": "Bool",
+    "interimOrderRestrictions": "Bool",
+    "debtorMayFrustrate": "Bool",
+    "otherSecurityNeed": "Bool"
+  },
+  "when": "registrarFoundNotRestricted and interimOrderRestrictions and (debtorMayFrustrate or otherSecurityNeed)",
+  "requires": "debtorMayFrustrate or otherSecurityNeed",
+  "examples": [
+    {
+      "input": {
+        "registrarFoundNotRestricted": true,
+        "interimOrderRestrictions": true,
+        "debtorMayFrustrate": true,
+        "otherSecurityNeed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarFoundNotRestricted": true,
+        "interimOrderRestrictions": true,
+        "debtorMayFrustrate": false,
+        "otherSecurityNeed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarFoundNotRestricted": true,
+        "interimOrderRestrictions": true,
+        "debtorMayFrustrate": false,
+        "otherSecurityNeed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarFoundNotRestricted": false,
+        "interimOrderRestrictions": true,
+        "debtorMayFrustrate": true,
+        "otherSecurityNeed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarFoundNotRestricted": true,
+        "interimOrderRestrictions": false,
+        "debtorMayFrustrate": true,
+        "otherSecurityNeed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarFoundNotRestricted": true,
+        "interimOrderRestrictions": true,
+        "debtorMayFrustrate": true,
+        "otherSecurityNeed": true
+      },
+      "supports": true
+    }
+  ]
+}
