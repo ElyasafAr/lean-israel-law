@@ -1,0 +1,63 @@
+{
+  "source": "R3099028L1799:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "(א) אם הכנסתו השנתית אינה עולה על 100,000,000 שקלים חדשים",
+  "effect": "For an authorized provider not in its first year of operation with annual income of at most 100,000,000 NIS, the basic amount is 230,000 NIS plus 1.3% of annual income.",
+  "limits": "Uses the unindexed 100,000,000 NIS threshold from the statutory text. The Wikisource annotations give indexed 2026 figures (120,072,080 NIS threshold; 230,000 shown as 276,170), and this text alone does not settle which figure is operative; unresolved. Covers only clause (2)(א) of the 'basic amount' definition. Omitted: clause (1) for a provider in its first year of activity (fixed amount), clause (2)(ב) for income above the threshold, and how 'ספק מורשה' status is established (defined elsewhere). 'Annual income' is defined as the provider's income in the financial year before the violation, with a fallback to information given under the law when no annual report was filed; the fact is taken as given. The 'violationInFirstYear' fact stands for the first-year condition in clause (1). Says nothing about the penalty amount actually imposed.",
+  "facts": {
+    "isAuthorizedProvider": "Bool",
+    "violationInFirstYear": "Bool",
+    "annualIncomeNis": "Nat"
+  },
+  "when": "isAuthorizedProvider and not violationInFirstYear and annualIncomeNis <= 100000000",
+  "requires": "isAuthorizedProvider",
+  "examples": [
+    {
+      "input": {
+        "isAuthorizedProvider": true,
+        "violationInFirstYear": false,
+        "annualIncomeNis": 100000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAuthorizedProvider": true,
+        "violationInFirstYear": false,
+        "annualIncomeNis": 100000001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuthorizedProvider": true,
+        "violationInFirstYear": false,
+        "annualIncomeNis": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isAuthorizedProvider": true,
+        "violationInFirstYear": true,
+        "annualIncomeNis": 50000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuthorizedProvider": false,
+        "violationInFirstYear": false,
+        "annualIncomeNis": 50000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isAuthorizedProvider": true,
+        "violationInFirstYear": false,
+        "annualIncomeNis": 250000000
+      },
+      "supports": false
+    }
+  ]
+}
