@@ -1,0 +1,79 @@
+{
+  "source": "R3098761L762:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "לא יוציא מנהל לשכת ההוצאה לפועל את המעוקלים מחצרי החייב או מחצרי הצד השלישי המחזיק בו, לפני שחלפו 14 ימים מיום השארתם, אלא אם כן הורה רשם ההוצאה לפועל אחרת.",
+  "effect": "Seized goods left on the debtor's or a third party's premises may not be removed yet.",
+  "limits": "Applies only where the manager left the seized goods in place under §40(ב1), at the debtor's premises or at premises of a third party holding them. Assumes 14 days are counted from the day after the goods were left, which the text does not settle. Assumes 'removal' means taking the goods out of those premises. Does not cover goods moved to other storage under §40(ב), goods left in place under §40(ג), or the six-month deemed-cancellation rule in §40(ו). Does not address whether the registrar may issue an order without notice to the parties. A failed test leaves other grounds open.",
+  "facts": {
+    "seizedGoods": "Bool",
+    "leftOnPremises": "Bool",
+    "daysSinceLeft": "Nat",
+    "registrarOrderedOtherwise": "Bool"
+  },
+  "when": "seizedGoods and leftOnPremises and daysSinceLeft < 14 and not registrarOrderedOtherwise",
+  "requires": "seizedGoods and leftOnPremises",
+  "examples": [
+    {
+      "input": {
+        "seizedGoods": true,
+        "leftOnPremises": true,
+        "daysSinceLeft": 5,
+        "registrarOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedGoods": true,
+        "leftOnPremises": true,
+        "daysSinceLeft": 13,
+        "registrarOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedGoods": true,
+        "leftOnPremises": true,
+        "daysSinceLeft": 14,
+        "registrarOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedGoods": true,
+        "leftOnPremises": true,
+        "daysSinceLeft": 30,
+        "registrarOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedGoods": true,
+        "leftOnPremises": true,
+        "daysSinceLeft": 5,
+        "registrarOrderedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedGoods": true,
+        "leftOnPremises": false,
+        "daysSinceLeft": 5,
+        "registrarOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedGoods": false,
+        "leftOnPremises": true,
+        "daysSinceLeft": 5,
+        "registrarOrderedOtherwise": false
+      },
+      "supports": false
+    }
+  ]
+}
