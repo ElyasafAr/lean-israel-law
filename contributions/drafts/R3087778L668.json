@@ -1,0 +1,97 @@
+{
+  "source": "R3087778L668:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "בית המשפט רשאי, מטעמים מיוחדים, לתת סעד זמני ארעי במעמד צד אחד, אם שוכנע, על בסיס ראיות מספקות, כי קיים חשש סביר שהעיכוב שייגרם כתוצאה מקיום הדיון במעמד בעלי הדין או הבאת הבקשה לידיעת המשיב תסכל את מטרת הסעד הזמני או תגרום למבקש נזק חמור",
+  "effect": "The court may grant this interim remedy without hearing the respondent.",
+  "limits": "Models only the ex parte discretion in §97(א), for a request for an interim remedy other than an attachment order or evidence-seizure order. Attachment and evidence-seizure orders fall under §97(ג), which sets a different default, so they are excluded by the attachmentOrEvidenceSeizure fact. 'Special reasons', 'sufficient evidence' and the frustration-or-grave-harm alternatives are judicial findings; each is reduced to one Bool input and the draft does not check how a court assesses them. The 'or' between frustration and grave harm is collapsed into frustrationRisk. Does not cover the notice duty in §97(ד) (3 days), the hearing deadline in §97(ה) (14 days), the one-sided order's duration in §97(ב), or expiry under §100. Assumes a request has been filed (requestPending). Reads the text as amended by Tash\"f-2 (pinned revision); earlier wording not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "specialReasons": "Bool",
+    "evidenceSufficient": "Bool",
+    "frustrationRisk": "Bool",
+    "attachmentOrEvidenceSeizure": "Bool",
+    "requestPending": "Bool"
+  },
+  "when": "specialReasons and evidenceSufficient and frustrationRisk and not attachmentOrEvidenceSeizure and requestPending",
+  "requires": "requestPending",
+  "examples": [
+    {
+      "input": {
+        "specialReasons": true,
+        "evidenceSufficient": true,
+        "frustrationRisk": true,
+        "attachmentOrEvidenceSeizure": false,
+        "requestPending": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialReasons": false,
+        "evidenceSufficient": true,
+        "frustrationRisk": true,
+        "attachmentOrEvidenceSeizure": false,
+        "requestPending": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialReasons": true,
+        "evidenceSufficient": false,
+        "frustrationRisk": true,
+        "attachmentOrEvidenceSeizure": false,
+        "requestPending": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialReasons": true,
+        "evidenceSufficient": true,
+        "frustrationRisk": false,
+        "attachmentOrEvidenceSeizure": false,
+        "requestPending": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialReasons": true,
+        "evidenceSufficient": true,
+        "frustrationRisk": true,
+        "attachmentOrEvidenceSeizure": true,
+        "requestPending": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialReasons": true,
+        "evidenceSufficient": true,
+        "frustrationRisk": true,
+        "attachmentOrEvidenceSeizure": false,
+        "requestPending": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "specialReasons": true,
+        "evidenceSufficient": true,
+        "frustrationRisk": true,
+        "attachmentOrEvidenceSeizure": false,
+        "requestPending": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "specialReasons": false,
+        "evidenceSufficient": false,
+        "frustrationRisk": false,
+        "attachmentOrEvidenceSeizure": false,
+        "requestPending": false
+      },
+      "supports": false
+    }
+  ]
+}
