@@ -11,7 +11,7 @@ from validation import ROOT
 class OverlapEvidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with ZipFile(ROOT/"site-src/consequences-evidence.zip") as z:
+        with ZipFile(ROOT/"contributions/history/10639.zip") as z:
             cls.audit = json.loads(z.read("audit.json"))
             cls.review = cls.audit["overlaps"]
             cls.inputs = {r["proof"]:r for r in json.loads(z.read("opponents.json"))["pairs"]

@@ -11,7 +11,7 @@ from validation import ROOT
 class PracticeEvidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with ZipFile(ROOT / "site-src/consequences-evidence.zip") as z:
+        with ZipFile(ROOT / "contributions/history/10639.zip") as z:
             cls.gaps = json.loads(z.read("gap-review.json"))
             cls.review = json.loads(z.read("practice-review.json"))
             cls.cases = cls.review["cases"]

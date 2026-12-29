@@ -110,7 +110,7 @@ def features(d):
     return fs
 
 
-def select(drafts, modes, polarities):
+def select(drafts, modes, polarities, *, followup_keys=None):
     index = defaultdict(list)
     vocab = {}
     sources = defaultdict(list)
@@ -124,11 +124,15 @@ def select(drafts, modes, polarities):
     line = {k:int(k.split("L")[1]) for k in drafts}
     src = {k:k.split("L")[0] for k in drafts}
     # Freeze the pre-review nominations. Additional comparisons never displace them.
-    _, _, edges = read_catalog(drafts)
-    wave = json.loads((DIRECTORY/"wave.json").read_bytes())
-    unmatched = drafts.keys() - {e[f] for e in edges if not e["atom"].startswith(("ydeep.","zwave.") + PAIR_STAGES + NEW_STAGES)
-                                 for f in ("winner","loser")}
-    unmatched.update(wave["revised"])
+    if followup_keys is None:
+        _, _, edges = read_catalog(drafts)
+        wave = json.loads((DIRECTORY/"wave.json").read_bytes())
+        unmatched = drafts.keys() - {e[f] for e in edges if not e["atom"].startswith(("ydeep.","zwave.") + PAIR_STAGES + NEW_STAGES)
+                                     for f in ("winner","loser")}
+        unmatched.update(wave["revised"])
+    else:
+        unmatched = set(followup_keys)
+        require(unmatched <= drafts.keys(), "Unknown follow-up key")
     choices = defaultdict(list)
     alternatives = {}
     for k in drafts:

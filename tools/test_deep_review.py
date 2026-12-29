@@ -11,7 +11,7 @@ from validation import ROOT
 class FollowupEvidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with ZipFile(ROOT/"site-src/consequences-evidence.zip") as z:
+        with ZipFile(ROOT/"contributions/history/10639.zip") as z:
             cls.gaps = json.loads(z.read("gap-review.json"))
             cls.followup = json.loads(z.read("deep-review.json"))
             cls.lean = z.read("DeepReview.lean").decode().split("namespace DeepReview\n", 1)[1]

@@ -1,5 +1,6 @@
 """Regression checks for the published snapshot and optional solver."""
 import json
+from hashlib import sha256
 from collections import Counter
 from importlib.util import find_spec
 import unittest
@@ -18,8 +19,8 @@ class PublishedAudit(unittest.TestCase):
             screen = json.loads(z.read("screen.json"))
             self.assertEqual(report["screen"], screen)
             self.assertEqual(report["revision"], screen["revision"])
-            self.assertEqual(z.read("README.md"), (ROOT/"contributions/consequences/README.md").read_bytes())
-            self.assertEqual(screen["total_pairs"], 10639*10638//2)
+            self.assertEqual(z.read("README.md"), (ROOT/"contributions/expansion29/README.md").read_bytes())
+            self.assertEqual(screen["total_pairs"], 15013*15012//2)
             self.assertEqual(screen["total_pairs"], screen["independent_by_name"] + screen["shared_pairs"])
             self.assertEqual(screen["shared_pairs"], sum(screen["patterns"].values()))
             self.assertEqual(screen["direct_pairs"], z.read("pairs.csv").count(b"\n")-1)
@@ -32,16 +33,18 @@ class PublishedAudit(unittest.TestCase):
             stats = json.loads(z.read("discovery.json"))["summary"]
             self.assertEqual(report["discovery"], stats)
             self.assertEqual(stats["unknown"], 0)
-            self.assertEqual(stats["mutations"], {"covered":5966, "equivalent":72})
-            self.assertEqual(stats["examples"], 73860)
+            self.assertEqual(stats["mutations"], {"covered":7375, "equivalent":85})
+            self.assertEqual(stats["examples"], 101278)
             self.assertEqual(sum(z.read(f"Rules{i:02}.lean").count(b"theorem necessary ")
-                                 for i in range(1,28)), 10639)
+                                 for i in range(1,39)), 15013)
 
     def test_report_matches_standalone_evidence(self):
-        site = ROOT / "site-src"
-        report = (site / "consequences-data.json").read_bytes()
-        with ZipFile(site / "consequences-evidence.zip") as z:
-            self.assertEqual(z.read("audit.json"), report)
+        # Test the published 10,639-rule cohort against its immutable archive.
+        site = ROOT / "contributions/history"
+        with ZipFile(site / "10639.zip") as z:
+            report = z.read("audit.json")
+            self.assertEqual(sha256(report).hexdigest(),
+                             "e6b5bea066185e06bba6aaa0e51fb51221123b5719dbb2b1afad7c4eb5d4b6a1")
             proofs = z.read("Consequences.lean").decode()
             scenarios = z.read("Scenarios.lean").decode()
             for name in ("panicThreshold", "paymentBoundary", "drainageExclusion",
@@ -112,7 +115,7 @@ class PublishedAudit(unittest.TestCase):
         for k in touched:
             self.assertEqual(data["rules"][k]["priorityAssessment"],
                              "compared" if k in active else "no_opposing_mapping")
-        with ZipFile(site/"consequences-evidence.zip") as z:
+        with ZipFile(site/"10639.zip") as z:
             self.assertEqual(z.read("Revisions.lean").count(b"theorem pair"),193*4)
             revisions = json.loads(z.read("revisions.json"))
             self.assertEqual(set(revisions["rules"]),set(wave["revised"]))

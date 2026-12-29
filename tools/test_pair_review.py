@@ -11,7 +11,7 @@ from validation import ROOT
 class PairReviewEvidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with ZipFile(ROOT / "site-src/consequences-evidence.zip") as z:
+        with ZipFile(ROOT / "contributions/history/10639.zip") as z:
             report = json.loads(z.read("audit.json"))
             cls.review = report["investigation"]
             cls.pairs = report["pairs"]
