@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L2084:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "כל סכום חוב המגיע לעירייה ישתלם לקופת העירייה לא יאוחר משלושה ימי עבודה לאחר גבייתו, ויירשם בספריה.",
+  "effect": "A collected municipal debt was deposited into the municipal treasury within the three-working-day deadline.",
+  "limits": "Covers only the treasury deposit deadline in the first clause. The recording duty (ויירשם בספריה) is not modeled. 'Working day' is not defined in this passage and is assumed to follow the general definition in the Ordinance. The workingDaysToDeposit fact is assumed to count working days from the collection date. The passage states no sanction for late deposit, so a failed test says nothing about consequences. Assumes the debt is owed to the municipality and was collected by the municipality or its agent. Does not address the collection tracks in §330ד to §330ו or whether a collection company's receipts are covered. Examples are fictional.",
+  "facts": {
+    "debtOwedToMunicipality": "Bool",
+    "debtCollected": "Bool",
+    "treasuryDeposited": "Bool",
+    "workingDaysToDeposit": "Nat"
+  },
+  "when": "debtOwedToMunicipality and debtCollected and treasuryDeposited and workingDaysToDeposit <= 3",
+  "requires": "treasuryDeposited",
+  "examples": [
+    {
+      "input": {
+        "debtOwedToMunicipality": true,
+        "debtCollected": true,
+        "treasuryDeposited": true,
+        "workingDaysToDeposit": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtOwedToMunicipality": true,
+        "debtCollected": true,
+        "treasuryDeposited": true,
+        "workingDaysToDeposit": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOwedToMunicipality": true,
+        "debtCollected": true,
+        "treasuryDeposited": true,
+        "workingDaysToDeposit": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtOwedToMunicipality": true,
+        "debtCollected": true,
+        "treasuryDeposited": true,
+        "workingDaysToDeposit": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtOwedToMunicipality": false,
+        "debtCollected": true,
+        "treasuryDeposited": true,
+        "workingDaysToDeposit": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOwedToMunicipality": true,
+        "debtCollected": false,
+        "treasuryDeposited": false,
+        "workingDaysToDeposit": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtOwedToMunicipality": true,
+        "debtCollected": true,
+        "treasuryDeposited": false,
+        "workingDaysToDeposit": 2
+      },
+      "supports": false
+    }
+  ]
+}
