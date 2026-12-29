@@ -1,0 +1,77 @@
+{
+  "source": "R3085521L2049:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "רשאי מנהל רכש ואספקה לרכוש טובין ללא אישור מאת ועדת רכש ובלאי",
+  "effect": "The procurement manager may buy these goods without prior committee approval.",
+  "limits": "The amount ceiling is the minimum in section 8(a) of the second schedule. This passage refers to that ceiling but does not state it, so the draft takes it as an input. 'Necessary' is the manager's own opinion (לדעתו), so the draft takes his judgment as an input and does not test whether it is reasonable. Covers goods (טובין) only, not services. Omits the committee-approved route in section 9(b)-(c), the reporting duty in 9(d), and the dispute rule in section 10. Treats the approved budget as a given fact. Does not address other laws, such as tender duties. A failed test leaves other grounds open.",
+  "facts": {
+    "purchaseIsGoods": "Bool",
+    "managerJudgesUrgent": "Bool",
+    "purchaseAmount": "Nat",
+    "minimumThreshold": "Nat",
+    "withinApprovedBudget": "Bool"
+  },
+  "when": "purchaseIsGoods and managerJudgesUrgent and purchaseAmount <= minimumThreshold and withinApprovedBudget",
+  "requires": "purchaseIsGoods",
+  "examples": [
+    {
+      "input": {
+        "purchaseIsGoods": true,
+        "managerJudgesUrgent": true,
+        "purchaseAmount": 800,
+        "minimumThreshold": 1000,
+        "withinApprovedBudget": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "purchaseIsGoods": true,
+        "managerJudgesUrgent": true,
+        "purchaseAmount": 1000,
+        "minimumThreshold": 1000,
+        "withinApprovedBudget": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "purchaseIsGoods": true,
+        "managerJudgesUrgent": true,
+        "purchaseAmount": 1001,
+        "minimumThreshold": 1000,
+        "withinApprovedBudget": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purchaseIsGoods": true,
+        "managerJudgesUrgent": false,
+        "purchaseAmount": 500,
+        "minimumThreshold": 1000,
+        "withinApprovedBudget": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purchaseIsGoods": true,
+        "managerJudgesUrgent": true,
+        "purchaseAmount": 500,
+        "minimumThreshold": 1000,
+        "withinApprovedBudget": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "purchaseIsGoods": false,
+        "managerJudgesUrgent": true,
+        "purchaseAmount": 500,
+        "minimumThreshold": 1000,
+        "withinApprovedBudget": true
+      },
+      "supports": false
+    }
+  ]
+}
