@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L463:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "והמשך הדיון במועד נדחה יתקיים בתוך ימים ספורים",
+  "effect": "The postponed continuation of an evidence hearing must be held within a few days, operationalized here as up to 7 days.",
+  "limits": "Covers only §64(ב) for a proceeding where evidence hearing has begun. 'ימים ספורים' is undefined; the 7-day threshold is my assumption, not statutory text. Calendar versus working days is unresolved. The phrase 'זולת אם נסיבות העניין מחייבות אחרת' is an open exception: circumstancesRequireOther is treated as a Bool, but the passage does not say who decides or what counts. 'ככלל' makes the court's duty to hold cross-examination immediately a general rule, not an absolute one; not modeled. The rule does not address §64(א), the consequences of a missed date, or whether a party may object. Assumes the postponed date is the one set after the hearing was postponed. A failed test leaves other grounds open.",
+  "facts": {
+    "evidenceStarted": "Bool",
+    "continuationPostponed": "Bool",
+    "circumstancesRequireOther": "Bool",
+    "daysUntilContinuation": "Nat"
+  },
+  "when": "evidenceStarted and continuationPostponed and not circumstancesRequireOther and daysUntilContinuation <= 7",
+  "requires": "evidenceStarted",
+  "examples": [
+    {
+      "input": {
+        "evidenceStarted": true,
+        "continuationPostponed": true,
+        "circumstancesRequireOther": false,
+        "daysUntilContinuation": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "evidenceStarted": true,
+        "continuationPostponed": true,
+        "circumstancesRequireOther": false,
+        "daysUntilContinuation": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "evidenceStarted": true,
+        "continuationPostponed": true,
+        "circumstancesRequireOther": false,
+        "daysUntilContinuation": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "evidenceStarted": true,
+        "continuationPostponed": true,
+        "circumstancesRequireOther": true,
+        "daysUntilContinuation": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "evidenceStarted": true,
+        "continuationPostponed": true,
+        "circumstancesRequireOther": true,
+        "daysUntilContinuation": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "evidenceStarted": false,
+        "continuationPostponed": true,
+        "circumstancesRequireOther": false,
+        "daysUntilContinuation": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "evidenceStarted": true,
+        "continuationPostponed": false,
+        "circumstancesRequireOther": false,
+        "daysUntilContinuation": 3
+      },
+      "supports": false
+    }
+  ]
+}
