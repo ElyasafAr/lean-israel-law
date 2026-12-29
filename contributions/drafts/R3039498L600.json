@@ -1,0 +1,79 @@
+{
+  "source": "R3039498L600:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "משתמש בנתוני אשראי רשאי להחזיק בדוח אשראי עד תום תקופת עסקת האשראי עם הלקוח שבקשר אליה התבקש הדוח",
+  "effect": "A credit data user may keep a credit report while the credit transaction it was requested for is still within its period.",
+  "limits": "Applies to the unmarked first sentence of §53(a), which governs now (before 26.1.2027). The dated (החל מיום 26.1.2027) individual-customer version and §53(b)-(c) are not modeled. Assumes the report was requested for that transaction, and transactionDaysLeft counts days left in that transaction's period. The Minister may set a shorter period (אלא אם כן קבע השר תקופה קצרה מזו), which is not modeled. If a decision-only report leads to no concluded transaction, the 60-day deletion duty applies instead; the examples cover this only as a non-supporting case. The passage does not define the transaction period's length, so the Nat fact is an abstraction. The requires clause restates dealConcluded, which the when clause also uses, so it adds no independent condition beyond the when. A failed test leaves other grounds open. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "userIsCreditDataUser": "Bool",
+    "dealConcluded": "Bool",
+    "transactionDaysLeft": "Nat"
+  },
+  "when": "userIsCreditDataUser and dealConcluded and transactionDaysLeft > 0",
+  "requires": "dealConcluded",
+  "examples": [
+    {
+      "input": {
+        "userIsCreditDataUser": true,
+        "dealConcluded": true,
+        "transactionDaysLeft": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "userIsCreditDataUser": true,
+        "dealConcluded": true,
+        "transactionDaysLeft": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "userIsCreditDataUser": true,
+        "dealConcluded": true,
+        "transactionDaysLeft": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "userIsCreditDataUser": true,
+        "dealConcluded": true,
+        "transactionDaysLeft": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "userIsCreditDataUser": false,
+        "dealConcluded": true,
+        "transactionDaysLeft": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "userIsCreditDataUser": true,
+        "dealConcluded": false,
+        "transactionDaysLeft": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "userIsCreditDataUser": false,
+        "dealConcluded": false,
+        "transactionDaysLeft": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "userIsCreditDataUser": true,
+        "dealConcluded": false,
+        "transactionDaysLeft": 30
+      },
+      "supports": false
+    }
+  ]
+}
