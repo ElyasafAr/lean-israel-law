@@ -78,7 +78,7 @@ function draftReview(r){
  const privacy=`<small class="privacy">${icon('lock')} ${t('Private draft · Only you can see it.','טיוטה פרטית · רק אתם רואים אותה.')}</small>`;
  if(!m)return privacy;
  const send=m.noteOnly||m.linksOnly?t('Send for review without examples','שליחה לבדיקה ללא דוגמאות'):t('Confirm and send for review','אישור ושליחה לבדיקה');
- const edit=m.noteOnly?t('Edit draft','עריכת הטיוטה'):t('Correct and check again','תיקון ובדיקה חוזרת');
+ const edit=r.scope?t('Edit original text','עריכת הטקסט המקורי'):m.noteOnly?t('Edit draft','עריכת הטיוטה'):t('Correct and check again','תיקון ובדיקה חוזרת');
  return `<form class="stack" data-effects="${r.id}">${privacy}
  <div class="row"><button type="submit" class="primary" value="match">${send}</button>${btn('edit:'+r.id,edit)}</div></form>`;
 }
@@ -86,7 +86,7 @@ function card(r){
  const section=r.track==='opinion',linked=r.track==='link', generic=linked||section||r.operation;
  const heading=linked||section?esc(r.title)+' · '+provision(r):r.track==='judgment'?t('Gantz · §9','גנז · סעיף 9'):t('Land Law §9','חוק המקרקעין · סעיף 9');
  const inferred=r.position==='infer', ai=r.position==='translate';
- const status=r.stale?t('Check again','נדרשת בדיקה חוזרת'):(ai||inferred)&&r.state==='checking'?t('Preparing examples…','הדוגמאות בהכנה…'):r.state==='checking'?t('Checking examples in Lean…','בדיקת דוגמאות ב־Lean…'):
+ const status=r.scope&&r.clarification&&!r.stale?t('Check connections','נדרשת בדיקת הקשר'):r.stale?t('Check again','נדרשת בדיקה חוזרת'):(ai||inferred)&&r.state==='checking'?t('Preparing examples…','הדוגמאות בהכנה…'):r.state==='checking'?t('Checking examples in Lean…','בדיקת דוגמאות ב־Lean…'):
  r.state==='unchecked'?t('Check unavailable · revise to retry','הבדיקה לא הושלמה · אפשר לעדכן ולנסות שוב'):
  (linked||section)&&r.confirmation?t('Sent for review','נשלח לבדיקה'):
  r.comparison?.noteOnly?t('Preview','תצוגה מקדימה'):r.linksOnly&&!r.confirmation?t('Review proposed links','בדיקת קשרים מוצעים'):r.confirmation?t('Response received','התקבלה תשובה'):r.comparison?t('Examples ready','הדוגמאות מוכנות'):states()[r.state];
@@ -97,15 +97,16 @@ function card(r){
  ${r.pins.length?`<p>${names(r.pins)}</p>`:''}${r.citation?`<div dir="auto" class="entry">${esc(r.citation)}</div>`:''}
  ${r.feedback?`<div class="note"><b>${t('Reviewer feedback','תגובת צוות הבדיקה')}</b><div class="entry" dir="auto">${esc(r.feedback)}</div></div>`:''}
  ${generic&&!r.comparison&&r.condition?`<div dir="auto">${esc(r.condition)} ${esc(r.consequence||'')}</div>`:''}
+ ${scopePanel(r)}
  ${treatmentPanel(r)}
- ${r.comparison&&(r.linksOnly||r.courtTarget)?earlierResults(r):r.parent&&r.comparison&&!r.stale?rollingResults(r):inferred?rulingResults(r):ai?aiResults(r):generic&&!r.stale?layerResults(r):effects(r)}
+ ${(r.relations||r.scope&&r.clarification)&&!r.stale?correctedResults(r):r.comparison&&(r.linksOnly||r.courtTarget)?earlierResults(r):r.parent&&r.comparison&&!r.stale?rollingResults(r):inferred?rulingResults(r):ai?aiResults(r):generic&&!r.stale?layerResults(r):effects(r)}
  ${(section||linked)?draftReview(r):''}
  ${staff?`<details><summary>${t('Review this opinion','בדיקת חוות הדעת')}</summary>
  <form class="stack" data-review="${r.id}"><small><bdi>${esc(r.source.split(":")[0])} · ${esc(r.draft.slice(0,10))}</bdi> · ${linked||section||!data?'':link(data.sourceUrl,t('Source','מקור'))} ${!linked&&data&&r.case?link(data.judgmentUrl,t('Judgment','פסק דין')):''}</small>
  <label>${t('Next step','הצעד הבא')}<select name="action" required><option value="">—</option>${Object.entries(states()).slice(1).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
  <label>${t('Feedback visible to the contributor','משוב שיוצג לתורם')}<textarea name="feedback" required maxlength="3000" dir="auto" rows="3" placeholder="${t('Explain the decision. For model review, identify a fact to vary and an expected result.','נמקו את ההחלטה. לבדיקת המודל ציינו עובדה לשינוי ותוצאה צפויה.')}"></textarea></label>
  <button type="submit" class="primary">${t('Record feedback','שמירת המשוב')}</button></form></details>`:
- `<div class="row">${(ai||inferred||linked)&&r.comparison&&!r.confirmation?'':btn('edit:'+r.id,(ai||inferred)?t('Revise and check again','עדכון ובדיקה חוזרת'):t('Revise','עדכון'))}${btn('withdraw:'+r.id,t('Withdraw','משיכה'),'subtle')}</div>`}</article>`;
+ `<div class="row">${(ai||inferred||linked)&&r.comparison&&!r.confirmation?'':btn('edit:'+r.id,r.scope?t('Edit original text','עריכת הטקסט המקורי'):(ai||inferred)?t('Revise and check again','עדכון ובדיקה חוזרת'):t('Revise','עדכון'))}${btn('withdraw:'+r.id,t('Withdraw','משיכה'),'subtle')}</div>`}</article>`;
 }
 function inbox(){
  return `<div class="stack">${notice?`<div class="note">${notice}</div>`:''}
@@ -122,7 +123,7 @@ function workspaceHeading(){
  if(view!=='form'){
    if(focused){
      const r=items.find(x=>x.id===focused);
-     const title=r?.confirmation?t('Your submission','ההגשה שלך'):r?.linksOnly||r?.position==='note'?t('Review the citation','בדיקת האסמכתה'):t('Check your examples','בדיקת הדוגמאות');
+     const title=r?.confirmation?t('Your submission','ההגשה שלך'):r?.scope&&!r.comparison?t('Check the affected provisions','בדיקת הקשר לסעיפים'):r?.linksOnly||r?.position==='note'?t('Review the citation','בדיקת האסמכתה'):t('Check your examples','בדיקת הדוגמאות');
      return `<div class="spread"><h1>${title}</h1>${btn('change',t('Choose another section','בחירת סעיף אחר'),'subtle')}</div>`;
    }
    return `<h1>${staff?t('Review workspace','מרחב הבדיקה'):t('Your contributions','ההגשות שלך')}</h1>`;
@@ -147,6 +148,13 @@ function render(){
  $('steps').innerHTML=legacy?btn('statute',t('Review the draft','בדיקת הטיוטה'),'',track==='statute'?'aria-current="page"':'')+btn('manual',t('Gantz','הלכת גנז'),'',track==='judgment'?'aria-current="page"':''):'';
  const result=focused&&items.find(r=>r.id===focused);
  $('panel').innerHTML=editing?(legacy?invitation():'')+form():view==='login'?`<form id="login" class="sheet pad stack"><label>${t('Reviewer key','מפתח בודק')}<input type="password" name="key" required autocomplete="off"></label><button type="submit" class="primary">${t('Open queue','פתיחת התור')}</button></form>`:result?`<div class="stack">${notice?`<div class="note">${notice}</div>`:''}${card(result)}</div>`:inbox();
+ if(editing&&mode.sectionAI&&track==='link'&&document.querySelector('#opinionForm [name=passage]')){
+   const switcher=document.querySelector('[data-act=manualRuling]')?.closest('.row');
+   if(switcher){
+     switcher.className='note';
+     switcher.textContent=t('We’ll suggest affected provisions from your text. You can correct each relationship before sending.','נציע סעיפים לפי הטקסט שצירפתם. תוכלו לתקן את הקשר לכל סעיף לפני השליחה.');
+   }
+ }
  $('foot').classList.toggle('picker',editing&&!selected&&!legacy);
  toggleInputs();
  if(view==='list'&&!staff&&items.some(r=>r.state==='checking'))poll=setTimeout(refreshChecks,2200);
@@ -179,12 +187,12 @@ window.addEventListener('popstate',event=>{
 });
 async function refreshChecks(){
  if(view!=='list'||staff)return;
- if(busy||document.querySelector('textarea:focus')||[...document.querySelectorAll('[name=why]')].some(x=>x.value)){
+ if(busy||document.querySelector('textarea:focus,[data-relations][data-changed]')||[...document.querySelectorAll('[name=why]')].some(x=>x.value)){
    poll=setTimeout(refreshChecks,2500);return;
  }
  try{
    const result=await api('/opinions'+(filterSection?'?section='+filterSection:''));
-   if(view!=='list'||busy||document.querySelector('textarea:focus')||[...document.querySelectorAll('[name=why]')].some(x=>x.value))return;
+   if(view!=='list'||busy||document.querySelector('textarea:focus,[data-relations][data-changed]')||[...document.querySelectorAll('[name=why]')].some(x=>x.value)){poll=setTimeout(refreshChecks,2500);return}
    const fresh=new Map(result.items.map(r=>[r.id,r]));
    let changed=false;
    items=items.map(r=>{
@@ -227,6 +235,8 @@ async function run(fn){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const [a,id]=b.dataset.act.split(':'),r=items.find(x=>x.id===id);
+ if(document.querySelector('[data-relations][data-changed]')&&
+    !confirm(t('Discard unchecked changes to the relationships?','למחוק את תיקוני הקשר שטרם נבדקו?')))return;
  if([...document.querySelectorAll('[name=why],[name=feedback]')].some(el=>el.value.trim())&&
     !confirm(t('Discard unsent feedback on this page?','למחוק משוב שטרם נשלח בעמוד הזה?')))return;
  if(a==='change'&&view==='form'){
@@ -294,6 +304,12 @@ document.addEventListener('click',e=>{
    if(a==='related'||a==='all'){filterSection=id||'';await list()}
    if(a==='list'||a==='more')await list(a==='more');
    if(a==='logout'){filterSection='';token='';items=[];view='login'}
+   if(a==='rescope'){
+     const fields=['track','target','source','draft','position','court','date','case','citation','opinion','language','passage','reference','sharePassage','version'];
+     const payload=Object.fromEntries(fields.filter(k=>k in r).map(k=>[k,r[k]]));
+     items[items.indexOf(r)]=await api('/opinions/'+id,payload);
+     focused=id;filterSection='';return;
+   }
    if(a==='verify'){
      items[items.indexOf(r)]=await api('/opinions/'+id+'/verify',{version:r.version,digest:r.comparison.digest});
      notice=t('Review saved. The encoded law remains unchanged.','הבדיקה נשמרה. החוק המקודד נשאר ללא שינוי.');
@@ -329,7 +345,13 @@ document.addEventListener('submit',e=>{
  run(async()=>{
    if(f.id==='search'){await searchLaw(0);history.pushState(null,'',url);return}
    if(f.id==='login'){token=fd.get('key').trim();await list();return}
+   if(f.dataset.relations){
+     const id=f.dataset.relations,i=items.findIndex(r=>r.id===id);
+     items[i]=await api('/opinions/'+id+'/relations',{version:items[i].version,relations:readRelations(f)});
+     focused=id;filterSection='';notice='';view='list';return;
+   }
    if(f.dataset.effects){
+     if(f.closest('article').querySelector('.relationships[open]'))return;
      const id=f.dataset.effects, i=items.findIndex(r=>r.id===id), r=items[i];
      const answer=e.submitter.value, why=(fd.get('why')||'').trim();
      if(answer==='revise'&&!why)throw Error(t('Please explain the correction.','נא להסביר את התיקון.'));

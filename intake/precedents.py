@@ -260,8 +260,27 @@ def infer(service, record, info, draft, pool, report):
         prompt = record
         if target:
             prompt = dict(record, priorText=pool[target]["summary"][:900])
-        raw = ruling_ai.infer(info, draft, prompt)
-        plan = ruling_ai.validate(raw, record, draft)
+        from . import obligations, provisions
+        if not target and "parent" not in record and obligations.propose(record):
+            return provisions.compare(service, record)
+        try:
+            raw = ruling_ai.infer(info, draft, prompt)
+            plan = ruling_ai.validate(raw, record, draft)
+        except ruling_ai.Clarify:
+            # The excerpt remains evidence. Retry an explicit conditional in the
+            # author's own words, then check its spans against the full record.
+            rows = ruling_ai.sentences(record)
+            own = [(i, s) for i, (kind, s) in enumerate(rows, 1) if kind == "opinion"]
+            if (target or "parent" in record or not record.get("scope") or not record["passage"]
+                    or len(own) != 1 or not ruling_ai.grammar(own[0][1])[2]):
+                raise
+            retry = ruling_ai.infer(info, draft, dict(prompt, passage=""))
+            if not isinstance(retry, dict) or retry.get("effect") != "separate" or retry.get("sentence") != 1:
+                raise
+            plan = ruling_ai.validate(dict(retry, sentence=own[0][0]), record, draft)
+        if not target and "parent" not in record and provisions.wrong_target(record.get("scope"), plan):
+            record["blockedReading"] = plan
+            raise ruling_ai.Clarify("target")
         if target and (plan["effect"] not in ("require", "exclude")
                        or plan["sentence"] != report["links"][target][1]):
             raise ruling_ai.Clarify("scope")
@@ -269,7 +288,7 @@ def infer(service, record, info, draft, pool, report):
                       extractor=local_ai.revision())
         return ruling_ai.candidate(service, record, info, draft)
     except ruling_ai.Clarify as exc:
-        if not report or not (report["links"] or report["missing"] or report["partial"]
+        if str(exc) == "target" or not report or not (report["links"] or report["missing"] or report["partial"]
                               or record.get("sharePassage")):
             raise
         record["linksOnly"] = str(exc)

@@ -5,7 +5,7 @@ import re
 import secrets
 
 import contribute
-from . import layers, gantz_ai, precedents
+from . import layers, gantz_ai, precedents, provisions
 from .service import require, Error
 
 KEY = "R2962156L47"
@@ -140,6 +140,15 @@ def unpack(service, db, row, staff=False):
             record["stale"] = True
             return record
         record["precedents"] = result
+    if "relations" in record:
+        record["relationDetails"] = []
+        for change in record["relations"]:
+            try:
+                record["relationDetails"].append(layers.section_details(service, change["target"]))
+            except Error:
+                record["stale"] = True
+                record.pop("confirmation", None)
+                return record
     if "proposal" in record:
         try:
             model = comparison(service, original)
@@ -164,8 +173,9 @@ def listing(service, owner, staff=False, before="", section=""):
             where = "owner<>? AND id IN (SELECT id FROM submitted_opinions)"
         if section:
             require(section in service.queue, "Unknown section.", 404)
-            where += " AND (target=? OR (target=? AND track='judgment'))"
-            args.extend([section, QUESTION if section == KEY else ""])
+            where += """ AND (target=? OR (target=? AND track='judgment') OR EXISTS
+                (SELECT 1 FROM json_each(payload,'$.relations') rel WHERE json_extract(rel.value,'$.target')=?))"""
+            args.extend([section, QUESTION if section == KEY else "", section])
         if before:
             require(before.isdecimal() and len(before) < 19, "Invalid page.")
             where += " AND rowid<?"
@@ -204,7 +214,23 @@ def write(service, owner, data, identifier=None, action=None):
         if not linked:
             require(not identifier or row[3] == QUESTION, "This question has changed.", 409)
             context(service)
-        if action == "verify":
+        if action == "relations":
+            record = json.loads(row[4])
+            require(record["track"] == "link" and record["position"] == "infer" and row[2] != "checking",
+                    "No linked interpretation to correct.", 409)
+            if "history" in record:
+                require(precedents.receipt(db, identifier, record), "Recheck earlier decisions.", 409)
+            record["relations"] = provisions.correction(service, record, data, clean)
+            for field in ("proposal", "confirmation", "clarification", "interpretation",
+                          "linksOnly", "courtTarget", "parent", "proposedBy", "blockedReading", "generatedRelations"):
+                record.pop(field, None)
+            # The text and any historical evidence remain unchanged. Revoke
+            # approval and sharing until this new version is checked and sent.
+            db.execute("UPDATE court_decisions SET reviewed=0, shared=0 WHERE submission=?", (identifier,))
+            db.execute("""UPDATE opinions SET state='checking', feedback='', reviewer=NULL, payload=?,
+                          version=version+1, updated=? WHERE id=?""",
+                       (json.dumps(record, ensure_ascii=False), now, identifier))
+        elif action == "verify":
             record = json.loads(row[4])
             require(set(data) == {"digest"} and "history" in record and row[2] == "model_review"
                     and record.get("confirmation", {}).get("answer") == "match"
