@@ -1,0 +1,77 @@
+{
+  "source": "R3017649L327:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "יתן לו מנהל הרשות הממשלתית רשיון הפקה לאותה כמות מים שהפיק או סיפק לפני כן ובשביל אותם הצרכנים שסיפק להם מים",
+  "effect": "The applicant is entitled to a production license for the same quantity and consumers as before.",
+  "limits": "Reads 'shall grant' in subsection (a) as an entitlement, and treats 'same quantity' as exact equality with the prior quantity and 'same consumers' as identical consumer identity. 'Supplied on the commencement day or in the year before' is modeled as one Bool, so the commencement date and the exact one-year window are not checked. Subsection (b) requires the application within 90 days, or a late one with special reasons; this draft models only that an application was filed and does not model the timing test. Subsection (b) also says the chapter's provisions do not apply to the applicant until the license is granted; that is omitted. Other conditions the manager may attach under the Act, the appeal in §31, and any later amendment are not modeled. Quantity units are assumed to match. A failed test leaves other grounds open.",
+  "facts": {
+    "suppliedAtOrBeforeCommencement": "Bool",
+    "priorQuantity": "Nat",
+    "requestedQuantity": "Nat",
+    "sameConsumers": "Bool",
+    "applicationFiled": "Bool"
+  },
+  "when": "suppliedAtOrBeforeCommencement and requestedQuantity == priorQuantity and sameConsumers and applicationFiled",
+  "requires": "applicationFiled",
+  "examples": [
+    {
+      "input": {
+        "suppliedAtOrBeforeCommencement": true,
+        "priorQuantity": 100,
+        "requestedQuantity": 100,
+        "sameConsumers": true,
+        "applicationFiled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suppliedAtOrBeforeCommencement": true,
+        "priorQuantity": 100,
+        "requestedQuantity": 120,
+        "sameConsumers": true,
+        "applicationFiled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliedAtOrBeforeCommencement": true,
+        "priorQuantity": 100,
+        "requestedQuantity": 100,
+        "sameConsumers": false,
+        "applicationFiled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliedAtOrBeforeCommencement": false,
+        "priorQuantity": 100,
+        "requestedQuantity": 100,
+        "sameConsumers": true,
+        "applicationFiled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliedAtOrBeforeCommencement": true,
+        "priorQuantity": 100,
+        "requestedQuantity": 100,
+        "sameConsumers": true,
+        "applicationFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliedAtOrBeforeCommencement": true,
+        "priorQuantity": 1,
+        "requestedQuantity": 1,
+        "sameConsumers": true,
+        "applicationFiled": true
+      },
+      "supports": true
+    }
+  ]
+}
