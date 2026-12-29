@@ -1,0 +1,88 @@
+{
+  "source": "R3104289L966:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "מפר שנמסרה לו הודעה על כוונת חיוב לפי הוראות [[סעיף 16ג]], רשאי לטעון את טענותיו, בכתב או בעל פה, כפי שיורה הממונה, לפני הממונה, לעניין הכוונה להטיל עליו עיצום כספי ולעניין סכומו, בתוך 45 ימים ממועד מסירת ההודעה, ורשאי הממונה להאריך את התקופה האמורה בתקופה נוספת שלא תעלה על 45 ימים.",
+  "effect": "המפר רשאי לטעון את טענותיו לפני הממונה.",
+  "limits": "noticeOfIntentDelivered מציין שנמסרה למפר הודעה על כוונת חיוב לפי סעיף 16ג. daysSinceNotice הוא מספר הימים שחלפו ממועד מסירת ההודעה. extensionDays הוא מספר הימים שהממונה הוסיף לתקופה, ואפס אם לא האריך. הטענות הן לעניין הכוונה להטיל עיצום כספי ולעניין סכומו, בכתב או בעל פה כפי שיורה הממונה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "noticeOfIntentDelivered": "Bool",
+    "daysSinceNotice": "Nat",
+    "extensionDays": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "noticeOfIntentDelivered and (extensionDays <= 45 and daysSinceNotice <= 45 + extensionDays) and not otherArrangement",
+  "requires": "noticeOfIntentDelivered",
+  "examples": [
+    {
+      "input": {
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 45,
+        "extensionDays": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeOfIntentDelivered": false,
+        "daysSinceNotice": 45,
+        "extensionDays": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 45,
+        "extensionDays": 0,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 46,
+        "extensionDays": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 46,
+        "extensionDays": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 90,
+        "extensionDays": 45,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 91,
+        "extensionDays": 46,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntentDelivered": true,
+        "daysSinceNotice": 0,
+        "extensionDays": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
