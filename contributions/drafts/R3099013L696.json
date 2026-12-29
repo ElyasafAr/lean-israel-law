@@ -1,0 +1,189 @@
+{
+  "source": "R3099013L696:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(א) צד שלישי אשר ללא הצדק סביר לא עשה כאמור [[בסעיף 47]], או הוציא מידו נכס או שילם חוב שלא כדין בידעו שיש עליו צו עיקול בידי צד שלישי, רשאי רשם ההוצאה לפועל לחייבו בתשלום החוב הפסוק במידה שלא שילמו החייב, ובלבד שחיוב זה לא יעלה על שווי הנכס הנדון או על סכום החוב הנדון.",
+  "effect": "רשם ההוצאה לפועל רשאי לחייב את הצד השלישי בסכום הנבדק.",
+  "limits": "נבדק רק סעיף קטן (א). failedUnderSection47 מציין שהצד השלישי לא עשה כאמור בסעיף 47 לאחר שהגיע המועד לכך. unlawfullyDisposed מציין שהוציא מידו נכס או שילם חוב שלא כדין, ו-knewOfOrder שידע אז שיש עליו צו עיקול בידי צד שלישי. די באחת החלופות. withoutReasonableExcuse מציין שלא היה לכך הצדק סביר; הנוסח אינו אומר במפורש שהדרישה חלה גם על החלופה השנייה, ולכן כאן היא נדרשת בשתיהן, והמקרה של הוצאת נכס עם הצדק סביר נשאר פתוח. testedAgorot הוא הסכום הנבדק, unpaidJudgmentAgorot החלק של החוב הפסוק שהחייב לא שילם, ו-assetValueAgorot שווי הנכס או סכום החוב הנדון. הסכום אינו עולה על אף אחד מהם. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "withoutReasonableExcuse": "Bool",
+    "failedUnderSection47": "Bool",
+    "unlawfullyDisposed": "Bool",
+    "knewOfOrder": "Bool",
+    "testedAgorot": "Nat",
+    "unpaidJudgmentAgorot": "Nat",
+    "assetValueAgorot": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "withoutReasonableExcuse and ((failedUnderSection47 or (unlawfullyDisposed and knewOfOrder)) and testedAgorot >= 1 and testedAgorot <= unpaidJudgmentAgorot and testedAgorot <= assetValueAgorot) and not otherArrangement",
+  "requires": "withoutReasonableExcuse",
+  "examples": [
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": true,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": false,
+        "failedUnderSection47": true,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": true,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 500,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": false,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": false,
+        "unlawfullyDisposed": true,
+        "knewOfOrder": true,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": false,
+        "unlawfullyDisposed": true,
+        "knewOfOrder": false,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": false,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": true,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": true,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 499,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": true,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 501,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": true,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 499,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": true,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 500,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 501,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": true,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 0,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "withoutReasonableExcuse": true,
+        "failedUnderSection47": true,
+        "unlawfullyDisposed": false,
+        "knewOfOrder": false,
+        "testedAgorot": 1,
+        "unpaidJudgmentAgorot": 500,
+        "assetValueAgorot": 500,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

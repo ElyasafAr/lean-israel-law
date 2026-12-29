@@ -1,0 +1,151 @@
+{
+  "source": "R3099013L684:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "נבע החוב הפסוק ממזונות המגיעים לפי פסק דין למזונות, מדי תקופה קבועה, רשאי רשם ההוצאה לפועל -\n: (1) לצוות על עיקול משכורתו של החייב המוחזקת בידי מעסיקו, כך שהצו יחול על משכורתו של החייב בגובה המזונות שעל החייב לשלם לזוכה מידי תקופה קבועה, כאילו ציווה רשם ההוצאה לפועל מחדש, מדי אותה תקופה, ובמשך שנה, על עיקול משכורתו של החייב כאמור;",
+  "effect": "רשם ההוצאה לפועל רשאי לצוות על עיקול המשכורת המתחדש הנבדק.",
+  "limits": "נבדקת רק פסקה (1). debtFromMaintenanceJudgment מציין שהחוב הפסוק נובע ממזונות המגיעים לפי פסק דין למזונות, מדי תקופה קבועה. salaryHeldByEmployer מציין שהצו חל על משכורתו של החייב המוחזקת בידי מעסיקו. renewsEachPeriod מציין שהצו חל מחדש מדי אותה תקופה. amountPerPeriodAgorot הוא הסכום שהצו מעקל בכל תקופה, ו-maintenancePerPeriodAgorot המזונות שעל החייב לשלם באותה תקופה; הצו הוא בגובה המזונות. orderMonths הוא משך הצו בחודשים: שנה. משך קצר משנה הוא מקרה פתוח. מגבלות על עיקול שכר לפי דין אחר מסומנות ב-otherArrangement. צווים לפי פסקה (2) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "debtFromMaintenanceJudgment": "Bool",
+    "salaryHeldByEmployer": "Bool",
+    "renewsEachPeriod": "Bool",
+    "amountPerPeriodAgorot": "Nat",
+    "maintenancePerPeriodAgorot": "Nat",
+    "orderMonths": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "debtFromMaintenanceJudgment and salaryHeldByEmployer and renewsEachPeriod and (maintenancePerPeriodAgorot >= 1 and amountPerPeriodAgorot == maintenancePerPeriodAgorot and orderMonths == 12) and not otherArrangement",
+  "requires": "debtFromMaintenanceJudgment",
+  "examples": [
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 200000,
+        "maintenancePerPeriodAgorot": 200000,
+        "orderMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": false,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 200000,
+        "maintenancePerPeriodAgorot": 200000,
+        "orderMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": false,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 200000,
+        "maintenancePerPeriodAgorot": 200000,
+        "orderMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": false,
+        "amountPerPeriodAgorot": 200000,
+        "maintenancePerPeriodAgorot": 200000,
+        "orderMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 200000,
+        "maintenancePerPeriodAgorot": 200000,
+        "orderMonths": 12,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 200001,
+        "maintenancePerPeriodAgorot": 200000,
+        "orderMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 199999,
+        "maintenancePerPeriodAgorot": 200000,
+        "orderMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 200000,
+        "maintenancePerPeriodAgorot": 200000,
+        "orderMonths": 13,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 200000,
+        "maintenancePerPeriodAgorot": 200000,
+        "orderMonths": 11,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 0,
+        "maintenancePerPeriodAgorot": 0,
+        "orderMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtFromMaintenanceJudgment": true,
+        "salaryHeldByEmployer": true,
+        "renewsEachPeriod": true,
+        "amountPerPeriodAgorot": 1,
+        "maintenancePerPeriodAgorot": 1,
+        "orderMonths": 12,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
