@@ -1,0 +1,70 @@
+{
+  "source": "R2971126L677:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "יעביר לרשות בהתאם לפנייה סכום מכספי העיזבון המוחזקים בידיו שלא יעלה על הסכום המרבי",
+  "effect": "The bank must transfer the requested amount of estate money it holds to the authority.",
+  "limits": "The maximum amount (הסכום המרבי) is defined outside this passage and is treated as an input; its value is not given here. Assumes the authority's request was made under §125ג with its conditions met (one year since death, no pending inheritance or will-execution petition, no administrator, no insolvency order, objection period passed, checks repeated, legal adviser approval) and that the bank is a banking corporation under the §1 definition with a §7א notice on file. The §104 override is assumed. The notice duties in §125ד and the procedure set by the Minister of Justice are not modelled. Does not model interest, fees, or what happens to a shortfall when funds are insufficient. A failed test leaves other grounds open.",
+  "facts": {
+    "bankReceivedRequest": "Bool",
+    "requestedAmount": "Nat",
+    "maxAmount": "Nat",
+    "estateFundsHeld": "Nat"
+  },
+  "when": "bankReceivedRequest and requestedAmount > 0 and requestedAmount <= maxAmount and requestedAmount <= estateFundsHeld",
+  "requires": "bankReceivedRequest",
+  "examples": [
+    {
+      "input": {
+        "bankReceivedRequest": true,
+        "requestedAmount": 500,
+        "maxAmount": 1000,
+        "estateFundsHeld": 800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankReceivedRequest": false,
+        "requestedAmount": 500,
+        "maxAmount": 1000,
+        "estateFundsHeld": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankReceivedRequest": true,
+        "requestedAmount": 1200,
+        "maxAmount": 1000,
+        "estateFundsHeld": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankReceivedRequest": true,
+        "requestedAmount": 800,
+        "maxAmount": 1000,
+        "estateFundsHeld": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankReceivedRequest": true,
+        "requestedAmount": 1000,
+        "maxAmount": 1000,
+        "estateFundsHeld": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankReceivedRequest": true,
+        "requestedAmount": 0,
+        "maxAmount": 1000,
+        "estateFundsHeld": 800
+      },
+      "supports": false
+    }
+  ]
+}
