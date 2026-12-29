@@ -1,0 +1,79 @@
+{
+  "source": "R3099036L659:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "יראו את החזקתו באותו מועד, בשיעור הטעון אישור לפי חוק זה, שדווח עליה כדין, כאילו אושרה בידי השרים",
+  "effect": "A holding of control that existed at the order date and was duly reported counts as approved, up to the reported amount.",
+  "limits": "Assumes a §59ח order was issued and that the holder held the control at the issuance date. Reads 'שדווח עליה כדין' as properly reported, and assumes the reported percentage equals the holding at the order date. Covers only the approval under §59י(א)(1), not other conditions in the order or §59ט. Holdings above the date-level amount need separate written and prior approval under the second clause of §59י(ב), which this test does not cover. Does not decide whether a holding that later falls below the reported amount remains covered, so no example tests that case. Omits the approval conditions the Minister may attach and any reporting rules set elsewhere. A failed test leaves other grounds open.",
+  "facts": {
+    "heldAtOrderDate": "Bool",
+    "reportedDuly": "Bool",
+    "reportedPercent": "Nat",
+    "currentPercent": "Nat"
+  },
+  "when": "heldAtOrderDate and reportedDuly and reportedPercent > 0 and currentPercent <= reportedPercent",
+  "requires": "reportedPercent > 0",
+  "examples": [
+    {
+      "input": {
+        "heldAtOrderDate": true,
+        "reportedDuly": true,
+        "reportedPercent": 10,
+        "currentPercent": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldAtOrderDate": true,
+        "reportedDuly": true,
+        "reportedPercent": 10,
+        "currentPercent": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldAtOrderDate": false,
+        "reportedDuly": true,
+        "reportedPercent": 10,
+        "currentPercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldAtOrderDate": true,
+        "reportedDuly": false,
+        "reportedPercent": 10,
+        "currentPercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldAtOrderDate": true,
+        "reportedDuly": true,
+        "reportedPercent": 0,
+        "currentPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldAtOrderDate": true,
+        "reportedDuly": true,
+        "reportedPercent": 25,
+        "currentPercent": 26
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldAtOrderDate": true,
+        "reportedDuly": true,
+        "reportedPercent": 25,
+        "currentPercent": 25
+      },
+      "supports": true
+    }
+  ]
+}
