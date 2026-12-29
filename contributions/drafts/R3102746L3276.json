@@ -2,7 +2,7 @@
   "source": "R3102746L3276:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
   "quote": "(א) רשות הרישוי רשאית לפי שיקול דעתה לתת רשיון רכב מיוחד וכן לוחיות-זיהוי לצורך נסיעה חד-פעמית של רכב מסויים שאין עליו רשיון רכב בר-תוקף ולקבוע בו תנאים לאחר שמבקש הרשיון -\n:: (1) מסר הצהרה על מצבו התקין של הרכב;\n:: (2) מילא אחרי הוראות [[תקנה 275]];\n:: (3) שילם את האגרה הקבועה.\n: (ב) הרשיון האמור יהיה לתקופה שלא תעלה על 48 שעות.",
   "effect": "רשות הרישוי רשאית לתת את הרישיון המיוחד.",
-  "limits": "singleTrip מציין רישיון לנסיעה חד-פעמית של רכב מסוים. noValidLicence מציין שאין על הרכב רישיון בתוקף. conditionDeclared מציין הצהרה על מצבו התקין, regulation275Met מילוי הוראות תקנה 275, ו-feePaid תשלום האגרה. validityHours היא תקופת הרישיון בשעות, עד 48. זו סמכות לפי שיקול דעת ולא חובה, והתנאים שהרשות תקבע אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "singleTrip מציין רישיון לנסיעה חד-פעמית של רכב מסוים. noValidLicence מציין שאין על הרכב רישיון בתוקף. conditionDeclared מציין הצהרה על מצבו התקין, regulation275Met מילוי הוראות תקנה 275, ו-feePaid תשלום האגרה. validityHours היא תקופת הרישיון בשעות, עד 48. זו סמכות לפי שיקול דעת ולא חובה, והתנאים שהרשות תקבע אינם נבדקים. חלק של שעה נספר כשעה שלמה, ותקופה של אפס שעות אינה תקופת רישיון. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "singleTrip": "Bool",
     "noValidLicence": "Bool",
@@ -12,7 +12,7 @@
     "validityHours": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(singleTrip and noValidLicence and conditionDeclared and regulation275Met and feePaid and validityHours <= 48) and not otherArrangement",
+  "when": "(singleTrip and noValidLicence and conditionDeclared and regulation275Met and feePaid and validityHours >= 1 and validityHours <= 48) and not otherArrangement",
   "requires": "singleTrip",
   "examples": [
     {
@@ -122,6 +122,30 @@
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "singleTrip": true,
+        "noValidLicence": true,
+        "conditionDeclared": true,
+        "regulation275Met": true,
+        "feePaid": true,
+        "validityHours": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singleTrip": true,
+        "noValidLicence": true,
+        "conditionDeclared": true,
+        "regulation275Met": true,
+        "feePaid": true,
+        "validityHours": 1,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }

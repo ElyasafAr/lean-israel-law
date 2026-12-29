@@ -2,7 +2,7 @@
   "source": "R3102746L1186:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
   "quote": "יראו הסעה בשכר או בתמורה אחרת ברכב נוסעים פרטי כהסעה שיתופית, אם מתקיימים לגביה כל אלה:\n: (1) סכום השכר או שווייה של תמורה אחרת בעד ההסעה שיקבל המסיע ישולם או ינתן, לפי העניין על ידי כל אחד מהנוסעים בהסעה בלבד, ולא יעלה על חלקו היחסי של כל אחד מהם בהוצאות הישירות של הנסיעה;\n: (2) המסיע בהסעה, לא ביצע יותר משתי הסעות לפי תקנה זו באותו יום;\n: (3) לא בוצעו ברכב הנוסעים הפרטי יותר משתי הסעות ביום של נוסעים כמפורט לפי תקנה זו;\n: (4) מספר הנוסעים בהסעה אינו עולה על ארבעה, מלבד המסיע;\n: (5) הנוסעים בהסעה נוסעים בה בעקבות תיאום מראש עם המסיע; לעניין פסקה זו, \"תיאום מראש\" - לרבות באמצעות יישום מחשב;",
   "effect": "רואים את ההסעה בתמורה כהסעה שיתופית.",
-  "limits": "privatePassengerCar מציין רכב נוסעים פרטי, ו-forConsideration הסעה בשכר או בתמורה אחרת. paidOnlyByPassengers מציין שהתמורה באה מכל אחד מהנוסעים בהסעה בלבד. highestPaymentAgorot הוא התשלום או שווי התמורה הגבוה ביותר של נוסע אחד, באגורות. proportionalShareAgorot הוא חלקו היחסי בהוצאות הישירות: עד 2 שקלים חדשים לקילומטר, מחולקים בשווה בין כל הנוסעים, לרבות המסיע; החישוב נעשה מחוץ למודל. driverTripsToday ו-vehicleTripsToday הם מספר ההסעות לפי התקנה באותו יום, כולל ההסעה הנבדקת, של המסיע וברכב. passengersExcludingDriver הוא מספר הנוסעים מלבד המסיע. coordinatedInAdvance מציין תיאום מראש עם המסיע, לרבות ביישום מחשב. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "privatePassengerCar מציין רכב נוסעים פרטי, ו-forConsideration הסעה בשכר או בתמורה אחרת. paidOnlyByPassengers מציין שהתמורה באה מכל אחד מהנוסעים בהסעה בלבד. highestPaymentAgorot הוא התשלום או שווי התמורה הגבוה ביותר של נוסע אחד, באגורות. proportionalShareAgorot הוא חלקו היחסי בהוצאות הישירות: עד 2 שקלים חדשים לקילומטר, מחולקים בשווה בין כל הנוסעים, לרבות המסיע; החישוב נעשה מחוץ למודל. driverTripsToday ו-vehicleTripsToday הם מספר ההסעות לפי התקנה באותו יום, כולל ההסעה הנבדקת, של המסיע וברכב. passengersExcludingDriver הוא מספר הנוסעים מלבד המסיע. coordinatedInAdvance מציין תיאום מראש עם המסיע, לרבות ביישום מחשב. מניין הכולל את ההסעה הנבדקת הוא אחת לפחות, והסעה בתמורה מחייבת נוסע אחד לפחות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "privatePassengerCar": "Bool",
     "forConsideration": "Bool",
@@ -15,7 +15,7 @@
     "coordinatedInAdvance": "Bool",
     "otherArrangement": "Bool"
   },
-  "when": "(privatePassengerCar and forConsideration and paidOnlyByPassengers and highestPaymentAgorot <= proportionalShareAgorot and driverTripsToday <= 2 and vehicleTripsToday <= 2 and passengersExcludingDriver <= 4 and coordinatedInAdvance) and not otherArrangement",
+  "when": "(privatePassengerCar and forConsideration and paidOnlyByPassengers and highestPaymentAgorot <= proportionalShareAgorot and driverTripsToday >= 1 and driverTripsToday <= 2 and vehicleTripsToday >= 1 and vehicleTripsToday <= 2 and passengersExcludingDriver >= 1 and passengersExcludingDriver <= 4 and coordinatedInAdvance) and not otherArrangement",
   "requires": "forConsideration",
   "examples": [
     {
@@ -182,6 +182,96 @@
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "privatePassengerCar": true,
+        "forConsideration": true,
+        "paidOnlyByPassengers": true,
+        "highestPaymentAgorot": 1000,
+        "proportionalShareAgorot": 1000,
+        "driverTripsToday": 0,
+        "vehicleTripsToday": 2,
+        "passengersExcludingDriver": 4,
+        "coordinatedInAdvance": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePassengerCar": true,
+        "forConsideration": true,
+        "paidOnlyByPassengers": true,
+        "highestPaymentAgorot": 1000,
+        "proportionalShareAgorot": 1000,
+        "driverTripsToday": 1,
+        "vehicleTripsToday": 2,
+        "passengersExcludingDriver": 4,
+        "coordinatedInAdvance": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePassengerCar": true,
+        "forConsideration": true,
+        "paidOnlyByPassengers": true,
+        "highestPaymentAgorot": 1000,
+        "proportionalShareAgorot": 1000,
+        "driverTripsToday": 2,
+        "vehicleTripsToday": 0,
+        "passengersExcludingDriver": 4,
+        "coordinatedInAdvance": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePassengerCar": true,
+        "forConsideration": true,
+        "paidOnlyByPassengers": true,
+        "highestPaymentAgorot": 1000,
+        "proportionalShareAgorot": 1000,
+        "driverTripsToday": 2,
+        "vehicleTripsToday": 1,
+        "passengersExcludingDriver": 4,
+        "coordinatedInAdvance": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privatePassengerCar": true,
+        "forConsideration": true,
+        "paidOnlyByPassengers": true,
+        "highestPaymentAgorot": 1000,
+        "proportionalShareAgorot": 1000,
+        "driverTripsToday": 2,
+        "vehicleTripsToday": 2,
+        "passengersExcludingDriver": 0,
+        "coordinatedInAdvance": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privatePassengerCar": true,
+        "forConsideration": true,
+        "paidOnlyByPassengers": true,
+        "highestPaymentAgorot": 1000,
+        "proportionalShareAgorot": 1000,
+        "driverTripsToday": 2,
+        "vehicleTripsToday": 2,
+        "passengersExcludingDriver": 1,
+        "coordinatedInAdvance": true,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }
