@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L15:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "לרבות ישוב שלפחות שמונים למאה מתושביו שהם בני 17 ומעלה מאוגדים באגודה שיתופית להתיישבות ושהמועצה מכירה בו כישוב שיתופי לצורך צו זה",
+  "effect": "A settlement counts as a cooperative settlement under this order when at least eighty percent of its residents aged 17 and over belong to a cooperative association and the council recognizes it as one.",
+  "limits": "Covers only the fallback route in the definition of 'ישוב שיתופי'. The enumerated types (kibbutz, kvutza, moshav ovdim, and others) are a separate sufficient route and are not modelled here, so a settlement of an enumerated type is not excluded by a failed test. Assumes 'מאוגדים באגודה שיתופית להתיישבות' means membership in such an association, and that the residents count is the head count of residents aged 17 and over. The text does not say how the 80% share is measured or who verifies it. The effect is limited to this order ('לצורך צו זה'). The requirement that the council recognizes the settlement is treated as a necessary condition. The rule does not decide whether a settlement with zero residents can qualify; the draft treats it as not qualifying. membersInCooperative counts only eligible residents aged 17 or over. A larger numerator than the population is invalid.",
+  "facts": {
+    "councilRecognizes": "Bool",
+    "residentsAged17Plus": "Nat",
+    "membersInCooperative": "Nat"
+  },
+  "when": "councilRecognizes and residentsAged17Plus > 0 and membersInCooperative * 100 >= residentsAged17Plus * 80 and membersInCooperative <= residentsAged17Plus",
+  "requires": "councilRecognizes",
+  "examples": [
+    {
+      "input": {
+        "councilRecognizes": true,
+        "residentsAged17Plus": 10,
+        "membersInCooperative": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilRecognizes": true,
+        "residentsAged17Plus": 10,
+        "membersInCooperative": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilRecognizes": true,
+        "residentsAged17Plus": 5,
+        "membersInCooperative": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilRecognizes": true,
+        "residentsAged17Plus": 1,
+        "membersInCooperative": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilRecognizes": true,
+        "residentsAged17Plus": 10,
+        "membersInCooperative": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilRecognizes": false,
+        "residentsAged17Plus": 10,
+        "membersInCooperative": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilRecognizes": true,
+        "residentsAged17Plus": 0,
+        "membersInCooperative": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilRecognizes": true,
+        "residentsAged17Plus": 10,
+        "membersInCooperative": 11
+      },
+      "supports": false
+    }
+  ]
+}

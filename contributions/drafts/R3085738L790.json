@@ -1,0 +1,63 @@
+{
+  "source": "R3085738L790:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "מי שקיבל הלוואה מבעל רישיון למתן אשראי או מבעל רישיון למתן שירותי פיקדון ואשראי או באמצעות בעל רישיון להפעלת מערכת לתיווך באשראי, יהיה רשאי, על אף כל הסכם הקובע אחרת, לפרוע את יתרת ההלוואה לפני המועד שנקבע לפירעונה",
+  "effect": "The borrower may repay the loan balance before its due date despite any contrary agreement.",
+  "limits": "Applies only if the loan came from a holder of a credit license, a deposit-and-credit license, or an intermediation-platform licensee, per the passage. The right is stated to operate under conditions set by the Minister with Knesset Finance Committee approval; those conditions are not in the passage, so the draft models them as ministerConditionsMet, an external fact. Does not cover the fee payable to the licensee, which the passage allows but does not bound. Does not check the definitions in §25יז for the license types. Does not cover loans from unlicensed or other lenders. Assumes no other statute restricts prepayment. A failed test leaves other grounds open.",
+  "facts": {
+    "fromLicensedProvider": "Bool",
+    "ministerConditionsMet": "Bool",
+    "loanBalance": "Nat"
+  },
+  "when": "fromLicensedProvider and ministerConditionsMet and loanBalance > 0",
+  "requires": "loanBalance > 0",
+  "examples": [
+    {
+      "input": {
+        "fromLicensedProvider": true,
+        "ministerConditionsMet": true,
+        "loanBalance": 50000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fromLicensedProvider": true,
+        "ministerConditionsMet": true,
+        "loanBalance": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fromLicensedProvider": true,
+        "ministerConditionsMet": true,
+        "loanBalance": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromLicensedProvider": false,
+        "ministerConditionsMet": true,
+        "loanBalance": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromLicensedProvider": true,
+        "ministerConditionsMet": false,
+        "loanBalance": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromLicensedProvider": false,
+        "ministerConditionsMet": false,
+        "loanBalance": 0
+      },
+      "supports": false
+    }
+  ]
+}
