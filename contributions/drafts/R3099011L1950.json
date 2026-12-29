@@ -1,0 +1,88 @@
+{
+  "source": "R3099011L1950:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא שולם החוב כתום חמישה עשר יום לאחר המצאת ההודעה כאמור, יהיה לארנונה בפיגור",
+  "effect": "Arnona becomes overdue (in arrears) when an unpaid debt reaches the end of the fifteenth day after the notice is served.",
+  "limits": "Covers only the arrears status under this section, not the mayor's authorization order, seizure, or sale, which follow in later sections. Assumes the notice is the one referred to as 'כאמור' in earlier sections, which is not in the pinned excerpt, and that it was served under the rules of §308 (including deemed service on joint owners). Partial payment is not modeled; the rule is read as 'paid in full'. The text 'כתום' is read as days >= 15 (the fifteenth day counted as elapsed); a different day-counting convention would change the boundary. Assumes a positive debt. Other tax-collection rules in §315 and any later amendments are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeServed": "Bool",
+    "paid": "Bool",
+    "debtOwed": "Nat",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "noticeServed and not paid and debtOwed > 0 and daysSinceNotice >= 15",
+  "requires": "debtOwed > 0",
+  "examples": [
+    {
+      "input": {
+        "noticeServed": true,
+        "paid": false,
+        "debtOwed": 500,
+        "daysSinceNotice": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "paid": false,
+        "debtOwed": 500,
+        "daysSinceNotice": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "paid": false,
+        "debtOwed": 300,
+        "daysSinceNotice": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "paid": true,
+        "debtOwed": 0,
+        "daysSinceNotice": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": false,
+        "paid": false,
+        "debtOwed": 500,
+        "daysSinceNotice": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "paid": false,
+        "debtOwed": 0,
+        "daysSinceNotice": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "paid": false,
+        "debtOwed": 300,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "paid": true,
+        "debtOwed": 500,
+        "daysSinceNotice": 15
+      },
+      "supports": false
+    }
+  ]
+}
