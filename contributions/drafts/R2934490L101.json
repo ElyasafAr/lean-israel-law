@@ -1,0 +1,87 @@
+{
+  "source": "R2934490L101:7b1a77c0204afe198e1657cc8f241f39465cc6275c3ed29a66308f8ffe8aba77",
+  "quote": "הוגשה בקשה כאמור, יחליט הרכב הבוררים בבקשה",
+  "effect": "Absent an agreed procedure, the arbitral tribunal must decide a timely written challenge to an arbitrator.",
+  "limits": "Covers only the tribunal's duty to decide a request filed under §14(b) when no agreed challenge procedure exists under §14(a). The 15-day window is counted from when the party learned of the appointment or the circumstances, which the draft models as daysSinceKnown; the trigger date under §13(b) is not modeled. The request must be reasoned and in writing, as the sentence before the quote requires; the draft takes this as a given fact and does not test reasons. The exception for resignation or the other party's agreement is modeled only as a status before the tribunal's decision; timing within the proceeding is not modeled. The rule says nothing about whether the challenge succeeds. It does not cover a challenge under a contractual procedure (§14(c)) or a court application. Assumes the cross-referenced §13(b) grounds are satisfied by the facts and no other statute changes the position.",
+  "facts": {
+    "noAgreedProcedure": "Bool",
+    "writtenReasonedRequest": "Bool",
+    "daysSinceKnown": "Nat",
+    "arbitratorResigned": "Bool",
+    "otherPartyAgreed": "Bool"
+  },
+  "when": "noAgreedProcedure and writtenReasonedRequest and daysSinceKnown <= 15 and not arbitratorResigned and not otherPartyAgreed",
+  "requires": "writtenReasonedRequest",
+  "examples": [
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "writtenReasonedRequest": true,
+        "daysSinceKnown": 10,
+        "arbitratorResigned": false,
+        "otherPartyAgreed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "writtenReasonedRequest": true,
+        "daysSinceKnown": 15,
+        "arbitratorResigned": false,
+        "otherPartyAgreed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "writtenReasonedRequest": true,
+        "daysSinceKnown": 16,
+        "arbitratorResigned": false,
+        "otherPartyAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "writtenReasonedRequest": true,
+        "daysSinceKnown": 10,
+        "arbitratorResigned": true,
+        "otherPartyAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "writtenReasonedRequest": true,
+        "daysSinceKnown": 10,
+        "arbitratorResigned": false,
+        "otherPartyAgreed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAgreedProcedure": false,
+        "writtenReasonedRequest": true,
+        "daysSinceKnown": 10,
+        "arbitratorResigned": false,
+        "otherPartyAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noAgreedProcedure": true,
+        "writtenReasonedRequest": false,
+        "daysSinceKnown": 5,
+        "arbitratorResigned": false,
+        "otherPartyAgreed": false
+      },
+      "supports": false
+    }
+  ]
+}
