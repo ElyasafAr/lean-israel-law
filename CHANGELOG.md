@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added court and enforcement timelines, existing-building equipment priorities and a finality check for appealed railway charges. Sixteen new Lean theorems preserve the distinction between established events and hypothetical dates.
+- הוספנו צירי זמן לפסיקה ולאכיפה, סדרי עדיפות להתאמות בבניין קיים ובדיקת סופיות של חוב ברכבת לאחר ערר. 16 משפטים חדשים ב־Lean מבחינים בין האירועים המתועדים לתאריכים משוערים.
+
 - Checked permit and enforcement practice at exactly 250 cm and the local rail waiting period. Added 15 Lean theorems covering conditional outcomes and alternative readings. Both general questions remain open.
 - בדקנו את הליכי הרישוי והאכיפה בהפרש של 250 ס״מ בדיוק ואת תקופת ההמתנה ברכבת המקומית. הוספנו 15 משפטים ב־Lean לבדיקת תוצאות מותנות ופרשנויות חלופיות. שתי השאלות הכלליות נותרו פתוחות.
 

@@ -19,6 +19,34 @@ Two drafts contain an input that cannot affect the result. See Inactive.lean for
 | Joint trigger review | 1 | 0 | 1 | 0 | 0 |
 | Total | 1,321 | 821 | 498 | 2 | 0 |
 
+## [Court records and dated enforcement decisions](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-followups)
+
+Two general questions remain open. The record object in gap-review.json and
+the standalone record-review.json link each finding to its source notes,
+event dates and the 16 new theorems in RecordReview.lean. Current decisions
+are layered over the previous reviews. Earlier witnesses remain reproducible.
+
+* Under the specific second adjustment for existing public buildings, a
+  lift and a vertical platform can share first priority at 250 cm. The
+  model assumes a valid exemption from the first adjustment. This table
+  does not decide the rule for new buildings. Separate checks address
+  municipal exemptions, platform dimensions and a stage-route requirement.
+  The Ness Ziona order and the Tel Aviv audit supply no 250 cm measurement.
+* In rail appeal 36, the recorded 46-day interval between objection and
+  refusal covers days 31–45 under the stated service and timeliness
+  assumptions. The statutory finality test limits what can be inferred
+  from the committee's language about collection. Appeal 7196 tests a
+  payment period beginning at publication. Neither proves a prosecution.
+* The timelines distinguish source dates from hypothetical inputs. Two
+  CityPass extracts differ by one day on a civil hearing. Both dates
+  are tested as bounds. The Beit Reuven audit states an issue date and
+  deadline without establishing service or notice to the planning committee.
+
+The three record-*.json inputs retain individual limitations and procedural
+posture. A model can test the consequences of an interpretation without
+establishing its applicability to a party. Public records searched are
+incomplete, and some holdings are available only through published extracts.
+
 ## [Permits, enforcement and the two remaining gaps](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-followups)
 
 Both general questions remain open. Read the practice object in
@@ -612,6 +640,7 @@ lean -DwarningAsError=true OverlapReview.lean
 lean -DwarningAsError=true GapReview.lean
 lean -DwarningAsError=true DeepReview.lean
 lean -DwarningAsError=true PracticeReview.lean
+lean -DwarningAsError=true RecordReview.lean
 for proof in Risk*.lean
 do
   lean -DwarningAsError=true "$proof" || exit 1
