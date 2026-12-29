@@ -1,0 +1,63 @@
+{
+  "source": "R3098761L950:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "כעבור חמישה עשר ימים לפחות ממשלוח הדין וחשבון לזוכה ולחייב כאמור",
+  "effect": "The 15-day minimum wait before publishing the sale notice is met.",
+  "limits": "Only the timing condition of the first sentence of §66(א) is formalized. Assumes the report under §65(ג) was actually sent by registered mail to both creditor and debtor, and that the send date is known. The second sentence of §66(א) (required contents of the notice: seized assets, assessed value, bid period, office for bids) and §66(ב) (publication channel set by the registrar) are not modeled. Does not address the registrar's power under §65(ג) to give other instructions, any shorter or longer period the registrar might set, or what happens if only one party received the report. The seizedRealEstate fact is a simplifying assumption that this chapter governs the case. A failed test leaves other grounds open.",
+  "facts": {
+    "reportSentToBoth": "Bool",
+    "daysSinceReport": "Nat",
+    "seizedRealEstate": "Bool"
+  },
+  "when": "reportSentToBoth and daysSinceReport >= 15 and seizedRealEstate",
+  "requires": "daysSinceReport >= 15",
+  "examples": [
+    {
+      "input": {
+        "reportSentToBoth": true,
+        "daysSinceReport": 15,
+        "seizedRealEstate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportSentToBoth": true,
+        "daysSinceReport": 14,
+        "seizedRealEstate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportSentToBoth": true,
+        "daysSinceReport": 30,
+        "seizedRealEstate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportSentToBoth": false,
+        "daysSinceReport": 20,
+        "seizedRealEstate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportSentToBoth": true,
+        "daysSinceReport": 20,
+        "seizedRealEstate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportSentToBoth": true,
+        "daysSinceReport": 0,
+        "seizedRealEstate": true
+      },
+      "supports": false
+    }
+  ]
+}
