@@ -222,7 +222,7 @@ def write(service, owner, data, identifier=None, action=None):
                 require(precedents.receipt(db, identifier, record), "Recheck earlier decisions.", 409)
             record["relations"] = provisions.correction(service, record, data, clean)
             for field in ("proposal", "confirmation", "clarification", "interpretation",
-                          "linksOnly", "courtTarget", "parent", "proposedBy", "blockedReading"):
+                          "linksOnly", "courtTarget", "parent", "proposedBy", "blockedReading", "generatedRelations"):
                 record.pop(field, None)
             # The text and any historical evidence remain unchanged. Revoke
             # approval and sharing until this new version is checked and sent.

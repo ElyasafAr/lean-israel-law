@@ -21,6 +21,11 @@ function baselineText(s){
  const text=phrase||lines[0];
  return esc(text.slice(0,230))+(text.length>230?'…':'');
 }
+function dutyEvidence(s){
+ if(!s?.duty)return '';
+ return `<details class="box"><summary>${t('Evidence from the judgment','הבסיס לחובה בפסק הדין')}</summary>
+ ${s.duty.evidence.map(e=>`<div class="stack tight"><b>${t('Sentence in excerpt','משפט בקטע')} ${e.sentence}</b><p class="entry" dir="rtl">${esc(e.text)}</p></div>`).join('')}</details>`;
+}
 function provisionRow(s,d,first,editable){
  const role=({
    context:t('Background','רקע'),
@@ -39,6 +44,7 @@ function provisionRow(s,d,first,editable){
  <b>${t('What the current rule tests','מה בודק הכלל הקיים?')}</b>
  <p dir="rtl">${baselineText(s)}</p>
  <details><summary>${t('Source and precise draft conclusion','לשון החוק והמסקנה המדויקת בטיוטה')}</summary><p dir="rtl">${esc(s.quote||s.encoded)}</p><p dir="ltr">${esc(s.conclusion||s.effect)}</p></details>
+ ${dutyEvidence(s)}
  ${editable?`<label>${t('How does the judgment relate to this rule?','מה הקשר בין פסק הדין לכלל הזה?')}
  <select name="effect" required><option value="">${t('Choose a relationship','בחירת הקשר')}</option>
  ${Object.entries(relationNames()).filter(([k])=>!first||k!=='omit').map(([k,v])=>`<option value="${k}" ${d.effect===k?'selected':''}>${v}</option>`).join('')}</select></label>
@@ -62,7 +68,7 @@ function scopePanel(r){
    if(!d){
      const applies=plan&&!r.parent&&!r.courtTarget&&(r.blockedReading?i>0&&plan.sentence===s.sentence:i===0);
      const effect=applies&&!r.blockedReading?plan.effect:s.role==='context'?'keep':s.role==='separate'?'separate':'';
-     d={effect,condition:applies&&plan.effect===effect?plan.conditions.join(plan.logic==='any'?' או ':' וגם '):'',result:applies?plan.result:''};
+     d=effect==='separate'&&s.duty?{effect,...s.duty}:{effect,condition:applies&&plan.effect===effect?plan.conditions.join(plan.logic==='any'?' או ':' וגם '):'',result:applies?plan.result:''};
    }
    return provisionRow(s,d,!i,editable);
  }).join('');
@@ -73,6 +79,7 @@ function scopePanel(r){
  if(!editable)return source+`<details><summary>${t('Provision matches','התאמת סעיפים')}</summary>${intro}${rows}</details>`;
  return `<section class="rule stack tight"><h2>${t('Which provisions are affected?','על אילו סעיפים פסק הדין משפיע?')}</h2>
  ${source}${warn}
+ ${r.generatedRelations?`<div class="note">${t('The AI found a separate obligation in the excerpt. Check the circumstances, duty and any time limit below. You can confirm the examples or edit the proposal.','המערכת זיהתה חובה נפרדת בקטע מפסק הדין. בדקו את הנסיבות, את החובה ואת מועד הביצוע. אפשר לאשר את הדוגמאות או לתקן את ההצעה.')}</div>`:''}
  ${!r.relations&&r.comparison?`<div class="note stack tight">${[...sections.values()].map((s,i)=>`<div><b>${provision(s)}${esc(s.clause)} · ${i===0&&plan&&!r.courtTarget&&!r.parent?relationNames()[plan.effect]||t('Interpret a condition','פרשנות לתנאי קיים'):t('Check this connection','בדקו את הקשר לסעיף')}</b>
  <p>${t('Current rule','הכלל הקיים')} · <bdi dir="rtl">${baselineText(s)}</bdi></p></div>`).join('')}</div>`:''}
  ${r.courtTarget||r.parent||r.precedents?.links.length?`<small>${t('Corrections here test a provision directly. Prior judgments remain references and are not applied in these examples.','התיקון כאן בודק כל סעיף ישירות. הפסיקה הקודמת נשמרת כמקור ואינה מוחלת בדוגמאות המתוקנות.')}</small>`:''}
@@ -155,13 +162,15 @@ function correctedResults(r){
  if(!m)return r.clarification?'':rulingResults(r);
  const answer=x=>x===null?t('Unknown','לא ידוע'):x?t('Yes','כן'):t('No','לא');
  const outcome=x=>x===null?t('Needs a finding','נדרשת הכרעה'):x?t('Supported','יש תמיכה'):t('Not established','לא הוכח');
- return `<section class="stack"><div class="spread"><h2>${t('Examples after correction','דוגמאות לאחר התיקון')}</h2><span class="badge">${t('Checked in Lean','נבדק ב־Lean')}</span></div>
+ return `<section class="stack"><div class="spread"><h2>${r.generatedRelations?t('Proposed reading and examples','הפרשנות המוצעת והדוגמאות'):t('Examples after correction','דוגמאות לאחר התיקון')}</h2><span class="badge">${t('Checked in Lean','נבדק ב־Lean')}</span></div>
  ${m.sections.map((s,i)=>{
+   const match=r.scope?.items.find(x=>x.target===s.target);
    const d=r.relations[i],keep=d.effect==='keep',separate=d.effect==='separate';
-   return `<section class="box stack tight"><small>${esc(s.title)}</small><h3>${provision(s)} · ${relationNames()[d.effect]}</h3>
-   <p dir="rtl">${baselineText(s)}</p>
+   return `<section class="box stack tight"><small>${esc(s.title)}</small><h3>${provision(s)}${esc(match?.clause||'')} · ${relationNames()[d.effect]}</h3>
+   <p><b>${t('Existing encoded rule','הכלל המקודד כיום')}</b> · <bdi dir="rtl">${baselineText(s)}</bdi></p>
    ${keep?`<p>${t('Both examples keep the original outcome.','בשתי הדוגמאות המסקנה המקורית נשמרת.')}</p>`:`<b>${relationQuestion(d.effect)}</b><div dir="auto">${esc(d.condition)}</div>`}
    ${separate?`<b>${t('Separate outcome','תוצאה נפרדת')}</b><div dir="auto">${esc(d.result)}</div><p>${t('This is tested independently of the statutory outcome.','תוצאה זו נבדקת בנפרד ממסקנת הכלל הקיים.')}</p>`:''}
+   ${separate?dutyEvidence(match):''}
    <table class="effects"><thead><tr><th>${t('Existing rule','כלל קיים')}</th>${keep?'':`<th>${t('Circumstances hold?','הנסיבות מתקיימות?')}</th>`}<th>${separate?t('Separate outcome','תוצאה נפרדת'):t('With ruling','עם הפסיקה')}</th></tr></thead>
    <tbody>${s.cases.map(c=>`<tr><th scope="row">${c.original?'1':'2'} · ${outcome(c.original)}</th>${keep?'':`<td>${answer(c.finding)}</td>`}<td>${outcome(c.result)}</td></tr>`).join('')}</tbody></table>
    <details><summary>${t('Draft conclusion and example inputs','מסקנת הטיוטה ונתוני הדוגמאות')}</summary><p dir="rtl">${esc(s.quote)}</p><p dir="ltr">${esc(s.effect)}</p><pre dir="ltr" class="entry">${esc(JSON.stringify(s.examples,null,2))}</pre></details></section>`;

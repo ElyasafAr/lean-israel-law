@@ -260,7 +260,9 @@ def infer(service, record, info, draft, pool, report):
         prompt = record
         if target:
             prompt = dict(record, priorText=pool[target]["summary"][:900])
-        from . import provisions
+        from . import obligations, provisions
+        if not target and "parent" not in record and obligations.propose(record):
+            return provisions.compare(service, record)
         try:
             raw = ruling_ai.infer(info, draft, prompt)
             plan = ruling_ai.validate(raw, record, draft)

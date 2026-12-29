@@ -345,6 +345,67 @@ class TestOpinions(unittest.TestCase):
                     date="2023-02-01", reference="https://example.org/synthetic", passage=text, opinion="",
                     **{k: info[k] for k in ("target", "source", "draft")})
 
+    def test_judgment_alone_generates_private_examples_and_keeps_deadline(self):
+        from intake import obligations, ruling_ai
+        self.service.section_ai = self.service.ruling_ai = True
+        form = self.inferred("R3081404L548",
+            "סעיף 32(ב) עוסק באיזון תקציבי. סעיף 9(ב)(3) עוסק בהמלצת מועצת הבריאות. "
+            "מורים אנו את שר הבריאות לדון בהמלצת מועצת הבריאות, ולנמק את החלטתו. "
+            "השר רשאי לבקש מידע. יש לבצע את הצו תוך חודשיים מהיום.")
+        saved = self.call("/opinions", form, self.person, status=201)
+        path = "/opinions/" + saved["id"]
+        def model(prompt, request):
+            if prompt == obligations.PROMPT:
+                self.assertEqual(len(request["judgment"]), 5)
+                return dict(order=3, deadline=5)
+            return dict(matches=[dict(id=1, role="context"), dict(id=2, role="separate")])
+        with patch.object(obligations.local_ai, "infer", side_effect=model), patch.object(ruling_ai, "infer") as old:
+            self.assertTrue(layers.work(self.service))
+            old.assert_not_called()
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertTrue(row["generatedRelations"])
+        keep, duty = row["relations"]
+        self.assertEqual(keep["effect"], "keep")
+        self.assertEqual(duty["target"], "R3081404L199")
+        self.assertIn("המלצת מועצת הבריאות", duty["condition"])
+        self.assertIn("לנמק", duty["result"])
+        self.assertIn("חודשיים מיום פסק הדין", duty["result"])
+        self.assertNotIn("רשאי", duty["result"])
+        self.assertEqual([len(s["cases"]) for s in row["comparison"]["sections"]], [2, 6])
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"], [])
+        confirm = dict(version=row["version"], digest=row["comparison"]["digest"], answer="match", why="")
+        sent = self.call(path + "/respond", confirm, self.person)
+        self.assertTrue(self.call("/opinions/inbox", key=self.staff)["items"][0]["generatedRelations"])
+        duty["result"] = "על השר לנמק"
+        self.call(path + "/relations", dict(version=sent["version"], relations=[keep, duty]), self.person)
+        self.assertTrue(layers.work(self.service))
+        edited = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertNotIn("generatedRelations", edited)
+        self.assertEqual(edited["opinion"], "")
+        self.assertEqual(edited["passage"], form["passage"])
+        self.assertEqual(edited["relations"][1]["result"], duty["result"])
+        self.assertNotEqual(edited["comparison"]["digest"], confirm["digest"])
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"], [])
+
+    def test_order_evidence_is_bounded_and_never_generated_prose(self):
+        from intake import obligations
+        item = dict(match="החזר עלות הנסיעה", role="separate", target="synthetic", source="pin", draft="pin")
+        record = dict(case="Example", opinion="", passage="אם הוגשה בקשה להחזר עלות הנסיעה, על הרשות להשיב בכתב.",
+                      scope=dict(items=[item], partial=False))
+        valid = dict(order=1, deadline=0)
+        for invalid in (None, {}, dict(valid, order=True), dict(valid, order=2), dict(valid, deadline=9),
+                        dict(valid, deadline=1), dict(valid, result="invented")):
+            self.assertFalse(obligations.propose(record, lambda *_: invalid))
+        for text in ("לטענת העותר, אם הוגשה בקשה להחזר, על הרשות להשיב בכתב",
+                     "אם הוגשה בקשה להחזר, הרשות רשאית להשיב בכתב",
+                     "אם הוגשה בקשה למענק, על הרשות להשיב בכתב",
+                     "אין אנו מורים לרשות לדון בהחזר", "אנו מורים לרשות לדון בהחזר. יש לבצע את הצו תוך שבוע"):
+            self.assertFalse(obligations.propose(dict(record, passage=text), lambda *_: valid))
+        self.assertFalse(obligations.propose(dict(record, opinion="לדעתי הנסיבות שונות"), lambda *_: valid))
+        self.assertTrue(obligations.propose(record, lambda *_: valid))
+        self.assertEqual(record["relations"][0]["result"], "על הרשות להשיב בכתב")
+        self.assertEqual(record["relations"][0]["condition"], "הוגשה בקשה להחזר עלות הנסיעה")
+
     def test_correct_relationships_without_replacing_evidence(self):
         from intake import ruling_ai, provisions
         self.service.section_ai = self.service.ruling_ai = True
