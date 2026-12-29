@@ -1,0 +1,79 @@
+{
+  "source": "R3022225L665:82800399b2a39e4788cf5d0dcd437f85bf094e265dfb6c752bd6693ef0d0abe2",
+  "quote": "לא טען המפר את טענותיו לפי הוראות [[סעיף 50ז]], בתוך 60 ימים מיום שנמסרה לו ההודעה על כוונת חיוב או בתוך תקופה ארוכה יותר שנקבעה לפי [[סעיף 50ז(ב)]], ככל שנקבעה, יראו את ההודעה על כוונת החיוב, בתום התקופה האמורה, כדרישת תשלום שנמסרה למפר במועד האמור.",
+  "effect": "A notice of intent counts as a payment demand once the violator made no arguments and the argument period has ended.",
+  "limits": "Covers only the deemed-demand rule in §50ח(ד), not the Commissioner's decision under §50ח(א)-(ג). Assumes a valid notice of intent was delivered on a known date and that day counting is straightforward (the period ends when daysElapsed reaches periodDays). periodDays must be the 60-day default or the longer period set under §50ז(ב) with recorded reasons; the text does not say what happens if the extension is contested. The text does not state the amount or payment period that a deemed demand must contain, as §50ח(ב)(1) requires for an actual demand, so the deemed demand may lack them; this is unresolved. Consequences for interest and arrears under §50יא and appeals under §50יג are not analyzed. Oral arguments after timely written ones are treated as 'arguments' (argued is true), an assumption. Only one sufficient condition is encoded.",
+  "facts": {
+    "noticeIssued": "Bool",
+    "argued": "Bool",
+    "periodDays": "Nat",
+    "daysElapsed": "Nat"
+  },
+  "when": "noticeIssued and not argued and daysElapsed >= periodDays",
+  "requires": "noticeIssued",
+  "examples": [
+    {
+      "input": {
+        "noticeIssued": true,
+        "argued": false,
+        "periodDays": 60,
+        "daysElapsed": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeIssued": true,
+        "argued": false,
+        "periodDays": 60,
+        "daysElapsed": 59
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeIssued": true,
+        "argued": true,
+        "periodDays": 60,
+        "daysElapsed": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeIssued": true,
+        "argued": true,
+        "periodDays": 60,
+        "daysElapsed": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeIssued": false,
+        "argued": false,
+        "periodDays": 60,
+        "daysElapsed": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeIssued": true,
+        "argued": false,
+        "periodDays": 150,
+        "daysElapsed": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeIssued": true,
+        "argued": false,
+        "periodDays": 150,
+        "daysElapsed": 100
+      },
+      "supports": false
+    }
+  ]
+}
