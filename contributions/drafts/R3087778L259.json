@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L259:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "ימנה הממונה מגשר מהו\"ת לצורך קיום פגישת מהו\"ת בתובענה שסכומה או ששווי נושאה עולה על 40,000 שקלים חדשים",
+  "effect": "A preliminary-meeting mediator must be appointed for this claim.",
+  "limits": "Models only the appointment duty, not the deadline: the rule requires appointment no later than 45 days after the last pleading, and that timing is not tested here. The value test is modeled as a plain NIS amount exceeding 40,000 (strictly greater); how value or the claim's amount is determined is not addressed. The exclusions are modeled as two Bool facts: bodilyInjuryDamages (claims for bodily-injury damages) and trafficAccidentClaim (claims based on the Traffic Accident Compensation law); their precise scope is a reading, not a quoted definition. Representation of the parties is irrelevant under the text and is not modeled. Subsection (יא) limits the meeting to courts listed in the Second Schedule, which is omitted. Subsection (ב) also treats a request for leave to defend as a defence pleading; that equivalence is omitted. Other meeting rules, including subsection (י) on costs for non-attendance and the rules of subsection (יב), are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "lastPleadingFiled": "Bool",
+    "claimValueNis": "Nat",
+    "bodilyInjuryDamages": "Bool",
+    "trafficAccidentClaim": "Bool"
+  },
+  "when": "lastPleadingFiled and claimValueNis > 40000 and not bodilyInjuryDamages and not trafficAccidentClaim",
+  "requires": "lastPleadingFiled",
+  "examples": [
+    {
+      "input": {
+        "lastPleadingFiled": true,
+        "claimValueNis": 50000,
+        "bodilyInjuryDamages": false,
+        "trafficAccidentClaim": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lastPleadingFiled": true,
+        "claimValueNis": 40000,
+        "bodilyInjuryDamages": false,
+        "trafficAccidentClaim": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lastPleadingFiled": true,
+        "claimValueNis": 40001,
+        "bodilyInjuryDamages": false,
+        "trafficAccidentClaim": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lastPleadingFiled": false,
+        "claimValueNis": 50000,
+        "bodilyInjuryDamages": false,
+        "trafficAccidentClaim": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lastPleadingFiled": true,
+        "claimValueNis": 100000,
+        "bodilyInjuryDamages": true,
+        "trafficAccidentClaim": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lastPleadingFiled": true,
+        "claimValueNis": 100000,
+        "bodilyInjuryDamages": false,
+        "trafficAccidentClaim": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lastPleadingFiled": true,
+        "claimValueNis": 30000,
+        "bodilyInjuryDamages": false,
+        "trafficAccidentClaim": false
+      },
+      "supports": false
+    }
+  ]
+}
