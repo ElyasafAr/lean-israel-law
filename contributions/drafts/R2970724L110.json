@@ -1,0 +1,70 @@
+{
+  "source": "R2970724L110:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "יהיה לדייר בן-הזוג הבא להחזיק בדירה בתוקף הסכם בכתב שנעשה בין בני-הזוג לרגל הפירוד או הגירושין",
+  "effect": "The other spouse becomes the tenant of a residential flat when a written agreement made between the spouses for the separation or divorce applies and the spouses lived together for at least six months.",
+  "limits": "Covers only the written-agreement route. The alternative route, a court judgment that records the separation, divorce or annulment, is not modeled, so a failed test does not rule out that route. Assumes a separation, divorce or annulment occurred, that the flat is residential rather than business premises (§§23-26 are not modeled), and that the claimant is the other spouse, not a child or parent (§§22 and 27 are not modeled). The six-month period is read as the quote's 'לפחות ששה חדשים' counted as months together during the relevant period. Does not model §27, which governs successive tenancies and the case where the earlier tenant had already left the flat; the quote's 'אף אם חדל הדייר לפני כן' clause is outside this rule. Reads 'בתוקף הסכם בכתב' as requiring the agreement to be in writing and made in connection with the separation or divorce.",
+  "facts": {
+    "residentialFlat": "Bool",
+    "isSpouseClaimant": "Bool",
+    "writtenAgreement": "Bool",
+    "monthsTogether": "Nat"
+  },
+  "when": "residentialFlat and isSpouseClaimant and writtenAgreement and monthsTogether >= 6",
+  "requires": "monthsTogether >= 6",
+  "examples": [
+    {
+      "input": {
+        "residentialFlat": true,
+        "isSpouseClaimant": true,
+        "writtenAgreement": true,
+        "monthsTogether": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialFlat": true,
+        "isSpouseClaimant": true,
+        "writtenAgreement": true,
+        "monthsTogether": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialFlat": true,
+        "isSpouseClaimant": true,
+        "writtenAgreement": false,
+        "monthsTogether": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialFlat": true,
+        "isSpouseClaimant": false,
+        "writtenAgreement": true,
+        "monthsTogether": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialFlat": false,
+        "isSpouseClaimant": true,
+        "writtenAgreement": true,
+        "monthsTogether": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialFlat": true,
+        "isSpouseClaimant": true,
+        "writtenAgreement": true,
+        "monthsTogether": 20
+      },
+      "supports": true
+    }
+  ]
+}
