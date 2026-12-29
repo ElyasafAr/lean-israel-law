@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L2617:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "להפסיק חבר מועצה הנואם למעלה מהזמן שהותר לו על פי [[תוספת זו|תקנון זה]]",
+  "effect": "The presiding chair may interrupt a council member who has spoken beyond the time allowed to that member.",
+  "limits": "Covers only sub-clause (1) of §35, the chair's power to stop a speaking council member who has exceeded the allotted time. Does not cover the chair's other powers in sub-clauses (2) to (5), such as warnings, removal of a member or of a member of the public, or permitting an official to speak. The allotted time is taken as an input (allowedSeconds) and is not derived here; the time rules in the bylaw's other sections (for example the extra five minutes per speaker in the contract sub-clause and the ten-minute budget rule), time transfers under the budget sub-clause, and any other time adjustments are not modelled. The reading that 'למעלה מהזמן' means strictly more than the allowed time is an interpretation. Assumes the presiding chair is the one acting, and that the speaker is a council member, not a member of the public. The quote is taken from the pinned revision 3099011 of the Wikisource text, and later amendments are not checked.",
+  "facts": {
+    "chairPresiding": "Bool",
+    "speakerIsCouncilMember": "Bool",
+    "usedSeconds": "Nat",
+    "allowedSeconds": "Nat"
+  },
+  "when": "chairPresiding and speakerIsCouncilMember and usedSeconds > allowedSeconds",
+  "requires": "usedSeconds > 0",
+  "examples": [
+    {
+      "input": {
+        "chairPresiding": true,
+        "speakerIsCouncilMember": true,
+        "usedSeconds": 130,
+        "allowedSeconds": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresiding": true,
+        "speakerIsCouncilMember": true,
+        "usedSeconds": 120,
+        "allowedSeconds": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresiding": true,
+        "speakerIsCouncilMember": true,
+        "usedSeconds": 100,
+        "allowedSeconds": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresiding": false,
+        "speakerIsCouncilMember": true,
+        "usedSeconds": 130,
+        "allowedSeconds": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresiding": true,
+        "speakerIsCouncilMember": false,
+        "usedSeconds": 130,
+        "allowedSeconds": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chairPresiding": true,
+        "speakerIsCouncilMember": true,
+        "usedSeconds": 1,
+        "allowedSeconds": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chairPresiding": true,
+        "speakerIsCouncilMember": true,
+        "usedSeconds": 0,
+        "allowedSeconds": 0
+      },
+      "supports": false
+    }
+  ]
+}
