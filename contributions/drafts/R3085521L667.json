@@ -1,0 +1,88 @@
+{
+  "source": "R3085521L667:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "חבר מועצה, קרובו, סוכנו או שותפו, או תאגיד שיש לאחד מהאמורים חלק העולה על עשרה אחוזים בהונו או ברווחיו, או שאחד מהם מנהל או עובד אחראי בו, לא יהיה צד לחוזה או לעסקה עם המועצה",
+  "effect": "Under subsection (א), the council may not contract with this party.",
+  "limits": "Models only the bar in subsection (א) on a contract or transaction with the council. Assumes the party is a council member, a relative, an agent, a partner, or a corporation in which one of them holds more than 10% (of capital or profits). Relative is modeled as a single flag, but the text's 'הורה בן או בת' is ambiguous (parent, or child), so the list of relatives is an unresolved reading. Stake aggregation across several related persons is not modeled and is an open reading. The prong where a manager or responsible employee of the corporation is a related person is omitted. The exceptions in subsection (ב) are collapsed into one 'exempt' input and are not checked individually. Subsection (ב)(3) requires two-thirds council approval and ministerial consent, which is not modeled. Subsection (ג) on annulment, subsection (ד) on controlled corporations, subsection (ה) on pre-existing contracts, and the criminal provisions in (ו)-(ז) are out of scope. The 5% shareholder rule at line 664 belongs to a different provision and is not applied here. A failed test leaves the other grounds open.",
+  "facts": {
+    "contractWithCouncil": "Bool",
+    "directlyRelated": "Bool",
+    "stakePercent": "Nat",
+    "exempt": "Bool"
+  },
+  "when": "contractWithCouncil and not exempt and (directlyRelated or stakePercent > 10)",
+  "requires": "contractWithCouncil",
+  "examples": [
+    {
+      "input": {
+        "contractWithCouncil": true,
+        "directlyRelated": true,
+        "stakePercent": 0,
+        "exempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractWithCouncil": false,
+        "directlyRelated": true,
+        "stakePercent": 0,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractWithCouncil": true,
+        "directlyRelated": false,
+        "stakePercent": 10,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractWithCouncil": true,
+        "directlyRelated": false,
+        "stakePercent": 11,
+        "exempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractWithCouncil": true,
+        "directlyRelated": true,
+        "stakePercent": 0,
+        "exempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractWithCouncil": true,
+        "directlyRelated": false,
+        "stakePercent": 25,
+        "exempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractWithCouncil": true,
+        "directlyRelated": false,
+        "stakePercent": 0,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractWithCouncil": true,
+        "directlyRelated": true,
+        "stakePercent": 50,
+        "exempt": false
+      },
+      "supports": true
+    }
+  ]
+}
