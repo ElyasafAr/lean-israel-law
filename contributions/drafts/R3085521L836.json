@@ -1,0 +1,87 @@
+{
+  "source": "R3085521L836:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "בתום שישים ימים מיום שנשלחה ההודעה לפי סעיף קטן (א), (ב) או (ג) לפי העניין תיפסק כהונתו של חבר הוועד המקומי",
+  "effect": "A local committee member's tenure ends at sixty days after a disqualification notice, absent timely debt settlement, court challenge, or cancellation.",
+  "limits": "Assumes the notice was lawfully sent under subsection (א), (ב) or (ג) by the correct official, by registered mail, and that the disqualification under section 106(4) exists; the rule does not decide that question. Counts days from sending, not receipt. Debt settlement counts only if completed within thirty days; a later settlement does not block the end of tenure. A court challenge filed within sixty days stops automatic cessation unless the court decides otherwise, which is not modelled. A cancellation by the sender within sixty days blocks the effect. Does not model the replacement rules in section 106ב, the inspector duties in subsection (ו), or any other grounds for tenure ending. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeSent": "Bool",
+    "daysSinceNotice": "Nat",
+    "debtSettledByDay30": "Bool",
+    "courtChallengeFiled": "Bool",
+    "noticeCancelled": "Bool"
+  },
+  "when": "noticeSent and daysSinceNotice >= 60 and not debtSettledByDay30 and not courtChallengeFiled and not noticeCancelled",
+  "requires": "noticeSent",
+  "examples": [
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 60,
+        "debtSettledByDay30": false,
+        "courtChallengeFiled": false,
+        "noticeCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 59,
+        "debtSettledByDay30": false,
+        "courtChallengeFiled": false,
+        "noticeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 61,
+        "debtSettledByDay30": true,
+        "courtChallengeFiled": false,
+        "noticeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 90,
+        "debtSettledByDay30": false,
+        "courtChallengeFiled": false,
+        "noticeCancelled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 60,
+        "debtSettledByDay30": false,
+        "courtChallengeFiled": true,
+        "noticeCancelled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 60,
+        "debtSettledByDay30": false,
+        "courtChallengeFiled": false,
+        "noticeCancelled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": false,
+        "daysSinceNotice": 60,
+        "debtSettledByDay30": false,
+        "courtChallengeFiled": false,
+        "noticeCancelled": false
+      },
+      "supports": false
+    }
+  ]
+}
