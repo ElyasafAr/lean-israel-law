@@ -1,0 +1,79 @@
+{
+  "source": "R3088554L985:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "תאגיד חוץ שניירות הערך שלו נרשמו למסחר בבורסה לפי מסמך רישום, וערב הרישום למסחר לא חלו עליו חובות דיווח לפי חוק זה, חייב להגיש לרשות ולבורסה דוחות או הודעות לפי",
+  "effect": "A foreign issuer whose securities were listed by a listing document, and which had no reporting duties under this law before listing, must file reports under this chapter.",
+  "limits": "Models 'held by the public' as a count of public holders greater than zero; the section does not define the term, so this is an assumption. Assumes 'בבורסה' refers to the Israeli exchange and 'foreign issuer' (תאגיד חוץ) is taken as given. Does not model the time limit on the duty: the duty lasts only while the securities are held by the public, and the text does not say what happens on delisting. Omits subsection (ב) (exemption from chapter 6 and listed sections), subsection (ג) (regulations fixing form, content and deadlines), and subsections (ד)-(ו) (immediate reports, corrective reports, extensions). Does not decide whether the Authority or the regulations can further narrow the duty. A failed test does not show that the duty is absent under other provisions.",
+  "facts": {
+    "foreignIssuer": "Bool",
+    "listedByListingDocument": "Bool",
+    "priorReportingDuty": "Bool",
+    "publicHoldersCount": "Nat"
+  },
+  "when": "foreignIssuer and listedByListingDocument and not priorReportingDuty and publicHoldersCount > 0",
+  "requires": "listedByListingDocument",
+  "examples": [
+    {
+      "input": {
+        "foreignIssuer": true,
+        "listedByListingDocument": true,
+        "priorReportingDuty": false,
+        "publicHoldersCount": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignIssuer": false,
+        "listedByListingDocument": true,
+        "priorReportingDuty": false,
+        "publicHoldersCount": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "listedByListingDocument": false,
+        "priorReportingDuty": false,
+        "publicHoldersCount": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "listedByListingDocument": true,
+        "priorReportingDuty": true,
+        "publicHoldersCount": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "listedByListingDocument": true,
+        "priorReportingDuty": false,
+        "publicHoldersCount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "listedByListingDocument": true,
+        "priorReportingDuty": false,
+        "publicHoldersCount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "listedByListingDocument": true,
+        "priorReportingDuty": false,
+        "publicHoldersCount": 1000
+      },
+      "supports": true
+    }
+  ]
+}
