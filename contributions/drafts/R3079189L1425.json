@@ -1,0 +1,88 @@
+{
+  "source": "R3079189L1425:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "אין בהגשת השגה לפי סעיף זה כדי לעכב את ביצוע התשלום נושא ההשגה",
+  "effect": "Filing a valid objection under this section does not by itself suspend the payment it challenges.",
+  "limits": "Covers only subsection (ב). Applies to an insurer's objection (§78כח(א)) to a payment notice, on the ground that the policy does not cover the surgery, filed within 180 days of receiving the notice. The 180-day cutoff is modeled as inclusive and in calendar days. The alternative deadline (30 days after the insurer's decision on a co-payment refund claim, whichever is later) is omitted, so the 180-day test may understate the time allowed. The draft does not decide whether the payment is actually owed, what the Commissioner may order on the objection (§78כח(ד)-(ה)), or the refund mechanics in §78כח(ה). Whether the objection is 'valid' depends on the form requirements of §78כז(ג), which are not modeled. The 2023 amendment (תשפ\"ג) is assumed to be in force as printed in the pinned revision. Facts are Bool and Nat inputs only.",
+  "facts": {
+    "objectionFiled": "Bool",
+    "noCoverageGround": "Bool",
+    "noticeReceived": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "objectionFiled and noCoverageGround and noticeReceived and daysSinceNotice <= 180",
+  "requires": "noticeReceived",
+  "examples": [
+    {
+      "input": {
+        "objectionFiled": true,
+        "noCoverageGround": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectionFiled": true,
+        "noCoverageGround": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 180
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectionFiled": true,
+        "noCoverageGround": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionFiled": true,
+        "noCoverageGround": false,
+        "noticeReceived": true,
+        "daysSinceNotice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionFiled": false,
+        "noCoverageGround": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionFiled": true,
+        "noCoverageGround": true,
+        "noticeReceived": false,
+        "daysSinceNotice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionFiled": true,
+        "noCoverageGround": true,
+        "noticeReceived": true,
+        "daysSinceNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectionFiled": false,
+        "noCoverageGround": false,
+        "noticeReceived": false,
+        "daysSinceNotice": 400
+      },
+      "supports": false
+    }
+  ]
+}
