@@ -1,0 +1,79 @@
+{
+  "source": "R3098761L473:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "התקבלה לרישום בקשת ביצוע בתיק שנפתח לפני תחילתן של תקנות ההוצאה לפועל (תיקון מס' 2), התשס\"ט-2009, ולא מסר בה הזוכה או בא כוחו, אם הוא מיוצג, מספר חשבון בנק שאליו ניתן להעביר כספים, לא יתקבלו בקשות נוספות מהזוכה באותו תיק",
+  "effect": "Further applications by the creditor in that file are not accepted.",
+  "limits": "Covers only the case where the execution request was registered in a file opened before the 2009 amendment took effect. The passage does not state that amendment's effective date, so the file-date input must be determined from the file itself. Assumes the creditor, or his lawyer if he is represented, did not give a bank account number in that request. The bar lifts when the creditor or his lawyer provides bank account details together with one of the documents listed in regulation 11(a)(4); that regulation is not in the passage, so the list of documents is unknown and the lift condition is modeled only as a Bool. The passage does not say what counts as a 'further application' or whether the registrar may waive the bar. Files opened after the amendment are outside this passage and are not modeled. Other rules may also restrict applications. A failed test leaves other grounds open.",
+  "facts": {
+    "fileOpenedBeforeAmendment": "Bool",
+    "enforcementRequestRegistered": "Bool",
+    "bankAccountGiven": "Bool",
+    "bankDetailsLaterGiven": "Bool"
+  },
+  "when": "fileOpenedBeforeAmendment and enforcementRequestRegistered and not bankAccountGiven and not bankDetailsLaterGiven",
+  "requires": "enforcementRequestRegistered and not bankAccountGiven",
+  "examples": [
+    {
+      "input": {
+        "fileOpenedBeforeAmendment": true,
+        "enforcementRequestRegistered": true,
+        "bankAccountGiven": false,
+        "bankDetailsLaterGiven": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fileOpenedBeforeAmendment": false,
+        "enforcementRequestRegistered": true,
+        "bankAccountGiven": false,
+        "bankDetailsLaterGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fileOpenedBeforeAmendment": true,
+        "enforcementRequestRegistered": false,
+        "bankAccountGiven": false,
+        "bankDetailsLaterGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fileOpenedBeforeAmendment": true,
+        "enforcementRequestRegistered": true,
+        "bankAccountGiven": true,
+        "bankDetailsLaterGiven": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fileOpenedBeforeAmendment": true,
+        "enforcementRequestRegistered": true,
+        "bankAccountGiven": false,
+        "bankDetailsLaterGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fileOpenedBeforeAmendment": false,
+        "enforcementRequestRegistered": false,
+        "bankAccountGiven": true,
+        "bankDetailsLaterGiven": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fileOpenedBeforeAmendment": true,
+        "enforcementRequestRegistered": true,
+        "bankAccountGiven": true,
+        "bankDetailsLaterGiven": true
+      },
+      "supports": false
+    }
+  ]
+}
