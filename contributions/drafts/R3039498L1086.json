@@ -1,0 +1,71 @@
+{
+  "source": "R3039498L1086:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "המפר ישלם את העיצום הכספי בתוך 45 ימים מיום מסירת דרישת התשלום",
+  "effect": "The payment is within the 45-day period set by section 99.",
+  "limits": "Models only the payment deadline, not the duty to pay or the sanction itself. Assumes a sanction was imposed under chapter 14 and a payment demand was delivered under section 95. Counts the 45 days as calendar days from delivery, with the start day excluded; the passage does not say so, and the Interpretation Law default is assumed. Does not settle what counts as delivery (section 95 governs that). Does not model late payment consequences (section 100) or the effect of an appeal (section 103). A failed test leaves other grounds open.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "sanctionPaid": "Bool",
+    "daysToPay": "Nat"
+  },
+  "when": "demandDelivered and sanctionPaid and daysToPay <= 45",
+  "requires": "demandDelivered",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": true,
+        "daysToPay": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": true,
+        "daysToPay": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": true,
+        "daysToPay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": true,
+        "daysToPay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "sanctionPaid": true,
+        "daysToPay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": false,
+        "daysToPay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "sanctionPaid": false,
+        "daysToPay": 60
+      },
+      "supports": false
+    }
+  ]
+}
