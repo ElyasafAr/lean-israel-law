@@ -1,0 +1,79 @@
+{
+  "source": "R3099017L340:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "התשלום לא יעלה על סכום הגדול פי חמישה מדמי הדואר בשל אותו דבר דואר - אם הוא דבר דואר פנים",
+  "effect": "A charge above five times the postage is outside this subsection for a domestic letter that the licensee decides to deliver or return.",
+  "limits": "Covers only the ceiling on the charge under §56(b), for a domestic letter (דבר דואר פנים) that the licensee decided to deliver to the addressee or return to the sender. It does not set the actual fee, which the regulations (הכללים) fix below the ceiling. It does not define 'misposted' (בניגוד לכללים), which is left to the regulations. Foreign items are governed by the Universal Postal Convention and bilateral agreements, so they are excluded. 'Postage' is read as the postage paid for that same item. The text does not say whether the ceiling applies to charges under §57, so this draft does not cover that section. A failed test leaves other grounds open.",
+  "facts": {
+    "decidedToDeliverOrReturn": "Bool",
+    "domesticLetter": "Bool",
+    "chargeDemanded": "Nat",
+    "postage": "Nat"
+  },
+  "when": "decidedToDeliverOrReturn and domesticLetter and chargeDemanded > postage * 5",
+  "requires": "chargeDemanded > 0",
+  "examples": [
+    {
+      "input": {
+        "decidedToDeliverOrReturn": true,
+        "domesticLetter": true,
+        "chargeDemanded": 500,
+        "postage": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedToDeliverOrReturn": true,
+        "domesticLetter": true,
+        "chargeDemanded": 501,
+        "postage": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidedToDeliverOrReturn": true,
+        "domesticLetter": true,
+        "chargeDemanded": 300,
+        "postage": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedToDeliverOrReturn": true,
+        "domesticLetter": true,
+        "chargeDemanded": 0,
+        "postage": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedToDeliverOrReturn": true,
+        "domesticLetter": false,
+        "chargeDemanded": 900,
+        "postage": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedToDeliverOrReturn": false,
+        "domesticLetter": true,
+        "chargeDemanded": 900,
+        "postage": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidedToDeliverOrReturn": true,
+        "domesticLetter": true,
+        "chargeDemanded": 251,
+        "postage": 50
+      },
+      "supports": true
+    }
+  ]
+}
