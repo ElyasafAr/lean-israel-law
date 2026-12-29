@@ -1,0 +1,71 @@
+{
+  "source": "R3086841L512:3533766c68d6f648a0e754657ab16ecf134efeadba1f152466f5b20a2a657a1c",
+  "quote": "שלו חמישה אחוזים לפחות מכלל יחידות ההשתתפות בשותפות המוגבלת הציבורית",
+  "effect": "The board of the general partner must convene a special meeting when holders of at least 5% of the units demand it.",
+  "limits": "Models only the duty to convene a special meeting on a demand by unit holders with at least 5% of the units. Not modeled: the two-director or quarter-of-board demand route in clause (1), the 21-day deadline in subsection (ב), the timing rule incorporated from section 63(ג) of the Companies Law, and the fallback in subsection (ג) that brings in sections 64 and 65 of the Companies Law. Assumes the partnership is a public limited partnership under chapter 6-1. Reads 'one or more holders' with 'at least 5%' as an aggregate share of all demanding holders, which is an interpretive choice. unitSharePercent is a whole number, so a fractional share cannot be represented. demandSubmitted stands in for a valid demand; the text here sets no form requirement, and the model does not check one. Does not decide what the meeting must cover or whether the demand is valid on other grounds. A failed test leaves other grounds open.",
+  "facts": {
+    "isPublicLimitedPartnership": "Bool",
+    "demandSubmitted": "Bool",
+    "unitSharePercent": "Nat"
+  },
+  "when": "isPublicLimitedPartnership and demandSubmitted and unitSharePercent >= 5",
+  "requires": "isPublicLimitedPartnership",
+  "examples": [
+    {
+      "input": {
+        "isPublicLimitedPartnership": true,
+        "demandSubmitted": true,
+        "unitSharePercent": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicLimitedPartnership": true,
+        "demandSubmitted": true,
+        "unitSharePercent": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicLimitedPartnership": true,
+        "demandSubmitted": true,
+        "unitSharePercent": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicLimitedPartnership": true,
+        "demandSubmitted": true,
+        "unitSharePercent": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicLimitedPartnership": true,
+        "demandSubmitted": false,
+        "unitSharePercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicLimitedPartnership": false,
+        "demandSubmitted": true,
+        "unitSharePercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicLimitedPartnership": true,
+        "demandSubmitted": true,
+        "unitSharePercent": 0
+      },
+      "supports": false
+    }
+  ]
+}
