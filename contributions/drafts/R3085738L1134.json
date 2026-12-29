@@ -1,0 +1,71 @@
+{
+  "source": "R3085738L1134:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "המפר ישלם את העיצום הכספי בתוך 30 ימים מיום מסירת דרישת התשלום",
+  "effect": "A payment made within 30 days after delivery of the payment demand is timely under this section.",
+  "limits": "Assumes a payment demand under §76 was actually delivered, and that delivery is the start date. The section does not define how days are counted (calendar days, whether the delivery day counts, weekends or holidays); the general interpretation rules are not formalized here. The text does not say what happens to a late payment beyond §81 (interest and arrears), which is not formalized here. Whether the penalty was validly imposed, and the amount, are outside this rule. A failed test leaves other grounds open.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "paymentMade": "Bool",
+    "paidDays": "Nat"
+  },
+  "when": "demandDelivered and paymentMade and paidDays <= 30",
+  "requires": "demandDelivered",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paidDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paidDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paidDays": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paidDays": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": false,
+        "paidDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "paymentMade": true,
+        "paidDays": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paidDays": 15
+      },
+      "supports": true
+    }
+  ]
+}
