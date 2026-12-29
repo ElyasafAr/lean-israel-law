@@ -171,9 +171,9 @@ function pair(parent,p) {
   if (p.firstWitness) {
     proofs.push("FirstReview.effective" + p.id, "scope" + p.id, p.id === 14 ? "noticeAndKnowledge" : "grossAndPayable");
   }
-  if (p.review?.winner || (/^(zjoin|xplan|xlaw|ydeep|zwave|zsame|zfocus|zcross|zlegal)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
+  if (p.review?.winner || (/^(zjoin|xplan|xlaw|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta)\./.test(p.atom) && p.verdict === "blocked")) proofs.push("override" + p.id, "control" + p.id);
   if (p.review?.projection) proofs.push("joint" + p.id);
-  if ((p.review?.condition && !applied) || (/^z(same|focus|cross|legal)\./.test(p.atom) && p.verdict === "exclusive")) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
+  if ((p.review?.condition && !applied) || (/^z(same|focus|cross|legal|zalpha|zbeta|zgamma|zdelta)\./.test(p.atom) && p.verdict === "exclusive")) proofs.push("reachable" + p.id + "_0", "reachable" + p.id + "_1");
   add(parent,"pre","Consequences.lean  ·  " + proofs.join("  ·  "));
   for (const key of p.keys) rule(parent,key);
 }
@@ -194,6 +194,33 @@ function jump(parent,key) {
 function interactions(row,key) {
   const r = byId(key);
   add(row,"a",tr("קישור לכלל","Link to rule"),"link").href = "?rule=" + key;
+  if (r.opponents?.length) {
+    add(row,"h3",tr("בדיקה נוספת של טיוטות ללא כלל מנוגד","Second search for unmatched drafts"));
+    add(row,"p",tr("קישורי הקלט הם השערות. כל ספרה מציינת אם התנאי מתקיים, לפי סדר הכללים המוצג.",
+      "Input matches are hypotheses. Each digit shows whether a trigger fires, in the displayed rule order."));
+    for (const c of r.opponents) {
+      const panel=add(row,"div",undefined,"audit-path");
+      add(panel,"small",c.selected ? tr("נבחר להשוואה","Selected comparison") : tr("הפניה בין מקורות","Cross-text reference"));
+      jump(panel,c.peer);
+      add(panel,"p",byId(c.peer).effect).dir="auto";
+      for (const ref of c.citations) {
+        const a=add(panel,"a",ref.citation,"link");
+        a.dir="auto";
+        a.href=linkRoot()+"sources/"+ref.source.slice(1).split("L")[0]+".txt#L"+ref.line;
+        add(panel,"br");
+      }
+      if (c.signals.length) add(panel,"small",tr("מילים משותפות · ","Shared terms · ")+c.signals.join(" · ")).dir="auto";
+      const order = c.first ? [key,c.peer] : [c.peer,key];
+      add(panel,"p",c.links.length ? tr("מצבים אפשריים עם הקישור המוצע","Possible states with the proposed matches") :
+        tr("מצבים אפשריים בקלטים בלתי תלויים","Possible states with independent inputs"));
+      add(panel,"pre",[order.join(" · "),...c.links.map(([a,b])=>a+" = "+b),c.possible.join(" · "),
+        "OpponentSearch.lean · pair"+c.proof+"_11"].join("\n"));
+      if (c.released.length) {
+        add(panel,"p",tr("מצבים נוספים אחרי הסרת הקישור","Additional states after removing the matches"));
+        add(panel,"pre",c.released.map(state=>"pairIndependent"+c.proof+"_"+state).join("\n"));
+      }
+    }
+  }
   const labels = {
     same:tr("באותו מקור","Same source"), cross:tr("במקור אחר","Different source"),
     followup:tr("בדיקה נוספת","Follow-up"), control:tr("ביקורת","Control"),
@@ -246,8 +273,8 @@ function legalReview(parent, review) {
 function leads() {
   const v=data.investigation, query=el("lead-query"), choice=el("lead-filter");
   el("lead-report").textContent=tr(
-    `התחלנו ב־44 טיוטות שהופיעו ב־27 זוגות עם הפניות. מתוך כלל הזוגות מצאנו ${v.results.blocked} שבהם חריג גובר על הכלל ו־${v.results.exclusive} שבהם תנאי התחולה מונעים חפיפה. הוספנו מיפוי ל־${v.additional} טיוטות. ${num(data.summary.drafts-data.summary.opposed_rules)} טיוטות עדיין ללא כלל מנוגד במודל.`,
-    `We started with 44 drafts in 27 citation-linked pairs. Across all leads, ${v.results.blocked} pairs needed a priority and ${v.results.exclusive} had mutually exclusive conditions. We mapped opponents for ${v.additional} more drafts. Another ${num(data.summary.drafts-data.summary.opposed_rules)} drafts still have no modeled opponent.`);
+    `התחלנו ב־44 טיוטות שהופיעו ב־27 זוגות עם הפניות. מתוך כלל הזוגות מצאנו ${v.results.blocked} שבהם חריג גובר על הכלל ו־${v.results.exclusive} שבהם תנאי התחולה מונעים חפיפה. בבדיקה קודמת זו הוספנו מיפוי ל־${v.additional} טיוטות.`,
+    `We started with 44 drafts in 27 citation-linked pairs. Across all leads, ${v.results.blocked} pairs needed a priority and ${v.results.exclusive} had mutually exclusive conditions. That earlier review mapped opponents for ${v.additional} more drafts.`);
   el("lead-method").textContent=tr(
     `בדקנו לעומק ${num(v.depths.close)} זוגות וסיננו עוד ${num(v.depths.screen)}. בכל זוג הסרנו את השוויון המשוער בין הקלטים. ב־${num(v.different)} זוגות שני התנאים עדיין יכולים להתקיים עם ערכים שונים. בשאר הזוגות ערכים זהים אינם מוכיחים שמדובר באותו אירוע. הבדיקה אינה שוללת סתירות מחוץ למודל.`,
     `We examined ${num(v.depths.close)} pairs closely and screened ${num(v.depths.screen)} others. We removed the proposed input equalities in every pair. In ${num(v.different)}, both triggers can still fire with different values. In the rest, equal values alone cannot establish a shared event. Conflicts outside the model remain possible.`);
@@ -292,6 +319,8 @@ function leads() {
       else add(d,"p",r.reason).dir="auto";
       const nav=add(d,"div",undefined,"audit-shortcuts");
       add(nav,"a",tr("קישור לבדיקה","Link to check"),"link").href="?lead="+i;
+      const later = data.unmatched.pairs.map(id=>data.pairs[id]).find(p=>p.keys.every(key=>r.keys.includes(key)));
+      if (later) add(nav,"button",tr("תנאי התחולה שנבדקו בהמשך","Scope conditions tested in the second search"),"link").onclick=()=>focusPair(later);
       if (r.atom) add(nav,"button",tr("תנאים והוכחת ההכרעה","Conditions and proof"),"link").onclick=()=>focusPair(data.pairs[r.pair]);
       for (const key of r.keys) {
         jump(d,key);
@@ -332,6 +361,13 @@ function leads() {
 }
 
 function coverage() {
+  const u=data.unmatched, screen=u.screen;
+  el("second-report").textContent=tr(
+    `מצאנו כללים מנוגדים לעוד ${u.additional} טיוטות. ב־${u.results.blocked} השוואות חריג גובר על הכלל וב־${u.results.exclusive} תנאי התחולה מונעים חפיפה. ל־${num(u.remaining)} טיוטות עדיין אין כלל מנוגד במודל.`,
+    `We mapped opponents for ${u.additional} more drafts. In ${u.results.blocked} comparisons an exception overrides the general rule. In ${u.results.exclusive} the conditions prevent joint activation. ${num(u.remaining)} drafts still have no modeled opponent.`);
+  el("second-screen").textContent=tr(
+    `בדקנו ב־Z3 וב־Lean ארבעה מצבים לכל אחד מ־${num(screen.pairs)} זוגות, מהם ${num(screen.citations)} עם הפניות בין מקורות. ב־${num(screen.linked)} זוגות קישרנו קלטים לפי שמותיהם. הקישור מנע תחולה משותפת ב־${screen.excluded} זוגות ומנע מצב ביקורת ב־${screen.implicated} נוספים. ללא הקישור כל ${screen.releases} המצבים חזרו להיות אפשריים. ב־${screen.opposingOverlap} זוגות מקושרים עם סוגי תוצאה שעשויים להתנגש נמצאה אפשרות לחפיפה.`,
+    `Z3 and Lean checked four states for each of ${num(screen.pairs)} pairs, including ${num(screen.citations)} with cross-text references. We matched inputs by name in ${num(screen.linked)} pairs. This prevented joint activation in ${screen.excluded} pairs and ruled out controls in ${screen.implicated} others. Removing the matches restored all ${screen.releases} missing states. In ${screen.opposingOverlap} linked pairs with potentially opposed outcomes both triggers could fire.`);
   const s=data.summary, c=data.candidates, r=data.references, x=data.wave, t=data.triples.summary;
   const mapped=keys=>keys.filter(k=>byId(k).priorityAssessment==="compared").length;
   el("reach").textContent=tr(
@@ -405,6 +441,7 @@ function list(keep = new Set()) {
   const x = data.expansion;
   const opposed = new Set(data.pairs.flatMap(p => p.keys));
   const rules = {rules:Object.keys(data.rules),
+                 investigated:Object.keys(data.rules).filter(k=>data.rules[k].opponents?.some(c=>c.selected)),
                  added:data.wave.added, revised:data.wave.revised,
                  cohort:Object.keys(data.rules).filter(k=>data.rules[k].followup),
                  linked:[...new Set(data.bridges.flatMap(p => p.keys))].sort(),
@@ -412,6 +449,7 @@ function list(keep = new Set()) {
                  batchRules:x.batch.added, repairs:x.batch.repairs}[filter.value];
   const batch = new Set(x.batch.added);
   const items = rules || data.pairs.filter(p => {
+    if (filter.value === "second") return data.unmatched.pairs.includes(p.id);
     if (filter.value === "wave") return data.wave.pairs.includes(p.id);
     if (filter.value === "followup") return data.followup.pairs.includes(p.id);
     if (filter.value === "extended") return data.extension.pairs.includes(p.id);
@@ -427,7 +465,7 @@ function list(keep = new Set()) {
   for (const pair of data.pairs) {
     if (names[pair.atom]) continue;
     const [a,b] = pair.keys.map(byId);
-    const english = pair.atom.replace(/^(zjoin|xlaw|xplan|ydeep|zwave|zsame|zfocus|zcross|zlegal)\./, "").replace(/[._]/g," ");
+    const english = pair.atom.replace(/^(zjoin|xlaw|xplan|ydeep|zwave|zsame|zfocus|zcross|zlegal|zzalpha|zzbeta|zzgamma|zzdelta)\./, "").replace(/[._]/g," ");
     const hebrew = a.title + " §" + a.section + " · " + (a.title === b.title ? "" : b.title + " ") + "§" + b.section;
     names[pair.atom] = tr(hebrew, english.charAt(0).toUpperCase() + english.slice(1));
   }
@@ -607,6 +645,8 @@ try {
     filter.value = view;
     filter.onchange();
     el("explore").scrollIntoView();
+  } else if (location.hash === "#audit-rescreen") {
+    el("rescreen").scrollIntoView();
   } else if (location.hash === "#audit-latest") {
     el("latest").scrollIntoView();
   }

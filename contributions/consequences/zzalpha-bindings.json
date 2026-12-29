@@ -1,0 +1,425 @@
+{
+  "zzalpha.perishable_sale": {
+    "conditions": [
+      "R2995204L57_regulatedTransaction and R2995204L47_specialSaleAnnounced and R2995204L47_consecutiveDaysPriceInEffect == 15",
+      "((R2995204L57_perishableGoods) and (R2995204L47_goodsPerishable)) or (not (R2995204L57_perishableGoods) and not (R2995204L47_goodsPerishable))"
+    ],
+    "reason": "One advertised special sale in scope. The pre-sale price lasted 15 consecutive days. Vary perishability only."
+  },
+  "zzalpha.cancelled_judgment": {
+    "conditions": [
+      "R2968540L187_judgmentIssued and R2968540L187_coveredLiability and R2968540L187_policyVoidableOrCancelled and R2968540L187_noticeGiven",
+      "((R2968540L206_cancelledBeforeEvent) and (R2968540L187_cancelledBeforeEvent)) or (not (R2968540L206_cancelledBeforeEvent) and not (R2968540L187_cancelledBeforeEvent))",
+      "((R2968540L206_cancelledBeforeEvent) and (R2968540L206_cancelledByAgreementOrTerm)) or (not (R2968540L206_cancelledBeforeEvent) and not (R2968540L206_cancelledByAgreementOrTerm))",
+      "((R2968540L206_cancelledBeforeEvent) and (R2968540L206_writtenNotice)) or (not (R2968540L206_cancelledBeforeEvent) and not (R2968540L206_writtenNotice))",
+      "R2968540L206_daysSinceNotice == 30 or not R2968540L206_writtenNotice"
+    ],
+    "reason": "One bodily injury judgment on an otherwise covered liability. Use a voidable policy and vary actual cancellation before the event. Assume the required notices, including 30 days of written cancellation notice if cancelled."
+  },
+  "zzalpha.cancelled_spouse": {
+    "conditions": [
+      "R2968540L194_liabilityInsured and R2968540L194_accidentOccurred and R2968540L194_insuredIsVictimSpouse",
+      "R2968540L206_cancelledBeforeEvent and R2968540L206_cancelledByAgreementOrTerm and R2968540L206_writtenNotice",
+      "R2968540L206_daysSinceNotice == 15 or R2968540L206_daysSinceNotice == 30"
+    ],
+    "reason": "One otherwise covered bodily injury claim against a spouse. Read liabilityInsured as coverage before cancellation. The policy was cancelled by agreement with written notice before the event. Compare 15 and 30 days after notice, avoiding the boundary."
+  },
+  "zzalpha.editor_rebuttal": {
+    "conditions": [
+      "R2969097L122_mediaPublication and R2969097L122_demandSignedByInjured and R2969097L122_correctionLawful",
+      "R2969097L98_inDefamationProceeding and R2969097L98_priorDefamationPublished and R2969097L98_publicationOnlyToRebut"
+    ],
+    "reason": "Same editor of a daily paper, defamatory rebuttal, good faith assumed. Signed timely request, lawful reasonably sized correction, reasonable response period elapsed. Vary compliant publication. No other defence adjudicated."
+  },
+  "zzalpha.visitor_licence": {
+    "conditions": [
+      "R3102746L5882_subjectTo567 and R3102746L5882_foreignLicenseHeld",
+      "R3102746L5869_neitherIsraelNorAreaResident and R3102746L5869_validForeignLicence and R3102746L5869_ageConditionsMet and R3102746L5869_notDisqualifiedInIsrael",
+      "R3102746L5869_drives176To181 and not R3102746L5869_drives182To185 and R3102746L5869_stayAtMostOneYear and R3102746L5869_stayAtMostThreeMonths",
+      "((R3102746L5882_lastEntryWithoutVisa) and (R3102746L5869_otherArrangement)) or (not (R3102746L5882_lastEntryWithoutVisa) and not (R3102746L5869_otherArrangement))"
+    ],
+    "reason": "Same nonresident with a valid foreign licence driving a regulation 180 vehicle after a short stay. One entry after more than three months away. No visa exemption assumed. No other disqualification or overriding rule."
+  },
+  "zzalpha.child_second_base": {
+    "conditions": [
+      "R2931572L118_sameChild and R2931572L118_samePeriod and not R2931572L118_underRegulation2Item4 and not R2931572L118_otherArrangement",
+      "R2931572L35_disabledChild and R2931572L35_dependsVeryGreatly"
+    ],
+    "reason": "Same child with very great dependence, same period. Test adding the 112% amount while a different non-item-4 base is already paid, versus no existing payment. Do not decide replacement, preference or aggregate caps."
+  },
+  "zzalpha.refusal_minor": {
+    "conditions": [
+      "R3038378L967_isFinancialAccount",
+      "R3038378L937_holdsData and R3038378L937_authorizationGiven and not R3038378L937_accessProvided"
+    ],
+    "reason": "One source withholding interface access to one account. Assume otherwise effective customer authorization and all other access conditions. Isolate minor owner. Do not assess unauthorized disclosure or sanction amount."
+  },
+  "zzalpha.refusal_guardian": {
+    "conditions": [
+      "R3038378L968_guardianOfOwner",
+      "R3038378L937_holdsData and R3038378L937_authorizationGiven and not R3038378L937_accessProvided"
+    ],
+    "reason": "One source withholding interface access to one account. Assume otherwise effective customer authorization and all other access conditions. Isolate management by the owner’s guardian. Do not assess unauthorized disclosure or sanction amount."
+  },
+  "zzalpha.refusal_transactions": {
+    "conditions": [
+      "R3038378L969_agreementExists",
+      "R3038378L937_holdsData and R3038378L937_authorizationGiven and not R3038378L937_accessProvided"
+    ],
+    "reason": "One source withholding interface access to one account. Assume otherwise effective customer authorization and all other access conditions. Isolate absence of agreed online transactions. Do not assess unauthorized disclosure or sanction amount."
+  },
+  "zzalpha.refusal_viewing": {
+    "conditions": [
+      "R3038378L970_agreementWithSource",
+      "R3038378L937_holdsData and R3038378L937_authorizationGiven and not R3038378L937_accessProvided"
+    ],
+    "reason": "One source withholding interface access to one account. Assume otherwise effective customer authorization and all other access conditions. Isolate absence of agreed online viewing. Do not assess unauthorized disclosure or sanction amount."
+  },
+  "zzalpha.publication_fair_use": {
+    "conditions": [
+      "R3099044L89_workUnpublished and not R3099044L89_actorIsOwner and not R3099044L89_actorLicensed and R3099044L130_listedPurpose"
+    ],
+    "reason": "Same first publication of a protected text by a non-owner for criticism, not licensed. Assume the proposed use itself is the act assessed for fairness. No other exception. Do not infer fairness from the purpose alone."
+  },
+  "zzalpha.buyer_grace_avoidance": {
+    "conditions": [
+      "R2934229L257_conventionApplies and R2934229L257_buyerSetAdditionalPeriod and not R2934229L257_sellerNoticeNonPerformance",
+      "R2934229L267_additionalPeriodSet and not R2934229L267_goodsDelivered"
+    ],
+    "reason": "Same undelivered goods and reasonable extension. No seller refusal, fundamental breach or waiver. Compare a running extension with one just expired. Neither case concerns delay damages."
+  },
+  "zzalpha.buyer_grace_reduction": {
+    "conditions": [
+      "R2934229L257_conventionApplies and R2934229L257_buyerSetAdditionalPeriod and not R2934229L257_sellerNoticeNonPerformance",
+      "R2934229L278_contractExists and not R2934229L278_goodsConform and not R2934229L278_sellerCured and not R2934229L278_buyerRefusedCure and R2934229L278_conformingValue > 0"
+    ],
+    "reason": "Same defective goods, notice in time, reasonable period for repair. Compare during and just after that period without repair or refusal. Price reduction only."
+  },
+  "zzalpha.seller_grace_avoidance": {
+    "conditions": [
+      "R2934229L338_sellerSetPeriod and not R2934229L338_buyerNoticedNonPerformance and not R2934229L338_remedyIsDelayDamages",
+      "R2934229L342_buyerFailedDuty and R2934229L342_fundamentalBreach and not R2934229L342_buyerPaidPrice"
+    ],
+    "reason": "One fundamental nonpayment, price still unpaid. Compare during and after the reasonable extra period. No buyer refusal notice. Avoidance is not delay damages."
+  },
+  "zzalpha.returnability": {
+    "conditions": [
+      "R2934229L437_goodsReceived and not R2934229L437_inabilityNotByBuyer and not R2934229L437_damagedByInspection and not R2934229L437_soldOrUsedBeforeDiscovery",
+      "R2934229L281_buyerDeclares and R2934229L281_fundamentalBreach"
+    ],
+    "reason": "Partial delivery fundamentally breaching the whole contract. Timely proposed declaration, all other conditions met. Compare returnable goods with goods the buyer deliberately destroyed after discovery."
+  },
+  "zzalpha.causation_delivery": {
+    "conditions": [
+      "R2934229L428_contractGoverned and R2934229L428_otherNonPerformance",
+      "R2934229L267_additionalPeriodSet and not R2934229L267_goodsDelivered"
+    ],
+    "reason": "One failure and one remedy. Assume all other grounds including notices and timing are satisfied. Compare exclusive causation by the claimant with no such causation. No partial allocation or independent ground."
+  },
+  "zzalpha.causation_reduction": {
+    "conditions": [
+      "R2934229L428_contractGoverned and R2934229L428_otherNonPerformance",
+      "R2934229L278_contractExists and not R2934229L278_goodsConform and not R2934229L278_sellerCured and not R2934229L278_buyerRefusedCure and R2934229L278_conformingValue > 0"
+    ],
+    "reason": "One failure and one remedy. Assume all other grounds including notices and timing are satisfied. Compare exclusive causation by the claimant with no such causation. No partial allocation or independent ground."
+  },
+  "zzalpha.causation_nonpayment": {
+    "conditions": [
+      "R2934229L428_contractGoverned and R2934229L428_otherNonPerformance",
+      "R2934229L342_buyerFailedDuty and R2934229L342_fundamentalBreach and not R2934229L342_buyerPaidPrice"
+    ],
+    "reason": "One failure and one remedy. Assume all other grounds including notices and timing are satisfied. Compare exclusive causation by the claimant with no such causation. No partial allocation or independent ground."
+  },
+  "zzalpha.causation_installment": {
+    "conditions": [
+      "R2934229L428_contractGoverned and R2934229L428_otherNonPerformance",
+      "R2934229L392_installmentContract and R2934229L392_nonperformanceOnInstallment and R2934229L392_fundamentalForThatInstallment"
+    ],
+    "reason": "One failure and one remedy. Assume all other grounds including notices and timing are satisfied. Compare exclusive causation by the claimant with no such causation. No partial allocation or independent ground."
+  },
+  "zzalpha.cisg_sale": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "R2934229L42_placesInDifferentStates and R2934229L42_bothStatesAreParties and R2934229L42_isSaleOfGoods and not R2934229L42_excludedUnderS2S3"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Each side has one disclosed place of business in a different contracting state. Ordinary goods outside exclusions. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_intent": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L79_cisgApplies)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L79_cisgApplies))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. The buyer knows the seller’s intention in a performance notice. The opt-out itself is undisputed. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_proof": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L93_governedByConvention)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L93_governedByConvention))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. The issue is evidentiary freedom for a sale contract. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_telex": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L99_conventionApplies)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L99_conventionApplies))",
+      "R2934229L99_telex and not R2934229L99_telegram"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. One telex. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_fundamental": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "R2934229L152_breacherForesaw"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. One foreseeable, substantially depriving breach. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_dispatch": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L158_governedByConvention)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L158_governedByConvention))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Appropriate Part III dispatch without a receipt requirement. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_documents": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L170_saleGovernedByLaw)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L170_saleGovernedByLaw))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. A specific invoice is required by contract. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_carriage": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L175_defaultsApply)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L175_defaultsApply))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. No contractually specified place. Assume no competing delivery clause. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_shipment": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L181_conventionApplies)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L181_conventionApplies))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. The consignment is unidentified at handover. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_cure_documents": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Seller supplies required documents early and can cure before the agreed date without unreasonable inconvenience or expense. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_nonconformity": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L206_conventionApplies)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L206_conventionApplies))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Assume timely notice and no buyer knowledge, waiver or other bar. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_long_stop": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "R2934229L218_monthsSinceDelivery == 30"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. No timely notice, warranty conflict or seller knowledge under Art. 40. Test more than two years after handover. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_third_party": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L225_cisgApplies)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L225_cisgApplies))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Ordinary non-IP right which buyer did not agree to accept. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_performance": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "R2934229L252_pendingObligations == 1"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. One unperformed duty, no incompatible remedy or Art. 47 period. Test buyer demand, not a judicial order. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_late_cure": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. No avoidance. Seller offers prompt cure at its own expense, with all listed safeguards. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_price_cut": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Timely notice, actual value below conforming value, no cure or pending extension. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_early_refusal": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Buyer faces early tender before the fixed date. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_payment": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L291_conventionApplies)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L291_conventionApplies))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Contractually required payment and taking delivery. No suspension. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_market_price": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Otherwise valid contract with no express or implicit price mechanism. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_net_weight": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L302_defaultsApply)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L302_defaultsApply))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. A price per unit weight with genuine doubt about packaging. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_payment_place": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. No agreed place or payment against handover. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_inspection": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. No opportunity to examine the goods under compatible terms. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_demand": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Overdue contractually fixed payment, no deferral or legal excuse. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_seller_performance": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Buyer is in default without excuse, no pending extension or inconsistent remedy. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_avoidance": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Fundamental failure with price unpaid, no additional period or other bar. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_specification": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Buyer missed the agreed deadline. No waiver or incompatible remedy. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_risk_payment": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. A non-seller-caused loss after risk transfer. No fundamental seller breach. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_carrier_risk": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Identified goods handed to carrier, no special place requirement. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_transit_loss": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Sale in transit. Assume an undisclosed loss known at sale. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_suspension": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L380_governedByAct)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L380_governedByAct))",
+      "R2934229L380_abilityOrCreditDefect"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. After contracting the buyer learns of a serious credit defect endangering substantial performance. No adequate assurance. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_anticipatory": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L387_lawApplies)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L387_lawApplies))",
+      "R2934229L387_timePermitsNotice and R2934229L387_reasonableNoticeGiven and not R2934229L387_otherPartyDeclaredNonperformance"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Clear prospective fundamental breach with reasonable notice. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_installment": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. A single fundamental failure concerning that installment. Only that installment is at issue. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_damages_cap": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "((R2934229L70_partiesAgreedExclusion) and (not R2934229L399_lawApplies)) or (not (R2934229L70_partiesAgreedExclusion) and not (not R2934229L399_lawApplies))"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Claimed award above the foreseeable loss. No alternative statutory claim. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_substitute_sale": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply",
+      "R2934229L402_substitutePrice == 80 and R2934229L402_contractPrice == 100"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Effective avoidance and a timely reasonable substitute resale by seller below the contract price. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_mitigation": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. A proven avoidable loss with no reasonable mitigation. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_interest": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Overdue unpaid price without suspension or excuse. No interest rate assumed. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_restitution": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. An otherwise effectively avoided contract after performance, with concurrent return if required. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_refund_interest": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. A dated payment is due for restitution. No amount or domestic interest rate decided. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_preservation": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. Buyer received goods and plans to exercise an existing contractual rejection right. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.cisg_warehouse": {
+    "conditions": [
+      "R2934229L70_conventionWouldApply"
+    ],
+    "reason": "Otherwise covered international sale. Compare an express agreed opt-out with none. No Art. 12 issue, partial derogation or contractual incorporation. A preservation duty is independently assumed. Costs are reasonable. Only the CISG basis is tested. Contract or other law may independently supply the result."
+  },
+  "zzalpha.school_registration": {
+    "conditions": [
+      "R2965464L351_onlinePupilEnrollmentForSchool and R2965464L326_websiteIsAuthoritysOwn and R2965464L326_permitFromDirectorGeneral and not R2965464L326_permitFromAuthorisedDelegate",
+      "R2965464L326_permitReceivedDay == 1 and R2965464L326_shevatFirstDay == 5 and R2965464L326_registrationDay == 10 and R2965464L326_periodLastDay == 24 and not R2965464L326_contraryToRegistrationZones",
+      "((R2965464L351_schoolChapterExcluded) and (R2965464L326_governedByExcludedChapter)) or (not (R2965464L351_schoolChapterExcluded) and not (R2965464L326_governedByExcludedChapter))"
+    ],
+    "reason": "Same local authority, school, pupil and online registration. Director-General permit already received, inside the authorized period and registration zone. Compare a covered and an excluded chapter."
+  },
+  "zzalpha.international_sale_transition": {
+    "conditions": [
+      "R2934229L24_internationalSaleOfGoods and R2934229L42_isSaleOfGoods and R2934229L42_placesInDifferentStates and R2934229L42_bothStatesAreParties and not R2934229L42_excludedUnderS2S3"
+    ],
+    "reason": "Compare one ordinary sale concluded before commencement with one concluded after it. Internationality apparent and all connecting factors otherwise met. Test application through this Israeli statute only, without opt-out, other exclusions or contractual incorporation."
+  },
+  "zzalpha.foreign_company_business": {
+    "conditions": [
+      "R3088227L2826_isForeignCompany and R3088227L2805_isForeignCompany and not R3088227L2805_feesPaid and R3088227L2805_registeredUnderS346",
+      "((R3088227L2826_ceasedBusinessInIsrael) and (not R3088227L2805_maintainsPlaceInIsrael)) or (not (R3088227L2826_ceasedBusinessInIsrael) and not (not R3088227L2805_maintainsPlaceInIsrael))",
+      "((R3088227L2826_ceasedBusinessInIsrael) and (R3088227L2826_notifiedRegistrar)) or (not (R3088227L2826_ceasedBusinessInIsrael) and not (R3088227L2826_notifiedRegistrar))",
+      "((R3088227L2826_ceasedBusinessInIsrael) and (R3088227L2826_serviceAddressGiven)) or (not (R3088227L2826_ceasedBusinessInIsrael) and not (R3088227L2826_serviceAddressGiven))"
+    ],
+    "reason": "One foreign company previously operating in Israel. Test the current duty to maintain registration and fees for that place. No conclusion on earlier liabilities. The business is either still maintained or has ceased completely without resumption."
+  }
+}

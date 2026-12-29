@@ -19,8 +19,9 @@ from validation import ROOT, require
 TRANSLATION_COMMIT = "4fd681fe9129f130003c508e6f3f1fe84b4cdbcc"
 SOURCE_COMMIT = "6526602137c7c11fd113586c817cd41b3e08dfff"
 PAIR_STAGES = ("zfocus.", "zsame.", "zcross.", "zlegal.")
-PROJECTIONS = ("zjoin.", "xlaw.", "xplan.", "ydeep.", "zwave.") + PAIR_STAGES
-LATER = {"joins", "extended", "planextra", "deeper", "wave", "zfocus", "zsame", "zcross", "zlegal"}
+NEW_STAGES = ("zzalpha.", "zzbeta.", "zzgamma.", "zzdelta.")
+PROJECTIONS = ("zjoin.", "xlaw.", "xplan.", "ydeep.", "zwave.") + PAIR_STAGES + NEW_STAGES
+LATER = {"joins", "extended", "planextra", "deeper", "wave", "zfocus", "zsame", "zcross", "zlegal"} | {x[:-1] for x in NEW_STAGES}
 DIRECTORY = ROOT / "contributions/consequences"
 BITS = dict(duty={2}, forbid={0}, permit={1,2}, exempt={0,1},
             right={1}, deny={0}, holds={1}, excludes={0})
@@ -258,7 +259,7 @@ def test_group(group, drafts, links, joins, lines, results, reviews=None):
         else:
             after = check((k,l),"effective",[survives(k),survives(l)],[proof(k),proof(l)])
             verdict = "open" if after else "blocked"
-        if review.get("treatment") == "guard" or (before is None and a.atom.startswith(PAIR_STAGES)):
+        if review.get("treatment") == "guard" or (before is None and a.atom.startswith(PAIR_STAGES + NEW_STAGES)):
             for side, key in enumerate((k,l)):
                 require(solver.check(raw[key]) == z3.sat, "Unreachable guard control")
                 model = solver.model()
@@ -504,7 +505,7 @@ def run(dest):
                      results=Counter(p["verdict"] for p in prior))
     deep = [p for p in results if p["atom"].startswith("ydeep.")]
     latest = [p for p in results if p["atom"].startswith("zwave.")]
-    examined = [p for p in results if p["atom"].startswith(PAIR_STAGES)]
+    examined = [p for p in results if p["atom"].startswith(PAIR_STAGES + NEW_STAGES)]
     cut = len(results)-len(deep)-len(latest)-len(examined)
     new = results[start+len(prior):cut]
     earlier = {k for p in results[:start+len(prior)] for k in p["keys"]}
@@ -538,6 +539,14 @@ def run(dest):
                 results=Counter((p["verdict"] for p in latest),open=0))
     require(len(existing)+len(latest)==1156 and len(mapped)==1176,"Pre-review baseline drift")
     mapped.update(k for p in examined for k in p["keys"])
+    before = {k for p in results[:1179] for k in p["keys"]}
+    added_pairs = results[1179:]
+    require(len(before)==1214 and len(drafts)-len(before)==9425, "Unmatched cohort drift")
+    require(all(p["atom"].startswith(NEW_STAGES) and set(p["keys"])-before for p in added_pairs),
+            "All additional comparisons must involve a previously unmatched draft")
+    unmatched = dict(pairs=[p["id"] for p in added_pairs], investigated=len(drafts)-len(before),
+                     previous=len(before), additional=len(mapped-before), remaining=len(drafts)-len(mapped),
+                     results=Counter((p["verdict"] for p in added_pairs),open=0,blocked=0,exclusive=0))
     for k in touched:
         records[k]["change"] = "revised" if k in changes["revised"] else "added"
         records[k]["priorityAssessment"] = "compared" if k in mapped else "no_opposing_mapping"
@@ -570,7 +579,7 @@ def run(dest):
                    results=Counter((r["verdict"] for r in results), open=0))
     print(json.dumps(summary,indent=2),flush=True)
     subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=1800)
-    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,wave=wave,extension=extension,followup=followup,expansion=expansion,update=update,rules=records,pairs=results,links=links,bindings=joins,
+    report = dict(revision=SOURCE_COMMIT,digest=digest,summary=summary,unmatched=unmatched,wave=wave,extension=extension,followup=followup,expansion=expansion,update=update,rules=records,pairs=results,links=links,bindings=joins,
                   z3=z3.get_version_string(),lean=(ROOT/"lean-toolchain").read_text().strip())
     (dest/"audit.json").write_text(json.dumps(report,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 

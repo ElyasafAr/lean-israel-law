@@ -1,0 +1,302 @@
+{
+  "zzgamma.injury_waiting": {
+    "conditions": [
+      "R3103918L975_insuredWorkInjury and R3103918L975_unableOwnWork and R3103918L975_unableSuitableWork and not R3103918L975_actuallyWorked and R3103918L975_needsCare and R3103918L975_paidWeeks == 0 and not R3103918L975_otherArrangement and not R3103918L979_otherArrangement",
+      "R3103918L979_insuredWorkInjury and R3103918L979_dayNumber == 1 and R3103918L979_incapacitatedOnTestedDay and R3103918L979_incapacityEnded and (R3103918L979_incapacityDays == 11 or R3103918L979_incapacityDays == 12)",
+      "((R3103918L975_excludedElsewhere) and (R3103918L979_incapacityDays < 12)) or (not (R3103918L975_excludedElsewhere) and not (R3103918L979_incapacityDays < 12))"
+    ],
+    "reason": "The first day after an employee’s injury, with a completed uninterrupted period of incapacity. Test 11 and 12 days beyond the injury day. Same injury and payment day. No other exclusion."
+  },
+  "zzgamma.injury_self_employed": {
+    "conditions": [
+      "R3103918L975_insuredWorkInjury and R3103918L975_unableOwnWork and R3103918L975_unableSuitableWork and not R3103918L975_actuallyWorked and R3103918L975_needsCare and R3103918L975_paidWeeks == 0 and not R3103918L975_otherArrangement and not R3103918L983_otherArrangement",
+      "R3103918L983_selfEmployedInjured and (R3103918L983_entitlementDay == 12 or R3103918L983_entitlementDay == 13)",
+      "((R3103918L975_excludedElsewhere) and (R3103918L983_entitlementDay <= 12)) or (not (R3103918L975_excludedElsewhere) and not (R3103918L983_entitlementDay <= 12))"
+    ],
+    "reason": "A self-employed insured person continuously unable to work for at least 13 days beyond injury. Index days that would qualify before the §94 withholding. No complete paid week yet. Same injury and payment day. No other exclusion."
+  },
+  "zzgamma.injury_reduced": {
+    "conditions": [
+      "R3103918L975_insuredWorkInjury and R3103918L975_unableOwnWork and R3103918L975_unableSuitableWork and not R3103918L975_actuallyWorked and R3103918L975_needsCare and R3103918L975_paidWeeks == 0 and not R3103918L975_otherArrangement and not R3103918L1000_otherArrangement",
+      "R3103918L1000_insuredWorkInjury and R3103918L1000_otherwiseEligible",
+      "((R3103918L975_excludedElsewhere) and (R3103918L1000_employerPaysReducedContributions)) or (not (R3103918L975_excludedElsewhere) and not (R3103918L1000_employerPaysReducedContributions))"
+    ],
+    "reason": "An employee otherwise eligible on day three. Vary the employer’s reduced-contribution status under §343. Same injury and payment day. No other exclusion."
+  },
+  "zzgamma.injury_custody": {
+    "conditions": [
+      "R3103918L975_insuredWorkInjury and R3103918L975_unableOwnWork and R3103918L975_unableSuitableWork and not R3103918L975_actuallyWorked and R3103918L975_needsCare and R3103918L975_paidWeeks == 0 and not R3103918L975_otherArrangement and not R3103918L1003_otherArrangement",
+      "R3103918L1003_claimsInjuryAllowance and not R3103918L1003_prisoner and not R3103918L1003_youthLawCustody",
+      "((R3103918L975_excludedElsewhere) and (R3103918L1003_detainee)) or (not (R3103918L975_excludedElsewhere) and not (R3103918L1003_detainee))"
+    ],
+    "reason": "Day three of incapacity after an employee’s injury, no sentence or youth placement. Vary detention on that day. Same injury and payment day. No other exclusion."
+  },
+  "zzgamma.mixed_income": {
+    "conditions": [
+      "R3103918L1018_injuredAsEmployee and R3103918L1018_alsoSelfEmployed and R3103918L1012_forInjuryAllowance and R3103918L1012_rightQuarter and not R3103918L1012_otherArrangement and R3103918L1012_quarterIncome == 9000 and R3103918L1012_dailyWage == 100",
+      "((R3103918L1012_incomeAsDefined) and (R3103918L1018_qualifiesIfInjuredAsSelf)) or (not (R3103918L1012_incomeAsDefined) and not (R3103918L1018_qualifiesIfInjuredAsSelf))"
+    ],
+    "reason": "One injury as an employee with separate self-employed earnings. Test a combined quarter of 9,000 (including positive earnings from each source). The amount is arithmetically exact. Vary only self-employed benefit qualification."
+  },
+  "zzgamma.lawyer_month_count": {
+    "conditions": [
+      "R3103918L3167_labourCourtSuit and not R3103918L3167_incapacityGradeDecision and not R3103918L3108_otherArrangement",
+      "R3103918L3108_monthlyPension and R3103918L3108_entitledMonths == 72 and R3103918L3108_countedMonths == 60"
+    ],
+    "reason": "One lawyer’s work on the same fee matter. Vary a technical rejection versus an ordinary merits rejection in the Labour Court suit. The otherArrangement flag tracks only independent exceptions, all absent. Evaluate the listed restriction before applying §315ח separately."
+  },
+  "zzgamma.lawyer_instalment": {
+    "conditions": [
+      "R3103918L3167_labourCourtSuit and not R3103918L3167_incapacityGradeDecision and not R3103918L3131_otherArrangement",
+      "R3103918L3131_advanceAgreedInWriting and not R3103918L3131_capAlreadyFixed and R3103918L3131_currentPensionShekels == 4000 and R3103918L3131_chargedShekels == 1001"
+    ],
+    "reason": "One lawyer’s work on the same fee matter. Vary a technical rejection versus an ordinary merits rejection in the Labour Court suit. The otherArrangement flag tracks only independent exceptions, all absent. Evaluate the listed restriction before applying §315ח separately."
+  },
+  "zzgamma.lawyer_aggregation": {
+    "conditions": [
+      "R3103918L3167_labourCourtSuit and not R3103918L3167_incapacityGradeDecision and not R3103918L3144_otherArrangement",
+      "R3103918L3144_claimsForDifferentBenefits and R3103918L3144_causedBySameEvent"
+    ],
+    "reason": "One lawyer’s work on the same fee matter. Vary a technical rejection versus an ordinary merits rejection in the Labour Court suit. The otherArrangement flag tracks only independent exceptions, all absent. Evaluate the listed restriction before applying §315ח separately."
+  },
+  "zzgamma.war_widow": {
+    "conditions": [
+      "R3103918L2479_deathFromWarActs and R3103918L2447_insuredLeftMultipleWidows and R3103918L2447_widowCount == 2",
+      "((R3103918L2447_soleWidowEligible) and (not R3103918L2479_directCausation)) or (not (R3103918L2447_soleWidowEligible) and not (not R3103918L2479_directCausation))"
+    ],
+    "reason": "One deceased insured with two widows. The examined widow meets all individual conditions. Vary direct war causation, and test eligibility as a sole widow under the same survivor provisions."
+  },
+  "zzgamma.crossing": {
+    "conditions": [
+      "not R2961370L30_insideCrossing and R2961370L30_beforeCrossing and (R2961370L30_distanceBeforeCrossingCm == 1200 or R2961370L30_distanceBeforeCrossingCm == 1201)",
+      "R2961370L22_taggedVehicle and R2961370L22_noFreeDisabledSpotNearby and R2961370L22_noFreeOtherLegalSpotNearby and R2961370L22_safeAndNotBlockingWalkways and R2961370L22_noMajorTrafficDisruption and R2961370L22_disabledPersonParking and not R2961370L22_accompanyingDriverForDisabledPerson",
+      "((R2961370L22_excludedBySection3) and (R2961370L30_distanceBeforeCrossingCm <= 1200)) or (not (R2961370L22_excludedBySection3) and not (R2961370L30_distanceBeforeCrossingCm <= 1200))"
+    ],
+    "reason": "One tagged vehicle stopped before a pedestrian crossing. Assume no other §3 exclusion and all ordinary §2 safety and availability conditions. Compare 1,200 and 1,201 cm."
+  },
+  "zzgamma.tag_misuse": {
+    "conditions": [
+      "not R2961370L50_isDisabledPerson and R2961370L50_tagOnVehicle and R2961370L50_vehicleParked and R2961370L50_parkingForbidden and not R2961370L22_disabledPersonParking and R2961370L22_taggedVehicle and R2961370L22_noFreeDisabledSpotNearby and R2961370L22_noFreeOtherLegalSpotNearby and R2961370L22_safeAndNotBlockingWalkways and R2961370L22_noMajorTrafficDisruption and not R2961370L22_excludedBySection3",
+      "((R2961370L50_accompaniesDisabled) and (R2961370L22_accompanyingDriverForDisabledPerson)) or (not (R2961370L50_accompaniesDisabled) and not (R2961370L22_accompanyingDriverForDisabledPerson))"
+    ],
+    "reason": "One non-disabled driver parking a tagged vehicle in an otherwise prohibited spot. All §2 site conditions hold. If accompanying the person, this driver is acting for them."
+  },
+  "zzgamma.agricultural_day_1": {
+    "conditions": [
+      "R3037789L206_agriculturalWorker and R3037789L206_totalPay == 10000 and R3037789L206_servicesPay == 0 and R3037789L206_inKindPay == 0 and (R3037789L206_cropSharePay == 10000 or R3037789L206_cropSharePay == 9000)",
+      "R3037789L229_noticeDays == 30 and R3037789L229_scheduleDaysAlreadyTaken == 0 and R3037789L229_isItem1Day and R3037789L229_mayUseListedDay",
+      "(R3037789L206_cropSharePay == 10000 and R3037789L229_unusedLeaveDays == 0) or (R3037789L206_cropSharePay == 9000 and R3037789L229_unusedLeaveDays == 1)"
+    ],
+    "reason": "One agricultural employee after commencement of the listed item. All earnings since hiring on the same basis. Compare all crop pay with a cash component. Only a statutory balance is tested, with one unused day if covered, no prior accrual, no contractual leave. Assume this is an otherwise countable working day and any community requirements are met."
+  },
+  "zzgamma.agricultural_day_2": {
+    "conditions": [
+      "R3037789L206_agriculturalWorker and R3037789L206_totalPay == 10000 and R3037789L206_servicesPay == 0 and R3037789L206_inKindPay == 0 and (R3037789L206_cropSharePay == 10000 or R3037789L206_cropSharePay == 9000)",
+      "R3037789L231_noticeDays == 30 and R3037789L231_scheduleDaysAlreadyTaken == 0 and R3037789L231_isItem2Day and R3037789L231_mayUseListedDay",
+      "(R3037789L206_cropSharePay == 10000 and R3037789L231_unusedLeaveDays == 0) or (R3037789L206_cropSharePay == 9000 and R3037789L231_unusedLeaveDays == 1)"
+    ],
+    "reason": "One agricultural employee after commencement of the listed item. All earnings since hiring on the same basis. Compare all crop pay with a cash component. Only a statutory balance is tested, with one unused day if covered, no prior accrual, no contractual leave. Assume this is an otherwise countable working day and any community requirements are met."
+  },
+  "zzgamma.agricultural_day_3": {
+    "conditions": [
+      "R3037789L206_agriculturalWorker and R3037789L206_totalPay == 10000 and R3037789L206_servicesPay == 0 and R3037789L206_inKindPay == 0 and (R3037789L206_cropSharePay == 10000 or R3037789L206_cropSharePay == 9000)",
+      "R3037789L232_noticeDays == 30 and R3037789L232_scheduleDaysAlreadyTaken == 0 and R3037789L232_occasion == 1 and R3037789L232_mayUseListedDay",
+      "(R3037789L206_cropSharePay == 10000 and R3037789L232_unusedLeaveDays == 0) or (R3037789L206_cropSharePay == 9000 and R3037789L232_unusedLeaveDays == 1)"
+    ],
+    "reason": "One agricultural employee after commencement of the listed item. All earnings since hiring on the same basis. Compare all crop pay with a cash component. Only a statutory balance is tested, with one unused day if covered, no prior accrual, no contractual leave. Assume this is an otherwise countable working day and any community requirements are met."
+  },
+  "zzgamma.agricultural_day_4": {
+    "conditions": [
+      "R3037789L206_agriculturalWorker and R3037789L206_totalPay == 10000 and R3037789L206_servicesPay == 0 and R3037789L206_inKindPay == 0 and (R3037789L206_cropSharePay == 10000 or R3037789L206_cropSharePay == 9000)",
+      "R3037789L233_noticeDays == 30 and R3037789L233_scheduleDaysAlreadyTaken == 0 and R3037789L233_occasion == 1 and R3037789L233_mayUseListedDay",
+      "(R3037789L206_cropSharePay == 10000 and R3037789L233_unusedLeaveDays == 0) or (R3037789L206_cropSharePay == 9000 and R3037789L233_unusedLeaveDays == 1)"
+    ],
+    "reason": "One agricultural employee after commencement of the listed item. All earnings since hiring on the same basis. Compare all crop pay with a cash component. Only a statutory balance is tested, with one unused day if covered, no prior accrual, no contractual leave. Assume this is an otherwise countable working day and any community requirements are met."
+  },
+  "zzgamma.agricultural_day_5": {
+    "conditions": [
+      "R3037789L206_agriculturalWorker and R3037789L206_totalPay == 10000 and R3037789L206_servicesPay == 0 and R3037789L206_inKindPay == 0 and (R3037789L206_cropSharePay == 10000 or R3037789L206_cropSharePay == 9000)",
+      "R3037789L234_noticeDays == 30 and R3037789L234_scheduleDaysAlreadyTaken == 0 and R3037789L234_isCircassianMemorialDay and R3037789L234_mayUseListedDay",
+      "(R3037789L206_cropSharePay == 10000 and R3037789L234_unusedLeaveDays == 0) or (R3037789L206_cropSharePay == 9000 and R3037789L234_unusedLeaveDays == 1)"
+    ],
+    "reason": "One agricultural employee after commencement of the listed item. All earnings since hiring on the same basis. Compare all crop pay with a cash component. Only a statutory balance is tested, with one unused day if covered, no prior accrual, no contractual leave. Assume this is an otherwise countable working day and any community requirements are met."
+  },
+  "zzgamma.agricultural_day_6": {
+    "conditions": [
+      "R3037789L206_agriculturalWorker and R3037789L206_totalPay == 10000 and R3037789L206_servicesPay == 0 and R3037789L206_inKindPay == 0 and (R3037789L206_cropSharePay == 10000 or R3037789L206_cropSharePay == 9000)",
+      "R3037789L235_noticeDays == 30 and R3037789L235_scheduleDaysAlreadyTaken == 0 and R3037789L235_isSigd and R3037789L235_mayUseListedDay",
+      "(R3037789L206_cropSharePay == 10000 and R3037789L235_unusedLeaveDays == 0) or (R3037789L206_cropSharePay == 9000 and R3037789L235_unusedLeaveDays == 1)"
+    ],
+    "reason": "One agricultural employee after commencement of the listed item. All earnings since hiring on the same basis. Compare all crop pay with a cash component. Only a statutory balance is tested, with one unused day if covered, no prior accrual, no contractual leave. Assume this is an otherwise countable working day and any community requirements are met."
+  },
+  "zzgamma.agricultural_day_7": {
+    "conditions": [
+      "R3037789L206_agriculturalWorker and R3037789L206_totalPay == 10000 and R3037789L206_servicesPay == 0 and R3037789L206_inKindPay == 0 and (R3037789L206_cropSharePay == 10000 or R3037789L206_cropSharePay == 9000)",
+      "R3037789L236_noticeDays == 30 and R3037789L236_scheduleDaysAlreadyTaken == 0 and R3037789L236_isInternationalWomensDay and R3037789L236_mayUseListedDay",
+      "(R3037789L206_cropSharePay == 10000 and R3037789L236_unusedLeaveDays == 0) or (R3037789L206_cropSharePay == 9000 and R3037789L236_unusedLeaveDays == 1)"
+    ],
+    "reason": "One agricultural employee after commencement of the listed item. All earnings since hiring on the same basis. Compare all crop pay with a cash component. Only a statutory balance is tested, with one unused day if covered, no prior accrual, no contractual leave. Assume this is an otherwise countable working day and any community requirements are met."
+  },
+  "zzgamma.agricultural_day_8": {
+    "conditions": [
+      "R3037789L206_agriculturalWorker and R3037789L206_totalPay == 10000 and R3037789L206_servicesPay == 0 and R3037789L206_inKindPay == 0 and (R3037789L206_cropSharePay == 10000 or R3037789L206_cropSharePay == 9000)",
+      "R3037789L237_noticeDays == 30 and R3037789L237_scheduleDaysAlreadyTaken == 0 and R3037789L237_isPrivateMemorialDay and R3037789L237_familyMember",
+      "(R3037789L206_cropSharePay == 10000 and R3037789L237_unusedLeaveDays == 0) or (R3037789L206_cropSharePay == 9000 and R3037789L237_unusedLeaveDays == 1)"
+    ],
+    "reason": "One agricultural employee after commencement of the listed item. All earnings since hiring on the same basis. Compare all crop pay with a cash component. Only a statutory balance is tested, with one unused day if covered, no prior accrual, no contractual leave. Assume this is an otherwise countable working day and any community requirements are met."
+  },
+  "zzgamma.agricultural_day_9": {
+    "conditions": [
+      "R3037789L206_agriculturalWorker and R3037789L206_totalPay == 10000 and R3037789L206_servicesPay == 0 and R3037789L206_inKindPay == 0 and (R3037789L206_cropSharePay == 10000 or R3037789L206_cropSharePay == 9000)",
+      "R3037789L238_noticeDays == 30 and R3037789L238_scheduleDaysAlreadyTaken == 0 and R3037789L238_isMemorialDay and R3037789L238_employeeIsParent and not R3037789L238_employeeIsSibling and not R3037789L238_employeeIsChild and not R3037789L238_employeeIsSpouse",
+      "(R3037789L206_cropSharePay == 10000 and R3037789L238_unusedLeaveDays == 0) or (R3037789L206_cropSharePay == 9000 and R3037789L238_unusedLeaveDays == 1)"
+    ],
+    "reason": "One agricultural employee after commencement of the listed item. All earnings since hiring on the same basis. Compare all crop pay with a cash component. Only a statutory balance is tested, with one unused day if covered, no prior accrual, no contractual leave. Assume this is an otherwise countable working day and any community requirements are met."
+  },
+  "zzgamma.public_improvements": {
+    "conditions": [
+      "R2962156L715_reliesOnSection23 and R2962156L135_landUnregulated and R2962156L135_claimantErectedAttachments and R2962156L135_believedSelfOwnerInGoodFaithAtConstruction and R2962156L135_investmentAtConstruction == 120000 and R2962156L135_landValueWithoutAttachmentsAtConstruction == 100000 and not R2962156L135_acquisitionMayCauseUncompensableSeriousHarm",
+      "((R2962156L715_isPublicLand) and (R2962156L135_section112PublicLand)) or (not (R2962156L715_isPublicLand) and not (R2962156L135_section112PublicLand))"
+    ],
+    "reason": "One parcel of unsettled title. The improver invokes §23 with good-faith belief of ownership, investment above unimproved value and no serious uncompensable harm. Vary public ownership alone."
+  },
+  "zzgamma.joint_appeal": {
+    "conditions": [
+      "R2996634L178_localAuthoritySocialWorker and R2996634L178_bringsProceeding and R2996634L174_jointAndSeveral and R2996634L174_personsLiable == 2 and R2996634L174_earlierNonexemptFilers == 0",
+      "((R2996634L178_inOfficialRole) and (R2996634L174_exempt)) or (not (R2996634L178_inOfficialRole) and not (R2996634L174_exempt))"
+    ],
+    "reason": "A single appeal against a joint and several judgment against two persons. The first appellant, a municipal social worker, brings the proceeding. Vary official versus private capacity with no other exemption. Assume the official has standing in this procedural example."
+  },
+  "zzgamma.district_outline": {
+    "conditions": [
+      "R3099041L2396_localCommitteeDecides and R3099041L2396_reliefOrExceptionalUse and R3099041L2396_fromNationalOrDistrictOutlinePlan and not R3099041L2396_securityInstallationPermitRequest and not R3099041L2396_districtChairDisappliedParagraph4",
+      "not R3099041L2396_permitPossibleWithoutFurtherPlan and not R3099041L2396_areaDrawingAttached and not R3099041L2396_planCoversWholePlanningAreaOrAuthority and not R3099041L2396_planSaysNoCouncilApprovalNeeded and R3099041L2311_localCommittee and R3099041L2311_exceptionalUse"
+    ],
+    "reason": "One local committee deciding whether to allow exceptional use departing from a district outline plan. Assume all other required procedures and substantive conditions, including a fixed period, are met. No statutory bypass. Vary the required approval alone."
+  },
+  "zzgamma.protected_occupant": {
+    "conditions": [
+      "R3099041L3434_expropriationUnderThisChapter and R3099041L3434_isResidentialHouse and R3099041L3434_designatedForDemolitionInPlan and R3099041L3434_residedAtNoticePublication and R3099041L3434_heldLegalOrEquitableRight and not R3099041L3434_occupantWishedCompensation and not R3099041L3434_sufficientCompensationPaidToOrForOccupant",
+      "R3099041L3414_actorIsLocalCommittee and R3099041L3414_partMayBeExpropriatedWithoutCompensation and R3099041L3414_writtenNoticeGivenToOwner and R3099041L3414_requiredNoticeDays == 30 and R3099041L3414_noticeDay == 1 and R3099041L3414_entryDay == 32 and R3099041L3414_entryEvacuatesProtectedResidentFromHouseMarkedForDemolition",
+      "not R3099041L3414_thatResidentChoseCompensation and not R3099041L3414_compensationToObtainReasonableHousingPaidForThatResident",
+      "((R3099041L3434_reasonableAlternativeHousingProvided) and (R3099041L3414_reasonableAlternativeHousingProvidedToThatResident)) or (not (R3099041L3434_reasonableAlternativeHousingProvided) and not (R3099041L3414_reasonableAlternativeHousingProvidedToThatResident))"
+    ],
+    "reason": "One committee entry that would itself evacuate the sole protected resident. Assume separately that the portion may lawfully be taken without land compensation. This does not waive replacement housing. The occupant wants housing, not money. Vary whether it was provided."
+  },
+  "zzgamma.daycare_continued_operation": {
+    "conditions": [
+      "R2933962L459_dayYmd >= 20190901 and R2933962L459_isToddlerDayCare and R2933962L459_operatesInMedicalInstitution and R2933962L459_toddlersStaying == 7",
+      "R2933962L459_toddlersWhoseOwnOrRelativesHomeItIs == 0 and not R2933962L459_isFosterFamily and not R2933962L459_isDrugUserTreatmentInstitution and not R2933962L459_isRehabilitativeDayCare and not R2933962L459_isHomeUnderHomesSupervisionLaw",
+      "R2933962L519_operatorRanThisDaycareOnEve",
+      "R2933962L519_applicationFiledDay == R2933962L519_periodFirstDay",
+      "R2933962L519_periodLastDay >= R2933962L519_periodFirstDay",
+      "R2933962L519_periodFirstDay >= 20190901",
+      "R2933962L519_periodFirstDay < R2933962L519_applicationDateDay",
+      "R2933962L519_testedDay > R2933962L519_applicationDateDay",
+      "R2933962L459_dayYmd == R2933962L519_testedDay",
+      "not R2933962L519_supervisorDecidedByTestedDay",
+      "not R2933962L519_closureOrderInForce",
+      "((R2933962L459_onlyForToddlersHospitalisedThereProlonged) and (R2933962L519_excludedUnderSection61)) or (not (R2933962L459_onlyForToddlersHospitalisedThereProlonged) and not (R2933962L519_excludedUnderSection61))"
+    ],
+    "reason": "Same hospital site and unchanged population throughout the assumed transition. Vary whether all toddlers are exclusively long-term inpatients. The filing period and application date are external inputs, with all other relevant transition and licensing conditions assumed."
+  },
+  "zzgamma.daycare_mixed_class": {
+    "conditions": [
+      "R2933962L459_dayYmd >= 20190901 and R2933962L459_isToddlerDayCare and R2933962L459_operatesInMedicalInstitution and R2933962L459_toddlersStaying == 7",
+      "R2933962L459_toddlersWhoseOwnOrRelativesHomeItIs == 0 and not R2933962L459_isFosterFamily and not R2933962L459_isDrugUserTreatmentInstitution and not R2933962L459_isRehabilitativeDayCare and not R2933962L459_isHomeUnderHomesSupervisionLaw",
+      "R2933962L525_operatorRanDaycareOnEve",
+      "R2933962L525_classRanInDaycareOnEve",
+      "R2933962L525_toddlersAndChildrenShareClass",
+      "R2933962L525_childrenInClass == 12",
+      "R2933962L525_applicationFiledDay == R2933962L525_periodFirstDay",
+      "R2933962L525_periodLastDay >= R2933962L525_periodFirstDay",
+      "R2933962L525_periodFirstDay >= 20190901",
+      "R2933962L525_periodLastDay <= R2933962L459_dayYmd",
+      "R2933962L525_applicationStatesClassAndCount",
+      "R2933962L525_classHasSchoolLicence",
+      "R2933962L525_otherLicenceConditionsMet",
+      "((R2933962L459_onlyForToddlersHospitalisedThereProlonged) and (R2933962L525_excludedUnderSection61)) or (not (R2933962L459_onlyForToddlersHospitalisedThereProlonged) and not (R2933962L525_excludedUnderSection61))"
+    ],
+    "reason": "Same hospital site and unchanged population throughout the assumed transition. Vary whether all toddlers are exclusively long-term inpatients. The filing period and application date are external inputs, with all other relevant transition and licensing conditions assumed."
+  },
+  "zzgamma.daycare_danger": {
+    "conditions": [
+      "R2933962L459_dayYmd == 20250101 and R2933962L472_exerciseDate == R2933962L459_dayYmd and not R2933962L459_isToddlerDayCare and not R2933962L459_isDrugUserTreatmentInstitution and not R2933962L459_isRehabilitativeDayCare and not R2933962L459_isHomeUnderHomesSupervisionLaw and R2933962L459_toddlersStaying == 5 and R2933962L472_toddlersStaying == R2933962L459_toddlersStaying",
+      "R2933962L472_usedOrMeantForDailyToddlerStay and R2933962L472_realDangerToThoseToddlers and R2933962L472_addendumNumber == 7 and not R2933962L472_applicationDateSet",
+      "((R2933962L459_isFosterFamily) and (R2933962L472_excludedBySection61)) or (not (R2933962L459_isFosterFamily) and not (R2933962L472_excludedBySection61))"
+    ],
+    "reason": "A site used for five toddlers in real danger, below the seven-toddler threshold. Vary whether this is a statutory foster family. No ordinary daycare operation or other exclusion. Only the threshold extension of powers is tested."
+  },
+  "zzgamma.abroad_spouse": {
+    "conditions": [
+      "R3103918L3265_pensionEntitled and R3103918L3265_abroad and (R3103918L3265_monthNumber == 3 or R3103918L3265_monthNumber == 4) and not R3103918L3265_institutionConsented and not R3103918L3265_otherArrangement",
+      "R3103918L1205_insuredDeceased and R3103918L1205_spouseOfInsured and R3103918L1205_unableWithinYear and R3103918L1205_stillUnable"
+    ],
+    "reason": "The same otherwise payable monthly pension to the beneficiary personally. Compare the third and fourth complete months of one continuous stay abroad. Assume no applicable treaty, consent, statutory continuation or other exception. No question about dependants’ payments or arrears."
+  },
+  "zzgamma.prison_spouse": {
+    "conditions": [
+      "R3103918L3285_inPrison and R3103918L3285_byCourtJudgment and (R3103918L3285_sentenceMonths == 2 or R3103918L3285_sentenceMonths == 3) and not R3103918L3285_otherArrangement",
+      "R3103918L1205_insuredDeceased and R3103918L1205_spouseOfInsured and R3103918L1205_unableWithinYear and R3103918L1205_stillUnable"
+    ],
+    "reason": "Same benefit and beneficiary. Compare two and three months of court-imposed imprisonment during an otherwise payable period, with the person in prison. Assume unrelated conviction, no disqualifying offence or competing payment provision. No redirected payments tested."
+  },
+  "zzgamma.abroad_disability": {
+    "conditions": [
+      "R3103918L3265_pensionEntitled and R3103918L3265_abroad and (R3103918L3265_monthNumber == 3 or R3103918L3265_monthNumber == 4) and not R3103918L3265_institutionConsented and not R3103918L3265_otherArrangement",
+      "R3103918L1821_disabledPerson and R3103918L1821_pensionRulesMet"
+    ],
+    "reason": "The same otherwise payable monthly pension to the beneficiary personally. Compare the third and fourth complete months of one continuous stay abroad. Assume no applicable treaty, consent, statutory continuation or other exception. No question about dependants’ payments or arrears."
+  },
+  "zzgamma.prison_disability": {
+    "conditions": [
+      "R3103918L3285_inPrison and R3103918L3285_byCourtJudgment and (R3103918L3285_sentenceMonths == 2 or R3103918L3285_sentenceMonths == 3) and not R3103918L3285_otherArrangement",
+      "R3103918L1821_disabledPerson and R3103918L1821_pensionRulesMet"
+    ],
+    "reason": "Same benefit and beneficiary. Compare two and three months of court-imposed imprisonment during an otherwise payable period, with the person in prison. Assume unrelated conviction, no disqualifying offence or competing payment provision. No redirected payments tested."
+  },
+  "zzgamma.abroad_widow": {
+    "conditions": [
+      "R3103918L3265_pensionEntitled and R3103918L3265_abroad and (R3103918L3265_monthNumber == 3 or R3103918L3265_monthNumber == 4) and not R3103918L3265_institutionConsented and not R3103918L3265_otherArrangement",
+      "R3103918L2447_insuredLeftMultipleWidows and R3103918L2447_widowCount == 2 and R3103918L2447_soleWidowEligible"
+    ],
+    "reason": "The same otherwise payable monthly pension to the beneficiary personally. Compare the third and fourth complete months of one continuous stay abroad. Assume no applicable treaty, consent, statutory continuation or other exception. No question about dependants’ payments or arrears."
+  },
+  "zzgamma.prison_widow": {
+    "conditions": [
+      "R3103918L3285_inPrison and R3103918L3285_byCourtJudgment and (R3103918L3285_sentenceMonths == 2 or R3103918L3285_sentenceMonths == 3) and not R3103918L3285_otherArrangement",
+      "R3103918L2447_insuredLeftMultipleWidows and R3103918L2447_widowCount == 2 and R3103918L2447_soleWidowEligible"
+    ],
+    "reason": "Same benefit and beneficiary. Compare two and three months of court-imposed imprisonment during an otherwise payable period, with the person in prison. Assume unrelated conviction, no disqualifying offence or competing payment provision. No redirected payments tested."
+  },
+  "zzgamma.missing_member": {
+    "conditions": [
+      "R3103918L3278_determinedMissing and not R3103918L3278_located and R3103918L3278_sixMonthsEndDay == 183 and (R3103918L3278_testedDay == 183 or R3103918L3278_testedDay == 184) and not R3103918L3278_otherArrangement",
+      "R3103918L2933_memberIsBeneficiary and not R3103918L2933_paidInRespectOfMember and R3103918L2933_kibbutzOfCoveredKind and R3103918L2933_requested and not R3103918L2933_otherArrangement"
+    ],
+    "reason": "Same otherwise payable benefit for a formally missing member who had requested payment via the kibbutz. Assume the request and membership remain effective. Vary the tested day across the supplied six-month boundary. No additional restriction or exception."
+  },
+  "zzgamma.loan_change": {
+    "conditions": [
+      "R3079892L367_housingLoanDateChangeRequest and not R3079892L367_arrearsFullyPaid and not R3079892L367_arrangementReached",
+      "R3079892L364_housingLoan and R3079892L364_writtenRequest and R3079892L364_requestInChangePeriod and R3079892L364_chosenDayOfMonth == 10",
+      "((R3079892L367_fellIntoArrears) and (R3079892L364_arrearsUnresolvedAtRequest)) or (not (R3079892L367_fellIntoArrears) and not (R3079892L364_arrearsUnresolvedAtRequest))"
+    ],
+    "reason": "One housing-loan borrower, writing in a valid change period to choose the tenth. With no full repayment or negotiated arrangement, vary whether the borrower was ever in arrears. The issue is a customer right to require a change, not whether a bank may voluntarily agree."
+  },
+  "zzgamma.daycare_intermediary": {
+    "conditions": [
+      "R2933962L76_requestPending and not R2933962L525_excludedUnderSection61 and R2933962L525_operatorRanDaycareOnEve and R2933962L525_classRanInDaycareOnEve and R2933962L525_toddlersAndChildrenShareClass and R2933962L525_childrenInClass == 12",
+      "R2933962L525_applicationFiledDay == R2933962L525_periodFirstDay and R2933962L525_periodLastDay >= R2933962L525_periodFirstDay and R2933962L525_periodFirstDay >= 20190901 and R2933962L525_applicationStatesClassAndCount and R2933962L525_classHasSchoolLicence",
+      "((R2933962L76_plansThroughIntermediary) and (not R2933962L525_otherLicenceConditionsMet)) or (not (R2933962L76_plansThroughIntermediary) and not (not R2933962L525_otherLicenceConditionsMet))"
+    ],
+    "reason": "One pending mixed-class licence application within the transition, otherwise complete. Assume a valid filing period and a continuing mixed class with twelve older children. All non-waived conditions apart from personal operation are satisfied."
+  },
+  "zzgamma.emblem_trade": {
+    "conditions": [
+      "R3103918L1156_trademarkOwner and R3103918L1147_symbolOrCertificate and R3103918L1147_otherCommercialUse and not R3103918L1147_form and not R3103918L1147_awardProcedure and not R3103918L1147_symbolManufacture and not R3103918L1147_symbolTrade",
+      "((R3103918L1156_registeredBeforeEmblemForm) and (R3103918L1147_otherArrangement)) or (not (R3103918L1156_registeredBeforeEmblemForm) and not (R3103918L1147_otherArrangement))"
+    ],
+    "reason": "One trademark owner using the emblem for advertising, with its official form fixed. Compare an earlier registration with a later one. Evaluate whether this owner’s use falls under the regulatory regime. No assessment of penalties, enacted regulations or third-party rights."
+  }
+}

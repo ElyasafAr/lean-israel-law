@@ -1369,6 +1369,24 @@ for (const language of ["he", "en"]) {
 }
 
 for (const language of ["he", "en"]) {
+  test(language + " second search distinguishes modeled pairs from suggestions", async t => {
+    const p = await open(t, language, "consequences.html?view=second");
+    await p.waitForSelector("#audit-list > details");
+    assert.match(await p.innerText("#audit-count"), /141/);
+    assert.match(await p.innerText("#audit-second-report"), /9,273/);
+    await p.selectOption("#audit-filter", "unmapped");
+    assert.match(await p.innerText("#audit-count"), /9,273/);
+    await p.selectOption("#audit-filter", "investigated");
+    assert.match(await p.innerText("#audit-count"), /9,425/);
+    await p.fill("#audit-search", "R3073765L109");
+    await p.locator("#audit-list > details > summary").first().click();
+    await p.locator("#audit-list .audit-path pre").filter({hasText:"OpponentSearch.lean"}).first().waitFor();
+    await checkLayout(p);
+    await p.click("#audit-rescreen a[href*=R3073764L277]");
+    await p.waitForSelector("#audit-list > details[open]");
+    assert.match(await p.innerText("#audit-list"), /override13[0-9]{2}/);
+  });
+
   test(language + " candidate review links scope tests and modeled priorities", async t => {
     const p = await open(t, language, "consequences.html?lead=27621");
     await p.waitForSelector("#audit-lead-panel[open]");

@@ -1,0 +1,314 @@
+{
+  "zzbeta.foi_request": {
+    "conditions": [
+      "R3087122L70_requestFiled and not R3087122L70_provisionIsReg3",
+      "R3087122L12_requestMade and not R3087122L12_requesterExempt"
+    ],
+    "reason": "One whole request under the Law, timely handled without a regulation 6 exemption. Test only the application fee itself, independently of any personal exemption. Vary whether §6 of the Law mandates public availability."
+  },
+  "zzbeta.foi_processing": {
+    "conditions": [
+      "R3087122L70_requestFiled and not R3087122L70_provisionIsReg3",
+      "R3087122L15_processingHours == 5 and not R3087122L15_feeExempt"
+    ],
+    "reason": "One whole request under the Law, timely handled without a regulation 6 exemption. Test only the fifth hour of timely processing, with no personal exemption. Vary whether §6 of the Law mandates public availability."
+  },
+  "zzbeta.foi_cheap_delivery": {
+    "conditions": [
+      "R3087122L70_requestFiled and not R3087122L70_provisionIsReg3",
+      "R3087122L22_publicAuthority and R3087122L22_cheapMeansAvailable and not R3087122L22_burdenUnreasonable and not R3087122L22_requesterObjected"
+    ],
+    "reason": "One whole request under the Law, timely handled without a regulation 6 exemption. Test only the least-cost delivery duty in the separately numbered regulation 3א. Vary whether §6 of the Law mandates public availability."
+  },
+  "zzbeta.foi_release": {
+    "conditions": [
+      "R3087122L70_requestFiled and not R3087122L70_provisionIsReg3",
+      "R3087122L30_decidedToRelease and R3087122L30_feeNotified and not R3087122L30_feeExempt"
+    ],
+    "reason": "One whole request under the Law, timely handled without a regulation 6 exemption. Test only the payment condition for a notified production fee, distinct from the fee itself under regulation 3. Vary whether §6 of the Law mandates public availability."
+  },
+  "zzbeta.foi_delay_processing": {
+    "conditions": [
+      "R3087122L46_publicAuthority and R3087122L46_requestUnderLaw and not R3087122L46_excludedSection6 and not R3087122L15_feeExempt",
+      "R3087122L15_processingHours == 5"
+    ],
+    "reason": "One request outside mandatory publication, no regulation 6 exemption. Only processing fees are at issue. Use the statutory deadline including any valid extension. A notice can be sent even for a sum that cannot be collected."
+  },
+  "zzbeta.foi_delay_release": {
+    "conditions": [
+      "R3087122L46_publicAuthority and R3087122L46_requestUnderLaw and not R3087122L46_excludedSection6 and not R3087122L30_feeExempt",
+      "R3087122L30_decidedToRelease and R3087122L30_feeNotified"
+    ],
+    "reason": "One request outside mandatory publication, no regulation 6 exemption. Only processing fees are at issue. Use the statutory deadline including any valid extension. A notice can be sent even for a sum that cannot be collected."
+  },
+  "zzbeta.foi_no_delay_claim": {
+    "conditions": [
+      "R3087122L70_requestFiled and not R3087122L70_provisionIsReg3 and R3087122L46_publicAuthority and R3087122L46_requestUnderLaw and not R3087122L46_handledInTime",
+      "((R3087122L46_excludedSection6) and (R3087122L70_requestMustBePublished)) or (not (R3087122L46_excludedSection6) and not (R3087122L70_requestMustBePublished))"
+    ],
+    "reason": "One late request. Identify the regulation 6א exclusion flag with mandatory publication under §6 of the Law."
+  },
+  "zzbeta.foi_clock": {
+    "conditions": [
+      "R3087122L70_requestFiled and not R3087122L70_provisionIsReg3 and R3087122L64_amountPaid and R3087122L64_paymentAfterNotice",
+      "((R3087122L64_underSection6Exception) and (R3087122L70_requestMustBePublished)) or (not (R3087122L64_underSection6Exception) and not (R3087122L70_requestMustBePublished))",
+      "((R3087122L64_noticeUnderReg5) and (not R3087122L70_requestMustBePublished)) or (not (R3087122L64_noticeUnderReg5) and not (not R3087122L70_requestMustBePublished))"
+    ],
+    "reason": "One request. Assume notice and later payment. Only if regulation 5 applies can this be a regulation 5 notice."
+  },
+  "zzbeta.negligence": {
+    "conditions": [
+      "R2935403L22_isBailee and R2935403L22_ordinaryUseLoss and R2935403L13_gratuitousBailee and R2935403L13_lossOccurred and R2935403L13_propertyEntrusted",
+      "((R2935403L22_negligent) and (R2935403L13_negligent)) or (not (R2935403L22_negligent) and not (R2935403L13_negligent))"
+    ],
+    "reason": "One gratuitous bailment and one loss in ordinary use within terms. If negligent, take that negligence to have caused the loss. No special rule, contrary contract or transfer."
+  },
+  "zzbeta.loss_damages": {
+    "conditions": [
+      "R2935403L22_isBailee and R2935403L22_ordinaryUseLoss and R2935403L25_bailmentExists",
+      "((R2935403L22_negligent) and (R2935403L25_baileeLiable)) or (not (R2935403L22_negligent) and not (R2935403L25_baileeLiable))"
+    ],
+    "reason": "One ordinary-use loss of an entrusted asset, no transfer, no third-party recovery. In this gratuitous bailment the only suggested cause of liability is causative negligence."
+  },
+  "zzbeta.court_loss": {
+    "conditions": [
+      "R2935403L46_entitledToReturn and R2935403L46_didRequiredSteps and R2935403L46_ownerDidNotReceive and R2935403L46_courtInstructed and R2935403L25_bailmentExists",
+      "((R2935403L25_baileeLiable) and (not R2935403L46_goodFaith)) or (not (R2935403L25_baileeLiable) and not (not R2935403L46_goodFaith))"
+    ],
+    "reason": "After the return attempt failed, a keeper followed court directions. Vary good faith. Assume an independent loss ground would otherwise suffice for liability and there is no third-party compensation issue."
+  },
+  "zzbeta.custody_transition_loss": {
+    "conditions": [
+      "R2935403L68_propertyPreservation and R2935403L68_priorLawExists",
+      "R2935403L13_gratuitousBailee and R2935403L13_lossOccurred and R2935403L13_propertyEntrusted and R2935403L13_negligent"
+    ],
+    "reason": "One continuing custody arrangement. Test a later event under otherwise applicable statutory defaults, with no special law or contrary agreement. Only commencement of custody before 1 October 1967 varies. Assume an applicable predecessor rule exists."
+  },
+  "zzbeta.custody_transition_transfer": {
+    "conditions": [
+      "R2935403L68_propertyPreservation and R2935403L68_priorLawExists",
+      "R2935403L19_gratuitousOrPaidKeeper and R2935403L19_keptPersonally and R2935403L19_handedToOther and not R2935403L19_authorizedTransfer"
+    ],
+    "reason": "One continuing custody arrangement. Test a later event under otherwise applicable statutory defaults, with no special law or contrary agreement. Only commencement of custody before 1 October 1967 varies. Assume an applicable predecessor rule exists."
+  },
+  "zzbeta.custody_transition_wear": {
+    "conditions": [
+      "R2935403L68_propertyPreservation and R2935403L68_priorLawExists",
+      "R2935403L22_isBailee and R2935403L22_ordinaryUseLoss and not R2935403L22_negligent"
+    ],
+    "reason": "One continuing custody arrangement. Test a later event under otherwise applicable statutory defaults, with no special law or contrary agreement. Only commencement of custody before 1 October 1967 varies. Assume an applicable predecessor rule exists."
+  },
+  "zzbeta.custody_transition_damages": {
+    "conditions": [
+      "R2935403L68_propertyPreservation and R2935403L68_priorLawExists",
+      "R2935403L25_baileeLiable and R2935403L25_bailmentExists"
+    ],
+    "reason": "One continuing custody arrangement. Test a later event under otherwise applicable statutory defaults, with no special law or contrary agreement. Only commencement of custody before 1 October 1967 varies. Assume an applicable predecessor rule exists."
+  },
+  "zzbeta.custody_transition_attribution": {
+    "conditions": [
+      "R2935403L68_propertyPreservation and R2935403L68_priorLawExists",
+      "R2935403L32_bailmentExists and R2935403L32_handedToSubBailee and R2935403L32_conductBySubBailee"
+    ],
+    "reason": "One continuing custody arrangement. Test a later event under otherwise applicable statutory defaults, with no special law or contrary agreement. Only commencement of custody before 1 October 1967 varies. Assume an applicable predecessor rule exists."
+  },
+  "zzbeta.custody_transition_indemnity": {
+    "conditions": [
+      "R2935403L68_propertyPreservation and R2935403L68_priorLawExists",
+      "R2935403L36_gratuitousCustodian and R2935403L36_expenseIncurred and R2935403L36_reasonableExpense and R2935403L36_dueToCustody"
+    ],
+    "reason": "One continuing custody arrangement. Test a later event under otherwise applicable statutory defaults, with no special law or contrary agreement. Only commencement of custody before 1 October 1967 varies. Assume an applicable predecessor rule exists."
+  },
+  "zzbeta.custody_transition_lien": {
+    "conditions": [
+      "R2935403L68_propertyPreservation and R2935403L68_priorLawExists",
+      "R2935403L40_defaultsApply and R2935403L40_keeperHoldsProperty and R2935403L40_lienClaim == 1 and R2935403L40_custodyDebt == 1"
+    ],
+    "reason": "One continuing custody arrangement. Test a later event under otherwise applicable statutory defaults, with no special law or contrary agreement. Only commencement of custody before 1 October 1967 varies. Assume an applicable predecessor rule exists."
+  },
+  "zzbeta.custody_transition_setoff": {
+    "conditions": [
+      "R2935403L68_propertyPreservation and R2935403L68_priorLawExists",
+      "R2935403L43_defaultsApply and R2935403L43_ownerOwes == 1 and R2935403L43_baileeOwes == 1"
+    ],
+    "reason": "One continuing custody arrangement. Test a later event under otherwise applicable statutory defaults, with no special law or contrary agreement. Only commencement of custody before 1 October 1967 varies. Assume an applicable predecessor rule exists."
+  },
+  "zzbeta.custody_transition_scope": {
+    "conditions": [
+      "R2935403L68_propertyPreservation and R2935403L68_priorLawExists",
+      "R2935403L62_isSafekeeping and not R2935403L62_specialLawApplies and not R2935403L62_agreementContrary"
+    ],
+    "reason": "One continuing custody arrangement. Test a later event under otherwise applicable statutory defaults, with no special law or contrary agreement. Only commencement of custody before 1 October 1967 varies. Assume an applicable predecessor rule exists."
+  },
+  "zzbeta.maintenance_retroactivity": {
+    "conditions": [
+      "R2935512L31_applicationSubmitted and R2935512L31_submittedAsPrescribed",
+      "R2935512L38_paymentUnderLaw and not R2935512L38_otherArrangement and R2935512L38_judgmentStartDay == 1 and R2935512L38_yearBeforeApplicationDay == 10 and R2935512L38_testedDay >= 9 and R2935512L38_testedDay <= 10",
+      "((R2935512L31_otherArrangement) and (R2935512L38_testedDay < R2935512L38_yearBeforeApplicationDay)) or (not (R2935512L31_otherArrangement) and not (R2935512L38_testedDay < R2935512L38_yearBeforeApplicationDay))",
+      "R2935512L31_statutoryConditionsMet"
+    ],
+    "reason": "One otherwise eligible claimant and one installment. Assume all independent conditions met. The sole restriction is retroactive payment before the one-year limit despite an earlier judgment. No longer absences, previous enforcement, or other exceptions."
+  },
+  "zzbeta.maintenance_enforcement": {
+    "conditions": [
+      "R2935512L31_applicationSubmitted and R2935512L31_submittedAsPrescribed",
+      "R2935512L52_applicationFiled and not R2935512L52_exemptByRegulation",
+      "((R2935512L31_otherArrangement) and (R2935512L52_enforcementStartedAfterApplication)) or (not (R2935512L31_otherArrangement) and not (R2935512L52_enforcementStartedAfterApplication))",
+      "R2935512L31_statutoryConditionsMet"
+    ],
+    "reason": "One otherwise eligible claimant and one installment. Assume all independent conditions met. The sole restriction is claimant enforcement after applying, absent a regulatory exception. No longer absences, previous enforcement, or other exceptions."
+  },
+  "zzbeta.maintenance_departure": {
+    "conditions": [
+      "R2935512L31_applicationSubmitted and R2935512L31_submittedAsPrescribed",
+      "R2935512L58_isClaimant and R2935512L58_exitMonth and R2935512L58_exitOrdinal >= 3 and R2935512L58_exitOrdinal <= 4 and not R2935512L58_exemptionApplies",
+      "((R2935512L31_otherArrangement) and (R2935512L58_exitOrdinal >= 4)) or (not (R2935512L31_otherArrangement) and not (R2935512L58_exitOrdinal >= 4))",
+      "R2935512L31_statutoryConditionsMet"
+    ],
+    "reason": "One otherwise eligible claimant and one installment. Assume all independent conditions met. The sole restriction is the fourth foreign departure in a calendar year in its exit month, absent exemption. No longer absences, previous enforcement, or other exceptions."
+  },
+  "zzbeta.standard_price_remedy": {
+    "conditions": [
+      "R2934206L121_setsMonetaryConsideration and R2934206L102_proceedingBetweenSupplierAndCustomer and R2934206L102_standardContractTerm and R2934206L102_notMatchingEnactment and R2934206L102_notMatchingTreaty and R2934206L102_notCollectiveAgreement and R2934206L102_contractAfterLawStart",
+      "((R2934206L102_notPlainPriceTerm) and (not R2934206L121_plainAndClear)) or (not (R2934206L102_notPlainPriceTerm) and not (not R2934206L121_plainAndClear))",
+      "not R2934206L102_courtFoundDepriving or R2934206L102_notPlainPriceTerm"
+    ],
+    "reason": "One standard term in a post-commencement customer claim. It fixes the price. Vary clarity only. The eligibility of any term for a deprivation finding is external."
+  },
+  "zzbeta.standard_transition_presumption": {
+    "conditions": [
+      "not R2934206L147_renewedAfterCommencement and not R2934206L147_tribunalDecision18b",
+      "R2934206L27_standardContract and not R2934206L27_specificallyNegotiated and R2934206L27_readConfirmation and not R2934206L27_onlyCustomerSuppliedInfo and R2934206L27_notPlainPriceTerm and R2934206L27_notMatchingEnactment and R2934206L27_notMatchingTreaty and R2934206L27_notCollectiveAgreement",
+      "((R2934206L27_contractAfterLawStart) and (not R2934206L147_madeBeforeCommencement)) or (not (R2934206L27_contractAfterLawStart) and not (not R2934206L147_madeBeforeCommencement))"
+    ],
+    "reason": "One unchanged standard contract made either before commencement or after the relevant amendments. No renewal, prior approval, pending tribunal proceeding or §18(b) decision. No other law or other version is being tested."
+  },
+  "zzbeta.standard_transition_customer_remedy": {
+    "conditions": [
+      "not R2934206L147_renewedAfterCommencement and not R2934206L147_tribunalDecision18b",
+      "R2934206L102_proceedingBetweenSupplierAndCustomer and R2934206L102_standardContractTerm and R2934206L102_notPlainPriceTerm and R2934206L102_notMatchingEnactment and R2934206L102_notMatchingTreaty and R2934206L102_notCollectiveAgreement and (not R2934206L102_courtFoundDepriving or R2934206L102_contractAfterLawStart)",
+      "((R2934206L102_contractAfterLawStart) and (not R2934206L147_madeBeforeCommencement)) or (not (R2934206L102_contractAfterLawStart) and not (not R2934206L147_madeBeforeCommencement))"
+    ],
+    "reason": "One unchanged standard contract made either before commencement or after the relevant amendments. No renewal, prior approval, pending tribunal proceeding or §18(b) decision. No other law or other version is being tested."
+  },
+  "zzbeta.standard_transition_injury": {
+    "conditions": [
+      "not R2934206L147_renewedAfterCommencement and not R2934206L147_tribunalDecision18b",
+      "R2934206L43_standardForm and not R2934206L43_speciallyAgreed and not R2934206L43_section23Exclusion and R2934206L43_legalInjuryLiability and R2934206L43_fullRelease"
+    ],
+    "reason": "One unchanged standard contract made either before commencement or after the relevant amendments. No renewal, prior approval, pending tribunal proceeding or §18(b) decision. No other law or other version is being tested."
+  },
+  "zzbeta.individual_loan_writing": {
+    "conditions": [
+      "R3080133L167_lenderIsIndividual and R3080133L167_borrowerIsListedRelative",
+      "R3080133L62_madeOnOrAfterAmendment5Start and R3080133L62_creditAgreementMade and R3080133L62_borrowerIsIndividualOrDesignatedCorporation and R3080133L62_noWrittenContractDocument",
+      "((R3080133L62_section2CoversAgreement) and (not R3080133L167_loanWasOutsideBusiness)) or (not (R3080133L62_section2CoversAgreement) and not (not R3080133L167_loanWasOutsideBusiness))"
+    ],
+    "reason": "Post-amendment 5 loan from an individual to an adult listed relative. Vary business lending. Assume an otherwise covered loan, no exemption besides §15(a), and a factual omission of the relevant document or disclosure."
+  },
+  "zzbeta.individual_loan_disclosure": {
+    "conditions": [
+      "R3080133L167_lenderIsIndividual and R3080133L167_borrowerIsListedRelative",
+      "R3080133L95_madeOnOrAfterAmendment5Start and R3080133L95_section3aPreContractDutyNotMet",
+      "((R3080133L95_sections3And4ApplyToContract) and (not R3080133L167_loanWasOutsideBusiness)) or (not (R3080133L95_sections3And4ApplyToContract) and not (not R3080133L167_loanWasOutsideBusiness))"
+    ],
+    "reason": "Post-amendment 5 loan from an individual to an adult listed relative. Vary business lending. Assume an otherwise covered loan, no exemption besides §15(a), and a factual omission of the relevant document or disclosure."
+  },
+  "zzbeta.individual_loan_fine": {
+    "conditions": [
+      "R3080133L167_lenderIsIndividual and R3080133L167_borrowerIsListedRelative",
+      "R3080133L212_isLender and R3080133L212_loanContractEntered and not R3080133L212_writtenDocumentExists",
+      "((R3080133L212_violatesSection2) and (not R3080133L167_loanWasOutsideBusiness)) or (not (R3080133L212_violatesSection2) and not (not R3080133L167_loanWasOutsideBusiness))"
+    ],
+    "reason": "Post-amendment 5 loan from an individual to an adult listed relative. Vary business lending. Assume an otherwise covered loan, no exemption besides §15(a), and a factual omission of the relevant document or disclosure."
+  },
+  "zzbeta.service_lobby": {
+    "conditions": [
+      "R3098661L2159_isBuildingPart and R3098661L2159_intendedToProvideServices and R3098661L2159_servedUsesAreServiceAreaType",
+      "R3098661L2150_partCApplies and not R3098661L2150_oneOrTwoFamilyHouse and R3098661L2150_accessStartsOnServiceAreaFloor and R3098661L2150_accessLeadsToElevator and R3098661L2150_accessPassesThroughLobby and R3098661L2150_lobbyWallFireResistanceMinutes == 120 and R3098661L2150_lobbyEnteredThroughFireDoor",
+      "((R3098661L2150_accessFromOrServingAncillaryPartUnderItem3314) and (R3098661L2159_servicesAreAncillary)) or (not (R3098661L2150_accessFromOrServingAncillaryPartUnderItem3314) and not (R3098661L2159_servicesAreAncillary))"
+    ],
+    "reason": "One access from a service floor to an elevator, via a conforming fire lobby. Vary whether the particular space supplies an ancillary service to the service use."
+  },
+  "zzbeta.clay_connection": {
+    "conditions": [
+      "R3098661L5150_provisionInPart7Siman1Or16Or17 and not R3098661L5150_statedOtherwiseInPart7OrPart17 and not (R3098661L5150_isTallBuilding and R3098661L5150_isMultiStoreyBuilding)",
+      "R3098661L5506_onActiveClaySoil and R3098661L5506_isWaterSupplyPiping and R3098661L5506_joinsExternalToInternalPiping and not R3098661L5506_connectionIsFlexible",
+      "((R3098661L5150_isTallBuilding) and (R3098661L5506_isTallBuilding)) or (not (R3098661L5150_isTallBuilding) and not (R3098661L5506_isTallBuilding))",
+      "((R3098661L5150_isMultiStoreyBuilding) and (R3098661L5506_isMultiStoreyBuilding)) or (not (R3098661L5150_isMultiStoreyBuilding) and not (R3098661L5506_isMultiStoreyBuilding))"
+    ],
+    "reason": "Same building on active clay, water supply connection lacking flexibility. No express extension to other buildings. Keep the two height classifications disjoint."
+  },
+  "zzbeta.autonomous_schedule": {
+    "conditions": [
+      "R3099039L681_autonomousVehicle and R3099039L687_autonomousVehicle and not R3099039L687_replacementRegsIssued",
+      "((R3099039L681_driverDriving) and (not R3099039L681_autonomousSystemOperating)) or (not (R3099039L681_driverDriving) and not (not R3099039L681_autonomousSystemOperating))",
+      "((R3099039L687_underThisChapter) and (R3099039L681_autonomousSystemOperating)) or (not (R3099039L687_underThisChapter) and not (R3099039L681_autonomousSystemOperating))"
+    ],
+    "reason": "One otherwise covered experimental vehicle trip. Test either human driving with the system off or autonomous operation without human driving. No replacement regulations."
+  },
+  "zzbeta.bankruptcy_collective": {
+    "conditions": [
+      "((R3099035L2529_pendingOnEve) and (R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L2529_pendingOnEve) and not (R3099035L2529_bankruptcyUnderOrdinance))",
+      "((R3099035L23_openingOrderUnderThisLaw) and (not R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L23_openingOrderUnderThisLaw) and not (not R3099035L2529_bankruptcyUnderOrdinance))",
+      "R3099035L23_debtorIsIndividual and not R3099035L23_debtorIsCorporation and not R3099035L23_individualDischarged"
+    ],
+    "reason": "One living individual and one case. Either a Bankruptcy Ordinance case pending immediately before commencement, or a newly opened ordinary case under the current law after commencement. Exclude a second proceeding, reopening or migration."
+  },
+  "zzbeta.bankruptcy_instructions": {
+    "conditions": [
+      "((R3099035L2529_pendingOnEve) and (R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L2529_pendingOnEve) and not (R3099035L2529_bankruptcyUnderOrdinance))",
+      "((R3099035L848_livingIndividualProceedingUnderThisLaw) and (not R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L848_livingIndividualProceedingUnderThisLaw) and not (not R3099035L2529_bankruptcyUnderOrdinance))",
+      "not R3099035L848_conductedBeforeRegistrar",
+      "((R3099035L848_trusteeRequestToCourtForInstructions) and (R3099035L848_livingIndividualProceedingUnderThisLaw)) or (not (R3099035L848_trusteeRequestToCourtForInstructions) and not (R3099035L848_livingIndividualProceedingUnderThisLaw))"
+    ],
+    "reason": "One living individual and one case. Either a Bankruptcy Ordinance case pending immediately before commencement, or a newly opened ordinary case under the current law after commencement. Exclude a second proceeding, reopening or migration."
+  },
+  "zzbeta.bankruptcy_estate": {
+    "conditions": [
+      "((R3099035L2529_pendingOnEve) and (R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L2529_pendingOnEve) and not (R3099035L2529_bankruptcyUnderOrdinance))",
+      "((R3099035L858_proceedingBegunFromCommencement) and (not R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L858_proceedingBegunFromCommencement) and not (not R3099035L2529_bankruptcyUnderOrdinance))",
+      "R3099035L858_realizationOfEstateAsset and not R3099035L858_distributionToCreditors",
+      "((R3099035L858_livingIndividualPartCProceeding) and (R3099035L858_proceedingBegunFromCommencement)) or (not (R3099035L858_livingIndividualPartCProceeding) and not (R3099035L858_proceedingBegunFromCommencement))",
+      "((R3099035L858_openingOrderInForceWithSection125TrusteeServing) and (R3099035L858_proceedingBegunFromCommencement)) or (not (R3099035L858_openingOrderInForceWithSection125TrusteeServing) and not (R3099035L858_proceedingBegunFromCommencement))"
+    ],
+    "reason": "One living individual and one case. Either a Bankruptcy Ordinance case pending immediately before commencement, or a newly opened ordinary case under the current law after commencement. Exclude a second proceeding, reopening or migration."
+  },
+  "zzbeta.bankruptcy_proposal": {
+    "conditions": [
+      "((R3099035L2529_pendingOnEve) and (R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L2529_pendingOnEve) and not (R3099035L2529_bankruptcyUnderOrdinance))",
+      "((R3099035L1005_openingOrderUnderThisLaw) and (not R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L1005_openingOrderUnderThisLaw) and not (not R3099035L2529_bankruptcyUnderOrdinance))",
+      "not R3099035L1005_lowDebtBeforeRegistrar",
+      "((R3099035L1005_reportGivenToCommissioner) and (R3099035L1005_openingOrderUnderThisLaw)) or (not (R3099035L1005_reportGivenToCommissioner) and not (R3099035L1005_openingOrderUnderThisLaw))"
+    ],
+    "reason": "One living individual and one case. Either a Bankruptcy Ordinance case pending immediately before commencement, or a newly opened ordinary case under the current law after commencement. Exclude a second proceeding, reopening or migration."
+  },
+  "zzbeta.bankruptcy_operation": {
+    "conditions": [
+      "((R3099035L2529_pendingOnEve) and (R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L2529_pendingOnEve) and not (R3099035L2529_bankruptcyUnderOrdinance))",
+      "((R3099035L1025_proceedingUnderThisLaw) and (not R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L1025_proceedingUnderThisLaw) and not (not R3099035L2529_bankruptcyUnderOrdinance))",
+      "not R3099035L1025_individualDied",
+      "((R3099035L1025_commissionerManagesProceeding) and (R3099035L1025_proceedingUnderThisLaw)) or (not (R3099035L1025_commissionerManagesProceeding) and not (R3099035L1025_proceedingUnderThisLaw))",
+      "((R3099035L1025_openingOrderInForce) and (R3099035L1025_proceedingUnderThisLaw)) or (not (R3099035L1025_openingOrderInForce) and not (R3099035L1025_proceedingUnderThisLaw))"
+    ],
+    "reason": "One living individual and one case. Either a Bankruptcy Ordinance case pending immediately before commencement, or a newly opened ordinary case under the current law after commencement. Exclude a second proceeding, reopening or migration."
+  },
+  "zzbeta.bankruptcy_termination": {
+    "conditions": [
+      "((R3099035L2529_pendingOnEve) and (R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L2529_pendingOnEve) and not (R3099035L2529_bankruptcyUnderOrdinance))",
+      "((R3099035L1030_proceedingUnderThisLaw) and (not R3099035L2529_bankruptcyUnderOrdinance)) or (not (R3099035L1030_proceedingUnderThisLaw) and not (not R3099035L2529_bankruptcyUnderOrdinance))",
+      "not R3099035L1030_individualDied",
+      "((R3099035L1030_interimOrNeededUnderSection180) and (R3099035L1030_proceedingUnderThisLaw)) or (not (R3099035L1030_interimOrNeededUnderSection180) and not (R3099035L1030_proceedingUnderThisLaw))",
+      "((R3099035L1030_courtApprovedCancellation) and (R3099035L1030_proceedingUnderThisLaw)) or (not (R3099035L1030_courtApprovedCancellation) and not (R3099035L1030_proceedingUnderThisLaw))"
+    ],
+    "reason": "One living individual and one case. Either a Bankruptcy Ordinance case pending immediately before commencement, or a newly opened ordinary case under the current law after commencement. Exclude a second proceeding, reopening or migration."
+  },
+  "zzbeta.bankruptcy_discharge": {
+    "conditions": [
+      "R3099035L1141_isTheIndividual and R3099035L1141_pastDebtEstateCannotPay and not R3099035L1141_keptOutBySection175 and not R3099035L1141_openingOrderOrDischargeCancelled and R3099035L1141_asOfYmd == 20220101",
+      "not R3099035L2529_bankruptcyUnderOrdinance or (R3099035L2529_pendingOnEve and R3099035L1141_proceedingStartYmd == 20190101 and not R3099035L1141_rehabOrderGiven and not R3099035L1141_orderGrantsImmediateDischarge)",
+      "R3099035L2529_bankruptcyUnderOrdinance or (not R3099035L2529_pendingOnEve and R3099035L1141_proceedingStartYmd == 20191001 and R3099035L1141_rehabOrderGiven and R3099035L1141_rehabOrderYmd == 20211201 and R3099035L1141_orderGrantsImmediateDischarge and R3099035L1141_deathOrFurtherOrderYmd == 0)"
+    ],
+    "reason": "One living individual. Compare a Bankruptcy Ordinance case pending on 14 September 2019 with a separate scenario in which the only case began on 1 October 2019. No new-law order in the old branch. In the new case use immediate discharge on a later order."
+  }
+}

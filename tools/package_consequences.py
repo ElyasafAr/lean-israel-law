@@ -32,6 +32,12 @@ def replay_examples(main):
     return proofs
 
 
+def run_screen(name, command):
+    subprocess.run(command, cwd=ROOT, check=True)
+    if name == "corpus_interactions":
+        subprocess.run([sys.executable, "-u", str(ROOT/"tools/opponent_search.py")], cwd=ROOT, check=True)
+
+
 def package():
     main = ROOT / "build/consequences"
     extra = ROOT / "build/collision"
@@ -46,8 +52,7 @@ def package():
                      "reference_screen", "interaction_triples", "revision_screen", "discover"):
             args = {"discover": ["--output", str(mutations)],
                     "interaction_screen": ["--revision", SOURCE_COMMIT]}.get(name, [])
-            runs.append(pool.submit(subprocess.run, [sys.executable, "-u", str(ROOT/"tools"/(name+".py")), *args],
-                                    cwd=ROOT, check=True))
+            runs.append(pool.submit(run_screen, name, [sys.executable, "-u", str(ROOT/"tools"/(name+".py")), *args]))
         proofs = replay_examples(main)
         for task in runs:
             task.result()
@@ -88,10 +93,12 @@ def package():
                    references=refs["summary"], bridges=reviewed, triples=triples)
     from pair_review import integrate
     integrate(payload, candidates, refs, main)
+    import opponent_search
+    opponent_search.integrate(payload, ROOT/"build/opponents/opponents.json")
     report.write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n", encoding="utf-8")
     files = [report, main/"PairReview.lean", main/"pair-controls.json", main/"Consequences.lean", ROOT/"lean-toolchain", ROOT/"NOTICE.md", ROOT/"LICENSE"]
     files.extend(proofs)
-    for folder, proof in (("revisions","Revisions"),("candidates","Candidates"),("references","References"),("triples","Triples")):
+    for folder, proof in (("opponents","OpponentSearch"),("revisions","Revisions"),("candidates","Candidates"),("references","References"),("triples","Triples")):
         files.extend([ROOT/"build"/folder/(folder+".json"), ROOT/"build"/folder/(proof+".lean")])
     files.extend(extra / name for name in ("Pairs.lean", "Scenarios.lean", "cases.json", "screen.json",
                                            "pairs.csv", "restrictions.json", "factors.json"))

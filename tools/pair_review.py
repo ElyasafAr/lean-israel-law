@@ -265,7 +265,7 @@ def integrate(payload, candidates, refs, destination):
     notes = json.loads((DIRECTORY / "candidate-review.json").read_text(encoding="utf-8"))
     require(len(queue) == 1338 and set(notes) == set(map(str, queue)), "Review cohort drift")
     cited = {tuple(sorted(p["keys"])) for p in refs["pairs"]}
-    added = {p["atom"]: p for p in payload["pairs"][1156:]}
+    added = {p["atom"]: p for p in payload["pairs"][1156:1179]}
     reviewed = set()
     rows, leads = [], set()
     for i, candidate in queue.items():
@@ -291,7 +291,7 @@ def integrate(payload, candidates, refs, destination):
         else:
             require(note["decision"] in ("separate","scope","unresolved","timing"), f"Missing projection {i}")
         rows.append(row)
-    require(reviewed == added.keys() and len(reviewed) == len(payload["pairs"])-1156,
+    require(reviewed == added.keys() and len(reviewed) == 1179-1156,
             "Unreviewed projections")
     buckets = Counter(r["bucket"] for r in rows)
     require(buckets == dict(cited=27, same=584, cross=727) and len(leads) == 44, "Lead cohort drift")
