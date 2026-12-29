@@ -1,0 +1,79 @@
+{
+  "source": "R3079189L551:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "יורה הממונה על כינוס האסיפה הכללית של המבטח בתוך שלושה חודשים ממועד מתן הוראתו",
+  "effect": "The Commissioner must order a general meeting of the insurer to convene within three months of his order.",
+  "limits": "Applies only to an insurer without a controlling shareholder (מבטח בלא שולט). Assumes the passage's shorter-period discretion is still within three months, so it is consistent with the effect. The minimum of seven directors comes from section 41ב (line 549), not from this passage. The draft treats that minimum as a condition of the trigger (minimumDirectors >= 7), so the requires line is implied by the when line. The causal phrase 'ובשל כך' (because of that) is simplified to a plain count comparison. The second trigger, that the board fails 'all requirements of the law' (או לא עמד הרכב הדירקטוריון בכל דרישות הדין), is omitted, so an example with a full board and a vacancy is marked false here, which does not mean the Commissioner lacks power in that case. The 60-day floor and the Commissioner's discretion to set a shorter period are not modeled. The second order under subsection (ב) and the Committee's appointment power are not modeled. A failed test leaves the other grounds open.",
+  "facts": {
+    "insurerWithoutController": "Bool",
+    "vacancyArose": "Bool",
+    "directors": "Nat",
+    "minimumDirectors": "Nat"
+  },
+  "when": "insurerWithoutController and vacancyArose and directors < minimumDirectors and minimumDirectors >= 7",
+  "requires": "minimumDirectors >= 7",
+  "examples": [
+    {
+      "input": {
+        "insurerWithoutController": true,
+        "vacancyArose": true,
+        "directors": 6,
+        "minimumDirectors": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insurerWithoutController": false,
+        "vacancyArose": true,
+        "directors": 6,
+        "minimumDirectors": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerWithoutController": true,
+        "vacancyArose": false,
+        "directors": 6,
+        "minimumDirectors": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerWithoutController": true,
+        "vacancyArose": true,
+        "directors": 7,
+        "minimumDirectors": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insurerWithoutController": true,
+        "vacancyArose": true,
+        "directors": 5,
+        "minimumDirectors": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insurerWithoutController": true,
+        "vacancyArose": true,
+        "directors": 1,
+        "minimumDirectors": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insurerWithoutController": true,
+        "vacancyArose": true,
+        "directors": 5,
+        "minimumDirectors": 6
+      },
+      "supports": false
+    }
+  ]
+}
