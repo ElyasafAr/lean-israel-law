@@ -1,0 +1,88 @@
+{
+  "source": "R3087778L826:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "לא נתן את החלטתו במועד האמור, ייתן על כך הודעה מנומקת בכתב לנשיא בית המשפט.",
+  "effect": "The court must send a reasoned written notice to the court president.",
+  "limits": "Covers only the notice duty in regulation 129(c). Assumes the proceeding is in a first-instance court (the text says 'בית משפט הדן בערכאה ראשונה'), that the 90-day period is counted in calendar days from the end of the hearing in that proceeding, and that no other rule sets a different deadline or extends it. The quote is only the notice clause; the 90-day deadline is taken from the same subsection (ג). Unresolved reading: the text covers a court that did not give its decision by the deadline. This draft does not decide whether a decision given after the deadline also triggers the notice, so no example tests that case. Not modeled: the content of the decision and reasons under 129(a)-(b), the in-chamber hearing exceptions, the duty to give the decision 'as soon as possible' under (a), and any rule for appeal courts, small claims or special courts. In the day-91 example with decisionGiven true, the court decided on day 90 and the file was checked the next day.",
+  "facts": {
+    "firstInstance": "Bool",
+    "hearingEnded": "Bool",
+    "decisionGiven": "Bool",
+    "daysSinceHearingEnd": "Nat"
+  },
+  "when": "firstInstance and hearingEnded and not decisionGiven and daysSinceHearingEnd > 90",
+  "requires": "hearingEnded",
+  "examples": [
+    {
+      "input": {
+        "firstInstance": true,
+        "hearingEnded": true,
+        "decisionGiven": false,
+        "daysSinceHearingEnd": 91
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstInstance": true,
+        "hearingEnded": true,
+        "decisionGiven": false,
+        "daysSinceHearingEnd": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstInstance": true,
+        "hearingEnded": true,
+        "decisionGiven": false,
+        "daysSinceHearingEnd": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstInstance": false,
+        "hearingEnded": true,
+        "decisionGiven": false,
+        "daysSinceHearingEnd": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstInstance": true,
+        "hearingEnded": false,
+        "decisionGiven": false,
+        "daysSinceHearingEnd": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstInstance": true,
+        "hearingEnded": true,
+        "decisionGiven": true,
+        "daysSinceHearingEnd": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstInstance": true,
+        "hearingEnded": true,
+        "decisionGiven": false,
+        "daysSinceHearingEnd": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstInstance": true,
+        "hearingEnded": true,
+        "decisionGiven": true,
+        "daysSinceHearingEnd": 91
+      },
+      "supports": false
+    }
+  ]
+}
