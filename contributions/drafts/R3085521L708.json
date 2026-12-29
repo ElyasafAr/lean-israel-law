@@ -1,0 +1,88 @@
+{
+  "source": "R3085521L708:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "מצא השר כי בישוב שיתופי שלגביו הוגשה בקשה כאמור בסעיף קטן (א), מספר התושבים שאינם חברי האגודה השיתופית הוא 10% לפחות ממספר התושבים בישוב, יורה כי בנוסף לחברי ועד ההנהלה של האגודה השיתופית האמור",
+  "effect": "The minister is directed to order that non-member representatives be elected alongside the cooperative board.",
+  "limits": "Applies only after the minister has made the finding described in the quote, so the rule is a directive to the minister and not automatic. Assumes residents equal cooperative members plus non-members, and that the request under subsection (a) was validly filed. Excludes kibbutzim and groups, which fall under subsection (d1) with different thresholds (10% of registered residents requesting and 30% non-members). Excludes the section 91B override, which applies when non-members exceed members or 20% of residents request elections. Does not model the 64-day filing deadline in subsection (a), the number of representatives under subsection (e), or the section 91 cross-reference. Ties (non-members equal to members) are treated as not exceeding members. A failed test leaves other grounds open.",
+  "facts": {
+    "requestFiled": "Bool",
+    "settlementNotKibbutz": "Bool",
+    "members": "Nat",
+    "nonMembers": "Nat"
+  },
+  "when": "requestFiled and settlementNotKibbutz and nonMembers > 0 and nonMembers <= members and nonMembers * 10 >= members + nonMembers",
+  "requires": "nonMembers > 0",
+  "examples": [
+    {
+      "input": {
+        "requestFiled": true,
+        "settlementNotKibbutz": true,
+        "members": 9,
+        "nonMembers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "settlementNotKibbutz": true,
+        "members": 10,
+        "nonMembers": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "settlementNotKibbutz": true,
+        "members": 4,
+        "nonMembers": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "settlementNotKibbutz": true,
+        "members": 3,
+        "nonMembers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": false,
+        "settlementNotKibbutz": true,
+        "members": 9,
+        "nonMembers": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "settlementNotKibbutz": false,
+        "members": 9,
+        "nonMembers": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "settlementNotKibbutz": true,
+        "members": 0,
+        "nonMembers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requestFiled": true,
+        "settlementNotKibbutz": true,
+        "members": 7,
+        "nonMembers": 3
+      },
+      "supports": true
+    }
+  ]
+}
