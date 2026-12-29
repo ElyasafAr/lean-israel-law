@@ -1,0 +1,71 @@
+{
+  "source": "R3099013L130:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "אישור אשר פקע תקפו ולא הוגשה בקשה לחידושו במשך תקופה של למעלה משנה, לא יחודש",
+  "effect": "An expired approval may not be renewed once more than a year has passed without a renewal request.",
+  "limits": "Assumes the year is counted from the date the approval expired, and that months are a sufficient unit (a month-level count is an interpretation of 'more than a year'; the boundary at exactly 12 months is read as not qualifying). Covers only renewal (חידוש). The second clause lets the holder request a new approval (לבקש אישור מחדש), which this draft does not decide. Does not address the renewal timing rule in §5ב(א), the application procedure in §5ב(ג) (fee, manner, deadline and documents set by regulations), or the Approvals Committee's powers in §5ו. Assumes no other provision or regulation changes the renewal bar. 'Requested' is read as a filed renewal application; the draft does not test whether the application was complete or accepted.",
+  "facts": {
+    "approvalExpired": "Bool",
+    "renewalRequested": "Bool",
+    "monthsSinceExpiry": "Nat"
+  },
+  "when": "approvalExpired and not renewalRequested and monthsSinceExpiry > 12",
+  "requires": "approvalExpired and not renewalRequested",
+  "examples": [
+    {
+      "input": {
+        "approvalExpired": true,
+        "renewalRequested": false,
+        "monthsSinceExpiry": 13
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvalExpired": true,
+        "renewalRequested": false,
+        "monthsSinceExpiry": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalExpired": true,
+        "renewalRequested": false,
+        "monthsSinceExpiry": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvalExpired": true,
+        "renewalRequested": true,
+        "monthsSinceExpiry": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalExpired": false,
+        "renewalRequested": false,
+        "monthsSinceExpiry": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalExpired": true,
+        "renewalRequested": false,
+        "monthsSinceExpiry": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvalExpired": true,
+        "renewalRequested": true,
+        "monthsSinceExpiry": 0
+      },
+      "supports": false
+    }
+  ]
+}
