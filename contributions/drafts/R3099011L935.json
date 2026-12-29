@@ -1,0 +1,151 @@
+{
+  "source": "R3099011L935:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "(ב) הבקורת לפי סעיף קטן (א) תיעשה גם לגבי המועצה הדתית שבתחום העיריה וכן לגבי כל תאגיד, מפעל, מוסד, קרן או גוף אשר העיריה משתתפת בתקציבם השנתי כדי יותר מעשירית לגבי אותה שנת תקציב או משתתפת במינוי הנהלתם; למי שעומד לבקורת לפי סעיף קטן זה ייקרא להלן \"גוף עירוני מבוקר\".",
+  "effect": "הביקורת של מבקר העירייה תיעשה גם לגבי הגוף.",
+  "limits": "נבדק סעיף קטן (ב) בלבד. auditUnderSubsectionA מציין שמדובר בביקורת של מבקר העירייה לפי סעיף קטן (א). religiousCouncilInArea מציין שהגוף הוא המועצה הדתית שבתחום העירייה. במקרים האחרים הגוף הוא תאגיד, מפעל, מוסד, קרן או גוף: participatesInManagement מציין שהעירייה משתתפת במינוי הנהלתו; municipalShare הוא חלקה של העירייה בתקציבו השנתי, ו-annualBudget התקציב השנתי לאותה שנת תקציב, בשקלים. waterCorporation מציין שהגוף הוא תאגיד מים וביוב, שההוראה אינה חלה עליו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "auditUnderSubsectionA": "Bool",
+    "religiousCouncilInArea": "Bool",
+    "participatesInManagement": "Bool",
+    "municipalShare": "Nat",
+    "annualBudget": "Nat",
+    "waterCorporation": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "auditUnderSubsectionA and (religiousCouncilInArea or participatesInManagement or (municipalShare * 10 > annualBudget and municipalShare <= annualBudget)) and not waterCorporation and not otherArrangement",
+  "requires": "auditUnderSubsectionA",
+  "examples": [
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": false,
+        "municipalShare": 11,
+        "annualBudget": 100,
+        "waterCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": false,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": false,
+        "municipalShare": 11,
+        "annualBudget": 100,
+        "waterCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": false,
+        "municipalShare": 11,
+        "annualBudget": 100,
+        "waterCorporation": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": false,
+        "municipalShare": 11,
+        "annualBudget": 100,
+        "waterCorporation": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": false,
+        "municipalShare": 10,
+        "annualBudget": 100,
+        "waterCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": false,
+        "municipalShare": 0,
+        "annualBudget": 100,
+        "waterCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": true,
+        "participatesInManagement": false,
+        "municipalShare": 10,
+        "annualBudget": 100,
+        "waterCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": true,
+        "municipalShare": 10,
+        "annualBudget": 100,
+        "waterCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": false,
+        "municipalShare": 100,
+        "annualBudget": 100,
+        "waterCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": false,
+        "municipalShare": 101,
+        "annualBudget": 100,
+        "waterCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "auditUnderSubsectionA": true,
+        "religiousCouncilInArea": false,
+        "participatesInManagement": false,
+        "municipalShare": 0,
+        "annualBudget": 0,
+        "waterCorporation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
