@@ -19,6 +19,35 @@ Two drafts contain an input that cannot affect the result. See Inactive.lean for
 | Joint trigger review | 1 | 0 | 1 | 0 | 0 |
 | Total | 1,321 | 821 | 498 | 2 | 0 |
 
+## [Permits, enforcement and the two remaining gaps](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-followups)
+
+Both general questions remain open. Read the practice object in
+gap-review.json or the standalone practice-review.json for the latest
+reasons, sources and theorem names. PracticeReview.lean contains 15 new
+checks. The earlier reviews remain available separately, and this layer
+leaves the 10,639 original predicates unchanged.
+
+* **Exactly 250 cm.** An enforcement band covers this height, but a
+  breach must be established independently. Under the stated statutory
+  conditions the warning under §26יח(a)(2) displaces an ordinary initial
+  monetary-sanction notice. Item 8.237(4) permits a platform for a qualifying
+  certified addition. The controls also test completion approval, limited
+  exemptions for shops and separately served levels, and an independent
+  same-level lift exit requirement for a covered hall. They establish no
+  general authority to use a platform in place of a lift.
+* **Local rail days 31–45.** The committee record explains the time allowed
+  for an objection filed on day 30 to arrive. The checks distinguish filing,
+  receipt, the decision period, collection letters, submission for execution
+  and a later appeal order. No general rule equating mailing and filing is
+  assumed. Payment on day 31 followed by indictment on day 32 separates two
+  possible readings of late payment. Actual charging authority remains open.
+
+Practice evidence includes forms, agency procedures and decisions in other
+procedural settings. A vacated certification order is identified alongside
+its appellate disposition. The formal tests do not infer a binding practice
+from those examples. Source notes in practice-rail.json, practice-lift.json
+and practice-boundaries.json identify the authority for each comparison.
+
 ## [Second review of the three open numerical questions](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-followups)
 
 One question is resolved for competent, single-relief 2026 filings. Two remain
@@ -582,6 +611,7 @@ lean -DwarningAsError=true OpponentSearch.lean
 lean -DwarningAsError=true OverlapReview.lean
 lean -DwarningAsError=true GapReview.lean
 lean -DwarningAsError=true DeepReview.lean
+lean -DwarningAsError=true PracticeReview.lean
 for proof in Risk*.lean
 do
   lean -DwarningAsError=true "$proof" || exit 1

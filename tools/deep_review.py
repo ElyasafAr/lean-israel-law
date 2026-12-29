@@ -63,4 +63,5 @@ def follow_up(data, dest):
     data["followup"] = result
     report = dest / "deep-review.json"
     report.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    return [path, report]
+    import practice_review
+    return [path, report, *practice_review.integrate(data, dest, drafts, packets, parsed)]

@@ -1405,6 +1405,15 @@ for (const language of ["he", "en"]) {
     const detail = p.locator("#audit-gap-list .audit-followup");
     await detail.waitFor();
     assert.match(await detail.innerText(),/DeepReview\.lean/);
+    assert.match(await detail.innerText(),/shopExceptionDelta/);
+    const sources = detail.locator(".audit-practice details");
+    await sources.locator("summary").click();
+    assert.ok(await sources.locator("li a").count() >= 4);
+    await checkLayout(p);
+    await p.locator("#audit-gap-query").fill("firstLateDisagreement");
+    await p.locator("#audit-gap-list > details > summary").click();
+    assert.match(await detail.innerText(),/PracticeReview\.lean/);
+    assert.match(await detail.innerText(),/day 32/);
     await checkLayout(p);
   });
 
