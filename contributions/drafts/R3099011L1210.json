@@ -1,0 +1,139 @@
+{
+  "source": "R3099011L1210:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "עיריה רשאית ללוות סכומי כסף כהלוואת שעה מאת הבנק שבו מוחזק חשבון העיריה, ובלבד שסכום ההלוואה לא יעלה בשום זמן על חמישה אחוזים מההכנסה המשוערת של העיריה לתקופה אשר לה נערך התקציב השוטף, וסך כל ההלוואות ייפרע מתוך ההכנסה של אותה תקופה כאמור ובתוך אותה תקופה.",
+  "effect": "הלוואת השעה עומדת במגבלות הסעיף.",
+  "limits": "isMunicipality מציין שהלווה היא עירייה. fromAccountBank מציין שהמלווה הוא הבנק שבו מוחזק חשבון העירייה. repaidWithinPeriod מציין שכל ההלוואות ייפרעו מתוך ההכנסה של תקופת התקציב השוטף ובתוך אותה תקופה. highestBalance הוא הסכום הגבוה ביותר של הלוואות השעה בכל זמן באותה תקופה, ובו ההלוואה הנבדקת. estimatedIncome היא ההכנסה המשוערת של העירייה לתקופה שלה נערך התקציב השוטף. שני הסכומים בשקלים חדשים שלמים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "isMunicipality": "Bool",
+    "fromAccountBank": "Bool",
+    "repaidWithinPeriod": "Bool",
+    "highestBalance": "Nat",
+    "estimatedIncome": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "isMunicipality and fromAccountBank and repaidWithinPeriod and (highestBalance >= 1 and highestBalance * 20 <= estimatedIncome) and not otherArrangement",
+  "requires": "isMunicipality",
+  "examples": [
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": true,
+        "highestBalance": 5,
+        "estimatedIncome": 100,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMunicipality": false,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": true,
+        "highestBalance": 5,
+        "estimatedIncome": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": false,
+        "repaidWithinPeriod": true,
+        "highestBalance": 5,
+        "estimatedIncome": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": false,
+        "highestBalance": 5,
+        "estimatedIncome": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": true,
+        "highestBalance": 5,
+        "estimatedIncome": 100,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": true,
+        "highestBalance": 6,
+        "estimatedIncome": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": true,
+        "highestBalance": 0,
+        "estimatedIncome": 100,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": true,
+        "highestBalance": 5,
+        "estimatedIncome": 99,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": true,
+        "highestBalance": 5,
+        "estimatedIncome": 101,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": true,
+        "highestBalance": 1,
+        "estimatedIncome": 20,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isMunicipality": true,
+        "fromAccountBank": true,
+        "repaidWithinPeriod": true,
+        "highestBalance": 1,
+        "estimatedIncome": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
