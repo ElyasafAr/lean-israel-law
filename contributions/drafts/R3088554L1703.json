@@ -1,0 +1,70 @@
+{
+  "source": "R3088554L1703:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "חבר בורסה שמכר, בבורסה, ניירות ערך הנסלקים במסלקה, אינו זכאי לתמורה שנתקבלה בעד מכירתם, אלא אם כן העביר למסלקה את ניירות הערך שמכר כאמור",
+  "effect": "The exchange member is not entitled to the sale proceeds, because it did not transfer the sold cleared securities to the clearinghouse.",
+  "limits": "Covers only the sale-side rule in §50א(ג): a member who sold cleared securities on the exchange loses entitlement to the proceeds unless the securities went to the clearinghouse. Does not model the purchase-side rule in §50א(ב), the transfer-equivalence rules in §50א(ג1), repo treatment in §50א(ג2), or the off-exchange central counterparty option in §50א(ג3). Assumes 'cleared securities' means securities that settle in the clearinghouse (הנסלקים במסלקה) and that 'transferred' means transferred to the clearinghouse as the statute requires. Does not decide what 'entitled' means under other law, and does not address any other claim the member may have. The effect is the narrow denial of entitlement under this section only. A failed test leaves other grounds open.",
+  "facts": {
+    "exchangeMember": "Bool",
+    "soldOnExchange": "Bool",
+    "clearedSecurities": "Bool",
+    "securitiesTransferred": "Bool"
+  },
+  "when": "exchangeMember and soldOnExchange and clearedSecurities and not securitiesTransferred",
+  "requires": "soldOnExchange",
+  "examples": [
+    {
+      "input": {
+        "exchangeMember": true,
+        "soldOnExchange": true,
+        "clearedSecurities": true,
+        "securitiesTransferred": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exchangeMember": true,
+        "soldOnExchange": true,
+        "clearedSecurities": true,
+        "securitiesTransferred": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exchangeMember": false,
+        "soldOnExchange": true,
+        "clearedSecurities": true,
+        "securitiesTransferred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exchangeMember": true,
+        "soldOnExchange": false,
+        "clearedSecurities": true,
+        "securitiesTransferred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exchangeMember": true,
+        "soldOnExchange": true,
+        "clearedSecurities": false,
+        "securitiesTransferred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exchangeMember": false,
+        "soldOnExchange": false,
+        "clearedSecurities": false,
+        "securitiesTransferred": false
+      },
+      "supports": false
+    }
+  ]
+}
