@@ -1,0 +1,79 @@
+{
+  "source": "R2970724L396:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "החזיק במושכר לא יותר משנה אחת - שמונים וחמישה אחוזים",
+  "effect": "A departing tenant who began holding after 1958, paid key money, and held the premises for at most twelve months receives 85% of the key money.",
+  "limits": "Covers only the first tier of §75(1) for a departing tenant who began holding after 1958 (year 5718) and paid key money. Reads 'לא יותר משנה אחת' as at most twelve months. Non-payers are governed by §77, which opens with 'על אף' and displaces §75, so paidKeyMoney is required. Assumes key money was actually given or was due. Does not compute the amount or the landlord's residual share under §78. The holding period end date comes from §79 and is not modeled; monthsHeld is assumed already computed under §79. Pre-1958 holders follow §76. Zero months is not tested because the boundary reading is unsettled. Other tiers (§75(2)-(4)) are not covered. Examples are fictional.",
+  "facts": {
+    "departingTenant": "Bool",
+    "startedAfter1958": "Bool",
+    "paidKeyMoney": "Bool",
+    "monthsHeld": "Nat"
+  },
+  "when": "departingTenant and startedAfter1958 and paidKeyMoney and monthsHeld <= 12",
+  "requires": "departingTenant",
+  "examples": [
+    {
+      "input": {
+        "departingTenant": true,
+        "startedAfter1958": true,
+        "paidKeyMoney": true,
+        "monthsHeld": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "departingTenant": true,
+        "startedAfter1958": true,
+        "paidKeyMoney": true,
+        "monthsHeld": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "departingTenant": true,
+        "startedAfter1958": true,
+        "paidKeyMoney": true,
+        "monthsHeld": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departingTenant": true,
+        "startedAfter1958": false,
+        "paidKeyMoney": true,
+        "monthsHeld": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departingTenant": true,
+        "startedAfter1958": true,
+        "paidKeyMoney": false,
+        "monthsHeld": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departingTenant": false,
+        "startedAfter1958": true,
+        "paidKeyMoney": true,
+        "monthsHeld": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departingTenant": true,
+        "startedAfter1958": true,
+        "paidKeyMoney": true,
+        "monthsHeld": 24
+      },
+      "supports": false
+    }
+  ]
+}
