@@ -1,0 +1,77 @@
+{
+  "source": "R2970724L616:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "גוף מאושר אסור לו לקבל או לתת, בקשר לשכירות של מושכר, לקבלת החזקה בו או להחזקתה, כל תמורה שאינה דמי-שכירות",
+  "effect": "The approved body may not take or give this non-rent payment.",
+  "limits": "Assumes the lessor holds approval under §125 (approval by the Minister of Justice); that approval is an external fact modeled only as the approvedBody flag. Covers receiving and giving alike; the payer (outgoing or incoming tenant) is not modeled. Excludes premises the body manages as agent for others (§130, modeled as managesAsAgent). The possession element is read literally as 'for obtaining or keeping possession'; a non-rent payment with another purpose is treated as outside this section, which may be wrong for pass-through arrangements. Does not model §127 (tenant-side prohibitions), §128 (refund claim within one year) or §129 (criminal fines, which differ for approved bodies). Whether rent itself is lawful is not addressed. Whether a payment is in connection with the lease is a factual input. A failed test leaves other grounds open.",
+  "facts": {
+    "approvedBody": "Bool",
+    "leaseRelated": "Bool",
+    "possessionPayment": "Bool",
+    "nonRentPayment": "Bool",
+    "managesAsAgent": "Bool"
+  },
+  "when": "approvedBody and leaseRelated and possessionPayment and nonRentPayment and not managesAsAgent",
+  "requires": "approvedBody",
+  "examples": [
+    {
+      "input": {
+        "approvedBody": true,
+        "leaseRelated": true,
+        "possessionPayment": true,
+        "nonRentPayment": true,
+        "managesAsAgent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approvedBody": false,
+        "leaseRelated": true,
+        "possessionPayment": true,
+        "nonRentPayment": true,
+        "managesAsAgent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedBody": true,
+        "leaseRelated": true,
+        "possessionPayment": true,
+        "nonRentPayment": false,
+        "managesAsAgent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedBody": true,
+        "leaseRelated": false,
+        "possessionPayment": true,
+        "nonRentPayment": true,
+        "managesAsAgent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedBody": true,
+        "leaseRelated": true,
+        "possessionPayment": false,
+        "nonRentPayment": true,
+        "managesAsAgent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approvedBody": true,
+        "leaseRelated": true,
+        "possessionPayment": true,
+        "nonRentPayment": true,
+        "managesAsAgent": true
+      },
+      "supports": false
+    }
+  ]
+}
