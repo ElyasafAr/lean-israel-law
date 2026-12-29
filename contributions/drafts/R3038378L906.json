@@ -1,0 +1,79 @@
+{
+  "source": "R3038378L906:68581dafdadd161cb13352b16043f65949d24740498cb31e9e971a5312718a4a",
+  "quote": "לא הודיע למקור המידע על ביטול ההסכם או צמצומו בתוך שני ימים",
+  "effect": "Failing to notify the information source of a cancellation or reduction of the agreement within two days is a violation of this item.",
+  "limits": "Applies only to the service provider role, assuming this Part B of Schedule 7 governs service providers (Schedule 8 covers information sources). Does not state the sanction. The item is a violation, and any monetary or administrative consequence depends on other provisions not checked here. Does not verify the text of section 28(c)(2), which this item cross-references, so its exceptions and definitions are not reviewed. Counting of the two days (calendar or business days, start point) is unresolved and modeled as a plain day count. Partial reduction is treated as a reduction. A failed test leaves other grounds open.",
+  "facts": {
+    "serviceProviderRole": "Bool",
+    "cancelledOrReduced": "Bool",
+    "noticeGiven": "Bool",
+    "noticeDays": "Nat"
+  },
+  "when": "serviceProviderRole and cancelledOrReduced and (not noticeGiven or noticeDays > 2)",
+  "requires": "cancelledOrReduced",
+  "examples": [
+    {
+      "input": {
+        "serviceProviderRole": true,
+        "cancelledOrReduced": true,
+        "noticeGiven": false,
+        "noticeDays": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceProviderRole": true,
+        "cancelledOrReduced": true,
+        "noticeGiven": true,
+        "noticeDays": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceProviderRole": true,
+        "cancelledOrReduced": true,
+        "noticeGiven": true,
+        "noticeDays": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceProviderRole": true,
+        "cancelledOrReduced": true,
+        "noticeGiven": true,
+        "noticeDays": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceProviderRole": true,
+        "cancelledOrReduced": true,
+        "noticeGiven": true,
+        "noticeDays": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceProviderRole": true,
+        "cancelledOrReduced": false,
+        "noticeGiven": false,
+        "noticeDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceProviderRole": false,
+        "cancelledOrReduced": true,
+        "noticeGiven": false,
+        "noticeDays": 0
+      },
+      "supports": false
+    }
+  ]
+}
