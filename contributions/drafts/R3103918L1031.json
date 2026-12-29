@@ -2,7 +2,7 @@
   "source": "R3103918L1031:ac14498589194dd734c039c536439fac4fb08fc1ee77c06d602427d9d16b3886",
   "quote": "(א) על אף הוראות [[סעיף 92]], ישלם המוסד דמי פגיעה מופחתים לעובד או לעובד עצמאי שצמצמו את מספר שעות עבודתם, מחמת אי-כושר חלקי לעבוד, שנגרם מפגיעה בעבודה.\n: (ב) דמי פגיעה מופחתים ליום יהיו שווים למכפלה של החלק השמיני מדמי הפגיעה ליום כמשמעותם לפי [[סעיף 97]], במספר שעות אי-הכושר שנקבע באישור רפואי שנתן מי שהוסמך לתת אישור כאמור לפי [[פרק זה]] (להלן - שעות אי-הכושר) ובלבד שהעובד או העובד העצמאי לא עבד למעשה בכל עבודה בשעות אי-הכושר.\n: (ג) לא ישולמו דמי פגיעה מופחתים, בקשר לפגיעה אחת בעבודה, יותר מאשר בעד שלושה עשר שבועות.",
   "effect": "מתקיימים תנאי הסעיף לדמי פגיעה מופחתים בעד הזמן הנבדק.",
-  "limits": "employee ו-selfEmployed מציינים עובד או עובד עצמאי; די באחד. hoursReduced מציין שצמצם את מספר שעות עבודתו, ו-dueToPartialIncapacity שהצמצום הוא מחמת אי-כושר חלקי לעבוד. causedByWorkInjury מציין שאי-הכושר נגרם מפגיעה בעבודה. hoursCertified מציין ששעות אי-הכושר נקבעו באישור רפואי של מי שהוסמך לכך. noWorkInThoseHours מציין שלא עבד למעשה בכל עבודה בשעות אי-הכושר. weeksIncludingThis הוא מספר השבועות המצטבר בקשר לאותה פגיעה, כולל הזמן הנבדק, ואינו עולה על 13. חישוב הסכום אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "employee ו-selfEmployed מציינים עובד או עובד עצמאי; די באחד. hoursReduced מציין שצמצם את מספר שעות עבודתו, ו-dueToPartialIncapacity שהצמצום הוא מחמת אי-כושר חלקי לעבוד. causedByWorkInjury מציין שאי-הכושר נגרם מפגיעה בעבודה. hoursCertified מציין ששעות אי-הכושר נקבעו באישור רפואי של מי שהוסמך לכך. noWorkInThoseHours מציין שלא עבד למעשה בכל עבודה בשעות אי-הכושר. weeksIncludingThis הוא מספר השבועות המצטבר בקשר לאותה פגיעה, כולל הזמן הנבדק, ואינו עולה על 13. חישוב הסכום אינו נבדק. חלק של שבוע נספר כשבוע שלם, ולכן המניין הכולל את הזמן הנבדק הוא אחד לפחות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "employee": "Bool",
     "selfEmployed": "Bool",
@@ -14,7 +14,7 @@
     "weeksIncludingThis": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "((employee or selfEmployed) and hoursReduced and dueToPartialIncapacity and causedByWorkInjury and hoursCertified and noWorkInThoseHours and weeksIncludingThis <= 13) and not otherArrangement",
+  "when": "((employee or selfEmployed) and hoursReduced and dueToPartialIncapacity and causedByWorkInjury and hoursCertified and noWorkInThoseHours and weeksIncludingThis >= 1 and weeksIncludingThis <= 13) and not otherArrangement",
   "requires": "employee or selfEmployed",
   "examples": [
     {
@@ -168,6 +168,20 @@
         "noWorkInThoseHours": true,
         "weeksIncludingThis": 13,
         "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employee": true,
+        "selfEmployed": false,
+        "hoursReduced": true,
+        "dueToPartialIncapacity": true,
+        "causedByWorkInjury": true,
+        "hoursCertified": true,
+        "noWorkInThoseHours": true,
+        "weeksIncludingThis": 0,
+        "otherArrangement": false
       },
       "supports": false
     }

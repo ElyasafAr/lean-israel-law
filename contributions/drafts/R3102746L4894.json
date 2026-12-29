@@ -2,7 +2,7 @@
   "source": "R3102746L4894:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
   "quote": "רשיון קו יינתן לתקופה שתיראה בעיני הרשות, ובלבד שלא תעלה על שנה אחת.",
   "effect": "הרשות רשאית לתת את רישיון הקו לתקופה הנבדקת.",
-  "limits": "lineLicence מציין רישיון קו. periodChosenByAuthority מציין שהתקופה היא זו שנראתה בעיני הרשות. validityDays היא תקופת התוקף בימים; שנה אחת מיוצגת כ-365 ימים, ושנה מעוברת אינה נבדקת. העמידה בתנאים למתן הרישיון מצוינת ב-licensingConditionsMet ונבדקת מחוץ למודל. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "limits": "lineLicence מציין רישיון קו. periodChosenByAuthority מציין שהתקופה היא זו שנראתה בעיני הרשות. validityDays היא תקופת התוקף בימים; שנה אחת מיוצגת כ-365 ימים, ושנה מעוברת אינה נבדקת. העמידה בתנאים למתן הרישיון מצוינת ב-licensingConditionsMet ונבדקת מחוץ למודל. תקופה של אפס ימים אינה תקופת רישיון. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
   "facts": {
     "lineLicence": "Bool",
     "periodChosenByAuthority": "Bool",
@@ -10,7 +10,7 @@
     "validityDays": "Nat",
     "otherArrangement": "Bool"
   },
-  "when": "(lineLicence and periodChosenByAuthority and licensingConditionsMet and validityDays <= 365) and not otherArrangement",
+  "when": "(lineLicence and periodChosenByAuthority and licensingConditionsMet and validityDays >= 1 and validityDays <= 365) and not otherArrangement",
   "requires": "lineLicence",
   "examples": [
     {
@@ -82,6 +82,26 @@
         "otherArrangement": true
       },
       "supports": false
+    },
+    {
+      "input": {
+        "lineLicence": true,
+        "periodChosenByAuthority": true,
+        "licensingConditionsMet": true,
+        "validityDays": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lineLicence": true,
+        "periodChosenByAuthority": true,
+        "licensingConditionsMet": true,
+        "validityDays": 1,
+        "otherArrangement": false
+      },
+      "supports": true
     }
   ]
 }
