@@ -1,0 +1,70 @@
+{
+  "source": "R3104289L750:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "ואם אין דרישות טכניות או תקן אמריקאי כאמור - בדרך אחרת הקבועה באסדרה האמריקאית המאומצת",
+  "effect": "Where the adopted regulation sets neither technical requirements nor a US standard, the check follows the other method that regulation prescribes.",
+  "limits": "Covers only the middle fallback of the section. The primary route (testing against the technical requirements under §12(a)(1) and the US standard) and the final fallback (the customary method of proving compliance) are not modeled. Assumes the section's start date of 22.1.2027 is captured by the inForce fact and that the regulation actually prescribes another method. Whether that method is a valid conformity test is an external judgment, not decided here. The technical requirements are treated as a boolean fact without reading the §12(a)(1) definition. Does not address interaction with other sections or any transitional rules.",
+  "facts": {
+    "inForce": "Bool",
+    "techRequirementsSet": "Bool",
+    "usStandardSet": "Bool",
+    "regulationOtherMethod": "Bool"
+  },
+  "when": "inForce and not techRequirementsSet and not usStandardSet and regulationOtherMethod",
+  "requires": "inForce",
+  "examples": [
+    {
+      "input": {
+        "inForce": true,
+        "techRequirementsSet": false,
+        "usStandardSet": false,
+        "regulationOtherMethod": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inForce": false,
+        "techRequirementsSet": false,
+        "usStandardSet": false,
+        "regulationOtherMethod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inForce": true,
+        "techRequirementsSet": true,
+        "usStandardSet": false,
+        "regulationOtherMethod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inForce": true,
+        "techRequirementsSet": false,
+        "usStandardSet": true,
+        "regulationOtherMethod": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inForce": true,
+        "techRequirementsSet": false,
+        "usStandardSet": false,
+        "regulationOtherMethod": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inForce": true,
+        "techRequirementsSet": true,
+        "usStandardSet": true,
+        "regulationOtherMethod": false
+      },
+      "supports": false
+    }
+  ]
+}
