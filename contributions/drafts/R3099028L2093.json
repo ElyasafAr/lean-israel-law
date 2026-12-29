@@ -1,0 +1,97 @@
+{
+  "source": "R3099028L2093:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "ביטל מנוי של מפעיל רט״ן את הסכם ההתקשרות עמו, לא יגבה ממנו מפעיל הרט״ן תשלום",
+  "effect": "The cellular operator may not charge this payment to the subscriber who cancelled.",
+  "limits": "Covers a cellular-service subscriber (1 to 100 lines, per the §51א(א) definition) who cancelled the service agreement. Combined agreements are excluded here, based on the cross-reference to §51ד(א), which was not reviewed. Does not model the separate duty to keep benefits the subscriber would have received absent cancellation, nor §51ב or §51ג. Device installment balances and accrued subscriber debts are carved out by the operator's exception. Any charge that is neither is treated as barred. A benefit refund counts as a payment under the definition and is treated as a charge here. The requirement of at least one line is not stated in the text; it is an assumption and is included in the when so that the rule never supports the effect without it. The section was amended several times; this draft uses the text pinned at oldid 3099028 and does not check later amendments or regulations. A failed test leaves other grounds open.",
+  "facts": {
+    "subscriberCancelled": "Bool",
+    "contractedLines": "Nat",
+    "combinedAgreement": "Bool",
+    "chargeIsDeviceBalance": "Bool",
+    "chargeIsAccruedDebt": "Bool"
+  },
+  "when": "subscriberCancelled and contractedLines >= 1 and contractedLines <= 100 and not combinedAgreement and not chargeIsDeviceBalance and not chargeIsAccruedDebt",
+  "requires": "contractedLines >= 1",
+  "examples": [
+    {
+      "input": {
+        "subscriberCancelled": true,
+        "contractedLines": 1,
+        "combinedAgreement": false,
+        "chargeIsDeviceBalance": false,
+        "chargeIsAccruedDebt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subscriberCancelled": true,
+        "contractedLines": 100,
+        "combinedAgreement": false,
+        "chargeIsDeviceBalance": false,
+        "chargeIsAccruedDebt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subscriberCancelled": true,
+        "contractedLines": 101,
+        "combinedAgreement": false,
+        "chargeIsDeviceBalance": false,
+        "chargeIsAccruedDebt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subscriberCancelled": true,
+        "contractedLines": 5,
+        "combinedAgreement": false,
+        "chargeIsDeviceBalance": true,
+        "chargeIsAccruedDebt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subscriberCancelled": true,
+        "contractedLines": 5,
+        "combinedAgreement": false,
+        "chargeIsDeviceBalance": false,
+        "chargeIsAccruedDebt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subscriberCancelled": false,
+        "contractedLines": 5,
+        "combinedAgreement": false,
+        "chargeIsDeviceBalance": false,
+        "chargeIsAccruedDebt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subscriberCancelled": true,
+        "contractedLines": 5,
+        "combinedAgreement": true,
+        "chargeIsDeviceBalance": false,
+        "chargeIsAccruedDebt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subscriberCancelled": true,
+        "contractedLines": 0,
+        "combinedAgreement": false,
+        "chargeIsDeviceBalance": false,
+        "chargeIsAccruedDebt": false
+      },
+      "supports": false
+    }
+  ]
+}
