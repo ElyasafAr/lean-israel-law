@@ -23,17 +23,59 @@ def catalog(service):
             for key, packet in service.queue.items() if key in keys]
 
 
-def search(service, query, section, offset):
+def heading(text):
+    return re.sub(r'\s*\(תיקו(?:ן|נים):.*$', '', text).strip()[:150]
+
+
+def section_details(service, key):
+    info, _ = read(service, key)
+    lines = service.queue[key]["text"].splitlines()
+    # Show the source context separately from the exact quote pinned by the compiler.
+    # Keep the list under a definition together when the quote stops before its items.
+    excerpt = [info["quote"]]
+    for i, line in enumerate(lines):
+        if info["quote"] in line and line.strip().endswith(":"):
+            children = []
+            for following in lines[i+1:]:
+                if not following.startswith("::"):
+                    break
+                children.append(following.lstrip(": "))
+            if children and len(children) <= 12 and sum(map(len, children)) <= 1200:
+                excerpt = [line.lstrip(":- ")] + children
+            break
+    return dict(info, heading=heading(lines[0].lstrip("@ ")), excerpt=excerpt)
+
+
+def search(service, query, section, offset, law=""):
     require(len(query) <= 100 and len(section) <= 30 and offset.isdecimal() and len(offset) <= 6,
             "Check search fields.")
+    require(not law or law in service.queue, "Unknown law.", 404)
+    scope = service.queue[law]["title"] if law else None
     terms = query.casefold().split()
-    label = re.sub(r"^(?:סעיף|§)\s*", "", section.strip().casefold())
-    matches = [dict(key=k, title=service.queue[k]["title"], heading=h[:130])
-               for k, title, number, h in service.sections
-               if (not label or number == label) and
-               all(term in title or term in k.casefold() or term in h.casefold() for term in terms)]
+    # A search for a law can also surface regulations on the same subject.
+    subject = terms[1:] if terms[:1] == ["חוק"] and len(terms) > 1 else []
+    label = re.sub(r"^(?:סעיף|תקנה|§)\s*", "", section.strip().casefold())
+    groups = {}
+    for key, title, number, line in service.sections:
+        name = service.queue[key]["title"]
+        if (scope and name != scope) or (label and number != label):
+            continue
+        if all(word in title for word in terms):
+            rank = 0
+        elif subject and title.startswith("תקנות ") and all(word in title for word in subject):
+            rank = 1
+        elif all(word in title or word in key.casefold() or word in line.casefold() for word in terms):
+            rank = 2
+        else:
+            continue
+        group = groups.setdefault(name, dict(key=key, title=name, rank=rank, rows=[]))
+        group["rows"].append(dict(key=key, title=name, heading=heading(line), label=number))
+    ordered = sorted(groups.values(), key=lambda g: (g["rank"], g["title"]))
+    matches = [row for g in ordered for row in g["rows"]]
+    laws = [dict(key=g["key"], title=g["title"], count=len(g["rows"]),
+                 match=("title", "related", "heading")[g["rank"]]) for g in ordered]
     start = int(offset)
-    return dict(total=len(matches), items=matches[start:start+20])
+    return dict(total=len(matches), items=matches[start:start+20], laws=laws)
 
 
 def read(service, key):

@@ -129,9 +129,10 @@ class Application:
             if path == "/legal/sections":
                 params = parse_qs(env.get("QUERY_STRING", ""))
                 if "key" in params:
-                    return 200, layers.read(service, params["key"][0])[0]
+                    return 200, layers.section_details(service, params["key"][0])
                 return 200, layers.search(service, params.get("q", [""])[0],
-                                          params.get("section", [""])[0], params.get("offset", ["0"])[0])
+                                          params.get("section", [""])[0], params.get("offset", ["0"])[0],
+                                          params.get("law", [""])[0])
             return 200, dict(opinions.context(service), chain=rolling.context(service))
         auth = env.get("HTTP_AUTHORIZATION", "")
         catalog = service.standalone and re.fullmatch(

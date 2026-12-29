@@ -15,10 +15,9 @@ const refs=()=>[
 const pinIds=['Barak 1','Barak 26','Barak 27','Strasberg-Cohen 8','Order'];
 const url=new URL(location.href), staff=url.pathname==='/legal/review';
 let he=url.searchParams.get('lang')!=='en', track=['judgment','link','opinion'].includes(url.searchParams.get('track'))?url.searchParams.get('track'):'statute';
-let data,mode,view=staff?'login':'form',items=[],cursor='',token='',busy=false,notice='';
+let focused='',data,mode,view=staff?'login':'form',items=[],cursor='',token='',busy=false,notice='';
 const empty=()=>({opinion:'',position:'',citation:'',pins:[]});
 const drafts={opinion:empty(),statute:empty(),judgment:empty(),link:empty()};
-const labels=()=>({...(mode.sectionAI?{opinion:t('Opinion on a section','חוות דעת על סעיף')}:{}),statute:t('Land Law §9','חוק המקרקעין · סעיף 9'),judgment:t('Layer case law','הוספת פסיקה')});
 const options=()=>({
  statute:{accurate:t('Accurate in scope','מדויק בגבולותיו'),omission:t('Missing a condition','חסר תנאי'),overreach:t('Goes too far','מסקנה רחבה מדי'),uncertain:t('Needs clarification','נדרשת הבהרה')},
  judgment:{separate:t('Separate remedy test','לבחון אכיפה בנפרד'),qualify:t('Qualify the rule','לסייג את הכלל'),unchanged:t('No change','ללא שינוי'),uncertain:t('Other or uncertain','אחר או לא ברור')}
@@ -74,12 +73,12 @@ function form(){
 }
 function card(r){
  const section=r.track==='opinion',linked=r.track==='link', generic=linked||section||r.operation;
- const heading=linked||section?esc(r.title)+t(' · §',' · סעיף ')+esc(r.label):r.track==='judgment'?t('Gantz · §9','גנז · סעיף 9'):labels().statute;
+ const heading=linked||section?esc(r.title)+' · '+provision(r):r.track==='judgment'?t('Gantz · §9','גנז · סעיף 9'):t('Land Law §9','חוק המקרקעין · סעיף 9');
  const inferred=r.position==='infer', ai=r.position==='translate';
  const status=(ai||inferred)&&r.state==='checking'?t('Preparing examples…','הדוגמאות בהכנה…'):r.state==='checking'?t('Checking examples in Lean…','בדיקת דוגמאות ב־Lean…'):
  r.state==='unchecked'?t('Check unavailable · revise to retry','הבדיקה לא הושלמה · אפשר לעדכן ולנסות שוב'):
  r.linksOnly&&!r.confirmation?t('Review proposed links','בדיקת קשרים מוצעים'):r.confirmation?t('Response received','התקבלה תשובה'):r.comparison?t('Examples ready','הדוגמאות מוכנות'):states()[r.state];
- return `<article class="sheet pad stack"><div class="spread"><h3>${heading} · <bdi>${esc(r.id.slice(0,8))}</bdi></h3><span class="badge">${status}</span></div>
+ return `<article class="sheet pad stack"><div class="spread"><h3>${heading}${staff?` · <bdi>${esc(r.id.slice(0,8))}</bdi>`:''}</h3><span class="badge">${status}</span></div>
  <div><b>${section?t('Your interpretation','הפרשנות שלך'):inferred?t('AI interpretation of the ruling','ניתוח הפסיקה בעזרת בינה מלאכותית'):ai?t('Hebrew opinion · Gantz','חוות דעת בעברית · גנז'):linked?operations()[r.position]:options()[r.track][r.position]}</b><div class="entry" dir="auto">${esc(r.opinion)}</div></div>
  <small>${linked?`${esc(r.court)} · <bdi>${esc(r.case)}</bdi> · ${esc(r.date)} · `:''}${new Date(r.updated*1000).toLocaleDateString(he?'he-IL':'en-GB')} · v${r.version}</small>
  ${linked?`<div class="row">${link('/legal?track=link&amp;lang='+(he?'he':'en')+'&amp;section='+r.target,t('Open section','לפתיחת הסעיף'))}${btn('related:'+r.target,staff?t('Rulings on this section','פסיקה על הסעיף'):t('My rulings on this section','הפסיקה שלי על סעיף זה'),'subtle')}</div>`:''}
@@ -105,24 +104,33 @@ function inbox(){
  ${cursor?btn('more',t('Load more','לטעון עוד')):''}${staff?'':btn('form',t('Return to review','חזרה לבדיקה'))}</div>`;
 }
 let poll;
+function workspaceHeading(){
+ const legacy=track==='statute'||track==='judgment';
+ if(view!=='form'){
+   if(focused)return `<div class="spread"><h1>${t('Check your examples','בדיקת הדוגמאות')}</h1>${btn('change',t('Choose another section','בחירת סעיף אחר'),'subtle')}</div>`;
+   return `<h1>${staff?t('Review workspace','מרחב הבדיקה'):t('Your contributions','ההגשות שלך')}</h1>`;
+ }
+ if(legacy)return `<h1>${t('Competing land transactions','עסקאות נוגדות במקרקעין')}</h1><p>${t('Land Law, 1969 · Section 9','חוק המקרקעין, תשכ״ט–1969 · סעיף 9')}</p>`;
+ if(selected){
+   return `<div class="spread"><div class="provisionTitle"><div lang="he" dir="rtl">${esc(selected.title)}</div>
+   <h1>${provisionTitle(selected)}</h1></div>
+   ${drafts[track].id?'':btn('change',t('Change section',regulation(selected)?'החלפת תקנה':'החלפת סעיף'))}</div>`;
+ }
+ return `<div class="picker"><h1>${track==='link'?t('Which section does the judgment address?','לאיזה סעיף מתייחס פסק הדין?'):t('Which section would you like to interpret?','על איזה סעיף תרצו לחוות דעה?')}</h1>
+ <p>${track==='link'?t('Select a provision to attach a judgment and explain its effect.','בחרו סעיף כדי לצרף אליו פסק דין ולהסביר את השפעתו.'):t('Find a law or regulation, choose a provision and test your interpretation with examples.','חפשו חוק או תקנות, בחרו סעיף ובדקו את הפרשנות שלכם בעזרת דוגמאות.')}</p></div>`;
+}
 function render(){
  clearTimeout(poll);
  document.documentElement.lang=he?'he':'en';document.documentElement.dir=he?'rtl':'ltr';
- $('actions').innerHTML=(staff?(token?btn('logout',t('Sign out','יציאה')):''):btn(view==='form'?'list':'form',view==='form'?t('My opinions','חוות הדעת שלי'):t('Write an opinion','כתיבת חוות דעת')))+btn('lang',he?'English':'עברית','subtle');
- $('intro').innerHTML=`<div class="spread"><div><div class="label">${t('Legal review · Property','בדיקה משפטית · מקרקעין')}</div><h1>${t('Competing land transactions','עסקאות נוגדות במקרקעין')}</h1><p>${t('Land Law, 1969 · Section 9','חוק המקרקעין, תשכ״ט–1969 · סעיף 9')}</p></div><span class="badge ${mode.preview?'warn':''}">${icon('lock')} ${mode.preview?t('Local review only','בדיקה מקומית בלבד'):t('Private feedback','משוב פרטי')}</span></div>`;
- if(track==='opinion'||track==='link'||view!=='form'){
-   $('intro').querySelector('.label').textContent=t('Legal review','בדיקה משפטית');
-   $('intro').querySelector('h1').textContent=view==='form'?t('Case law by section','פסיקה לפי סעיף'):t('Opinion workspace','מרחב חוות הדעת');
-   $('intro').querySelector('p').textContent=t('Community drafts · private review','טיוטות הקהילה · בדיקה פרטית');
- }
- if(track==='opinion'&&view==='form'){
-   $('intro').querySelector('h1').textContent=t('Test your interpretation','בדיקת הפרשנות שלך');
-   $('intro').querySelector('p').textContent=t('Choose a section, paste your opinion in Hebrew and check the examples.','בחרו סעיף, הדביקו את חוות הדעת שלכם בעברית ובדקו את הדוגמאות.');
- }
- $('steps').classList.toggle('three',!!mode.sectionAI);
- $('steps').hidden=view!=='form';
- $('steps').innerHTML=Object.entries(labels()).map(([k,v],i)=>btn(k,`<span class="num">${i+1}</span>${v}`,'',(track===k||track==='link'&&k==='judgment')?'aria-current="page"':'')).join('');
- $('panel').innerHTML=view==='form'?invitation()+form():view==='login'?`<form id="login" class="sheet pad stack"><label>${t('Reviewer key','מפתח בודק')}<input type="password" name="key" required autocomplete="off"></label><button type="submit" class="primary">${t('Open queue','פתיחת התור')}</button></form>`:inbox();
+ const editing=view==='form',legacy=editing&&(track==='statute'||track==='judgment');
+ const mine=editing||focused;
+ $('actions').innerHTML=(staff?(token?btn('logout',t('Sign out','יציאה')):''):btn(mine?'list':'form',mine?t('My opinions','חוות הדעת שלי'):t('Write an opinion','כתיבת חוות דעת')))+btn('lang',he?'English':'עברית','subtle');
+ $('intro').innerHTML=workspaceHeading();
+ $('steps').hidden=!legacy;
+ $('steps').innerHTML=legacy?btn('statute',t('Review the draft','בדיקת הטיוטה'),'',track==='statute'?'aria-current="page"':'')+btn('manual',t('Gantz','הלכת גנז'),'',track==='judgment'?'aria-current="page"':''):'';
+ const result=focused&&items.find(r=>r.id===focused);
+ $('panel').innerHTML=editing?(legacy?invitation():'')+form():view==='login'?`<form id="login" class="sheet pad stack"><label>${t('Reviewer key','מפתח בודק')}<input type="password" name="key" required autocomplete="off"></label><button type="submit" class="primary">${t('Open queue','פתיחת התור')}</button></form>`:result?`<div class="stack">${notice?`<div class="note">${notice}</div>`:''}${card(result)}</div>`:inbox();
+ $('foot').classList.toggle('picker',editing&&!selected&&!legacy);
  toggleInputs();
  if(view==='list'&&!staff&&items.some(r=>r.state==='checking'))poll=setTimeout(refreshChecks,2200);
  $('foot').innerHTML=`<span>${mode.preview?t('Saved on this computer only.','נשמר במחשב זה בלבד.'):t('Private project workspace','מרחב פרטי של המיזם')}</span>${staff?'':t('Opinions go to human review before any change.','כל חוות דעת עוברת בדיקה אנושית לפני שינוי.') }`;
@@ -134,10 +142,24 @@ function render(){
    url.searchParams.set('discover','1');
    if(discoveryPage.cited)url.searchParams.set('cites',discoveryPage.cited);
  }
- history.replaceState(null,'',url);
+ // Only public picker state belongs in browser history. Never persist draft text here.
+ const state=editing&&!legacy&&!discoveryPage?{picker:true,track,scope,query,number,matches,offset,previousSearch,selected}:null;
+ history.replaceState(state,'',url);
 }
 
 
+window.addEventListener('popstate',event=>{
+ if(staff||!mode)return;
+ sync();
+ if(busy||dirty()&&!confirm(t('Discard the unsent draft?','למחוק את הטיוטה שטרם נשלחה?'))){
+   history.pushState(null,'',url);return;
+ }
+ const state=event.state;
+ if(!state?.picker){location.reload();return}
+ ({track,scope,query,number,matches,offset,previousSearch,selected}=state);
+ drafts.link=empty();drafts.opinion=empty();
+ focused='';view='form';discoveryPage=null;notice='';problem('');render();
+});
 async function refreshChecks(){
  if(view!=='list'||staff)return;
  if(busy||document.querySelector('textarea:focus')||[...document.querySelectorAll('[name=why]')].some(x=>x.value)){
@@ -169,6 +191,7 @@ function sync(){
 function dirty(){return [...document.querySelectorAll('[name=why],[name=feedback]')].some(e=>e.value.trim())||Object.values(drafts).some(d=>isExample(d)&&!d.id?d.opinion!==data.chain.example.opinion:d.passage||d.reference||d.opinion||(d.position&&!['translate','infer'].includes(d.position))||d.citation||d.pins.length||d.condition||d.consequence||d.court||d.case||d.date)}
 window.addEventListener('beforeunload',e=>{sync();if(dirty()){e.preventDefault();e.returnValue='';}});
 async function list(more=false){
+ focused='';
  const path=staff?'/opinions/inbox':'/opinions';
  const params=new URLSearchParams();
  if(filterSection)params.set('section',filterSection);
@@ -189,25 +212,26 @@ document.addEventListener('click',e=>{
  const [a,id]=b.dataset.act.split(':'),r=items.find(x=>x.id===id);
  if([...document.querySelectorAll('[name=why],[name=feedback]')].some(el=>el.value.trim())&&
     !confirm(t('Discard unsent feedback on this page?','למחוק משוב שטרם נשלח בעמוד הזה?')))return;
- if(a==='change'&&dirty()&&!confirm(t('Discard this draft?','למחוק את הטיוטה לסעיף זה?')))return;
+ if(a==='change'&&view==='form'){
+   sync();
+   if(dirty()&&!confirm(t('Discard this draft?','למחוק את הטיוטה לסעיף זה?')))return;
+ }
  if(a==='withdraw'&&!confirm(t('Delete this opinion and feedback from the active queue?','למחוק את חוות הדעת והמשוב מתור הבדיקה?')))return;
  run(async()=>{
    if(a==='lang'){he=!he;notice='';return}
    notice='';
-   if(a==='statute'||a==='judgment'||a==='link'||a==='opinion'){
-     if(a==='opinion'||a==='judgment'||a==='link'){
-       const other=a==='opinion'?'link':'opinion';
-       if(track!==a&&(drafts[other].opinion||drafts[other].id||drafts[other].passage)&&
-          !confirm(t('Leave this edit and change the review type?','לעזוב את העריכה ולעבור למסלול אחר?')))return;
-       drafts[other]=empty();
-       if(track!==a){
-         discoveryPage=null;
-         const dest=drafts[a==='opinion'?'opinion':'link'];
-         if(!dest.opinion&&!dest.passage&&!dest.id&&!dest.court&&!dest.reference&&!dest.condition)selected=null;
-       }
-     }
+   if(a==='statute'||a==='link'){
      if(!data&&a==='statute')throw Error(t('The §9 question needs updating.','השאלה על סעיף 9 טעונה עדכון.'));
-     track=a==='judgment'?'link':a;
+     track=a;
+   }
+   if(a==='attach'||a==='detach'){
+     const old=drafts[track],next=a==='attach'?'link':'opinion';
+     if(!selected||old.id||drafts[next].id)return;
+     if(next==='opinion'&&old.opinion.length>3000)throw Error(t('Shorten your opinion to 3,000 characters first.','קצרו תחילה את חוות הדעת ל־3,000 תווים.'));
+     if(next==='opinion'&&(old.court||old.case||old.date||old.citation||old.passage||old.reference||old.condition||old.consequence)&&
+       !confirm(t('Remove the citation details and keep the opinion?','להסיר את פרטי פסק הדין ולשמור את חוות הדעת?')))return;
+     drafts[next]={...empty(),opinion:old.opinion};
+     drafts[track]=empty();track=next;
    }
    if(a==='ai'||a==='manual'){
      if(!data)throw Error(t('The §9 question needs updating.','השאלה על סעיף 9 טעונה עדכון.'));
@@ -223,10 +247,33 @@ document.addEventListener('click',e=>{
    if(a==='citation')await loadDiscovery(id===''?'':discoveryPage.filters[Number(id)].case,0);
    if(a==='results')await loadDiscovery(discoveryPage.cited,Number(id));
    if(a==='closeDiscovery')discoveryPage=null;
-   if(a==='change'){discoveryPage=null;selected=null;drafts[track]=empty()}
-   if(a==='choose'){selected=await fetchSection(id);drafts[track]=empty()}
+   if(a==='change'){
+     if(selected&&!matches){
+       previousSearch={query:'',number:'',matches:null,offset:0};
+       query='';number='';
+       await searchLaw(0,{title:selected.title,key:selected.target});
+     }
+     if(focused&&mode.sectionAI)track='opinion';
+     focused='';view='form';discoveryPage=null;selected=null;
+     drafts.opinion=empty();drafts.link=empty();
+   }
+   if(a==='browse'){query='';number='';await searchLaw(0,null)}
+   if(a==='law'){
+     const law=matches.laws.find(x=>x.key===id);
+     previousSearch={query,number,matches,offset};
+     query=law.match==='heading'?query:'';
+     try{await searchLaw(0,law)}catch(error){query=previousSearch.query;throw error}
+   }
+   if(a==='laws'){
+     ({query,number,matches,offset}=previousSearch);scope=null;previousSearch=null;
+   }
+   if(a==='choose'){
+     selected=await fetchSection(id);
+     drafts[track]=empty();
+   }
    if(a==='page')await searchLaw(Number(id));
-   if(a==='form'){view='form';filterSection=''}
+   if(a==='form'){focused='';view='form';filterSection=''}
+   if(['choose','law','browse','page'].includes(a))history.pushState(null,'',url);
    if(a==='related'||a==='all'){filterSection=id||'';await list()}
    if(a==='list'||a==='more')await list(a==='more');
    if(a==='logout'){filterSection='';token='';items=[];view='login'}
@@ -250,7 +297,7 @@ document.addEventListener('click',e=>{
      if(['link','opinion'].includes(r.track)){discoveryPage=null;selected=await fetchSection(r.target)}
 
      if(r.track==='judgment')aiInput=r.position==='translate';
-     track=r.track;drafts[track]={...r};view='form';
+     focused='';track=r.track;drafts[track]={...r};view='form';
    }
    if(a==='withdraw'){
      await api('/opinions/'+id+'/withdraw',{version:r.version});
@@ -263,7 +310,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,fd=new FormData(f);
  run(async()=>{
-   if(f.id==='search'){await searchLaw(0);return}
+   if(f.id==='search'){await searchLaw(0);history.pushState(null,'',url);return}
    if(f.id==='login'){token=fd.get('key').trim();await list();return}
    if(f.dataset.effects){
      const id=f.dataset.effects, i=items.findIndex(r=>r.id===id), r=items[i];
@@ -290,6 +337,7 @@ document.addEventListener('submit',e=>{
      const saved=await api('/opinions'+(d.id?'/'+d.id:''),body);
      filterSection='';drafts[track]=empty();items=[saved];view='list';cursor='';
      notice=track==='opinion'?'':['translate','infer'].includes(d.position)?t('Saved privately. The check runs automatically.','נשמר באופן פרטי. הבדיקה מתבצעת אוטומטית.'):mode.preview?t('Saved to the local review queue on this computer.','חוות הדעת נשמרה בתור הבדיקה המקומי במחשב זה.'):t('Opinion received privately. The review team can now read it.','חוות הדעת התקבלה באופן פרטי וזמינה לצוות הבדיקה.');
+     if(['opinion','link'].includes(track)){focused=saved.id;return}
      try{await list();items=[items.find(x=>x.id===saved.id)||saved,...items.filter(x=>x.id!==saved.id)]}catch{ /* The write succeeded. Keep its receipt visible. */ }
    }else{
      const id=f.dataset.review,i=items.findIndex(r=>r.id===id);
