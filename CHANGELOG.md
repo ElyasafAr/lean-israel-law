@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Revisited the three numerical questions using legislative records, regulations and case law. The rental tribunal issue is resolved within the modeled jurisdiction. The lift and rail questions remain open with narrower findings and 15 new Lean theorems across the three reviews.
+- בדקנו מחדש את שלוש השאלות המספריות לפי הליכי החקיקה, התקנות והפסיקה. סוגיית האגרה בבית הדין לשכירות הוכרעה בגבולות הסמכות שנבדקו. שאלות המעלית והרכבת נותרו פתוחות עם ממצאים ממוקדים יותר. הוספנו 15 משפטים ב־Lean.
+
 - Reviewed 110 single-unit and 36 wider numerical gaps. Added interval proofs, source notes and scoped tests. Three questions remain open after checking the available authorities.
 - בדקנו 110 פערים של יחידה אחת ו־36 פערים רחבים יותר. הוספנו הוכחות לטווחים, מקורות ובדיקות לפי הנחות מפורשות. שלוש שאלות נותרו פתוחות.
 

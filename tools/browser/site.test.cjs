@@ -1379,10 +1379,32 @@ for (const language of ["he", "en"]) {
     await checkLayout(p);
     await p.locator("#audit-gap-reset").click();
     await p.locator("#audit-gap-filter").selectOption("open");
-    assert.equal(await panel.locator(":scope > details").count(),3);
+    assert.equal(await panel.locator(":scope > details").count(),2);
     await p.locator("#audit-gap-query").fill("R3082725L569");
     await panel.locator("summary").first().click();
     assert.match(await panel.innerText(),/31–45/);
+    assert.match(await panel.innerText(), /DeepReview\.lean/);
+    await checkLayout(p);
+    await p.locator("#audit-gap-reset").click();
+    await p.locator("#audit-gap-filter").selectOption("resolved");
+    assert.equal(await panel.locator(":scope > details").count(),1);
+    await panel.locator("summary").first().click();
+    assert.match(await panel.innerText(),/R2996634L281/);
+    assert.ok(await panel.locator(".audit-followup li a").count() >= 3);
+    await checkLayout(p);
+  });
+
+  test(language + " follow-ups link to the three source reviews", async t => {
+    const p = await open(t, language, "consequences.html#audit-followups");
+    const box = p.locator("#audit-deep-list");
+    await box.locator("article").first().waitFor();
+    assert.equal(await box.locator("[data-decision=open]").count(),2);
+    assert.equal(await box.locator("[data-decision=resolved]").count(),1);
+    await checkLayout(p);
+    await box.locator('a[href="?gap=gap_R3098661L6024_1"]').click();
+    const detail = p.locator("#audit-gap-list .audit-followup");
+    await detail.waitFor();
+    assert.match(await detail.innerText(),/DeepReview\.lean/);
     await checkLayout(p);
   });
 

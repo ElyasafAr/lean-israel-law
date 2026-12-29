@@ -395,18 +395,61 @@ function legalReview(parent, review) {
   add(panel,"pre","PairReview.lean · "+review.proofs.join(" · "));
 }
 
+function followupReport(review, titles) {
+  const {cases, counts, theorems}=review;
+  const headings={
+    lift:tr("הפרש של 250 ס״מ בדיוק בדרך נגישה","An accessible route with exactly 250 cm of rise"),
+    rail:tr("הרכבת המקומית בימים 31–45","Local rail charges on days 31–45"),
+    fee:tr("בקשה לפי תקנה 3(5) בבית הדין לשכירות","A regulation 3(5) application in the rental tribunal")
+  };
+  el("deep-counts").textContent=tr(
+    `שאלות שנבדקו שוב: ${Object.keys(cases).length} · הכרעה בתנאים שצוינו: ${counts.resolved||0} · נותרו פתוחות: ${counts.open||0} · משפטים חדשים ב־Lean: ${theorems}`,
+    `${Object.keys(cases).length} questions revisited · ${counts.resolved||0} resolved within scope · ${counts.open||0} still open · ${theorems} new Lean theorems`);
+  const box=clear("deep-list");
+  for (const r of Object.values(cases)) {
+    const article=add(box,"article");
+    const status=add(article,"strong",titles[r.decision],r.decision==="open"?"open":"blocked");
+    status.dataset.decision=r.decision;
+    add(article,"h3",headings[r.topic]);
+    add(article,"p",tr(r.summaryHe,r.summary));
+    add(article,"a",tr("לנימוקים, למקורות ולהוכחות ←","Reasoning, sources and proofs →"),"link").href="?gap="+r.proof;
+  }
+}
+function followupDetail(box, entry) {
+  const panel=add(box,"div",undefined,"audit-followup");
+  add(panel,"h3",tr("ממצאי בדיקת ההמשך","Follow-up findings"));
+  add(panel,"strong",tr(entry.summaryHe,entry.summary));
+  add(panel,"p",entry.reason).dir="auto";
+  add(panel,"h3",tr("גבולות המסקנה","Limits of the finding"));
+  add(panel,"p",entry.limits).dir="auto";
+  const refs=add(panel,"ul");
+  for (const s of entry.sources) {
+    const li=add(refs,"li");
+    li.dir="auto";
+    add(li,"a",s.title,"link").href=s.url;
+    add(li,"small",s.kind+" · "+s.note).dir="auto";
+  }
+  add(panel,"pre","DeepReview.lean · "+entry.checks.join(" · "));
+  add(panel,"a",tr("לכל שלוש הבדיקות","All three follow-ups"),"link").href="#audit-followups";
+  add(box,"h3",tr("הבדיקה המקורית לפני הבירור הנוסף","Original assessment before follow-up"));
+}
+
 function gapReview() {
-  const v=data.gapReview, q=el("gap-query"), select=clear("gap-filter"), c=v.counts;
+  const v=data.gapReview, q=el("gap-query"), select=clear("gap-filter"), c=v.followup.counts;
+  const latest=r=>v.followup.cases[r.proof];
+  const outcome=r=>latest(r)?.decision||r.decision;
   const titles={
     all:tr("כל התוצאות","All results"), single:tr("יחידה אחת","Single unit"), wide:tr("טווח רחב","Wider interval"),
     boundary:tr("גבול מפורש","Defined boundary"), scope:tr("תחולה או קלט","Scope or input"),
-    model:tr("דיוק המודל","Model refinement"), open:tr("שאלה פתוחה","Open question")
+    model:tr("דיוק המודל","Model refinement"), resolved:tr("הוכרע בתחום שנבדק","Resolved within scope"), open:tr("שאלה פתוחה","Open question")
   };
-  const counts={...c,all:v.rows.length,single:v.single,wide:v.rows.length-v.single};
+  followupReport(v.followup,titles);
+  const counts={resolved:0,open:0,...c,all:v.rows.length,single:v.single,wide:v.rows.length-v.single};
   el("gap-stats").textContent=tr(
     `בדקנו תחילה ${v.single} פערים של יחידה אחת ואחר כך ${counts.wide} טווחים רחבים יותר. ב־${c.boundary} מצאנו גבול מוגדר וב־${c.scope} שאלה של קלט או תחולה. ב־${c.model} בדקנו דיוק של המודל בהנחות נוספות. ${v.controls} משפטים נוספים מכסים ${v.supplemental} מקרים.`,
     `We checked ${v.single} single-unit gaps first, then ${counts.wide} wider intervals. We found ${c.boundary} defined boundaries and ${c.scope} input or scope issues. In ${c.model} cases we tested narrower models under additional assumptions. ${v.controls} extra theorems cover ${v.supplemental} cases.`);
-  const cited=kind=>v.rows.filter(r=>r.sources.some(s=>s.kind===kind)).length;
+  const sources=r=>r.sources.concat(latest(r)?.sources||[]);
+  const cited=kind=>v.rows.filter(r=>sources(r).some(s=>s.kind===kind)).length;
   el("gap-coverage").textContent=tr(
     `ב־${cited("case")} בדיקות יש הפניה לפסיקה, ב־${cited("history")} להיסטוריה חקיקתית וב־${cited("regulation")} לתקנות. הקבוצות חופפות.`,
     `Of these reviews, ${cited("case")} cite case law, ${cited("history")} cite legislative history and ${cited("regulation")} cite regulations. The groups overlap.`);
@@ -415,8 +458,10 @@ function gapReview() {
   function show() {
     const box=clear("gap-list"), term=q.value.trim().toLowerCase(), choice=select.value;
     const found=v.rows.filter(r=>{
-      if (choice!=="all" && choice!==r.decision && choice!==(r.bounds[1]-r.bounds[0]===2?"single":"wide")) return false;
-      return !term || [r.proof,r.reason,r.field,r.key,byId(r.key).title,...r.checks,...r.sources.flatMap(s=>[s.title,s.note,s.kind])]
+      if (choice!=="all" && choice!==outcome(r) && choice!==(r.bounds[1]-r.bounds[0]===2?"single":"wide")) return false;
+      return !term || [r.proof,r.reason,r.field,r.key,byId(r.key).title,...r.checks,
+        ...sources(r).flatMap(s=>[s.title,s.note,s.kind]),
+        ...(latest(r)?[latest(r).summary,latest(r).summaryHe,latest(r).reason,latest(r).limits,...latest(r).checks]:[])]
         .some(x=>x.toLowerCase().includes(term));
     });
     el("gap-count").textContent=Math.min(limit,found.length)+tr(" מתוך "," of ")+found.length;
@@ -425,7 +470,8 @@ function gapReview() {
       const [a,b]=r.bounds, rule=byId(r.key), d=add(box,"details"), head=add(d,"summary");
       d.open=term===r.proof.toLowerCase();
       const label=add(head,"span",rule.title+" §"+rule.section);
-      add(label,"small",r.field+" · "+titles[r.decision],r.decision==="open"?"open":"").dir="auto";
+      add(label,"small",r.field+" · "+titles[outcome(r)],outcome(r)==="open"?"open":"").dir="auto";
+      if (latest(r)) followupDetail(d,latest(r));
       add(d,"p",r.reason).dir="auto";
       const interval=b-a===2?String(a+1):[a+1,b-1].join(" … ");
       add(d,"pre",r.field+" · "+tr("דוגמה מקורית","Original sample")+"  "+r.values.join(" → ")+"\n"+
@@ -913,6 +959,7 @@ try {
     el("risks").scrollIntoView();
     if (currentCase) el("risk-cases").querySelector("details[open]").scrollIntoView({block:"nearest"});
   }
+  if (location.hash==="#audit-followups") el("followups").scrollIntoView();
   const gap=params.get("gap");
   if (view==="gaps" || data.gapReview.rows.some(r=>r.proof===gap)) {
     el("gap-panel").open=true;
