@@ -1,0 +1,87 @@
+{
+  "source": "R2970724L145:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "יהיה דייר המשנה, לגבי החלק המוחזק בידו, לדייר של בעל הבית",
+  "effect": "A subtenant who holds part of the premises becomes the landlord's tenant for that part when the tenant has ceased holding or died, no other person is a tenant under this law, the sublease gave the landlord no eviction ground against the tenant, and the sublease was not made after the landlord began eviction proceedings.",
+  "limits": "Covers only the change of status for the part the subtenant holds. Does not decide the terms of the new tenancy (section 32 covers those), nor sections 31 and 33 to 35. Assumes this law applies to the premises and that the subtenant's possession is lawful. Treats 'no other person is a tenant under this law' as a single fact, and treats the time around the tenant's departure or death ('סמוך לפטירתו') as one fact. Whether the sublease 'gave an eviction ground' is a legal judgment supplied as an input, not computed here. Does not model the case where the landlord re-lets the whole premises under section 31. A failed test leaves other grounds open.",
+  "facts": {
+    "subtenantHoldsPart": "Bool",
+    "tenantCeasedOrDied": "Bool",
+    "otherStatutoryTenant": "Bool",
+    "subletGaveEvictionGround": "Bool",
+    "subletAfterEvictionStarted": "Bool"
+  },
+  "when": "subtenantHoldsPart and tenantCeasedOrDied and not otherStatutoryTenant and not subletGaveEvictionGround and not subletAfterEvictionStarted",
+  "requires": "subtenantHoldsPart",
+  "examples": [
+    {
+      "input": {
+        "subtenantHoldsPart": true,
+        "tenantCeasedOrDied": true,
+        "otherStatutoryTenant": false,
+        "subletGaveEvictionGround": false,
+        "subletAfterEvictionStarted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "subtenantHoldsPart": true,
+        "tenantCeasedOrDied": false,
+        "otherStatutoryTenant": false,
+        "subletGaveEvictionGround": false,
+        "subletAfterEvictionStarted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subtenantHoldsPart": true,
+        "tenantCeasedOrDied": true,
+        "otherStatutoryTenant": true,
+        "subletGaveEvictionGround": false,
+        "subletAfterEvictionStarted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subtenantHoldsPart": true,
+        "tenantCeasedOrDied": true,
+        "otherStatutoryTenant": false,
+        "subletGaveEvictionGround": true,
+        "subletAfterEvictionStarted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subtenantHoldsPart": true,
+        "tenantCeasedOrDied": true,
+        "otherStatutoryTenant": false,
+        "subletGaveEvictionGround": false,
+        "subletAfterEvictionStarted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subtenantHoldsPart": false,
+        "tenantCeasedOrDied": true,
+        "otherStatutoryTenant": false,
+        "subletGaveEvictionGround": false,
+        "subletAfterEvictionStarted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "subtenantHoldsPart": true,
+        "tenantCeasedOrDied": true,
+        "otherStatutoryTenant": false,
+        "subletGaveEvictionGround": true,
+        "subletAfterEvictionStarted": true
+      },
+      "supports": false
+    }
+  ]
+}

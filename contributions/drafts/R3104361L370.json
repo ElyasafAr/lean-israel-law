@@ -1,0 +1,88 @@
+{
+  "source": "R3104361L370:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "השולט בתאגיד בנקאי לא יחזיק יותר מחמישה אחוזים מסוג כלשהו של אמצעי שליטה בחברה מנהלת או במנהל קרן להשקעות משותפות בנאמנות",
+  "effect": "The holding breaches the 5% cap in §27ו(א).",
+  "limits": "Covers only the first clause of §27ו(א): the cap of 5% on any class of control means held by a controller of a banking corporation in a management company or in a mutual trust fund manager. Omitted: the 10% clause for other entities that control those firms or hold over 25%; §27ו(ב) on investment-management entities under §27ה(ב); the 'controls' definition; and the transition-period mechanics. The tiny-bank exemption from §27ו(2) is modelled as a supplied Bool. The definition of 'בנק זעיר' (asset threshold of 2.5% of system assets or an order-set rate, the two-consecutive-years test) and the transition period are not modelled. heldPercent is assumed to be the highest percentage held in any single class of control means, rounded to whole percent. Assumes the exemption is applied by the caller. A failed test leaves other grounds open.",
+  "facts": {
+    "controlsBank": "Bool",
+    "targetIsManagementCompany": "Bool",
+    "tinyBank": "Bool",
+    "heldPercent": "Nat"
+  },
+  "when": "controlsBank and targetIsManagementCompany and not tinyBank and heldPercent > 5",
+  "requires": "heldPercent > 0",
+  "examples": [
+    {
+      "input": {
+        "controlsBank": true,
+        "targetIsManagementCompany": true,
+        "tinyBank": false,
+        "heldPercent": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controlsBank": true,
+        "targetIsManagementCompany": true,
+        "tinyBank": false,
+        "heldPercent": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlsBank": true,
+        "targetIsManagementCompany": true,
+        "tinyBank": false,
+        "heldPercent": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlsBank": true,
+        "targetIsManagementCompany": true,
+        "tinyBank": false,
+        "heldPercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controlsBank": true,
+        "targetIsManagementCompany": true,
+        "tinyBank": true,
+        "heldPercent": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlsBank": false,
+        "targetIsManagementCompany": true,
+        "tinyBank": false,
+        "heldPercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlsBank": true,
+        "targetIsManagementCompany": false,
+        "tinyBank": false,
+        "heldPercent": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlsBank": true,
+        "targetIsManagementCompany": true,
+        "tinyBank": false,
+        "heldPercent": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "source": "R3085745L443:3c25e3321292569ddfb7d5bf64fb40d37d7ac434cf754c8b4a105def05ec89de",
+  "quote": "מאסדר רשאי לגלות ידיעה או להראות מסמך לשר או לעובד משרדו",
+  "effect": "The regulator may disclose the information or show the document to the Minister or the Minister's office staff despite any other law.",
+  "limits": "Assumes the discloser is a regulator (מאסדר), a term defined elsewhere in the law and not checked here. The rule's proviso (ובלבד) requires that the regulator has found disclosure necessary for the Minister's functions under §29 or §31; that finding is the regulator's own judgment and is modelled as a single Bool. The excluded categories (intelligence information, information from a criminal investigation or administrative inquiry, and personal information as defined in the privacy law) are modelled as one Bool, excludedInfo, and the privacy-law definition is not analysed. 'Office staff' is taken as given and its membership is not defined here. The effect is limited to the disclosure permission. It does not model the recipient's duties under §34(b), which restrict use to performing §29 or §31 or to a court order. It does not check whether the Minister's functions under §29 or §31 are lawful or whether any other procedural requirement applies. Based on the pinned revision (amended תשפ\"ד); later amendments are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "discloserIsRegulator": "Bool",
+    "recipientIsMinisterOrStaff": "Bool",
+    "regulatorFoundNeed": "Bool",
+    "excludedInfo": "Bool"
+  },
+  "when": "discloserIsRegulator and recipientIsMinisterOrStaff and regulatorFoundNeed and not excludedInfo",
+  "requires": "discloserIsRegulator",
+  "examples": [
+    {
+      "input": {
+        "discloserIsRegulator": true,
+        "recipientIsMinisterOrStaff": true,
+        "regulatorFoundNeed": true,
+        "excludedInfo": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "discloserIsRegulator": true,
+        "recipientIsMinisterOrStaff": false,
+        "regulatorFoundNeed": true,
+        "excludedInfo": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discloserIsRegulator": true,
+        "recipientIsMinisterOrStaff": true,
+        "regulatorFoundNeed": false,
+        "excludedInfo": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discloserIsRegulator": true,
+        "recipientIsMinisterOrStaff": true,
+        "regulatorFoundNeed": true,
+        "excludedInfo": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discloserIsRegulator": false,
+        "recipientIsMinisterOrStaff": true,
+        "regulatorFoundNeed": true,
+        "excludedInfo": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "discloserIsRegulator": false,
+        "recipientIsMinisterOrStaff": false,
+        "regulatorFoundNeed": false,
+        "excludedInfo": false
+      },
+      "supports": false
+    }
+  ]
+}

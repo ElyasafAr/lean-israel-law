@@ -1,0 +1,79 @@
+{
+  "source": "R3099017L634:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "לא יהיה עביר אלא לשם גביה על ידי בנקאי",
+  "effect": "The funds-transfer document is not transferable.",
+  "limits": "Models the default rule in §88ו: a document used to transfer or withdraw funds from the company, given by a financial services provider, is not transferable unless it is for collection by a banker. 'Banker' is defined by reference to the Bills of Exchange Ordinance and is taken as an input flag, not formalized. The ministerial exception (ministers may order a document type to be negotiable, then treated as a cheque) is a single flag; the draft assumes the order covers this document type and does not model its scope or procedure. The transitional wording 'from the relevant date: the subsidiary' is ignored, so the draft speaks of the provider in general terms. Assumes the document is used to transfer or withdraw funds and that the provider gives financial services. Does not decide what 'transferable' means in detail under the Bills of Exchange Ordinance or other law. A failed test leaves other grounds open.",
+  "facts": {
+    "fundsDoc": "Bool",
+    "providerGivesServices": "Bool",
+    "bankerCollection": "Bool",
+    "ministerOrder": "Bool"
+  },
+  "when": "fundsDoc and providerGivesServices and not bankerCollection and not ministerOrder",
+  "requires": "fundsDoc",
+  "examples": [
+    {
+      "input": {
+        "fundsDoc": true,
+        "providerGivesServices": true,
+        "bankerCollection": false,
+        "ministerOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fundsDoc": true,
+        "providerGivesServices": true,
+        "bankerCollection": true,
+        "ministerOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsDoc": true,
+        "providerGivesServices": true,
+        "bankerCollection": false,
+        "ministerOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsDoc": false,
+        "providerGivesServices": true,
+        "bankerCollection": false,
+        "ministerOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsDoc": true,
+        "providerGivesServices": false,
+        "bankerCollection": false,
+        "ministerOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsDoc": true,
+        "providerGivesServices": true,
+        "bankerCollection": true,
+        "ministerOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fundsDoc": true,
+        "providerGivesServices": false,
+        "bankerCollection": true,
+        "ministerOrder": false
+      },
+      "supports": false
+    }
+  ]
+}

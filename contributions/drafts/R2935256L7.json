@@ -1,0 +1,88 @@
+{
+  "source": "R2935256L7:7a9dc2bbcc46b180940c79a0d0cbb6a7e380baa0c042f645601d8793287fc4a7",
+  "quote": "התקהלות של מוזמנים שאין לכלל הציבור גישה אליה - למעט במקום המשמש לטכסים ולשמחות, אף אם אין זה שימושו היחיד - איננה אסיפה",
+  "effect": "A gathering of invited guests to which the general public has no access is not an assembly under this law, unless it takes place in a venue used for ceremonies and celebrations.",
+  "limits": "Covers only exclusion (1) in the definition of assembly. Ignores exclusion (2) for business activity under a licence, and clause (3), which overrides (2) for public entertainment. Assumes the gathering is organized (the definition requires an organized gathering), and that 'invited guests' means persons admitted only by invitation. 'Public has no access' is read as no general-public entry. The celebration-venue exception is modeled as a plain Bool, but the source wording ('לטכסים') may be a typo for 'לטקסים', and the scope of 'used for ceremonies and celebrations' is a factual judgment. The rule needs at least two attendees, since a gathering requires more than one person. Does not decide whether other provisions of the law apply to the gathering. A failed test leaves other grounds open.",
+  "facts": {
+    "inviteOnly": "Bool",
+    "publicCanEnter": "Bool",
+    "celebrationVenue": "Bool",
+    "attendees": "Nat"
+  },
+  "when": "inviteOnly and not publicCanEnter and not celebrationVenue and attendees > 1",
+  "requires": "attendees >= 2",
+  "examples": [
+    {
+      "input": {
+        "inviteOnly": true,
+        "publicCanEnter": false,
+        "celebrationVenue": false,
+        "attendees": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inviteOnly": true,
+        "publicCanEnter": false,
+        "celebrationVenue": true,
+        "attendees": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteOnly": true,
+        "publicCanEnter": true,
+        "celebrationVenue": false,
+        "attendees": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteOnly": false,
+        "publicCanEnter": true,
+        "celebrationVenue": false,
+        "attendees": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteOnly": true,
+        "publicCanEnter": false,
+        "celebrationVenue": false,
+        "attendees": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteOnly": false,
+        "publicCanEnter": false,
+        "celebrationVenue": false,
+        "attendees": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteOnly": true,
+        "publicCanEnter": false,
+        "celebrationVenue": false,
+        "attendees": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inviteOnly": true,
+        "publicCanEnter": false,
+        "celebrationVenue": true,
+        "attendees": 2
+      },
+      "supports": false
+    }
+  ]
+}

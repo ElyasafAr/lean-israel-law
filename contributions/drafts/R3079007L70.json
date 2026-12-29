@@ -1,0 +1,106 @@
+{
+  "source": "R3079007L70:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "לראש הלשכה ייבחר המועמד שקיבל את מספר הקולות הגדול ביותר, ובלבד שקיבל לפחות שתי חמישיות מהקולות הכשרים",
+  "effect": "In a first-round election, the candidate with the most votes is elected head of the Bar if he also has at least two-fifths of the valid votes.",
+  "limits": "Applies only to the first-round vote in §8(ב)(1). The second round in §8(ב)(2) is not modeled. The denominator is read as all valid votes (הקולות הכשרים), which is an interpretation. A tie for most votes is treated as not supporting the effect (strict > comparison), but the text does not settle ties, so this is a conservative assumption. The passage does not define valid votes; that definition must come from elsewhere in the law. The four-year term, the summer-recess timing rule in §8(א), eligibility of candidates, and special elections under §8ב(א2) are outside this rule. The source is one Wikisource revision (oldid 3079007) and may not match the current consolidated text. A failed test leaves other grounds open.",
+  "facts": {
+    "firstRoundElection": "Bool",
+    "candidateVotes": "Nat",
+    "otherTopVotes": "Nat",
+    "validVotes": "Nat"
+  },
+  "when": "candidateVotes + otherTopVotes <= validVotes and (firstRoundElection and candidateVotes > otherTopVotes and candidateVotes * 5 >= validVotes * 2)",
+  "requires": "candidateVotes > 0",
+  "examples": [
+    {
+      "input": {
+        "firstRoundElection": true,
+        "candidateVotes": 50,
+        "otherTopVotes": 30,
+        "validVotes": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstRoundElection": true,
+        "candidateVotes": 40,
+        "otherTopVotes": 30,
+        "validVotes": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstRoundElection": true,
+        "candidateVotes": 39,
+        "otherTopVotes": 30,
+        "validVotes": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstRoundElection": true,
+        "candidateVotes": 40,
+        "otherTopVotes": 40,
+        "validVotes": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstRoundElection": true,
+        "candidateVotes": 30,
+        "otherTopVotes": 40,
+        "validVotes": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstRoundElection": false,
+        "candidateVotes": 50,
+        "otherTopVotes": 30,
+        "validVotes": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstRoundElection": true,
+        "candidateVotes": 0,
+        "otherTopVotes": 0,
+        "validVotes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstRoundElection": true,
+        "candidateVotes": 3,
+        "otherTopVotes": 2,
+        "validVotes": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstRoundElection": true,
+        "candidateVotes": 60,
+        "otherTopVotes": 40,
+        "validVotes": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstRoundElection": true,
+        "candidateVotes": 61,
+        "otherTopVotes": 40,
+        "validVotes": 100
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L1045:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "בוצעה פעולת הביקורת בעת שהיו יחסי תלות לפי הוראת [[סעיף 160]], תבוצע פעולת ביקורת נוספת בידי רואה חשבון מבקר אחר, אלא אם כן, במועד שבו נודע הדבר לדירקטוריון, חלפו חמש שנים מן המועד שבו בוצעה פעולת הביקורת כאמור.",
+  "effect": "A further audit by a different statutory auditor is required.",
+  "limits": "Assumes the dependency is one under §160, which this draft does not define; the facts take that as given. Counts whole years elapsed from the audit date to the date the board learned of the dependency; the text does not say how partial years are treated, so the draft treats years as whole Nat values. Assumes 'רואה חשבון מבקר' means the company's statutory auditor. The text does not state how the further audit is appointed or paid, nor the consequence of not performing it; other sections (§§162-166) may apply. The five-year exception is applied as stated (five years passed means no duty). Does not model the case where the board learned of the dependency before the audit was done or any other timing edge case not captured by the years fact.",
+  "facts": {
+    "dependencyDuringAudit": "Bool",
+    "auditorIsStatutory": "Bool",
+    "yearsSinceAudit": "Nat"
+  },
+  "when": "dependencyDuringAudit and auditorIsStatutory and yearsSinceAudit < 5",
+  "requires": "auditorIsStatutory",
+  "examples": [
+    {
+      "input": {
+        "dependencyDuringAudit": true,
+        "auditorIsStatutory": true,
+        "yearsSinceAudit": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dependencyDuringAudit": true,
+        "auditorIsStatutory": true,
+        "yearsSinceAudit": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dependencyDuringAudit": true,
+        "auditorIsStatutory": true,
+        "yearsSinceAudit": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dependencyDuringAudit": true,
+        "auditorIsStatutory": true,
+        "yearsSinceAudit": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependencyDuringAudit": true,
+        "auditorIsStatutory": true,
+        "yearsSinceAudit": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependencyDuringAudit": false,
+        "auditorIsStatutory": true,
+        "yearsSinceAudit": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependencyDuringAudit": true,
+        "auditorIsStatutory": false,
+        "yearsSinceAudit": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dependencyDuringAudit": false,
+        "auditorIsStatutory": false,
+        "yearsSinceAudit": 0
+      },
+      "supports": false
+    }
+  ]
+}

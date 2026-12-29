@@ -1,0 +1,106 @@
+{
+  "source": "R3085521L951:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "החלה שנת הכספים ולא אושר תקציב הוועד המקומי, יהיה הוועד המקומי רשאי להוציא בכל חודש, כל עוד לא אושר תקציבו, סכום השווה לחלק השנים עשר מן התקציב השנתי הקודם, בתוספת סכום שאישרה המועצה בהתחשב בהתייקרויות ובנסיבות מיוחדות אחרות, וזאת לגבי אותם סעיפים שפורטו בתקציב הקודם",
+  "effect": "While the local committee's budget is unapproved after the fiscal year has begun, the committee may spend in a month up to one-twelfth of the prior annual budget, for items listed in that prior budget.",
+  "limits": "Models only the base monthly cap. The council-approved addition ('בתוספת סכום שאישרה המועצה') is not modeled, so the rule may permit more than this effect; the effect is still supported. Treats 'לא אושר תקציב' as no council approval of the committee's current budget. Treats 'חודש' as a calendar month and amounts as shekels. Assumes the user has determined which items were listed in the prior budget. Does not model §134(ג) to (ו), §134א, §134ב, or any ministerial instruction. Does not address carry-over of unspent monthly amounts. A failed test leaves other grounds open.",
+  "facts": {
+    "fiscalYearStarted": "Bool",
+    "budgetApproved": "Bool",
+    "priorBudgetExists": "Bool",
+    "itemListedInPriorBudget": "Bool",
+    "monthlySpend": "Nat",
+    "priorAnnualBudget": "Nat"
+  },
+  "when": "priorBudgetExists and fiscalYearStarted and not budgetApproved and itemListedInPriorBudget and monthlySpend * 12 <= priorAnnualBudget",
+  "requires": "priorBudgetExists and fiscalYearStarted",
+  "examples": [
+    {
+      "input": {
+        "fiscalYearStarted": true,
+        "budgetApproved": false,
+        "priorBudgetExists": true,
+        "itemListedInPriorBudget": true,
+        "monthlySpend": 10000,
+        "priorAnnualBudget": 120000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fiscalYearStarted": true,
+        "budgetApproved": false,
+        "priorBudgetExists": true,
+        "itemListedInPriorBudget": true,
+        "monthlySpend": 10001,
+        "priorAnnualBudget": 120000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fiscalYearStarted": true,
+        "budgetApproved": true,
+        "priorBudgetExists": true,
+        "itemListedInPriorBudget": true,
+        "monthlySpend": 5000,
+        "priorAnnualBudget": 120000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fiscalYearStarted": false,
+        "budgetApproved": false,
+        "priorBudgetExists": true,
+        "itemListedInPriorBudget": true,
+        "monthlySpend": 5000,
+        "priorAnnualBudget": 120000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fiscalYearStarted": true,
+        "budgetApproved": false,
+        "priorBudgetExists": true,
+        "itemListedInPriorBudget": false,
+        "monthlySpend": 5000,
+        "priorAnnualBudget": 120000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fiscalYearStarted": true,
+        "budgetApproved": false,
+        "priorBudgetExists": false,
+        "itemListedInPriorBudget": true,
+        "monthlySpend": 0,
+        "priorAnnualBudget": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fiscalYearStarted": true,
+        "budgetApproved": false,
+        "priorBudgetExists": true,
+        "itemListedInPriorBudget": true,
+        "monthlySpend": 0,
+        "priorAnnualBudget": 120000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fiscalYearStarted": true,
+        "budgetApproved": false,
+        "priorBudgetExists": true,
+        "itemListedInPriorBudget": true,
+        "monthlySpend": 12000,
+        "priorAnnualBudget": 120000
+      },
+      "supports": false
+    }
+  ]
+}

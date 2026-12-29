@@ -1,0 +1,127 @@
+{
+  "source": "R3085744L454:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "הצעה לציבור של יחידות, תיעשה על פי תשקיף שהרשות התירה פרסומו.",
+  "effect": "Without an Authority-approved prospectus, a public offer of units is not made under §25(a).",
+  "limits": "Applies only to a public offer (הצעה לציבור) of units of a joint investment trust fund under the Law. The definition of 'public offer' comes from other sections not in this passage; publicOffer is a caller-assessed input. prospectusApproved stands for the Authority having permitted publication of the prospectus. Exceptions in §25(b) are modeled as separate Bool inputs. (b)(2) is modeled as a trade of a closed fund on the exchange. (b)(3) depends on investor-count thresholds set in regulations not in this passage, so smallInvestorOffer is a caller-assessed Bool that the thresholds and the 12-month look-back are met. §25(c) discretionary exemptions are modeled as authorityExempted, and the sub-conditions in (c)(1) and (c)(2) are not checked. Sub-section (c1) on allocations to a closed fund under §57(b) is not modeled. offeredUnits > 0 is a sanity guard. The consequence of breach is not stated in this passage and is not modeled. Does not decide whether an offer is valid under other sections. A failed test leaves other grounds open.",
+  "facts": {
+    "publicOffer": "Bool",
+    "offeredUnits": "Nat",
+    "prospectusApproved": "Bool",
+    "benefitAllocation": "Bool",
+    "closedFundExchangeTrade": "Bool",
+    "smallInvestorOffer": "Bool",
+    "authorityExempted": "Bool"
+  },
+  "when": "publicOffer and offeredUnits > 0 and not prospectusApproved and not benefitAllocation and not closedFundExchangeTrade and not smallInvestorOffer and not authorityExempted",
+  "requires": "offeredUnits > 0",
+  "examples": [
+    {
+      "input": {
+        "publicOffer": true,
+        "offeredUnits": 100,
+        "prospectusApproved": false,
+        "benefitAllocation": false,
+        "closedFundExchangeTrade": false,
+        "smallInvestorOffer": false,
+        "authorityExempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOffer": true,
+        "offeredUnits": 1,
+        "prospectusApproved": false,
+        "benefitAllocation": false,
+        "closedFundExchangeTrade": false,
+        "smallInvestorOffer": false,
+        "authorityExempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOffer": true,
+        "offeredUnits": 100,
+        "prospectusApproved": true,
+        "benefitAllocation": false,
+        "closedFundExchangeTrade": false,
+        "smallInvestorOffer": false,
+        "authorityExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOffer": true,
+        "offeredUnits": 100,
+        "prospectusApproved": false,
+        "benefitAllocation": true,
+        "closedFundExchangeTrade": false,
+        "smallInvestorOffer": false,
+        "authorityExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOffer": true,
+        "offeredUnits": 100,
+        "prospectusApproved": false,
+        "benefitAllocation": false,
+        "closedFundExchangeTrade": true,
+        "smallInvestorOffer": false,
+        "authorityExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOffer": true,
+        "offeredUnits": 100,
+        "prospectusApproved": false,
+        "benefitAllocation": false,
+        "closedFundExchangeTrade": false,
+        "smallInvestorOffer": true,
+        "authorityExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOffer": true,
+        "offeredUnits": 100,
+        "prospectusApproved": false,
+        "benefitAllocation": false,
+        "closedFundExchangeTrade": false,
+        "smallInvestorOffer": false,
+        "authorityExempted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOffer": false,
+        "offeredUnits": 100,
+        "prospectusApproved": false,
+        "benefitAllocation": false,
+        "closedFundExchangeTrade": false,
+        "smallInvestorOffer": false,
+        "authorityExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOffer": true,
+        "offeredUnits": 0,
+        "prospectusApproved": false,
+        "benefitAllocation": false,
+        "closedFundExchangeTrade": false,
+        "smallInvestorOffer": false,
+        "authorityExempted": false
+      },
+      "supports": false
+    }
+  ]
+}

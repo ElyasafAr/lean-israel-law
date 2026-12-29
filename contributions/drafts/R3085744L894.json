@@ -1,0 +1,87 @@
+{
+  "source": "R3085744L894:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "מנהל קרן לא יפרסם ולא יגרום לפרסום, דבר ביחס לקרן שבניהולו אלא אם כן אישר הנאמן מראש את הפרסום ואת תוכנו",
+  "effect": "A publication about a fund under the manager's management breaches section 73(a) when the trustee did not approve it in advance.",
+  "limits": "Covers only the prior-approval requirement in section 73(a), not subsections (b) to (d) or the definitions in (e). Assumes the publisher is the manager, a person controlling it, a company controlled by such a person, or an employee of the manager, as the definition in (e) provides. Assumes the trustee approval was given in advance and covered both the publication and its content; the rule does not say what counts as sufficient approval. The exceptions for a prospectus notice and for notices and reports required to be published in a newspaper are modeled as boolean facts and assumed to be accurately classified. The word 'publication' is taken from section 34 of the Penal Law as the source describes; that definition was not checked. The rule does not address whether the publication is misleading or whether other laws permit it. A failed test leaves other grounds open.",
+  "facts": {
+    "publisherIsManagerRelated": "Bool",
+    "aboutManagedFund": "Bool",
+    "trusteeApprovedInAdvance": "Bool",
+    "prospectusNotice": "Bool",
+    "newspaperNotice": "Bool"
+  },
+  "when": "publisherIsManagerRelated and aboutManagedFund and not trusteeApprovedInAdvance and not prospectusNotice and not newspaperNotice",
+  "requires": "aboutManagedFund",
+  "examples": [
+    {
+      "input": {
+        "publisherIsManagerRelated": true,
+        "aboutManagedFund": true,
+        "trusteeApprovedInAdvance": false,
+        "prospectusNotice": false,
+        "newspaperNotice": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publisherIsManagerRelated": true,
+        "aboutManagedFund": true,
+        "trusteeApprovedInAdvance": true,
+        "prospectusNotice": false,
+        "newspaperNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsManagerRelated": false,
+        "aboutManagedFund": true,
+        "trusteeApprovedInAdvance": false,
+        "prospectusNotice": false,
+        "newspaperNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsManagerRelated": true,
+        "aboutManagedFund": false,
+        "trusteeApprovedInAdvance": false,
+        "prospectusNotice": false,
+        "newspaperNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsManagerRelated": true,
+        "aboutManagedFund": true,
+        "trusteeApprovedInAdvance": false,
+        "prospectusNotice": true,
+        "newspaperNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsManagerRelated": true,
+        "aboutManagedFund": true,
+        "trusteeApprovedInAdvance": false,
+        "prospectusNotice": false,
+        "newspaperNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publisherIsManagerRelated": true,
+        "aboutManagedFund": true,
+        "trusteeApprovedInAdvance": true,
+        "prospectusNotice": true,
+        "newspaperNotice": true
+      },
+      "supports": false
+    }
+  ]
+}

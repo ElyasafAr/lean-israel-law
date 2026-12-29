@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L208:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "ולא יוכל להגיש תביעה בשל החלק שלא תבע",
+  "effect": "A later separate claim for an unclaimed remedy from the same cause of action is barred.",
+  "limits": "Based on §25(a) and (b) of the 2018 regulations as pinned at oldid 3087778. Subsection (a) bars a claim for an unclaimed part of the plaintiff's own claim; subsection (b) requires all remedies requested on one cause of action to be included unless the court permits or a law allows omission. This draft models only the bar on a later separate claim without court permission or statutory exemption. Assumes 'same cause of action' is already settled by the court and is treated as a given input. Does not decide what counts as one cause of action, does not address the reach of res judicata, and does not cover the court's decision on splitting under §25(c). Facts are fictional simplifications. A failed test leaves the other procedural grounds open.",
+  "facts": {
+    "sameCause": "Bool",
+    "laterClaim": "Bool",
+    "exempt": "Bool",
+    "unclaimedRemedies": "Nat"
+  },
+  "when": "sameCause and laterClaim and not exempt and unclaimedRemedies > 0",
+  "requires": "unclaimedRemedies > 0",
+  "examples": [
+    {
+      "input": {
+        "sameCause": true,
+        "laterClaim": true,
+        "exempt": false,
+        "unclaimedRemedies": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameCause": true,
+        "laterClaim": true,
+        "exempt": false,
+        "unclaimedRemedies": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameCause": true,
+        "laterClaim": true,
+        "exempt": true,
+        "unclaimedRemedies": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameCause": false,
+        "laterClaim": true,
+        "exempt": false,
+        "unclaimedRemedies": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameCause": true,
+        "laterClaim": false,
+        "exempt": false,
+        "unclaimedRemedies": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameCause": true,
+        "laterClaim": true,
+        "exempt": false,
+        "unclaimedRemedies": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameCause": true,
+        "laterClaim": false,
+        "exempt": true,
+        "unclaimedRemedies": 2
+      },
+      "supports": false
+    }
+  ]
+}

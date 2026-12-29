@@ -1,0 +1,97 @@
+{
+  "source": "R2991092L610:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "משנודע לתאגיד לראשונה על אירוע לאחר השעה 9:30 ולפני השעה 17:00 ביום מסחר כלשהו - לא יאוחר משעה 9:30 ביום המסחר שלאחריו",
+  "effect": "The report is due by 09:30 on the next trading day.",
+  "limits": "Applies only to an event first learned by the company between 09:30 and 17:00 (both exclusive) on a trading day. Assumes the default in §30(ב) applies, meaning no other rule in these regulations sets a different deadline (the text says 'אם לא נקבע אחרת בתקנות אלה'). The definition of 'trading day' (יום מסחר) in §30(ב)(3) is shown as deleted ('נמחקה') in the pinned text, so tradingDay is an unresolved input; the draft takes it as an external fact. 'Learned for the first time' is limited to the officers listed in §30(ב)(3), and learnedByOfficer is an external fact. Time is recorded as minutes after midnight. The next trading day is determined externally. Learning times outside this window fall under §30(ב)(2) or other rules and are not covered. The electronic distribution proviso in §30(ה) and §30א/§30ב are not addressed. A failed test leaves other grounds open.",
+  "facts": {
+    "defaultsApply": "Bool",
+    "learnedByOfficer": "Bool",
+    "tradingDay": "Bool",
+    "learnedMinutes": "Nat"
+  },
+  "when": "defaultsApply and learnedByOfficer and tradingDay and learnedMinutes > 570 and learnedMinutes < 1020",
+  "requires": "learnedMinutes < 1440",
+  "examples": [
+    {
+      "input": {
+        "defaultsApply": true,
+        "learnedByOfficer": true,
+        "tradingDay": true,
+        "learnedMinutes": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "learnedByOfficer": true,
+        "tradingDay": true,
+        "learnedMinutes": 570
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "learnedByOfficer": true,
+        "tradingDay": true,
+        "learnedMinutes": 571
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "learnedByOfficer": true,
+        "tradingDay": true,
+        "learnedMinutes": 1019
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "learnedByOfficer": true,
+        "tradingDay": true,
+        "learnedMinutes": 1020
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "learnedByOfficer": true,
+        "tradingDay": true,
+        "learnedMinutes": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "learnedByOfficer": true,
+        "tradingDay": false,
+        "learnedMinutes": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": true,
+        "learnedByOfficer": false,
+        "tradingDay": true,
+        "learnedMinutes": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "defaultsApply": false,
+        "learnedByOfficer": true,
+        "tradingDay": true,
+        "learnedMinutes": 600
+      },
+      "supports": false
+    }
+  ]
+}

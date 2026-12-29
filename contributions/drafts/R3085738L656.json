@@ -1,0 +1,87 @@
+{
+  "source": "R3085738L656:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "רשאי בעל הרישיון למסור למלווה, לפי בקשתו של המלווה, פרטים מזהים של הלווה הדרושים לשם נקיטת הליכים לפי דין לגביית החוב, בהתאם להוראות שנתן המפקח לעניין זה.",
+  "effect": "Despite the general ban in subsection (א), the licensee may give the lender the borrower's identifying details needed for legal collection proceedings.",
+  "limits": "Permissive rule: it allows disclosure but does not require it. Assumes the licensee operates a credit intermediation system and the lender is the party that made the loan through it. The facts are treated as true inputs; the rule does not verify them. collectionFailed stands in for the failure to collect under section 50ב(ז), which this draft does not read or formalize. 'Paid on time' is modeled as a single Bool. Disclosure is limited to the identifying details the proceedings require and must follow the supervisor's instructions, which this draft does not check. Subsection (ד) preserves other confidentiality and privacy law, so this rule does not override it; that is omitted here. The phrase 'according to law' (לפי דין) is read as legal proceedings, but its scope is not analyzed. A failed test leaves subsection (א) in force.",
+  "facts": {
+    "lenderRequested": "Bool",
+    "borrowerPaidOnTime": "Bool",
+    "collectionFailed": "Bool",
+    "detailsForProceedings": "Bool",
+    "supervisorRulesFollowed": "Bool"
+  },
+  "when": "lenderRequested and not borrowerPaidOnTime and collectionFailed and detailsForProceedings and supervisorRulesFollowed",
+  "requires": "not borrowerPaidOnTime",
+  "examples": [
+    {
+      "input": {
+        "lenderRequested": true,
+        "borrowerPaidOnTime": false,
+        "collectionFailed": true,
+        "detailsForProceedings": true,
+        "supervisorRulesFollowed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lenderRequested": false,
+        "borrowerPaidOnTime": false,
+        "collectionFailed": true,
+        "detailsForProceedings": true,
+        "supervisorRulesFollowed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "borrowerPaidOnTime": true,
+        "collectionFailed": true,
+        "detailsForProceedings": true,
+        "supervisorRulesFollowed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "borrowerPaidOnTime": false,
+        "collectionFailed": false,
+        "detailsForProceedings": true,
+        "supervisorRulesFollowed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "borrowerPaidOnTime": false,
+        "collectionFailed": true,
+        "detailsForProceedings": false,
+        "supervisorRulesFollowed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": true,
+        "borrowerPaidOnTime": false,
+        "collectionFailed": true,
+        "detailsForProceedings": true,
+        "supervisorRulesFollowed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lenderRequested": false,
+        "borrowerPaidOnTime": true,
+        "collectionFailed": false,
+        "detailsForProceedings": false,
+        "supervisorRulesFollowed": false
+      },
+      "supports": false
+    }
+  ]
+}

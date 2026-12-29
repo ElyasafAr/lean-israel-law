@@ -1,0 +1,70 @@
+{
+  "source": "R2991092L1245:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "שינה התאגיד בתקופת הדיווח אומדן חשבונאי, יוסבר השינוי, יפורטו הנימוקים והסיבות לו",
+  "effect": "The report must explain the reasons for a change in accounting estimate made in the reporting period.",
+  "limits": "Covers only the reasons-and-explanation duty in §42(א)(3). Does not model the duty to state the amount of the change or its effect on future periods, nor the exception for future effects when measurement is impracticable. Assumes the change was made in the reporting period and that the entity is a reporting entity under these regulations. §43 removes §42 for banks, insurers and credit card companies, modeled as a Bool input. The §42(ב) materiality exception is modeled as changeMaterial; whether a given change is material is an external judgment supplied as input. §42(ב) also requires the detail to appear in the notes; placement is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "reportEntity": "Bool",
+    "bankInsurerOrCard": "Bool",
+    "estimateChanged": "Bool",
+    "changeMaterial": "Bool"
+  },
+  "when": "reportEntity and not bankInsurerOrCard and estimateChanged and changeMaterial",
+  "requires": "reportEntity",
+  "examples": [
+    {
+      "input": {
+        "reportEntity": true,
+        "bankInsurerOrCard": false,
+        "estimateChanged": true,
+        "changeMaterial": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportEntity": true,
+        "bankInsurerOrCard": false,
+        "estimateChanged": true,
+        "changeMaterial": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportEntity": true,
+        "bankInsurerOrCard": false,
+        "estimateChanged": false,
+        "changeMaterial": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportEntity": true,
+        "bankInsurerOrCard": false,
+        "estimateChanged": false,
+        "changeMaterial": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportEntity": true,
+        "bankInsurerOrCard": true,
+        "estimateChanged": true,
+        "changeMaterial": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportEntity": false,
+        "bankInsurerOrCard": false,
+        "estimateChanged": true,
+        "changeMaterial": true
+      },
+      "supports": false
+    }
+  ]
+}

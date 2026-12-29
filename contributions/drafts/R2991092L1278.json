@@ -1,0 +1,63 @@
+{
+  "source": "R2991092L1278:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "הדוחות ייחתמו, בשם התאגיד, בידי יושב ראש הדירקטוריון",
+  "effect": "A report signed on the company's behalf by its board chair satisfies the signer requirement of this section.",
+  "limits": "Covers only the board-chair clause. The same section also allows the CEO, a deputy CEO in the CEO's absence, the senior finance officer, a person performing such a role under any title, or a director authorized by the board for a given date. These are not modeled. Assumes the signer actually holds the chair role. The section incorporates regulation 5 by reference (ויחולו הוראות תקנה 5). Its text is not in the pinned passage, so its effect on the signature is unmodeled. The final clause excludes financial statements of an associated or guarantor company that is not a reporting entity and is attached to the company's reports. This is modeled as isAssociatedOrGuarantorStatement, which is an external judgment about attachment. Does not address completeness or timeliness of the report. A failed test leaves other grounds open.",
+  "facts": {
+    "signedOnCompanyBehalf": "Bool",
+    "signerIsBoardChair": "Bool",
+    "isAssociatedOrGuarantorStatement": "Bool"
+  },
+  "when": "signedOnCompanyBehalf and signerIsBoardChair and not isAssociatedOrGuarantorStatement",
+  "requires": "signedOnCompanyBehalf",
+  "examples": [
+    {
+      "input": {
+        "signedOnCompanyBehalf": true,
+        "signerIsBoardChair": true,
+        "isAssociatedOrGuarantorStatement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "signedOnCompanyBehalf": false,
+        "signerIsBoardChair": true,
+        "isAssociatedOrGuarantorStatement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signedOnCompanyBehalf": true,
+        "signerIsBoardChair": false,
+        "isAssociatedOrGuarantorStatement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signedOnCompanyBehalf": true,
+        "signerIsBoardChair": true,
+        "isAssociatedOrGuarantorStatement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signedOnCompanyBehalf": false,
+        "signerIsBoardChair": false,
+        "isAssociatedOrGuarantorStatement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signedOnCompanyBehalf": true,
+        "signerIsBoardChair": false,
+        "isAssociatedOrGuarantorStatement": true
+      },
+      "supports": false
+    }
+  ]
+}

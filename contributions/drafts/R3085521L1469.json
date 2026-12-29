@@ -1,0 +1,106 @@
+{
+  "source": "R3085521L1469:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "בבחירות לראשות המועצה, המועמד שקיבל את המספר הגדול ביותר של קולות כשרים הוא הנבחר ובלבד שקיבל לפחות 40% מאותם קולות.",
+  "effect": "In a council head election, the candidate with the most valid votes wins outright when that candidate has at least 40% of the valid votes and no other candidate ties for the most.",
+  "limits": "Assumes the denominator is the total of valid votes and that topVotes and secondVotes are the two largest valid-vote counts (use 0 for secondVotes when only one candidate ran). Reads a tie for first place as failing the strict topVotes > secondVotes test, leaving the runoff rule in subsection (ב) to govern. Does not cover the runoff, the second-round tie rules in (ג) and (ד), or §211 withdrawals, which are separate passages. Does not cover council-seat elections under §214 or the cross-reference to section 6ח of the head-of-council law. Applies the text as amended in the pinned revision (amendments tashnaz-2 and tashpad-4). A failed test leaves other paths to election open, including the runoff.",
+  "facts": {
+    "mayoralElection": "Bool",
+    "topVotes": "Nat",
+    "secondVotes": "Nat",
+    "validVotes": "Nat"
+  },
+  "when": "topVotes + secondVotes <= validVotes and (mayoralElection and topVotes > secondVotes and topVotes * 5 >= validVotes * 2)",
+  "requires": "topVotes > 0",
+  "examples": [
+    {
+      "input": {
+        "mayoralElection": true,
+        "topVotes": 40,
+        "secondVotes": 30,
+        "validVotes": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayoralElection": true,
+        "topVotes": 39,
+        "secondVotes": 30,
+        "validVotes": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayoralElection": true,
+        "topVotes": 50,
+        "secondVotes": 50,
+        "validVotes": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayoralElection": true,
+        "topVotes": 45,
+        "secondVotes": 30,
+        "validVotes": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayoralElection": false,
+        "topVotes": 45,
+        "secondVotes": 30,
+        "validVotes": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayoralElection": true,
+        "topVotes": 0,
+        "secondVotes": 0,
+        "validVotes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayoralElection": true,
+        "topVotes": 3,
+        "secondVotes": 2,
+        "validVotes": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "mayoralElection": true,
+        "topVotes": 2,
+        "secondVotes": 1,
+        "validVotes": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayoralElection": true,
+        "topVotes": 60,
+        "secondVotes": 40,
+        "validVotes": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "mayoralElection": true,
+        "topVotes": 61,
+        "secondVotes": 40,
+        "validVotes": 100
+      },
+      "supports": false
+    }
+  ]
+}

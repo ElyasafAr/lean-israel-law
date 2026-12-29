@@ -1,0 +1,137 @@
+{
+  "source": "R3085521L934:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "חוזה, כתב התחייבות, הסדר פשרה המוגש לבית משפט או לבית דין כדי לקבל תוקף של פסק דין או מסמך אחר שיש בהם התחייבות כספית מטעם הוועד המקומי, לא יחייבו את הוועד אלא אם כן חתמו עליהם בשם הוועד, בצד חותמת הוועד, ראש הוועד והגזבר, ובהעדר הגזבר - חבר ועד או עובד ועד שהתמנה על ידי הוועד למלא את מקומו של הגזבר",
+  "effect": "The local committee is not bound by a court-submitted financial undertaking that lacks the required head signature, stamp, and treasurer-role signature.",
+  "limits": "Covers only subsection (ב) and only court- or tribunal-submitted instruments with a financial commitment of the local committee. Does not cover subsection (א) (cheques and payment orders) or subsection (ג) (non-financial documents). Treats 'appointed deputy' as a plain Bool and does not check whether the appointment is valid. Treats the stamp as the committee stamp. Reads 'לא יחייבו אלא אם כן' as making signing necessary for binding; the rule does not by itself say how the committee can be bound otherwise (ratification, agency principles, other statutes), so the effect is limited to 'not bound by this instrument'. Based on the pinned revision 3085521 and its amendment note (תשע\"ח-6); later amendments not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "courtSubmitted": "Bool",
+    "financialCommitment": "Bool",
+    "localCommitteeParty": "Bool",
+    "headSigned": "Bool",
+    "stampAffixed": "Bool",
+    "treasurerSigned": "Bool",
+    "treasurerAbsent": "Bool",
+    "appointedDeputySigned": "Bool"
+  },
+  "when": "courtSubmitted and financialCommitment and localCommitteeParty and not (headSigned and stampAffixed and (treasurerSigned or (treasurerAbsent and appointedDeputySigned)))",
+  "requires": "localCommitteeParty",
+  "examples": [
+    {
+      "input": {
+        "courtSubmitted": true,
+        "financialCommitment": true,
+        "localCommitteeParty": true,
+        "headSigned": false,
+        "stampAffixed": true,
+        "treasurerSigned": true,
+        "treasurerAbsent": false,
+        "appointedDeputySigned": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtSubmitted": true,
+        "financialCommitment": true,
+        "localCommitteeParty": true,
+        "headSigned": true,
+        "stampAffixed": true,
+        "treasurerSigned": true,
+        "treasurerAbsent": false,
+        "appointedDeputySigned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtSubmitted": true,
+        "financialCommitment": true,
+        "localCommitteeParty": true,
+        "headSigned": true,
+        "stampAffixed": true,
+        "treasurerSigned": false,
+        "treasurerAbsent": true,
+        "appointedDeputySigned": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtSubmitted": true,
+        "financialCommitment": true,
+        "localCommitteeParty": true,
+        "headSigned": true,
+        "stampAffixed": false,
+        "treasurerSigned": true,
+        "treasurerAbsent": false,
+        "appointedDeputySigned": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtSubmitted": true,
+        "financialCommitment": true,
+        "localCommitteeParty": true,
+        "headSigned": true,
+        "stampAffixed": true,
+        "treasurerSigned": false,
+        "treasurerAbsent": false,
+        "appointedDeputySigned": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtSubmitted": true,
+        "financialCommitment": true,
+        "localCommitteeParty": true,
+        "headSigned": true,
+        "stampAffixed": true,
+        "treasurerSigned": false,
+        "treasurerAbsent": true,
+        "appointedDeputySigned": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtSubmitted": false,
+        "financialCommitment": true,
+        "localCommitteeParty": true,
+        "headSigned": false,
+        "stampAffixed": false,
+        "treasurerSigned": false,
+        "treasurerAbsent": false,
+        "appointedDeputySigned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtSubmitted": true,
+        "financialCommitment": false,
+        "localCommitteeParty": true,
+        "headSigned": false,
+        "stampAffixed": false,
+        "treasurerSigned": false,
+        "treasurerAbsent": false,
+        "appointedDeputySigned": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtSubmitted": true,
+        "financialCommitment": true,
+        "localCommitteeParty": false,
+        "headSigned": false,
+        "stampAffixed": false,
+        "treasurerSigned": false,
+        "treasurerAbsent": false,
+        "appointedDeputySigned": false
+      },
+      "supports": false
+    }
+  ]
+}

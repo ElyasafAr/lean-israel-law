@@ -1,0 +1,128 @@
+{
+  "source": "R3085738L321:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "\"היקף פעילות נרחב\" - צבר פיקדונות העולה על 50 מיליון שקלים חדשים או על סכום גבוה יותר שקבע השר באישור ועדת הכספים של הכנסת, או צבר אשראי העולה על 25 מיליון שקלים חדשים או על סכום גבוה יותר שקבע השר באישור ועדת הכספים של הכנסת;",
+  "effect": "היקף הפעילות של בעל הרישיון הוא היקף פעילות נרחב.",
+  "limits": "נבדקת ההגדרה \"היקף פעילות נרחב\" לעניין פרק ג׳1 בלבד. depositAndCreditServices מציין שבעל הרישיון עוסק במתן שירותי פיקדון ואשראי. depositPool הוא צבר הפיקדונות שלו ו-creditPool הוא צבר האשראי שלו, כהגדרתם בסעיף. depositThreshold הוא 50 מיליון, או סכום גבוה יותר שקבע השר באישור ועדת הכספים; creditThreshold הוא 25 מיליון, או סכום גבוה יותר שנקבע כך. כל הסכומים בשקלים חדשים שלמים, ודי בחריגה באחד הצברים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "depositAndCreditServices": "Bool",
+    "depositPool": "Nat",
+    "depositThreshold": "Nat",
+    "creditPool": "Nat",
+    "creditThreshold": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "depositAndCreditServices and (depositThreshold >= 50000000 and creditThreshold >= 25000000 and (depositPool > depositThreshold or creditPool > creditThreshold)) and not otherArrangement",
+  "requires": "depositAndCreditServices",
+  "examples": [
+    {
+      "input": {
+        "depositAndCreditServices": true,
+        "depositPool": 50000001,
+        "depositThreshold": 50000000,
+        "creditPool": 0,
+        "creditThreshold": 25000000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositAndCreditServices": false,
+        "depositPool": 50000001,
+        "depositThreshold": 50000000,
+        "creditPool": 0,
+        "creditThreshold": 25000000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositAndCreditServices": true,
+        "depositPool": 50000001,
+        "depositThreshold": 50000000,
+        "creditPool": 0,
+        "creditThreshold": 25000000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositAndCreditServices": true,
+        "depositPool": 50000000,
+        "depositThreshold": 50000000,
+        "creditPool": 0,
+        "creditThreshold": 25000000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositAndCreditServices": true,
+        "depositPool": 0,
+        "depositThreshold": 50000000,
+        "creditPool": 25000001,
+        "creditThreshold": 25000000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "depositAndCreditServices": true,
+        "depositPool": 0,
+        "depositThreshold": 50000000,
+        "creditPool": 25000000,
+        "creditThreshold": 25000000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositAndCreditServices": true,
+        "depositPool": 0,
+        "depositThreshold": 50000000,
+        "creditPool": 0,
+        "creditThreshold": 25000000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositAndCreditServices": true,
+        "depositPool": 60000000,
+        "depositThreshold": 60000000,
+        "creditPool": 0,
+        "creditThreshold": 25000000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositAndCreditServices": true,
+        "depositPool": 50000001,
+        "depositThreshold": 49999999,
+        "creditPool": 0,
+        "creditThreshold": 25000000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "depositAndCreditServices": true,
+        "depositPool": 0,
+        "depositThreshold": 50000000,
+        "creditPool": 25000001,
+        "creditThreshold": 24999999,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}

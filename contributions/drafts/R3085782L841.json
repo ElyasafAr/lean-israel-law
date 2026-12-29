@@ -1,0 +1,71 @@
+{
+  "source": "R3085782L841:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "תאגיד, למעט תאגיד שהתאגד למטרת קבלת שירותים, שההון העצמי שלו עולה על 50 מיליון שקלים חדשים",
+  "effect": "A corporation not formed to receive services whose equity exceeds 50 million NIS falls under clause 8 of the qualified-client definition.",
+  "limits": "Covers only clause 8 of the qualified-client definition in Schedule 1 (the corporation test). Does not model clauses 9 to 11 (individuals with written consent and two criteria, corporations wholly owned by qualified investors, foreign corporations). 'Formed to receive services' (התאגד למטרת קבלת שירותים) is not defined in the passage and is treated as a Bool input. Equity is taken as a NIS input; the paragraph's definition refers to foreign accounting standards and to sections 17(b)(1) and 36 of the Securities Law, and that computation is not modeled. The inequality is strict, so exactly 50 million does not qualify. The measurement date is not stated in the passage. Assumes the schedule definition applies to the matter at hand.",
+  "facts": {
+    "isCorporation": "Bool",
+    "formedToReceiveServices": "Bool",
+    "equityNIS": "Nat"
+  },
+  "when": "isCorporation and not formedToReceiveServices and equityNIS > 50000000",
+  "requires": "isCorporation",
+  "examples": [
+    {
+      "input": {
+        "isCorporation": true,
+        "formedToReceiveServices": false,
+        "equityNIS": 60000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "formedToReceiveServices": false,
+        "equityNIS": 50000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "formedToReceiveServices": false,
+        "equityNIS": 50000001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "formedToReceiveServices": false,
+        "equityNIS": 49999999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "formedToReceiveServices": true,
+        "equityNIS": 60000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": false,
+        "formedToReceiveServices": false,
+        "equityNIS": 60000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCorporation": true,
+        "formedToReceiveServices": false,
+        "equityNIS": 10000000
+      },
+      "supports": false
+    }
+  ]
+}

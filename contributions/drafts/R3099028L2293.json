@@ -1,0 +1,79 @@
+{
+  "source": "R3099028L2293:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "תקנות שהותקנו מכוח [[חוק הדואר|הפקודה]] לענין בזק יעמדו בתקפן, בשינויים המחוייבים לפי הענין או בשינויים שיקבע השר בתקנות לפי חוק זה, למשך שנים עשר חדשים מיום תחילתו של חוק זה, זולת אם בוטלו קודם לכן לפי חוק זה.",
+  "effect": "Telecom regulations made under the former Postal Ordinance stay in force for twelve months from the law's commencement, unless cancelled earlier under this law.",
+  "limits": "Assumes the regulation was made under the former Postal Ordinance (הפקודה) and concerns telecom (לענין בזק); both are judgments the caller must supply. The passage does not give the commencement date of the 1982 law, so monthsSinceCommencement must be computed from the Reshumot publication date, which is not in the pinned text. The rule keeps regulations in force 'with the necessary changes or with changes set by the minister in regulations'; the model does not capture those modifications and treats the regulation as unchanged. The effect only says the regulation remains in force; it does not decide whether a specific regulation was validly made, and it does not cover the separate question of what happens after twelve months. Cancellation is modelled only as cancellation under this law (cancelledEarlier), not under other statutes. Amendments noted in the heading (1986, 1988) were not reviewed. In reality the twelve-month period expired long ago, so this rule has no current practical effect; the draft formalizes the text as written.",
+  "facts": {
+    "madeUnderPostalOrdinance": "Bool",
+    "concernsTelecom": "Bool",
+    "monthsSinceCommencement": "Nat",
+    "cancelledEarlier": "Bool"
+  },
+  "when": "madeUnderPostalOrdinance and concernsTelecom and monthsSinceCommencement < 12 and not cancelledEarlier",
+  "requires": "monthsSinceCommencement < 12",
+  "examples": [
+    {
+      "input": {
+        "madeUnderPostalOrdinance": true,
+        "concernsTelecom": true,
+        "monthsSinceCommencement": 0,
+        "cancelledEarlier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeUnderPostalOrdinance": true,
+        "concernsTelecom": true,
+        "monthsSinceCommencement": 11,
+        "cancelledEarlier": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeUnderPostalOrdinance": true,
+        "concernsTelecom": true,
+        "monthsSinceCommencement": 12,
+        "cancelledEarlier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeUnderPostalOrdinance": true,
+        "concernsTelecom": true,
+        "monthsSinceCommencement": 5,
+        "cancelledEarlier": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeUnderPostalOrdinance": false,
+        "concernsTelecom": true,
+        "monthsSinceCommencement": 3,
+        "cancelledEarlier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeUnderPostalOrdinance": true,
+        "concernsTelecom": false,
+        "monthsSinceCommencement": 3,
+        "cancelledEarlier": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeUnderPostalOrdinance": true,
+        "concernsTelecom": true,
+        "monthsSinceCommencement": 20,
+        "cancelledEarlier": false
+      },
+      "supports": false
+    }
+  ]
+}

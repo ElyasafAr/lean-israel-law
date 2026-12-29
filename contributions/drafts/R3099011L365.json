@@ -1,0 +1,87 @@
+{
+  "source": "R3099011L365:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "בתום שלושים יום מיום שנשלחה אליו ההודעה לפי סעיף קטן (א) או (ב) תיפסק כהונתו של חבר המועצה",
+  "effect": "For absence-based grounds under section 123, the council membership ends once 30 days pass from the notice, if no petition was filed and the notice was not cancelled.",
+  "limits": "Assumes petitionFiled means a petition was filed within the 30 days. Assumes the notice date is the date it was sent by registered mail, and that the notice was sent under §123א(א) or (ב). Excludes §120(8), where membership ends on a final judgment (§123א(ד)); §120(9), where suspension applies (§123א(ה)); and §120(10), where the treasurer's notice and 60-day timing apply (§123א(ו)). Does not model whether the absence grounds are valid, a court decision that stops or continues membership after a petition, or the §125 replacement. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeSent": "Bool",
+    "daysSinceNotice": "Nat",
+    "petitionFiled": "Bool",
+    "noticeCancelled": "Bool",
+    "absenceGrounds": "Bool"
+  },
+  "when": "noticeSent and absenceGrounds and daysSinceNotice >= 30 and not petitionFiled and not noticeCancelled",
+  "requires": "noticeSent",
+  "examples": [
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 30,
+        "petitionFiled": false,
+        "noticeCancelled": false,
+        "absenceGrounds": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 29,
+        "petitionFiled": false,
+        "noticeCancelled": false,
+        "absenceGrounds": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 31,
+        "petitionFiled": false,
+        "noticeCancelled": false,
+        "absenceGrounds": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 30,
+        "petitionFiled": true,
+        "noticeCancelled": false,
+        "absenceGrounds": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 30,
+        "petitionFiled": false,
+        "noticeCancelled": true,
+        "absenceGrounds": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": true,
+        "daysSinceNotice": 30,
+        "petitionFiled": false,
+        "noticeCancelled": false,
+        "absenceGrounds": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeSent": false,
+        "daysSinceNotice": 40,
+        "petitionFiled": false,
+        "noticeCancelled": false,
+        "absenceGrounds": true
+      },
+      "supports": false
+    }
+  ]
+}

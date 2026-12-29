@@ -1,0 +1,106 @@
+{
+  "source": "R3099011L343:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "חבר מועצה, קרובו, סוכנו או שותפו, או תאגיד שיש לאחד מהאמורים חלק העולה על עשרה אחוזים בהונו או ברווחיו או שאחד מהם מנהל או עובד אחראי בו, לא יהיה צד לחוזה או לעיסקה עם העיריה",
+  "effect": "A council member is barred from being a party to a contract or transaction with the municipality through a covered person or a corporation linked to them, unless an exception applies.",
+  "limits": "Models only the prohibition in subsection (א) and the exception flag for subsection (ב). The exception flag collapses (ב)(1) to (ב)(3) into one input; (ב)(3) in reality needs a two-thirds council vote and ministerial approval, which is not checked. 'Relative' is limited to spouse, parent, child or sibling as defined in (א); 'agent' and 'partner' are undefined in the passage and are taken as given by the partyIsCovered input. 'Control' under subsection (ד) and the tax-law definition of relative are not modeled; the stake is taken as the percentage held by covered persons, and it is unresolved whether stakes of several covered persons are aggregated. Assumes 'contract or transaction' is treated as a contract. Subsection (ה) pre-term rule is modeled only as the madeBeforeTerm input; its disclosure duty and tenure limit are omitted. Subsection (ג) cancellation, (ו) penalty, (ז) moral turpitude, (ח) section 122 and the post-tenure extension in (ט) are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "contractWithMunicipality": "Bool",
+    "partyIsCovered": "Bool",
+    "corporateStakePercent": "Nat",
+    "corporateCoveredRole": "Bool",
+    "exceptionApplies": "Bool",
+    "madeBeforeTerm": "Bool"
+  },
+  "when": "contractWithMunicipality and not madeBeforeTerm and not exceptionApplies and (partyIsCovered or corporateStakePercent > 10 or corporateCoveredRole)",
+  "requires": "partyIsCovered or corporateStakePercent > 0 or corporateCoveredRole",
+  "examples": [
+    {
+      "input": {
+        "contractWithMunicipality": true,
+        "partyIsCovered": true,
+        "corporateStakePercent": 0,
+        "corporateCoveredRole": false,
+        "exceptionApplies": false,
+        "madeBeforeTerm": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractWithMunicipality": true,
+        "partyIsCovered": false,
+        "corporateStakePercent": 10,
+        "corporateCoveredRole": false,
+        "exceptionApplies": false,
+        "madeBeforeTerm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractWithMunicipality": true,
+        "partyIsCovered": false,
+        "corporateStakePercent": 11,
+        "corporateCoveredRole": false,
+        "exceptionApplies": false,
+        "madeBeforeTerm": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractWithMunicipality": true,
+        "partyIsCovered": false,
+        "corporateStakePercent": 0,
+        "corporateCoveredRole": true,
+        "exceptionApplies": false,
+        "madeBeforeTerm": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "contractWithMunicipality": true,
+        "partyIsCovered": true,
+        "corporateStakePercent": 0,
+        "corporateCoveredRole": false,
+        "exceptionApplies": true,
+        "madeBeforeTerm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractWithMunicipality": false,
+        "partyIsCovered": true,
+        "corporateStakePercent": 0,
+        "corporateCoveredRole": false,
+        "exceptionApplies": false,
+        "madeBeforeTerm": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractWithMunicipality": true,
+        "partyIsCovered": true,
+        "corporateStakePercent": 0,
+        "corporateCoveredRole": false,
+        "exceptionApplies": false,
+        "madeBeforeTerm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "contractWithMunicipality": true,
+        "partyIsCovered": false,
+        "corporateStakePercent": 0,
+        "corporateCoveredRole": false,
+        "exceptionApplies": false,
+        "madeBeforeTerm": false
+      },
+      "supports": false
+    }
+  ]
+}

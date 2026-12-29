@@ -1,0 +1,95 @@
+{
+  "source": "R3098761L483:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "מנהל לשכת ההוצאה לפועל לא יקבל בקשה שאינה ערוכה ומוגשת כהלכה או שאינה מלאה או שחסרים בה מסמכים",
+  "effect": "The office manager may not accept this unification request.",
+  "limits": "Covers only the refusal ground in §29א(ב) (acceptance at filing). The passage does not say what happens after a refusal, nor whether the applicant can re-file. Reads 'שאינה ערוכה ומוגשת כהלכה' as disjunctive: refusal applies if the request is not drafted per the form or not filed properly. 'שאינה מלאה' and 'שחסרים בה מסמכים' overlap and are merged into requestComplete and documentsAttached. The content of Forms 7 and 21 is not in the passage, so draftedPerForm and documentsAttached are treated as external facts. The number of copies required under §29א(ב) is not a listed refusal ground and is omitted. requestSubmitted is assumed to mean the request was tendered to the office manager. Other rules on unification requests (§29ב, §33א) are not considered.",
+  "facts": {
+    "isUnificationRequest": "Bool",
+    "requestSubmitted": "Bool",
+    "draftedPerForm": "Bool",
+    "filedProperly": "Bool",
+    "requestComplete": "Bool",
+    "documentsAttached": "Bool"
+  },
+  "when": "isUnificationRequest and requestSubmitted and (not draftedPerForm or not filedProperly or not requestComplete or not documentsAttached)",
+  "requires": "requestSubmitted",
+  "examples": [
+    {
+      "input": {
+        "isUnificationRequest": true,
+        "requestSubmitted": true,
+        "draftedPerForm": true,
+        "filedProperly": true,
+        "requestComplete": true,
+        "documentsAttached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isUnificationRequest": true,
+        "requestSubmitted": true,
+        "draftedPerForm": false,
+        "filedProperly": true,
+        "requestComplete": true,
+        "documentsAttached": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isUnificationRequest": true,
+        "requestSubmitted": true,
+        "draftedPerForm": true,
+        "filedProperly": false,
+        "requestComplete": true,
+        "documentsAttached": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isUnificationRequest": true,
+        "requestSubmitted": true,
+        "draftedPerForm": true,
+        "filedProperly": true,
+        "requestComplete": false,
+        "documentsAttached": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isUnificationRequest": true,
+        "requestSubmitted": true,
+        "draftedPerForm": true,
+        "filedProperly": true,
+        "requestComplete": true,
+        "documentsAttached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isUnificationRequest": true,
+        "requestSubmitted": false,
+        "draftedPerForm": false,
+        "filedProperly": true,
+        "requestComplete": true,
+        "documentsAttached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isUnificationRequest": false,
+        "requestSubmitted": true,
+        "draftedPerForm": true,
+        "filedProperly": true,
+        "requestComplete": true,
+        "documentsAttached": false
+      },
+      "supports": false
+    }
+  ]
+}

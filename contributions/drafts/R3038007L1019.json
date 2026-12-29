@@ -1,0 +1,55 @@
+{
+  "source": "R3038007L1019:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "החלטות אחרות של מועצת הרשות שיש בהן ענין לציבור",
+  "effect": "The Authority must publish this board decision.",
+  "limits": "Covers only the catch-all item in §109(ב)(4), not the rules and tariffs in (ב)(1)-(2), the explanations in (ב)(3), or the cost-audit findings in (ב)(5). 'Public interest' (ענין לציבור) is undefined and is a judgment call; the test treats it as a Bool input. Assumes the decision was made by the Authority's board (מועצת הרשות), not by staff. The exemption in §109(ה) is modeled only as a Bool: the board may exempt a decision for trade-secret or other public-good reasons, and an exemption notice must be published in the same way the decision would have been. The test does not check whether the exemption reasons are valid. Timing ('as soon as possible' under (ג)) and the publication channels in (ג) are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "isBoardDecision": "Bool",
+    "publicInterest": "Bool",
+    "exempted": "Bool"
+  },
+  "when": "isBoardDecision and publicInterest and not exempted",
+  "requires": "isBoardDecision",
+  "examples": [
+    {
+      "input": {
+        "isBoardDecision": true,
+        "publicInterest": true,
+        "exempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBoardDecision": true,
+        "publicInterest": true,
+        "exempted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBoardDecision": true,
+        "publicInterest": false,
+        "exempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBoardDecision": false,
+        "publicInterest": true,
+        "exempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBoardDecision": false,
+        "publicInterest": false,
+        "exempted": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3098761L776:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "לא יוציא מנהל לשכת ההוצאה לפועל את המחשב מחצרי החייב או מחצרי הצד השלישי המחזיק בו, אלא לאחר שחלפו 10 ימים מיום הטלת העיקול על המחשב.",
+  "effect": "The bailiff may not remove the seized computer from the debtor's or third-party holder's premises.",
+  "limits": "Covers only the removal bar in subrule (ב). Subrule (א) (the written deletion notice) is not modeled. Subrule (ג) is simplified to a single flag, partOfBusinessStock, and does not check whether the holder is a computer sales or rental business. Days are counted from the day the seizure was imposed, as the quote says; the text does not say whether they are calendar or business days, so the model assumes calendar days. The rule does not address whether the bailiff may remove the computer after 10 days, or any other conditions on removal. Assumes the seized item meets the section's definition of 'מחשב' in subrule (ד). A failed test leaves other grounds open.",
+  "facts": {
+    "isComputerSeizure": "Bool",
+    "partOfBusinessStock": "Bool",
+    "daysSinceSeizure": "Nat"
+  },
+  "when": "isComputerSeizure and not partOfBusinessStock and daysSinceSeizure < 10",
+  "requires": "isComputerSeizure",
+  "examples": [
+    {
+      "input": {
+        "isComputerSeizure": true,
+        "partOfBusinessStock": false,
+        "daysSinceSeizure": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isComputerSeizure": true,
+        "partOfBusinessStock": false,
+        "daysSinceSeizure": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isComputerSeizure": true,
+        "partOfBusinessStock": false,
+        "daysSinceSeizure": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isComputerSeizure": true,
+        "partOfBusinessStock": false,
+        "daysSinceSeizure": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isComputerSeizure": true,
+        "partOfBusinessStock": true,
+        "daysSinceSeizure": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isComputerSeizure": false,
+        "partOfBusinessStock": false,
+        "daysSinceSeizure": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isComputerSeizure": true,
+        "partOfBusinessStock": true,
+        "daysSinceSeizure": 0
+      },
+      "supports": false
+    }
+  ]
+}

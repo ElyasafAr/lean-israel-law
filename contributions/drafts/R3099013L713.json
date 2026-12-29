@@ -1,0 +1,63 @@
+{
+  "source": "R3099013L713:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "מזונות המגיעים מן הצד השלישי לחייב על פי פסק-דין או על פי הסכם שאושר על ידי בית משפט",
+  "effect": "Alimony paid to the debtor by a third party under a court judgment or a court-approved agreement cannot be attached by a third-party garnishment.",
+  "limits": "Translates מזונות as alimony. Models only §50(a)(2) and the §50(b) exception: when the debt arose from an alimony judgment, §50(a)(1)-(4) do not apply, unless the law expressly makes the property non-attachable even for alimony. That express-law exception is not modeled, so the draft returns false whenever debtFromAlimonyJudgment is true. Court judgment and court-approved agreement are merged into one flag. Not modeled: the lead-in condition (no garnishment order covering all debtor assets under this chapter), the 30-day rule for payments made through a bank or postal company, §50(c), §50(d) registrar directions, and the other exemptions in §50(a)(1), (3), (4). The effect is only a sufficient condition for non-attachability; a false result does not show the money is attachable.",
+  "facts": {
+    "alimonyPaymentFromThirdParty": "Bool",
+    "courtJudgmentOrApprovedAgreement": "Bool",
+    "debtFromAlimonyJudgment": "Bool"
+  },
+  "when": "alimonyPaymentFromThirdParty and courtJudgmentOrApprovedAgreement and not debtFromAlimonyJudgment",
+  "requires": "alimonyPaymentFromThirdParty",
+  "examples": [
+    {
+      "input": {
+        "alimonyPaymentFromThirdParty": true,
+        "courtJudgmentOrApprovedAgreement": true,
+        "debtFromAlimonyJudgment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "alimonyPaymentFromThirdParty": true,
+        "courtJudgmentOrApprovedAgreement": false,
+        "debtFromAlimonyJudgment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alimonyPaymentFromThirdParty": true,
+        "courtJudgmentOrApprovedAgreement": true,
+        "debtFromAlimonyJudgment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alimonyPaymentFromThirdParty": true,
+        "courtJudgmentOrApprovedAgreement": false,
+        "debtFromAlimonyJudgment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alimonyPaymentFromThirdParty": false,
+        "courtJudgmentOrApprovedAgreement": true,
+        "debtFromAlimonyJudgment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "alimonyPaymentFromThirdParty": false,
+        "courtJudgmentOrApprovedAgreement": false,
+        "debtFromAlimonyJudgment": false
+      },
+      "supports": false
+    }
+  ]
+}

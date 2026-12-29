@@ -1,0 +1,63 @@
+{
+  "source": "R3085521L2149:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "אין להשאיל פריטי מצאי למי שאינו עובד המועצה אלא באישור ראש המועצה או מי שהוסמך בידו.",
+  "effect": "A loan of inventory items to a non-employee of the council is not permitted without approval by the council head or a person authorized by the council head.",
+  "limits": "Assumes the item is an inventory item under this order and the borrower is not a council employee. 'Employee' is not defined in the passage, so the edge cases of contractors, volunteers and part-time staff are open. The passage does not say whether approval must be prior or written, what form a delegation must take, or what follows an unapproved loan; those consequences may sit in other provisions. The clause 'אלא' is read as an exception to a prohibition. The passage does not address transfers between inventory units (covered by §31) or loans to employees, which the effect does not cover. The heading contains a note that 'ראש העיריה' should read 'ראש המועצה'; the body text uses 'ראש המועצה', which this draft follows. A failed test leaves other grounds open.",
+  "facts": {
+    "isInventory": "Bool",
+    "loanToNonEmployee": "Bool",
+    "approvedByHeadOrDelegate": "Bool"
+  },
+  "when": "isInventory and loanToNonEmployee and not approvedByHeadOrDelegate",
+  "requires": "loanToNonEmployee",
+  "examples": [
+    {
+      "input": {
+        "isInventory": true,
+        "loanToNonEmployee": true,
+        "approvedByHeadOrDelegate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInventory": true,
+        "loanToNonEmployee": true,
+        "approvedByHeadOrDelegate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInventory": true,
+        "loanToNonEmployee": false,
+        "approvedByHeadOrDelegate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInventory": false,
+        "loanToNonEmployee": true,
+        "approvedByHeadOrDelegate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInventory": true,
+        "loanToNonEmployee": false,
+        "approvedByHeadOrDelegate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInventory": false,
+        "loanToNonEmployee": false,
+        "approvedByHeadOrDelegate": false
+      },
+      "supports": false
+    }
+  ]
+}

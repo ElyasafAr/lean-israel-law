@@ -1,0 +1,79 @@
+{
+  "source": "R2992745L275:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "יהיו מקומות הקלפי לצורך הבחירות למועצה במקומות הקלפי שנקבעו לצורך הבחירות לכנסת",
+  "effect": "On a day when council and Knesset elections are held together, council polling stations are the same as the Knesset polling stations.",
+  "limits": "Covers only the default rule in the first clause. Assumes the council election is held on the same day as the Knesset election and that a Knesset polling station exists at the location. The proviso bars two polling stations in one room; this is modeled as a single Bool (roomsShared) and the reading that it covers any two stations is an assumption. The exception (a place where the instruction cannot be carried out, or other circumstances justifying it) is modeled as a Bool (exceptionApplies) set by an authority outside this passage; the passage then sends the choice of another station to sections 31(a)-(b) and 31א(ג), which are not analyzed here. Does not address special instructions under section 31ג, voter lists, or elections on a different day.",
+  "facts": {
+    "sameDayElections": "Bool",
+    "knessetStationExists": "Bool",
+    "exceptionApplies": "Bool",
+    "roomsShared": "Bool"
+  },
+  "when": "sameDayElections and knessetStationExists and not exceptionApplies and not roomsShared",
+  "requires": "knessetStationExists",
+  "examples": [
+    {
+      "input": {
+        "sameDayElections": true,
+        "knessetStationExists": true,
+        "exceptionApplies": false,
+        "roomsShared": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sameDayElections": false,
+        "knessetStationExists": true,
+        "exceptionApplies": false,
+        "roomsShared": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDayElections": true,
+        "knessetStationExists": false,
+        "exceptionApplies": false,
+        "roomsShared": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDayElections": true,
+        "knessetStationExists": true,
+        "exceptionApplies": true,
+        "roomsShared": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDayElections": true,
+        "knessetStationExists": true,
+        "exceptionApplies": false,
+        "roomsShared": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDayElections": true,
+        "knessetStationExists": true,
+        "exceptionApplies": true,
+        "roomsShared": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sameDayElections": false,
+        "knessetStationExists": false,
+        "exceptionApplies": false,
+        "roomsShared": false
+      },
+      "supports": false
+    }
+  ]
+}

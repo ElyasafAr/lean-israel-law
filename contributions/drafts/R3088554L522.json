@@ -1,0 +1,87 @@
+{
+  "source": "R3088554L522:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "האחריות לפי [[הסעיפים 31]] [[או 32]] לא תחול -\n: (1) על מי שהוכיח שנקט כל האמצעים הנאותים כדי להבטיח שלא יהיה פרט מטעה בתשקיף, בחוות הדעת, בדו\"ח או באישור, הכל לפי הענין, וכי האמין בתום לב שאכן אין בו פרט כזה, ומילא חובתו לפי [[סעיף 25(ד)]];\n: (1א) על חתם שהסמיך חתם אחר לנקוט את כל האמצעים הנאותים גם מטעמו כדי להבטיח שלא יהיה פרט מטעה בתשקיף, אם הוכחו שני אלה:\n:: (1) החתם המסמיך האמין בתום לב כי אין פרט מטעה בתשקיף;\n:: (2) על החתם שהוסמך לא חלה אחריות בהתאם לפסקה (1);\n: (2) כלפי מי שהוכח שרכש ניירות הערך בשעה שידע או היה עליו לדעת שיש פרט מטעה בתשקיף, בחוות הדעת, בדו\"ח או באישור, הכל לפי הענין;\n: (3) משהגיש המנפיק דו\"ח מיידי כאמור [[בסעיף 36(ג)]] שבו תוקן הפרט המטעה ופרסם את דבר התיקון בדרך שבה פורסמה ההודעה על התשקיף לפי [[סעיף 23(ג)(2)]], והכל כלפי מי שהוכח שרכש את ניירות הערך אחרי הפרסום האמור;\n: (4) על מי שמסר למנפיק הודעה בכתב בדבר תיקון הפרט המטעה, והכל כלפי מי שהוכח שרכש את ניירות הערך אחרי שעברו 24 שעות ממסירת ההודעה;",
+  "effect": "האחריות לפי סעיפים 31 או 32 אינה חלה על מוסר ההודעה כלפי הרוכש.",
+  "limits": "נבדקת פסקה (4) בלבד. gaveWrittenNoticeToIssuer מציין שהאדם מסר למנפיק הודעה בכתב. noticeCorrectsMisleadingDetail מציין שההודעה היא בדבר תיקון הפרט המטעה הנבדק. purchaseAfterNoticeProved מציין שהוכח שהרוכש רכש את ניירות הערך אחרי מסירת ההודעה ובזמן שנבדק. minutesFromNoticeToPurchase הוא מספר הדקות המלאות ממסירת ההודעה ועד הרכישה; 24 שעות הן 1,440 דקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "gaveWrittenNoticeToIssuer": "Bool",
+    "noticeCorrectsMisleadingDetail": "Bool",
+    "purchaseAfterNoticeProved": "Bool",
+    "minutesFromNoticeToPurchase": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "gaveWrittenNoticeToIssuer and noticeCorrectsMisleadingDetail and purchaseAfterNoticeProved and (minutesFromNoticeToPurchase > 1440) and not otherArrangement",
+  "requires": "gaveWrittenNoticeToIssuer",
+  "examples": [
+    {
+      "input": {
+        "gaveWrittenNoticeToIssuer": true,
+        "noticeCorrectsMisleadingDetail": true,
+        "purchaseAfterNoticeProved": true,
+        "minutesFromNoticeToPurchase": 1441,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "gaveWrittenNoticeToIssuer": false,
+        "noticeCorrectsMisleadingDetail": true,
+        "purchaseAfterNoticeProved": true,
+        "minutesFromNoticeToPurchase": 1441,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveWrittenNoticeToIssuer": true,
+        "noticeCorrectsMisleadingDetail": false,
+        "purchaseAfterNoticeProved": true,
+        "minutesFromNoticeToPurchase": 1441,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveWrittenNoticeToIssuer": true,
+        "noticeCorrectsMisleadingDetail": true,
+        "purchaseAfterNoticeProved": false,
+        "minutesFromNoticeToPurchase": 1441,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveWrittenNoticeToIssuer": true,
+        "noticeCorrectsMisleadingDetail": true,
+        "purchaseAfterNoticeProved": true,
+        "minutesFromNoticeToPurchase": 1441,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveWrittenNoticeToIssuer": true,
+        "noticeCorrectsMisleadingDetail": true,
+        "purchaseAfterNoticeProved": true,
+        "minutesFromNoticeToPurchase": 1440,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "gaveWrittenNoticeToIssuer": true,
+        "noticeCorrectsMisleadingDetail": true,
+        "purchaseAfterNoticeProved": true,
+        "minutesFromNoticeToPurchase": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R3099013L1390:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "הצו יורה על איחוד כל התיקים התלויים ועומדים נגד החייב",
+  "effect": "The consolidation order covers every pending file against the debtor.",
+  "limits": "Statutory text is an obligation on the registrar's order content (§74יא(ב)). It does not define 'pending' (תלויים ועומדים), which is taken as given. Exceptions and later changes are not modelled: §74יב(ב) lets the registrar exclude a later file from the order, and §74טו(5) allows the order to be cancelled or changed. Captures only whether the order's content matches the pending files; it does not check that the order was validly issued under §74יא(א). Assumes pendingFiles counts files against the same debtor. A failed test leaves other grounds open.",
+  "facts": {
+    "orderIssued": "Bool",
+    "pendingFiles": "Nat",
+    "filesIncluded": "Nat"
+  },
+  "when": "orderIssued and filesIncluded == pendingFiles",
+  "requires": "orderIssued",
+  "examples": [
+    {
+      "input": {
+        "orderIssued": true,
+        "pendingFiles": 3,
+        "filesIncluded": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "pendingFiles": 3,
+        "filesIncluded": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": false,
+        "pendingFiles": 2,
+        "filesIncluded": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "pendingFiles": 0,
+        "filesIncluded": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "pendingFiles": 1,
+        "filesIncluded": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderIssued": true,
+        "pendingFiles": 2,
+        "filesIncluded": 3
+      },
+      "supports": false
+    }
+  ]
+}

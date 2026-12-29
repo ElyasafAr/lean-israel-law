@@ -1,0 +1,79 @@
+{
+  "source": "R3085782L452:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "לא ייתן ייעוץ ולא יבצע עסקה בנכס פיננסי שלגוף מוסדי המחזיק בעשרה אחוזים או יותר מסוג כלשהו של אמצעי השליטה ביועץ יש זיקה אליו",
+  "effect": "The advisor may neither give advice on nor execute a transaction in this financial asset.",
+  "limits": "Assumes the advisor is licensed and the asset is a financial asset of the institutional body. 'Institutional body' includes its controller and controlled persons (not modeled as separate facts). The 10% threshold is read per class of control means, so any single class at 10% or more qualifies; aggregation across classes is not modeled. 'Affiliation' (זיקה) is defined elsewhere in the Act and is taken here as a single Bool input. The pronoun 'אליו' is ambiguous (it may refer to the advisor or to the body); this draft reads the affiliation as tied to the advisor. 'advisorRole' covers acts by the advisor or by a person acting on its behalf; the draft does not analyze other persons. Section 17ב (exceptional agreements with approval) and other exemptions are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "controlSharePercent": "Nat",
+    "assetOfBody": "Bool",
+    "affiliation": "Bool",
+    "advisorRole": "Bool"
+  },
+  "when": "advisorRole and controlSharePercent >= 10 and assetOfBody and affiliation",
+  "requires": "advisorRole",
+  "examples": [
+    {
+      "input": {
+        "controlSharePercent": 12,
+        "assetOfBody": true,
+        "affiliation": true,
+        "advisorRole": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controlSharePercent": 10,
+        "assetOfBody": true,
+        "affiliation": true,
+        "advisorRole": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controlSharePercent": 9,
+        "assetOfBody": true,
+        "affiliation": true,
+        "advisorRole": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlSharePercent": 25,
+        "assetOfBody": false,
+        "affiliation": true,
+        "advisorRole": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlSharePercent": 15,
+        "assetOfBody": true,
+        "affiliation": false,
+        "advisorRole": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlSharePercent": 15,
+        "assetOfBody": true,
+        "affiliation": true,
+        "advisorRole": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlSharePercent": 30,
+        "assetOfBody": true,
+        "affiliation": true,
+        "advisorRole": true
+      },
+      "supports": true
+    }
+  ]
+}

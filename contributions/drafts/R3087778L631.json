@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L631:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "יגיש את חוות דעתו בתוך שישים ימים מיום שנודע לו על המינוי",
+  "effect": "The court-appointed expert's opinion is timely under §91(א) when the court has set no other date.",
+  "limits": "Covers only the default 60-day filing deadline in §91(א), counted from when the expert learned of the appointment. When the court has set another date, this rule gives no conclusion, so the examples with courtSetDate true are outside its scope. Does not model the regulations' rules for counting days, holidays, or extensions granted under other provisions. Does not decide what follows from late filing (for example §93 or the court's discretion). Does not cover §91(ב) to (ד). Assumes the notice date and the filing date are accurately recorded facts.",
+  "facts": {
+    "appointedByCourt": "Bool",
+    "noticeReceived": "Bool",
+    "courtSetDate": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "appointedByCourt and noticeReceived and not courtSetDate and daysSinceNotice <= 60",
+  "requires": "noticeReceived",
+  "examples": [
+    {
+      "input": {
+        "appointedByCourt": true,
+        "noticeReceived": true,
+        "courtSetDate": false,
+        "daysSinceNotice": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedByCourt": true,
+        "noticeReceived": true,
+        "courtSetDate": false,
+        "daysSinceNotice": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByCourt": true,
+        "noticeReceived": true,
+        "courtSetDate": false,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedByCourt": true,
+        "noticeReceived": true,
+        "courtSetDate": true,
+        "daysSinceNotice": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByCourt": true,
+        "noticeReceived": false,
+        "courtSetDate": false,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByCourt": false,
+        "noticeReceived": true,
+        "courtSetDate": false,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByCourt": true,
+        "noticeReceived": true,
+        "courtSetDate": false,
+        "daysSinceNotice": 0
+      },
+      "supports": true
+    }
+  ]
+}

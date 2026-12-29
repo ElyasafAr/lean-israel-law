@@ -1,0 +1,88 @@
+{
+  "source": "R3079189L886:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "הממונה לא יברר תלונה בענין שהחל בו דיון לפני בית משפט או בורר, או שבית משפט או בורר הכריע בו, אלא מטעמים מיוחדים שיירשמו",
+  "effect": "The Commissioner may not investigate the complaint.",
+  "limits": "Applies only to complaints about actions of an insurer or insurance agent in insurance matters (§60(a) scope). 'Special reasons' are modeled as a single Bool that is true only if such reasons are recorded; the content and sufficiency of the reasons are not assessed. Assumes the court or arbitrator matter is the same matter as the complaint. Does not cover §60(b)'s permission to investigate a claim that was filed but whose hearing has not begun; that case is modeled as not barred. Does not address §61 or §62 procedure, §60(d) extension to non-voice communications, or §60(e) privacy overlap. A failed test leaves other grounds open.",
+  "facts": {
+    "complaintAboutInsurerOrAgent": "Bool",
+    "discussionBegun": "Bool",
+    "courtDecided": "Bool",
+    "specialReasonsRecorded": "Bool"
+  },
+  "when": "complaintAboutInsurerOrAgent and (discussionBegun or courtDecided) and not specialReasonsRecorded",
+  "requires": "complaintAboutInsurerOrAgent",
+  "examples": [
+    {
+      "input": {
+        "complaintAboutInsurerOrAgent": true,
+        "discussionBegun": true,
+        "courtDecided": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "complaintAboutInsurerOrAgent": true,
+        "discussionBegun": false,
+        "courtDecided": true,
+        "specialReasonsRecorded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "complaintAboutInsurerOrAgent": true,
+        "discussionBegun": true,
+        "courtDecided": false,
+        "specialReasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintAboutInsurerOrAgent": true,
+        "discussionBegun": false,
+        "courtDecided": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintAboutInsurerOrAgent": false,
+        "discussionBegun": true,
+        "courtDecided": false,
+        "specialReasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintAboutInsurerOrAgent": true,
+        "discussionBegun": true,
+        "courtDecided": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintAboutInsurerOrAgent": true,
+        "discussionBegun": false,
+        "courtDecided": true,
+        "specialReasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "complaintAboutInsurerOrAgent": true,
+        "discussionBegun": true,
+        "courtDecided": true,
+        "specialReasonsRecorded": false
+      },
+      "supports": true
+    }
+  ]
+}

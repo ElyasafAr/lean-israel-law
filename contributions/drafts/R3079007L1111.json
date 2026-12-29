@@ -1,0 +1,70 @@
+{
+  "source": "R3079007L1111:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "משרד עורכי דין זר רשאי לקיים שלוחה בישראל, ובלבד שמתקיימים לגבי השלוחה כל אלה",
+  "effect": "The foreign law firm may maintain its Israeli branch under §98ט(א) when at least one lawyer is employed there and no suspended, struck-off or expelled person is employed there without a Bar permit.",
+  "limits": "Models only the two conditions in §98ט(א)(1) and (2) and the override of the general provisions of this law. Treats 'employed' as covering every person working in the branch, though the text does not define it, and does not decide whether partners count. Treats the three disqualified categories (suspended lawyer, suspended foreign lawyer, and a person expelled or struck off) as one combined fact. Does not model the Bar permit's scope or conditions, which the text leaves to the Bar. Does not cover the branch's name (§98י), the partner or employee rules (§98יא), the cease-operation procedure (§98יב), subsection (ב) on corporate firms, or the rules made under §98יג. Assumes the firm is a foreign law firm as defined in the Act. A failed test leaves other grounds open.",
+  "facts": {
+    "isForeignLawFirm": "Bool",
+    "hasLawyerEmployed": "Bool",
+    "employsSuspendedOrExpelled": "Bool",
+    "hasBarPermit": "Bool"
+  },
+  "when": "isForeignLawFirm and hasLawyerEmployed and not (employsSuspendedOrExpelled and not hasBarPermit)",
+  "requires": "isForeignLawFirm",
+  "examples": [
+    {
+      "input": {
+        "isForeignLawFirm": true,
+        "hasLawyerEmployed": true,
+        "employsSuspendedOrExpelled": false,
+        "hasBarPermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isForeignLawFirm": true,
+        "hasLawyerEmployed": false,
+        "employsSuspendedOrExpelled": false,
+        "hasBarPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isForeignLawFirm": true,
+        "hasLawyerEmployed": true,
+        "employsSuspendedOrExpelled": true,
+        "hasBarPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isForeignLawFirm": true,
+        "hasLawyerEmployed": true,
+        "employsSuspendedOrExpelled": true,
+        "hasBarPermit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isForeignLawFirm": false,
+        "hasLawyerEmployed": true,
+        "employsSuspendedOrExpelled": false,
+        "hasBarPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isForeignLawFirm": true,
+        "hasLawyerEmployed": false,
+        "employsSuspendedOrExpelled": true,
+        "hasBarPermit": true
+      },
+      "supports": false
+    }
+  ]
+}

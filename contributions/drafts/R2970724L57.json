@@ -1,0 +1,87 @@
+{
+  "source": "R2970724L57:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "לא יחולו [[פרק א' של חלק ב']] [[ופרק א' של חלק ד']] על שכירותה, אלא אם פורש בחוזה שכירות בכתב שהדייר יהיה מוגן לפי הפרקים האמורים.",
+  "effect": "The protection chapters do not apply to this service-dwelling lease unless the written lease says the tenant is protected.",
+  "limits": "Covers only the two chapters named in the quote (chapter A of part B and chapter A of part D); other chapters are not addressed. Assumes the dwelling is a דירה and that the lease was made in connection with the employee's service for the employer during the service period, as the text states. The phrase 'בשביל המעביד' is folded into tiedToService. Under §8(b), a lease by the State or one of its institutions to a state employee (including soldiers and police officers) is treated as an employer lease, so lessorIsEmployer should be true in that case. The rule does not say whether the written clause must be signed at the start of the lease or may be added later, and the examples assume it must be in the lease. It is unclear whether the clause must expressly name the chapters or whether a general statement of protection suffices. The rule does not address what happens after the service period ends; the example input treats that case as outside the rule. A failed test leaves other grounds for protection open, including §9 to §14 and other parts of the Act.",
+  "facts": {
+    "isDwelling": "Bool",
+    "lessorIsEmployer": "Bool",
+    "tiedToService": "Bool",
+    "duringServicePeriod": "Bool",
+    "writtenProtectionAgreed": "Bool"
+  },
+  "when": "isDwelling and lessorIsEmployer and tiedToService and duringServicePeriod and not writtenProtectionAgreed",
+  "requires": "isDwelling",
+  "examples": [
+    {
+      "input": {
+        "isDwelling": true,
+        "lessorIsEmployer": true,
+        "tiedToService": true,
+        "duringServicePeriod": true,
+        "writtenProtectionAgreed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDwelling": true,
+        "lessorIsEmployer": true,
+        "tiedToService": true,
+        "duringServicePeriod": true,
+        "writtenProtectionAgreed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDwelling": false,
+        "lessorIsEmployer": true,
+        "tiedToService": true,
+        "duringServicePeriod": true,
+        "writtenProtectionAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDwelling": true,
+        "lessorIsEmployer": false,
+        "tiedToService": true,
+        "duringServicePeriod": true,
+        "writtenProtectionAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDwelling": true,
+        "lessorIsEmployer": true,
+        "tiedToService": false,
+        "duringServicePeriod": true,
+        "writtenProtectionAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDwelling": true,
+        "lessorIsEmployer": true,
+        "tiedToService": true,
+        "duringServicePeriod": false,
+        "writtenProtectionAgreed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDwelling": true,
+        "lessorIsEmployer": true,
+        "tiedToService": false,
+        "duringServicePeriod": false,
+        "writtenProtectionAgreed": true
+      },
+      "supports": false
+    }
+  ]
+}

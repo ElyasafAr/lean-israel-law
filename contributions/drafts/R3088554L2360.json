@@ -1,0 +1,79 @@
+{
+  "source": "R3088554L2360:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "בשיעור של סכום הרווח או טובת ההנאה כאמור בפסקה (1)(ב), ובלבד שלא יעלה על סכום העיצום הכספי המרבי שניתן להטיל בשל ההפרה",
+  "effect": "When no §52נג monetary sanction was imposed for the same violation, the payment equals the violator's gain and does not exceed the maximum monetary sanction for that violation.",
+  "limits": "Covers only §52נד(א)(2), the branch with no §52נג sanction for the same violation. The (1) branch, with its 20% damage limb, is not covered. Assumes the panel has found a violation and that §52נד(א) applies. The 'payment' fact is the amount the panel sets, and 'gain' is the amount the passage defines as profit or benefit, including avoided loss. 'maxSanction' is the maximum §52נג monetary sanction for that violation, which the passage refers to but whose computation is outside this section. Does not cover the §52כד collection rules, the Registrar's allocation among victims under §52נד(ג), or any other rule on how the amount is computed or split. A failed test leaves other grounds open.",
+  "facts": {
+    "sanctionImposedSameViolation": "Bool",
+    "payment": "Nat",
+    "gain": "Nat",
+    "maxSanction": "Nat"
+  },
+  "when": "not sanctionImposedSameViolation and payment == gain and payment <= maxSanction",
+  "requires": "payment <= gain",
+  "examples": [
+    {
+      "input": {
+        "sanctionImposedSameViolation": false,
+        "payment": 500,
+        "gain": 500,
+        "maxSanction": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposedSameViolation": false,
+        "payment": 1000,
+        "gain": 1000,
+        "maxSanction": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposedSameViolation": false,
+        "payment": 0,
+        "gain": 0,
+        "maxSanction": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sanctionImposedSameViolation": false,
+        "payment": 1200,
+        "gain": 1200,
+        "maxSanction": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposedSameViolation": false,
+        "payment": 400,
+        "gain": 500,
+        "maxSanction": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposedSameViolation": true,
+        "payment": 500,
+        "gain": 500,
+        "maxSanction": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sanctionImposedSameViolation": true,
+        "payment": 0,
+        "gain": 0,
+        "maxSanction": 0
+      },
+      "supports": false
+    }
+  ]
+}

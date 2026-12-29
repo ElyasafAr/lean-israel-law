@@ -1,0 +1,71 @@
+{
+  "source": "R3099017L1084:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "תנאי הסכם עבודה בין הרשות לבין הארגון המייצג את המספר הגדול ביותר של עובדי הרשות, שעניינם תנאי עבודה, שינויי תקן, שכר והטבות אחרות, טעונים אישור השר ושר האוצר, וזאת לתקופה של שנה אחת מיום העברת רוב עובדי שירותי הדואר במשרד התקשורת לרשות.",
+  "effect": "The term requires approval by the Minister and the Minister of Finance.",
+  "limits": "Covers only the approval requirement, not the consequence of missing approval, which the passage does not state. Assumes the topic list (working conditions, staffing changes, salary, other benefits) is read as the sole topic test; the boundary of 'working conditions' is interpretive. Assumes 'the organization representing the largest number of the authority's employees' is already determined as a fact; disputes over representation are not modeled. The one-year period runs from the transfer of most postal-service employees to the authority; the transfer date is taken as known and daysSinceTransfer is counted in days, approximating one year as 365 days and ignoring leap years and any calendar-month convention. Day zero is treated as inside the period. Omitted: the rest of Chapter 8, sections 111A and 111B, and general rules on ministerial approval of labor agreements. The rule does not cover agreements made after the one-year period, which the formula excludes.",
+  "facts": {
+    "termConcernsWorkConditions": "Bool",
+    "agreementWithMajorityOrg": "Bool",
+    "daysSinceTransfer": "Nat"
+  },
+  "when": "termConcernsWorkConditions and agreementWithMajorityOrg and daysSinceTransfer <= 365",
+  "requires": "agreementWithMajorityOrg",
+  "examples": [
+    {
+      "input": {
+        "termConcernsWorkConditions": true,
+        "agreementWithMajorityOrg": true,
+        "daysSinceTransfer": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termConcernsWorkConditions": false,
+        "agreementWithMajorityOrg": true,
+        "daysSinceTransfer": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termConcernsWorkConditions": true,
+        "agreementWithMajorityOrg": false,
+        "daysSinceTransfer": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termConcernsWorkConditions": true,
+        "agreementWithMajorityOrg": true,
+        "daysSinceTransfer": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termConcernsWorkConditions": true,
+        "agreementWithMajorityOrg": true,
+        "daysSinceTransfer": 366
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termConcernsWorkConditions": true,
+        "agreementWithMajorityOrg": true,
+        "daysSinceTransfer": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termConcernsWorkConditions": false,
+        "agreementWithMajorityOrg": false,
+        "daysSinceTransfer": 400
+      },
+      "supports": false
+    }
+  ]
+}

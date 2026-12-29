@@ -1,0 +1,106 @@
+{
+  "source": "R3038007L833:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "שמספר חבריה לא יפחת משלושה ורוב חבריה, ובהם יושב ראש הוועדה, הם דירקטורים חיצוניים",
+  "effect": "The audit committee's composition meets the requirement of section 70(a).",
+  "limits": "Applies only while the company is controlled by a local authority (§70(a)); the requirement lapses under §70(b) once control ends, which this draft does not model. Assumes the committee is appointed by the board from its own members, as §70(a) requires. Reads 'majority' as more than half of the committee's members, and reads 'among them the chair' as requiring the chair to be an external director. The term 'external director' is defined elsewhere in the Companies Law and is taken as given. Does not cover the Internal Audit Law (חוק הביקורת הפנימית) requirements that §70(a) also imports, nor voting, quorum, or other committee rules. Does not check whether the external directors were validly appointed. A failed test leaves other grounds for compliance open.",
+  "facts": {
+    "controlledByLocalAuthority": "Bool",
+    "committeeSize": "Nat",
+    "externalMembers": "Nat",
+    "chairIsExternal": "Bool"
+  },
+  "when": "externalMembers <= committeeSize and (controlledByLocalAuthority and committeeSize >= 3 and externalMembers * 2 > committeeSize and chairIsExternal)",
+  "requires": "controlledByLocalAuthority",
+  "examples": [
+    {
+      "input": {
+        "controlledByLocalAuthority": true,
+        "committeeSize": 3,
+        "externalMembers": 2,
+        "chairIsExternal": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controlledByLocalAuthority": true,
+        "committeeSize": 3,
+        "externalMembers": 1,
+        "chairIsExternal": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlledByLocalAuthority": true,
+        "committeeSize": 4,
+        "externalMembers": 2,
+        "chairIsExternal": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlledByLocalAuthority": true,
+        "committeeSize": 4,
+        "externalMembers": 3,
+        "chairIsExternal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlledByLocalAuthority": true,
+        "committeeSize": 2,
+        "externalMembers": 2,
+        "chairIsExternal": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlledByLocalAuthority": true,
+        "committeeSize": 5,
+        "externalMembers": 3,
+        "chairIsExternal": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controlledByLocalAuthority": false,
+        "committeeSize": 3,
+        "externalMembers": 3,
+        "chairIsExternal": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlledByLocalAuthority": true,
+        "committeeSize": 3,
+        "externalMembers": 3,
+        "chairIsExternal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "controlledByLocalAuthority": true,
+        "committeeSize": 3,
+        "externalMembers": 3,
+        "chairIsExternal": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "controlledByLocalAuthority": true,
+        "committeeSize": 3,
+        "externalMembers": 4,
+        "chairIsExternal": true
+      },
+      "supports": false
+    }
+  ]
+}

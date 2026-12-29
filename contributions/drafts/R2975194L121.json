@@ -1,0 +1,87 @@
+{
+  "source": "R2975194L121:270ebb0463bb15adf0b039d00604167b8e85b57b79a92878bf88624820123652",
+  "quote": "נוכח השר או מי שהוא הסמיך לענין זה כי נגרמת פגיעה בסביבה החופית בניגוד להוראות חוק זה או כי קיימת הסתברות גבוהה שתיגרם פגיעה כאמור, וטרם הוגש כתב אישום, רשאי הוא לצוות על מי שגרם לפגיעה או על מי שעומד לעשות כן",
+  "effect": "The minister or a person he authorized may order the actor to stop or refrain from the harmful action before an indictment is filed.",
+  "limits": "The power is discretionary (the text says 'רשאי'), so the effect is only that the order may be issued, not that it must be. Assumes the issuer was authorized under the delegation mechanism in section 9 (the delegation itself is not in this passage). 'Harm contrary to this law' depends on the definitions in sections 2 and 5, which are not checked here; 'high probability' is not defined and is treated as a fact the issuer must find. Section 9(b) requires the defense minister's consent for orders concerning defense activity, modeled as defenseActivity and defenseMinisterConsent. The effect covers only the power to issue the order; manner, time period, delivery under section 237 of the Criminal Procedure Law, enforcement and cost recovery under 9(c), and cancellation under section 10 are omitted. Does not address whether the order was validly served.",
+  "facts": {
+    "issuerAuthorized": "Bool",
+    "harmOrRisk": "Bool",
+    "indictmentFiled": "Bool",
+    "defenseActivity": "Bool",
+    "defenseMinisterConsent": "Bool"
+  },
+  "when": "issuerAuthorized and harmOrRisk and not indictmentFiled and (not defenseActivity or defenseMinisterConsent)",
+  "requires": "harmOrRisk and not indictmentFiled",
+  "examples": [
+    {
+      "input": {
+        "issuerAuthorized": true,
+        "harmOrRisk": true,
+        "indictmentFiled": false,
+        "defenseActivity": false,
+        "defenseMinisterConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerAuthorized": false,
+        "harmOrRisk": true,
+        "indictmentFiled": false,
+        "defenseActivity": false,
+        "defenseMinisterConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerAuthorized": true,
+        "harmOrRisk": false,
+        "indictmentFiled": false,
+        "defenseActivity": false,
+        "defenseMinisterConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerAuthorized": true,
+        "harmOrRisk": true,
+        "indictmentFiled": true,
+        "defenseActivity": false,
+        "defenseMinisterConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerAuthorized": true,
+        "harmOrRisk": true,
+        "indictmentFiled": false,
+        "defenseActivity": true,
+        "defenseMinisterConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerAuthorized": true,
+        "harmOrRisk": true,
+        "indictmentFiled": false,
+        "defenseActivity": true,
+        "defenseMinisterConsent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerAuthorized": true,
+        "harmOrRisk": true,
+        "indictmentFiled": false,
+        "defenseActivity": false,
+        "defenseMinisterConsent": true
+      },
+      "supports": true
+    }
+  ]
+}

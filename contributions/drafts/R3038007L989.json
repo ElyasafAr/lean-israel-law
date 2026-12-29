@@ -1,0 +1,70 @@
+{
+  "source": "R3038007L989:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "לא יחוייב בעל הנכס בתשלום לגבי השלב שעליו שולמו",
+  "effect": "The owner may not be charged again for a construction stage whose participation fee was already paid to the local authority, unless the board has decided on a major expansion.",
+  "limits": "Covers only clause (1) of §103(א), which concerns participation fees (דמי השתתפות) paid to the local authority. Clause (2) (levies and fees paid to the local authority or company, and area-based credits) and §103(ב) (reduced rates or exemptions) are omitted. Clause (3) is modelled only as a Bool, majorExpansionDecision. Its conditions (a board decision, a significant addition or a material change of use, and the need for a new or replacement system) are not checked. The passage does not define 'stage' (השלב); chargeForPaidStage is a judgment about whether the new charge concerns the paid stage. Assumes the fee was paid for the same property. Rate-setting rules under the section are not modelled. A failed test leaves other grounds open.",
+  "facts": {
+    "paidParticipationFee": "Bool",
+    "paidToLocalAuthority": "Bool",
+    "chargeForPaidStage": "Bool",
+    "majorExpansionDecision": "Bool"
+  },
+  "when": "paidParticipationFee and paidToLocalAuthority and chargeForPaidStage and not majorExpansionDecision",
+  "requires": "paidParticipationFee and paidToLocalAuthority",
+  "examples": [
+    {
+      "input": {
+        "paidParticipationFee": true,
+        "paidToLocalAuthority": true,
+        "chargeForPaidStage": true,
+        "majorExpansionDecision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paidParticipationFee": true,
+        "paidToLocalAuthority": true,
+        "chargeForPaidStage": false,
+        "majorExpansionDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidParticipationFee": true,
+        "paidToLocalAuthority": false,
+        "chargeForPaidStage": true,
+        "majorExpansionDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidParticipationFee": false,
+        "paidToLocalAuthority": true,
+        "chargeForPaidStage": true,
+        "majorExpansionDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidParticipationFee": true,
+        "paidToLocalAuthority": true,
+        "chargeForPaidStage": true,
+        "majorExpansionDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paidParticipationFee": false,
+        "paidToLocalAuthority": false,
+        "chargeForPaidStage": false,
+        "majorExpansionDecision": false
+      },
+      "supports": false
+    }
+  ]
+}

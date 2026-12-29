@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L738:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "בית המשפט לא ימנה אדם לכונס אם יש בינו לבין מי מבעלי הדין קשר אישי או מקצועי, זולת אם הסכימו בעלי הדין למינוי, או אם סבר, מטעמים מיוחדים, שיש בכך צורך והדבר לא יפגע בביצוע יעיל והוגן של הצו או יפגע באופן בלתי הוגן במשיב.",
+  "effect": "The court may not appoint the nominated person as receiver.",
+  "limits": "Applies to a candidate proposed under §112(a) for appointment as receiver (כונס) in this siman. 'Personal or professional connection' is undefined in the passage; the court must decide it as a fact, and the draft takes it as a given Bool. The consent exception is modeled as partiesAgreed, meaning the parties agreed to the appointment; the text says 'בעלי הדין' (plural) and does not spell out whether all parties must agree, so this is an assumption. The 'special reasons' exception has three cumulative elements (a need for the appointment, no effective or fair execution harm to the order, no unfair harm to the respondent); the draft collapses them into one Bool specialReasonsFound, which must be true only if the court actually found all three. The draft does not model the written consent of the candidate under §112(a), any conflict rules outside these regulations, or the consequences of appointing a conflicted person. A failed test leaves other grounds open.",
+  "facts": {
+    "nominatedByApplicant": "Bool",
+    "hasConnection": "Bool",
+    "partiesAgreed": "Bool",
+    "specialReasonsFound": "Bool"
+  },
+  "when": "nominatedByApplicant and hasConnection and not partiesAgreed and not specialReasonsFound",
+  "requires": "nominatedByApplicant",
+  "examples": [
+    {
+      "input": {
+        "nominatedByApplicant": true,
+        "hasConnection": true,
+        "partiesAgreed": false,
+        "specialReasonsFound": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nominatedByApplicant": true,
+        "hasConnection": true,
+        "partiesAgreed": true,
+        "specialReasonsFound": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nominatedByApplicant": true,
+        "hasConnection": true,
+        "partiesAgreed": false,
+        "specialReasonsFound": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nominatedByApplicant": true,
+        "hasConnection": false,
+        "partiesAgreed": false,
+        "specialReasonsFound": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nominatedByApplicant": false,
+        "hasConnection": true,
+        "partiesAgreed": false,
+        "specialReasonsFound": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nominatedByApplicant": true,
+        "hasConnection": true,
+        "partiesAgreed": true,
+        "specialReasonsFound": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nominatedByApplicant": true,
+        "hasConnection": false,
+        "partiesAgreed": true,
+        "specialReasonsFound": true
+      },
+      "supports": false
+    }
+  ]
+}

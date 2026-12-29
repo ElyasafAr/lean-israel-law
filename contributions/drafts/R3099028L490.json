@@ -1,0 +1,87 @@
+{
+  "source": "R3099028L490:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "חבר המועצה, קרובו, סוכנו או שותפו, או תאגיד שאחד מהאמורים הוא בעל ענין בו או מנהל או עובד אחראי בו, לא יתקשר עם בעל רישיון לשידורי כבלים בחוזה או בעיסקה",
+  "effect": "Without a permit, a contract or transaction between a related party of a council member and a cable broadcast licensee is prohibited.",
+  "limits": "Models only the default prohibition in §6ג(ב). relatedParty stands for the member, spouse, parent, child, sibling or their spouses (per §6ג(ג)), an agent or partner, or a corporation in which one of them has an interest or is a responsible manager or employee; the text does not separate these cases. contractOrTransaction covers both contract and transaction (עיסקה). The permit requires a two-thirds council majority and the minister's approval (the text says the permit requires the minister's approval); the rule does not say whether the permit must come before the contract, so the model does not handle retroactive permits. The text does not say whether the council vote is two-thirds of all members or of those present; the model treats councilTwoThirds as a single Bool. The duty to disclose and recuse under §6ג(א) is not modeled. Conditions set in the permit are not modeled. The rule does not reach a cable licensee's contracts with others. Examples are fictional.",
+  "facts": {
+    "relatedParty": "Bool",
+    "cableLicenseeCounterparty": "Bool",
+    "contractOrTransaction": "Bool",
+    "councilTwoThirds": "Bool",
+    "ministerApproved": "Bool"
+  },
+  "when": "relatedParty and cableLicenseeCounterparty and contractOrTransaction and not (councilTwoThirds and ministerApproved)",
+  "requires": "contractOrTransaction",
+  "examples": [
+    {
+      "input": {
+        "relatedParty": true,
+        "cableLicenseeCounterparty": true,
+        "contractOrTransaction": true,
+        "councilTwoThirds": false,
+        "ministerApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "relatedParty": false,
+        "cableLicenseeCounterparty": true,
+        "contractOrTransaction": true,
+        "councilTwoThirds": false,
+        "ministerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relatedParty": true,
+        "cableLicenseeCounterparty": false,
+        "contractOrTransaction": true,
+        "councilTwoThirds": false,
+        "ministerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relatedParty": true,
+        "cableLicenseeCounterparty": true,
+        "contractOrTransaction": false,
+        "councilTwoThirds": false,
+        "ministerApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relatedParty": true,
+        "cableLicenseeCounterparty": true,
+        "contractOrTransaction": true,
+        "councilTwoThirds": true,
+        "ministerApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "relatedParty": true,
+        "cableLicenseeCounterparty": true,
+        "contractOrTransaction": true,
+        "councilTwoThirds": true,
+        "ministerApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "relatedParty": true,
+        "cableLicenseeCounterparty": true,
+        "contractOrTransaction": true,
+        "councilTwoThirds": false,
+        "ministerApproved": true
+      },
+      "supports": true
+    }
+  ]
+}

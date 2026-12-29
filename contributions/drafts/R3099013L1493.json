@@ -1,0 +1,63 @@
+{
+  "source": "R3099013L1493:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "כספים ששולמו על חשבון החוב עקב הליכים לפי חוק זה, ייזקפו תחילה לחשבון האגרות וההוצאות לפי [[סעיף 9]]",
+  "effect": "Enforcement payment on the debt is first credited to the fees and expenses account under section 9.",
+  "limits": "Covers only the first step of section 75(א)(1), crediting to the fees and expenses account. It does not model the later order (attorney fees under section 10, then the judgment debt), the interest-first reordering in 75(א)(2), or the transfer rules in 75(ב)-(ד). Assumes a single creditor, since section 76 governs multiple creditors and can override the order. Assumes the payment came from proceedings under this law and not from a voluntary payment outside enforcement. The rule does not check whether the fee account is actually outstanding; it only states the order of crediting. A failed test leaves other grounds open.",
+  "facts": {
+    "enforcementPayment": "Bool",
+    "singleCreditor": "Bool",
+    "paymentAmount": "Nat"
+  },
+  "when": "enforcementPayment and singleCreditor and paymentAmount > 0",
+  "requires": "enforcementPayment",
+  "examples": [
+    {
+      "input": {
+        "enforcementPayment": true,
+        "singleCreditor": true,
+        "paymentAmount": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "enforcementPayment": true,
+        "singleCreditor": true,
+        "paymentAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "enforcementPayment": true,
+        "singleCreditor": true,
+        "paymentAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enforcementPayment": false,
+        "singleCreditor": true,
+        "paymentAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enforcementPayment": true,
+        "singleCreditor": false,
+        "paymentAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "enforcementPayment": false,
+        "singleCreditor": false,
+        "paymentAmount": 0
+      },
+      "supports": false
+    }
+  ]
+}

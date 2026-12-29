@@ -1,0 +1,87 @@
+{
+  "source": "R3099011L829:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "המועצה לא תבצע החלטה כאמור לפני תום תקופת הערר וכל עוד הערר תלוי ועומד",
+  "effect": "The council may not carry out this agricultural decision yet.",
+  "limits": "Applies only to a council decision on an agricultural matter that departs from the committee's proposal or opinion, once written notice has been delivered to the committee. Assumes the council is a municipal council under this ordinance and that the committee is an agricultural committee under §159-§160. Day counting assumes the 14th day is still inside the appeal period (inclusive); this is an unresolved reading of 'תוך ארבעה עשר יום'. The rule does not model whether an appeal was filed in time, the minister's decision on the appeal, or the separate deemed-decision rule in §159. A failed test leaves other grounds open.",
+  "facts": {
+    "agriculturalMatter": "Bool",
+    "departsFromCommittee": "Bool",
+    "noticeDelivered": "Bool",
+    "daysSinceWrittenNotice": "Nat",
+    "appealPending": "Bool"
+  },
+  "when": "agriculturalMatter and departsFromCommittee and noticeDelivered and (daysSinceWrittenNotice <= 14 or appealPending)",
+  "requires": "agriculturalMatter and departsFromCommittee and noticeDelivered",
+  "examples": [
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "departsFromCommittee": true,
+        "noticeDelivered": true,
+        "daysSinceWrittenNotice": 3,
+        "appealPending": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "departsFromCommittee": true,
+        "noticeDelivered": true,
+        "daysSinceWrittenNotice": 14,
+        "appealPending": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "departsFromCommittee": true,
+        "noticeDelivered": true,
+        "daysSinceWrittenNotice": 15,
+        "appealPending": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "departsFromCommittee": true,
+        "noticeDelivered": true,
+        "daysSinceWrittenNotice": 20,
+        "appealPending": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "agriculturalMatter": false,
+        "departsFromCommittee": true,
+        "noticeDelivered": true,
+        "daysSinceWrittenNotice": 3,
+        "appealPending": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "departsFromCommittee": false,
+        "noticeDelivered": true,
+        "daysSinceWrittenNotice": 3,
+        "appealPending": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "agriculturalMatter": true,
+        "departsFromCommittee": true,
+        "noticeDelivered": false,
+        "daysSinceWrittenNotice": 0,
+        "appealPending": false
+      },
+      "supports": false
+    }
+  ]
+}

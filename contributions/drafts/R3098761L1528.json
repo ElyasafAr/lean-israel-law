@@ -1,0 +1,70 @@
+{
+  "source": "R3098761L1528:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "המצאת האזהרה לפסול דין תהיה בהמצאתה לאחד מהוריו או לאפוטרופסו, לפי העניין",
+  "effect": "A warning to an unfit debtor with a parent or guardian is served on that parent or guardian, unless the registrar directed otherwise.",
+  "limits": "Covers only the first service sentence of §129(א). 'Unfit' (פסול-דין) includes minors per §129(ג), which cross-refers to the Legal Capacity and Guardianship Law, 1962; that law is not modelled here. The cohabitant fallback (when there is no parent or guardian) is excluded by the hasParentOrGuardian condition and not formalized. The registrar's power to direct otherwise is modelled as a single Bool and assumes it is exercised before service. 'hasParentOrGuardian' collapses 'one of his parents' and 'guardian' into one fact and ignores whether a parent is reachable. Assumes the debtor is a natural person. Does not model §129(ב), (ב1), (ב2) or §130 (appointment of a guardian ad litem), and does not check whether the creditor noted the status in the application. A failed test leaves other grounds open.",
+  "facts": {
+    "debtorIsNaturalPerson": "Bool",
+    "debtorUnfit": "Bool",
+    "hasParentOrGuardian": "Bool",
+    "registrarDirectedOtherwise": "Bool"
+  },
+  "when": "debtorIsNaturalPerson and debtorUnfit and hasParentOrGuardian and not registrarDirectedOtherwise",
+  "requires": "debtorIsNaturalPerson",
+  "examples": [
+    {
+      "input": {
+        "debtorIsNaturalPerson": true,
+        "debtorUnfit": true,
+        "hasParentOrGuardian": true,
+        "registrarDirectedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorIsNaturalPerson": true,
+        "debtorUnfit": false,
+        "hasParentOrGuardian": true,
+        "registrarDirectedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsNaturalPerson": true,
+        "debtorUnfit": true,
+        "hasParentOrGuardian": true,
+        "registrarDirectedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsNaturalPerson": true,
+        "debtorUnfit": true,
+        "hasParentOrGuardian": false,
+        "registrarDirectedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsNaturalPerson": false,
+        "debtorUnfit": true,
+        "hasParentOrGuardian": true,
+        "registrarDirectedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsNaturalPerson": false,
+        "debtorUnfit": false,
+        "hasParentOrGuardian": false,
+        "registrarDirectedOtherwise": false
+      },
+      "supports": false
+    }
+  ]
+}

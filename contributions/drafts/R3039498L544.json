@@ -1,0 +1,97 @@
+{
+  "source": "R3039498L544:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "בנק ישראל רשאי לתת ללשכת אשראי גישה למידע לא מזוהה הכלול במאגר, לגבי לקוחות שהם יחידים הדרוש לה לשם מתן חיווי אשראי, לשם מתן שירותים המתבססים על נתוני אשראי, וכן לשם מתן שירות נוסף שהותר לה לעסוק בו לפי [[סעיף 12(ב)]], לרבות באמצעות פיתוח מודל סטטיסטי; גישה כאמור תינתן לגבי מידע לא מזוהה שמועד הכללתו במאגר חל בחמש השנים שקדמו למועד שבו ניתנה הגישה אליו.",
+  "effect": "The Bank of Israel may give the credit bureau access to this unidentified data about an individual customer.",
+  "limits": "Applies only from 26.1.2027 per the marker '(((החל מיום 26.1.2027):))' on line 545, so the rule is not in force before that date; the flag onOrAfterEffectiveDate models this. The passage is a permission to the Bank of Israel, not an obligation, and does not by itself make access happen. Models only subsection (א) for individual customers. Not modeled: the corporate and related-party rules in (א1) to (א3), the copy and storage ban in (ב) and its exceptions, the additional-service reference to section 12(b), and the separate rules in sections 46 and 47. 'Needed for' credit opinions or services is a judgment left to the Bank of Israel and is taken as a plain Bool. The five-year inclusion window is modeled in whole years with 'at most 5' as the boundary; the exact day-level reading of 'חל בחמש השנים שקדמו' is not modeled. 'Unidentified data' and 'database' are defined elsewhere and treated as given.",
+  "facts": {
+    "individualCustomer": "Bool",
+    "neededForCreditServices": "Bool",
+    "inDatabase": "Bool",
+    "inclusionAgeYears": "Nat",
+    "onOrAfterEffectiveDate": "Bool"
+  },
+  "when": "individualCustomer and neededForCreditServices and inDatabase and inclusionAgeYears <= 5 and onOrAfterEffectiveDate",
+  "requires": "inDatabase",
+  "examples": [
+    {
+      "input": {
+        "individualCustomer": true,
+        "neededForCreditServices": true,
+        "inDatabase": true,
+        "inclusionAgeYears": 3,
+        "onOrAfterEffectiveDate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "individualCustomer": false,
+        "neededForCreditServices": true,
+        "inDatabase": true,
+        "inclusionAgeYears": 3,
+        "onOrAfterEffectiveDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualCustomer": true,
+        "neededForCreditServices": false,
+        "inDatabase": true,
+        "inclusionAgeYears": 3,
+        "onOrAfterEffectiveDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualCustomer": true,
+        "neededForCreditServices": true,
+        "inDatabase": false,
+        "inclusionAgeYears": 3,
+        "onOrAfterEffectiveDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualCustomer": true,
+        "neededForCreditServices": true,
+        "inDatabase": true,
+        "inclusionAgeYears": 5,
+        "onOrAfterEffectiveDate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "individualCustomer": true,
+        "neededForCreditServices": true,
+        "inDatabase": true,
+        "inclusionAgeYears": 6,
+        "onOrAfterEffectiveDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualCustomer": true,
+        "neededForCreditServices": true,
+        "inDatabase": true,
+        "inclusionAgeYears": 3,
+        "onOrAfterEffectiveDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualCustomer": true,
+        "neededForCreditServices": true,
+        "inDatabase": true,
+        "inclusionAgeYears": 0,
+        "onOrAfterEffectiveDate": true
+      },
+      "supports": true
+    }
+  ]
+}

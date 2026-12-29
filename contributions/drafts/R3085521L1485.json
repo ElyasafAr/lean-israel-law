@@ -1,0 +1,79 @@
+{
+  "source": "R3085521L1485:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "תזכה בנציג האמור רשימת המועמדים שקיבלה את המספר הגדול ביותר של קולות כשרים",
+  "effect": "In an area entitled to elect one council representative, a list with strictly more valid votes than every other list wins that seat.",
+  "limits": "Covers only the single-representative case in §214(b) and only the strict-majority-over-rivals situation. A tie for the top count is governed by the lottery clause in the same subsection and is not covered. Assumes the area's entitlement to one seat is already fixed under provisions outside this section, that the election was actually held, and that topRivalVotes is the highest valid-vote count among all other lists in that area. Does not address multi-seat areas (§214(c)), the quotient and surplus method, candidate substitution, or the publication rule in §218. Relies on the defined terms 'valid votes' and 'list' from elsewhere in the Ordinance. The Hebrew reading of 'המספר הגדול ביותר' as the single largest count is taken at face value.",
+  "facts": {
+    "singleSeatArea": "Bool",
+    "electionHeld": "Bool",
+    "listVotes": "Nat",
+    "topRivalVotes": "Nat"
+  },
+  "when": "electionHeld and singleSeatArea and listVotes > topRivalVotes",
+  "requires": "electionHeld",
+  "examples": [
+    {
+      "input": {
+        "singleSeatArea": true,
+        "electionHeld": true,
+        "listVotes": 120,
+        "topRivalVotes": 98
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "singleSeatArea": true,
+        "electionHeld": true,
+        "listVotes": 98,
+        "topRivalVotes": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singleSeatArea": true,
+        "electionHeld": true,
+        "listVotes": 100,
+        "topRivalVotes": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singleSeatArea": false,
+        "electionHeld": true,
+        "listVotes": 120,
+        "topRivalVotes": 98
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singleSeatArea": true,
+        "electionHeld": false,
+        "listVotes": 120,
+        "topRivalVotes": 98
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "singleSeatArea": true,
+        "electionHeld": true,
+        "listVotes": 1,
+        "topRivalVotes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "singleSeatArea": true,
+        "electionHeld": true,
+        "listVotes": 0,
+        "topRivalVotes": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "R3104361L351:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "משקיעים מוסדיים קשורים לא יחזיקו, כולם ביחד, באמצעי שליטה של תאגיד בנקאי אחר בשיעור העולה על חמישה אחוזים מכל סוג של אמצעי שליטה",
+  "effect": "Combined holdings of related institutional investors above five percent of a class of control means in another banking corporation are prohibited.",
+  "limits": "Assumes the investors are related as defined in the Act's definitions, which this passage does not reproduce. The 5% ceiling is applied per class of control means; the passage does not say how a mixed holding across classes is measured, so the fact combinedPercent is read as the holding in the class exceeding the cap. Does not model the quarterly allocation of each investor's share in subsection (b), the reporting and notice mechanics in subsection (c), or the duty to reduce holdings in subsection (d), which give timing and remedies that this rule does not capture. Does not model the regulator's court-directed sale route in section 27ד or any exemption or approval that may appear elsewhere in the Act. Whether the holding is measured at a date or on average is not stated in this section. A failed test would leave other grounds open, such as the own-bank rule in section 27ב.",
+  "facts": {
+    "investorsRelated": "Bool",
+    "targetIsOtherBank": "Bool",
+    "combinedPercent": "Nat"
+  },
+  "when": "investorsRelated and targetIsOtherBank and combinedPercent > 5",
+  "requires": "combinedPercent > 0",
+  "examples": [
+    {
+      "input": {
+        "investorsRelated": true,
+        "targetIsOtherBank": true,
+        "combinedPercent": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "investorsRelated": true,
+        "targetIsOtherBank": true,
+        "combinedPercent": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investorsRelated": true,
+        "targetIsOtherBank": true,
+        "combinedPercent": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investorsRelated": true,
+        "targetIsOtherBank": true,
+        "combinedPercent": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "investorsRelated": false,
+        "targetIsOtherBank": true,
+        "combinedPercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investorsRelated": true,
+        "targetIsOtherBank": false,
+        "combinedPercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investorsRelated": true,
+        "targetIsOtherBank": true,
+        "combinedPercent": 0
+      },
+      "supports": false
+    }
+  ]
+}

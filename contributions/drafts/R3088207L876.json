@@ -1,0 +1,95 @@
+{
+  "source": "R3088207L876:568f33c8a6409342b1e5d696fe6ba80d689210dc63d3166853449892fe922388",
+  "quote": "להגיש תוך ששה חדשים לאחר מותו, תובענה או קובלנה בשל אותה פגיעה",
+  "effect": "The listed survivor may file the privacy claim within six months after the victim's death.",
+  "limits": "Covers only §25(א), not §25(ב) (continuing a claim already filed). Assumes the victim was injured and died within six months of the injury, and that the victim had not filed a claim or complaint for that injury. Does not decide whether the underlying privacy violation is actionable, nor any limitation or procedural rules outside this section. Treats 'no spouse, children or parents left' as a single fact; the Hebrew text does not say whether a deceased or absent relative counts. Sibling eligibility is modeled only as a fallback when no closer relative is left. The rule's effect on multiple eligible survivors is not modeled. A failed test leaves other grounds for filing open.",
+  "facts": {
+    "victimDiedWithinSixMonths": "Bool",
+    "victimFiledClaim": "Bool",
+    "filedWithinSixMonthsOfDeath": "Bool",
+    "claimantCloseRelative": "Bool",
+    "claimantSibling": "Bool",
+    "noCloseRelativesLeft": "Bool"
+  },
+  "when": "victimDiedWithinSixMonths and not victimFiledClaim and filedWithinSixMonthsOfDeath and (claimantCloseRelative or (claimantSibling and noCloseRelativesLeft))",
+  "requires": "claimantCloseRelative or claimantSibling",
+  "examples": [
+    {
+      "input": {
+        "victimDiedWithinSixMonths": true,
+        "victimFiledClaim": false,
+        "filedWithinSixMonthsOfDeath": true,
+        "claimantCloseRelative": true,
+        "claimantSibling": false,
+        "noCloseRelativesLeft": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "victimDiedWithinSixMonths": false,
+        "victimFiledClaim": false,
+        "filedWithinSixMonthsOfDeath": true,
+        "claimantCloseRelative": true,
+        "claimantSibling": false,
+        "noCloseRelativesLeft": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "victimDiedWithinSixMonths": true,
+        "victimFiledClaim": true,
+        "filedWithinSixMonthsOfDeath": true,
+        "claimantCloseRelative": true,
+        "claimantSibling": false,
+        "noCloseRelativesLeft": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "victimDiedWithinSixMonths": true,
+        "victimFiledClaim": false,
+        "filedWithinSixMonthsOfDeath": true,
+        "claimantCloseRelative": false,
+        "claimantSibling": true,
+        "noCloseRelativesLeft": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "victimDiedWithinSixMonths": true,
+        "victimFiledClaim": false,
+        "filedWithinSixMonthsOfDeath": true,
+        "claimantCloseRelative": false,
+        "claimantSibling": true,
+        "noCloseRelativesLeft": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "victimDiedWithinSixMonths": true,
+        "victimFiledClaim": false,
+        "filedWithinSixMonthsOfDeath": false,
+        "claimantCloseRelative": true,
+        "claimantSibling": false,
+        "noCloseRelativesLeft": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "victimDiedWithinSixMonths": true,
+        "victimFiledClaim": false,
+        "filedWithinSixMonthsOfDeath": true,
+        "claimantCloseRelative": false,
+        "claimantSibling": false,
+        "noCloseRelativesLeft": true
+      },
+      "supports": false
+    }
+  ]
+}

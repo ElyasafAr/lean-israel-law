@@ -1,0 +1,63 @@
+{
+  "source": "R3085521L1944:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "ויקבע מתוכם את ההצעה הזולה ביותר",
+  "effect": "For a tender that is not a contract for sale of land or council goods, the chairman determines the cheapest of the remaining proposals.",
+  "limits": "Models only the lowest-price determination step of section 21, not the later recommendation in section 22. Section 22(b) adds a fairness and reasonableness check against the estimate, and section 22(a) adds a preference for domestic goods; neither is modeled. Assumes the committee has finished reviewing all submitted documents and has considered any expert or legal opinions. Treats 'remaining for discussion' as a count supplied by the facts; the rules that remove proposals earlier in section 20 are not modeled. Ties for the lowest price are not addressed. Sale contracts are excluded because section 22(d) makes the highest proposal the relevant one, which this draft does not cover. A failed test leaves other grounds open.",
+  "facts": {
+    "allDocsChecked": "Bool",
+    "remainingProposals": "Nat",
+    "isSaleContract": "Bool"
+  },
+  "when": "allDocsChecked and remainingProposals >= 1 and not isSaleContract",
+  "requires": "remainingProposals >= 1",
+  "examples": [
+    {
+      "input": {
+        "allDocsChecked": true,
+        "remainingProposals": 3,
+        "isSaleContract": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "allDocsChecked": false,
+        "remainingProposals": 3,
+        "isSaleContract": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "allDocsChecked": true,
+        "remainingProposals": 0,
+        "isSaleContract": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "allDocsChecked": true,
+        "remainingProposals": 1,
+        "isSaleContract": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "allDocsChecked": true,
+        "remainingProposals": 2,
+        "isSaleContract": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "allDocsChecked": false,
+        "remainingProposals": 1,
+        "isSaleContract": true
+      },
+      "supports": false
+    }
+  ]
+}
