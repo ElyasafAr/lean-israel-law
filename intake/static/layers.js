@@ -12,41 +12,79 @@ function courtMenu(){
  ${btn('manual',t('Gantz · guided review','גנז · בדיקה מודרכת'),track==='judgment'&&(!mode.gantzAI||!aiInput)?'primary':'')}
  ${btn('link',t('Find a section and add a ruling','איתור סעיף והוספת פסיקה'),track==='link'?'primary':'')}</div>`;
 }
+const countLabel=law=>law.count===1?t('1 section',regulation(law)?'תקנה אחת':'סעיף אחד'):
+ law.count+' '+t('sections',regulation(law)?'תקנות':'סעיפים');
+const regulation=s=>s.title.startsWith('תקנות ');
+const provision=s=>t(regulation(s)?'Regulation':'Section',regulation(s)?'תקנה':'סעיף')+' '+esc(s.label);
+function provisionTitle(s){
+ const heading=(s.heading||'').replace(/^(\S+)\.\s*/, (all,n)=>n===s.label?'':all);
+ return provision(s)+(heading?' · <bdi dir="rtl">'+esc(heading)+'</bdi>':'');
+}
+function provisionCard(s){
+ const excerpt=s.excerpt||[s.quote];
+ const special=s.target===data?.chain?.target;
+ return `<section class="sheet pad stack sourceCard">
+ <div class="spread"><span class="label">${icon('book')} ${t('Source text','מתוך נוסח המקור')}</span>${link(s.sourceUrl,t('Full source','למקור המלא'))}</div>
+ <blockquote lang="he" dir="rtl">${esc(excerpt[0])}${excerpt.length>1?`<div class="clauses">${excerpt.slice(1).map(line=>`<p>${esc(line)}</p>`).join('')}</div>`:''}</blockquote>
+ <details class="rule"><summary>${t('What the project currently checks','מה נבדק כיום במיזם')}</summary>
+ <div class="stack tight"><small>${t('The exact text used in the draft','הנוסח המדויק שעליו מבוססת הטיוטה')}</small><p dir="rtl">${esc(s.quote)}</p>
+ ${special&&he?baseline():`<p dir="ltr" lang="en">${esc(s.effect)}</p>`}
+ <small dir="ltr" lang="en">${esc(s.limits)}</small></div></details>
+ ${special?`<details class="rule"><summary>${t('More reviews of this section','בדיקות נוספות לסעיף זה')}</summary><div class="stack tight">
+ ${link('/legal?track=statute&amp;lang='+(he?'he':'en'),t('Review the existing draft','בדיקת הטיוטה הקיימת'))}
+ ${link('/legal?track=judgment&amp;lang='+(he?'he':'en'),t('Guided Gantz review','בדיקה מודרכת של הלכת גנז'))}
+ ${mode.courtPilot?link('/legal/overlay?lang='+(he?'he':'en'),t('Compare later judgments','השוואת פסקי דין מאוחרים')):''}</div></details>`:''}
+ ${mode.discovery&&track==='link'?btn('discover',t('Find related judgments','איתור פסקי דין הקשורים לסעיף')):''}
+ ${track==='link'?btn('related:'+s.target,t('My contributions on this provision','ההגשות שלי כאן'),'subtle'):''}</section>`;
+}
+function interpretation(d){
+ return `<label>${t('Your interpretation in Hebrew','חוות הדעת שלך בעברית')}
+ <textarea name="opinion" lang="he" dir="rtl" rows="5" ${track==='opinion'?'required':''} maxlength="${track==='opinion'?3000:5000}" placeholder="מה לדעתך צריך להשתנות ובאילו נסיבות?">${esc(d.opinion)}</textarea></label>
+ <small>${t('Focus on one change. Leave out personal or confidential details.','התמקדו בשינוי אחד. אין לכלול מידע אישי או חסוי.')}</small>`;
+}
 function opinionForm(){
- const d=drafts.opinion,s=selected;
- return `<div class="grid"><section class="sheet pad stack">
- <div class="spread"><span class="label">${icon('book')} ${t('Selected section','הסעיף שנבחר')}</span>${d.id?'':btn('change',t('Change section','החלפת סעיף'),'subtle')}</div>
- <h2 dir="rtl">${esc(s.title)} · סעיף ${esc(s.label)}</h2>
- <blockquote lang="he" dir="rtl">${esc(s.quote)}</blockquote>
- ${link(s.sourceUrl,t('Read the source','לקריאת המקור'))}
- <details><summary>${t('Current model and limits','המודל הקיים ומגבלותיו באנגלית')}</summary><p dir="ltr">${esc(s.effect)}</p><p dir="ltr">${esc(s.limits)}</p></details></section>
+ const d=drafts.opinion;
+ return `<div class="grid">${provisionCard(selected)}
  <form class="sheet pad stack" id="opinionForm">
- <label>${t('Your opinion in Hebrew','חוות הדעת שלך בעברית')}
- <textarea name="opinion" lang="he" dir="rtl" rows="6" required maxlength="3000" placeholder="לדעתי יש להחיל את הסעיף רק אם…">${esc(d.opinion)}</textarea></label>
- <small>${t('Describe one change and when it applies. No case number needed. Omit personal and confidential information.','תארו שינוי אחד ומתי הוא חל. אין צורך במספר תיק. אל תכללו מידע אישי או חסוי.')}</small>
- <div class="note">${t('The AI proposes an interpretation. Lean checks examples against the draft. Reviewers see your opinion only if you confirm and send it.','הבינה המלאכותית תציע פרשנות ו־Lean יבדוק את הדוגמאות מול הטיוטה. צוות הבדיקה יראה את חוות הדעת רק לאחר אישור ושליחה.')}</div>
- <button class="primary" type="submit">${icon('lock')} ${t('Generate examples','יצירת דוגמאות לבדיקה')}</button>
+ ${interpretation(d)}
+ ${d.id?'':`<div class="citationChoice">${btn('attach',t('Cite a judgment (optional)','צירוף פסק דין כמקור (לא חובה)'),'subtle')}
+ <small>${t('Only if your interpretation relies on a specific judgment.','רק אם חוות הדעת מבוססת על פסק דין מסוים.')}</small></div>`}
+ <button class="primary" type="submit">${t('Generate examples to review','יצירת דוגמאות לבדיקה')} ${icon('arrow')}</button>
+ <small class="privacy">${icon('lock')} ${t('Only you see the draft until you confirm and send it to the review team.','רק אתם רואים את הטיוטה עד שתאשרו ותשלחו אותה לצוות הבדיקה.')}</small>
  </form></div>`;
 }
+let scope=null, previousSearch=null;
 function lawSearch(){
- return `<div class="sheet pad stack">
- <h2>${track==='opinion'?t('Which section would you like to check?','איזה סעיף תרצו לבדוק?'):t('Which section does the ruling affect?','על איזה סעיף משפיעה הפסיקה?')}</h2>
- <form id="search" class="row find"><label>${t('Law or heading in Hebrew','שם החוק או כותרת הסעיף')}<input type="text" name="q" dir="auto" value="${esc(query)}" maxlength="100" placeholder="חוק החוזים"></label>
- <label>${t('Section','סעיף')}<input type="text" name="section" dir="auto" value="${esc(number)}" maxlength="30" placeholder="9"></label>
- <button type="submit" class="primary">${t('Search drafts','חיפוש בטיוטות')}</button></form>
- ${matches?`<p>${matches.total.toLocaleString()} ${t('encoded sections','סעיפים מקודדים')}</p>
- ${matches.items.map(r=>btn('choose:'+r.key,`<span dir="rtl"><b>${esc(r.title)}</b> · ${esc(r.heading)}</span> ${icon('arrow')}`,'hit')).join('')}
- <div class="row">${offset?btn('page:'+(offset-20),t('Previous','הקודם')):''}
- ${offset+20<matches.total?btn('page:'+(offset+20),t('Next','הבא')):''}</div>`:
- `<div class="note">${track==='opinion'?t('Search the encoded sections or start with an example below.','חפשו בסעיפים המקודדים או בחרו אחת מהדוגמאות למטה.'):t('Start with a section already modeled by the community. You can attach a public ruling and check its effect privately.','מתחילים בסעיף שהקהילה כבר מידלה. אפשר לקשר פסק דין פומבי ולבדוק את השפעתו באופן פרטי.')}</div>
- <div class="row">${btn('choose:R2974734L50',t('Contracts §12','חוק החוזים · סעיף 12'))}
- ${btn('choose:R2971156L66',t('Freedom of Information §7','חוק חופש המידע · סעיף 7'))}
- ${btn('choose:R2962156L47',t('Land Law §9','חוק המקרקעין · סעיף 9'))}</div>`}</div>`;
+ const browse=!matches&&!scope;
+ const groups=matches?.laws||[];
+ const grouped=!scope&&groups.length>1;
+ const articles=matches&&!grouped&&matches.total;
+ let last='';
+ const list=grouped?groups.map(law=>{
+   const category=law.match==='related'?t('Related regulations','תקנות בנושא'):law.match==='heading'?t('Also mentioned in a heading','אזכורים בכותרות סעיפים'):t('Matching titles','התאמה לשם החוק או התקנות');
+   const header=last===category?'':`<h3 class="groupLabel">${category}</h3>`;
+   last=category;
+   return header+btn('law:'+law.key,`<span lang="he" dir="rtl">${esc(law.title)}</span><small>${countLabel(law)}</small>${icon('arrow')}`,'hit lawHit');
+ }).join(''):articles?matches.items.map(r=>btn('choose:'+r.key,`<span>${provisionTitle(r)}</span>${icon('arrow')}`,'hit')).join(''):'';
+ return `<div class="picker stack">
+ ${scope?`<div class="spread">${btn('laws',t('Back to legislation','חזרה לחוקים ולתקנות'),'subtle')}<b dir="rtl">${esc(scope.title)}</b></div>`:''}
+ <form id="search" class="sheet pad row find">
+ <label>${scope?t('Heading or keywords','כותרת או מילות מפתח'):t('Law, regulation or section heading','שם החוק, התקנות או כותרת הסעיף')}<input type="text" name="q" dir="auto" value="${esc(query)}" maxlength="100" placeholder="${scope?'חיפוש בתוך המסמך':'הקלידו שם או חלק ממנו'}"></label>
+ <label>${t('Number (optional)','מספר (לא חובה)')}<input type="text" name="section" dir="auto" value="${esc(number)}" maxlength="30" placeholder="${t('Section','סעיף או תקנה')}"></label>
+ <button type="submit" class="primary">${t('Search','חיפוש')}</button>
+ </form>
+ ${browse?btn('browse',t('Browse all laws and regulations','עיון בכל החוקים והתקנות'),'subtle browse'):''}
+ ${matches&&!matches.total?`<p class="note" role="status">${t('No matching sections. Try fewer words or clear the number.','לא נמצאו סעיפים מתאימים. נסו פחות מילים או חפשו בלי מספר.')}</p>`:''}
+ ${articles?`<div class="spread"><h2 dir="rtl">${scope?t('Choose a provision','בחירת סעיף או תקנה'):esc(groups[0].title)}</h2><small>${offset+1}–${offset+matches.items.length} ${t('of','מתוך')} ${matches.total}</small></div>`:''}
+ ${list?`<div class="resultList">${list}</div>`:''}
+ ${articles?`<div class="row">${offset?btn('page:'+(offset-20),t('Previous','הקודם')):''}
+ ${offset+20<matches.total?btn('page:'+(offset+20),t('Next','הבא')):''}</div>`:''}</div>`;
 }
-async function searchLaw(start){
+async function searchLaw(start,law=scope){
  const params=new URLSearchParams({q:query,section:number,offset:start});
+ if(law)params.set('law',law.key);
  matches=await api('/legal/sections?'+params);
- offset=start;
+ scope=law;offset=start;
 }
 const fetchSection=key=>api('/legal/sections?key='+encodeURIComponent(key));
 function operationFields(d,statute=false){
@@ -77,35 +115,34 @@ function toggleInputs(){
  if(!statute)f.opinion.required=op==='note';
 }
 document.addEventListener('change',toggleInputs);
+function citationFields(d){
+ return `<input type="hidden" name="position" value="infer">
+ <label>${t('Judgment excerpt (optional if you provide your interpretation)','קטע מפסק הדין (לא חובה אם כתבתם חוות דעת)')}
+ <textarea lang="he" name="passage" rows="4" dir="rtl" maxlength="8000">${esc(d.passage||'')}</textarea></label>
+ <label>${t('Public link for reference only (optional)','קישור פומבי למראה מקום בלבד (לא חובה)')}
+ <input type="text" name="reference" maxlength="800" dir="ltr" placeholder="https://" value="${esc(d.reference||'')}"></label>`;
+}
 function linkForm(){
  if(!selected)return lawSearch();
  const d=drafts.link,s=selected;
  if(isExample(d)&&!d.passage)return caseReview(d);
  const infer=mode.rulingAI&&(!d.position||d.position==='infer')&&!d.manual;
  const field=(name,label,hint,max)=>`<label>${label}<input dir="auto" required type="text" name="${name}" maxlength="${max}" value="${esc(d[name]||'')}" placeholder="${hint}"></label>`;
- return `<div class="grid"><section class="sheet pad stack">
- <div class="spread"><span class="label">${icon('book')} ${t('Statute · encoded draft','חקיקה · טיוטת הכלל המקודד')}</span>${d.id?'':btn('change',t('Change section','החלפת סעיף'),'subtle')}</div>
- <h2 dir="rtl">${esc(s.title)} · סעיף ${esc(s.label)}</h2>
- <blockquote lang="he" dir="rtl">${esc(s.quote)}</blockquote>
- <div class="spread">${link(s.sourceUrl,t('Hebrew source','מקור הסעיף'))}<small><bdi>${s.target}</bdi></small></div>
- ${mode.discovery?btn('discover',t('Find judgments citing this section','איתור פסקי דין המזכירים את הסעיף'),'primary'):''}
- <div class="row">${btn('related:'+s.target,t('My rulings on this section','הפסיקה שלי על סעיף זה'))}</div>
- <h3>${t('What this route establishes','מה ניתן להסיק מהמודל')}</h3>${s.target==='R2962156L47'&&he?baseline():`<p lang="en" dir="ltr">${esc(s.effect)}</p>`}
- <details><summary>${t('Limits of the draft','גבולות המודל (באנגלית)')}</summary><p dir="ltr" lang="en">${esc(s.limits)}</p></details>
- ${s.target==='R2962156L47'&&mode.gantzAI?btn('ai',t('Gantz · test a Hebrew opinion','גנז · בדיקת חוות דעת בעברית'),'primary'):''}
- ${s.target==='R2962156L47'?btn('manual',t('Review Gantz with worked examples','לבדיקה המודרכת של גנז עם דוגמאות')):''}</section>
+ return `<div class="grid">${provisionCard(s)}
  <form class="sheet" id="opinionForm"><div class="pad stack">
- <h2>${t('Case law · link a decision','פסיקה · קישור פסק דין')}</h2>
- <small>${t('Use the public citation. Omit client details, private links and unpublished material.','יש לציין אסמכתה פומבית בלבד, ללא פרטי לקוחות, קישורים פרטיים או חומר שלא פורסם.')}</small>
+ ${infer&&mode.sectionAI?interpretation(d):''}
+ <div class="spread rule"><h3>${t('Judgment supporting this interpretation','פסק הדין שעליו מבוססת הפרשנות')}</h3>
+ ${mode.sectionAI&&!d.id?btn('detach',t('Continue without a judgment','המשך ללא פסק דין'),'subtle'):''}</div>
+ <small>${t('Submitting a judgment sends the citation and opinion to the review team for checking.','בשליחה עם פסק דין, פרטי ההליך וחוות הדעת יועברו יחד לצוות הבדיקה.')}</small>
  <div class="choices">${field('court',t('Court','בית משפט'),t('Supreme Court','בית המשפט העליון'),150)}
  ${field('case',t('Case number','מספר הליך'),t('Proceeding and number','סוג הליך ומספר'),100)}</div>
  <label>${t('Decision date','תאריך ההחלטה')}<input type="date" dir="ltr" name="date" required value="${esc(d.date||'')}" max="${new Date().toISOString().slice(0,10)}"></label>
  ${field('citation',t('Judge and paragraph or page','שופט ופסקה או עמוד'),t('Name, paragraph or page','שם, מספר פסקה או עמוד'),500)}
  ${mode.rulingAI?`<div class="row">${btn('autoRuling',t('Infer from text','הסקה מהטקסט'),infer?'primary':'')}${btn('manualRuling',t('Describe the effect manually','הגדרה ידנית'),infer?'':'primary')}</div>`:''}
- ${infer?lookupNotice():''}
- ${infer?rulingFields(d)+sharingChoice(d):`${operationFields(d)}
+
+ ${infer?(mode.sectionAI?citationFields(d):rulingFields(d))+sharingChoice(d):`${operationFields(d)}
  <label>${t('Your reasoning (required for a citation only)','הנמקה (חובה בקישור ללא בדיקה)')}<textarea dir="auto" name="opinion" rows="3" maxlength="5000">${esc(d.opinion)}</textarea></label>`}</div>
- <div class="sheetEnd spread"><small>${t('Visible to you and reviewers','גלוי לך ולצוות הבדיקה')}</small><button class="primary" type="submit">${icon('lock')} ${infer?t('Propose and test an overlay','הצעה ובדיקת דוגמאות'):t('Submit privately','שליחה פרטית')}</button></div></form></div>`;
+ <div class="sheetEnd spread"><small>${t('Visible to you and reviewers','גלוי לך ולצוות הבדיקה')}</small><button class="primary" type="submit">${icon('lock')} ${infer?t('Send for review and check examples','שליחה לצוות ובדיקת דוגמאות'):t('Submit privately','שליחה פרטית')}</button></div></form></div>`;
 }
 function linkedBody(d){
  const {target,source,draft}=selected;

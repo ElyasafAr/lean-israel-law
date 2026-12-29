@@ -8,6 +8,8 @@
 
 [Choose a section](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion) or use a direct link such as [Contracts §12](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion&section=R2974734L50). Paste one proposed interpretation in Hebrew, without private facts. No ruling or citation is required. The server stores the text in the browser account, compares it with the pinned statute and checks examples in Lean. Correct and rerun as needed. **Confirm and send for review** admits the current version to the staff inbox. Revision clears confirmation. Withdrawal deletes the active opinion. Personal interpretations never create court records or change the statute.
 
+Search groups matches by title. Open the legislation, then choose a provision. The opinion form has an optional **Cite a judgment** action. It keeps the selected provision and text, adds citation fields, and explains that submitting a judgment sends that material to reviewers. The judgment can be removed before submission. The guided Land Law review is available under that provision only.
+
 The production image includes checksum-pinned Qwen3-4B-Instruct-2507 Q4_K_M weights and a CPU runtime. Only the build downloads weights. A subprocess reads one request with a limited environment, bounded context and timeout. The model proposes a structured operation. Validation checks its evidence against the text, and the typed compiler produces Lean from the validated operation and trusted draft. Ambiguous and unsupported opinions can require clarification. Lean verifies the computation only. Set INTAKE_HEBREW_MODEL to an empty value to disable the hosted AI on restart. The guided forms remain available.
 
 ## Other ways to contribute

@@ -5,6 +5,35 @@ from intake import hosted, auto_review
 
 
 class HostedLawyers(unittest.TestCase):
+    def test_section_picker_groups_legislation_and_keeps_the_selected_source(self):
+        from urllib.parse import urlencode
+        t = test_legal_opinions.TestOpinions()
+        t.setUpClass()
+        t.setUp()
+        self.addCleanup(t.doCleanups)
+
+        def search(**params):
+            return t.call("/legal/sections?" + urlencode(params))
+
+        laws = search(q="חוק ביטוח לאומי")["laws"]
+        self.assertTrue(laws[0]["title"].startswith("חוק הביטוח הלאומי"))
+        self.assertEqual(laws[0]["match"], "title")
+        children = next(group for group in laws if "(ילד נכה)" in group["title"])
+        self.assertEqual(children["match"], "related")
+        sections = search(law=children["key"])
+        self.assertEqual([group["title"] for group in sections["laws"]], [children["title"]])
+        self.assertEqual(sections["total"], children["count"])
+        self.assertEqual(sections["items"][0]["key"], "R2931572L9")
+        self.assertEqual(search(law=children["key"], section="תקנה 2א")["items"][0]["key"],
+                         "R2931572L57")
+        selected = search(key="R2931572L9")
+        self.assertEqual(selected["heading"], "1. הגדרות")
+        self.assertEqual(selected["title"], children["title"])
+        self.assertTrue(selected["excerpt"][0].startswith(selected["quote"]))
+        self.assertEqual(len(selected["excerpt"]), 6)
+        self.assertEqual(search(q="R2974734L50")["items"][0]["key"], "R2974734L50")
+        t.call("/legal/sections?law=unknown", status=404)
+
     def test_one_time_reviewer(self):
         from pathlib import Path
         import tempfile
