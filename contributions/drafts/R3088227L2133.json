@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L2133:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "יוקפאו הליכים נגד החברה",
+  "effect": "Upon a winding-up order, proceedings against the company are frozen unless the court ordered otherwise.",
+  "limits": "Covers only the freeze in clause (2). The listed proceedings come from section 29(1) and (3) to (5) of the Insolvency and Financial Recovery Law, which this draft does not reproduce, so whether a given proceeding is covered is an external input (proceedingCovered). The court may order otherwise for all proceedings or some of them (courtExempted). Clause (2) carves out realization of a fixed charge and crystallization of a floating charge made before the order, and transfer of possession of property subject to retention of title; the draft models only the pre-order secured-enforcement carve-out, not the title-retention carve-out. Sections 31(a) and 32 of the Insolvency Law apply with modifications, which are not analyzed. The trustee appointment in clause (1) and the rules for winding-up orders in sections 342 to 342ט are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "windingOrderGiven": "Bool",
+    "proceedingCovered": "Bool",
+    "courtExempted": "Bool",
+    "securedEnforcementPreOrder": "Bool"
+  },
+  "when": "windingOrderGiven and proceedingCovered and not courtExempted and not securedEnforcementPreOrder",
+  "requires": "windingOrderGiven",
+  "examples": [
+    {
+      "input": {
+        "windingOrderGiven": true,
+        "proceedingCovered": true,
+        "courtExempted": false,
+        "securedEnforcementPreOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "windingOrderGiven": false,
+        "proceedingCovered": true,
+        "courtExempted": false,
+        "securedEnforcementPreOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingOrderGiven": true,
+        "proceedingCovered": true,
+        "courtExempted": true,
+        "securedEnforcementPreOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingOrderGiven": true,
+        "proceedingCovered": true,
+        "courtExempted": false,
+        "securedEnforcementPreOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingOrderGiven": true,
+        "proceedingCovered": false,
+        "courtExempted": false,
+        "securedEnforcementPreOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingOrderGiven": true,
+        "proceedingCovered": true,
+        "courtExempted": true,
+        "securedEnforcementPreOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "windingOrderGiven": true,
+        "proceedingCovered": true,
+        "courtExempted": false,
+        "securedEnforcementPreOrder": false
+      },
+      "supports": true
+    }
+  ]
+}
