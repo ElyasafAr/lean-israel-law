@@ -1,0 +1,97 @@
+{
+  "source": "R2977122L67:a17ac3cad69a8a61003c2648ae15a239fd5127681316cf91a9a74ef3732aee05",
+  "quote": "פעולה מן המנויות בסעיף זה שנעשתה בלי אישור בית המשפט - בטלה",
+  "effect": "A self-dealing act by a trustee done without court approval is void under §13(ה), unless the exception applies.",
+  "limits": "Assumes the act has already been classified as one of the kinds described in §13(א) (acquiring trust property or a right in it for the trustee or a relative, deriving other benefit from the trust, or acting in conflict with the trust). The draft does not decide that classification. 'courtApproved' is read as the advance approval described in §13(ג), since §13(ה) says only 'without court approval'. The exception is read as: the act was done for consideration, the counterparty is not the trustee's spouse, parent, grandparent, child, sibling, or the spouse of one of them (§13(ב)(1)-(2)), and the counterparty acted in good faith. Partners and companies under §13(ב)(4)-(5) are therefore not excluded from the exception. 'For consideration' is taken as a yes/no fact; adequacy of the price is not checked. The draft does not model §14 (the court's power to annul transactions with third parties), §15, §13(ד), or the restitution consequences of voidness. Good faith is taken as a given input, not tested. A failed test leaves other grounds open.",
+  "facts": {
+    "selfDealingAct": "Bool",
+    "courtApproved": "Bool",
+    "forValue": "Bool",
+    "counterpartyFamilyCore": "Bool",
+    "counterpartyGoodFaith": "Bool"
+  },
+  "when": "selfDealingAct and not courtApproved and not (forValue and not counterpartyFamilyCore and counterpartyGoodFaith)",
+  "requires": "selfDealingAct",
+  "examples": [
+    {
+      "input": {
+        "selfDealingAct": true,
+        "courtApproved": false,
+        "forValue": false,
+        "counterpartyFamilyCore": false,
+        "counterpartyGoodFaith": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "selfDealingAct": true,
+        "courtApproved": true,
+        "forValue": false,
+        "counterpartyFamilyCore": false,
+        "counterpartyGoodFaith": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "selfDealingAct": false,
+        "courtApproved": false,
+        "forValue": false,
+        "counterpartyFamilyCore": false,
+        "counterpartyGoodFaith": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "selfDealingAct": true,
+        "courtApproved": false,
+        "forValue": true,
+        "counterpartyFamilyCore": false,
+        "counterpartyGoodFaith": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "selfDealingAct": true,
+        "courtApproved": false,
+        "forValue": true,
+        "counterpartyFamilyCore": true,
+        "counterpartyGoodFaith": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "selfDealingAct": true,
+        "courtApproved": false,
+        "forValue": true,
+        "counterpartyFamilyCore": false,
+        "counterpartyGoodFaith": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "selfDealingAct": true,
+        "courtApproved": false,
+        "forValue": false,
+        "counterpartyFamilyCore": false,
+        "counterpartyGoodFaith": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "selfDealingAct": true,
+        "courtApproved": true,
+        "forValue": true,
+        "counterpartyFamilyCore": false,
+        "counterpartyGoodFaith": true
+      },
+      "supports": false
+    }
+  ]
+}
