@@ -1369,6 +1369,28 @@ for (const language of ["he", "en"]) {
 }
 
 for (const language of ["he", "en"]) {
+  test(language + " risk report distinguishes witnesses from hypotheses", async t => {
+    const p = await open(t, language, "consequences.html?risk=gapLiftEndpoint");
+    const panel = p.locator("#audit-risk-cases");
+    await panel.locator("details[open]").waitFor();
+    assert.match(await panel.innerText(),/gapLiftBands/);
+    assert.match(await p.innerText("#audit-risk-summary"),/146/);
+    for (const [index,proof] of [[1,"leaseSecurityTotal"],[2,"shiftBounds"],[3,"cycleGrantElection"]]) {
+      await p.locator("#audit-risk-tabs button").nth(index).click();
+      assert.ok((await panel.innerText()).includes(proof));
+    }
+    await checkLayout(p);
+    for (const [value,n] of [["riskFact","4,897"],["riskBack","496"],["riskCycle","655"],["riskDuty","1,522"],["riskSplit","3,456"],["riskGap","123"]]) {
+      await p.selectOption("#audit-filter",value);
+      assert.ok((await p.innerText("#audit-count")).endsWith(n));
+    }
+    await p.fill("#audit-search","R3098661L6024");
+    await p.locator("#audit-list > details > summary").first().click();
+    await p.locator("#audit-list pre").filter({hasText:"RiskGaps.lean"}).first().waitFor();
+    assert.match(await p.innerText("#audit-list"),/2499 → 2500 → 2501/);
+    await checkLayout(p);
+  });
+
   test(language + " overlap decisions link to independent controls and priority witnesses", async t => {
     const p = await open(t, language, "consequences.html?overlap=1785");
     const panel = p.locator("#audit-overlap-list");
