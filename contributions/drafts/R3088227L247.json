@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L247:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לשנות את ההוראות הקבועות בתקנונה בהחלטה שנתקבלה באסיפה הכללית ברוב של שבעים וחמישה אחוזים מן המשתתפים בהצבעה, למעט הנמנעים, או ברוב אחר אם נקבע בתזכיר החברה או בתקנונה;",
+  "effect": "For a company incorporated before this law took effect, a 75% majority of participating votes, excluding abstentions, at a general meeting suffices to amend the articles, when neither the memorandum nor the articles set another majority.",
+  "limits": "Covers only clause (3) of §24 and only companies incorporated before the law's commencement. Assumes 'שבעים וחמישה אחוזים' means 75% and that the vote is a general-meeting decision. Abstentions are excluded from the denominator, as the text states. The 'or another majority' alternative is treated as displacing the 75% default only when the memorandum or articles actually set one; the content of any such majority is not evaluated. Quorum, class votes, notice, court or registrar requirements, and any rule in §20(b) or the Companies Ordinance are omitted. Clauses (1), (2), (4) and (5) are not used. A failed test leaves other grounds for amending articles open.",
+  "facts": {
+    "incorporatedBeforeEffectiveDate": "Bool",
+    "generalMeetingDecision": "Bool",
+    "noOtherMajoritySet": "Bool",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat"
+  },
+  "when": "incorporatedBeforeEffectiveDate and generalMeetingDecision and noOtherMajoritySet and votesFor * 100 >= (votesFor + votesAgainst) * 75 and votesFor > 0",
+  "requires": "votesFor > 0",
+  "examples": [
+    {
+      "input": {
+        "incorporatedBeforeEffectiveDate": true,
+        "generalMeetingDecision": true,
+        "noOtherMajoritySet": true,
+        "votesFor": 3,
+        "votesAgainst": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incorporatedBeforeEffectiveDate": true,
+        "generalMeetingDecision": true,
+        "noOtherMajoritySet": true,
+        "votesFor": 2,
+        "votesAgainst": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incorporatedBeforeEffectiveDate": true,
+        "generalMeetingDecision": true,
+        "noOtherMajoritySet": true,
+        "votesFor": 5,
+        "votesAgainst": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "incorporatedBeforeEffectiveDate": true,
+        "generalMeetingDecision": false,
+        "noOtherMajoritySet": true,
+        "votesFor": 3,
+        "votesAgainst": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incorporatedBeforeEffectiveDate": false,
+        "generalMeetingDecision": true,
+        "noOtherMajoritySet": true,
+        "votesFor": 3,
+        "votesAgainst": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incorporatedBeforeEffectiveDate": true,
+        "generalMeetingDecision": true,
+        "noOtherMajoritySet": false,
+        "votesFor": 3,
+        "votesAgainst": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "incorporatedBeforeEffectiveDate": true,
+        "generalMeetingDecision": true,
+        "noOtherMajoritySet": true,
+        "votesFor": 0,
+        "votesAgainst": 0
+      },
+      "supports": false
+    }
+  ]
+}
