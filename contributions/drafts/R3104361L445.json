@@ -1,0 +1,97 @@
+{
+  "source": "R3104361L445:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "לא יחזיק תאגיד בנקאי או תאגיד החזקה בנקאית יותר מעשרה אחוזים מסוג מסויים של אמצעי השליטה בתאגיד חוץ שאילו ניהל עסקים בישראל היה חייב ברשיון לפי חוק זה, אלא על פי היתר שנתן הנגיד לאחר התייעצות בועדת הרשיונות",
+  "effect": "Without a Governor's permit, this holding of more than 10% of a class of control instruments is not allowed.",
+  "limits": "Models only the §31(a) prohibition and the permit route. Penalties, the §33 revocation duty and the forced sale are not modeled. 'Would need a license if it operated in Israel' is a hypothetical test, taken here as a given input. exemptOverseasBankCase lumps the §31(b) exemption (overseas bank target, or a holding corporation controlling only overseas banks) into one fact, so the scope of that exemption is not checked. Assumes percentHeld is the share of a single class of control instruments; the per-class rule and the definitions of control and holding are in other sections not modeled. The Governor's consultation with the licensing committee is not modeled. Based on source line 446 only; amendment history in the Wikisource header is not verified.",
+  "facts": {
+    "holderIsBankingEntity": "Bool",
+    "targetWouldNeedLicense": "Bool",
+    "percentHeld": "Nat",
+    "governorPermit": "Bool",
+    "exemptOverseasBankCase": "Bool"
+  },
+  "when": "holderIsBankingEntity and targetWouldNeedLicense and percentHeld > 10 and not governorPermit and not exemptOverseasBankCase",
+  "requires": "percentHeld > 10",
+  "examples": [
+    {
+      "input": {
+        "holderIsBankingEntity": true,
+        "targetWouldNeedLicense": true,
+        "percentHeld": 12,
+        "governorPermit": false,
+        "exemptOverseasBankCase": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderIsBankingEntity": true,
+        "targetWouldNeedLicense": true,
+        "percentHeld": 10,
+        "governorPermit": false,
+        "exemptOverseasBankCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingEntity": true,
+        "targetWouldNeedLicense": true,
+        "percentHeld": 11,
+        "governorPermit": true,
+        "exemptOverseasBankCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingEntity": false,
+        "targetWouldNeedLicense": true,
+        "percentHeld": 20,
+        "governorPermit": false,
+        "exemptOverseasBankCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingEntity": true,
+        "targetWouldNeedLicense": false,
+        "percentHeld": 20,
+        "governorPermit": false,
+        "exemptOverseasBankCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingEntity": true,
+        "targetWouldNeedLicense": true,
+        "percentHeld": 50,
+        "governorPermit": false,
+        "exemptOverseasBankCase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingEntity": true,
+        "targetWouldNeedLicense": true,
+        "percentHeld": 5,
+        "governorPermit": false,
+        "exemptOverseasBankCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderIsBankingEntity": true,
+        "targetWouldNeedLicense": true,
+        "percentHeld": 30,
+        "governorPermit": true,
+        "exemptOverseasBankCase": false
+      },
+      "supports": false
+    }
+  ]
+}
