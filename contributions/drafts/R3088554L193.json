@@ -1,0 +1,70 @@
+{
+  "source": "R3088554L193:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "עובד הרשות שפרש לא יהיה רשאי לעסוק במסחר בניירות ערך, הן על חשבונו והן על חשבון אחרים, כל עוד לא עברו שלושה חודשים מיום פרישתו",
+  "effect": "A former Authority employee may not trade securities for own or others' account within three months of leaving, absent a chair permit.",
+  "limits": "Covers only the trading ban in subsection (ה). Assumes the person is a former employee of the Authority as defined in the wider Act, which this draft does not check. Ignores the chair's permit procedure, which the quote omits (the permit condition is modeled as a fact). Months are counted as whole months, so the exact three-month boundary is approximated. Does not cover the separate restrictions in §10א(ג) or (ד), or §10ב and §10ג. Does not verify that the Securities Law text has not been amended since the pinned revision.",
+  "facts": {
+    "isFormerEmployee": "Bool",
+    "proposedSecuritiesTrade": "Bool",
+    "monthsSinceExit": "Nat",
+    "permitGranted": "Bool"
+  },
+  "when": "isFormerEmployee and proposedSecuritiesTrade and monthsSinceExit < 3 and not permitGranted",
+  "requires": "proposedSecuritiesTrade",
+  "examples": [
+    {
+      "input": {
+        "isFormerEmployee": true,
+        "proposedSecuritiesTrade": true,
+        "monthsSinceExit": 2,
+        "permitGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFormerEmployee": true,
+        "proposedSecuritiesTrade": true,
+        "monthsSinceExit": 3,
+        "permitGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFormerEmployee": true,
+        "proposedSecuritiesTrade": true,
+        "monthsSinceExit": 0,
+        "permitGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFormerEmployee": true,
+        "proposedSecuritiesTrade": true,
+        "monthsSinceExit": 1,
+        "permitGranted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFormerEmployee": false,
+        "proposedSecuritiesTrade": true,
+        "monthsSinceExit": 1,
+        "permitGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFormerEmployee": true,
+        "proposedSecuritiesTrade": false,
+        "monthsSinceExit": 1,
+        "permitGranted": false
+      },
+      "supports": false
+    }
+  ]
+}
