@@ -1,0 +1,97 @@
+{
+  "source": "R3099011L2576:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "(א) חמש עשרה הדקות האחרונות של כל ישיבת מועצה מן המניין יוקדשו לנאומים מהמקום של חברי המועצה; משכו של כל נאום לא יעלה על דקה לכל חבר מועצה ולא יותר משלוש דקות לכל סיעה.",
+  "effect": "משך הנאום אינו חורג מן המגבלות לחבר המועצה ולסיעתו.",
+  "limits": "נבדק סעיף קטן (א) בלבד. floorSpeechInRegularMeeting מציין שמדובר בנאום מהמקום של חבר מועצה, ברבע השעה האחרון של ישיבה מן המניין. memberSeconds הוא סך השניות שבהן נאם אותו חבר בישיבה, ו-factionSeconds סך השניות שבהן נאמו בה כל חברי סיעתו, והוא בתוכן. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "floorSpeechInRegularMeeting": "Bool",
+    "memberSeconds": "Nat",
+    "factionSeconds": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "floorSpeechInRegularMeeting and (memberSeconds >= 1 and memberSeconds <= 60 and factionSeconds >= memberSeconds and factionSeconds <= 180) and not otherArrangement",
+  "requires": "floorSpeechInRegularMeeting",
+  "examples": [
+    {
+      "input": {
+        "floorSpeechInRegularMeeting": true,
+        "memberSeconds": 60,
+        "factionSeconds": 180,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "floorSpeechInRegularMeeting": false,
+        "memberSeconds": 60,
+        "factionSeconds": 180,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "floorSpeechInRegularMeeting": true,
+        "memberSeconds": 60,
+        "factionSeconds": 180,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "floorSpeechInRegularMeeting": true,
+        "memberSeconds": 61,
+        "factionSeconds": 180,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "floorSpeechInRegularMeeting": true,
+        "memberSeconds": 60,
+        "factionSeconds": 181,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "floorSpeechInRegularMeeting": true,
+        "memberSeconds": 60,
+        "factionSeconds": 60,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "floorSpeechInRegularMeeting": true,
+        "memberSeconds": 60,
+        "factionSeconds": 59,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "floorSpeechInRegularMeeting": true,
+        "memberSeconds": 1,
+        "factionSeconds": 180,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "floorSpeechInRegularMeeting": true,
+        "memberSeconds": 0,
+        "factionSeconds": 180,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
