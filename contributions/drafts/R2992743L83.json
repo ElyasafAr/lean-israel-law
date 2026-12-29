@@ -1,0 +1,71 @@
+{
+  "source": "R2992743L83:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "נפטר המועמד לפני יום הבחירות, יוחזר הערבון לנותנו",
+  "effect": "The deposit is returned to the person who gave it.",
+  "limits": "Covers only the case where the candidate died before election day. Does not state when the refund is paid. Does not decide the case where the candidate dies on or after election day. Assumes the deposit was given under §8. Does not resolve whether §8(ב) or §8(ד) could also apply to the same deposit. Those sections concern candidates who were approved and then withdrew, or who received under 10% of valid votes, so they are not expected to conflict with a candidate who died before election day, but this is an interpretation and not stated in the text. The fact diedBeforeElectionDay is kept separate from candidateDied because the text turns on timing relative to election day. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "candidateDied": "Bool",
+    "diedBeforeElectionDay": "Bool",
+    "depositAmount": "Nat"
+  },
+  "when": "candidateDied and diedBeforeElectionDay and depositAmount > 0",
+  "requires": "depositAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "candidateDied": true,
+        "diedBeforeElectionDay": true,
+        "depositAmount": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateDied": true,
+        "diedBeforeElectionDay": true,
+        "depositAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateDied": true,
+        "diedBeforeElectionDay": false,
+        "depositAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateDied": true,
+        "diedBeforeElectionDay": true,
+        "depositAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateDied": false,
+        "diedBeforeElectionDay": false,
+        "depositAmount": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateDied": false,
+        "diedBeforeElectionDay": false,
+        "depositAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateDied": false,
+        "diedBeforeElectionDay": true,
+        "depositAmount": 1000
+      },
+      "supports": false
+    }
+  ]
+}
