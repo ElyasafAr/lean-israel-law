@@ -81,7 +81,7 @@ class PublishedAudit(unittest.TestCase):
                          dict(exclusive=3,blocked=2))
         # A historical draft also participates in one new issue.
         projected = [atom for k in added for mode,atom in data["rules"][k]["conclusions"]]
-        self.assertEqual(sum(not a.startswith(("xplan.","xlaw.","ydeep.","zwave.","zfocus.","zsame.", "zcross.")) for a in projected), 215)
+        self.assertEqual(sum(not a.startswith(("xplan.","xlaw.","ydeep.","zwave.","zfocus.","zsame.", "zcross.", "zlegal.")) for a in projected), 215)
         self.assertEqual(data["extension"]["pairs"], list(range(167,606)))
         self.assertEqual(data["extension"]["additional"], 417)
         before = {k for p in data["pairs"][:606] for k in p["keys"]}
@@ -127,7 +127,7 @@ class PublishedAudit(unittest.TestCase):
         self.assertEqual(data["summary"]["opposed_rules"],1176+data["investigation"]["additional"])
         self.assertEqual(Counter(p["verdict"] for p in data["pairs"][167:606]),
                          dict(exclusive=368,blocked=71))
-        self.assertEqual(sum(not atom.startswith(("zjoin.","xplan.","xlaw.","ydeep.","zwave.","zfocus.","zsame.", "zcross.")) for atom in projected), update["effects"])
+        self.assertEqual(sum(not atom.startswith(("zjoin.","xplan.","xlaw.","ydeep.","zwave.","zfocus.","zsame.", "zcross.", "zlegal.")) for atom in projected), update["effects"])
         changed = {tuple(p["keys"]): p["verdict"] for p in data["pairs"][:89]
                    if not added.isdisjoint(p["keys"])}
         self.assertEqual(changed, {

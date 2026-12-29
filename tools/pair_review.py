@@ -134,16 +134,121 @@ theorem creditScope30325 (collection : Bool) (sent day : Nat) :
 """)
 
 
+def legal_checks(parsed, code):
+    """Test narrow legal readings separately from the original name-matching screen."""
+    a, da, ordinary = parsed["R2966242L58"]
+    b, db, completion = parsed["R2966242L61"]
+    n = b["agreedAdvances"]
+    s = z3.Solver()
+    s.add(*da, *db, b["specificJob"], b["jobDays"] > 14, b["jobDays"] < 28,
+          a["agreedAdvances"] == n, z3.Not(a["otherDateAgreed"]),
+          z3.Not(a["stoppedBeingEmployed"]), z3.Not(a["employedWholeMonth"]))
+    # Original consideration is for one job. The only route into §10 in
+    # this scenario is the second sentence of §11. One advance is left open.
+    basis = a["hourDayWeekOrOutput"] == (n == 0)
+    require(s.check(basis, n != 1, z3.Or(ordinary != (n == 0), completion != (n >= 2))) == z3.unsat,
+            "Unexpected wage route")
+    require(s.check(basis, b["jobDays"] == 15, n == 0, ordinary, z3.Not(completion)) == z3.sat and
+            s.check(basis, b["jobDays"] == 15, n == 2, completion, z3.Not(ordinary)) == z3.sat and
+            s.check(b["jobDays"] == 15, n == 2, ordinary, completion) == z3.sat,
+            "Missing wage branch or unbound control")
+    # Interpretation Law §§1,5 are a sensitivity test, not a change to §11.
+    x, _, defaults = parsed["R2934042L12"]
+    y, _, plural = parsed["R2934042L58"]
+    blocked = z3.Or(x["overridingProvision"], x["contextConflict"])
+    s.add(n == 1, b["jobDays"] == 15, x["enactment"], z3.Not(x["administrativeDirection"]),
+          y["defaultsApply"] == defaults, z3.Not(y["singularWording"]), z3.Not(y["pluralReferent"]))
+    require(s.check(completion) == z3.unsat and s.check(plural == blocked) == z3.unsat and
+            s.check(plural) == z3.sat and s.check(z3.Not(plural)) == z3.sat,
+            "Single-advance interpretation controls failed")
+    paid, d10, d11 = z3.Ints("paid d10 d11")
+    bound = z3.If(d10 <= d11, d10, d11)
+    s = z3.Solver()
+    s.add(paid >= 0, d10 >= 0, d11 >= 0)
+    require(s.check((paid <= bound) != z3.And(paid <= d10, paid <= d11)) == z3.unsat and
+            s.check(paid == bound, z3.Or(paid > d10, paid > d11)) == z3.unsat,
+            "Early payment sensitivity failed")
+
+    # Day keys are ordered YYYYMMDD values. Do not use them as elapsed days.
+    # §77 gives six calendar months from 26 July 2026. Neither §30 nor §73
+    # is among the deferred exceptions. The 2025 order replaces the 2025 date.
+    _, da, request = parsed["R3039498L489"]
+    notice, db, collection = parsed["R3099043L289"]
+    date = z3.Int("requestDate")
+    starts, ends = 20270412, 20270126
+    s = z3.Solver()
+    s.add(*da, *db, date >= 0)
+    require(s.check(date >= starts, date < ends) == z3.unsat and
+            s.check(request, date >= starts, date < ends) == z3.unsat,
+            "Section 37 has a possible in-force day")
+    # Vary each date separately. These counterfactuals are not dates of legal operation.
+    s.add(notice["noticeSent"], notice["noticeDay"] == 0, notice["actionDay"] == 14)
+    require(s.check(request, collection, date == starts, date < 20270413) == z3.sat and
+            s.check(request, collection, date == 20270125, date >= 20250412, date < ends) == z3.sat,
+            "Missing credit timing controls")
+    code.append("""
+-- One fixed-price job, entirely within a partial month of employment.
+-- The basis flag represents deemed output pay, not a second compensation term.
+theorem wageRoutes6061 (days n : Nat) (lo : 14 < days) (_hi : days < 28) (_scope : n ≠ 1) :
+    (Draft.R2966242L58.supports (decide (n = 0)) false false false n = true ↔ n = 0) ∧
+    (Draft.R2966242L61.supports true days n = true ↔ 2 ≤ n) ∧
+    (n = 0 ∨ 2 ≤ n) := by
+  simp [Draft.R2966242L58.supports, Draft.R2966242L61.supports, lo]
+  omega
+
+theorem wageControls6061 :
+    Draft.R2966242L58.supports true false false false 0 = true ∧
+    Draft.R2966242L61.supports true 15 0 = false ∧
+    Draft.R2966242L58.supports false false false false 2 = false ∧
+    Draft.R2966242L61.supports true 15 2 = true := by decide +kernel
+
+-- One advance fails the sufficient draft test. Check the distinct question
+-- whether the Interpretation Law allows reading a plural as including one.
+theorem singleAdvance6061 (contrary context : Bool) :
+    Draft.R2966242L61.supports true 15 1 = false ∧
+    (Draft.R2934042L58.supports (Draft.R2934042L12.supports true false contrary context)
+      false false = true ↔ contrary = false ∧ context = false) := by
+  cases contrary <;> cases context <;> decide +kernel
+
+-- Only if both obligations are upper bounds for the same payable amount.
+theorem wageDeadlines6061 (paid d10 d11 : Nat) :
+    (paid ≤ min d10 d11 ↔ paid ≤ d10 ∧ paid ≤ d11) ∧
+    (min d10 d11 ≤ d10 ∧ min d10 d11 ≤ d11) := by omega
+
+def datedRequest30325 (startDate repealDate day : Nat) (company late notice exempt : Bool) : Bool :=
+  decide (startDate ≤ day ∧ day < repealDate) &&
+  Draft.R3039498L489.supports company late notice exempt
+
+theorem creditWindow30325 (day : Nat) : ¬ (20270412 ≤ day ∧ day < 20270126) := by omega
+
+theorem creditUnavailable30325 (day : Nat) (company late notice exempt : Bool) :
+    datedRequest30325 20270412 20270126 day company late notice exempt = false := by
+  simp [datedRequest30325, creditWindow30325]
+
+-- Both original predicates can hold if the date restrictions are relaxed.
+-- Consumer notice and credit notice are independent. The consumer clock uses
+-- relative days, with notice at day 0 and the hypothetical action on day 14.
+theorem creditControls30325 :
+    Draft.R3099043L289.supports true false true true false true 0 14 = true ∧
+    datedRequest30325 20250412 20270126 20270125 true true true false = true ∧
+    datedRequest30325 20270412 20270413 20270412 true true true false = true ∧
+    datedRequest30325 20270412 20270126 20270125 true true true false = false ∧
+    datedRequest30325 20270412 20270126 20270126 true true true false = false ∧
+    datedRequest30325 20270412 20270126 20270412 true true true false = false := by decide +kernel
+""")
+
+
 def verify(queue, destination):
     drafts, packets = read_all()
     code = [(ROOT/"tools/Consequences.lean").read_text(), "namespace PairReview"]
     parsed = {}
-    for key in sorted({k for p in queue.values() for k in p["keys"]}):
+    for key in sorted({k for p in queue.values() for k in p["keys"]} | {"R2934042L12","R2934042L58"}):
         parsed[key] = terms(key, drafts[key])
         code.extend(compile_rule(key, packets[key], drafts[key]).splitlines()[:2])
         code.append(f"end Draft.{key}")
     results = {i:countercheck(row, drafts, parsed, code) for i,row in queue.items()}
     sensitivity(parsed, code)
+    legal_checks(parsed, code)
     code.append("end PairReview\nend Consequences")
     destination.mkdir(exist_ok=True, parents=True)
     path = destination/"PairReview.lean"
@@ -184,7 +289,7 @@ def integrate(payload, candidates, refs, destination):
             reviewed.add(p["atom"])
             row["pair"] = p["id"]
         else:
-            require(note["decision"] in ("separate","scope","unresolved"), f"Missing projection {i}")
+            require(note["decision"] in ("separate","scope","unresolved","timing"), f"Missing projection {i}")
         rows.append(row)
     require(reviewed == added.keys() and len(reviewed) == len(payload["pairs"])-1156,
             "Unreviewed projections")
