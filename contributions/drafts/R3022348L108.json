@@ -1,0 +1,95 @@
+{
+  "source": "R3022348L108:dcf8394904b47e4598c0fb42b393f029e28d55535a37bfbfe43a2bb3451d80c6",
+  "quote": "עובד שבמהלך התקופה הקובעת נעדר מהעבודה או לא ביצע את העבודה, בימים שבהם היו מקום עבודתו או מקום מגוריו באזור הגבלה, ישלם לו מעסיקו",
+  "effect": "The employer must pay wages for the absence under section 13(a).",
+  "limits": "The amount and the test for absence are set by the restricted-area wage agreement, which this text does not reproduce; absentOrNotWorking is an external judgment. The defined period is set in section 12 and is 12 July to 14 August 2006 per line 105 of the source, extendable under section 16; inDefinedPeriod is an input. coveredByWageAgreement models the section 12 exclusion from 'employee' (those under the restricted-area wage agreement are outside this rule). otherCollectiveAgreementApplies models subsection (b) in simplified form: a signed collective agreement not made by the New General Histadrut, covering the matter during the period in whole or part, displaces (a); partial coverage is treated as full. calledToEmergencyService models the section 17 exclusion. Not modeled: the payment timing under the Wage Protection Law, the vacation-day reduction, the section 15 override of other laws, the section 14 budget-law saving, and subsection (c). A failed test leaves other grounds open.",
+  "facts": {
+    "inDefinedPeriod": "Bool",
+    "absentOrNotWorking": "Bool",
+    "homeOrWorkInRestrictedArea": "Bool",
+    "coveredByWageAgreement": "Bool",
+    "otherCollectiveAgreementApplies": "Bool",
+    "calledToEmergencyService": "Bool"
+  },
+  "when": "inDefinedPeriod and absentOrNotWorking and homeOrWorkInRestrictedArea and not coveredByWageAgreement and not otherCollectiveAgreementApplies and not calledToEmergencyService",
+  "requires": "inDefinedPeriod",
+  "examples": [
+    {
+      "input": {
+        "inDefinedPeriod": true,
+        "absentOrNotWorking": true,
+        "homeOrWorkInRestrictedArea": true,
+        "coveredByWageAgreement": false,
+        "otherCollectiveAgreementApplies": false,
+        "calledToEmergencyService": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inDefinedPeriod": false,
+        "absentOrNotWorking": true,
+        "homeOrWorkInRestrictedArea": true,
+        "coveredByWageAgreement": false,
+        "otherCollectiveAgreementApplies": false,
+        "calledToEmergencyService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inDefinedPeriod": true,
+        "absentOrNotWorking": false,
+        "homeOrWorkInRestrictedArea": true,
+        "coveredByWageAgreement": false,
+        "otherCollectiveAgreementApplies": false,
+        "calledToEmergencyService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inDefinedPeriod": true,
+        "absentOrNotWorking": true,
+        "homeOrWorkInRestrictedArea": false,
+        "coveredByWageAgreement": false,
+        "otherCollectiveAgreementApplies": false,
+        "calledToEmergencyService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inDefinedPeriod": true,
+        "absentOrNotWorking": true,
+        "homeOrWorkInRestrictedArea": true,
+        "coveredByWageAgreement": true,
+        "otherCollectiveAgreementApplies": false,
+        "calledToEmergencyService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inDefinedPeriod": true,
+        "absentOrNotWorking": true,
+        "homeOrWorkInRestrictedArea": true,
+        "coveredByWageAgreement": false,
+        "otherCollectiveAgreementApplies": true,
+        "calledToEmergencyService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inDefinedPeriod": true,
+        "absentOrNotWorking": true,
+        "homeOrWorkInRestrictedArea": true,
+        "coveredByWageAgreement": false,
+        "otherCollectiveAgreementApplies": false,
+        "calledToEmergencyService": true
+      },
+      "supports": false
+    }
+  ]
+}
