@@ -1,0 +1,189 @@
+{
+  "source": "R3099013L538:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "ציווה רשם ההוצאה לפועל לעקל את רכבו של החייב, והיה הרכב חונה ברשות הרבים, יעוקל הרכב, ובלבד שמתקיים המפורט להלן, לפי העניין:\n: (1) הרכב חונה סמוך לחצריו של החייב;\n: (2) אם הרכב אינו חונה סמוך לחצריו של החייב - מתקיימים תנאים אלה:\n:: (א) לעיקול קדם עיקול ברישום של הרכב במשרד הרישוי והומצאה לחייב הודעה על כך; מישכן החייב את הרכב כערובה לחיוב שבשלו הוטל העיקול - לא תחול הדרישה האמורה;\n:: (ב) מנהל לשכת הוצאה לפועל עשה מאמץ ממשי להודיע, סמוך לפני העיקול, לחייב, ואם הוא תאגיד - למי שנוהג דרך קבע ברכב, לבא כוחו של החייב או למשרד הרשות של התאגיד, על הכוונה לעקל את הרכב;\n:: (ג) הרכב אינו רשום כרכב של נכה על פי הרישום במשרד הרישוי.",
+  "effect": "הרכב החונה ברשות הרבים יעוקל לפי צו הרשם.",
+  "limits": "registrarOrderedAttachment מציין שרשם ההוצאה לפועל ציווה לעקל את הרכב, שהוא רכבו של החייב. parkedInPublicDomain מציין שהרכב חונה ברשות הרבים. nearDebtorPremises מציין שהוא חונה סמוך לחצריו של החייב; אז די בכך. אם אינו סמוך, נדרשים כל אלה: עיקול קודם ברישום במשרד הרישוי, המסומן ב-earlierRegistryAttachment, שהודעה עליו הומצאה לחייב, כמסומן ב-registryNoticeServed, או רכב שהחייב מישכן כערובה לחיוב שבשלו הוטל העיקול, כמסומן ב-pledgedForThisCharge; מאמץ ממשי של מנהל הלשכה להודיע, סמוך לפני העיקול, למי שנקבע בפסקה (2)(ב), כמסומן ב-realEffortToNotify; ושהרכב אינו רשום כרכב של נכה, רישום שמסומן ב-registeredAsDisabledVehicle. הפטור מעיקול לפי סעיף 22 מסומן ב-otherArrangement. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "registrarOrderedAttachment": "Bool",
+    "parkedInPublicDomain": "Bool",
+    "nearDebtorPremises": "Bool",
+    "earlierRegistryAttachment": "Bool",
+    "registryNoticeServed": "Bool",
+    "pledgedForThisCharge": "Bool",
+    "realEffortToNotify": "Bool",
+    "registeredAsDisabledVehicle": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "registrarOrderedAttachment and parkedInPublicDomain and (nearDebtorPremises or (((earlierRegistryAttachment and registryNoticeServed) or pledgedForThisCharge) and realEffortToNotify and not registeredAsDisabledVehicle)) and not otherArrangement",
+  "requires": "registrarOrderedAttachment",
+  "examples": [
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": true,
+        "registryNoticeServed": true,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": true,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": false,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": true,
+        "registryNoticeServed": true,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": true,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": false,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": true,
+        "registryNoticeServed": true,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": true,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": true,
+        "registryNoticeServed": true,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": true,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": false,
+        "registryNoticeServed": true,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": true,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": true,
+        "registryNoticeServed": false,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": true,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": false,
+        "registryNoticeServed": false,
+        "pledgedForThisCharge": true,
+        "realEffortToNotify": true,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": true,
+        "registryNoticeServed": true,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": false,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": true,
+        "registryNoticeServed": true,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": true,
+        "registeredAsDisabledVehicle": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": true,
+        "earlierRegistryAttachment": false,
+        "registryNoticeServed": false,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": false,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": true,
+        "earlierRegistryAttachment": true,
+        "registryNoticeServed": true,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": true,
+        "registeredAsDisabledVehicle": true,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarOrderedAttachment": true,
+        "parkedInPublicDomain": true,
+        "nearDebtorPremises": false,
+        "earlierRegistryAttachment": false,
+        "registryNoticeServed": false,
+        "pledgedForThisCharge": false,
+        "realEffortToNotify": false,
+        "registeredAsDisabledVehicle": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
