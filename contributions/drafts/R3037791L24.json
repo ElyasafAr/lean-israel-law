@@ -1,0 +1,79 @@
+{
+  "source": "R3037791L24:dffd408893b4652450f95795ce91dc96b80a3d658eef14670d948ad131284de5",
+  "quote": "בתובענה על תביעה שלא התיישנה או שהתיישנה אך לא נטענה נגדה טענת התיישנות, לא תישמע טענת התיישנות נגד קיזוז באותה תובענה ולא נגד תביעה שכנגד, כשהיא והתביעה שבאותה תובענה נושאן אחד או כשהן נובעות מאותן נסיבות.",
+  "effect": "A limitation defence is not heard against a set-off or counterclaim in the same action when the main claim is open and the two share subject matter or arise from the same circumstances.",
+  "limits": "Based only on the wording of §4 of the 1958 Limitation Law at the pinned revision. 'נושאן אחד' is read as 'the same subject matter'; 'נסיבות' (circumstances) is not defined and is modelled as a plain Bool, so any test of 'same circumstances' is a judgment call. 'Open' is modelled as: the main claim is not time-barred, or is time-barred but no limitation defence was raised against it; this follows the wording but its edge cases are not tested. The rule does not say what happens when the main claim is time-barred and the defence was pleaded; the draft treats that case as unsupported, not as barred. It also does not decide whether the set-off or counterclaim is itself time-barred on its own timing. Claims in separate actions, the time for pleading (§3), and other procedural routes are omitted. A failed test would leave other grounds open.",
+  "facts": {
+    "setOffOrCounterclaim": "Bool",
+    "mainClaimOpen": "Bool",
+    "sameSubject": "Bool",
+    "sameCircumstances": "Bool"
+  },
+  "when": "setOffOrCounterclaim and mainClaimOpen and (sameSubject or sameCircumstances)",
+  "requires": "mainClaimOpen",
+  "examples": [
+    {
+      "input": {
+        "setOffOrCounterclaim": true,
+        "mainClaimOpen": true,
+        "sameSubject": true,
+        "sameCircumstances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setOffOrCounterclaim": true,
+        "mainClaimOpen": true,
+        "sameSubject": false,
+        "sameCircumstances": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setOffOrCounterclaim": true,
+        "mainClaimOpen": true,
+        "sameSubject": false,
+        "sameCircumstances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setOffOrCounterclaim": true,
+        "mainClaimOpen": true,
+        "sameSubject": true,
+        "sameCircumstances": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setOffOrCounterclaim": true,
+        "mainClaimOpen": false,
+        "sameSubject": true,
+        "sameCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setOffOrCounterclaim": false,
+        "mainClaimOpen": true,
+        "sameSubject": true,
+        "sameCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setOffOrCounterclaim": true,
+        "mainClaimOpen": false,
+        "sameSubject": false,
+        "sameCircumstances": false
+      },
+      "supports": false
+    }
+  ]
+}
