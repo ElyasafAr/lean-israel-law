@@ -1,0 +1,63 @@
+{
+  "source": "R2966307L191:ee53f26b2a1b8c5a31f186182e15618db63f43d53cb92e9d2ba90da0befe799c",
+  "quote": "בעת הטלת אמצעי משמעת כאמור [[בסעיף 34]] או בסמוך לאחר מכן, רשאי בית הדין להורות, לאחר ששמע את טענות בעלי הדין לענין זה, כי על הנאשם להחזיר למעסיקו את מה שהשיג על ידי מעשיו נושא התובענה, או את תמורתם, ושהמעסיק זכאי להם, בשיעור שלא יעלה על שש משכורות חודשיות של העובד",
+  "effect": "The tribunal may order restitution of up to six monthly salaries.",
+  "limits": "Assumes a disciplinary measure under §34 is imposed in the proceeding or shortly before this order; 'shortly after' is not defined and is modeled as a simple Bool. Assumes the employer is entitled to the gains or their proceeds; the tribunal decides this, and the test does not model how entitlement is proven. Amount is modeled as whole monthly salaries (Nat); fractional salaries are not modeled. The six-salary cap is read as a cap per order. Omitted: the collection mechanics (deduction from salary, pension or severance, or the criminal-fine method), the offset against any state civil claim, and the execution rules in §40. The rule is discretionary ('רשאי'), so the test shows only that an order is permitted, not that one must be made. A failed test leaves other grounds open.",
+  "facts": {
+    "measureImposed": "Bool",
+    "employerEntitled": "Bool",
+    "monthsOrdered": "Nat"
+  },
+  "when": "measureImposed and employerEntitled and monthsOrdered > 0 and monthsOrdered <= 6",
+  "requires": "measureImposed",
+  "examples": [
+    {
+      "input": {
+        "measureImposed": true,
+        "employerEntitled": true,
+        "monthsOrdered": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureImposed": true,
+        "employerEntitled": true,
+        "monthsOrdered": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureImposed": true,
+        "employerEntitled": true,
+        "monthsOrdered": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureImposed": false,
+        "employerEntitled": true,
+        "monthsOrdered": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureImposed": true,
+        "employerEntitled": false,
+        "monthsOrdered": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureImposed": true,
+        "employerEntitled": true,
+        "monthsOrdered": 0
+      },
+      "supports": false
+    }
+  ]
+}
