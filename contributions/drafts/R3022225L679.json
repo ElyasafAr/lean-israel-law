@@ -1,0 +1,79 @@
+{
+  "source": "R3022225L679:82800399b2a39e4788cf5d0dcd437f85bf094e265dfb6c752bd6693ef0d0abe2",
+  "quote": "העיצום הכספי ישולם בתוך 30 ימים מיום מסירת דרישת התשלום כאמור",
+  "effect": "Payment made within 30 days of delivery of the payment demand, with no postponement under subsection (ב), is timely.",
+  "limits": "Assumes the demand was delivered under §50ח, whose delivery rules are not modeled. Assumes a valid sanction was imposed. Excludes the Commissioner's postponement and installment power under §50י(ב), which the when clause rules out; that regime is not modeled. Does not model interest and arrears under §50יא for late payment. The passage does not say whether the 30 days are calendar days or whether payment is measured at receipt or at transfer; the draft treats paymentDay as days from delivery to payment. An appeal under §50יג(ב) does not suspend payment; that is not modeled here.",
+  "facts": {
+    "demandDelivered": "Bool",
+    "paymentMade": "Bool",
+    "paymentDay": "Nat",
+    "commissionerPostponed": "Bool"
+  },
+  "when": "demandDelivered and paymentMade and paymentDay <= 30 and not commissionerPostponed",
+  "requires": "paymentMade",
+  "examples": [
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paymentDay": 25,
+        "commissionerPostponed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paymentDay": 30,
+        "commissionerPostponed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paymentDay": 31,
+        "commissionerPostponed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paymentDay": 45,
+        "commissionerPostponed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": true,
+        "paymentDay": 20,
+        "commissionerPostponed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": false,
+        "paymentMade": true,
+        "paymentDay": 5,
+        "commissionerPostponed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandDelivered": true,
+        "paymentMade": false,
+        "paymentDay": 0,
+        "commissionerPostponed": false
+      },
+      "supports": false
+    }
+  ]
+}
