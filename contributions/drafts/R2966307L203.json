@@ -1,0 +1,88 @@
+{
+  "source": "R2966307L203:ee53f26b2a1b8c5a31f186182e15618db63f43d53cb92e9d2ba90da0befe799c",
+  "quote": "רשאי בית משפט השלום שבאזור שיפוטו גר אותו אדם או יושב בית הדין, לצוות על פי בקשת היועץ המשפטי לממשלה או בא כוחו, שאותו אדם ייעצר לתקופה שיקבע ושלא תעלה על חודש ימים",
+  "effect": "The magistrates' court may order a person who refused to testify or produce a document to be arrested for up to one month, on the Attorney General's request.",
+  "limits": "Assumes the person was required by the disciplinary court to answer the warning under the 1980 evidence amendment law or to produce a document, and refused without a justification the court accepts. 'Not fined under section 11' is modeled as a plain Bool, so the rule is not applied when a fine was imposed. The arrest lasts for a period the court sets, capped at one month, and continues only until the person agrees to testify or produce; the minimum term, release mechanics, review or appeal of the arrest order, and the criminal procedure governing arrest are not modeled. The quote gives discretion ('רשאי'), so the rule supports the power to order arrest, not an obligation. The text of section 11 is not in the pinned passage, so its content is not checked. The 'without justification' standard is left to the court and is not formalized.",
+  "facts": {
+    "courtRequired": "Bool",
+    "refusedWithoutJustification": "Bool",
+    "finedUnderSection11": "Bool",
+    "agRequest": "Bool"
+  },
+  "when": "courtRequired and refusedWithoutJustification and not finedUnderSection11 and agRequest",
+  "requires": "courtRequired",
+  "examples": [
+    {
+      "input": {
+        "courtRequired": true,
+        "refusedWithoutJustification": true,
+        "finedUnderSection11": false,
+        "agRequest": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtRequired": false,
+        "refusedWithoutJustification": true,
+        "finedUnderSection11": false,
+        "agRequest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtRequired": true,
+        "refusedWithoutJustification": false,
+        "finedUnderSection11": false,
+        "agRequest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtRequired": true,
+        "refusedWithoutJustification": true,
+        "finedUnderSection11": true,
+        "agRequest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtRequired": true,
+        "refusedWithoutJustification": true,
+        "finedUnderSection11": false,
+        "agRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtRequired": true,
+        "refusedWithoutJustification": true,
+        "finedUnderSection11": true,
+        "agRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtRequired": false,
+        "refusedWithoutJustification": false,
+        "finedUnderSection11": false,
+        "agRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtRequired": true,
+        "refusedWithoutJustification": true,
+        "finedUnderSection11": false,
+        "agRequest": true
+      },
+      "supports": true
+    }
+  ]
+}
