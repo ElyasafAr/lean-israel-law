@@ -1,0 +1,63 @@
+{
+  "source": "R2991092L496:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "היה מתן הלוואות אחד מעיסוקיו העיקריים של התאגיד - תובא רשימת קבוצות של יתרות הלוואותיו לתאריך הדוח על המצב הכספי כשהן מסווגות בקבוצות מתאימות לפי הסכומים של יתרות ההלוואות, בציון מספר הלווים שנכללו בכל קבוצה.",
+  "effect": "A reporting company whose lending is one of its main activities must include a list of loan balance groups in its periodic report.",
+  "limits": "Assumes the entity is a reporting company under these regulations; the scope rule in §1 is not in this passage. 'Main activity' (עיסוקיו העיקריים) is undefined here and is left to judgment. Covers only the obligation to include the group list, not how groups or thresholds are set. Subsection (ב), which aggregates multiple loans to one borrower, is not modeled. The exclusion in subsection (ג) for companies or cooperatives receiving current-account money for payment on demand by check is modeled as one Bool, without checking its exact boundary. Amendment history (תש\"ע-2) was not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "isReportingCompany": "Bool",
+    "lendingMainActivity": "Bool",
+    "currentAccountCheckBusiness": "Bool"
+  },
+  "when": "isReportingCompany and lendingMainActivity and not currentAccountCheckBusiness",
+  "requires": "isReportingCompany",
+  "examples": [
+    {
+      "input": {
+        "isReportingCompany": true,
+        "lendingMainActivity": true,
+        "currentAccountCheckBusiness": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "lendingMainActivity": false,
+        "currentAccountCheckBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "lendingMainActivity": true,
+        "currentAccountCheckBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": false,
+        "lendingMainActivity": true,
+        "currentAccountCheckBusiness": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "lendingMainActivity": false,
+        "currentAccountCheckBusiness": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "lendingMainActivity": true,
+        "currentAccountCheckBusiness": false
+      },
+      "supports": true
+    }
+  ]
+}
