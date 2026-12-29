@@ -1,0 +1,70 @@
+{
+  "source": "R3087778L288:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "יחייבו בהוצאות לאלתר לטובת בעל הדין שכנגד או לטובת אוצר המדינה",
+  "effect": "The court must order immediate costs against a party who failed to comply with the chapter's provisions without justified reason.",
+  "limits": "Models only the mandatory costs duty in §38(ב) for non-compliance with this chapter, in full or in part, without a justified reason. 'Special reasons' (טעמים מיוחדים) that exempt the court from the duty are treated as a boolean input whose content is not evaluated. The timing requirement (no later than the end of the last pre-trial hearing) is modeled as a fact about when the order is made. The rule applies even if the party later complied; that is not modeled separately. The amount of costs and the §38(ג) factors are omitted. The choice of payee (opposing party or state treasury) is omitted. §39 exclusions from the chapter are assumed not to apply and are not modeled. Whether 'justified reason' is met is a judgment left to the facts input. The mandatory reading of 'יחייבו' is an interpretation.",
+  "facts": {
+    "nonCompliance": "Bool",
+    "justifiedReason": "Bool",
+    "specialReasons": "Bool",
+    "orderMadeByLastHearing": "Bool"
+  },
+  "when": "nonCompliance and not justifiedReason and not specialReasons and orderMadeByLastHearing",
+  "requires": "nonCompliance",
+  "examples": [
+    {
+      "input": {
+        "nonCompliance": true,
+        "justifiedReason": false,
+        "specialReasons": false,
+        "orderMadeByLastHearing": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "nonCompliance": true,
+        "justifiedReason": true,
+        "specialReasons": false,
+        "orderMadeByLastHearing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonCompliance": true,
+        "justifiedReason": false,
+        "specialReasons": true,
+        "orderMadeByLastHearing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonCompliance": true,
+        "justifiedReason": false,
+        "specialReasons": false,
+        "orderMadeByLastHearing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonCompliance": false,
+        "justifiedReason": false,
+        "specialReasons": false,
+        "orderMadeByLastHearing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "nonCompliance": true,
+        "justifiedReason": true,
+        "specialReasons": true,
+        "orderMadeByLastHearing": true
+      },
+      "supports": false
+    }
+  ]
+}
