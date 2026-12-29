@@ -1,0 +1,189 @@
+{
+  "source": "R3085738L432:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "(ג) על אף האמור בסעיף קטן (ב), מי שבידו רישיון כאמור בסעיף קטן (א) רשאי לעסוק בהפעלת מערכת לתיווך באשראי בהיקף פעילות נרחב, גם אם אין בידו רישיון מורחב, אם הגיש בקשה לקבלת רישיון מורחב עד תום 30 ימים מהמועד שבו היקף פעילותו היה להיקף פעילות נרחב וכל עוד מתקיימים בו שניים אלה:\n:: (1) טרם ניתנה החלטה בבקשתו לקבלת רישיון מורחב;\n:: (2) היקף פעילותו אינו עולה על פי שניים מהיקף הפעילות הנרחב המזערי הנדרש לקבלת רישיון מורחב.",
+  "effect": "מותר לבעל הרישיון לעסוק בהפעלת מערכת לתיווך באשראי בהיקף פעילות נרחב בלא רישיון מורחב.",
+  "limits": "נבדק סעיף קטן (ג) בלבד. hasLicence מציין שבידו רישיון להפעלת מערכת לתיווך באשראי, ו-withinOtherTerms שהוא פועל בהתאם ליתר תנאי הרישיון. extendedRequested מציין שהוא הגיש בקשה לרישיון מורחב. daysUntilRequest הוא מספר הימים מן המועד שבו פעילותו הייתה להיקף נרחב ועד הגשת הבקשה, ו-0 אם הוגשה באותו מועד או לפניו. decisionGiven מציין שניתנה החלטה בבקשה. creditPool הוא היקף פעילותו, ו-extendedThreshold הוא הסכום שמעליו הפעילות היא נרחבת: 25 מיליון, או סכום גבוה יותר שנקבע; שניהם בשקלים חדשים שלמים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "hasLicence": "Bool",
+    "withinOtherTerms": "Bool",
+    "extendedRequested": "Bool",
+    "daysUntilRequest": "Nat",
+    "creditPool": "Nat",
+    "extendedThreshold": "Nat",
+    "decisionGiven": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "hasLicence and withinOtherTerms and extendedRequested and (daysUntilRequest <= 30 and extendedThreshold >= 25000000 and creditPool <= extendedThreshold * 2) and not decisionGiven and not otherArrangement",
+  "requires": "hasLicence",
+  "examples": [
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 50000000,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasLicence": false,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 50000000,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": false,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 50000000,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": false,
+        "daysUntilRequest": 30,
+        "creditPool": 50000000,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 50000000,
+        "extendedThreshold": 25000000,
+        "decisionGiven": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 50000000,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 31,
+        "creditPool": 50000000,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 0,
+        "creditPool": 50000000,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 50000001,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 0,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 25000001,
+        "extendedThreshold": 25000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 30000000,
+        "extendedThreshold": 24999999,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hasLicence": true,
+        "withinOtherTerms": true,
+        "extendedRequested": true,
+        "daysUntilRequest": 30,
+        "creditPool": 60000000,
+        "extendedThreshold": 30000000,
+        "decisionGiven": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
