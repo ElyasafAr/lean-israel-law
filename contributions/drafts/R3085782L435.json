@@ -1,0 +1,87 @@
+{
+  "source": "R3085782L435:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "לא יקבל טובת הנאה, במישרין או בעקיפין, בקשר עם ייעוץ השקעות, שיווק השקעות, ביצוע עסקה או הימנעות מביצוע עסקה, זולת שכר והחזר הוצאות מהלקוח כפי שנקבעו בהסכם",
+  "effect": "Receiving such a benefit is prohibited under §17(a).",
+  "limits": "Covers only §17(a), the general ban on benefits. The benefit (טובת הנאה) is not defined in this passage and is taken as a Bool input. The exceptions in §17(b)(1)-(6) are collapsed into one fact, exceptionUnderB, which the reader must determine against those paragraphs and any Authority rules, including the 2020 rules on analysis benefits. Not modeled: §17(c) (benefits to employees or branches tied to issuer identity), §17(d) (fee calculation independent of issuer identity), and the extended definition of licensee in §17(e) (controlling persons, officers, employees) beyond the single fact actorIsLicenseeOrAgent. Assumes the quoted text is the version at the pinned revision. A failed test leaves other grounds open.",
+  "facts": {
+    "actorIsLicenseeOrAgent": "Bool",
+    "benefitReceived": "Bool",
+    "connectedToAdviceOrTrade": "Bool",
+    "benefitIsAgreedClientFee": "Bool",
+    "exceptionUnderB": "Bool"
+  },
+  "when": "actorIsLicenseeOrAgent and benefitReceived and connectedToAdviceOrTrade and not benefitIsAgreedClientFee and not exceptionUnderB",
+  "requires": "benefitReceived and actorIsLicenseeOrAgent",
+  "examples": [
+    {
+      "input": {
+        "actorIsLicenseeOrAgent": true,
+        "benefitReceived": true,
+        "connectedToAdviceOrTrade": true,
+        "benefitIsAgreedClientFee": false,
+        "exceptionUnderB": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsLicenseeOrAgent": true,
+        "benefitReceived": true,
+        "connectedToAdviceOrTrade": true,
+        "benefitIsAgreedClientFee": true,
+        "exceptionUnderB": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLicenseeOrAgent": true,
+        "benefitReceived": true,
+        "connectedToAdviceOrTrade": true,
+        "benefitIsAgreedClientFee": false,
+        "exceptionUnderB": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLicenseeOrAgent": true,
+        "benefitReceived": false,
+        "connectedToAdviceOrTrade": true,
+        "benefitIsAgreedClientFee": false,
+        "exceptionUnderB": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLicenseeOrAgent": true,
+        "benefitReceived": true,
+        "connectedToAdviceOrTrade": false,
+        "benefitIsAgreedClientFee": false,
+        "exceptionUnderB": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLicenseeOrAgent": false,
+        "benefitReceived": true,
+        "connectedToAdviceOrTrade": true,
+        "benefitIsAgreedClientFee": false,
+        "exceptionUnderB": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsLicenseeOrAgent": true,
+        "benefitReceived": true,
+        "connectedToAdviceOrTrade": true,
+        "benefitIsAgreedClientFee": false,
+        "exceptionUnderB": true
+      },
+      "supports": false
+    }
+  ]
+}
