@@ -1,0 +1,115 @@
+{
+  "source": "R3079007L187:98488ecb0716d95150067a3fdc738dd7bfe60d1f660257c40db674ee2a74eb1e",
+  "quote": "החלטות המועצה הארצית יתקבלו ברוב קולות של חברי המועצה המשתתפים בישיבה",
+  "effect": "A decision of the national council is adopted when votes in favor exceed half of the members present at the meeting.",
+  "limits": "Reads 'participating in the meeting' as members present, and assumes votes in favor are counted among them. Assumes no other rule in this law applies (the quote's 'unless otherwise provided by this law' clause; the noOtherRule fact is an external judgment, not checked from the text). Assumes the quorum of one quarter of members from section 11B(c) (line 190, not in the quote) must be met for any vote, so the quorum is modeled here although it is outside the quoted passage. Ties are outside this rule: under the same section, a tie is decided by the chair's position if the chair attended. A member with a personal interest under section 11B(e) (line 192) is not present for the vote, so the present count may differ in practice; this is not modeled. Bylaws (rules) may set other rules, which is not modeled. A failed test leaves other grounds open. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "noOtherRule": "Bool",
+    "members": "Nat",
+    "present": "Nat",
+    "inFavor": "Nat"
+  },
+  "when": "noOtherRule and present * 4 >= members and inFavor <= present and inFavor * 2 > present and present <= members",
+  "requires": "present > 0",
+  "examples": [
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 8,
+        "present": 2,
+        "inFavor": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 8,
+        "present": 2,
+        "inFavor": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 8,
+        "present": 1,
+        "inFavor": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 8,
+        "present": 4,
+        "inFavor": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 8,
+        "present": 4,
+        "inFavor": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noOtherRule": false,
+        "members": 8,
+        "present": 4,
+        "inFavor": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 9,
+        "present": 3,
+        "inFavor": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 9,
+        "present": 2,
+        "inFavor": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 8,
+        "present": 2,
+        "inFavor": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 8,
+        "present": 8,
+        "inFavor": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noOtherRule": true,
+        "members": 8,
+        "present": 9,
+        "inFavor": 5
+      },
+      "supports": false
+    }
+  ]
+}
