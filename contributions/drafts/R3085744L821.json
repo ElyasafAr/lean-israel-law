@@ -1,0 +1,106 @@
+{
+  "source": "R3085744L821:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "לא ימכור בעסקה מחוץ לבורסה או מחוץ לשוק מוסדר, בישראל או מחוץ לישראל, או בעסקה מתואמת, ניירות ערך, ניירות ערך חוץ או אופציות הרשומים למסחר בהם (בסעיף זה - ניירות ערך נסחרים) מחשבונו העצמי לחשבון קרן המנוהלת בידי מנהל הקרן",
+  "effect": "Such a sale from the related party's own account to the fund is prohibited under §67(a)(1).",
+  "limits": "Covers only the sale direction of §67(a)(1) (the seller sells from its own account to a fund it manages). The purchase direction, §67(a)(2) on non-listed assets (which requires a tender at the tender price), and the 'related' categories in the opening of (א) are not modeled beyond the single fact sellerIsRelated. 'Coordinated transaction' (עסקה מתואמת) and 'regulated market' are defined elsewhere and are treated as given facts. §67(ג) lets the Minister of Finance allow ETF fund managers to trade with market makers under regulation; this is not modeled and assumed not to apply. §67(ב) exempts assets remaining during the liquidation realization period under §109(ג); this is modeled as assetRemainingInLiquidation. Exceptions or regulations not in this passage are unknown. A failed test leaves other grounds open.",
+  "facts": {
+    "sellerIsRelated": "Bool",
+    "fundManagedByRelatedManager": "Bool",
+    "sellerOwnAccount": "Bool",
+    "listedSecurity": "Bool",
+    "offExchangeOrCoordinated": "Bool",
+    "assetRemainingInLiquidation": "Bool"
+  },
+  "when": "sellerIsRelated and fundManagedByRelatedManager and sellerOwnAccount and listedSecurity and offExchangeOrCoordinated and not assetRemainingInLiquidation",
+  "requires": "sellerIsRelated",
+  "examples": [
+    {
+      "input": {
+        "sellerIsRelated": true,
+        "fundManagedByRelatedManager": true,
+        "sellerOwnAccount": true,
+        "listedSecurity": true,
+        "offExchangeOrCoordinated": true,
+        "assetRemainingInLiquidation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sellerIsRelated": false,
+        "fundManagedByRelatedManager": true,
+        "sellerOwnAccount": true,
+        "listedSecurity": true,
+        "offExchangeOrCoordinated": true,
+        "assetRemainingInLiquidation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerIsRelated": true,
+        "fundManagedByRelatedManager": false,
+        "sellerOwnAccount": true,
+        "listedSecurity": true,
+        "offExchangeOrCoordinated": true,
+        "assetRemainingInLiquidation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerIsRelated": true,
+        "fundManagedByRelatedManager": true,
+        "sellerOwnAccount": false,
+        "listedSecurity": true,
+        "offExchangeOrCoordinated": true,
+        "assetRemainingInLiquidation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerIsRelated": true,
+        "fundManagedByRelatedManager": true,
+        "sellerOwnAccount": true,
+        "listedSecurity": false,
+        "offExchangeOrCoordinated": true,
+        "assetRemainingInLiquidation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerIsRelated": true,
+        "fundManagedByRelatedManager": true,
+        "sellerOwnAccount": true,
+        "listedSecurity": true,
+        "offExchangeOrCoordinated": false,
+        "assetRemainingInLiquidation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerIsRelated": true,
+        "fundManagedByRelatedManager": true,
+        "sellerOwnAccount": true,
+        "listedSecurity": true,
+        "offExchangeOrCoordinated": true,
+        "assetRemainingInLiquidation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sellerIsRelated": false,
+        "fundManagedByRelatedManager": false,
+        "sellerOwnAccount": false,
+        "listedSecurity": false,
+        "offExchangeOrCoordinated": false,
+        "assetRemainingInLiquidation": false
+      },
+      "supports": false
+    }
+  ]
+}
