@@ -1,0 +1,77 @@
+{
+  "source": "R3088554L1439:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "לא היה הפגם ניתן לתיקון או חלפה התקופה שקבע יושב ראש הרשות בהוראה שנתן לפי סעיף קטן זה והפגם לא תוקן, רשאית הרשות, לאחר שנתנה לבעל היתר השליטה הזדמנות לטעון את טענותיו, לבטל את ההיתר.",
+  "effect": "The Authority may cancel a control permit when the chairman found a listed circumstance and either the defect was not curable, or the cure period set by the chairman expired without a cure, and the permit holder was first given a chance to argue.",
+  "limits": "Covers only the cancellation branch of §44כו(א) (the second sentence of subsection (א), i.e. the Authority's power after the chairman's cure route is unavailable or has failed). Does not model the chairman's cure-order power (the first part of (א)), which is a separate route. The list of circumstances under §44כו(ב) is not in the passage; the 'listedCircumstancePresent' fact depends on that list, which must be checked against the Authority's published list before use. 'Defect not curable' is a judgment the chairman makes; the draft treats it as a given input. The provision is permissive ('רשאית'), so the effect states a power, not a duty; the Authority's discretion is not modelled. Assumes the hearing requirement is met by a documented opportunity to argue. Does not cover the separate rules on sale orders (§44כז), the appointment of a receiver, or any appeal or judicial review. Assumes the permit is a control permit under the Securities Law and the company holds a trading-venue licence.",
+  "facts": {
+    "listedCircumstancePresent": "Bool",
+    "hearingGiven": "Bool",
+    "defectNotCurable": "Bool",
+    "cureDeadlinePassed": "Bool",
+    "defectStillUncured": "Bool"
+  },
+  "when": "listedCircumstancePresent and hearingGiven and (defectNotCurable or (cureDeadlinePassed and defectStillUncured))",
+  "requires": "listedCircumstancePresent",
+  "examples": [
+    {
+      "input": {
+        "listedCircumstancePresent": true,
+        "hearingGiven": true,
+        "defectNotCurable": true,
+        "cureDeadlinePassed": false,
+        "defectStillUncured": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedCircumstancePresent": true,
+        "hearingGiven": false,
+        "defectNotCurable": true,
+        "cureDeadlinePassed": false,
+        "defectStillUncured": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedCircumstancePresent": true,
+        "hearingGiven": true,
+        "defectNotCurable": false,
+        "cureDeadlinePassed": true,
+        "defectStillUncured": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedCircumstancePresent": true,
+        "hearingGiven": true,
+        "defectNotCurable": false,
+        "cureDeadlinePassed": true,
+        "defectStillUncured": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedCircumstancePresent": true,
+        "hearingGiven": true,
+        "defectNotCurable": false,
+        "cureDeadlinePassed": false,
+        "defectStillUncured": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedCircumstancePresent": false,
+        "hearingGiven": true,
+        "defectNotCurable": true,
+        "cureDeadlinePassed": false,
+        "defectStillUncured": false
+      },
+      "supports": false
+    }
+  ]
+}
