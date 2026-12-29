@@ -1,0 +1,79 @@
+{
+  "source": "R3087778L684:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "אם הצו ניתן לפני הגשת התביעה ולא הוגש כתב תביעה בתוך שבעה ימים ממועד מתן הצו או במועד אחר שהורה עליו בית המשפט",
+  "effect": "A temporary remedy lapses when it was granted by an order made before the claim was filed, no statement of claim is filed within seven days of that order, and the court set no other date.",
+  "limits": "Covers only item (3) of §100. Items (1) (expiry at the set date or on judgment), (2) (ex parte order not served on the respondent) and (4) (court cancellation or nullity under any law) are not modelled. The fact courtSetOtherDate is treated as displacing the seven-day test entirely, so this draft never supports expiry when the court set another date, even if that date was also missed. Counting of the seven days is assumed to be calendar days from the order date. Assumes the order is a temporary remedy under this section and that 'filing a statement of claim' is the only way the claim requirement is met. §101 (security return) is not addressed.",
+  "facts": {
+    "temporaryRemedyGranted": "Bool",
+    "orderBeforeClaim": "Bool",
+    "claimFiledWithinSevenDays": "Bool",
+    "courtSetOtherDate": "Bool"
+  },
+  "when": "temporaryRemedyGranted and orderBeforeClaim and not claimFiledWithinSevenDays and not courtSetOtherDate",
+  "requires": "temporaryRemedyGranted",
+  "examples": [
+    {
+      "input": {
+        "temporaryRemedyGranted": true,
+        "orderBeforeClaim": true,
+        "claimFiledWithinSevenDays": true,
+        "courtSetOtherDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryRemedyGranted": true,
+        "orderBeforeClaim": true,
+        "claimFiledWithinSevenDays": false,
+        "courtSetOtherDate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "temporaryRemedyGranted": true,
+        "orderBeforeClaim": false,
+        "claimFiledWithinSevenDays": false,
+        "courtSetOtherDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryRemedyGranted": true,
+        "orderBeforeClaim": true,
+        "claimFiledWithinSevenDays": false,
+        "courtSetOtherDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryRemedyGranted": false,
+        "orderBeforeClaim": true,
+        "claimFiledWithinSevenDays": false,
+        "courtSetOtherDate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryRemedyGranted": true,
+        "orderBeforeClaim": true,
+        "claimFiledWithinSevenDays": true,
+        "courtSetOtherDate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "temporaryRemedyGranted": true,
+        "orderBeforeClaim": false,
+        "claimFiledWithinSevenDays": true,
+        "courtSetOtherDate": false
+      },
+      "supports": false
+    }
+  ]
+}
