@@ -191,7 +191,9 @@ def package():
         drafts,sort_keys=True,ensure_ascii=False).encode()).hexdigest(), "Stale draft audit")
     for name,digest in data["proofs"].items():
         require(sha256((DEST/name).read_bytes()).hexdigest()==digest, "Stale proof shard")
-    catalog = load(SITE/"consequences-data.json")
+    # This translation report predates the current shared projections.
+    with ZipFile(ROOT/"contributions/history/10639.zip") as prior_archive:
+        catalog = json.loads(prior_archive.read("audit.json"))
     require(rows.keys()==drafts.keys() <= catalog["rules"].keys(), "Rule inventory differs")
     counts = Counter()
     require(data["digest"] == (ROOT / "contributions/consequences/snapshot.sha256").read_text().strip(), "Mismatched consequence snapshot")

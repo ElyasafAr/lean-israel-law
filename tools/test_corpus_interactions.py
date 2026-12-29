@@ -23,25 +23,26 @@ class CrossRuleEvidence(unittest.TestCase):
             self.assertEqual(audit["triples"],triples)
             self.assertEqual(audit["digest"],refs["digest"])
             self.assertEqual(set(audit["rules"]),set(refs["coverage"]))
-            self.assertEqual(len(screen["pairs"]),34632)
-            prior = {tuple(p["keys"]) for p in screen["pairs"][:25336]}
-            extra = screen["pairs"][25336:]
-            self.assertEqual(len(prior | {tuple(p["keys"]) for p in extra}),34632)
+            self.assertEqual(len(screen["pairs"]),48759)
+            prior = {tuple(p["keys"]) for p in screen["pairs"][:35903]}
+            extra = screen["pairs"][35903:]
+            self.assertEqual(len(prior | {tuple(p["keys"]) for p in extra}),48759)
+            earlier = {k for p in audit["pairs"][:1321] for k in p["keys"]}
             subjects = [k for p in extra for k,label,_ in p["selected"] if label=="followup"]
-            self.assertEqual(len(subjects),9979)
-            self.assertEqual(set(subjects),{k for k,r in audit["rules"].items() if r.get("followup") or r.get("change")})
-            self.assertEqual(sum(bool(p["links"]) for p in extra),1227)
-            self.assertEqual(sum(p["models"]["11"] is None for p in extra),175)
-            self.assertEqual(sum(audit["candidates"]["mode_pairs"].values()),56588841)
+            self.assertEqual(len(subjects),13646)
+            self.assertEqual(set(subjects),{k for k,r in audit["rules"].items() if k not in earlier or r.get("change29") == "revised"})
+            self.assertEqual(sum(bool(p["links"]) for p in extra),1677)
+            self.assertEqual(sum(p["models"]["11"] is None for p in extra),246)
+            self.assertEqual(sum(audit["candidates"]["mode_pairs"].values()),112687578)
             self.assertEqual(archive.read("Candidates.lean").count(b"theorem pair"),4*len(screen["pairs"]))
             self.assertIn(b"duringDay_both",archive.read("References.lean"))
             self.assertIn(b"scope5",archive.read("Triples.lean"))
             for scenario in (b"ordinaryEquipment_left", b"compliantEquipment_left"):
                 self.assertIn(scenario,archive.read("References.lean"))
             self.assertEqual(len(audit["bridges"]),84)
-            self.assertEqual(triples["summary"]["minimal"],6)
+            self.assertEqual(triples["summary"]["minimal"],9)
             self.assertEqual([r["scope"]["possible"] for r in triples["conflicts"]],
-                             [False,True,False,False,True,True])
+                             [False,True,False,False,True,True,False,False,False])
             for key,rule in audit["rules"].items():
                 kinds = {c["kind"] for c in rule["comparisons"]}
                 self.assertIn("cross",kinds)

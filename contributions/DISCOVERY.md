@@ -1,5 +1,10 @@
 # Discover missing examples with Z3 and check them in Lean
 
+For the [15,013-rule consequences and priority report](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-latest),
+see the [current replay instructions](expansion29/README.md). The report includes
+the boundary checks described below, the four-state candidate search, and separate
+proofs for decisions that share a scope.
+
 Run this optional local audit to find inputs on which a small edit to a rule
 changes its result while all supplied examples still pass. No draft is edited.
 The contribution workflow and ordinary Lean build work without Z3.

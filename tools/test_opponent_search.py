@@ -11,7 +11,7 @@ from validation import ROOT
 class SecondSearch(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with ZipFile(ROOT / "site-src/consequences-evidence.zip") as z:
+        with ZipFile(ROOT / "contributions/history/10639.zip") as z:
             cls.report = json.loads(z.read("audit.json"))
             cls.search = json.loads(z.read("opponents.json"))
             cls.previous = {tuple(sorted(p["keys"])) for p in json.loads(z.read("candidates.json"))["pairs"]}

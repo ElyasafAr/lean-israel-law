@@ -11,7 +11,7 @@ from validation import ROOT
 class RiskReplay(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with ZipFile(ROOT/"site-src/consequences-evidence.zip") as z:
+        with ZipFile(ROOT/"contributions/history/10639.zip") as z:
             cls.audit = json.loads(z.read("audit.json"))
             data = json.loads(z.read("risks.json"))
             cls.digest, cls.scans = data["digest"], data["scans"]

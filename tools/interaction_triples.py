@@ -109,7 +109,20 @@ def review_plans():
             (0,1,2), {}, {"boardApproved","meetingApproved"}, True,
             "The board approves delegation (§121), and the general meeting approves a merger "
             "with a petitioner holding 25% of the voting rights (§321). Neither approval covers "
-            "the material private offering (§274). Distinct approvals let all three triggers fire.")
+            "the material private offering (§274). Distinct approvals let all three triggers fire."),
+        # The private-company rules can only meet the approval trigger when
+        # the name-only screen allows a company to be both private and public.
+        **{keys: (positions, {"privateCompany":"!publicCompany"}, set(), False,
+                  "Companies Law §1 (revision 3088227, line 53) defines private as not public. "
+                  "For one company at one time, the " + subject + " draft requires a private "
+                  "non-bond company. The §273 compensation approval trigger requires public or "
+                  "bond status. Those two already exclude one another without the external "
+                  "director term. No competing legal outcomes or priority follow.")
+           for keys, positions, subject in (
+               (("R3088227L1024", "R3088227L1482", "R3088227L1708"), (0,2), "auditor"),
+               (("R3088227L1482", "R3088227L1708", "R3088227L640"), (1,2), "single director"),
+               (("R3088227L1482", "R3088227L1708", "R3088227L689"), (1,2), "meeting notice"),
+           )}
     }
 
 
@@ -127,6 +140,10 @@ def sensitivity(drafts, conflicts, code):
             d = drafts[k]
             for n,kind in d["facts"].items():
                 label = aliases.get(n,n)
+                complement = label.startswith("!")
+                if complement:
+                    require(kind == "Bool" and not possible, "Complement requires a Boolean exclusion")
+                    label = label[1:]
                 separate = (label in split or label=="otherArrangement" or
                             ("trailerMass" in split and k=="R3102746L3283" and n=="grossKg"))
                 field = (k if separate else "",label,kind)
@@ -136,11 +153,15 @@ def sensitivity(drafts, conflicts, code):
                     if kind=="Nat":
                         s.add(symbols[field] >= 0)
                     params.append(f"({name} : {kind})")
-                vs[n] = symbols[field]
-                args.append(str(vs[n]))
+                symbol = symbols[field]
+                vs[n] = z3.Not(symbol) if complement else symbol
+                args.append(f"(!{symbol})" if complement else str(symbol))
             inputs[k] = vs
             calls.append(f"Draft.{k}.supports {' '.join(args)} = true")
             s.add(translate(d["when"],d["facts"],vs))
+        if aliases.get("privateCompany") == "!publicCompany":
+            source = (ROOT / "contributions/sources/3088227.txt").read_text().splitlines()
+            require('"חברה פרטית" – חברה שאינה חברה ציבורית' in source[52], "Check company definition")
         if keys[0] == "R3088227L1712":
             s.add(inputs[keys[1]]["petitionerPercent"] == 25,
                   z3.Not(inputs[keys[0]]["boardApproved"]),

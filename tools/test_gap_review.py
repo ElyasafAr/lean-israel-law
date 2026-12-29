@@ -11,7 +11,7 @@ from validation import ROOT
 class GapReview(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with ZipFile(ROOT/"site-src/consequences-evidence.zip") as archive:
+        with ZipFile(ROOT/"contributions/history/10639.zip") as archive:
             cls.data = json.loads(archive.read("gap-review.json"))
             cls.lean = archive.read("GapReview.lean").decode()
             cls.baseline = json.loads(archive.read("gap-baseline.json"))
