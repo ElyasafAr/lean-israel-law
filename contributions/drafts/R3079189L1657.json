@@ -1,0 +1,71 @@
+{
+  "source": "R3079189L1657:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "לא תישלח הודעה על כוונת חיוב לאחר התקופה הקובעת.",
+  "effect": "A notice of intent to impose a monetary sanction may not be sent after the defined period has ended, when no proceeding was started within that period.",
+  "limits": "Covers only the bar on sending a notice of intent (subsection ב), not the imposition itself. The defined period (subsection א) is modeled as seven years from the violation, with no extension: the extension to two years after a proceeding starts (under §49ג or §49ד) is not modeled, so the rule is supported only when no such proceeding started in time. Subsection ג excluded periods are modeled only as a whole-year count supplied as a fact; the grounds (abroad, evasion, medical or mental condition, untraceable violator) are not checked. Assumes violation dates and years are counted in whole years and that the violation date is clear; continuing violations are not addressed. Does not model any other limitation rule or the content of §92ח or §92ט.",
+  "facts": {
+    "proceedingStartedInTime": "Bool",
+    "yearsSinceViolation": "Nat",
+    "excludedYears": "Nat"
+  },
+  "when": "not proceedingStartedInTime and yearsSinceViolation > excludedYears + 7",
+  "requires": "yearsSinceViolation > 7",
+  "examples": [
+    {
+      "input": {
+        "proceedingStartedInTime": false,
+        "yearsSinceViolation": 8,
+        "excludedYears": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartedInTime": false,
+        "yearsSinceViolation": 7,
+        "excludedYears": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartedInTime": false,
+        "yearsSinceViolation": 8,
+        "excludedYears": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartedInTime": false,
+        "yearsSinceViolation": 10,
+        "excludedYears": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartedInTime": true,
+        "yearsSinceViolation": 9,
+        "excludedYears": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartedInTime": false,
+        "yearsSinceViolation": 6,
+        "excludedYears": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartedInTime": false,
+        "yearsSinceViolation": 9,
+        "excludedYears": 1
+      },
+      "supports": true
+    }
+  ]
+}
