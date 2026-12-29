@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L1994:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא יעלה על רבע כלל משכורתו או שכרו",
+  "effect": "The total wage garnishment, including earlier garnishments on the same wage, is at most one quarter of the wage.",
+  "limits": "Applies only where the debtor is a state employee or receives a salary or wage from another person; self-employed income is not covered. The passage sets a cap only and does not require the mayor to garnish (the mayor may, 'רשאי'). Prior garnishments counted here come from section 319 or section 7 of the Tax Collection Ordinance, which are not modeled. The base 'כלל משכורתו או שכרו' is read as total gross pay for the period; whether net or gross is meant is not settled by this text. Wage is treated as a monthly amount in shekels with no period rules. The passage does not say what happens if earlier garnishments already exceed a quarter; the literal inequality would then fail even with a zero new garnishment, and that reading is unresolved here. Remedies (sections 321 to 323) and the form of the order are omitted.",
+  "facts": {
+    "wageEarner": "Bool",
+    "wage": "Nat",
+    "priorWageGarnish": "Nat",
+    "newGarnish": "Nat"
+  },
+  "when": "wageEarner and wage > 0 and (newGarnish + priorWageGarnish) * 4 <= wage",
+  "requires": "wage > 0",
+  "examples": [
+    {
+      "input": {
+        "wageEarner": true,
+        "wage": 4000,
+        "priorWageGarnish": 0,
+        "newGarnish": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageEarner": true,
+        "wage": 4000,
+        "priorWageGarnish": 500,
+        "newGarnish": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageEarner": true,
+        "wage": 4000,
+        "priorWageGarnish": 500,
+        "newGarnish": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageEarner": false,
+        "wage": 4000,
+        "priorWageGarnish": 0,
+        "newGarnish": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageEarner": true,
+        "wage": 0,
+        "priorWageGarnish": 0,
+        "newGarnish": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wageEarner": true,
+        "wage": 4000,
+        "priorWageGarnish": 1000,
+        "newGarnish": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wageEarner": true,
+        "wage": 4000,
+        "priorWageGarnish": 0,
+        "newGarnish": 1001
+      },
+      "supports": false
+    }
+  ]
+}
