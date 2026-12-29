@@ -1,0 +1,71 @@
+{
+  "source": "R3037791L84:dffd408893b4652450f95795ce91dc96b80a3d658eef14670d948ad131284de5",
+  "quote": "לא תסתיים התקופה לפני שעברה לפחות שנה אחת מן היום שבו חדל העיכוב",
+  "effect": "For suspension under sections 10 and 12 to 15, the limitation period does not end until at least one year after the suspension ends.",
+  "limits": "Covers only the one-year rule for suspensions under sections 10 and 12 to 15. The two-year rule for section 11 is not formalized here. The grounds for suspension are defined in sections 10 and 12 to 15, which are not formalized, so suspendedUnder10or12to15 is taken as an input. The 'nominal end' is an input, measured in days from the suspension end to the period end without suspension. One year is treated as 365 days, ignoring leap years and any calendar-month counting. Assumes the suspension has ended. Does not cover section 17 or other extensions. A failed test leaves other grounds open.",
+  "facts": {
+    "suspendedUnder10or12to15": "Bool",
+    "suspensionEnded": "Bool",
+    "nominalEndDaysAfterSuspension": "Nat"
+  },
+  "when": "suspendedUnder10or12to15 and suspensionEnded and nominalEndDaysAfterSuspension < 365",
+  "requires": "suspensionEnded",
+  "examples": [
+    {
+      "input": {
+        "suspendedUnder10or12to15": true,
+        "suspensionEnded": true,
+        "nominalEndDaysAfterSuspension": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspendedUnder10or12to15": true,
+        "suspensionEnded": true,
+        "nominalEndDaysAfterSuspension": 364
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspendedUnder10or12to15": true,
+        "suspensionEnded": true,
+        "nominalEndDaysAfterSuspension": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspendedUnder10or12to15": true,
+        "suspensionEnded": true,
+        "nominalEndDaysAfterSuspension": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspendedUnder10or12to15": false,
+        "suspensionEnded": true,
+        "nominalEndDaysAfterSuspension": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspendedUnder10or12to15": true,
+        "suspensionEnded": false,
+        "nominalEndDaysAfterSuspension": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspendedUnder10or12to15": false,
+        "suspensionEnded": true,
+        "nominalEndDaysAfterSuspension": 500
+      },
+      "supports": false
+    }
+  ]
+}
