@@ -1,0 +1,189 @@
+{
+  "source": "R3099013L338:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "היה לרשם ההוצאה לפועל יסוד להניח שהחייב, או אדם אחר מטעמו, עשה או זומם מעשה בכוונה למנוע הליך או להפריע לביצועו, והיה משוכנע שיש צורך במעצרם כדי לאפשר את ביצוע ההליך או למנוע הפרת הסדר הציבורי עקב הביצוע, רשאי הוא לצוות על מעצרם לתקופה הדרושה לביצוע ההליך, אך לא יותר מ-48 שעות.",
+  "effect": "רשם ההוצאה לפועל רשאי לצוות על מעצר האדם לתקופה הנבדקת.",
+  "limits": "personIsDebtor מציין שהאדם הוא החייב, ו-actsForDebtor שהוא אדם אחר הפועל מטעמו; די באחד. groundsToBelieveObstruction מציין שהיה לרשם יסוד להניח שאותו אדם עשה או זומם מעשה בכוונה למנוע הליך או להפריע לביצועו. neededForExecution מציין שהרשם שוכנע שיש צורך במעצר כדי לאפשר את ביצוע ההליך, ו-neededForPublicOrder שהוא שוכנע שיש בו צורך כדי למנוע הפרת הסדר הציבורי עקב הביצוע; די באחד. detentionMinutes היא תקופת המעצר בדקות, ו-minutesNeeded התקופה הדרושה לביצוע ההליך, בדקות. המעצר אינו עולה על הדרוש, ולא על 48 שעות, שהן 2,880 דקות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "groundsToBelieveObstruction": "Bool",
+    "personIsDebtor": "Bool",
+    "actsForDebtor": "Bool",
+    "neededForExecution": "Bool",
+    "neededForPublicOrder": "Bool",
+    "detentionMinutes": "Nat",
+    "minutesNeeded": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "groundsToBelieveObstruction and ((personIsDebtor or actsForDebtor) and (neededForExecution or neededForPublicOrder) and detentionMinutes >= 1 and detentionMinutes <= minutesNeeded and detentionMinutes <= 2880) and not otherArrangement",
+  "requires": "groundsToBelieveObstruction",
+  "examples": [
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 2880,
+        "minutesNeeded": 2880,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": false,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 2880,
+        "minutesNeeded": 2880,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 2880,
+        "minutesNeeded": 2880,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": false,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 2880,
+        "minutesNeeded": 2880,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": false,
+        "actsForDebtor": true,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 2880,
+        "minutesNeeded": 2880,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": false,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 2880,
+        "minutesNeeded": 2880,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": false,
+        "neededForPublicOrder": true,
+        "detentionMinutes": 2880,
+        "minutesNeeded": 2880,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 2880,
+        "minutesNeeded": 2879,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 2880,
+        "minutesNeeded": 2881,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 2881,
+        "minutesNeeded": 3600,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 110,
+        "minutesNeeded": 70,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 0,
+        "minutesNeeded": 2880,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "groundsToBelieveObstruction": true,
+        "personIsDebtor": true,
+        "actsForDebtor": false,
+        "neededForExecution": true,
+        "neededForPublicOrder": false,
+        "detentionMinutes": 1,
+        "minutesNeeded": 2880,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "source": "R3099013L321:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(א) על אף האמור [[בסעיף 10(א)]], לעניין בקשה לביצוע פסק דין כספי או כל חיוב כספי אחר שניתן לפי חוק לבצעו כמו פסק דין של בית משפט, שסכומו אינו עולה על 4,500 שקלים חדשים, לא יישא חייב שאינו תאגיד בשכר טרחת עורך דין בסכום העולה על 244 שקלים חדשים (((מתואם לשנת 2024; בשנת 2026, 258 ש\"ח))) או בשיעור העולה על 10% מסכום החוב, לפי הגבוה, אולם רשם ההוצאה לפועל רשאי להחליט אחרת, על פי בקשה שהוגשה לו, במקרים שבהם לדעתו הדבר מוצדק בנסיבות העניין בשל מורכבותו.",
+  "effect": "שכר הטרחה הנבדק עולה על הסכום שהחייב יישא בו.",
+  "limits": "נבדק רק סעיף קטן (א). monetaryJudgmentOrCharge מציין בקשה לביצוע פסק דין כספי, או חיוב כספי אחר שניתן לפי חוק לבצעו כמו פסק דין. chargeAgorot הוא סכומו, עד 4,500 שקלים חדשים. debtorIsCorporation מציין חייב שהוא תאגיד, שהסעיף אינו מגן עליו. feeAgorot הוא שכר טרחת עורך הדין שמבקשים לחייב בו. fixedFeeAgorot הוא הסכום הקבוע בסעיף, כשהוא מעודכן ומעוגל ליום הנבדק, ולכן הוא קלט. debtAgorot הוא סכום החוב שממנו מחושבים 10%. התקרה היא הגבוה מבין הסכום הקבוע ו-10% מהחוב. registrarDecidedOtherwise מציין שרשם ההוצאה לפועל החליט אחרת לפי בקשה; כל עוד לא החליט, התקרה חלה. כל הסכומים באגורות. ריבית ודמי פיגורים אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "monetaryJudgmentOrCharge": "Bool",
+    "chargeAgorot": "Nat",
+    "feeAgorot": "Nat",
+    "fixedFeeAgorot": "Nat",
+    "debtAgorot": "Nat",
+    "debtorIsCorporation": "Bool",
+    "registrarDecidedOtherwise": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "monetaryJudgmentOrCharge and (chargeAgorot <= 450000 and feeAgorot > fixedFeeAgorot and feeAgorot * 10 > debtAgorot) and not debtorIsCorporation and not registrarDecidedOtherwise and not otherArrangement",
+  "requires": "monetaryJudgmentOrCharge",
+  "examples": [
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 450000,
+        "feeAgorot": 45001,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 450000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": false,
+        "chargeAgorot": 450000,
+        "feeAgorot": 45001,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 450000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 450000,
+        "feeAgorot": 45001,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 450000,
+        "debtorIsCorporation": true,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 450000,
+        "feeAgorot": 45001,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 450000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 450000,
+        "feeAgorot": 45001,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 450000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 450001,
+        "feeAgorot": 45001,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 450000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 449999,
+        "feeAgorot": 45001,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 450000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 450000,
+        "feeAgorot": 45000,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 450000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 450000,
+        "feeAgorot": 30000,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 450000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 100000,
+        "feeAgorot": 25800,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 100000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 100000,
+        "feeAgorot": 25801,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 100000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monetaryJudgmentOrCharge": true,
+        "chargeAgorot": 100000,
+        "feeAgorot": 20000,
+        "fixedFeeAgorot": 25800,
+        "debtAgorot": 100000,
+        "debtorIsCorporation": false,
+        "registrarDecidedOtherwise": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}
