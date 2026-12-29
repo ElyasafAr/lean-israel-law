@@ -1,0 +1,42 @@
+{
+  "source": "R2992743L116:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "ראש רשות שנבחר על ידי המועצה יתחיל לכהן עם בחירתו",
+  "effect": "A head elected by the council begins serving on the day of that election.",
+  "limits": "Applies only to a head of a local authority (ראש רשות) chosen by council vote, per the quoted clause. Does not state the ballot rule (21 days after election day), which is not formalized here. Treats electedInBallot and electedByCouncil as mutually exclusive inputs; the both-true case is outside the normal path and the rule is not applied to it. Assumes the council election is valid and not overturned. Does not model the suspension in section 13 or any oath, swearing-in, or other formal start requirement. Does not address the case where no head has been elected, which the section's last clause covers by continuing the previous term.",
+  "facts": {
+    "electedByCouncil": "Bool",
+    "electedInBallot": "Bool"
+  },
+  "when": "electedByCouncil and not electedInBallot",
+  "requires": "electedByCouncil or electedInBallot",
+  "examples": [
+    {
+      "input": {
+        "electedByCouncil": true,
+        "electedInBallot": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electedByCouncil": false,
+        "electedInBallot": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electedByCouncil": false,
+        "electedInBallot": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electedByCouncil": true,
+        "electedInBallot": true
+      },
+      "supports": false
+    }
+  ]
+}
