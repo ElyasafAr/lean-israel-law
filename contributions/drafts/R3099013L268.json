@@ -1,0 +1,79 @@
+{
+  "source": "R3099013L268:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "הוא רשאי להורות לרשות האוכלוסין וההגירה למסור לו עדכון על כניסת החייב לישראל, ובלבד שחלפו 45 ימים ממועד המצאת האזהרה לחייב בהמצאה מלאה, והחייב הוא בעל יכולת המשתמט מתשלום חובותיו או שרואים אותו ככזה לפי [[סעיפים 7ג]], [[67(ד)]], [[69יא(ד)]] [[או 69יג(ד)]]",
+  "effect": "The Registrar may order the Population and Immigration Authority to report the debtor's entry into Israel.",
+  "limits": "Authorises a discretionary order only (רשאי); it does not oblige the Registrar or the Authority to act. Requires the Registrar's own belief, formed on the creditor's request, that enforcement is blocked because the debtor appears to be abroad; this belief is a judgment the model does not evaluate. The 45 days are assumed to be calendar days counted from full service (המצאה מלאה) of the warning; counting method is unresolved. 'Evasive ability' is collapsed into one Bool covering §7ג, 67(ד), 69יא(ד) and 69יג(ד), including the deemed-evasion rule; the content of those sections is not modelled. Does not model the separate duty to notify the creditor of whether an update was received, nor the privacy protections in §7ב1 or any regulations under this section. A failed test leaves other grounds open.",
+  "facts": {
+    "creditorRequested": "Bool",
+    "registrarBelievesAbroad": "Bool",
+    "daysSinceWarning": "Nat",
+    "evasiveDebtor": "Bool"
+  },
+  "when": "creditorRequested and registrarBelievesAbroad and daysSinceWarning >= 45 and evasiveDebtor",
+  "requires": "creditorRequested",
+  "examples": [
+    {
+      "input": {
+        "creditorRequested": true,
+        "registrarBelievesAbroad": true,
+        "daysSinceWarning": 45,
+        "evasiveDebtor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorRequested": true,
+        "registrarBelievesAbroad": true,
+        "daysSinceWarning": 44,
+        "evasiveDebtor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorRequested": true,
+        "registrarBelievesAbroad": true,
+        "daysSinceWarning": 120,
+        "evasiveDebtor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorRequested": false,
+        "registrarBelievesAbroad": true,
+        "daysSinceWarning": 60,
+        "evasiveDebtor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorRequested": true,
+        "registrarBelievesAbroad": false,
+        "daysSinceWarning": 60,
+        "evasiveDebtor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorRequested": true,
+        "registrarBelievesAbroad": true,
+        "daysSinceWarning": 60,
+        "evasiveDebtor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorRequested": true,
+        "registrarBelievesAbroad": true,
+        "daysSinceWarning": 30,
+        "evasiveDebtor": true
+      },
+      "supports": false
+    }
+  ]
+}
