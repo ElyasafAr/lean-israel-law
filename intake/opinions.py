@@ -186,7 +186,7 @@ def listing(service, owner, staff=False, before="", section=""):
                     next=str(rows[49][0]) if len(rows) > 50 else "")
 
 
-def write(service, owner, data, identifier=None, action=None):
+def write(service, owner, data, identifier=None, action=None, *, imported=None):
     now = int(service.now())
     with service.transaction() as db:
         if identifier:
@@ -293,6 +293,13 @@ def write(service, owner, data, identifier=None, action=None):
                 record = layers.section_opinion(service, data, clean)
             else:
                 record = layers.validate(service, data, clean) if data.get("track") == "link" else validate(data)
+            if imported:
+                record["imported"] = imported
+            elif identifier and record["track"] == "link":
+                original = json.loads(row[4])
+                if "imported" in original and all(record.get(k) == original.get(k) for k in
+                        ("court", "case", "date", "citation", "reference", "passage")):
+                    record["imported"] = original["imported"]
             state = "pending"
             if record["position"] == "translate":
                 require(getattr(service, "gantz_ai", False), "Local model unavailable.", 409)

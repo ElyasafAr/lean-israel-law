@@ -64,6 +64,36 @@ def extract(item, record, rows, raw):
     return dict(condition=condition, result=result, evidence=[dict(sentence=i, text=rows[i]) for i in evidence])
 
 
+def linked_order(items, rows):
+    """A citation and the order often appear in different paragraphs.
+
+    Rank only actual citations, using phrases shared with the statutory clause.
+    A single shared word cannot attach a court order to a different provision.
+    """
+    from .provisions import features
+    anchors = []
+    for i, text in rows.items():
+        if not ORDER.search(text) or DOUBT.search(text):
+            continue
+        if TIME.search(text) and not re.search(r"מורים|מורה|חייב|על .+ ל[א-ת]|ניתן בזה צו", text):
+            continue
+        terms = features(text)
+        ranked = []
+        for item in items:
+            if not item["cited"]:
+                continue
+            overlap = terms & features(item["match"])
+            phrases = sum(isinstance(term, tuple) for term in overlap)
+            if phrases and len(overlap) >= 3:
+                ranked.append(((phrases, len(overlap)), item))
+        ranked.sort(key=lambda pair: pair[0], reverse=True)
+        if ranked and (len(ranked) == 1 or ranked[0][0] > ranked[1][0]):
+            anchors.append((i, ranked[0][1]))
+    if len(anchors) == 1:
+        return anchors[0]
+    return None, None
+
+
 def propose(record, generate=None):
     """Populate review fields. Auto-check only fully grounded, unambiguous sets."""
     scope = record.get("scope")
@@ -71,10 +101,15 @@ def propose(record, generate=None):
         return False
     items = scope["items"]
     targets = [s for s in items if s["role"] == "separate"]
-    if not targets:
-        return False
     rows = {i: text for i, (origin, text) in enumerate(ruling_ai.sentences(record), 1) if origin == "passage"}
     if not any(ORDER.search(text) for text in rows.values()):
+        return False
+    if record.get("imported"):
+        number, anchor = linked_order(items, rows)
+        if not anchor:
+            return False
+        targets = [anchor]
+    if not targets:
         return False
     judgment = [dict(id=i, text=t) for i, t in rows.items()]
     for item in targets:
@@ -83,6 +118,13 @@ def propose(record, generate=None):
         except (ValueError, OSError, subprocess.SubprocessError):
             continue
         duty = extract(item, record, rows, raw)
+        if duty and record.get("imported"):
+            if raw["order"] != number:
+                return False
+            item["role"] = "separate"
+            for other in items:
+                if other is not item and other["role"] == "separate":
+                    other["role"] = "context"
         if duty:
             item["duty"] = duty
     if (scope["partial"] or record["opinion"] or any(s["role"] not in ("context", "separate") for s in items)

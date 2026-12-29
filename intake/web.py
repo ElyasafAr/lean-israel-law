@@ -193,6 +193,11 @@ class Application:
                 cursor = params.get("before", [""])[0]
                 section = params.get("section", [""])[0]
                 return 200, opinions.listing(service, account[0], path.endswith("inbox"), cursor, section)
+            if path == "/opinions/from-link" and method == "POST":
+                from . import judgment_url
+                # Complete the bounded download before opening the database transaction.
+                form, source = judgment_url.prepare(service, body(env))
+                return 201, opinions.write(service, account[0], form, imported=source)
             if path == "/opinions" and method == "POST":
                 return 201, opinions.write(service, account[0], body(env))
             target = re.fullmatch(r"/opinions/([0-9a-f]{32})(?:/(withdraw|triage|propose|respond|verify|relations))?", path)

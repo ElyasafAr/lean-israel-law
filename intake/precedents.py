@@ -261,8 +261,13 @@ def infer(service, record, info, draft, pool, report):
         if target:
             prompt = dict(record, priorText=pool[target]["summary"][:900])
         from . import obligations, provisions
-        if not target and "parent" not in record and obligations.propose(record):
-            return provisions.compare(service, record)
+        if not target and "parent" not in record:
+            if obligations.propose(record):
+                return provisions.compare(service, record)
+            if record.get("imported") and not record["opinion"] and obligations.ORDER.search(record["passage"]):
+                # An ambiguous order must not become a restriction on the most
+                # frequently cited provision through the single-section fallback.
+                raise ruling_ai.Clarify("target")
         try:
             raw = ruling_ai.infer(info, draft, prompt)
             plan = ruling_ai.validate(raw, record, draft)

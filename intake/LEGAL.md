@@ -4,6 +4,14 @@
 
 [Automatic interpretations and correction replay](../case_law/AUTOMATIC.md) covers the AI review, verified examples and the ten-case local test.
 
+## Start from a public judgment link
+
+On the [Hebrew review page](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion&lang=he), paste a direct public Bagats judgment URL under **התחילו מקישור לפסק דין** and choose **ניתוח פסק הדין**. No opinion or starting section is needed. [Maccabi](https://bagats.org.il/judgments/העליון/בגץ-2344-98.html) is a worked example. Verify the court, date and selected paragraphs against the full decision, then check each proposed relationship and the examples. Only **אישור ושליחה לבדיקה** sends the version to reviewers.
+
+The [importer](judgment_url.py) accepts HTTPS judgment pages on bagats.org.il. It uses the full judgment block, excludes publisher commentary and resolves explicit law names against encoded provisions. It ranks citation sentences and passages near the disposition. The model selects supporting evidence for an obligation and any linked deadline. A shared word alone cannot anchor an order. This focused selection can miss other holdings, separate opinions, exceptions and later treatment. Review the original before relying on the proposal. For unsupported sites, PDFs or inconclusive matches, choose a provision and paste the relevant text manually.
+
+Downloads are bounded, use a fixed host and do not follow redirects or forward browser credentials. Only the selected text, paragraph references, source digest and attribution are retained with the draft. Changing the source text or citation removes the import attribution. Editing relationships preserves it.
+
 ## Opinion on any encoded section
 
 [Choose a section](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion) or use a direct link such as [Contracts §12](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion&section=R2974734L50). Paste one proposed interpretation in Hebrew, without private facts. No ruling or citation is required. The server stores the text in the browser account, compares it with the pinned statute and checks examples in Lean. Correct and rerun as needed. **Confirm and send for review** admits the current version to the staff inbox. Revision clears confirmation. Withdrawal deletes the active opinion. Personal interpretations never create court records or change the statute.
@@ -25,7 +33,7 @@ Contributors need no code or GitHub account. Use fictional examples and public c
 
 Open [פסיקה לפי סעיף](http://127.0.0.1:8796/legal?track=link&lang=he). Search by law name, heading or project key and optionally section number. Check the quote, especially when a schedule repeats a section number. The URL includes the selected draft key. In the local AI workspace, **הסקה מהטקסט** is the default. The existing guided Gantz comparison remains available under Land Law §9.
 
-1. Enter the court, case number, judgment date and pinpoint. An optional public HTTPS address is stored as a reference. The service never opens the link or retrieves court documents.
+1. Enter the court, case number, judgment date and pinpoint. An optional public HTTPS address is stored as a reference. This manual citation field does not trigger a download. Use the separate link analysis form for automatic retrieval.
 2. Paste a short Hebrew passage, an interpretation, or both. The fields stay separate. Omit private details. Focus on one operative proposition and its relationship to the section.
 3. Generate examples privately. [Precedent discovery](precedents.py) compares the supplied sentences with earlier decisions. The [local model](local_ai.py) sees the supplied text, earlier case numbers, aliases and short readings. A separate pass proposes a logical effect on the statute or the identified earlier ground. Neither pass retrieves documents from links.
 4. [The validator and compiler](ruling_ai.py) check the reference, topical word overlap, Hebrew connectives, selected inputs and source spans. The compiler uses only typed operations and the unchanged community draft. A citation, statement of facts, unsupported classification or insufficient connection may produce a request for clarification. Use **תיקון הקשר לסעיפים** to change the legal relationship while keeping the submitted text.
