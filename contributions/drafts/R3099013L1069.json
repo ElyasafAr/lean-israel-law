@@ -1,0 +1,70 @@
+{
+  "source": "R3099013L1069:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "אם מתווספים לחוב דמי פיגורים - לא יתווספו לחוב דמי פיגורים בשל התקופה של שלושת החודשים שקדמו למועד התווספות דמי פיגורים",
+  "effect": "Late fees may not be added for the three months before the late-fee date for a debtor under an installment order who paid the full amount due under that order within those three months.",
+  "limits": "Models only sub-paragraph (a)(2), with its lead-in in (a) read as a condition: the debtor paid the full total owed under the installment order within the three months before the late-fee date. (b) says the number of payments is irrelevant and that payment means a method listed in section 69B4(c)(1) and (2); those methods are not in the pinned text, so paidFullInWindow is a placeholder for them. (c) lets the registrar treat proof of payment or amounts received in the file as payment; not modeled. (d) covers creditor-reported payments made after fees were added; it gives a reduction, not the bar on fees, and is not modeled. (e) and (f) on interest reduction and the registrar's reduction rate are not modeled. (g) lets the registrar disable this section for a debtor for a period it sets, and whether it applies per period is unclear; modeled as a blunt misuseFindingActive flag that blocks the rule entirely. The text says 'לא יתווספו' and is read as barring accrual, not only the addition step. The definition of 'installment order' and the exact meaning of 'the date late fees are added' come from outside this excerpt and are assumed. The effect is limited to the three-month bar and does not decide the amount of fees. A failed test leaves other grounds open.",
+  "facts": {
+    "installmentOrderExists": "Bool",
+    "paidFullInWindow": "Bool",
+    "lateFeesAddedNow": "Bool",
+    "misuseFindingActive": "Bool"
+  },
+  "when": "installmentOrderExists and paidFullInWindow and lateFeesAddedNow and not misuseFindingActive",
+  "requires": "installmentOrderExists",
+  "examples": [
+    {
+      "input": {
+        "installmentOrderExists": true,
+        "paidFullInWindow": true,
+        "lateFeesAddedNow": true,
+        "misuseFindingActive": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "installmentOrderExists": true,
+        "paidFullInWindow": false,
+        "lateFeesAddedNow": true,
+        "misuseFindingActive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installmentOrderExists": true,
+        "paidFullInWindow": true,
+        "lateFeesAddedNow": false,
+        "misuseFindingActive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installmentOrderExists": false,
+        "paidFullInWindow": true,
+        "lateFeesAddedNow": true,
+        "misuseFindingActive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installmentOrderExists": true,
+        "paidFullInWindow": true,
+        "lateFeesAddedNow": true,
+        "misuseFindingActive": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installmentOrderExists": true,
+        "paidFullInWindow": false,
+        "lateFeesAddedNow": false,
+        "misuseFindingActive": false
+      },
+      "supports": false
+    }
+  ]
+}
