@@ -1,0 +1,70 @@
+{
+  "source": "R3088227L536:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "נוכחות של לפחות שני בעלי מניות שלהם עשרים וחמישה אחוזים לפחות מזכויות ההצבעה, תוך מחצית השעה מן המועד שנקבע לפתיחת האסיפה",
+  "effect": "Attendance of at least two shareholders who together hold at least 25% of voting rights, within half an hour of the scheduled opening, is a quorum for a general meeting.",
+  "limits": "Reads 'שני בעלי מניות שלהם עשרים וחמישה אחוזים' as the two present shareholders holding at least 25% together; an each-holds-25% reading is not tested here. Counts only shareholders present at the meeting. Assumes the general meeting is not a requisitioned meeting under §§63-64 (§79(b) changes the adjourned-meeting rule there) and that the scheduled opening time is the reference point. Does not cover adjourned meetings under §79, which have their own rule. §81 allows the articles to vary this section, so the rule can be displaced by the company's articles. §78(c) excludes companies with a single shareholder, modelled as a fact. Does not address how voting rights are measured or whether proxies count toward attendance. A failed test leaves other quorum grounds open.",
+  "facts": {
+    "presentShareholders": "Nat",
+    "presentVotePercent": "Nat",
+    "minutesSinceOpening": "Nat",
+    "singleShareholderCompany": "Bool"
+  },
+  "when": "presentShareholders >= 2 and presentVotePercent >= 25 and minutesSinceOpening <= 30 and not singleShareholderCompany",
+  "requires": "presentShareholders >= 2",
+  "examples": [
+    {
+      "input": {
+        "presentShareholders": 2,
+        "presentVotePercent": 25,
+        "minutesSinceOpening": 30,
+        "singleShareholderCompany": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "presentShareholders": 1,
+        "presentVotePercent": 60,
+        "minutesSinceOpening": 0,
+        "singleShareholderCompany": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "presentShareholders": 2,
+        "presentVotePercent": 24,
+        "minutesSinceOpening": 10,
+        "singleShareholderCompany": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "presentShareholders": 3,
+        "presentVotePercent": 40,
+        "minutesSinceOpening": 31,
+        "singleShareholderCompany": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "presentShareholders": 2,
+        "presentVotePercent": 30,
+        "minutesSinceOpening": 20,
+        "singleShareholderCompany": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "presentShareholders": 5,
+        "presentVotePercent": 100,
+        "minutesSinceOpening": 0,
+        "singleShareholderCompany": false
+      },
+      "supports": true
+    }
+  ]
+}
