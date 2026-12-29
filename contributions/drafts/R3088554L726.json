@@ -1,0 +1,79 @@
+{
+  "source": "R3088554L726:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "נאמן, נושא משרה בנאמן, עובד של הנאמן או מי שמועסק על ידי הנאמן לצורך מילוי תפקידו, לא ירכוש ולא יחזיק בעד עצמו תעודות התחייבות מן הסדרה נושא נאמנות",
+  "effect": "Absent a permit covering the transaction, a covered person may not buy or hold for own account bonds of the trust series.",
+  "limits": "Covers only the prong on bonds (taot hitchayvut) of the trust series. Does not model the second prong on securities of the issuer or its affiliates. Covered persons are simplified to one Bool; the statutory list (trustee, officer, employee, engaged person) is not split out. 'For own account' (בעד עצמו) is read as excluding acts for another's account, which fall under §35יב, not modeled here. The permit is granted by the Finance Minister on the Authority's proposal or after consulting it. The general permit published at Yalkut Pirsumim 7120 (תשע\"ה) is not modeled; permitCovers is a stand-in for whether it or another permit applies. Whether 'holds' reaches indirect holdings is unresolved. Sanctions and the time element of holding are not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "isCoveredPerson": "Bool",
+    "actsForOwnAccount": "Bool",
+    "bondsFromTrustSeries": "Bool",
+    "permitCovers": "Bool"
+  },
+  "when": "isCoveredPerson and actsForOwnAccount and bondsFromTrustSeries and not permitCovers",
+  "requires": "isCoveredPerson",
+  "examples": [
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "actsForOwnAccount": true,
+        "bondsFromTrustSeries": true,
+        "permitCovers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "actsForOwnAccount": true,
+        "bondsFromTrustSeries": true,
+        "permitCovers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": false,
+        "actsForOwnAccount": true,
+        "bondsFromTrustSeries": true,
+        "permitCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "actsForOwnAccount": false,
+        "bondsFromTrustSeries": true,
+        "permitCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "actsForOwnAccount": true,
+        "bondsFromTrustSeries": false,
+        "permitCovers": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": true,
+        "actsForOwnAccount": true,
+        "bondsFromTrustSeries": false,
+        "permitCovers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCoveredPerson": false,
+        "actsForOwnAccount": false,
+        "bondsFromTrustSeries": false,
+        "permitCovers": false
+      },
+      "supports": false
+    }
+  ]
+}
