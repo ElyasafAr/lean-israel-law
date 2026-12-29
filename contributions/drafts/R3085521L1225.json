@@ -1,0 +1,63 @@
+{
+  "source": "R3085521L1225:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "לא יאוחר מהיום ה-14 שלפני יום הבחירות, תמנה ועדת הבחירות לכל קלפי ועדת קלפי של שלושה חברים לפחות",
+  "effect": "A polling committee appointment made by the election committee meets the timing and size requirements of §177(a).",
+  "limits": "Models only the timing rule (no later than the 14th day before election day, read as daysBeforeElection >= 14 in calendar days) and the minimum size rule (at least three members). Assumes the appointment is made by the election committee (appointedByElectionCommittee), not by the election director under §177(ה), which this draft does not cover. Omits §177(ב) and (ב1) (additional committee members proposed by lists and their replacement), §177(א) residency of members, §177(ג) chair and deputy chair, and §177(ז) minimum age of 17. Does not model the mechanism by which the election committee is itself constituted or any quorum for its decisions. A failed test leaves other grounds open; the rule is about the appointment act, not the committee's later conduct.",
+  "facts": {
+    "appointedByElectionCommittee": "Bool",
+    "daysBeforeElection": "Nat",
+    "membersAppointed": "Nat"
+  },
+  "when": "appointedByElectionCommittee and daysBeforeElection >= 14 and membersAppointed >= 3",
+  "requires": "membersAppointed >= 3",
+  "examples": [
+    {
+      "input": {
+        "appointedByElectionCommittee": true,
+        "daysBeforeElection": 14,
+        "membersAppointed": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedByElectionCommittee": true,
+        "daysBeforeElection": 13,
+        "membersAppointed": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByElectionCommittee": true,
+        "daysBeforeElection": 15,
+        "membersAppointed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByElectionCommittee": true,
+        "daysBeforeElection": 20,
+        "membersAppointed": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedByElectionCommittee": false,
+        "daysBeforeElection": 14,
+        "membersAppointed": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByElectionCommittee": true,
+        "daysBeforeElection": 30,
+        "membersAppointed": 1
+      },
+      "supports": false
+    }
+  ]
+}
