@@ -9,6 +9,11 @@ To run the entire contribution and review cycle without a GitHub account,
 bot, issue or pull request, see the [standalone SQLite API](STANDALONE.md).
 It uses its own database and is enabled explicitly by the operator.
 
+## Private legal opinions
+
+The [legal review workspace](LEGAL.md) supports private ruling links on encoded sections, local Hebrew AI proposals, guided Gantz examples and §9 review.
+Enable it separately from public reports. It never posts to GitHub.
+
 ## For volunteers
 
 1. Open the workspace in a browser you control. No invitation, sign-up or

@@ -113,7 +113,9 @@ class Visitors:
             if end and account:
                 db.execute("UPDATE sessions SET expires=? WHERE owner=?", (now, account[0]))
             db.execute("DELETE FROM accounts WHERE id IN (SELECT owner FROM sessions WHERE expires<=?) "
-                       "AND id NOT IN (SELECT owner FROM jobs)", (now,))
+                       "AND id NOT IN (SELECT owner FROM jobs) "
+                       "AND id NOT IN (SELECT owner FROM review_accounts) "
+                       "AND id NOT IN (SELECT owner FROM opinions)", (now,))
             db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
             db.execute("DELETE FROM badge_sessions WHERE session NOT IN (SELECT digest FROM sessions)")
             if not end:

@@ -491,6 +491,7 @@ function translate() {
     el.textContent = tr(el.dataset.he, el.dataset.en);
   });
   $("lang").textContent = tr("English", "עברית");
+  $("legalLink").search = "?lang=" + document.documentElement.lang;
   $("findings").search = "?lang=" + document.documentElement.lang;
   if (preview) $("claimInfo").textContent = tr("המשימה תישמר בתצוגה המקומית בלבד.", "Only reserved in this local preview.");
   if (current) showState();
@@ -647,6 +648,7 @@ action(async () => {
     for (const button of $("sizes").children) button.setAttribute("aria-pressed", Number(button.value) === size);
   }
   const mode = await request("/mode");
+  $("legalLink").hidden = !(mode.legal && (mode.public || mode.preview));
   preview = mode.preview;
   publicAccess = !!mode.public;
   session = !!mode.session;

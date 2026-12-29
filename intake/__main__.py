@@ -39,7 +39,15 @@ def run(service, args, preview_key=None):
         if public and not args.https:
             raise ValueError("Public participation requires HTTPS")
         application = Application(service, preview_key, public=public,
-                                  railway=bool(os.environ.get("RAILWAY_ENVIRONMENT_ID")))
+                                  railway=bool(os.environ.get("RAILWAY_ENVIRONMENT_ID")),
+                                  legal=public and os.environ.get("INTAKE_LEGAL") == "1")
+        if application.legal:
+            from . import layers
+            layers.start(service)
+            if service.gantz:
+                from . import auto_review, hosted
+                service.hosted_series = hosted.prepare(service)
+                auto_review.start(service)
         threading.Thread(target=worker, name="intake", daemon=True).start()
         print(f"Volunteer intake at http://{host}:{args.port}", flush=True)
         serve(application, host=host, port=args.port,
@@ -52,6 +60,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=os.environ.get("INTAKE_DB"))
     actions = parser.add_subparsers(dest="command", required=True)
+    actions.add_parser("invite-legal-reviewer")
     actions.add_parser("invite").add_argument("--credit", default="")
     actions.add_parser("invite-reviewer").add_argument("--credit", default="")
     for command in ("revoke", "rotate"):
@@ -95,7 +104,10 @@ def main():
         run(service, args)
     else:
         service = Service(args.db, Preview(), queue={})
-        if args.command == "invite":
+        if args.command == "invite-legal-reviewer":
+            from .opinions import invite
+            account, key = invite(service)
+        elif args.command == "invite":
             account, key = service.invite(args.credit)
         else:
             account = args.account

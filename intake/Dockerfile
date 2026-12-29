@@ -17,7 +17,7 @@ WORKDIR /app
 COPY intake/requirements.txt intake/
 RUN python -m pip install --no-cache-dir -r intake/requirements.txt
 COPY --from=prover /opt/lean /opt/lean
-COPY tools/contribute.py tools/parse.py tools/rule_drafts.py tools/rule_interactions.py tools/RuleInteractions.lean tools/validation.py tools/
+COPY tools/contribute.py tools/parse.py tools/rule_drafts.py tools/rule_interactions.py tools/RuleInteractions.lean tools/Gantz.lean tools/Rolling.lean tools/validation.py tools/
 COPY docs/data/laws.json docs/data/
 COPY docs/data/search/manifest.json docs/data/search/
 COPY docs/data/results.json docs/data/
@@ -30,5 +30,7 @@ COPY site-src/fonts site-src/fonts/
 COPY lean-toolchain LICENSE NOTICE.md ./
 COPY intake/*.py intake/start.sh intake/
 COPY intake/static intake/static/
+COPY tools/Discovered.lean tools/
+COPY case_law/decisions.json case_law/gantz-series.json case_law/
 RUN gosu intake lean --version && gosu intake python -c "from intake.findings import catalog; import contribute; from intake.validation import lean; assert catalog() and contribute.inventory() and not lean('example : 2 + 2 = 4 := by decide')"
 CMD ["sh", "intake/start.sh"]

@@ -86,6 +86,11 @@ class Service:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS accounts(
                     id INTEGER PRIMARY KEY, digest TEXT UNIQUE, credit TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS review_accounts(owner INTEGER PRIMARY KEY);
+                CREATE TABLE IF NOT EXISTS opinions(
+                    id TEXT PRIMARY KEY, owner INTEGER NOT NULL, version INTEGER NOT NULL,
+                    target TEXT NOT NULL, track TEXT NOT NULL, updated INTEGER NOT NULL,
+                    payload TEXT NOT NULL, state TEXT NOT NULL, feedback TEXT NOT NULL, reviewer INTEGER);
                 CREATE TABLE IF NOT EXISTS sessions(
                     digest TEXT PRIMARY KEY, owner INTEGER UNIQUE NOT NULL, expires INTEGER NOT NULL);
                 CREATE TABLE IF NOT EXISTS jobs(
