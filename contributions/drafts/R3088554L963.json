@@ -1,0 +1,87 @@
+{
+  "source": "R3088554L963:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "ובלבד שהודיע על כוונתו לעשות כן, בדוח מיידי שהוגש שלושה חודשים לפחות לפני המועד שביקש לקבוע לסיום המסחר כאמור, ופרסם על כך הודעה בעיתון לפי [[סעיף 55ב]] בתוך יום עסקים אחד מיום הגשת הדוח המיידי",
+  "effect": "A foreign issuer may request delisting from the TASE when its notice was given in an immediate report filed at least three months before the requested end date and the newspaper notice was published within one business day.",
+  "limits": "Covers only the request right in subsection (א) and its notice conditions. Assumes the issuer is a foreign issuer (תאגיד חוץ) whose securities are listed on the TASE. The listedAbroadActive fact comes from subsection (ב), which is not in the quoted passage; it requires that the securities remain listed abroad and that no suspension or abroad delisting notice has occurred. Months are counted as whole months; the text does not say how partial months are treated, so the boundary of exactly three months is read as satisfied. Does not decide whether the Authority or the exchange must approve the delisting, nor the exchange's timing. Does not cover the reporting exemption in subsection (ג) or the duties under section 35לא. Does not model the one-year and two-month rules in the preceding section 35כז. A failed test leaves other grounds open.",
+  "facts": {
+    "foreignIssuer": "Bool",
+    "immediateReportFiled": "Bool",
+    "monthsNoticeBeforeEnd": "Nat",
+    "listedAbroadActive": "Bool",
+    "newspaperNoticeInTime": "Bool"
+  },
+  "when": "foreignIssuer and immediateReportFiled and monthsNoticeBeforeEnd >= 3 and listedAbroadActive and newspaperNoticeInTime",
+  "requires": "immediateReportFiled",
+  "examples": [
+    {
+      "input": {
+        "foreignIssuer": true,
+        "immediateReportFiled": true,
+        "monthsNoticeBeforeEnd": 3,
+        "listedAbroadActive": true,
+        "newspaperNoticeInTime": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "immediateReportFiled": true,
+        "monthsNoticeBeforeEnd": 2,
+        "listedAbroadActive": true,
+        "newspaperNoticeInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "immediateReportFiled": true,
+        "monthsNoticeBeforeEnd": 12,
+        "listedAbroadActive": true,
+        "newspaperNoticeInTime": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "immediateReportFiled": false,
+        "monthsNoticeBeforeEnd": 4,
+        "listedAbroadActive": true,
+        "newspaperNoticeInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "immediateReportFiled": true,
+        "monthsNoticeBeforeEnd": 3,
+        "listedAbroadActive": true,
+        "newspaperNoticeInTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignIssuer": true,
+        "immediateReportFiled": true,
+        "monthsNoticeBeforeEnd": 3,
+        "listedAbroadActive": false,
+        "newspaperNoticeInTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foreignIssuer": false,
+        "immediateReportFiled": true,
+        "monthsNoticeBeforeEnd": 4,
+        "listedAbroadActive": true,
+        "newspaperNoticeInTime": true
+      },
+      "supports": false
+    }
+  ]
+}
