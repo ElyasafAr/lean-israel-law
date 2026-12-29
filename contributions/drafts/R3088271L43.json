@@ -1,0 +1,117 @@
+{
+  "source": "R3088271L43:9028c06ba59084d5f642bbc820b8d058d32fd3178ac51f3061a83f8eb702aea4",
+  "quote": "לצרכי חפירה, בניה, הריסה או כיוצא באלה, באזור מגורים, בין השעות 19.00 ל־07.00 למחרת",
+  "effect": "Operating this machine for construction work in a residential area at this hour is prohibited.",
+  "limits": "Covers only the ordinary-day window of 19:00 to 07:00. The separate 17:00 window on rest days and their eves is not modeled, so the rule does not support the effect for rest-day cases. Assumes 'machine' is as defined in the 1979 regulations and 'residential area' is as defined there; neither definition was checked. The urgency exception (urgent necessity to prevent or remove danger or unreasonable disturbance to public safety, health or safety) is a judgment supplied as a fact, not evaluated by the rule. Hour is a whole clock hour, so minutes are ignored; 19:00 is treated as included and 07:00 as excluded. The liability of a person who allows operation (ירשה) is not modeled. The reading of 'כיוצא באלה' as covering other construction-type work is assumed. A failed test leaves other grounds open.",
+  "facts": {
+    "constructionUse": "Bool",
+    "residentialArea": "Bool",
+    "restDayOrEve": "Bool",
+    "hour": "Nat",
+    "urgentNecessity": "Bool"
+  },
+  "when": "constructionUse and residentialArea and not restDayOrEve and (hour >= 19 or hour < 7) and not urgentNecessity",
+  "requires": "constructionUse and residentialArea",
+  "examples": [
+    {
+      "input": {
+        "constructionUse": true,
+        "residentialArea": true,
+        "restDayOrEve": false,
+        "hour": 20,
+        "urgentNecessity": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "constructionUse": true,
+        "residentialArea": true,
+        "restDayOrEve": false,
+        "hour": 19,
+        "urgentNecessity": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "constructionUse": true,
+        "residentialArea": true,
+        "restDayOrEve": false,
+        "hour": 18,
+        "urgentNecessity": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionUse": true,
+        "residentialArea": true,
+        "restDayOrEve": false,
+        "hour": 7,
+        "urgentNecessity": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionUse": true,
+        "residentialArea": true,
+        "restDayOrEve": false,
+        "hour": 3,
+        "urgentNecessity": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "constructionUse": true,
+        "residentialArea": false,
+        "restDayOrEve": false,
+        "hour": 22,
+        "urgentNecessity": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionUse": true,
+        "residentialArea": true,
+        "restDayOrEve": false,
+        "hour": 22,
+        "urgentNecessity": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionUse": true,
+        "residentialArea": true,
+        "restDayOrEve": true,
+        "hour": 18,
+        "urgentNecessity": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionUse": false,
+        "residentialArea": true,
+        "restDayOrEve": false,
+        "hour": 22,
+        "urgentNecessity": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "constructionUse": true,
+        "residentialArea": true,
+        "restDayOrEve": true,
+        "hour": 20,
+        "urgentNecessity": false
+      },
+      "supports": false
+    }
+  ]
+}
