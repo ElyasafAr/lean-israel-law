@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L455:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "יראו את המספר הכולל של חברי המועצה שצריך היה לבחרם כאילו נבחרו",
+  "effect": "For the quorum count, seats that should have been filled are counted as if filled.",
+  "limits": "Covers only the count used to set the lawful quorum under §137(a). Does not decide whether a particular meeting has quorum, because the quorum threshold is set in the Procedure regulations (תקנות הנוהל), which are not part of this passage. Does not cover §137(b), which lets the minister dissolve the council or order elections when membership falls below that threshold. §138 is a separate rule: a vacancy alone does not void council or committee actions. Assumes the municipality is a council under this Ordinance and that seatsRequired is the statutory number of seats. Zero-seat councils are excluded by the seatsRequired > 0 condition; the passage does not address them. Treats 'should have been elected' as the statutory seat count; the passage does not define it further. Examples are fictional.",
+  "facts": {
+    "municipalCouncil": "Bool",
+    "quorumCalc": "Bool",
+    "seatsRequired": "Nat",
+    "membersSeated": "Nat"
+  },
+  "when": "municipalCouncil and quorumCalc and seatsRequired > 0 and seatsRequired >= membersSeated",
+  "requires": "seatsRequired > 0",
+  "examples": [
+    {
+      "input": {
+        "municipalCouncil": true,
+        "quorumCalc": true,
+        "seatsRequired": 15,
+        "membersSeated": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalCouncil": true,
+        "quorumCalc": true,
+        "seatsRequired": 15,
+        "membersSeated": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalCouncil": true,
+        "quorumCalc": true,
+        "seatsRequired": 5,
+        "membersSeated": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalCouncil": true,
+        "quorumCalc": true,
+        "seatsRequired": 0,
+        "membersSeated": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalCouncil": true,
+        "quorumCalc": false,
+        "seatsRequired": 15,
+        "membersSeated": 12
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalCouncil": false,
+        "quorumCalc": true,
+        "seatsRequired": 9,
+        "membersSeated": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalCouncil": true,
+        "quorumCalc": true,
+        "seatsRequired": 9,
+        "membersSeated": 10
+      },
+      "supports": false
+    }
+  ]
+}
