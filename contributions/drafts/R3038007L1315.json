@@ -1,0 +1,79 @@
+{
+  "source": "R3038007L1315:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "לא יחול על רשות מקומית שהיא מועצה אזורית",
+  "effect": "This law does not apply to a regional council for the provision in question.",
+  "limits": "Covers only the general exclusion in the quoted clause. Ignores the carve-outs in the same sentence (sewage transmission and treatment provisions, and section 13(b)), which are modeled only as the isCarveOutProvision input and are not checked against their text. The ministerial order route (ministers may apply the law by order on the council's proposal, with Economic Committee approval) is modeled as a Bool and does not verify that the order was validly issued. Assumes the regional-council status is determined under other local-government law, not formalized here. The fact isLocalAuthority is redundant with isRegionalCouncil in practice; it is kept as the requires condition. Amendment dates and other sections (152-155) are not analyzed. Examples are fictional. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "isLocalAuthority": "Bool",
+    "isRegionalCouncil": "Bool",
+    "ministerOrderIssued": "Bool",
+    "isCarveOutProvision": "Bool"
+  },
+  "when": "isLocalAuthority and isRegionalCouncil and not ministerOrderIssued and not isCarveOutProvision",
+  "requires": "isLocalAuthority",
+  "examples": [
+    {
+      "input": {
+        "isLocalAuthority": true,
+        "isRegionalCouncil": true,
+        "ministerOrderIssued": false,
+        "isCarveOutProvision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLocalAuthority": true,
+        "isRegionalCouncil": false,
+        "ministerOrderIssued": false,
+        "isCarveOutProvision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalAuthority": true,
+        "isRegionalCouncil": true,
+        "ministerOrderIssued": true,
+        "isCarveOutProvision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalAuthority": true,
+        "isRegionalCouncil": true,
+        "ministerOrderIssued": false,
+        "isCarveOutProvision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalAuthority": true,
+        "isRegionalCouncil": true,
+        "ministerOrderIssued": true,
+        "isCarveOutProvision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalAuthority": true,
+        "isRegionalCouncil": false,
+        "ministerOrderIssued": false,
+        "isCarveOutProvision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalAuthority": false,
+        "isRegionalCouncil": true,
+        "ministerOrderIssued": false,
+        "isCarveOutProvision": false
+      },
+      "supports": false
+    }
+  ]
+}
