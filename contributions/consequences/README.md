@@ -19,6 +19,54 @@ Two drafts contain an input that cannot affect the result. See Inactive.lean for
 | Joint trigger review | 1 | 0 | 1 | 0 | 0 |
 | Total | 1,321 | 821 | 498 | 2 | 0 |
 
+## [Four risk searches across all 10,639 drafts](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-risks)
+
+Each rule has four records in risks.json. Each positive numerical result includes
+a Z3 witness and the corresponding Lean theorem. Negative search counts describe
+these queries only. Lean does not validate the Hebrew interpretation, completeness
+of the sources or current legal force. Thirteen examples include extra checks.
+
+| Search | Scope | Result |
+| --- | --- | --- |
+| Protection gaps | 6,367 numeric fields, all other inputs fixed | 146 fields across 123 drafts have an interior false point with true points on either side. 110 admit adjacent witnesses. |
+| Possible loopholes | Two positive parts with the same total and otherwise fixed facts | 3,941 total-only and 3,398 parts-only witnesses in 3,456 drafts. These include non-additive fields. |
+| Feasibility | 13,178 projected consequences including 1,566 duties across 1,522 drafts | 484 of 11,779 original issues admit conflicting raw outcomes. Every one of 11,780 decisions after scope separation and priority admits a value under its bindings. |
+| Circular dependencies | 9,664 directed references, 1,071 across texts | 175 groups of mutually reachable sections cover 655 drafts. The 1,232 modeled priority links are acyclic. |
+
+The numeric searches cover 3,698 drafts. The other 6,941 have no numeric input.
+The explorer identifies them as inapplicable. Adjacency is arithmetic and does not
+ensure valid dates or physical quantities. We did not assume the law lets one
+divide a filing, reset a balance or ignore an aggregation rule.
+
+* RiskFacts.lean covers the complementary yes/no input search. Of 10,584 drafts
+  with flags, 4,897 admit an exclusion by adding one fact while the stated necessary
+  condition still holds. In 496 a second flag can restore the trigger. We prefer
+  such paths when choosing a witness. Every draft is covered by at least one
+  of the numeric and yes/no tests. The assignments need not describe one real
+  history and the guard alone does not imply entitlement.
+* RiskGaps.lean checks the low, middle and high values. At exactly 250 cm,
+  item 8.60 omits the endpoint between two lift clauses in the pinned text.
+  Item 3.1.2.7(3) and other accessibility requirements still need consideration.
+  See [the schedule, page 312](https://www.gov.il/BlobFolder/legalinfo/construction_waste_planning_and_building_regulations/he/waste_planning_and_building_regulations_permit_request.pdf#page=312).
+* RiskLoopholes.lean tests each partition. The [residential rental security cap](https://fs.knesset.gov.il/20/law/20_lsr_389390.pdf#page=7)
+  concerns the sum. The licensing example counts covered outage minutes together.
+  The sick-pay example carries the prior days forward. The information-request
+  case depends on whether the filings are genuinely separate.
+* RiskDuties.lean certifies 53 different mode combinations for arbitrary activation
+  under the pairwise compatibility premise. The issue records link to those
+  certificates. Consequences.lean checks the scoped pairs and Z3 asks whether
+  every decision value can be vetoed at once under the actual shared conditions.
+  The voucher review separates the payment channel from the sale obligation.
+  Consistent decision values alone cannot prove physical performance. The two
+  schedule checks add explicit timing assumptions to the youth break and payment
+  refund drafts.
+* RiskCycles.lean checks nonempty paths within each reported component and rank
+  inequalities between components. For one path in each group, making every link
+  a strict prerequisite is impossible. Removing the closing link makes that path
+  schedulable. That counterfactual does not turn references into prerequisites.
+  The graph excludes unresolved targets and self-references. Three examples test
+  a grant election, different age groups and a remedy following a breach.
+
 ## [Review of all 671 overlaps](https://matanpaul.github.io/lean-israel-law/consequences.html?view=overlaps)
 
 These are the 671 pairs from opponents.json with proposed input matches, potentially
@@ -470,6 +518,10 @@ lean -DwarningAsError=true Pairs.lean
 lean -DwarningAsError=true Candidates.lean
 lean -DwarningAsError=true OpponentSearch.lean
 lean -DwarningAsError=true OverlapReview.lean
+for proof in Risk*.lean
+do
+  lean -DwarningAsError=true "$proof" || exit 1
+done
 lean -DwarningAsError=true PairReview.lean
 lean -DwarningAsError=true References.lean
 lean -DwarningAsError=true Triples.lean

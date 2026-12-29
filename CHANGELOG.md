@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Tested all 10,639 drafts for possible loopholes, infeasible obligations, circular dependencies and gaps in protection. The report includes thirteen worked examples, evidence for each rule and the limits of each search.
+- בדקנו את כל 10,639 הטיוטות לאיתור פרצות אפשריות, חובות שאי אפשר לקיים, תלות מעגלית ופערי הגנה. הדוח כולל שלוש עשרה דוגמאות, ראיות לכל טיוטה ומגבלות לכל בדיקה.
+
 - Reviewed all 671 joint triggers across 917 drafts. The report distinguishes 619 different questions, 51 complementary interactions and one internet accessibility exemption. Added input and outcome controls for each pair and 76 named Z3 and Lean checks across 58 pairs.
 - בדקנו את כל 671 החפיפות בין 917 טיוטות. ב־619 מקרים מדובר בשאלות שונות, ב־51 בהוראות משלימות ובמקרה אחד בפטור מנגישות בשירות אינטרנט. הוספנו בדיקות קלט ותוצאה לכל זוג ו־76 בדיקות תרחישים ב־Z3 וב־Lean עבור 58 זוגות.
 

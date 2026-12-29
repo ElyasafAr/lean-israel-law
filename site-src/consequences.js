@@ -191,7 +191,123 @@ function jump(parent,key) {
   b.dir = "ltr";
   b.onclick = () => focusRule(key);
 }
+const riskNames=()=>({
+  gaps:tr("פערי הגנה","Protection gaps"), loopholes:tr("פרצות אפשריות","Possible loopholes"),
+  duties:tr("קיום חובות","Feasibility"), cycles:tr("תלות מעגלית","Circular dependencies")
+});
+let currentRisk="gaps", currentCase="";
+function riskPanel() {
+  const names=riskNames(), tabs=clear("risk-tabs"), links=clear("risk-links");
+  const box=clear("risk-cases"), report=data.risks[currentRisk], s=report.summary;
+  for (const [id,label] of Object.entries(names)) {
+    const tab=add(tabs,"button",label);
+    tab.setAttribute("aria-pressed",String(id===currentRisk));
+    tab.onclick=()=>{currentRisk=id; currentCase=""; riskPanel(); el("risk-tabs").children[Object.keys(names).indexOf(id)].focus({preventScroll:true});};
+  }
+  let headline, method, view, count;
+  if (currentRisk==="gaps") {
+    headline=tr(`ב־${s.hitDrafts} טיוטות מצאנו ${s.hits} שדות שבהם התנאי מתקיים משני צדי הפער אך לא בתוכו. ב־${s.isolated} מהם די בשינוי של יחידה אחת לכל צד.`,
+      `${s.hitDrafts} drafts have ${s.hits} fields where the trigger switches off between two values that activate it. In ${s.isolated} fields the gap can be just one unit wide.`);
+    method=tr(`בדקנו ${num(s.fields)} שדות מספריים תוך קיבוע יתר הנתונים. פער בתנאי אחד עשוי לנבוע מחריג מכוון או מהוראה משלימה. ל־6,941 טיוטות אין שדה מספרי.`,
+      `Z3 varied each of ${num(s.fields)} numeric fields while holding other inputs fixed. An exception or another provision may explain a gap. The 6,941 drafts without numbers have no ordered field to test.`);
+    const flags=data.risks.facts.summary;
+    method+=" "+tr(
+      `בדיקה נוספת שמרה על התנאי ההכרחי ושינתה בכל צעד נתון יחיד מ״לא״ ל״כן״. מתוך ${num(flags.eligible)} טיוטות עם נתוני כן או לא, ב־${num(flags.disabled)} השינוי כיבה את הכלל וב־${flags.restored} נתון נוסף החזיר אותו. כל אלה הצעות לבדיקה בלבד.`,
+      `A second test kept the necessary condition true. Of ${num(flags.eligible)} drafts with yes/no inputs, ${num(flags.disabled)} could switch off when one input changed from no to yes. In ${flags.restored}, a second change could switch the trigger back on. Such exceptions can be intentional.`);
+    view="riskGap"; count=s.hitDrafts;
+  } else if (currentRisk==="loopholes") {
+    headline=tr(`ב־${num(s.sensitive)} מתוך ${num(s.numeric)} טיוטות מספריות, פיצול ערך לשני חלקים משנה את התוצאה. לא הוכח שהדין מאפשר את הפיצול.`,
+      `Splitting a value into two parts changed the trigger in ${num(s.sensitive)} of ${num(s.numeric)} numeric drafts. No example establishes permission to evade a requirement.`);
+    method=tr(`הסכום הפעיל את התנאי לבדו ב־${num(s.totalOnly)} בדיקות ורק החלקים הפעילו אותו ב־${num(s.partsOnly)} בדיקות. כל השאר קבוע. בדקנו גם גיל ותאריך שאינם בהכרח ניתנים לפיצול. ל־6,941 טיוטות אין קלט מספרי.`,
+      `Only the total triggered the rule in ${num(s.totalOnly)} tests. Only the parts did in ${num(s.partsOnly)}. The test holds all other facts fixed and includes ages and dates, even when splitting makes no sense. The 6,941 drafts without numbers are outside this test.`);
+    view="riskSplit"; count=s.sensitive;
+  } else if (currentRisk==="duties") {
+    headline=tr(`ב־${num(s.rawIncompatible)} סוגיות מצאנו תוצאות שאינן מתיישבות לפני החלת קדימות והפרדת הכרעות. לאחר מכן נותרה תוצאה אפשרית בכל אחת מ־${num(s.issues)} הסוגיות שבדקנו.`,
+      `In ${num(s.rawIncompatible)} issues, active conclusions could demand incompatible outcomes before priority and scope adjustments. After those adjustments each of ${num(s.issues)} decisions had a possible outcome.`);
+    method=tr(`בדקנו כל הכרעה בנפרד בכל הטיוטות. ${num(s.dutyDrafts)} מהן כוללות חובה. אין בכך הוכחה שכל החובות ניתנות לביצוע יחד בזמן ובמשאבים מוגבלים. הדוגמאות מוסיפות מגבלות זמן מפורשות.`,
+      `We tested each decision separately across the full corpus. ${num(s.dutyDrafts)} drafts include duties. A consistent decision does not guarantee enough time or resources to carry out every duty together. The examples add explicit time constraints.`);
+    view="riskDuty"; count=s.dutyDrafts;
+  } else {
+    headline=tr(`${num(s.edges)} הפניות יוצרות ${s.cyclicGroups} קבוצות מעגליות ובהן ${s.cyclicRules} טיוטות. לא נמצא מעגל ב־${num(s.priorityEdges)} קשרי הקדימות.`,
+      `${num(s.edges)} resolved citations contain ${s.cyclicGroups} cyclic groups involving ${s.cyclicRules} drafts. The ${num(s.priorityEdges)} modeled priority links contain no cycle.`);
+    method=tr(`ב־${s.crossGroups} קבוצות יש יותר ממקור אחד. בכל קבוצה בדקנו מה קורה אם כל הפניה בנתיב מחייבת ביצוע מוקדם. זו הנחה חזקה. הפניה יכולה לציין הגדרה, בחירה או סעד. הפניות שלא פוענחו אינן נכללות.`,
+      `${s.crossGroups} groups span multiple texts. For a closed path in each group we tested the assumption that every citation requires prior completion. A citation can instead define a term, offer a choice or supply a remedy. Unresolved links are outside the graph.`);
+    view="riskCycle"; count=s.cyclicRules;
+  }
+  el("risk-summary").textContent=headline;
+  el("risk-method").textContent=method;
+  add(links,"a",tr("עיון ב־"+num(count)+" טיוטות ←","Inspect "+num(count)+" drafts →"),"link").href="?view="+view;
+  add(links,"a",tr("לכל ארבע הבדיקות בכל טיוטה ←","Four checks for any draft →"),"link").href="?view=rules";
+  if (currentRisk==="gaps" || currentRisk==="loopholes") {
+    add(links,"a",tr("שינוי בנתון בודד ←","One-flag changes →"),"link").href="?view=riskFact";
+    add(links,"a",tr("כיבוי והפעלה חוזרת ←","Off and back on →"),"link").href="?view=riskBack";
+  }
+  const examples=currentRisk==="gaps"?[...report.findings,...data.risks.facts.findings]:report.findings;
+  for (const [index,f] of examples.entries()) {
+    const d=add(box,"details"), id=f.proofs[0];
+    const h=add(d,"summary");
+    add(h,"span",tr(f.titleHe,f.title));
+    add(d,"p",tr(f.reasonHe,f.reason));
+    for (const key of f.keys) {
+      const [rev,line]=key.slice(1).split("L"), r=byId(key);
+      const p=add(d,"p");
+      jump(p,key);
+      add(p,"span"," · ");
+      add(p,"a",r.title+" §"+r.section,"link").href=linkRoot()+"sources/"+rev+".txt#L"+line;
+    }
+    const file=report.findings.includes(f)?report.file:data.risks.facts.file;
+    add(d,"pre",file+" · "+f.proofs.join(" · "));
+    add(d,"a",tr("קישור לדוגמה","Link to example"),"link").href="?risk="+id;
+    d.open=currentCase?currentCase===id:index===0;
+  }
+}
+function riskRule(row,key) {
+  const r=byId(key).risks, g=r.gaps, l=r.loopholes, c=r.cycles;
+  const panel=add(row,"div",undefined,"audit-path");
+  add(panel,"h3",tr("ארבע בדיקות סיכון","Four risk checks"));
+  const f=r.facts;
+  add(panel,"strong",tr("שינוי נתוני כן או לא","Yes/no input changes"));
+  if (f.switches) {
+    add(panel,"p",tr("הנתונים עברו מ״לא״ ל״כן״ לפי הסדר המוצג והתנאי ההכרחי נותר בתוקף.",
+      "Inputs switch from no to yes in the order shown. The necessary condition stays true."));
+    add(panel,"pre",f.switches.map((n,i)=>n+" · "+(i?tr("הפעלה מחדש","back on"):tr("כיבוי","off"))).join("\n")+"\nRiskFacts.lean · "+f.proof);
+    if (data.risks.facts.findings.some(x=>x.keys.includes(key))) add(panel,"a",tr("לדוגמה","View example"),"link").href="?risk="+f.proof;
+  } else add(panel,"p",f.flags?tr("לא נמצא כיבוי בצעד כזה.","No such one-step exclusion."):tr("אין נתוני כן או לא.","No yes/no inputs."));
+  for (const [id,name] of Object.entries(riskNames())) {
+    const scan=data.risks[id];
+    add(panel,"strong",name);
+    for (const f of scan.findings.filter(f=>f.keys.includes(key))) {
+      add(panel,"span"," · ");
+      add(panel,"a",tr(f.titleHe,f.title),"link").href="?risk="+f.proofs[0];
+    }
+    if (id==="gaps" || id==="loopholes") {
+      const isGap=id==="gaps", hits=isGap?g.hits:l.witnesses;
+      if (!g.tested) add(panel,"p",tr("אין שדה מספרי לבדיקה.","No numeric field to test."));
+      else if (!hits.length) add(panel,"p",tr("לא נמצא מקרה בשדות שנבדקו.","No witness in the tested fields."));
+      else {
+        add(panel,"p",isGap?tr("פעיל, לא פעיל, פעיל. יתר השדות קבועים.","On, off, on. All other fields are fixed."):
+          tr("פיצול חשבוני בלבד. יחידת החישוב נקבעת לפי הדין.","Arithmetic split only. The legal unit requires separate review."));
+        for (const w of hits) {
+          const test=isGap?w.values.join(" → "):w.parts.join(" + ")+" = "+(w.parts[0]+w.parts[1])+
+            (w.totalFires?tr(" · רק הסכום"," · total only"):tr(" · רק החלקים"," · parts only"));
+          add(panel,"pre",w.field+" · "+test+"\n"+scan.file+" · "+w.proof);
+        }
+      }
+    } else if (id==="cycles") {
+      if (c.loop) {
+        add(panel,"p",tr("הפניות מעגליות בקבוצה של "+c.size+" טיוטות. אין בכך הוכחה לתלות מעגלית.","Citation loop in a group of "+c.size+" drafts. A loop does not prove a legal dependency."));
+        add(panel,"pre",c.walk.join(" → ")+"\n"+scan.file+" · citationCycle"+c.loop+" · citationOrder"+c.loop+" · citationOpen"+c.loop);
+      } else add(panel,"p",tr("אין מעגל בהפניות שפוענחו.","No cycle in the resolved references."));
+    } else {
+      add(panel,"p",tr("לכל הכרעה בנפרד יש ערך אפשרי. מספר החובות במודל הוא "+r.duties.duties+".",
+        "Each decision separately admits a value. Modeled duties in this draft · "+r.duties.duties));
+      add(panel,"pre",scan.file+" · "+r.duties.proofs.join(" · "));
+    }
+  }
+}
+
 function interactions(row,key) {
+  riskRule(row,key);
   const r = byId(key);
   add(row,"a",tr("קישור לכלל","Link to rule"),"link").href = "?rule=" + key;
   for (const o of data.overlaps.rows.filter(o=>o.keys.includes(key))) {
@@ -515,7 +631,13 @@ function list(keep = new Set()) {
   const needle = input.value.toLowerCase().trim();
   const x = data.expansion;
   const opposed = new Set(data.pairs.flatMap(p => p.keys));
-  const rules = {rules:Object.keys(data.rules),
+  const scanFilters = {
+    riskFact:r=>r.facts.switches, riskBack:r=>r.facts.switches?.length===2,
+    riskGap:r=>r.gaps.hits.length, riskSplit:r=>r.loopholes.witnesses.length,
+    riskDuty:r=>r.duties.duties, riskCycle:r=>r.cycles.loop
+  };
+  const scan=scanFilters[filter.value];
+  const rules = scan ? Object.keys(data.rules).filter(k=>scan(byId(k).risks)) : {rules:Object.keys(data.rules),
                  investigated:Object.keys(data.rules).filter(k=>data.rules[k].opponents?.some(c=>c.selected)),
                  added:data.wave.added, revised:data.wave.revised,
                  cohort:Object.keys(data.rules).filter(k=>data.rules[k].followup),
@@ -623,6 +745,7 @@ function render() {
   add(snapshot,"a",tr("גרסת הקורפוס","Corpus snapshot") + " · " + data.revision.slice(0,8),"link").href = repository + "tree/" + data.revision + "/contributions/drafts";
   add(snapshot,"span"," · Z3 " + data.z3 + " · " + data.lean.split(":").pop());
   coverage();
+  riskPanel();
   overlaps();
   leads();
   el("growth").textContent = tr(
@@ -710,6 +833,20 @@ try {
   el("results").hidden = false;
   const params = new URL(location.href).searchParams;
   const view = params.get("view");
+  const risk=params.get("risk");
+  if (risk || location.hash==="#audit-risks") {
+    for (const [name,report] of Object.entries(data.risks)) {
+      const f=report.findings.find(f=>f.proofs.includes(risk));
+      if (name===risk || f) {
+        currentRisk=name==="facts"?"gaps":name;
+        currentCase=f?f.proofs[0]:"";
+        riskPanel();
+        break;
+      }
+    }
+    el("risks").scrollIntoView();
+    if (currentCase) el("risk-cases").querySelector("details[open]").scrollIntoView({block:"nearest"});
+  }
   const overlap=params.get("overlap");
   if (view==="overlaps" || data.overlaps.rows.some(r=>String(r.proof)===overlap)) {
     el("overlap-panel").open=true;
