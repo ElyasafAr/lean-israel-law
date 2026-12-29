@@ -1,0 +1,87 @@
+{
+  "source": "R3099011L1074:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "עובד עיריה, העובד בעבודת-חוץ על מנת לקבל פרס בניגוד להוראות [[סעיפים 177–180]], דינו - קנס פי שלושה משווי הפרס שניתן בעד אותה עבודה.",
+  "effect": "The offender is liable to a fine of three times the value of the prize.",
+  "limits": "Assumes the prize was given for the outside work and that its breach of sections 177-180 is established separately; sections 177-180 are not formalized here and the prohibition itself is only an input (prizeBreachesRules). Counts the prize value as a whole number of money units, and assumes 'three times' means exactly 3 x the value. 'On purpose to receive' (על מנת לקבל) is modeled as a Bool and assumes it means intent or purpose. Omits general criminal-law rules (proof standard, mens rea defenses, procedure, sentencing discretion, whether the fine is actually imposed, and any maximum or minimum set elsewhere). Does not decide whether the offender is a municipal employee under the definitions of the ordinance; the municipalEmployee fact is a real-world input. A failed test leaves other grounds open.",
+  "facts": {
+    "municipalEmployee": "Bool",
+    "outsideWork": "Bool",
+    "purposeToReceivePrize": "Bool",
+    "prizeBreachesRules": "Bool",
+    "prizeValue": "Nat"
+  },
+  "when": "municipalEmployee and outsideWork and purposeToReceivePrize and prizeBreachesRules and prizeValue > 0",
+  "requires": "municipalEmployee",
+  "examples": [
+    {
+      "input": {
+        "municipalEmployee": true,
+        "outsideWork": true,
+        "purposeToReceivePrize": true,
+        "prizeBreachesRules": true,
+        "prizeValue": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalEmployee": true,
+        "outsideWork": true,
+        "purposeToReceivePrize": true,
+        "prizeBreachesRules": true,
+        "prizeValue": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "municipalEmployee": false,
+        "outsideWork": true,
+        "purposeToReceivePrize": true,
+        "prizeBreachesRules": true,
+        "prizeValue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalEmployee": true,
+        "outsideWork": false,
+        "purposeToReceivePrize": true,
+        "prizeBreachesRules": true,
+        "prizeValue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalEmployee": true,
+        "outsideWork": true,
+        "purposeToReceivePrize": false,
+        "prizeBreachesRules": true,
+        "prizeValue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalEmployee": true,
+        "outsideWork": true,
+        "purposeToReceivePrize": true,
+        "prizeBreachesRules": false,
+        "prizeValue": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "municipalEmployee": true,
+        "outsideWork": true,
+        "purposeToReceivePrize": true,
+        "prizeBreachesRules": true,
+        "prizeValue": 0
+      },
+      "supports": false
+    }
+  ]
+}
