@@ -1,0 +1,97 @@
+{
+  "source": "R3088468L970:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "ובלבד שסכום הקנס לא יעלה על עשרה אחוזים מסכום הקנס המרבי הקבוע לאותה עבירה",
+  "effect": "A fine set under this section for this offence does not exceed ten percent of its maximum fine.",
+  "limits": "Covers only the ceiling in the second clause of section 68: the fine must not exceed 10% of the maximum fine for that offence. The power itself is modeled only as a Justice Minister order with the consent of the minister named as 'השר'; the draft does not identify that minister. Does not check that the order was published, although the footnotes cite published orders for two specific offences. Does not check that the offence is designated as a fine offence beyond the fineOffence input. Does not model the default under section 221(b) of the Criminal Procedure Law, nor the separate amounts the section allows for corporations, continuing offences and circumstances; the draft treats each case as one fineAmount. Treats a fine of zero as not a fine set under this section. Assumes maxFine is the statutory maximum for the offence and that both amounts are in shekels. Says nothing about whether a fine above the default is appropriate, only whether it is within the ceiling.",
+  "facts": {
+    "fineOffence": "Bool",
+    "justiceOrder": "Bool",
+    "otherMinisterConsent": "Bool",
+    "fineAmount": "Nat",
+    "maxFine": "Nat"
+  },
+  "when": "fineOffence and justiceOrder and otherMinisterConsent and fineAmount > 0 and fineAmount * 10 <= maxFine",
+  "requires": "maxFine > 0",
+  "examples": [
+    {
+      "input": {
+        "fineOffence": true,
+        "justiceOrder": true,
+        "otherMinisterConsent": true,
+        "fineAmount": 100,
+        "maxFine": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fineOffence": true,
+        "justiceOrder": true,
+        "otherMinisterConsent": true,
+        "fineAmount": 101,
+        "maxFine": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineOffence": true,
+        "justiceOrder": true,
+        "otherMinisterConsent": true,
+        "fineAmount": 1,
+        "maxFine": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fineOffence": true,
+        "justiceOrder": true,
+        "otherMinisterConsent": true,
+        "fineAmount": 1,
+        "maxFine": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineOffence": true,
+        "justiceOrder": true,
+        "otherMinisterConsent": true,
+        "fineAmount": 0,
+        "maxFine": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineOffence": false,
+        "justiceOrder": true,
+        "otherMinisterConsent": true,
+        "fineAmount": 50,
+        "maxFine": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineOffence": true,
+        "justiceOrder": false,
+        "otherMinisterConsent": true,
+        "fineAmount": 50,
+        "maxFine": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineOffence": true,
+        "justiceOrder": true,
+        "otherMinisterConsent": false,
+        "fineAmount": 50,
+        "maxFine": 1000
+      },
+      "supports": false
+    }
+  ]
+}
