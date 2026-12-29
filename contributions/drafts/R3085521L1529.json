@@ -1,0 +1,70 @@
+{
+  "source": "R3085521L1529:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "תהיה הודעה לפי סעיף קטן (א) ראיה חותכת לתוצאות הבחירות לראשות המועצה ולמועצה ולבחירת האנשים הנזכרים בהודעה",
+  "effect": "A published section 219(a) results notice is conclusive evidence of the elections it covers when no court has set those results aside.",
+  "limits": "Section 219(b) is expressly subject to Siman 9 (sections 222 and onward, the election appeal regime). This draft does not read or model those sections; it only treats a court setting results aside as a single Bool fact (courtSetAside), without modeling who may appeal, deadlines, or what grounds suffice. 'Conclusive evidence' is read as meaning the notice cannot be rebutted by contrary evidence in the proceedings it governs; the draft does not decide whether that also binds non-party proceedings. The draft does not check that the notice's contents are accurate. The two required contents (head name with start date; members by list and area) are collapsed into one Bool, headAndMembersListed. The timing requirement ('immediately after' the notice under section 218(a)) is not modeled. The rule covers the head of the council and council members only; it does not address local committees or other bodies. Assumes the notice is one issued under section 219(a) by the election manager.",
+  "facts": {
+    "noticePublished": "Bool",
+    "electionManagerIssued": "Bool",
+    "headAndMembersListed": "Bool",
+    "courtSetAside": "Bool"
+  },
+  "when": "noticePublished and electionManagerIssued and headAndMembersListed and not courtSetAside",
+  "requires": "electionManagerIssued",
+  "examples": [
+    {
+      "input": {
+        "noticePublished": true,
+        "electionManagerIssued": true,
+        "headAndMembersListed": true,
+        "courtSetAside": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticePublished": false,
+        "electionManagerIssued": true,
+        "headAndMembersListed": true,
+        "courtSetAside": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticePublished": true,
+        "electionManagerIssued": false,
+        "headAndMembersListed": true,
+        "courtSetAside": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticePublished": true,
+        "electionManagerIssued": true,
+        "headAndMembersListed": false,
+        "courtSetAside": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticePublished": true,
+        "electionManagerIssued": true,
+        "headAndMembersListed": true,
+        "courtSetAside": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticePublished": false,
+        "electionManagerIssued": false,
+        "headAndMembersListed": false,
+        "courtSetAside": false
+      },
+      "supports": false
+    }
+  ]
+}
