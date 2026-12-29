@@ -1,0 +1,63 @@
+{
+  "source": "R3099013L389:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "כל סכום שנגבה מהחייב מעל לחוב הפסוק ישולם לחייב",
+  "effect": "An amount collected from the debtor above the judgment debt is owed back to the debtor.",
+  "limits": "Covers only the first sentence of §20(א), read as an obligation to pay the excess to the debtor. The passage does not set a deadline or a procedure. The registrar's order to return money already handed to the creditor is a separate sentence and is not part of this test. Assumes the amount was collected within enforcement proceedings under this law. Assumes 'judgment debt' means the principal debt in the judgment, not enforcement costs or interest, which the passage does not address. Amounts are compared in the same currency unit. A failed test leaves other grounds open, including §20(ב) for mistaken payments.",
+  "facts": {
+    "collectedInExecution": "Bool",
+    "collectedAmount": "Nat",
+    "judgmentDebt": "Nat"
+  },
+  "when": "collectedInExecution and collectedAmount > judgmentDebt",
+  "requires": "collectedAmount > 0",
+  "examples": [
+    {
+      "input": {
+        "collectedInExecution": true,
+        "collectedAmount": 1000,
+        "judgmentDebt": 800
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectedInExecution": true,
+        "collectedAmount": 800,
+        "judgmentDebt": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectedInExecution": true,
+        "collectedAmount": 700,
+        "judgmentDebt": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectedInExecution": false,
+        "collectedAmount": 1000,
+        "judgmentDebt": 800
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "collectedInExecution": true,
+        "collectedAmount": 1,
+        "judgmentDebt": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "collectedInExecution": true,
+        "collectedAmount": 0,
+        "judgmentDebt": 0
+      },
+      "supports": false
+    }
+  ]
+}
