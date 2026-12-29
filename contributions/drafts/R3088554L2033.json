@@ -1,0 +1,70 @@
+{
+  "source": "R3088554L2033:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "העושה עסקה בנייר ערך של חברה - למעט בנייר ערך של חברה-בת או חברה קשורה שלא הנפיקו ניירות ערך לציבור על פי תשקיף או שניירות ערך שלהן אינם נסחרים בבורסה",
+  "effect": "A trade in the company's own securities, made while inside information is held by the trader or by the company, counts as use of inside information.",
+  "limits": "Omits the derivative branch of §52ב(א)(1) (trades in another security whose underlying asset is the company's security); the tradedSecurityOfInfoCompany fact is false for those trades. Treats the subsidiary/related-company exclusion as a single Bool flag (affiliateNotPublicOrUnlisted); the statute's exact boundary for that exclusion is not settled by this draft. The examples treat the two flags as independent, so the exception case is shown with both flags true, which real trades would rarely produce. Assumes 'transaction' per the §1 definition on line 2031 (sale, purchase, exchange, signing, or commitment), including trades made on behalf of others. Does not model the knowledge element 'reasonable basis to assume' in §52ב(א)(2), the imputation rule in §52ב(ב) (the insideInfoHeld fact is assumed to be true for the trader or company), the compliance safeguards in §52ב(ב)(1) and (3), or the defenses in §52ז. Assumes one trade with no materiality threshold.",
+  "facts": {
+    "insideInfoHeld": "Bool",
+    "tradedSecurityOfInfoCompany": "Bool",
+    "transactionExecuted": "Bool",
+    "affiliateNotPublicOrUnlisted": "Bool"
+  },
+  "when": "insideInfoHeld and tradedSecurityOfInfoCompany and transactionExecuted and not affiliateNotPublicOrUnlisted",
+  "requires": "transactionExecuted",
+  "examples": [
+    {
+      "input": {
+        "insideInfoHeld": true,
+        "tradedSecurityOfInfoCompany": true,
+        "transactionExecuted": true,
+        "affiliateNotPublicOrUnlisted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideInfoHeld": false,
+        "tradedSecurityOfInfoCompany": true,
+        "transactionExecuted": true,
+        "affiliateNotPublicOrUnlisted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideInfoHeld": true,
+        "tradedSecurityOfInfoCompany": false,
+        "transactionExecuted": true,
+        "affiliateNotPublicOrUnlisted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideInfoHeld": true,
+        "tradedSecurityOfInfoCompany": true,
+        "transactionExecuted": false,
+        "affiliateNotPublicOrUnlisted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideInfoHeld": true,
+        "tradedSecurityOfInfoCompany": true,
+        "transactionExecuted": true,
+        "affiliateNotPublicOrUnlisted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideInfoHeld": false,
+        "tradedSecurityOfInfoCompany": false,
+        "transactionExecuted": false,
+        "affiliateNotPublicOrUnlisted": true
+      },
+      "supports": false
+    }
+  ]
+}
