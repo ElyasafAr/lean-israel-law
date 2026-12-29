@@ -1,0 +1,70 @@
+{
+  "source": "R2991092L2187:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "ובלבד שפרסם דוח בסמוך לפרסום המידע בידי השותף, ולא יאוחר מיומיים לאחר הפרסום, שיכלול הצהרה מנומקת המפרטת כי",
+  "effect": "The company is exempt from attaching an expert opinion to its report.",
+  "limits": "Covers only the expert-opinion attachment under the (ב) exemption. The company must still file the report itself, and the exemption does not reach the other details required under §16(א). Assumes the report was filed in response to a partner, operator, or other holder publication under §16(א). Assumes the two declaration items (1) and (2) are conjunctive, which the drafting suggests but does not state outright. Item (1) is treated as a single fact (noDrillingBasis) covering both of its limbs (no drilling decision can be based on existing data, or the partner's assessment does not change the company's last published estimate). Timing is modelled as a Bool: 'בסמוך' (close to publication) is vague and is not checked separately, and 'לא יאוחר מיומיים' is taken as filed within two days after publication, with the day count assumed to be calendar days. Does not model the materiality test in §16(א), the detailed content of chapters ד and ה of the third schedule of the prospectus regulations, or interaction with §18(ב). Exceptions and unresolved readings are not evaluated; a failed test leaves other grounds open.",
+  "facts": {
+    "partnerPublished": "Bool",
+    "reportWithinTwoDays": "Bool",
+    "noDrillingBasis": "Bool",
+    "publishedWithoutConsent": "Bool"
+  },
+  "when": "partnerPublished and reportWithinTwoDays and noDrillingBasis and publishedWithoutConsent",
+  "requires": "partnerPublished",
+  "examples": [
+    {
+      "input": {
+        "partnerPublished": true,
+        "reportWithinTwoDays": true,
+        "noDrillingBasis": true,
+        "publishedWithoutConsent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partnerPublished": true,
+        "reportWithinTwoDays": false,
+        "noDrillingBasis": true,
+        "publishedWithoutConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partnerPublished": false,
+        "reportWithinTwoDays": true,
+        "noDrillingBasis": true,
+        "publishedWithoutConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partnerPublished": true,
+        "reportWithinTwoDays": true,
+        "noDrillingBasis": false,
+        "publishedWithoutConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partnerPublished": true,
+        "reportWithinTwoDays": true,
+        "noDrillingBasis": true,
+        "publishedWithoutConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partnerPublished": true,
+        "reportWithinTwoDays": false,
+        "noDrillingBasis": false,
+        "publishedWithoutConsent": false
+      },
+      "supports": false
+    }
+  ]
+}
