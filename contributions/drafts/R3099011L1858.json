@@ -1,0 +1,241 @@
+{
+  "source": "R3099011L1858:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "החלטת מועצה בדבר הטלת ארנונה כללית תתקבל לא יאוחר מיום 1 ביולי שלפני שנת הכספים שלגביה מוטלת הארנונה.",
+  "effect": "A general arnona decision made on or before 1 July of the year before its fiscal year is timely under section 276(a).",
+  "limits": "Covers only the general rule in subsection (a). Subsection (b) (municipal elections window) and subsection (c) (newly declared municipality, 60 days from council constitution) are excluded and have their own deadlines, so electionPeriod and newMunicipality are set to false for the support case. Models the decision date as calendar year, month and day, and the fiscal year as a calendar year label; the mapping from Hebrew to Gregorian dates is assumed, not checked. Ignores the publication duties in section 276(d) and section 277, and whether a late decision has other legal consequences. Assumes decisionMade means a council decision was actually adopted. Earlier years are treated as timely because the text says 'not later than'. Assume a real Gregorian date, including month-specific day counts. The draft checks basic month and day ranges only.",
+  "facts": {
+    "decisionMade": "Bool",
+    "generalArnona": "Bool",
+    "electionPeriod": "Bool",
+    "newMunicipality": "Bool",
+    "decisionYear": "Nat",
+    "decisionMonth": "Nat",
+    "decisionDay": "Nat",
+    "fiscalYear": "Nat"
+  },
+  "when": "decisionMonth >= 1 and decisionMonth <= 12 and decisionDay >= 1 and decisionDay <= 31 and (decisionMade and generalArnona and not electionPeriod and not newMunicipality and (decisionYear + 1 < fiscalYear or (decisionYear + 1 == fiscalYear and (decisionMonth < 7 or (decisionMonth == 7 and decisionDay == 1)))))",
+  "requires": "decisionMade",
+  "examples": [
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 6,
+        "decisionDay": 15,
+        "fiscalYear": 2027
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 7,
+        "decisionDay": 1,
+        "fiscalYear": 2027
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 7,
+        "decisionDay": 2,
+        "fiscalYear": 2027
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 12,
+        "decisionDay": 1,
+        "fiscalYear": 2027
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2025,
+        "decisionMonth": 12,
+        "decisionDay": 20,
+        "fiscalYear": 2027
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": true,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 6,
+        "decisionDay": 15,
+        "fiscalYear": 2027
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": true,
+        "decisionYear": 2026,
+        "decisionMonth": 6,
+        "decisionDay": 15,
+        "fiscalYear": 2027
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": false,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 6,
+        "decisionDay": 15,
+        "fiscalYear": 2027
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": false,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 6,
+        "decisionDay": 15,
+        "fiscalYear": 2027
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 6,
+        "decisionDay": 15,
+        "fiscalYear": 2026
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 0,
+        "decisionDay": 1,
+        "fiscalYear": 2028
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 1,
+        "decisionDay": 0,
+        "fiscalYear": 2028
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 1,
+        "decisionDay": 1,
+        "fiscalYear": 2028
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 1,
+        "decisionDay": 31,
+        "fiscalYear": 2028
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 1,
+        "decisionDay": 32,
+        "fiscalYear": 2028
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 12,
+        "decisionDay": 1,
+        "fiscalYear": 2028
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionMade": true,
+        "generalArnona": true,
+        "electionPeriod": false,
+        "newMunicipality": false,
+        "decisionYear": 2026,
+        "decisionMonth": 13,
+        "decisionDay": 1,
+        "fiscalYear": 2028
+      },
+      "supports": false
+    }
+  ]
+}
