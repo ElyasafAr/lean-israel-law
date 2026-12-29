@@ -1,0 +1,79 @@
+{
+  "source": "R3098761L1524:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "תקופת פגרה של לשכת הוצאה לפועל לא תבוא במנין הימים שנקבעו בתקנות אלה או שקבע בית משפט, (([במקור: רשם])) או רשם ההוצאה לפועל לענין הגשת התנגדות לביצוע שטר או תביעה על סכום קצוב, אלא אם כן הורה בית משפט, (([במקור: רשם])) או רשם ההוצאה לפועל, הוראה אחרת.",
+  "effect": "Enforcement-office recess days are not counted toward a deadline for filing an objection to enforcement of a promissory note or a fixed-sum claim.",
+  "limits": "Covers only the objection-deadline case named in the sentence (promissory note or fixed-sum claim). Assumes the deadline is set by these regulations or by a court or registrar, which is the deadline scope the sentence names; that scope is an input here, not checked. Does not define 'recess period' (פגרה); the recessDays fact is taken as given. Does not address the registrar's extension powers in §128(א). The court-or-registrar 'otherwise' exception is treated as fully overriding the rule. The bracketed '[במקור: רשם]' notes are source annotations and are ignored. Does not decide whether recess applies to deadlines outside the named scope. A failed test leaves other readings open.",
+  "facts": {
+    "objectionToNoteOrFixedSum": "Bool",
+    "deadlineInScope": "Bool",
+    "recessDays": "Nat",
+    "courtOrderedOtherwise": "Bool"
+  },
+  "when": "objectionToNoteOrFixedSum and deadlineInScope and recessDays > 0 and not courtOrderedOtherwise",
+  "requires": "objectionToNoteOrFixedSum",
+  "examples": [
+    {
+      "input": {
+        "objectionToNoteOrFixedSum": true,
+        "deadlineInScope": true,
+        "recessDays": 5,
+        "courtOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectionToNoteOrFixedSum": true,
+        "deadlineInScope": true,
+        "recessDays": 0,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionToNoteOrFixedSum": false,
+        "deadlineInScope": true,
+        "recessDays": 5,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionToNoteOrFixedSum": true,
+        "deadlineInScope": true,
+        "recessDays": 5,
+        "courtOrderedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionToNoteOrFixedSum": true,
+        "deadlineInScope": false,
+        "recessDays": 5,
+        "courtOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionToNoteOrFixedSum": true,
+        "deadlineInScope": true,
+        "recessDays": 1,
+        "courtOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectionToNoteOrFixedSum": true,
+        "deadlineInScope": true,
+        "recessDays": 30,
+        "courtOrderedOtherwise": true
+      },
+      "supports": false
+    }
+  ]
+}
