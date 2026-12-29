@@ -1,0 +1,56 @@
+{
+  "source": "R3099011L143:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "מספר החברים של מועצה העומדת לבחירה ייקבע על ידי השר לפי הטבלה הנתונה להלן בהתאם למספר התושבים שהיו רשומים ביום הקובע",
+  "effect": "A council of a municipality with at most 5,000 counted residents has at least 9 members.",
+  "limits": "Models only the type A row of the table (up to 5,000 residents, 9 members) as a lower bound. Section 19(b) lets the minister raise the count of type A to the maximum of type B (15), so the rule gives a floor, not an exact number. The minister's own determination under 19(a) is assumed to follow the table. residentsForTable is the figure after the 19(a1) addition for new housing units; that addition has its own 5 percent and 1,000-unit thresholds and is not modelled, so the input must already be the final figure. The key date (היום הקובע) is defined elsewhere and is assumed to be captured by countedOnKeyDate. The minister's certificate as conclusive evidence (ראיה חותכת) is not modelled. Assumes the municipality is a local council under this ordinance. A failed test leaves other grounds open.",
+  "facts": {
+    "countedOnKeyDate": "Bool",
+    "residentsForTable": "Nat"
+  },
+  "when": "countedOnKeyDate and residentsForTable <= 5000",
+  "requires": "countedOnKeyDate",
+  "examples": [
+    {
+      "input": {
+        "countedOnKeyDate": true,
+        "residentsForTable": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "countedOnKeyDate": true,
+        "residentsForTable": 5000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "countedOnKeyDate": true,
+        "residentsForTable": 5001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "countedOnKeyDate": false,
+        "residentsForTable": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "countedOnKeyDate": true,
+        "residentsForTable": 12000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "countedOnKeyDate": false,
+        "residentsForTable": 20000
+      },
+      "supports": false
+    }
+  ]
+}
