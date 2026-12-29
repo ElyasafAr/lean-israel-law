@@ -1,0 +1,106 @@
+{
+  "source": "R3099028L1403:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "האפשרות של ספק מורשה שאינו החברה או תאגיד בעל זיקה לחברה, בכפוף לאמור ברישיונו, בתקנות ההיתר הכללי או בהוראת מינהל שניתנה לו, לפי העניין, לפרוס רשת מתקדמת או לספק שירותי בזק על גבי רשת מתקדמת באזורי הפריסה של החברה וכן באזור תמרוץ שלגביו לא הוקצו לו כספים מקופת התמרוץ לשם פריסה ומתן שירות כאמור באותו אזור",
+  "effect": "Chapter 4'1 does not remove a licensed provider's option to deploy an advanced network in the Company's deployment areas, if the provider is neither the Company nor an affiliate and its licence or rules permit it.",
+  "limits": "Covers clause (1) of section 14ח only; clauses (2) and (3) are not formalized. A savings clause grants no right by itself: permittedByLicenseOrRules is a single Bool that stands in for the licence terms, the general permit regulations or the administrative directive, and the draft does not check their content. Assumes the 'licensed provider' (ספק מורשה) definition applies. The affiliate (בעל זיקה) test, the Company's deployment areas and the incentive area (אזור תמרוץ) definitions are taken from other sections and not verified. The funds condition is read as: no incentive-fund money was allocated to this provider for that area. The quote stops before the semicolon. Amendment notes (תשפ\"א, תשפ״ב) are not analysed. A failed test leaves other grounds open.",
+  "facts": {
+    "isLicensedProvider": "Bool",
+    "isCompanyOrAffiliate": "Bool",
+    "permittedByLicenseOrRules": "Bool",
+    "inCompanyDeploymentArea": "Bool",
+    "inIncentiveArea": "Bool",
+    "fundsAllocatedToIt": "Bool"
+  },
+  "when": "isLicensedProvider and not isCompanyOrAffiliate and permittedByLicenseOrRules and (inCompanyDeploymentArea or (inIncentiveArea and not fundsAllocatedToIt))",
+  "requires": "permittedByLicenseOrRules",
+  "examples": [
+    {
+      "input": {
+        "isLicensedProvider": true,
+        "isCompanyOrAffiliate": false,
+        "permittedByLicenseOrRules": true,
+        "inCompanyDeploymentArea": true,
+        "inIncentiveArea": false,
+        "fundsAllocatedToIt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLicensedProvider": true,
+        "isCompanyOrAffiliate": false,
+        "permittedByLicenseOrRules": false,
+        "inCompanyDeploymentArea": true,
+        "inIncentiveArea": false,
+        "fundsAllocatedToIt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensedProvider": true,
+        "isCompanyOrAffiliate": true,
+        "permittedByLicenseOrRules": true,
+        "inCompanyDeploymentArea": true,
+        "inIncentiveArea": false,
+        "fundsAllocatedToIt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensedProvider": false,
+        "isCompanyOrAffiliate": false,
+        "permittedByLicenseOrRules": true,
+        "inCompanyDeploymentArea": true,
+        "inIncentiveArea": false,
+        "fundsAllocatedToIt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensedProvider": true,
+        "isCompanyOrAffiliate": false,
+        "permittedByLicenseOrRules": true,
+        "inCompanyDeploymentArea": false,
+        "inIncentiveArea": true,
+        "fundsAllocatedToIt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLicensedProvider": true,
+        "isCompanyOrAffiliate": false,
+        "permittedByLicenseOrRules": true,
+        "inCompanyDeploymentArea": false,
+        "inIncentiveArea": true,
+        "fundsAllocatedToIt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensedProvider": true,
+        "isCompanyOrAffiliate": false,
+        "permittedByLicenseOrRules": true,
+        "inCompanyDeploymentArea": false,
+        "inIncentiveArea": false,
+        "fundsAllocatedToIt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensedProvider": true,
+        "isCompanyOrAffiliate": false,
+        "permittedByLicenseOrRules": true,
+        "inCompanyDeploymentArea": true,
+        "inIncentiveArea": false,
+        "fundsAllocatedToIt": true
+      },
+      "supports": true
+    }
+  ]
+}
