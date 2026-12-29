@@ -1,0 +1,79 @@
+{
+  "source": "R3017649L233:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "נעברה עבירה לפי [[סעיף 20כא]] בידי תאגיד, ייאשם גם כל אדם אשר בשעת ביצוע העבירה היה מנהל, שותף, למעט שותף מוגבל, או עובד בכיר באותו תאגיד, האחראי לענין הנדון, אם לא הוכיח שהעבירה נעברה שלא בידיעתו ושנקט את כל האמצעים הסבירים כדי למנוע או להפסיק את העבירה.",
+  "effect": "The officer is charged with the corporation's offense under §20כא.",
+  "limits": "The text of §20כא is not in the pinned packet, so 'offense under §20כא committed by a corporation' is taken as a given input. 'ייאשם' means the person is charged (accused), not convicted; this draft does not model conviction or sentence (§20כד). 'Officer' is bundled into one fact covering manager, non-limited partner, and senior employee responsible for the matter at the time of the offense; the definitions of manager and senior employee come from other law and are not checked. The exemption requires proof of BOTH lack of knowledge AND all reasonable measures; the two facts are treated as already-established proof outcomes, and the draft does not decide whether the proof succeeds or what 'reasonable measures' means. The draft does not model liability of the corporation itself, other criminal grounds, or section 63 of the Penal Code, which the text does not displace. A failed test leaves other grounds open.",
+  "facts": {
+    "corporateOffense": "Bool",
+    "officerAtTime": "Bool",
+    "provedNoKnowledge": "Bool",
+    "provedMeasures": "Bool"
+  },
+  "when": "corporateOffense and officerAtTime and not (provedNoKnowledge and provedMeasures)",
+  "requires": "corporateOffense",
+  "examples": [
+    {
+      "input": {
+        "corporateOffense": true,
+        "officerAtTime": true,
+        "provedNoKnowledge": false,
+        "provedMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffense": true,
+        "officerAtTime": true,
+        "provedNoKnowledge": true,
+        "provedMeasures": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffense": true,
+        "officerAtTime": true,
+        "provedNoKnowledge": true,
+        "provedMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffense": true,
+        "officerAtTime": true,
+        "provedNoKnowledge": false,
+        "provedMeasures": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateOffense": false,
+        "officerAtTime": true,
+        "provedNoKnowledge": false,
+        "provedMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffense": true,
+        "officerAtTime": false,
+        "provedNoKnowledge": false,
+        "provedMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateOffense": false,
+        "officerAtTime": false,
+        "provedNoKnowledge": true,
+        "provedMeasures": true
+      },
+      "supports": false
+    }
+  ]
+}
