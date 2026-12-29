@@ -95,10 +95,12 @@ def package():
     integrate(payload, candidates, refs, main)
     import opponent_search
     opponent_search.integrate(payload, ROOT/"build/opponents/opponents.json")
+    import overlap_review
+    overlap_review.integrate(payload, ROOT/"build/overlaps")
     report.write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n", encoding="utf-8")
     files = [report, main/"PairReview.lean", main/"pair-controls.json", main/"Consequences.lean", ROOT/"lean-toolchain", ROOT/"NOTICE.md", ROOT/"LICENSE"]
     files.extend(proofs)
-    for folder, proof in (("opponents","OpponentSearch"),("revisions","Revisions"),("candidates","Candidates"),("references","References"),("triples","Triples")):
+    for folder, proof in (("overlaps","OverlapReview"),("opponents","OpponentSearch"),("revisions","Revisions"),("candidates","Candidates"),("references","References"),("triples","Triples")):
         files.extend([ROOT/"build"/folder/(folder+".json"), ROOT/"build"/folder/(proof+".lean")])
     files.extend(extra / name for name in ("Pairs.lean", "Scenarios.lean", "cases.json", "screen.json",
                                            "pairs.csv", "restrictions.json", "factors.json"))

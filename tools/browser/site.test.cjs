@@ -1369,13 +1369,31 @@ for (const language of ["he", "en"]) {
 }
 
 for (const language of ["he", "en"]) {
+  test(language + " overlap decisions link to independent controls and priority witnesses", async t => {
+    const p = await open(t, language, "consequences.html?overlap=1785");
+    const panel = p.locator("#audit-overlap-list");
+    await panel.locator("details[open]").waitFor();
+    assert.match(await panel.innerText(), /wageAgreement/);
+    await p.click("#audit-overlap-reset");
+    assert.match(await p.innerText("#audit-overlap-count"), /671/);
+    await p.selectOption("#audit-overlap-filter", "forced");
+    assert.match(await p.innerText("#audit-overlap-count"), /342/);
+    await p.selectOption("#audit-overlap-filter", "priority");
+    assert.equal(await panel.locator("details").count(), 1);
+    assert.match(await panel.innerText(), /4746/);
+    await checkLayout(p);
+    await panel.locator("button").first().click();
+    await p.waitForSelector("#audit-list > details[open]");
+    assert.match(await p.innerText("#audit-list"), /override1320/);
+  });
+
   test(language + " second search distinguishes modeled pairs from suggestions", async t => {
     const p = await open(t, language, "consequences.html?view=second");
     await p.waitForSelector("#audit-list > details");
     assert.match(await p.innerText("#audit-count"), /141/);
     assert.match(await p.innerText("#audit-second-report"), /9,273/);
     await p.selectOption("#audit-filter", "unmapped");
-    assert.match(await p.innerText("#audit-count"), /9,273/);
+    assert.match(await p.innerText("#audit-count"), /9,272/);
     await p.selectOption("#audit-filter", "investigated");
     assert.match(await p.innerText("#audit-count"), /9,425/);
     await p.fill("#audit-search", "R3073765L109");

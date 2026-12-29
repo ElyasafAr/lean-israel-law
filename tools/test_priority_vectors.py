@@ -54,7 +54,8 @@ class PriorityVectors(unittest.TestCase):
         data = json.loads((ROOT / "site-src/consequences-data.json").read_text(encoding="utf-8"))
         cls.groups = defaultdict(list)
         cls.added = (len(data["followup"]["pairs"]) + len(data["wave"]["pairs"])
-                     + len(data["investigation"]["pairs"]) + len(data["unmatched"]["pairs"]))
+                     + len(data["investigation"]["pairs"]) + len(data["unmatched"]["pairs"])
+                     + len(data["overlaps"]["pairs"]))
         cls.links = defaultdict(list)
         for key, rule in data["rules"].items():
             for mode, atom in rule["conclusions"]:
