@@ -403,6 +403,16 @@ class TestOpinions(unittest.TestCase):
         latest = self.call("/opinions", cookie=self.person)["items"][0]
         self.call(path + "/respond", dict(confirm, version=latest["version"]), self.person, status=409)
 
+    def test_uncited_background_does_not_distract_from_explicit_references(self):
+        from intake import provisions
+        form = self.inferred(text="סעיף 12 עוסק במשא ומתן.")
+        items = [dict(target=str(i), sentence=1, cited=(i==1), score=42, heading="test", match="text", conclusion="draft") for i in range(4)]
+        roles = ["context", "context", "context", "separate"]
+        with patch.object(provisions, "shortlist", return_value=(items, False)):
+            result = provisions.discover(self.service, form, generate=lambda *_: dict(
+                matches=[dict(id=i, role=role) for i, role in enumerate(roles, 1)]))
+        self.assertEqual([x["target"] for x in result["items"]], ["0", "1", "3"])
+
     def test_provision_matches_distinguish_named_laws_and_model_failure(self):
         from intake import provisions
         form = self.inferred("R3081404L548", "סעיף 9 לחוק המקרקעין. סעיף 32(ב).")

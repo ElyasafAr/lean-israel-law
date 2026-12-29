@@ -146,8 +146,11 @@ def discover(service, record, generate=None):
     for i, item in enumerate(items, 1):
         n, role = item["sentence"], matches.get(i, "possible")
         score = item.pop("score")
-        if i > 1 and not item["cited"] and i not in matches and score < 32:
-            continue
+        if i > 1 and not item["cited"]:
+            # Retain background when the lawyer picked it or the text cites it.
+            # Vocabulary alone can otherwise surface unrelated powers and definitions.
+            if role == "context" or (role == "possible" and score < 32):
+                continue
         origin, text = rows[n-1]
         item.update(origin=origin, evidence=text[:420], role=role)
         retained.append(item)
