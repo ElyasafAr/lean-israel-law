@@ -1,0 +1,151 @@
+{
+  "source": "R3088271L26:9028c06ba59084d5f642bbc820b8d058d32fd3178ac51f3061a83f8eb702aea4",
+  "quote": "לא ישיר אדם, לא יצעק ולא יפעיל כלי נגינה, מקלט רדיו או טלוויזיה ולא יקים רעש באמצעות פטיפון, רמקול, מגביר קול או מכשירי קול כיוצא באלה בין השעות 14.00 ל־16.00 ובין השעות 23.00 ל־07.00 למחרת, באזור מגורים באחד מהמקומות האלה:",
+  "effect": "The noise prohibition in section 3(a) applies to this sound-device act.",
+  "limits": "Models only the sound-device part of the clause (loudspeaker, amplifier, phonograph, radio or TV, or similar). Shouting, singing and playing instruments in the same clause are not modeled. Hours are read as 14:00 inclusive to 16:00 exclusive and 23:00 inclusive to 07:00 exclusive; the boundary reading is an assumption. 'Residential area' and 'residential building' are not defined in this section and must be supplied by the caller. 'sealedOnAllSides' is read as closed on all sides toward outside with all doors, windows and other openings closed. The celebration exemption in 3(b) is reduced to one Bool; the listed occasions, their time limits (e.g. until midnight on the eve of a rest day) and the caller's determination of 'celebration' are not modeled. Exemption 3(c) for security vehicle sirens is not modeled. The effect does not establish a violation: it does not model whether the noise is audible, whether it is excessive, or the actor's intent. A failed test leaves other grounds open.",
+  "facts": {
+    "inResidentialArea": "Bool",
+    "usesSoundDevice": "Bool",
+    "minuteOfDay": "Nat",
+    "underOpenSky": "Bool",
+    "residentialBuilding": "Bool",
+    "sealedOnAllSides": "Bool",
+    "celebratoryExemption": "Bool"
+  },
+  "when": "inResidentialArea and usesSoundDevice and ((minuteOfDay >= 840 and minuteOfDay < 960) or minuteOfDay >= 1380 or minuteOfDay < 420) and (underOpenSky or residentialBuilding or not sealedOnAllSides) and not celebratoryExemption",
+  "requires": "inResidentialArea and usesSoundDevice",
+  "examples": [
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": true,
+        "minuteOfDay": 1400,
+        "underOpenSky": true,
+        "residentialBuilding": false,
+        "sealedOnAllSides": false,
+        "celebratoryExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": true,
+        "minuteOfDay": 900,
+        "underOpenSky": true,
+        "residentialBuilding": false,
+        "sealedOnAllSides": false,
+        "celebratoryExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": true,
+        "minuteOfDay": 960,
+        "underOpenSky": true,
+        "residentialBuilding": false,
+        "sealedOnAllSides": false,
+        "celebratoryExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": true,
+        "minuteOfDay": 1000,
+        "underOpenSky": true,
+        "residentialBuilding": false,
+        "sealedOnAllSides": false,
+        "celebratoryExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": true,
+        "minuteOfDay": 420,
+        "underOpenSky": true,
+        "residentialBuilding": false,
+        "sealedOnAllSides": false,
+        "celebratoryExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": true,
+        "minuteOfDay": 300,
+        "underOpenSky": false,
+        "residentialBuilding": true,
+        "sealedOnAllSides": true,
+        "celebratoryExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": true,
+        "minuteOfDay": 300,
+        "underOpenSky": false,
+        "residentialBuilding": false,
+        "sealedOnAllSides": true,
+        "celebratoryExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": true,
+        "minuteOfDay": 300,
+        "underOpenSky": false,
+        "residentialBuilding": false,
+        "sealedOnAllSides": false,
+        "celebratoryExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inResidentialArea": false,
+        "usesSoundDevice": true,
+        "minuteOfDay": 1400,
+        "underOpenSky": true,
+        "residentialBuilding": false,
+        "sealedOnAllSides": false,
+        "celebratoryExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": true,
+        "minuteOfDay": 1400,
+        "underOpenSky": true,
+        "residentialBuilding": false,
+        "sealedOnAllSides": false,
+        "celebratoryExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inResidentialArea": true,
+        "usesSoundDevice": false,
+        "minuteOfDay": 1400,
+        "underOpenSky": true,
+        "residentialBuilding": false,
+        "sealedOnAllSides": false,
+        "celebratoryExemption": false
+      },
+      "supports": false
+    }
+  ]
+}
