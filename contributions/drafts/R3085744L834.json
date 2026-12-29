@@ -1,0 +1,97 @@
+{
+  "source": "R3085744L834:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "מנהל קרן לא יתקשר עם חברה סוחרת בהסכם לתשלום עמלות מנכסי קרן שבניהולו בעבור ביצוע עסקאות בנכסי הקרן, אלא בדרך של מכרז",
+  "effect": "Without a tender, this commission contract with a trading company is not permitted.",
+  "limits": "Assumes the section 69(a) text applies as quoted. 'Trading company' follows the section's definition (an exchange member executing transactions for others in securities, options, futures, foreign securities or foreign currency). Whether the counterparty meets that definition is an external judgment. The exemptions in 69(c) (foreign-exchange securities bought directly from a non-related exchange member on terms no worse than the best tender bidder's) and 69(d) (related trading company, with a tender-threshold test, approvals and a 20% annual cap in 69(e)) are not modeled separately; they are collapsed into exemptionApplies, which the user must determine from the facts. tenderHeld assumes a tender conducted under 69(b) and the Authority's rules under 69(f), which are not modeled. Authority rules under 69(f)(1), including temporary tender exemptions, are omitted. The rule does not decide whether the commission amount is fair or what sanction follows a breach. 'Fund manager' is assumed to be established by the wider statute and is not checked.",
+  "facts": {
+    "managerIsFundManager": "Bool",
+    "commissionContract": "Bool",
+    "tradingCompany": "Bool",
+    "exemptionApplies": "Bool",
+    "tenderHeld": "Bool"
+  },
+  "when": "managerIsFundManager and commissionContract and tradingCompany and not exemptionApplies and not tenderHeld",
+  "requires": "managerIsFundManager",
+  "examples": [
+    {
+      "input": {
+        "managerIsFundManager": true,
+        "commissionContract": true,
+        "tradingCompany": true,
+        "exemptionApplies": false,
+        "tenderHeld": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "managerIsFundManager": true,
+        "commissionContract": true,
+        "tradingCompany": true,
+        "exemptionApplies": false,
+        "tenderHeld": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsFundManager": true,
+        "commissionContract": true,
+        "tradingCompany": false,
+        "exemptionApplies": false,
+        "tenderHeld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsFundManager": true,
+        "commissionContract": false,
+        "tradingCompany": true,
+        "exemptionApplies": false,
+        "tenderHeld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsFundManager": true,
+        "commissionContract": true,
+        "tradingCompany": true,
+        "exemptionApplies": true,
+        "tenderHeld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsFundManager": false,
+        "commissionContract": true,
+        "tradingCompany": true,
+        "exemptionApplies": false,
+        "tenderHeld": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsFundManager": true,
+        "commissionContract": true,
+        "tradingCompany": true,
+        "exemptionApplies": true,
+        "tenderHeld": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "managerIsFundManager": true,
+        "commissionContract": true,
+        "tradingCompany": false,
+        "exemptionApplies": true,
+        "tenderHeld": true
+      },
+      "supports": false
+    }
+  ]
+}
