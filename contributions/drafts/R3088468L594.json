@@ -1,0 +1,70 @@
+{
+  "source": "R3088468L594:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "בעל מקור פליטה שהוראות סעיף קטן (א) חלות עליו יגיש בקשה להיתר פליטה אחוד לפי הוראות סעיף זה ולא יגיש בקשה להיתר רעלים לפי [[חוק החומרים המסוכנים]].",
+  "effect": "The operator may not file a separate poison permit application for this activity.",
+  "limits": "Models only the bar in §29א(ג) on filing a separate poison permit application where subsection (א) applies. Assumes the operator owns a permit-requiring emission source and the activity needs a poison permit or licence approval; both are external determinations under the Hazardous Materials Law and Business Licensing Law, not modeled. lawInForce stands for the 5.9.2027 start date in the section header. Does not model §29א(ד), which governs Hazardous Materials enforcement for activity without a poison permit, nor the consequences of breach. 'May not file' is a formal reading of 'shall not file'. A failed test leaves other grounds open.",
+  "facts": {
+    "lawInForce": "Bool",
+    "emissionSourceNeedsPermit": "Bool",
+    "activityNeedsPoisonPermit": "Bool",
+    "activityNeedsLicenceApproval": "Bool"
+  },
+  "when": "lawInForce and emissionSourceNeedsPermit and (activityNeedsPoisonPermit or activityNeedsLicenceApproval)",
+  "requires": "emissionSourceNeedsPermit",
+  "examples": [
+    {
+      "input": {
+        "lawInForce": true,
+        "emissionSourceNeedsPermit": true,
+        "activityNeedsPoisonPermit": true,
+        "activityNeedsLicenceApproval": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawInForce": true,
+        "emissionSourceNeedsPermit": true,
+        "activityNeedsPoisonPermit": false,
+        "activityNeedsLicenceApproval": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawInForce": true,
+        "emissionSourceNeedsPermit": true,
+        "activityNeedsPoisonPermit": true,
+        "activityNeedsLicenceApproval": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lawInForce": true,
+        "emissionSourceNeedsPermit": true,
+        "activityNeedsPoisonPermit": false,
+        "activityNeedsLicenceApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawInForce": false,
+        "emissionSourceNeedsPermit": true,
+        "activityNeedsPoisonPermit": true,
+        "activityNeedsLicenceApproval": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lawInForce": true,
+        "emissionSourceNeedsPermit": false,
+        "activityNeedsPoisonPermit": true,
+        "activityNeedsLicenceApproval": true
+      },
+      "supports": false
+    }
+  ]
+}
