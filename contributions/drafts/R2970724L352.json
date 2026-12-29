@@ -1,0 +1,70 @@
+{
+  "source": "R2970724L352:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "הוצאות התיקונים שבעל הבית חייב בעשייתם יחולו מחציתן על בעל הבית ומחציתן על הדייר.",
+  "effect": "Under the statutory default, the cost of a repair the landlord must perform is split equally between landlord and tenant.",
+  "limits": "Covers only the default split in the second sentence of §68(ד) for repairs the landlord must perform under §68(א). Does not decide whether a repair is a landlord duty; that depends on the regulations under §68(א), which are not in this passage. Assumes the tenancy is governed by this law. Does not cover tenant-side repairs under §68(ב) or structural works under §70. The court can set other allocations under §69(ד) and §71(א), which the factor courtSetDifferentSplit models only as a simple override. §68(ה) lets the court allow reasonable costs to be set off against rent; it is not modeled here. Unresolved: whether the split applies to costs incurred by an appointee under §69. Repair cost is treated as a positive number paid, and the draft does not model how costs are proven.",
+  "facts": {
+    "tenancyUnderLaw": "Bool",
+    "repairIsLandlordDuty": "Bool",
+    "courtSetDifferentSplit": "Bool",
+    "repairCostPaid": "Nat"
+  },
+  "when": "tenancyUnderLaw and repairIsLandlordDuty and not courtSetDifferentSplit and repairCostPaid > 0",
+  "requires": "tenancyUnderLaw",
+  "examples": [
+    {
+      "input": {
+        "tenancyUnderLaw": true,
+        "repairIsLandlordDuty": true,
+        "courtSetDifferentSplit": false,
+        "repairCostPaid": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenancyUnderLaw": true,
+        "repairIsLandlordDuty": true,
+        "courtSetDifferentSplit": false,
+        "repairCostPaid": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenancyUnderLaw": true,
+        "repairIsLandlordDuty": false,
+        "courtSetDifferentSplit": false,
+        "repairCostPaid": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenancyUnderLaw": false,
+        "repairIsLandlordDuty": true,
+        "courtSetDifferentSplit": false,
+        "repairCostPaid": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenancyUnderLaw": true,
+        "repairIsLandlordDuty": true,
+        "courtSetDifferentSplit": true,
+        "repairCostPaid": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenancyUnderLaw": true,
+        "repairIsLandlordDuty": true,
+        "courtSetDifferentSplit": false,
+        "repairCostPaid": 0
+      },
+      "supports": false
+    }
+  ]
+}
