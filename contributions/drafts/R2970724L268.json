@@ -1,0 +1,106 @@
+{
+  "source": "R2970724L268:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "לא יעלו דמי השכירות של אותו חלק על צירוף הסכומים הבאים",
+  "effect": "Sublet rent for the subleased part is within the cap: proportional base rent, plus a margin of at most 100% of that share, plus proportional charges.",
+  "limits": "Covers only the main rule in §54(א): a tenant who holds and uses business premises and sublets part of them. Does not cover §54(ב), which extends the cap, with changes, to a sub-lessor who is not a covered tenant; that case is not modeled. The text requires a 'reasonable' margin capped at 100% of the base share. This draft checks only the 100% ceiling and takes marginShare as a given amount, so passing the test does not establish that the margin is reasonable. The proportional base share and proportional charges are factual inputs computed by the parties or a court; the draft does not define how they are calculated. The base rent can be changed by §53 agreed rent, the §52 maximum, §§55-57, and the §58 reductions, which are not modeled. Assumes the Act applies to the premises (§2 scope). 'Other payments' in §54(א)(2) are undefined and are treated as one chargesShare amount. Examples are fictional, and amounts are assumed to be in one currency for one period.",
+  "facts": {
+    "tenantHoldsUses": "Bool",
+    "subletsPart": "Bool",
+    "rentCharged": "Nat",
+    "baseShare": "Nat",
+    "marginShare": "Nat",
+    "chargesShare": "Nat"
+  },
+  "when": "tenantHoldsUses and subletsPart and marginShare <= baseShare and rentCharged <= baseShare + marginShare + chargesShare",
+  "requires": "tenantHoldsUses and subletsPart",
+  "examples": [
+    {
+      "input": {
+        "tenantHoldsUses": true,
+        "subletsPart": true,
+        "rentCharged": 1000,
+        "baseShare": 600,
+        "marginShare": 300,
+        "chargesShare": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantHoldsUses": true,
+        "subletsPart": true,
+        "rentCharged": 1001,
+        "baseShare": 600,
+        "marginShare": 300,
+        "chargesShare": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantHoldsUses": true,
+        "subletsPart": true,
+        "rentCharged": 1200,
+        "baseShare": 600,
+        "marginShare": 700,
+        "chargesShare": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantHoldsUses": true,
+        "subletsPart": true,
+        "rentCharged": 1200,
+        "baseShare": 600,
+        "marginShare": 600,
+        "chargesShare": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantHoldsUses": true,
+        "subletsPart": true,
+        "rentCharged": 500,
+        "baseShare": 600,
+        "marginShare": 0,
+        "chargesShare": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantHoldsUses": true,
+        "subletsPart": true,
+        "rentCharged": 50,
+        "baseShare": 0,
+        "marginShare": 0,
+        "chargesShare": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantHoldsUses": false,
+        "subletsPart": true,
+        "rentCharged": 1000,
+        "baseShare": 600,
+        "marginShare": 300,
+        "chargesShare": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantHoldsUses": true,
+        "subletsPart": false,
+        "rentCharged": 1000,
+        "baseShare": 600,
+        "marginShare": 300,
+        "chargesShare": 100
+      },
+      "supports": false
+    }
+  ]
+}
