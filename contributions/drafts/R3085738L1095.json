@@ -1,0 +1,88 @@
+{
+  "source": "R3085738L1095:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "לא תיקן נושא המשרה או נותן השירותים הפיננסיים את ההפרה כאמור בסעיף קטן (א)",
+  "effect": "The supervisor may impose the financial sanction once a demanded correction was not made within 30 days.",
+  "limits": "Covers only the permission in §73(b) to impose a sanction after a failed correction demand under §73(a). Does not decide whether the supervisor must impose it (the text says 'רשאי'), so the effect is permissive. The fact violationCovered summarizes the §73(a) cross-references to §72(b), §72(c) and §72(b)(14) and to officers of corporate providers; §72 is not in the pinned excerpt and was not verified. Assumes a written demand was delivered under §73(a) (demandSent). The 30-day period is taken from §73(a); the text gives no extension for §73. violationFixed is read as correction completed within 30 days of the demand; the text does not define 'fixed'. Omitted: §74 notice of intent, §75 right to argue, §76 decision and payment demand, §77 continuing and repeated violations, §78 reduction, and the §72 list of violations. Also omitted: the §72 and §73 rules on junior employees (§72 context). A failed test leaves other grounds open.",
+  "facts": {
+    "demandSent": "Bool",
+    "violationCovered": "Bool",
+    "violationFixed": "Bool",
+    "daysSinceDemand": "Nat"
+  },
+  "when": "demandSent and violationCovered and not violationFixed and daysSinceDemand >= 30",
+  "requires": "demandSent",
+  "examples": [
+    {
+      "input": {
+        "demandSent": true,
+        "violationCovered": true,
+        "violationFixed": false,
+        "daysSinceDemand": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandSent": true,
+        "violationCovered": true,
+        "violationFixed": false,
+        "daysSinceDemand": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSent": true,
+        "violationCovered": true,
+        "violationFixed": true,
+        "daysSinceDemand": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSent": false,
+        "violationCovered": true,
+        "violationFixed": false,
+        "daysSinceDemand": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSent": true,
+        "violationCovered": false,
+        "violationFixed": false,
+        "daysSinceDemand": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSent": true,
+        "violationCovered": true,
+        "violationFixed": false,
+        "daysSinceDemand": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandSent": true,
+        "violationCovered": true,
+        "violationFixed": true,
+        "daysSinceDemand": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandSent": true,
+        "violationCovered": true,
+        "violationFixed": false,
+        "daysSinceDemand": 0
+      },
+      "supports": false
+    }
+  ]
+}
