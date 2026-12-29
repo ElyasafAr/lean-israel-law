@@ -1,0 +1,97 @@
+{
+  "source": "R3085782L842:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "יחיד שמתקיימים בו שניים מאלה ואשר נתן מראש הסכמתו בכתב לכך שייחשב כלקוח כשיר לעניין חוק זה",
+  "effect": "The individual counts as a qualified client under Schedule 1 §9.",
+  "limits": "Assumes the caller has already computed assetsOver12M (cash, deposits, financial assets and securities as defined in §52 of the Securities Law, total value strictly above 12 million NIS) and expertiseOrOneYearRole (capital-market expertise or at least one year in a professional role requiring it). Those two inputs are judgments not modeled here. avgQuarterlyTrades is the average number of trades per quarter over the four quarters before consent, excluding trades a portfolio manager made for a related individual under a portfolio management agreement; the caller must apply that exclusion. The text does not define how a trade is counted, so this is an unresolved reading. consentInWriting models only that written consent was given in advance; it does not check its form or timing beyond that. The rule covers natural persons only; corporations fall under §8, §10 and §11, which are not modeled. Other schedule rules, withdrawal of consent, and the effect of §1 are omitted. A failed test leaves other grounds open. Lean and Z3 checks have not been run.",
+  "facts": {
+    "isIndividual": "Bool",
+    "consentInWriting": "Bool",
+    "assetsOver12M": "Bool",
+    "expertiseOrOneYearRole": "Bool",
+    "avgQuarterlyTrades": "Nat"
+  },
+  "when": "isIndividual and consentInWriting and ((assetsOver12M and expertiseOrOneYearRole) or (assetsOver12M and avgQuarterlyTrades >= 30) or (expertiseOrOneYearRole and avgQuarterlyTrades >= 30))",
+  "requires": "isIndividual",
+  "examples": [
+    {
+      "input": {
+        "isIndividual": true,
+        "consentInWriting": true,
+        "assetsOver12M": true,
+        "expertiseOrOneYearRole": false,
+        "avgQuarterlyTrades": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "consentInWriting": true,
+        "assetsOver12M": true,
+        "expertiseOrOneYearRole": true,
+        "avgQuarterlyTrades": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "consentInWriting": true,
+        "assetsOver12M": true,
+        "expertiseOrOneYearRole": false,
+        "avgQuarterlyTrades": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "consentInWriting": true,
+        "assetsOver12M": true,
+        "expertiseOrOneYearRole": false,
+        "avgQuarterlyTrades": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "consentInWriting": true,
+        "assetsOver12M": false,
+        "expertiseOrOneYearRole": true,
+        "avgQuarterlyTrades": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "consentInWriting": false,
+        "assetsOver12M": true,
+        "expertiseOrOneYearRole": true,
+        "avgQuarterlyTrades": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": false,
+        "consentInWriting": true,
+        "assetsOver12M": true,
+        "expertiseOrOneYearRole": true,
+        "avgQuarterlyTrades": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isIndividual": true,
+        "consentInWriting": true,
+        "assetsOver12M": false,
+        "expertiseOrOneYearRole": false,
+        "avgQuarterlyTrades": 100
+      },
+      "supports": false
+    }
+  ]
+}
