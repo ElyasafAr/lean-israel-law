@@ -1,0 +1,88 @@
+{
+  "source": "R3085738L800:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "לא הקצה בעל הרישיון את כל הכספים שהעביר לו המלווה, ללווים, בתוך 15 ימים ממועד העברתם לידיו, ידווח על כך למלווה",
+  "effect": "The licensee must report to the lender when not all funds transferred to it were allocated to borrowers within 15 days of transfer.",
+  "limits": "Covers only the reporting duty in §50ב(ו). It does not state a sanction, a report format, or a deadline for the report itself; the supervisor may issue instructions on reporting, which are not modelled. Assumes the licensee is a licensee for a credit intermediation system (§50ב and the definitions in §25יז). 'Within 15 days' is read as allowing allocation through day 15, so the duty starts only after day 15; this boundary reading is an assumption. 'Days since transfer' assumes a single transfer; with several transfers, the statute's 'ממועד העברתם' (from the date of their transfer) may require per-tranche counting, which is not modelled. 'Fully allocated' is a Bool, so partial allocation is treated as not fully allocated. Does not model how allocation is defined. A failed test leaves other grounds open.",
+  "facts": {
+    "licensee": "Bool",
+    "fundsReceived": "Bool",
+    "fullyAllocated": "Bool",
+    "daysSinceTransfer": "Nat"
+  },
+  "when": "licensee and fundsReceived and not fullyAllocated and daysSinceTransfer > 15",
+  "requires": "fundsReceived",
+  "examples": [
+    {
+      "input": {
+        "licensee": true,
+        "fundsReceived": true,
+        "fullyAllocated": false,
+        "daysSinceTransfer": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensee": true,
+        "fundsReceived": true,
+        "fullyAllocated": false,
+        "daysSinceTransfer": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensee": true,
+        "fundsReceived": true,
+        "fullyAllocated": false,
+        "daysSinceTransfer": 16
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licensee": true,
+        "fundsReceived": true,
+        "fullyAllocated": true,
+        "daysSinceTransfer": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensee": false,
+        "fundsReceived": true,
+        "fullyAllocated": false,
+        "daysSinceTransfer": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensee": true,
+        "fundsReceived": false,
+        "fullyAllocated": false,
+        "daysSinceTransfer": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensee": true,
+        "fundsReceived": true,
+        "fullyAllocated": false,
+        "daysSinceTransfer": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licensee": true,
+        "fundsReceived": true,
+        "fullyAllocated": false,
+        "daysSinceTransfer": 30
+      },
+      "supports": true
+    }
+  ]
+}
