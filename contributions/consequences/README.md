@@ -19,6 +19,32 @@ Two drafts contain an input that cannot affect the result. See Inactive.lean for
 | Joint trigger review | 1 | 0 | 1 | 0 | 0 |
 | Total | 1,321 | 821 | 498 | 2 | 0 |
 
+## [Review of 146 numerical gaps](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-gap-review)
+
+The 110 single-unit witnesses come first, followed by 36 wider examples
+across a combined 123 drafts. The input models in gap-baseline.json are from
+3a651bc2. A fresh solver can pick other examples. The package checks that
+the same rule and field pairs still occur, replays the original examples,
+then searches for the nearest active value in each direction. With all
+other fields fixed, GapReview.lean proves both endpoints active and every
+interior natural number inactive. This local interval need not be unique.
+
+The four gap review files record reasons and authorities for 69 boundaries,
+68 scope or input issues, six model refinements and three open questions.
+See gap-review.json for inputs, intervals, decisions and theorem names.
+66 additional theorems cover 77 reviews, sometimes under extra assumptions.
+They preserve the original triggers. In particular the first-period rent
+discount of 20% is checked separately from power to vary the rate. Where
+same-day events matter, explicit ordering facts are needed. An inconsistent
+calendar or a category code between listed codes need not represent a legal
+case. The illustrative day-32 railway example predates this review. A local
+rail control uses day 46 and leaves days 31–45 undecided by the modeled bar.
+
+These are interpretations of pinned drafts. Public judgments, amendments
+and regulations are cited where relevant, sometimes only as background.
+Search coverage is uneven. No claim of exhaustive precedent research or
+current applicability is made. Lean verifies the formal propositions alone.
+
 ## [Four risk searches across all 10,639 drafts](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-risks)
 
 Each rule has four records in risks.json. Each positive numerical result includes
@@ -518,6 +544,7 @@ lean -DwarningAsError=true Pairs.lean
 lean -DwarningAsError=true Candidates.lean
 lean -DwarningAsError=true OpponentSearch.lean
 lean -DwarningAsError=true OverlapReview.lean
+lean -DwarningAsError=true GapReview.lean
 for proof in Risk*.lean
 do
   lean -DwarningAsError=true "$proof" || exit 1

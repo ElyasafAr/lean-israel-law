@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reviewed 110 single-unit and 36 wider numerical gaps. Added interval proofs, source notes and scoped tests. Three questions remain open after checking the available authorities.
+- בדקנו 110 פערים של יחידה אחת ו־36 פערים רחבים יותר. הוספנו הוכחות לטווחים, מקורות ובדיקות לפי הנחות מפורשות. שלוש שאלות נותרו פתוחות.
+
 - Tested all 10,639 drafts for possible loopholes, infeasible obligations, circular dependencies and gaps in protection. The report includes thirteen worked examples, evidence for each rule and the limits of each search.
 - בדקנו את כל 10,639 הטיוטות לאיתור פרצות אפשריות, חובות שאי אפשר לקיים, תלות מעגלית ופערי הגנה. הדוח כולל שלוש עשרה דוגמאות, ראיות לכל טיוטה ומגבלות לכל בדיקה.
 

@@ -99,6 +99,8 @@ def package():
     overlap_review.integrate(payload, ROOT/"build/overlaps")
     import legal_risks
     risk_files = legal_risks.integrate(payload, ROOT/"build/risks")
+    import gap_review
+    risk_files.extend(gap_review.integrate(payload, ROOT/"build/gap-review"))
     report.write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n", encoding="utf-8")
     files = [report, main/"PairReview.lean", main/"pair-controls.json", main/"Consequences.lean", ROOT/"lean-toolchain", ROOT/"NOTICE.md", ROOT/"LICENSE"]
     files.extend(proofs)
