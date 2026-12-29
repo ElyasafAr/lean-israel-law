@@ -1,0 +1,151 @@
+{
+  "source": "R3099013L397:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(א) בקשות לביצוע פסק דין כספי או כל חיוב כספי אחר שניתן לפי חוק לבצעו כמו פסק דין של בית משפט, שאינו עולה על 25,000 שקלים חדשים, למעט פסק דין למזונות ולמעט בקשות למימוש משכון או משכנתא, ניתן לבצע במסלול מקוצר לפי הוראות [[פרק זה]] (בחוק זה - חיוב הניתן לביצוע במסלול מקוצר).\n: (ב) על אף האמור בסעיף קטן (א), לא ניתן לבצע חיוב במסלול מקוצר אם סך חובותיו של החייב בתיקי הוצאה לפועל עולה על 100,000 שקלים חדשים.",
+  "effect": "ניתן לבצע את החיוב במסלול מקוצר.",
+  "limits": "נבדקים סעיפים קטנים (א) ו-(ב). monetaryJudgment מציין פסק דין כספי, ו-otherEnforceableCharge חיוב כספי אחר שניתן לפי חוק לבצעו כמו פסק דין של בית משפט; די באחד. chargeAgorot הוא סכום החיוב, עד 25,000 שקלים חדשים. maintenanceJudgment מציין פסק דין למזונות, ו-pledgeOrMortgageRealisation בקשה למימוש משכון או משכנתה; שניהם מוצאים מן המסלול. debtorTotalAgorot הוא סך חובותיו של החייב בתיקי הוצאה לפועל, עד 100,000 שקלים חדשים. הסכומים באגורות. בחירת הזוכה במסלול ועיכוב לפי סעיף קטן (ד) אינם נבדקים. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "monetaryJudgment": "Bool",
+    "otherEnforceableCharge": "Bool",
+    "chargeAgorot": "Nat",
+    "debtorTotalAgorot": "Nat",
+    "maintenanceJudgment": "Bool",
+    "pledgeOrMortgageRealisation": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "((monetaryJudgment or otherEnforceableCharge) and chargeAgorot >= 1 and chargeAgorot <= 2500000 and debtorTotalAgorot <= 10000000) and not maintenanceJudgment and not pledgeOrMortgageRealisation and not otherArrangement",
+  "requires": "monetaryJudgment or otherEnforceableCharge",
+  "examples": [
+    {
+      "input": {
+        "monetaryJudgment": true,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 2500000,
+        "debtorTotalAgorot": 10000000,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monetaryJudgment": true,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 2500000,
+        "debtorTotalAgorot": 10000000,
+        "maintenanceJudgment": true,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgment": true,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 2500000,
+        "debtorTotalAgorot": 10000000,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgment": true,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 2500000,
+        "debtorTotalAgorot": 10000000,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgment": false,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 2500000,
+        "debtorTotalAgorot": 10000000,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgment": false,
+        "otherEnforceableCharge": true,
+        "chargeAgorot": 2500000,
+        "debtorTotalAgorot": 10000000,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monetaryJudgment": true,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 2500001,
+        "debtorTotalAgorot": 10000000,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgment": true,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 1,
+        "debtorTotalAgorot": 10000000,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "monetaryJudgment": true,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 0,
+        "debtorTotalAgorot": 10000000,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgment": true,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 2500000,
+        "debtorTotalAgorot": 10000001,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "monetaryJudgment": true,
+        "otherEnforceableCharge": false,
+        "chargeAgorot": 2500000,
+        "debtorTotalAgorot": 9999999,
+        "maintenanceJudgment": false,
+        "pledgeOrMortgageRealisation": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}
