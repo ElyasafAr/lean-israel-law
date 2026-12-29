@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L429:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "מועצת עיריה שמספר חבריה עשרים ואחד או יותר, רשאית לבחור מבין חבריה יושב ראש בהסכמת ראש העיריה",
+  "effect": "The council may elect this person as its chairman.",
+  "limits": "Covers only the permission in subsection (א), with the mayor's consent. The exclusion of the mayor, deputy mayor, or executive committee member comes from subsection (ד) at source line 433, which is outside the quoted passage; it is included here as a second input. Ignores the salary bar in (א) and (ה), the rule that the vote needs a special meeting and a majority of members in (ג), and the incorporated procedure of §26 of the Local Authorities law in (ב). Assumes the council is a municipal council under this ordinance and that councilMembers counts current members. The mayor's consent is a yes/no input; timing and form are not modeled. The rule is permissive: it does not require the council to elect a chairman. A failed test leaves other grounds open.",
+  "facts": {
+    "councilMembers": "Nat",
+    "mayorConsents": "Bool",
+    "candidateIsCouncilMember": "Bool",
+    "candidateIsMayorOrDeputyOrExecMember": "Bool"
+  },
+  "when": "councilMembers >= 21 and mayorConsents and candidateIsCouncilMember and not candidateIsMayorOrDeputyOrExecMember",
+  "requires": "councilMembers >= 21",
+  "examples": [
+    {
+      "input": {
+        "councilMembers": 21,
+        "mayorConsents": true,
+        "candidateIsCouncilMember": true,
+        "candidateIsMayorOrDeputyOrExecMember": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMembers": 20,
+        "mayorConsents": true,
+        "candidateIsCouncilMember": true,
+        "candidateIsMayorOrDeputyOrExecMember": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMembers": 25,
+        "mayorConsents": false,
+        "candidateIsCouncilMember": true,
+        "candidateIsMayorOrDeputyOrExecMember": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMembers": 25,
+        "mayorConsents": true,
+        "candidateIsCouncilMember": false,
+        "candidateIsMayorOrDeputyOrExecMember": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMembers": 25,
+        "mayorConsents": true,
+        "candidateIsCouncilMember": true,
+        "candidateIsMayorOrDeputyOrExecMember": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMembers": 30,
+        "mayorConsents": true,
+        "candidateIsCouncilMember": true,
+        "candidateIsMayorOrDeputyOrExecMember": false
+      },
+      "supports": true
+    }
+  ]
+}
