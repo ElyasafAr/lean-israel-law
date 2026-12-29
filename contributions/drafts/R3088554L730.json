@@ -1,0 +1,87 @@
+{
+  "source": "R3088554L730:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "לא יבצע עסקאות בניירות ערך שהם נושא הנאמנות לחשבונו של אחר על פי יפוי כח המקנה שיקול דעת אלא בהיתר",
+  "effect": "The trustee-side person may not execute this trade without a section 35יא permit.",
+  "limits": "Covers only trades in securities that are the subject of the trust (נושא הנאמנות), made for another's account under a power of attorney granting discretion. Treats the listed persons (trustee, officer of the trustee, employee, or person engaged by the trustee for its duties) as one covered-actor fact. Does not model the content of the §35יא permit; hasPermit is an input that is true only when a §35יא permit covers this trade. Does not interpret 'לחשבונו של אחר' or 'שיקול דעת' beyond the plain reading. Trades outside these conditions, and any other prohibitions in the Securities Law, are not addressed. A failed test leaves other grounds open.",
+  "facts": {
+    "trusteeSideActor": "Bool",
+    "trustSecurities": "Bool",
+    "discretionaryPoaAccount": "Bool",
+    "executesTrade": "Bool",
+    "hasPermit": "Bool"
+  },
+  "when": "trusteeSideActor and trustSecurities and discretionaryPoaAccount and executesTrade and not hasPermit",
+  "requires": "executesTrade",
+  "examples": [
+    {
+      "input": {
+        "trusteeSideActor": true,
+        "trustSecurities": true,
+        "discretionaryPoaAccount": true,
+        "executesTrade": true,
+        "hasPermit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trusteeSideActor": true,
+        "trustSecurities": true,
+        "discretionaryPoaAccount": true,
+        "executesTrade": true,
+        "hasPermit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trusteeSideActor": true,
+        "trustSecurities": false,
+        "discretionaryPoaAccount": true,
+        "executesTrade": true,
+        "hasPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trusteeSideActor": false,
+        "trustSecurities": true,
+        "discretionaryPoaAccount": true,
+        "executesTrade": true,
+        "hasPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trusteeSideActor": true,
+        "trustSecurities": true,
+        "discretionaryPoaAccount": false,
+        "executesTrade": true,
+        "hasPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trusteeSideActor": true,
+        "trustSecurities": true,
+        "discretionaryPoaAccount": true,
+        "executesTrade": false,
+        "hasPermit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trusteeSideActor": true,
+        "trustSecurities": true,
+        "discretionaryPoaAccount": false,
+        "executesTrade": false,
+        "hasPermit": false
+      },
+      "supports": false
+    }
+  ]
+}
