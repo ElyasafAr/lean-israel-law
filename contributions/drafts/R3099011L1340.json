@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L1340:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "השר רשאי, לפי שיקול דעתו, אם נתבקש לכך על ידי האדם שחוייב, ועל אף היות הפסילה או החיוב נכונים וחוקיים, לבטל או להקטין את הפסילה ואת החיוב",
+  "effect": "The minister may cancel or reduce this charge even though it was correct and lawful.",
+  "limits": "Grants a discretionary power, not an entitlement: the minister is not required to cancel or reduce, and the test of 'circumstances that make it fitting' is not modeled. The request must come from the charged person. The 14-day limit is read as calendar days from notice to the requester; the extension is modeled only as a Boolean fact that the minister granted extra time. The passage also covers disqualifications (פסילה), but this draft covers only charges. Section 224 (the municipality's duty to sue after a request) and section 225 are not modeled. Assumes the Ordinance text in the pinned revision is in force.",
+  "facts": {
+    "chargeImposed": "Bool",
+    "requested": "Bool",
+    "daysSinceNotice": "Nat",
+    "extensionGranted": "Bool"
+  },
+  "when": "chargeImposed and requested and (daysSinceNotice <= 14 or extensionGranted)",
+  "requires": "chargeImposed",
+  "examples": [
+    {
+      "input": {
+        "chargeImposed": true,
+        "requested": true,
+        "daysSinceNotice": 10,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargeImposed": true,
+        "requested": true,
+        "daysSinceNotice": 14,
+        "extensionGranted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargeImposed": true,
+        "requested": true,
+        "daysSinceNotice": 15,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeImposed": true,
+        "requested": true,
+        "daysSinceNotice": 30,
+        "extensionGranted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargeImposed": true,
+        "requested": false,
+        "daysSinceNotice": 5,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeImposed": false,
+        "requested": true,
+        "daysSinceNotice": 5,
+        "extensionGranted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeImposed": true,
+        "requested": true,
+        "daysSinceNotice": 0,
+        "extensionGranted": false
+      },
+      "supports": true
+    }
+  ]
+}
