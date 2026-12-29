@@ -1,0 +1,87 @@
+{
+  "source": "R3079189L532:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "מבטח או סוכן ביטוח לא ישלם דמי עמילות בעד תיווך בין כל אדם לבינו אלא למי שיש בידו רשיון סוכן.",
+  "effect": "Paying this brokerage fee to the payee is prohibited.",
+  "limits": "Covers only §41(ב) on the payer side: an insurer or insurance agent paying a brokerage fee for brokering between a person and itself. Does not cover §41(א) (accepting business through an unlicensed broker), §41(ד) (regulations that may set maximum fees, which could be stricter), or §41(ג1) (pension advisers, applied by analogy). The definition of brokerage fee in §41(ה) is treated as an input (paymentIsBrokerageFee), so the rule does not decide what counts as a fee. The §41(ג) carve-out for heirs of a deceased agent is modeled as one input, payeeHeirExempt, which the drafter must determine from the facts (life policy brokered by the agent, or other policies renewing within two years of death). The rule does not address whether a licensed agent's fee is otherwise limited. 'Holds an agent license' is taken as a fact, not verified against the licensing registry.",
+  "facts": {
+    "payerIsInsurerOrAgent": "Bool",
+    "paymentIsBrokerageFee": "Bool",
+    "payeeBrokeWithPayer": "Bool",
+    "payeeHoldsAgentLicense": "Bool",
+    "payeeHeirExempt": "Bool"
+  },
+  "when": "payerIsInsurerOrAgent and paymentIsBrokerageFee and payeeBrokeWithPayer and not payeeHoldsAgentLicense and not payeeHeirExempt",
+  "requires": "paymentIsBrokerageFee and payeeBrokeWithPayer",
+  "examples": [
+    {
+      "input": {
+        "payerIsInsurerOrAgent": true,
+        "paymentIsBrokerageFee": true,
+        "payeeBrokeWithPayer": true,
+        "payeeHoldsAgentLicense": false,
+        "payeeHeirExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "payerIsInsurerOrAgent": true,
+        "paymentIsBrokerageFee": true,
+        "payeeBrokeWithPayer": true,
+        "payeeHoldsAgentLicense": true,
+        "payeeHeirExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsInsurerOrAgent": true,
+        "paymentIsBrokerageFee": true,
+        "payeeBrokeWithPayer": true,
+        "payeeHoldsAgentLicense": false,
+        "payeeHeirExempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsInsurerOrAgent": false,
+        "paymentIsBrokerageFee": true,
+        "payeeBrokeWithPayer": true,
+        "payeeHoldsAgentLicense": false,
+        "payeeHeirExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsInsurerOrAgent": true,
+        "paymentIsBrokerageFee": false,
+        "payeeBrokeWithPayer": true,
+        "payeeHoldsAgentLicense": false,
+        "payeeHeirExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsInsurerOrAgent": true,
+        "paymentIsBrokerageFee": true,
+        "payeeBrokeWithPayer": false,
+        "payeeHoldsAgentLicense": false,
+        "payeeHeirExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "payerIsInsurerOrAgent": true,
+        "paymentIsBrokerageFee": true,
+        "payeeBrokeWithPayer": true,
+        "payeeHoldsAgentLicense": false,
+        "payeeHeirExempt": true
+      },
+      "supports": false
+    }
+  ]
+}
