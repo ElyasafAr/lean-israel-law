@@ -1,0 +1,115 @@
+{
+  "source": "R3099036L123:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "החלטה של חברה ממשלתית למכור מניות שהיא מחזיקה בחברת בת ממשלתית שלה טעונה אישור הממשלה ואישור הועדה.",
+  "effect": "A government company's sale of shares it holds in its government subsidiary requires both government approval and committee approval.",
+  "limits": "Only §15א(א) is formalized. The exemption in §15א(ג) is modeled as a real-world conjunction of its conditions: exchange sale of listed shares, at most 5% of nominal value of issued and paid shares sold in the balance year, proceeds of at most 10 million NIS in the balance year, and no loss of government-subsidiary status. The 10 million threshold is indexed under §15א(ד) from February 1989 CPI; indexation is not modeled, so proceedsMillions is assumed to be the current threshold-equivalent amount, and this is an unresolved reading. Facts are assumed to be already aggregated over the balance year and the 5% is assumed to be whole-percent. The procedure for government approval under §15א(ב) (minister proposal, Authority opinion) and the definition of 'the committee' (הועדה) are not in the excerpt and are omitted. ownsSubsidiaryShares assumes the subsidiary is a government subsidiary as defined elsewhere in the Act. The rule does not state what follows if approvals are missing; this draft says nothing about validity. Timing of approvals relative to the decision is not addressed.",
+  "facts": {
+    "decidesSale": "Bool",
+    "ownsSubsidiaryShares": "Bool",
+    "soldOnExchange": "Bool",
+    "listedForTrade": "Bool",
+    "percentSold": "Nat",
+    "proceedsMillions": "Nat",
+    "keepsSubsidiaryStatus": "Bool"
+  },
+  "when": "decidesSale and ownsSubsidiaryShares and not (soldOnExchange and listedForTrade and percentSold <= 5 and proceedsMillions <= 10 and keepsSubsidiaryStatus)",
+  "requires": "ownsSubsidiaryShares",
+  "examples": [
+    {
+      "input": {
+        "decidesSale": true,
+        "ownsSubsidiaryShares": true,
+        "soldOnExchange": false,
+        "listedForTrade": true,
+        "percentSold": 3,
+        "proceedsMillions": 2,
+        "keepsSubsidiaryStatus": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidesSale": true,
+        "ownsSubsidiaryShares": true,
+        "soldOnExchange": true,
+        "listedForTrade": true,
+        "percentSold": 5,
+        "proceedsMillions": 10,
+        "keepsSubsidiaryStatus": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidesSale": true,
+        "ownsSubsidiaryShares": true,
+        "soldOnExchange": true,
+        "listedForTrade": true,
+        "percentSold": 6,
+        "proceedsMillions": 2,
+        "keepsSubsidiaryStatus": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidesSale": true,
+        "ownsSubsidiaryShares": true,
+        "soldOnExchange": true,
+        "listedForTrade": true,
+        "percentSold": 5,
+        "proceedsMillions": 11,
+        "keepsSubsidiaryStatus": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidesSale": true,
+        "ownsSubsidiaryShares": true,
+        "soldOnExchange": true,
+        "listedForTrade": true,
+        "percentSold": 5,
+        "proceedsMillions": 10,
+        "keepsSubsidiaryStatus": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidesSale": true,
+        "ownsSubsidiaryShares": true,
+        "soldOnExchange": true,
+        "listedForTrade": false,
+        "percentSold": 2,
+        "proceedsMillions": 2,
+        "keepsSubsidiaryStatus": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decidesSale": false,
+        "ownsSubsidiaryShares": true,
+        "soldOnExchange": false,
+        "listedForTrade": true,
+        "percentSold": 3,
+        "proceedsMillions": 2,
+        "keepsSubsidiaryStatus": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decidesSale": true,
+        "ownsSubsidiaryShares": false,
+        "soldOnExchange": false,
+        "listedForTrade": true,
+        "percentSold": 3,
+        "proceedsMillions": 2,
+        "keepsSubsidiaryStatus": true
+      },
+      "supports": false
+    }
+  ]
+}
