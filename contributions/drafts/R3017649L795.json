@@ -1,0 +1,79 @@
+{
+  "source": "R3017649L795:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "הספקת מים מחוץ לשטח פעולתו של המפעל לתקופה של יותר משלוש שנים לצרכנים הנמצאים בשטח רצוף, כשהכמות המסופקת עולה על 10% מֵהֶסְפֵּק המפעל, דינה כדין שינוי במפעל כמשמעותו [[בסעיף 73]].",
+  "effect": "Water supply outside the plant's operating area that meets the stated duration, contiguity and volume conditions is deemed a change to the plant under section 73.",
+  "limits": "Models 'more than three years' as monthsSupplied > 36 (whole months, continuous supply assumed). Models 'exceeds 10% of the plant's supply' as an integer volumePercent > 10 with an unspecified denominator (the period is not defined in the text). 'Contiguous area' (שטח רצוף) is treated as a plain Bool; no definition is given. Section 73 is not in the pinned excerpt, so this draft does not formalize what a 'change' under section 73 requires. Assumes no other provision exempts the supply. Only the deeming sentence is formalized; the rule's relationship to licensing or approval is not analyzed. A failed test leaves other readings open.",
+  "facts": {
+    "outsidePlantArea": "Bool",
+    "contiguousConsumers": "Bool",
+    "monthsSupplied": "Nat",
+    "volumePercent": "Nat"
+  },
+  "when": "outsidePlantArea and contiguousConsumers and monthsSupplied > 36 and volumePercent > 10",
+  "requires": "outsidePlantArea",
+  "examples": [
+    {
+      "input": {
+        "outsidePlantArea": true,
+        "contiguousConsumers": true,
+        "monthsSupplied": 40,
+        "volumePercent": 15
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outsidePlantArea": true,
+        "contiguousConsumers": true,
+        "monthsSupplied": 36,
+        "volumePercent": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outsidePlantArea": true,
+        "contiguousConsumers": true,
+        "monthsSupplied": 37,
+        "volumePercent": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outsidePlantArea": true,
+        "contiguousConsumers": true,
+        "monthsSupplied": 37,
+        "volumePercent": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "outsidePlantArea": true,
+        "contiguousConsumers": false,
+        "monthsSupplied": 60,
+        "volumePercent": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outsidePlantArea": false,
+        "contiguousConsumers": true,
+        "monthsSupplied": 60,
+        "volumePercent": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "outsidePlantArea": true,
+        "contiguousConsumers": true,
+        "monthsSupplied": 12,
+        "volumePercent": 50
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "source": "R2991092L490:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "הריבית שקיבל התאגיד או שהוא זכאי לקבל מכל חברה כאמור עבור אותה שנת דיווח וכן עבור תקופה שלאחר מכן, תוך ציון מועדי התשלום",
+  "effect": "Interest received or receivable from an affiliate for the report year must be reported with its payment dates.",
+  "limits": "Covers only sub-item (3) of regulation 13 (interest). Dividends and management fees in sub-items (1) and (2) are excluded. Treats 'affiliate' as a subsidiary or associate (חברה כאמור) as defined in the body of §13 and related definitions, which are not modelled here. Assumes the company is a reporting entity under these regulations. The model checks only whether the interest item applies, not whether the dates were actually stated in the report or whether amounts are material. Assumes the 'entitled to receive' limb is captured by interestFromAffiliate. Does not model amendments (תיקון) or later version changes to this text. A failed test leaves other disclosure duties open.",
+  "facts": {
+    "reportingEntity": "Bool",
+    "interestFromAffiliate": "Bool",
+    "affiliateSubsidiaryOrAssociate": "Bool"
+  },
+  "when": "reportingEntity and interestFromAffiliate and affiliateSubsidiaryOrAssociate",
+  "requires": "reportingEntity",
+  "examples": [
+    {
+      "input": {
+        "reportingEntity": true,
+        "interestFromAffiliate": true,
+        "affiliateSubsidiaryOrAssociate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingEntity": true,
+        "interestFromAffiliate": true,
+        "affiliateSubsidiaryOrAssociate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingEntity": true,
+        "interestFromAffiliate": false,
+        "affiliateSubsidiaryOrAssociate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingEntity": false,
+        "interestFromAffiliate": true,
+        "affiliateSubsidiaryOrAssociate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingEntity": true,
+        "interestFromAffiliate": false,
+        "affiliateSubsidiaryOrAssociate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingEntity": true,
+        "interestFromAffiliate": true,
+        "affiliateSubsidiaryOrAssociate": true
+      },
+      "supports": true
+    }
+  ]
+}

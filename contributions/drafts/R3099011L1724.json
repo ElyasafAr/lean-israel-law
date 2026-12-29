@@ -1,0 +1,88 @@
+{
+  "source": "R3099011L1724:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "העובר על הוראת חוק עזר, דינו - קנס של 3,600 שקלים חדשים, ובעבירה נמשכת קנס נוסף של 160 שקלים חדשים בעד כל יום שבו נמשכת העבירה לאחר שנמסרה הודעה עליה בכתב מטעם ראש העיריה או לאחר הרשעה.",
+  "effect": "סכום הקנס אינו עולה על הסכום הקבוע בסעיף.",
+  "limits": "fineForByLawOffence מציין שהקנס הוא על עבירה לפי חוק עזר של העירייה, שהאדם הורשע בה. fineAmount הוא סכום הקנס בשקלים. continuingDays הוא מספר הימים שבהם נמשכה העבירה לאחר שנמסרה הודעה עליה בכתב מטעם ראש העירייה או לאחר הרשעה; 0 אם אין כאלה. עדכון של הסכומים, אם נעשה אחרי הנוסח שבמקור, אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "fineForByLawOffence": "Bool",
+    "fineAmount": "Nat",
+    "continuingDays": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "fineForByLawOffence and (fineAmount >= 1 and fineAmount <= 3600 + continuingDays * 160) and not otherArrangement",
+  "requires": "fineForByLawOffence",
+  "examples": [
+    {
+      "input": {
+        "fineForByLawOffence": true,
+        "fineAmount": 3600,
+        "continuingDays": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fineForByLawOffence": false,
+        "fineAmount": 3600,
+        "continuingDays": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineForByLawOffence": true,
+        "fineAmount": 3600,
+        "continuingDays": 0,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineForByLawOffence": true,
+        "fineAmount": 3601,
+        "continuingDays": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineForByLawOffence": true,
+        "fineAmount": 0,
+        "continuingDays": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fineForByLawOffence": true,
+        "fineAmount": 1,
+        "continuingDays": 0,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fineForByLawOffence": true,
+        "fineAmount": 3760,
+        "continuingDays": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fineForByLawOffence": true,
+        "fineAmount": 3761,
+        "continuingDays": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}

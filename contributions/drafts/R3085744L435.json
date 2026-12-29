@@ -1,0 +1,88 @@
+{
+  "source": "R3085744L435:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "המחזיק סוג מסוים של אמצעי שליטה במנהל קרן בשיעור העולה על עשרים אחוזים או על השיעור שקבע שר האוצר לפי [[סעיף 23ב(א)]], הנמוך מביניהם, ימסור למנהל הקרן ב-1 באפריל בכל שנה",
+  "effect": "A holder of a type of control instrument in a fund manager above the threshold must report that holding to the fund manager annually.",
+  "limits": "Threshold is the lower of 20 percent and the rate set by the Minister of Finance under section 23B(a), if one is set; the rate itself is not in this passage and is taken as an input. Assumes the holding percentage is measured for that type of control instrument, which this passage does not define, and that no aggregation rule applies. Only the annual duty by April 1 is modeled; the chairman's other deadlines and reporting contents are omitted. Subsection (c) extends the duty to holders of control instruments as collateral, but a banking corporation holding as collateral is excluded; the exclusion is modeled as a whole-section exclusion for bank collateral holders. Subsection (b), where the chairman may require direct reporting, is not modeled. Penalties and enforcement are outside this passage. A failed test leaves other grounds open.",
+  "facts": {
+    "holdingPercent": "Nat",
+    "ministerRateSet": "Bool",
+    "ministerRatePercent": "Nat",
+    "isBankCollateralHolder": "Bool"
+  },
+  "when": "(holdingPercent > 20 or (ministerRateSet and holdingPercent > ministerRatePercent)) and not isBankCollateralHolder",
+  "requires": "holdingPercent > 0",
+  "examples": [
+    {
+      "input": {
+        "holdingPercent": 25,
+        "ministerRateSet": false,
+        "ministerRatePercent": 0,
+        "isBankCollateralHolder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdingPercent": 20,
+        "ministerRateSet": false,
+        "ministerRatePercent": 0,
+        "isBankCollateralHolder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdingPercent": 18,
+        "ministerRateSet": true,
+        "ministerRatePercent": 15,
+        "isBankCollateralHolder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdingPercent": 18,
+        "ministerRateSet": true,
+        "ministerRatePercent": 25,
+        "isBankCollateralHolder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdingPercent": 22,
+        "ministerRateSet": true,
+        "ministerRatePercent": 25,
+        "isBankCollateralHolder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdingPercent": 25,
+        "ministerRateSet": false,
+        "ministerRatePercent": 0,
+        "isBankCollateralHolder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdingPercent": 0,
+        "ministerRateSet": true,
+        "ministerRatePercent": 0,
+        "isBankCollateralHolder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdingPercent": 12,
+        "ministerRateSet": true,
+        "ministerRatePercent": 10,
+        "isBankCollateralHolder": false
+      },
+      "supports": true
+    }
+  ]
+}

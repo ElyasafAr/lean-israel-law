@@ -1,0 +1,139 @@
+{
+  "source": "R3099013L985:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "חייב רשאי להגיש בקשה להכיר בו כחייב המשלם לפי הוראה לתשלום בשיעורים בתיק שבו הוא משלם ([[בסימן זה]] - בקשה להכרה), אם שילם במועד את מספר התשלומים המזערי כאמור באחד מאלה, והמשיך לשלם במועד את התשלומים שנקבעו עד מועד מתן ההחלטה:\n: (1) שלושה תשלומים ברציפות - אם ניתן לו צו תשלומים בתיק;\n: (2) תשלום אחד - אם חלה עליו הוראת תשלום לפי כללים.",
+  "effect": "החייב רשאי להגיש בקשה להכיר בו כחייב המשלם לפי הוראה לתשלום בשיעורים.",
+  "limits": "paysInThisCase מציין שהבקשה היא בתיק שבו החייב משלם לפי הוראה לתשלום בשיעורים. paymentOrderGiven מציין שניתן לו בתיק צו תשלומים; אז נדרשים שלושה תשלומים רצופים. rulesInstructionApplies מציין שחלה עליו הוראת תשלום לפי כללים; אז די בתשלום אחד. consecutiveOnTime הוא מספר התשלומים הרצופים ששילם במועד, כלומר בתוך 30 ימים מהמועד שנדרש. keptPayingSince מציין שהמשיך לשלם במועד את התשלומים שנקבעו עד היום הנבדק; החובה נמשכת עד מועד ההחלטה, וההכרה עצמה אינה נבדקת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "paysInThisCase": "Bool",
+    "keptPayingSince": "Bool",
+    "paymentOrderGiven": "Bool",
+    "rulesInstructionApplies": "Bool",
+    "consecutiveOnTime": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "paysInThisCase and keptPayingSince and ((paymentOrderGiven and consecutiveOnTime >= 3) or (rulesInstructionApplies and consecutiveOnTime >= 1)) and not otherArrangement",
+  "requires": "paysInThisCase",
+  "examples": [
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": true,
+        "paymentOrderGiven": true,
+        "rulesInstructionApplies": false,
+        "consecutiveOnTime": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paysInThisCase": false,
+        "keptPayingSince": true,
+        "paymentOrderGiven": true,
+        "rulesInstructionApplies": false,
+        "consecutiveOnTime": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": false,
+        "paymentOrderGiven": true,
+        "rulesInstructionApplies": false,
+        "consecutiveOnTime": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": true,
+        "paymentOrderGiven": true,
+        "rulesInstructionApplies": false,
+        "consecutiveOnTime": 3,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": true,
+        "paymentOrderGiven": true,
+        "rulesInstructionApplies": false,
+        "consecutiveOnTime": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": true,
+        "paymentOrderGiven": true,
+        "rulesInstructionApplies": false,
+        "consecutiveOnTime": 4,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": true,
+        "paymentOrderGiven": false,
+        "rulesInstructionApplies": false,
+        "consecutiveOnTime": 3,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": true,
+        "paymentOrderGiven": false,
+        "rulesInstructionApplies": true,
+        "consecutiveOnTime": 1,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": true,
+        "paymentOrderGiven": false,
+        "rulesInstructionApplies": true,
+        "consecutiveOnTime": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": true,
+        "paymentOrderGiven": true,
+        "rulesInstructionApplies": false,
+        "consecutiveOnTime": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paysInThisCase": true,
+        "keptPayingSince": true,
+        "paymentOrderGiven": false,
+        "rulesInstructionApplies": true,
+        "consecutiveOnTime": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

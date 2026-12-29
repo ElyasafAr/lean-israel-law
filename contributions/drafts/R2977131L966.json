@@ -1,0 +1,70 @@
+{
+  "source": "R2977131L966:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "יובאו פרטים בנפרד ובצורה רציפה לגבי כל נכס נפט שמחזיק התאגיד",
+  "effect": "Details of each oil asset the corporation holds must be given separately from the other assets.",
+  "limits": "Reads separately as one separate entry per held oil asset. The word for continuously (ברציפה) is left unmodeled because its meaning is unclear. Assumes the schedule applies, which is a fact input. Omitted: section 6 lets production-stage assets with similar characteristics be grouped into one cluster when each has reserves under 5 percent of the group total; section 6 is modeled only as a boolean input and the 5 percent test is not checked. Section 7 narrows the details for a negligible asset to sections 11 and 16 but does not remove the separate treatment, so it is not modeled. Section 10 allows the authority to grant an exemption, modeled as a boolean input. Chapter B content and section 8 (partnerships, chapter C) are not modeled. A failed test does not show that other rules cover the case.",
+  "facts": {
+    "scheduleApplies": "Bool",
+    "holdsOilAsset": "Bool",
+    "inClusterUnderSection6": "Bool",
+    "exemptedByAuthority": "Bool"
+  },
+  "when": "scheduleApplies and holdsOilAsset and not inClusterUnderSection6 and not exemptedByAuthority",
+  "requires": "holdsOilAsset",
+  "examples": [
+    {
+      "input": {
+        "scheduleApplies": true,
+        "holdsOilAsset": true,
+        "inClusterUnderSection6": false,
+        "exemptedByAuthority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "scheduleApplies": false,
+        "holdsOilAsset": true,
+        "inClusterUnderSection6": false,
+        "exemptedByAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "holdsOilAsset": false,
+        "inClusterUnderSection6": false,
+        "exemptedByAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "holdsOilAsset": true,
+        "inClusterUnderSection6": true,
+        "exemptedByAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "holdsOilAsset": true,
+        "inClusterUnderSection6": false,
+        "exemptedByAuthority": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "scheduleApplies": true,
+        "holdsOilAsset": true,
+        "inClusterUnderSection6": false,
+        "exemptedByAuthority": false
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "source": "R2992745L568:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "רשאי הוא להורות על דחיית פתיחת הקלפי, על הפסקת ההצבעה ועל חידושה וכן על הוספת זמן להצבעה",
+  "effect": "The Interior Minister may order a delay, suspension, resumption, or added time for voting at one polling station.",
+  "limits": "Assumes the minister's power is exercised on the eve or day of the election, as the text states. 'stationCircumstances' stands for special circumstances at one station that, in the minister's own opinion, prevent or may prevent proper voting. The statute does not define 'special circumstances' and the minister's judgment is not reviewed here. votingEndHoursAfterClose is a simplification: it counts hours by which voting may run past the closing hour in §55 under the order, 0 if none. The 24-hour cap in the text is modeled as a condition on that fact. Not modeled: the arrangements the minister may set under §61א(ב) (station location, committee composition, other matters), the minister's duty to notify under §61א(ג), and the exemption from Reshumot publication. Other grounds that could alter an election result are not addressed. The passage gives a power to the minister; it does not require the minister to act.",
+  "facts": {
+    "interiorMinister": "Bool",
+    "eveOrElectionDay": "Bool",
+    "stationCircumstances": "Bool",
+    "votingEndHoursAfterClose": "Nat"
+  },
+  "when": "interiorMinister and eveOrElectionDay and stationCircumstances and votingEndHoursAfterClose <= 24",
+  "requires": "votingEndHoursAfterClose <= 24",
+  "examples": [
+    {
+      "input": {
+        "interiorMinister": true,
+        "eveOrElectionDay": true,
+        "stationCircumstances": true,
+        "votingEndHoursAfterClose": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interiorMinister": false,
+        "eveOrElectionDay": true,
+        "stationCircumstances": true,
+        "votingEndHoursAfterClose": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interiorMinister": true,
+        "eveOrElectionDay": false,
+        "stationCircumstances": true,
+        "votingEndHoursAfterClose": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interiorMinister": true,
+        "eveOrElectionDay": true,
+        "stationCircumstances": false,
+        "votingEndHoursAfterClose": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interiorMinister": true,
+        "eveOrElectionDay": true,
+        "stationCircumstances": true,
+        "votingEndHoursAfterClose": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "interiorMinister": true,
+        "eveOrElectionDay": true,
+        "stationCircumstances": true,
+        "votingEndHoursAfterClose": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "interiorMinister": true,
+        "eveOrElectionDay": true,
+        "stationCircumstances": true,
+        "votingEndHoursAfterClose": 6
+      },
+      "supports": true
+    }
+  ]
+}

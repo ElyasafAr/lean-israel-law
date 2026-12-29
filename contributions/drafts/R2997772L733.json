@@ -1,0 +1,71 @@
+{
+  "source": "R2997772L733:bd1251934efdb317874c72a614051c1b5421388c69100280f01beaafacfc3863",
+  "quote": "החלטות הועד יתקבלו ברוב קולות המצביעים",
+  "effect": "A board decision taken by vote is adopted when votes for exceed votes against.",
+  "limits": "Assumes the vote is held and counted as a board decision. Reads 'voters' (המצביעים) as those voting for or against; abstentions are assumed not to count toward the majority, which the text does not state explicitly. Tie handling (not adopted) is in the same section but not modeled here; the rule supports adoption only when for exceeds against. Omitted: the unanimous-decision route in the second clause (adoption without a board meeting), which is a separate path and is not covered by votingHeld. Quorum and meeting rules are governed by §15 and are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "votingHeld": "Bool",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat"
+  },
+  "when": "votingHeld and votesFor > votesAgainst",
+  "requires": "votesFor + votesAgainst > 0",
+  "examples": [
+    {
+      "input": {
+        "votingHeld": true,
+        "votesFor": 3,
+        "votesAgainst": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votingHeld": true,
+        "votesFor": 2,
+        "votesAgainst": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votingHeld": true,
+        "votesFor": 1,
+        "votesAgainst": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votingHeld": true,
+        "votesFor": 0,
+        "votesAgainst": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "votingHeld": true,
+        "votesFor": 4,
+        "votesAgainst": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votingHeld": true,
+        "votesFor": 5,
+        "votesAgainst": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "votingHeld": false,
+        "votesFor": 3,
+        "votesAgainst": 0
+      },
+      "supports": false
+    }
+  ]
+}

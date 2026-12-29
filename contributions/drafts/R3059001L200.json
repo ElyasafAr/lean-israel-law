@@ -1,0 +1,79 @@
+{
+  "source": "R3059001L200:f7b3784307b4edc2a526af3d5ebdd9797afdb2061c7ef8894129e11a347608da",
+  "quote": "עובד המשרד להגנת הסביבה שהוסמך כמפקח בידי השר על פי החיקוקים המנויים [[בתוספת הראשונה]], כולם או חלקם, ערב תחילתו של חוק זה, יראו אותו כאילו הוסמך כמפקח הגנת הסביבה לפי חוק זה לתקופה שלא תעלה על שנתיים מיום פרסומו של חוק זה או עד להסמכתו כמפקח הגנת הסביבה לפי [[סעיף 4]], לפי המוקדם, ויהיו נתונות לו הסמכויות המפורטות בחוק זה, לפי החיקוקים המנויים [[בתוספת הראשונה]]",
+  "effect": "A ministry employee authorized by the minister under a first-schedule law before commencement is deemed an environmental protection inspector under this law for a limited period.",
+  "limits": "Transitional provision (§40). Assumes the employee works at the Environment Ministry and the prior authorization was valid under a first-schedule law (all or some of the listed laws). Counts the period as at most 24 months from publication; treats the deemed status as ending early on a section 4 authorization, which is modeled as a plain Boolean. Does not decide the scope of the powers granted, which §40 ties to this law and the listed laws together, and does not cover the separate rule in §41(b) that other bodies keep their own powers. Unresolved: whether the deemed status can be revoked earlier, and how 'the eve of commencement' is read at the boundary. A failed test leaves these questions open.",
+  "facts": {
+    "employedByMinistry": "Bool",
+    "authorizedUnderSchedule": "Bool",
+    "monthsSincePublication": "Nat",
+    "section4Authorized": "Bool"
+  },
+  "when": "employedByMinistry and authorizedUnderSchedule and monthsSincePublication <= 24 and not section4Authorized",
+  "requires": "authorizedUnderSchedule",
+  "examples": [
+    {
+      "input": {
+        "employedByMinistry": true,
+        "authorizedUnderSchedule": true,
+        "monthsSincePublication": 6,
+        "section4Authorized": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByMinistry": false,
+        "authorizedUnderSchedule": true,
+        "monthsSincePublication": 6,
+        "section4Authorized": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByMinistry": true,
+        "authorizedUnderSchedule": false,
+        "monthsSincePublication": 6,
+        "section4Authorized": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByMinistry": true,
+        "authorizedUnderSchedule": true,
+        "monthsSincePublication": 24,
+        "section4Authorized": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "employedByMinistry": true,
+        "authorizedUnderSchedule": true,
+        "monthsSincePublication": 25,
+        "section4Authorized": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByMinistry": true,
+        "authorizedUnderSchedule": true,
+        "monthsSincePublication": 12,
+        "section4Authorized": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "employedByMinistry": true,
+        "authorizedUnderSchedule": true,
+        "monthsSincePublication": 0,
+        "section4Authorized": false
+      },
+      "supports": true
+    }
+  ]
+}

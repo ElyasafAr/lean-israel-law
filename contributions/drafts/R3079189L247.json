@@ -1,0 +1,106 @@
+{
+  "source": "R3079189L247:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "לא יעסוק אדם בישראל, בעצמו או על ידי אחר, בתיווך לענין ביטוח בין כל אדם לבין מבטח",
+  "effect": "A person in Israel with no agent licence and no qualifying pension-adviser exemption may not broker insurance.",
+  "limits": "Models only the prohibition in §24(a) and its two exemptions (licence under this chapter, and pension adviser). The licence exemption is treated as a Bool and does not check whether the brokering falls within the licence terms (§24(a)(1) says 'in accordance with the licence terms'). The pension exemption is split into three Bools: adviser status, brokering as part of and following the advice, and an advice agreement under §27 of the pension advice and marketing law, which is assumed to be drafted in line with that law. 'In Israel' is a Bool taken as given; the location test itself is not modelled. 'By himself or through another' is not a separate fact; the brokersInsurance fact is assumed to cover both. 'Insurance brokering' is assumed to bear the meaning defined in the Act. Does not cover corporations (§26), penalties, or §24(b), which is repealed. The unresolved reading is whether 'בישראל' attaches to the person or to the act; this draft treats it as applying to the act. A failed test leaves other grounds open.",
+  "facts": {
+    "inIsrael": "Bool",
+    "brokersInsurance": "Bool",
+    "hasAgentLicence": "Bool",
+    "isPensionAdviser": "Bool",
+    "brokeredWithinPensionAdvice": "Bool",
+    "hasAdviceAgreement": "Bool"
+  },
+  "when": "inIsrael and brokersInsurance and not hasAgentLicence and not (isPensionAdviser and brokeredWithinPensionAdvice and hasAdviceAgreement)",
+  "requires": "brokersInsurance",
+  "examples": [
+    {
+      "input": {
+        "inIsrael": true,
+        "brokersInsurance": true,
+        "hasAgentLicence": false,
+        "isPensionAdviser": false,
+        "brokeredWithinPensionAdvice": false,
+        "hasAdviceAgreement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "brokersInsurance": true,
+        "hasAgentLicence": true,
+        "isPensionAdviser": false,
+        "brokeredWithinPensionAdvice": false,
+        "hasAdviceAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inIsrael": false,
+        "brokersInsurance": true,
+        "hasAgentLicence": false,
+        "isPensionAdviser": false,
+        "brokeredWithinPensionAdvice": false,
+        "hasAdviceAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "brokersInsurance": false,
+        "hasAgentLicence": false,
+        "isPensionAdviser": false,
+        "brokeredWithinPensionAdvice": false,
+        "hasAdviceAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "brokersInsurance": true,
+        "hasAgentLicence": false,
+        "isPensionAdviser": true,
+        "brokeredWithinPensionAdvice": true,
+        "hasAdviceAgreement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "brokersInsurance": true,
+        "hasAgentLicence": false,
+        "isPensionAdviser": true,
+        "brokeredWithinPensionAdvice": true,
+        "hasAdviceAgreement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "brokersInsurance": true,
+        "hasAgentLicence": false,
+        "isPensionAdviser": true,
+        "brokeredWithinPensionAdvice": false,
+        "hasAdviceAgreement": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inIsrael": true,
+        "brokersInsurance": true,
+        "hasAgentLicence": false,
+        "isPensionAdviser": false,
+        "brokeredWithinPensionAdvice": true,
+        "hasAdviceAgreement": true
+      },
+      "supports": true
+    }
+  ]
+}

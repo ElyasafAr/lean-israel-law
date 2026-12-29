@@ -1,0 +1,88 @@
+{
+  "source": "R3087778L804:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "שווי התביעה אינו עולה על 100,000 שקלים חדשים, זולת אם התביעה היא למזונות.",
+  "effect": "A departure-prevention order is barred for a pending claim worth at most 100,000 NIS that is not a maintenance claim, absent special reasons.",
+  "limits": "Models only the bar in §124(ב)(2) with the lead-in exception for special reasons from §124(ב), which the quote does not include. Does not model the non-resident defendant bar in §124(ב)(1) or the general standard in §124(א), so a failed test does not rule out other grounds. Assumes 'claimPending' means a civil claim is pending before the court. Assumes 'claim value' is the amount the court would assign under the value rules, and that interest and costs are excluded. Does not address whether a court may grant an order for claims above 100,000 NIS. Does not address §128 or the 'one year' limit in §124(ג). The 'special reasons' fact is an external judgment that the court was satisfied such reasons exist.",
+  "facts": {
+    "claimPending": "Bool",
+    "claimValue": "Nat",
+    "maintenanceClaim": "Bool",
+    "specialReasons": "Bool"
+  },
+  "when": "claimPending and claimValue <= 100000 and not maintenanceClaim and not specialReasons",
+  "requires": "claimPending",
+  "examples": [
+    {
+      "input": {
+        "claimPending": true,
+        "claimValue": 90000,
+        "maintenanceClaim": false,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimPending": true,
+        "claimValue": 100000,
+        "maintenanceClaim": false,
+        "specialReasons": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimPending": true,
+        "claimValue": 100001,
+        "maintenanceClaim": false,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimPending": true,
+        "claimValue": 90000,
+        "maintenanceClaim": true,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimPending": true,
+        "claimValue": 90000,
+        "maintenanceClaim": false,
+        "specialReasons": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimPending": true,
+        "claimValue": 500000,
+        "maintenanceClaim": false,
+        "specialReasons": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimPending": true,
+        "claimValue": 90000,
+        "maintenanceClaim": true,
+        "specialReasons": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimPending": false,
+        "claimValue": 90000,
+        "maintenanceClaim": false,
+        "specialReasons": false
+      },
+      "supports": false
+    }
+  ]
+}

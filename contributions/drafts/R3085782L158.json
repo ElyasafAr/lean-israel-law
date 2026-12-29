@@ -1,0 +1,79 @@
+{
+  "source": "R3085782L158:224807b61b08032cf0434d788690c6d16b38d89185dad4d9a73f5f4a137b03b6",
+  "quote": "יחיד בעל רשיון לא יחזיק ולא ירכוש",
+  "effect": "An individual licensee may not hold or buy these securities or units for his own account.",
+  "limits": "The quote is the first clause of section 4(a) only. The rest of the clause, which limits the ban to securities and units as defined in the Joint Investments Law and to holdings for the licensee's own account, is not quoted verbatim because the pinned text contains wiki link markup. The definition of securities and units in the Joint Investments Law is not modeled; the fact isSecurityOrUnit stands in for it. Subsection 4(c) lists seven exemptions (government securities, employee plan securities subject to blind trust conditions, fund units with a 25% threshold for specified holders, foreign-registered funds, training fund investments, blind trust holdings, index products). They are collapsed into one fact, listedExemption, and their individual conditions (seven-day blind trust transfers, 25% threshold, post-IPO and pre-licence rules in subsections 2A and 2B) are not modeled. The rule is not applied to subsection 4(b) (managing portfolios for relatives). Assumes the person holds a licence under this Law. A failed test leaves the other grounds open.",
+  "facts": {
+    "individualLicensee": "Bool",
+    "forOwnAccount": "Bool",
+    "isSecurityOrUnit": "Bool",
+    "listedExemption": "Bool"
+  },
+  "when": "individualLicensee and forOwnAccount and isSecurityOrUnit and not listedExemption",
+  "requires": "individualLicensee",
+  "examples": [
+    {
+      "input": {
+        "individualLicensee": true,
+        "forOwnAccount": true,
+        "isSecurityOrUnit": true,
+        "listedExemption": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "individualLicensee": false,
+        "forOwnAccount": true,
+        "isSecurityOrUnit": true,
+        "listedExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualLicensee": true,
+        "forOwnAccount": false,
+        "isSecurityOrUnit": true,
+        "listedExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualLicensee": true,
+        "forOwnAccount": true,
+        "isSecurityOrUnit": false,
+        "listedExemption": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualLicensee": true,
+        "forOwnAccount": true,
+        "isSecurityOrUnit": true,
+        "listedExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualLicensee": true,
+        "forOwnAccount": true,
+        "isSecurityOrUnit": true,
+        "listedExemption": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "individualLicensee": true,
+        "forOwnAccount": false,
+        "isSecurityOrUnit": false,
+        "listedExemption": true
+      },
+      "supports": false
+    }
+  ]
+}

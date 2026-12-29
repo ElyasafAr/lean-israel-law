@@ -1,0 +1,63 @@
+{
+  "source": "R3098761L1393:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "צו מאסר לא יבוצע נגד חייב אשר סכום החוב שבגינו הוצא צו המאסר, שולם לזוכה על ידי החייב שנגדו הוצא צו מאסר, בכל דרך שהיא, לרבות בדרך של עיקול",
+  "effect": "A detention order may not be executed when the debtor has paid the creditor the full amount of the debt for which the order was issued.",
+  "limits": "Models only the first sentence of §114ב. The second sentence (no detention order where the creditor reduced the principal in the file by the debtor's payment within the period stated in the order) is not modeled. 'Any way' payment, including by attachment, is treated as one payment channel and is not distinguished. Assumes payments are cumulative toward the order amount and that paidToCreditor counts only payments by the debtor named in the order. Payments by third parties and partial payments below the order amount are not covered by this effect. Does not address whether the underlying debt is otherwise extinguished, the procedure for issuing or cancelling the order, or any separate rule on release from detention. A failed test leaves other grounds open.",
+  "facts": {
+    "detentionOrderIssued": "Bool",
+    "debtForOrder": "Nat",
+    "paidToCreditor": "Nat"
+  },
+  "when": "detentionOrderIssued and debtForOrder > 0 and paidToCreditor >= debtForOrder",
+  "requires": "paidToCreditor > 0",
+  "examples": [
+    {
+      "input": {
+        "detentionOrderIssued": true,
+        "debtForOrder": 1000,
+        "paidToCreditor": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detentionOrderIssued": true,
+        "debtForOrder": 1000,
+        "paidToCreditor": 1500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detentionOrderIssued": true,
+        "debtForOrder": 1000,
+        "paidToCreditor": 600
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrderIssued": true,
+        "debtForOrder": 1000,
+        "paidToCreditor": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrderIssued": false,
+        "debtForOrder": 1000,
+        "paidToCreditor": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrderIssued": true,
+        "debtForOrder": 0,
+        "paidToCreditor": 0
+      },
+      "supports": false
+    }
+  ]
+}

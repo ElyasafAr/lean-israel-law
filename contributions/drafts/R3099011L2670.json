@@ -1,0 +1,88 @@
+{
+  "source": "R3099011L2670:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "לא תועמד לדיון ולהצבעה הצעה לביטול החלטה, או הצעה לדיון מחודש בהצעה שנדחתה, אלא לאחר שעברו שלושה חודשים ממועד ההחלטה או ממועד דחיית ההצעה, לפי העניין, זולת לפי דרישה של ראש העיריה או שליש לפחות מחברי המועצה, חתומה בידיהם",
+  "effect": "The reconsideration motion satisfies the waiting-period requirement or its demand exception for debate and vote.",
+  "limits": "Covers motions to cancel a council decision and motions to re-debate a rejected proposal. The three months run from the decision or from the rejection, as applicable. Assumes a demand by the mayor or by at least one third of council members is signed and valid; the flag does not model how the signature is verified. Section 13 exception (subsection ב) is modeled only as a flag; the cross-referenced law is not formalized. Not modeled: the rule that a decision may be re-debated at most once (לא ייערך דיון חוזר בהחלטה יותר מפעם אחת), the counting convention for months, and any other law restricting council motions. A failed test leaves other grounds open.",
+  "facts": {
+    "motionToReconsider": "Bool",
+    "section13Revote": "Bool",
+    "monthsSinceDecision": "Nat",
+    "mayorOrThirdDemand": "Bool"
+  },
+  "when": "motionToReconsider and not section13Revote and (monthsSinceDecision >= 3 or mayorOrThirdDemand)",
+  "requires": "not section13Revote",
+  "examples": [
+    {
+      "input": {
+        "motionToReconsider": true,
+        "section13Revote": false,
+        "monthsSinceDecision": 3,
+        "mayorOrThirdDemand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motionToReconsider": true,
+        "section13Revote": false,
+        "monthsSinceDecision": 2,
+        "mayorOrThirdDemand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motionToReconsider": true,
+        "section13Revote": false,
+        "monthsSinceDecision": 2,
+        "mayorOrThirdDemand": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motionToReconsider": true,
+        "section13Revote": false,
+        "monthsSinceDecision": 0,
+        "mayorOrThirdDemand": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "motionToReconsider": true,
+        "section13Revote": true,
+        "monthsSinceDecision": 1,
+        "mayorOrThirdDemand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motionToReconsider": true,
+        "section13Revote": true,
+        "monthsSinceDecision": 5,
+        "mayorOrThirdDemand": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motionToReconsider": false,
+        "section13Revote": false,
+        "monthsSinceDecision": 6,
+        "mayorOrThirdDemand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "motionToReconsider": true,
+        "section13Revote": false,
+        "monthsSinceDecision": 6,
+        "mayorOrThirdDemand": false
+      },
+      "supports": true
+    }
+  ]
+}

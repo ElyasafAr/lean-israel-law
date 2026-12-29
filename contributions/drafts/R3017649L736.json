@@ -1,0 +1,163 @@
+{
+  "source": "R3017649L736:98fdafc1e7c2ce57759d4c8c1344e6bd3a0479432e8795d05ee1ab0ad2707de0",
+  "quote": "טעונות היתר ממנהל הרשות הממשלתית",
+  "effect": "Building or planting an orchard on plan-designated land needs a permit from the Government Authority director during the restriction period.",
+  "limits": "Covers only the land prong of §85, not the water-line zone under §84, which the same lead-in also covers. Assumes the plan notice was published under §65 and that its publication date is known. Counts calendar days from notice publication. Whether the day of publication is included at the boundary is an unresolved reading, so the day-730 and day-365 examples assume the day is counted as elapsed. 'Structure or orchard' stands for מבנים, מיתקנים and מטעים; general planting outside orchards is not covered. Land added by plan change under §73 is modeled as a one-year cap. The restriction ends when the plan is withdrawn or the land is removed from it, both modeled as facts. Does not cover refusal standards (§86), removal or demolition (§88), appeals (§89), or compensation (§90). Other laws may add permit requirements or exceptions. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "structureOrOrchard": "Bool",
+    "planDesignatedLand": "Bool",
+    "expresslyListedInPlan": "Bool",
+    "noticePublished": "Bool",
+    "planWithdrawn": "Bool",
+    "removedFromPlan": "Bool",
+    "addedByAmendment": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "noticePublished and planDesignatedLand and expresslyListedInPlan and structureOrOrchard and not planWithdrawn and not removedFromPlan and ((not addedByAmendment and daysSinceNotice <= 730) or (addedByAmendment and daysSinceNotice <= 365))",
+  "requires": "noticePublished",
+  "examples": [
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": true,
+        "noticePublished": true,
+        "planWithdrawn": false,
+        "removedFromPlan": false,
+        "addedByAmendment": false,
+        "daysSinceNotice": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": true,
+        "noticePublished": true,
+        "planWithdrawn": false,
+        "removedFromPlan": false,
+        "addedByAmendment": false,
+        "daysSinceNotice": 730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": true,
+        "noticePublished": true,
+        "planWithdrawn": false,
+        "removedFromPlan": false,
+        "addedByAmendment": false,
+        "daysSinceNotice": 731
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": true,
+        "noticePublished": true,
+        "planWithdrawn": true,
+        "removedFromPlan": false,
+        "addedByAmendment": false,
+        "daysSinceNotice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": true,
+        "noticePublished": true,
+        "planWithdrawn": false,
+        "removedFromPlan": true,
+        "addedByAmendment": false,
+        "daysSinceNotice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": true,
+        "noticePublished": true,
+        "planWithdrawn": false,
+        "removedFromPlan": false,
+        "addedByAmendment": true,
+        "daysSinceNotice": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": true,
+        "noticePublished": true,
+        "planWithdrawn": false,
+        "removedFromPlan": false,
+        "addedByAmendment": true,
+        "daysSinceNotice": 366
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structureOrOrchard": false,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": true,
+        "noticePublished": true,
+        "planWithdrawn": false,
+        "removedFromPlan": false,
+        "addedByAmendment": false,
+        "daysSinceNotice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": true,
+        "noticePublished": false,
+        "planWithdrawn": false,
+        "removedFromPlan": false,
+        "addedByAmendment": false,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": true,
+        "expresslyListedInPlan": false,
+        "noticePublished": true,
+        "planWithdrawn": false,
+        "removedFromPlan": false,
+        "addedByAmendment": false,
+        "daysSinceNotice": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "structureOrOrchard": true,
+        "planDesignatedLand": false,
+        "expresslyListedInPlan": true,
+        "noticePublished": true,
+        "planWithdrawn": false,
+        "removedFromPlan": false,
+        "addedByAmendment": false,
+        "daysSinceNotice": 100
+      },
+      "supports": false
+    }
+  ]
+}

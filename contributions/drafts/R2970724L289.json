@@ -1,0 +1,79 @@
+{
+  "source": "R2970724L289:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "תופחת בשליש התוספת שעל הדייר של אותה דירה לשלם לפי אותן תקנות",
+  "effect": "The tenant's regulated rent increase is reduced by one third.",
+  "limits": "Applies only to the added rent payable under regulations amending the rent, where key money was given to the landlord for this apartment. Clause (b) time limit is modeled only as years since tenancy start under 15. The clause (b) extension (up to three years from the start of the amending regulations) is omitted, so examples use values where it cannot apply. The floor in clause (d), that rent cannot fall below basic rent, is not modeled. Interaction with sections 59 and 60 (cross-references in clauses (c) and (d)) is not modeled, including whether reductions stack. Section 61 (business premises and key money) is a separate rule and is excluded. Clause (e) on key money paid before or after 1958 is treated as irrelevant. The fact tenantPays is a simplified stand-in for being the tenant who pays the added amount. A failed test leaves other grounds open. The year-15 counterexample is after the fifteenth anniversary, with the amending regulations already in effect for four years. No extension remains in that scenario.",
+  "facts": {
+    "keyMoneyGiven": "Bool",
+    "laterRegulationIncrease": "Bool",
+    "tenantPays": "Bool",
+    "yearsSinceTenancyStart": "Nat"
+  },
+  "when": "keyMoneyGiven and laterRegulationIncrease and tenantPays and yearsSinceTenancyStart < 15",
+  "requires": "keyMoneyGiven",
+  "examples": [
+    {
+      "input": {
+        "keyMoneyGiven": true,
+        "laterRegulationIncrease": true,
+        "tenantPays": true,
+        "yearsSinceTenancyStart": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keyMoneyGiven": false,
+        "laterRegulationIncrease": true,
+        "tenantPays": true,
+        "yearsSinceTenancyStart": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keyMoneyGiven": true,
+        "laterRegulationIncrease": false,
+        "tenantPays": true,
+        "yearsSinceTenancyStart": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keyMoneyGiven": true,
+        "laterRegulationIncrease": true,
+        "tenantPays": false,
+        "yearsSinceTenancyStart": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keyMoneyGiven": true,
+        "laterRegulationIncrease": true,
+        "tenantPays": true,
+        "yearsSinceTenancyStart": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "keyMoneyGiven": true,
+        "laterRegulationIncrease": true,
+        "tenantPays": true,
+        "yearsSinceTenancyStart": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "keyMoneyGiven": true,
+        "laterRegulationIncrease": true,
+        "tenantPays": true,
+        "yearsSinceTenancyStart": 15
+      },
+      "supports": false
+    }
+  ]
+}

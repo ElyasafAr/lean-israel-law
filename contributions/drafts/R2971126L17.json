@@ -1,0 +1,71 @@
+{
+  "source": "R2971126L17:277769a365e11b3474119831f42b38afdd8fdb3935b66e44ac693b5fcc58167a",
+  "quote": "הירושה היא על פי דין זולת במידה שהיא על פי צוואה",
+  "effect": "Part of the estate passes by law rather than by will.",
+  "limits": "Models only the split between inheritance by law and by will; it does not decide who the heirs are (see §3 to §5) or how the statutory share is divided. Assumes percentBequeathed is the share of the estate by value named in the purported will, and that the will's validity is decided under other rules. Ignores §6 renunciation, which can change who takes. Ignores any other rule that limits testamentary freedom. A failed test leaves other grounds open. Without a valid will, the stated percentage cannot by itself displace succession by law, even if it covers the entire estate.",
+  "facts": {
+    "estateExists": "Bool",
+    "hasValidWill": "Bool",
+    "percentBequeathed": "Nat"
+  },
+  "when": "estateExists and (not hasValidWill or percentBequeathed < 100)",
+  "requires": "estateExists",
+  "examples": [
+    {
+      "input": {
+        "estateExists": true,
+        "hasValidWill": false,
+        "percentBequeathed": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateExists": true,
+        "hasValidWill": true,
+        "percentBequeathed": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateExists": true,
+        "hasValidWill": true,
+        "percentBequeathed": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateExists": true,
+        "hasValidWill": true,
+        "percentBequeathed": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateExists": true,
+        "hasValidWill": true,
+        "percentBequeathed": 99
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "estateExists": false,
+        "hasValidWill": false,
+        "percentBequeathed": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "estateExists": true,
+        "hasValidWill": false,
+        "percentBequeathed": 100
+      },
+      "supports": true
+    }
+  ]
+}

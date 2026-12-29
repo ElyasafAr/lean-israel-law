@@ -1,0 +1,97 @@
+{
+  "source": "R2992745L458:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "מועמד רשאי להתפטר לאחר יום הבחירות בהודעה בכתב לשר, עם העתק לראש הרשות המקומית; מועמדותו ברשימה נפסקת כעבור 48 שעות לאחר שכתב ההתפטרות הגיע לידי השר, אלא אם כן המועמד חזר בו מהתפטרותו לפני כן",
+  "effect": "A candidate who resigns after election day by written notice to the minister, with a copy to the head of the local authority, has the candidacy end 48 hours after the minister receives the letter, unless the candidate withdrew the resignation first.",
+  "limits": "Covers only the post-election-day resignation route in subsection (א1). Does not cover resignation under (א) before election day or the notice duty in (ב). Reads 'כעבור 48 שעות' as at least 48 hours elapsed since receipt; the exact boundary is an interpretive choice. Assumes 'after election day' means a letter sent after that day, and that hoursSinceReceipt is measured from the minister's actual receipt. The premature-letter rule ('כתב התפטרות מוקדם - פסול') is modelled only through the resignationAfterElectionDay gate. Ignores other statutes, such as the employee and reserve-service rules in §42ב, that may bear on a candidate's status. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "resignationAfterElectionDay": "Bool",
+    "letterToMinister": "Bool",
+    "copyToHeadOfCouncil": "Bool",
+    "withdrawnBeforeDeadline": "Bool",
+    "hoursSinceReceipt": "Nat"
+  },
+  "when": "resignationAfterElectionDay and letterToMinister and copyToHeadOfCouncil and not withdrawnBeforeDeadline and hoursSinceReceipt >= 48",
+  "requires": "letterToMinister and copyToHeadOfCouncil",
+  "examples": [
+    {
+      "input": {
+        "resignationAfterElectionDay": true,
+        "letterToMinister": true,
+        "copyToHeadOfCouncil": true,
+        "withdrawnBeforeDeadline": false,
+        "hoursSinceReceipt": 48
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "resignationAfterElectionDay": true,
+        "letterToMinister": true,
+        "copyToHeadOfCouncil": true,
+        "withdrawnBeforeDeadline": false,
+        "hoursSinceReceipt": 47
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignationAfterElectionDay": true,
+        "letterToMinister": true,
+        "copyToHeadOfCouncil": true,
+        "withdrawnBeforeDeadline": true,
+        "hoursSinceReceipt": 72
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignationAfterElectionDay": true,
+        "letterToMinister": true,
+        "copyToHeadOfCouncil": false,
+        "withdrawnBeforeDeadline": false,
+        "hoursSinceReceipt": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignationAfterElectionDay": true,
+        "letterToMinister": false,
+        "copyToHeadOfCouncil": true,
+        "withdrawnBeforeDeadline": false,
+        "hoursSinceReceipt": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignationAfterElectionDay": false,
+        "letterToMinister": true,
+        "copyToHeadOfCouncil": true,
+        "withdrawnBeforeDeadline": false,
+        "hoursSinceReceipt": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "resignationAfterElectionDay": true,
+        "letterToMinister": true,
+        "copyToHeadOfCouncil": true,
+        "withdrawnBeforeDeadline": false,
+        "hoursSinceReceipt": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "resignationAfterElectionDay": true,
+        "letterToMinister": false,
+        "copyToHeadOfCouncil": true,
+        "withdrawnBeforeDeadline": false,
+        "hoursSinceReceipt": 48
+      },
+      "supports": false
+    }
+  ]
+}

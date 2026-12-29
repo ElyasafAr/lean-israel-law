@@ -1,0 +1,63 @@
+{
+  "source": "R3079189L856:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "רשאי המבטח לגבות עמלה ששיעורה לא יעלה על 360 שקלים חדשים",
+  "effect": "The insurer may charge a fee of up to 360 NIS for handling a housing loan application.",
+  "limits": "Applies only where the application is a housing loan as defined in section 59A1(5), which this draft does not check. The 360 NIS cap is the enacted base amount. Subsection (b) re-indexes it every 1 January by the CPI change, rounded to a multiple of 10 NIS, so the fact capStillBase must be false once any indexation has changed the amount, and the draft then gives no conclusion. The cap could fall below 360 if the CPI drops, which this draft does not model. The passage is a permission-and-cap rule: it does not say whether a fee is required, whether a fee is allowed for other services, or what happens if the insurer charges more than the cap. The effective date of the 2022 amendment is not in the passage. Not reviewed: the definition in 59A1(5), any other statute or licence condition that governs fees.",
+  "facts": {
+    "housingLoanApplication": "Bool",
+    "feeNis": "Nat",
+    "capStillBase": "Bool"
+  },
+  "when": "housingLoanApplication and feeNis <= 360 and capStillBase",
+  "requires": "housingLoanApplication",
+  "examples": [
+    {
+      "input": {
+        "housingLoanApplication": true,
+        "feeNis": 300,
+        "capStillBase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "housingLoanApplication": true,
+        "feeNis": 360,
+        "capStillBase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "housingLoanApplication": true,
+        "feeNis": 370,
+        "capStillBase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanApplication": false,
+        "feeNis": 300,
+        "capStillBase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanApplication": true,
+        "feeNis": 300,
+        "capStillBase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "housingLoanApplication": true,
+        "feeNis": 350,
+        "capStillBase": false
+      },
+      "supports": false
+    }
+  ]
+}

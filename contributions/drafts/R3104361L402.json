@@ -1,0 +1,97 @@
+{
+  "source": "R3104361L402:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "על תאגיד בנקאי ועל מי ששולט בו, השולטים או המחזיקים אמצעי שליטה בניגוד להוראות [[פרק זה]], יחולו הוראות [[סעיף 27]], בשינויים המחויבים.",
+  "effect": "Section 27 applies, with the necessary changes, to control means held in breach of this chapter.",
+  "limits": "The passage does not say what section 27 requires, so the effect only states that section 27 applies, not what it does. The phrase 'this chapter' is read as the chapter containing section 27ח (heading: chapter ג'2), but the source does not settle whether it means only that chapter or the wider banking-law chapter; this reading is unresolved. 'With the necessary changes' is not specified here. The rule does not define 'control means' or 'holder'; the fact controllerOrHolder is an assumed real-world input. Section 27ט (exemption for certain small banks, based on customer count and balance thresholds) is modeled only as the smallBankExempt fact, and its exact tests are not verified here. Whether a holder who is not a controller of the bank falls within the subject is treated as covered by the phrase 'the holders of control means'. Other sections (27ה, 27ו, 27ז) and the related fund and provident-fund laws named in section 27ז are not analyzed. Source revision assumed current as pinned at oldid 3104361. A failed test leaves other grounds open. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "bankingCorporation": "Bool",
+    "controllerOrHolder": "Bool",
+    "heldContrary": "Bool",
+    "controlMeansCount": "Nat",
+    "smallBankExempt": "Bool"
+  },
+  "when": "heldContrary and (bankingCorporation or controllerOrHolder) and not smallBankExempt and controlMeansCount > 0",
+  "requires": "controlMeansCount > 0",
+  "examples": [
+    {
+      "input": {
+        "bankingCorporation": true,
+        "controllerOrHolder": false,
+        "heldContrary": true,
+        "controlMeansCount": 1,
+        "smallBankExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankingCorporation": false,
+        "controllerOrHolder": true,
+        "heldContrary": true,
+        "controlMeansCount": 3,
+        "smallBankExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankingCorporation": true,
+        "controllerOrHolder": true,
+        "heldContrary": true,
+        "controlMeansCount": 2,
+        "smallBankExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankingCorporation": true,
+        "controllerOrHolder": false,
+        "heldContrary": false,
+        "controlMeansCount": 1,
+        "smallBankExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankingCorporation": false,
+        "controllerOrHolder": true,
+        "heldContrary": false,
+        "controlMeansCount": 2,
+        "smallBankExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankingCorporation": true,
+        "controllerOrHolder": false,
+        "heldContrary": true,
+        "controlMeansCount": 1,
+        "smallBankExempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankingCorporation": true,
+        "controllerOrHolder": false,
+        "heldContrary": true,
+        "controlMeansCount": 0,
+        "smallBankExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankingCorporation": false,
+        "controllerOrHolder": false,
+        "heldContrary": true,
+        "controlMeansCount": 1,
+        "smallBankExempt": false
+      },
+      "supports": false
+    }
+  ]
+}

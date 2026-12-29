@@ -1,0 +1,87 @@
+{
+  "source": "R3099011L2649:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "חבר מועצה רשאי להגיש למועצה, לא יאוחר מ-24 שעות לפני מועד הישיבה הקבועה, חומר לדיון בישיבותיה המתייחס לנושא שעל סדר היום ובלבד שצילום ומסירת החומר למועצה, ככל שייעשה על חשבון הרשות, יהיה בהיקף שלא יעמיס מעמסה בלתי סבירה על קופת העיריה",
+  "effect": "The council member may submit this material to the council for its discussion.",
+  "limits": "Covers only the route in §41(א): submitting material up to 24 hours before a regular meeting, where the material relates to an agenda item and copying/delivery at municipal expense is not unreasonably burdensome. Does not cover §41(ג), distribution at the member's own expense, which is not subject to the timing and cost conditions modeled here. 'Unreasonably burdensome' is modeled as an external Bool judgment because the text gives no threshold. 'Regular meeting' (הישיבה הקבועה) is taken as given and not defined here. Assumes §41 applies to the council in question under the Ordinance's second schedule. Does not state that the council must discuss the material, nor address §42 to §47 or the chairman's powers. How the 24 hours is measured (time zone, delivery versus submission) is unresolved; hoursBefore is treated as whole hours.",
+  "facts": {
+    "isCouncilMember": "Bool",
+    "regularMeeting": "Bool",
+    "hoursBefore": "Nat",
+    "onAgenda": "Bool",
+    "costReasonable": "Bool"
+  },
+  "when": "isCouncilMember and regularMeeting and hoursBefore >= 24 and onAgenda and costReasonable",
+  "requires": "hoursBefore > 0",
+  "examples": [
+    {
+      "input": {
+        "isCouncilMember": true,
+        "regularMeeting": true,
+        "hoursBefore": 24,
+        "onAgenda": true,
+        "costReasonable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "regularMeeting": true,
+        "hoursBefore": 23,
+        "onAgenda": true,
+        "costReasonable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "regularMeeting": true,
+        "hoursBefore": 48,
+        "onAgenda": true,
+        "costReasonable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "regularMeeting": true,
+        "hoursBefore": 48,
+        "onAgenda": false,
+        "costReasonable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "regularMeeting": false,
+        "hoursBefore": 48,
+        "onAgenda": true,
+        "costReasonable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": false,
+        "regularMeeting": true,
+        "hoursBefore": 48,
+        "onAgenda": true,
+        "costReasonable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isCouncilMember": true,
+        "regularMeeting": true,
+        "hoursBefore": 30,
+        "onAgenda": true,
+        "costReasonable": true
+      },
+      "supports": true
+    }
+  ]
+}

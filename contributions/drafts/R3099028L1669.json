@@ -1,0 +1,71 @@
+{
+  "source": "R3099028L1669:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "לא הוגש כתב אישום כאמור תוך ששים ימים מיום התפיסה - יוחזר החפץ",
+  "effect": "The seized item must be returned when no indictment is filed within sixty days of seizure.",
+  "limits": "Applies only to items seized under §28א(א). The indictment must concern an offence related to the same item (the 'כאמור' reference). The passage does not say how return is carried out or who enforces it. It does not cover a dispute over who is entitled to the item, which §28א(ב) sends to the Magistrate's Court. The day count assumes 'תוך ששים ימים' means day 60 is still within the period, so return applies from day 61. Assumes the item is still held at the deadline. Does not address items seized under other laws, and §28א(ג) and (ה) are not analysed. A failed test leaves other grounds open.",
+  "facts": {
+    "seizedUnderA": "Bool",
+    "indictmentFiled": "Bool",
+    "daysSinceSeizure": "Nat"
+  },
+  "when": "seizedUnderA and not indictmentFiled and daysSinceSeizure > 60",
+  "requires": "daysSinceSeizure > 0",
+  "examples": [
+    {
+      "input": {
+        "seizedUnderA": true,
+        "indictmentFiled": false,
+        "daysSinceSeizure": 61
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedUnderA": true,
+        "indictmentFiled": false,
+        "daysSinceSeizure": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderA": true,
+        "indictmentFiled": false,
+        "daysSinceSeizure": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderA": true,
+        "indictmentFiled": true,
+        "daysSinceSeizure": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderA": false,
+        "indictmentFiled": false,
+        "daysSinceSeizure": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seizedUnderA": true,
+        "indictmentFiled": false,
+        "daysSinceSeizure": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seizedUnderA": true,
+        "indictmentFiled": true,
+        "daysSinceSeizure": 61
+      },
+      "supports": false
+    }
+  ]
+}

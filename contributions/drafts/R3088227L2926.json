@@ -1,0 +1,79 @@
+{
+  "source": "R3088227L2926:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "פרסם הרשם הודעה לפי סעיף קטן (א) ולא הוגשה התנגדות או שהוגשה התנגדות שנדחתה, וחלפו 90 ימים ממועד פרסום ההודעה, רשאי הרשם למחוק את החברה ממרשמי הרשם.",
+  "effect": "The registrar may delete the company once a notice was published, either no objection was filed or the filed objection was rejected, and 90 days have passed since publication.",
+  "limits": "The rule is permissive ('may'), so it grants a power and does not require deletion. Assumes the notice was published under §351ה(א) and that the conditions of §351ג(א) were met earlier; this draft does not formalize those conditions. Counts 90 days as stated in the text; the day-counting convention is not specified here. 'Rejected' means dismissed under §351ה(ד); accepted objections are not modeled. Reading choice: an objection filed but not yet decided is treated as not supporting the effect. Does not cover the registrar's power to cancel a deletion under §351ז, the consequences in §351ו, or withdrawal of objections. Based on the amended text (תשפ\"ד-2) at the pinned revision; later amendments were not checked.",
+  "facts": {
+    "noticePublished": "Bool",
+    "objectionFiled": "Bool",
+    "objectionRejected": "Bool",
+    "daysSincePublication": "Nat"
+  },
+  "when": "noticePublished and (not objectionFiled or objectionRejected) and daysSincePublication >= 90",
+  "requires": "noticePublished and daysSincePublication >= 90",
+  "examples": [
+    {
+      "input": {
+        "noticePublished": true,
+        "objectionFiled": false,
+        "objectionRejected": false,
+        "daysSincePublication": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticePublished": true,
+        "objectionFiled": false,
+        "objectionRejected": false,
+        "daysSincePublication": 89
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticePublished": true,
+        "objectionFiled": true,
+        "objectionRejected": true,
+        "daysSincePublication": 95
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticePublished": true,
+        "objectionFiled": true,
+        "objectionRejected": false,
+        "daysSincePublication": 95
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticePublished": false,
+        "objectionFiled": false,
+        "objectionRejected": false,
+        "daysSincePublication": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticePublished": true,
+        "objectionFiled": false,
+        "objectionRejected": false,
+        "daysSincePublication": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticePublished": true,
+        "objectionFiled": true,
+        "objectionRejected": true,
+        "daysSincePublication": 90
+      },
+      "supports": true
+    }
+  ]
+}

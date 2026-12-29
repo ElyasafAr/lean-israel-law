@@ -1,0 +1,79 @@
+{
+  "source": "R3087543L1001:9d3e8136fffc79bd666b319d514b011a97bb78bcaad28e636ba0d458b3f1a469",
+  "quote": "עורך פטנטים רשאי לערער על החלטת ועדת המשמעת להטיל עליו עונש כאמור",
+  "effect": "A patent attorney who received a disciplinary penalty may appeal to the district court within 30 days of notice of the decision.",
+  "limits": "Covers only the patent attorney's own appeal under §149 (first sentence), not the complainant's appeal in the second part. The 30-day period is taken from notice of the decision as stated in the text; the passage does not say how days are counted, whether the period is extended, or how notice is proven. The penalty types come from §148, which is not in this passage, so 'disciplinaryPenalty' is treated as a real-world input and not verified against §148. Assumes the appeal is filed in the district court (בית המשפט המחוזי) and that no other procedural rule changes this. §152(b) separately stays execution during the appeal period; that is not modeled here. Counts days as calendar days.",
+  "facts": {
+    "isPatentAttorney": "Bool",
+    "disciplinaryPenalty": "Bool",
+    "noticeGiven": "Bool",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "isPatentAttorney and disciplinaryPenalty and noticeGiven and daysSinceNotice <= 30",
+  "requires": "noticeGiven",
+  "examples": [
+    {
+      "input": {
+        "isPatentAttorney": true,
+        "disciplinaryPenalty": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPatentAttorney": true,
+        "disciplinaryPenalty": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPatentAttorney": true,
+        "disciplinaryPenalty": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPatentAttorney": true,
+        "disciplinaryPenalty": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPatentAttorney": false,
+        "disciplinaryPenalty": true,
+        "noticeGiven": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPatentAttorney": true,
+        "disciplinaryPenalty": false,
+        "noticeGiven": true,
+        "daysSinceNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPatentAttorney": true,
+        "disciplinaryPenalty": true,
+        "noticeGiven": false,
+        "daysSinceNotice": 0
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "source": "R2992743L119:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "ראש רשות רשאי, תוך 48 שעות משעה שנתקבלה החלטה במועצה, להודיע בכתב לחברי המועצה על רצונו להביא את ההחלטה לדיון חוזר במועצה ועל יום הדיון החוזר.",
+  "effect": "A written notice by the head of the authority within 48 hours validly requests reconsideration of a council decision.",
+  "limits": "Models only the 48-hour written-notice trigger in §13(א), with the exclusions in §13(ד) and §13(ה) as conditions. Omits the timing of the reconsideration meeting (§13(ב): 10 days, or a shorter period if 40% of members demand it), the suspension of the decision (§13(ג)), and the non-delegation rule (§13(ו)). Assumes 'hours since decision' is measured from the time the decision was adopted, and that 'written' means the notice was delivered to council members. Does not model the content of the notice beyond the request. Does not address quorum or procedural rules for the special meeting. The §13(ה) exception is modeled as applying only when the decision was actually adopted by the required special majority. A failed test leaves other grounds open.",
+  "facts": {
+    "isHead": "Bool",
+    "writtenNotice": "Bool",
+    "hoursSinceDecision": "Nat",
+    "isReconsiderationResult": "Bool",
+    "requiresSpecialMajority": "Bool",
+    "adoptedBySpecialMajority": "Bool"
+  },
+  "when": "isHead and writtenNotice and hoursSinceDecision <= 48 and not isReconsiderationResult and not (requiresSpecialMajority and adoptedBySpecialMajority)",
+  "requires": "isHead",
+  "examples": [
+    {
+      "input": {
+        "isHead": true,
+        "writtenNotice": true,
+        "hoursSinceDecision": 10,
+        "isReconsiderationResult": false,
+        "requiresSpecialMajority": false,
+        "adoptedBySpecialMajority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHead": true,
+        "writtenNotice": true,
+        "hoursSinceDecision": 48,
+        "isReconsiderationResult": false,
+        "requiresSpecialMajority": false,
+        "adoptedBySpecialMajority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHead": true,
+        "writtenNotice": true,
+        "hoursSinceDecision": 49,
+        "isReconsiderationResult": false,
+        "requiresSpecialMajority": false,
+        "adoptedBySpecialMajority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHead": false,
+        "writtenNotice": true,
+        "hoursSinceDecision": 10,
+        "isReconsiderationResult": false,
+        "requiresSpecialMajority": false,
+        "adoptedBySpecialMajority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHead": true,
+        "writtenNotice": false,
+        "hoursSinceDecision": 10,
+        "isReconsiderationResult": false,
+        "requiresSpecialMajority": false,
+        "adoptedBySpecialMajority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHead": true,
+        "writtenNotice": true,
+        "hoursSinceDecision": 10,
+        "isReconsiderationResult": true,
+        "requiresSpecialMajority": false,
+        "adoptedBySpecialMajority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHead": true,
+        "writtenNotice": true,
+        "hoursSinceDecision": 10,
+        "isReconsiderationResult": false,
+        "requiresSpecialMajority": true,
+        "adoptedBySpecialMajority": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isHead": true,
+        "writtenNotice": true,
+        "hoursSinceDecision": 10,
+        "isReconsiderationResult": false,
+        "requiresSpecialMajority": true,
+        "adoptedBySpecialMajority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isHead": true,
+        "writtenNotice": true,
+        "hoursSinceDecision": 10,
+        "isReconsiderationResult": false,
+        "requiresSpecialMajority": false,
+        "adoptedBySpecialMajority": true
+      },
+      "supports": true
+    }
+  ]
+}

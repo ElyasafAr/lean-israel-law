@@ -1,0 +1,88 @@
+{
+  "source": "R3001764L46:f3ab66f38529f5f39383089675d48617e78882809d09826d4cba897ff71988f3",
+  "quote": "המועד להגשת בקשה בדבר ביטול פסק דין או צו שניתנו שלא בפני בעל דין הוא שלושים יום מיום שנמסר לו פסק הדין או הצו.",
+  "effect": "A request to cancel a judgment or order given without the party present is out of time once more than 30 days have passed since delivery.",
+  "limits": "Covers only the 30-day filing period in §13 for requests to cancel a judgment or order given without a party present. Assumes days are calendar days counted from the day after delivery, which the text does not state. Does not decide whether a late request can be excused under the general extension powers or other rules, what counts as delivery when a party has counsel or is served by mail, or whether the grounds for cancellation are met. Assumes the judgment or order was delivered to the party concerned. Based on the pinned revision 3001764 only; later amendments were not checked. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "cancellationRequest": "Bool",
+    "absentOrder": "Bool",
+    "orderDelivered": "Bool",
+    "daysSinceDelivery": "Nat"
+  },
+  "when": "cancellationRequest and absentOrder and orderDelivered and daysSinceDelivery > 30",
+  "requires": "orderDelivered",
+  "examples": [
+    {
+      "input": {
+        "cancellationRequest": true,
+        "absentOrder": true,
+        "orderDelivered": true,
+        "daysSinceDelivery": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cancellationRequest": true,
+        "absentOrder": true,
+        "orderDelivered": true,
+        "daysSinceDelivery": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancellationRequest": true,
+        "absentOrder": true,
+        "orderDelivered": true,
+        "daysSinceDelivery": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancellationRequest": true,
+        "absentOrder": true,
+        "orderDelivered": true,
+        "daysSinceDelivery": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "cancellationRequest": true,
+        "absentOrder": false,
+        "orderDelivered": true,
+        "daysSinceDelivery": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancellationRequest": false,
+        "absentOrder": true,
+        "orderDelivered": true,
+        "daysSinceDelivery": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancellationRequest": true,
+        "absentOrder": true,
+        "orderDelivered": false,
+        "daysSinceDelivery": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "cancellationRequest": true,
+        "absentOrder": true,
+        "orderDelivered": false,
+        "daysSinceDelivery": 31
+      },
+      "supports": false
+    }
+  ]
+}

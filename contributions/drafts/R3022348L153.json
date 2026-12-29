@@ -1,0 +1,88 @@
+{
+  "source": "R3022348L153:dcf8394904b47e4598c0fb42b393f029e28d55535a37bfbfe43a2bb3451d80c6",
+  "quote": "שר התעשיה המסחר והתעסוקה, בהסכמת שר האוצר ובאישור ועדה משותפת לוועדת הכספים ולוועדת העבודה הרווחה והבריאות של הכנסת, רשאי, בצו, להאריך את התקופה הקובעת בתקופות נוספות שלא יעלו בסך הכל על 90 ימים ושלא יימשכו לאחר יום י\"ז באלול התשס\"ז (31 באוגוסט 2007) (בסעיף זה - תקופות ההארכה), ובלבד שנכרת הסכם קיבוצי המאריך את תוקפו של ההסכם בדבר תשלום שכר באזור הכרזה או נכרת הסכם קיבוצי אחר שענינו תשלום שכר לעובדים שנעדרו מעבודתם או שלא ביצעו אותה, בתקופות ההארכה",
+  "effect": "The extension is within this section's 90-day total cap, its 31 August 2007 end limit, and its agreement and approval conditions.",
+  "limits": "Models only the statutory conditions on a ministerial extension order under §18ה. Assumes the cap applies cumulatively across all extension orders, since the text says 'בסך הכל' (in total). endsAfterAugust2007 is a real-world input: whether the extension runs past 17 Elul 5767 (31 August 2007). collectiveAgreementCondition covers only the alternative conditions in the 'ובלבד' clause as one Bool; it does not check which agreement applies. committeeApproved combines the Finance Minister's consent and the joint committee approval, both required by the text. Does not model the §18ו exclusion for people called up under the Emergency Labour Service Law, the modified definition for extension periods, or whether the order was validly issued. Chapter ב' itself expired by §22(ג), so the rule only matters historically or for analysis of the text. A failed test leaves other grounds open.",
+  "facts": {
+    "extensionDaysTotal": "Nat",
+    "endsAfterAugust2007": "Bool",
+    "collectiveAgreementCondition": "Bool",
+    "committeeApproved": "Bool"
+  },
+  "when": "extensionDaysTotal >= 1 and (extensionDaysTotal <= 90 and not endsAfterAugust2007 and collectiveAgreementCondition and committeeApproved)",
+  "requires": "committeeApproved",
+  "examples": [
+    {
+      "input": {
+        "extensionDaysTotal": 90,
+        "endsAfterAugust2007": false,
+        "collectiveAgreementCondition": true,
+        "committeeApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "extensionDaysTotal": 91,
+        "endsAfterAugust2007": false,
+        "collectiveAgreementCondition": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "extensionDaysTotal": 30,
+        "endsAfterAugust2007": true,
+        "collectiveAgreementCondition": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "extensionDaysTotal": 30,
+        "endsAfterAugust2007": false,
+        "collectiveAgreementCondition": false,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "extensionDaysTotal": 30,
+        "endsAfterAugust2007": false,
+        "collectiveAgreementCondition": true,
+        "committeeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "extensionDaysTotal": 1,
+        "endsAfterAugust2007": false,
+        "collectiveAgreementCondition": true,
+        "committeeApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "extensionDaysTotal": 90,
+        "endsAfterAugust2007": false,
+        "collectiveAgreementCondition": true,
+        "committeeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "extensionDaysTotal": 0,
+        "endsAfterAugust2007": false,
+        "collectiveAgreementCondition": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    }
+  ]
+}

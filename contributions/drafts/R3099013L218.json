@@ -1,0 +1,88 @@
+{
+  "source": "R3099013L218:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "שלוש שנים - אם סכום החוב אינו עולה על 100,000 שקלים חדשים",
+  "effect": "The payment period under a payment order is at most three years when the debt is at most 100,000 NIS and no extension or longer-period consent applies.",
+  "limits": "Covers only the three-year tier of §7א1(א)(1). The four-year tier for debts above 100,000 NIS is not modeled. Excludes the extension under §7א1(ב), which can add up to three more years, and the parties' consent under §7א1(ד), which allows a longer period; both are handled by the when-clause exclusions. Assumes the order is one listed in §7א1(א) (§7א(ג), §69, §69יג(ב)(1) or §74יא). Zero or negative debt is treated as outside the rule. The debt amount is treated as the figure in NIS that the text calls 'סכום החוב'; whether this includes costs or interest is unresolved. Assumes the wording as pinned, with the amendments noted in the section header. Does not model the period's start date. A failed test leaves other grounds open.",
+  "facts": {
+    "paymentOrder": "Bool",
+    "debtNIS": "Nat",
+    "extensionGranted": "Bool",
+    "consentToLonger": "Bool"
+  },
+  "when": "paymentOrder and debtNIS > 0 and debtNIS <= 100000 and not extensionGranted and not consentToLonger",
+  "requires": "debtNIS > 0",
+  "examples": [
+    {
+      "input": {
+        "paymentOrder": true,
+        "debtNIS": 80000,
+        "extensionGranted": false,
+        "consentToLonger": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOrder": true,
+        "debtNIS": 100000,
+        "extensionGranted": false,
+        "consentToLonger": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOrder": true,
+        "debtNIS": 100001,
+        "extensionGranted": false,
+        "consentToLonger": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrder": true,
+        "debtNIS": 250000,
+        "extensionGranted": false,
+        "consentToLonger": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrder": true,
+        "debtNIS": 80000,
+        "extensionGranted": true,
+        "consentToLonger": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrder": true,
+        "debtNIS": 80000,
+        "extensionGranted": false,
+        "consentToLonger": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrder": false,
+        "debtNIS": 80000,
+        "extensionGranted": false,
+        "consentToLonger": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOrder": true,
+        "debtNIS": 0,
+        "extensionGranted": false,
+        "consentToLonger": false
+      },
+      "supports": false
+    }
+  ]
+}

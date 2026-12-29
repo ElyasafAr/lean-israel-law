@@ -1,0 +1,63 @@
+{
+  "source": "R3085521L1191:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "לא הוגשה או לא אושרה באזור פלוני אף לא רשימת מועמדים אחת בבחירות למועצה, ימנה השר",
+  "effect": "The minister appoints one council member for the region after consultation.",
+  "limits": "Covers only the regional council (מועצה אזורית) election under §170, not local committees (§172) or other bodies. Treats 'not filed' and 'filed but not approved' as the same case, since both leave zero approved lists. Models one appointment and the consultation step only; does not model the minister's finding that no eligible resident exists (the text then allows appointing a non-resident, which still yields an appointment), the choice of consulted bodies, or the minister's internal procedure. Assumes the text is current as of the pinned revision and that no other statute overrides it. A failed test leaves other grounds open.",
+  "facts": {
+    "regionalCouncilElection": "Bool",
+    "listsApproved": "Nat",
+    "consultedPublicBodies": "Bool"
+  },
+  "when": "regionalCouncilElection and listsApproved == 0 and consultedPublicBodies",
+  "requires": "consultedPublicBodies",
+  "examples": [
+    {
+      "input": {
+        "regionalCouncilElection": true,
+        "listsApproved": 0,
+        "consultedPublicBodies": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCouncilElection": true,
+        "listsApproved": 1,
+        "consultedPublicBodies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilElection": true,
+        "listsApproved": 0,
+        "consultedPublicBodies": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilElection": false,
+        "listsApproved": 0,
+        "consultedPublicBodies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilElection": true,
+        "listsApproved": 2,
+        "consultedPublicBodies": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilElection": true,
+        "listsApproved": 0,
+        "consultedPublicBodies": true
+      },
+      "supports": true
+    }
+  ]
+}

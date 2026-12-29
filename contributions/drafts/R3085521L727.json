@@ -1,0 +1,128 @@
+{
+  "source": "R3085521L727:c59caac9e725f953aaa5b99e0e09b143580155ada39c502fce4dfd96e8c389b1",
+  "quote": "יאשר השר את הבקשה אם הוגשה בידי 20% לפחות מבין התושבים של הישוב",
+  "effect": "The minister shall approve a request for local council elections in a cooperative settlement once it is signed by at least 20% of residents (50% in a kibbutz or group).",
+  "limits": "Covers only the first-tier threshold in §91ג(א)(1), for a request to hold local council elections after representation elections under §91א. Does not cover §91ג(א)(2), §91ג(ב), or the 80% and 90% thresholds. Assumes the request was filed with the minister as §91ג(ג) and §91ה require, and that the filing was timely (the 64-day deadline is not modeled). Assumes each signer is a distinct, valid signatory: §91ה(ב) voids signatures of people who signed more than one request, and §91ה(ג) bars withdrawal, neither is modeled. Assumes signers does not exceed residents and that residents is a correct count of residents under the Order's definitions. Assumes 'kibbutz or group' is determined by the status of the settlement, not modeled. Assumes the minister has no other ground to refuse, and that §91ו review deadlines are met. Percentage is applied as signers*5 >= residents for 20% and signers*2 >= residents for 50%, treating 'at least' as inclusive. A failed test leaves other grounds open.",
+  "facts": {
+    "electionsHeldForRepresentation": "Bool",
+    "requestFiledToMinister": "Bool",
+    "requestForLocalCouncilElections": "Bool",
+    "kibbutzOrGroup": "Bool",
+    "residents": "Nat",
+    "signers": "Nat"
+  },
+  "when": "signers <= residents and (electionsHeldForRepresentation and requestFiledToMinister and requestForLocalCouncilElections and residents > 0 and signers * 5 >= residents and (not kibbutzOrGroup or signers * 2 >= residents))",
+  "requires": "residents > 0",
+  "examples": [
+    {
+      "input": {
+        "electionsHeldForRepresentation": true,
+        "requestFiledToMinister": true,
+        "requestForLocalCouncilElections": true,
+        "kibbutzOrGroup": false,
+        "residents": 100,
+        "signers": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electionsHeldForRepresentation": true,
+        "requestFiledToMinister": true,
+        "requestForLocalCouncilElections": true,
+        "kibbutzOrGroup": false,
+        "residents": 100,
+        "signers": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionsHeldForRepresentation": true,
+        "requestFiledToMinister": true,
+        "requestForLocalCouncilElections": true,
+        "kibbutzOrGroup": true,
+        "residents": 100,
+        "signers": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionsHeldForRepresentation": true,
+        "requestFiledToMinister": true,
+        "requestForLocalCouncilElections": true,
+        "kibbutzOrGroup": true,
+        "residents": 100,
+        "signers": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electionsHeldForRepresentation": false,
+        "requestFiledToMinister": true,
+        "requestForLocalCouncilElections": true,
+        "kibbutzOrGroup": false,
+        "residents": 100,
+        "signers": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionsHeldForRepresentation": true,
+        "requestFiledToMinister": false,
+        "requestForLocalCouncilElections": true,
+        "kibbutzOrGroup": false,
+        "residents": 100,
+        "signers": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionsHeldForRepresentation": true,
+        "requestFiledToMinister": true,
+        "requestForLocalCouncilElections": false,
+        "kibbutzOrGroup": false,
+        "residents": 100,
+        "signers": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionsHeldForRepresentation": true,
+        "requestFiledToMinister": true,
+        "requestForLocalCouncilElections": true,
+        "kibbutzOrGroup": false,
+        "residents": 0,
+        "signers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "electionsHeldForRepresentation": true,
+        "requestFiledToMinister": true,
+        "requestForLocalCouncilElections": true,
+        "kibbutzOrGroup": false,
+        "residents": 100,
+        "signers": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "electionsHeldForRepresentation": true,
+        "requestFiledToMinister": true,
+        "requestForLocalCouncilElections": true,
+        "kibbutzOrGroup": false,
+        "residents": 100,
+        "signers": 101
+      },
+      "supports": false
+    }
+  ]
+}

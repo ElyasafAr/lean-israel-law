@@ -1,0 +1,106 @@
+{
+  "source": "R3104289L240:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "יכלול מחצית מחברי הוועדה המכהנים לפחות ונוסף יושב ראש הוועדה או סגנו",
+  "effect": "The meeting meets the ordinary attendance requirement for this standards-committee decision.",
+  "limits": "Covers only decisions on approving or amending standards, establishing a technical or expert committee, or appointing additional members to a technical committee under §3טז(ב). Other committee decisions are not covered. Reads 'at least half of serving members' as attendingMembers * 2 >= servingMembers, and counts serving members as those currently holding office (vacancy treatment is assumed, not stated). The chair-or-deputy requirement is modelled as a single Bool. Omitted: the rule that after two consecutive failed quorum meetings on the same topic, a third meeting may decide with any number present. Also omitted: a §3כה exemption by the Executive Committee may disapply this section. Assumes the quorum rule and not the voting rule is what is tested here. A failed test leaves other grounds open. Following §3יח, the chair or deputy is a serving member. For the word ונוסף, attendingMembers counts the members present apart from the chair or deputy satisfying the additional presence requirement. Counts presuppose a valid membership roster.",
+  "facts": {
+    "decisionCoversStandards": "Bool",
+    "servingMembers": "Nat",
+    "attendingMembers": "Nat",
+    "chairOrDeputyPresent": "Bool"
+  },
+  "when": "attendingMembers < servingMembers and (decisionCoversStandards and servingMembers > 0 and attendingMembers * 2 >= servingMembers and chairOrDeputyPresent)",
+  "requires": "chairOrDeputyPresent",
+  "examples": [
+    {
+      "input": {
+        "decisionCoversStandards": true,
+        "servingMembers": 6,
+        "attendingMembers": 3,
+        "chairOrDeputyPresent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionCoversStandards": true,
+        "servingMembers": 6,
+        "attendingMembers": 2,
+        "chairOrDeputyPresent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionCoversStandards": true,
+        "servingMembers": 5,
+        "attendingMembers": 3,
+        "chairOrDeputyPresent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionCoversStandards": true,
+        "servingMembers": 5,
+        "attendingMembers": 2,
+        "chairOrDeputyPresent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionCoversStandards": true,
+        "servingMembers": 6,
+        "attendingMembers": 3,
+        "chairOrDeputyPresent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionCoversStandards": false,
+        "servingMembers": 6,
+        "attendingMembers": 4,
+        "chairOrDeputyPresent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionCoversStandards": true,
+        "servingMembers": 0,
+        "attendingMembers": 0,
+        "chairOrDeputyPresent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionCoversStandards": true,
+        "servingMembers": 4,
+        "attendingMembers": 2,
+        "chairOrDeputyPresent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionCoversStandards": true,
+        "servingMembers": 6,
+        "attendingMembers": 5,
+        "chairOrDeputyPresent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionCoversStandards": true,
+        "servingMembers": 6,
+        "attendingMembers": 6,
+        "chairOrDeputyPresent": true
+      },
+      "supports": false
+    }
+  ]
+}

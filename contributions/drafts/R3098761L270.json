@@ -1,0 +1,106 @@
+{
+  "source": "R3098761L270:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "(א) זוכה ידווח ללשכת ההוצאה לפועל על כל תקבול שקיבל על חשבון החוב, שלא באמצעותה; דיווח כאמור יימסר ללשכה תוך שבעה ימים מקבלת התקבול.",
+  "effect": "הזוכה לא דיווח במועד על התקבול.",
+  "limits": "נבדקת רק תקנת משנה (א). creditorReceivedPayment מציין שהזוכה קיבל תקבול. onAccountOfDebt מציין שהתקבול הוא על חשבון החוב שבתיק. receivedThroughOffice מציין שהתקבל באמצעות לשכת ההוצאה לפועל. daysSinceReceipt הוא מספר הימים שחלפו מקבלת התקבול; יום הקבלה אינו נספר. reportedWithinSevenDays מציין שהזוכה דיווח עליו ללשכה בתוך שבעה ימים מקבלתו. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "creditorReceivedPayment": "Bool",
+    "onAccountOfDebt": "Bool",
+    "daysSinceReceipt": "Nat",
+    "receivedThroughOffice": "Bool",
+    "reportedWithinSevenDays": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "creditorReceivedPayment and onAccountOfDebt and (daysSinceReceipt > 7) and not receivedThroughOffice and not reportedWithinSevenDays and not otherArrangement",
+  "requires": "creditorReceivedPayment",
+  "examples": [
+    {
+      "input": {
+        "creditorReceivedPayment": true,
+        "onAccountOfDebt": true,
+        "daysSinceReceipt": 8,
+        "receivedThroughOffice": false,
+        "reportedWithinSevenDays": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorReceivedPayment": false,
+        "onAccountOfDebt": true,
+        "daysSinceReceipt": 8,
+        "receivedThroughOffice": false,
+        "reportedWithinSevenDays": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorReceivedPayment": true,
+        "onAccountOfDebt": false,
+        "daysSinceReceipt": 8,
+        "receivedThroughOffice": false,
+        "reportedWithinSevenDays": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorReceivedPayment": true,
+        "onAccountOfDebt": true,
+        "daysSinceReceipt": 8,
+        "receivedThroughOffice": true,
+        "reportedWithinSevenDays": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorReceivedPayment": true,
+        "onAccountOfDebt": true,
+        "daysSinceReceipt": 8,
+        "receivedThroughOffice": false,
+        "reportedWithinSevenDays": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorReceivedPayment": true,
+        "onAccountOfDebt": true,
+        "daysSinceReceipt": 8,
+        "receivedThroughOffice": false,
+        "reportedWithinSevenDays": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorReceivedPayment": true,
+        "onAccountOfDebt": true,
+        "daysSinceReceipt": 7,
+        "receivedThroughOffice": false,
+        "reportedWithinSevenDays": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorReceivedPayment": true,
+        "onAccountOfDebt": true,
+        "daysSinceReceipt": 0,
+        "receivedThroughOffice": false,
+        "reportedWithinSevenDays": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}

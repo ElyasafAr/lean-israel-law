@@ -1,0 +1,97 @@
+{
+  "source": "R2977131L338:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "למעלה מעשרים וחמישה אחוזים מהון המניות המונפק או מכוח ההצבעה או מהסמכות למנות דירקטורים",
+  "effect": "The prospectus must name a holder with more than 25% in a subsidiary or related company of the issuer.",
+  "limits": "Applies only to a prospectus under these regulations. Holders are identified to the best of the issuer's and directors' knowledge, so the rule does not reach holdings they cannot reasonably know about. The threshold is read as 'more than 25%' (strictly above 25), and any one of share capital, voting power, or power to appoint directors suffices (the 'or' is read as disjunctive). Percentages are modeled as whole numbers, so fractional stakes such as 25.5% are not represented exactly. The definitions of 'subsidiary' and 'related company' are taken from other provisions and are not modeled here. The rule also requires the stated percentage to be shown, which is not captured by this effect. Other disclosure duties (§48, §50, Securities Law) are omitted. A failed test does not affect other grounds for disclosure.",
+  "facts": {
+    "inProspectus": "Bool",
+    "isSubsidiaryOrRelated": "Bool",
+    "sharePercent": "Nat",
+    "votePercent": "Nat",
+    "appointPercent": "Nat"
+  },
+  "when": "inProspectus and isSubsidiaryOrRelated and (sharePercent > 25 or votePercent > 25 or appointPercent > 25)",
+  "requires": "inProspectus",
+  "examples": [
+    {
+      "input": {
+        "inProspectus": true,
+        "isSubsidiaryOrRelated": true,
+        "sharePercent": 30,
+        "votePercent": 10,
+        "appointPercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inProspectus": true,
+        "isSubsidiaryOrRelated": true,
+        "sharePercent": 25,
+        "votePercent": 25,
+        "appointPercent": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inProspectus": true,
+        "isSubsidiaryOrRelated": true,
+        "sharePercent": 26,
+        "votePercent": 0,
+        "appointPercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inProspectus": true,
+        "isSubsidiaryOrRelated": true,
+        "sharePercent": 10,
+        "votePercent": 20,
+        "appointPercent": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inProspectus": true,
+        "isSubsidiaryOrRelated": true,
+        "sharePercent": 5,
+        "votePercent": 5,
+        "appointPercent": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inProspectus": true,
+        "isSubsidiaryOrRelated": true,
+        "sharePercent": 0,
+        "votePercent": 30,
+        "appointPercent": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inProspectus": false,
+        "isSubsidiaryOrRelated": true,
+        "sharePercent": 50,
+        "votePercent": 50,
+        "appointPercent": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inProspectus": true,
+        "isSubsidiaryOrRelated": false,
+        "sharePercent": 50,
+        "votePercent": 50,
+        "appointPercent": 50
+      },
+      "supports": false
+    }
+  ]
+}

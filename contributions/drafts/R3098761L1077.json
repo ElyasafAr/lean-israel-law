@@ -1,0 +1,115 @@
+{
+  "source": "R3098761L1077:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "כונס הנכסים ינהל פנקסים לרישום כל החשבונות הנוגעים לנכס שנתמנה לו, והוא יקפיד על קיום אסמכתה לכל הוצאה והכנסה חוץ מסכומים קטנים שלפי הנוהג אין להם קבלות.",
+  "effect": "לא נשמרה אסמכתה שכונס הנכסים היה חייב לקיים.",
+  "limits": "נבדקת רק חובת האסמכתה. receiverAccountsForAsset מציין שהסכום נוגע לנכס שלו נתמנה הכונס, ושהכונס הוציא או קיבל אותו במילוי תפקידו, לאחר מינויו. isExpense מציין שזו הוצאה, ו-isIncome שזו הכנסה; די באחד. transactionCompleted מציין שהתשלום או התקבול כבר בוצע. voucherKept מציין שקיימת לו אסמכתה. smallSumCustomarilyWithoutReceipt מציין סכום קטן שלפי הנוהג אין לו קבלה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "receiverAccountsForAsset": "Bool",
+    "transactionCompleted": "Bool",
+    "isExpense": "Bool",
+    "isIncome": "Bool",
+    "voucherKept": "Bool",
+    "smallSumCustomarilyWithoutReceipt": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "receiverAccountsForAsset and transactionCompleted and (isExpense or isIncome) and not voucherKept and not smallSumCustomarilyWithoutReceipt and not otherArrangement",
+  "requires": "receiverAccountsForAsset",
+  "examples": [
+    {
+      "input": {
+        "receiverAccountsForAsset": true,
+        "transactionCompleted": true,
+        "isExpense": true,
+        "isIncome": false,
+        "voucherKept": false,
+        "smallSumCustomarilyWithoutReceipt": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "receiverAccountsForAsset": false,
+        "transactionCompleted": true,
+        "isExpense": true,
+        "isIncome": false,
+        "voucherKept": false,
+        "smallSumCustomarilyWithoutReceipt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAccountsForAsset": true,
+        "transactionCompleted": false,
+        "isExpense": true,
+        "isIncome": false,
+        "voucherKept": false,
+        "smallSumCustomarilyWithoutReceipt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAccountsForAsset": true,
+        "transactionCompleted": true,
+        "isExpense": true,
+        "isIncome": false,
+        "voucherKept": true,
+        "smallSumCustomarilyWithoutReceipt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAccountsForAsset": true,
+        "transactionCompleted": true,
+        "isExpense": true,
+        "isIncome": false,
+        "voucherKept": false,
+        "smallSumCustomarilyWithoutReceipt": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAccountsForAsset": true,
+        "transactionCompleted": true,
+        "isExpense": true,
+        "isIncome": false,
+        "voucherKept": false,
+        "smallSumCustomarilyWithoutReceipt": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAccountsForAsset": true,
+        "transactionCompleted": true,
+        "isExpense": false,
+        "isIncome": false,
+        "voucherKept": false,
+        "smallSumCustomarilyWithoutReceipt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "receiverAccountsForAsset": true,
+        "transactionCompleted": true,
+        "isExpense": false,
+        "isIncome": true,
+        "voucherKept": false,
+        "smallSumCustomarilyWithoutReceipt": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

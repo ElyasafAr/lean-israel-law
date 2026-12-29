@@ -1,0 +1,117 @@
+{
+  "source": "R3079189L376:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "לא יחזיק יותר מעשרה אחוזים מסוג מסוים של אמצעי שליטה במבטח כאמור",
+  "effect": "A significant real-entity holder, or a controller of one, is barred from holding more than 10% of a class of control instruments in a significant financial insurer that has a controller.",
+  "limits": "The 10% figure is the statutory default. Under the same subsection, the Minister of Finance may set a lower percentage, not below 5%; that order is not modeled. The 5% cap for insurers without a controller is a separate rule and is not modeled here. 'Significant' status depends on the definitions in sections 28-30 of the competition law, which are not in this passage and are treated as an input. The counting exclusions in subsection (c) and the pledge extension in subsection (z) are not modeled. The foreign-insurer exemption in subsection (ו) is modeled only as a simple Bool pair. The divestment duty in subsection (ד) and the Registrar's powers are not modeled. The effect states only that the holding breaches the cap, not any sanction. A failed test leaves other grounds open.",
+  "facts": {
+    "holderSignificantRealEntityOrController": "Bool",
+    "insurerSignificantFinancial": "Bool",
+    "insurerHasController": "Bool",
+    "foreignInsurer": "Bool",
+    "holderIsIsraeliResident": "Bool",
+    "classSharePct": "Nat"
+  },
+  "when": "holderSignificantRealEntityOrController and insurerSignificantFinancial and insurerHasController and classSharePct > 10 and not (foreignInsurer and not holderIsIsraeliResident)",
+  "requires": "classSharePct > 0",
+  "examples": [
+    {
+      "input": {
+        "holderSignificantRealEntityOrController": true,
+        "insurerSignificantFinancial": true,
+        "insurerHasController": true,
+        "foreignInsurer": false,
+        "holderIsIsraeliResident": true,
+        "classSharePct": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderSignificantRealEntityOrController": true,
+        "insurerSignificantFinancial": true,
+        "insurerHasController": true,
+        "foreignInsurer": false,
+        "holderIsIsraeliResident": true,
+        "classSharePct": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderSignificantRealEntityOrController": true,
+        "insurerSignificantFinancial": true,
+        "insurerHasController": false,
+        "foreignInsurer": false,
+        "holderIsIsraeliResident": true,
+        "classSharePct": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderSignificantRealEntityOrController": true,
+        "insurerSignificantFinancial": true,
+        "insurerHasController": true,
+        "foreignInsurer": true,
+        "holderIsIsraeliResident": false,
+        "classSharePct": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderSignificantRealEntityOrController": true,
+        "insurerSignificantFinancial": true,
+        "insurerHasController": true,
+        "foreignInsurer": true,
+        "holderIsIsraeliResident": true,
+        "classSharePct": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderSignificantRealEntityOrController": true,
+        "insurerSignificantFinancial": false,
+        "insurerHasController": true,
+        "foreignInsurer": false,
+        "holderIsIsraeliResident": true,
+        "classSharePct": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderSignificantRealEntityOrController": false,
+        "insurerSignificantFinancial": true,
+        "insurerHasController": true,
+        "foreignInsurer": false,
+        "holderIsIsraeliResident": true,
+        "classSharePct": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderSignificantRealEntityOrController": true,
+        "insurerSignificantFinancial": true,
+        "insurerHasController": true,
+        "foreignInsurer": false,
+        "holderIsIsraeliResident": true,
+        "classSharePct": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderSignificantRealEntityOrController": true,
+        "insurerSignificantFinancial": true,
+        "insurerHasController": true,
+        "foreignInsurer": false,
+        "holderIsIsraeliResident": false,
+        "classSharePct": 11
+      },
+      "supports": true
+    }
+  ]
+}

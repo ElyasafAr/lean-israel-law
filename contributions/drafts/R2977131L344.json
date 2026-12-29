@@ -1,0 +1,79 @@
+{
+  "source": "R2977131L344:8a4cde83525982f235407334df79642ae573ff74fcc3a6de3c52589879631b04",
+  "quote": "השקיע המנפיק, או שהוא עומד להשקיע, בתאגיד אחר, בין במניות ובין בהלוואות או בדרך אחרת, חמישים אחוזים או יותר מסך כל נכסיו, לרבות תמורת ניירות הערך המוצעים",
+  "effect": "The prospectus must include the investee-level disclosures when the issuer has made or plans an investment in another entity worth at least 50% of its total assets and no exemption applies.",
+  "limits": "Assumes 'total assets' is measured as the issuer's total assets; the regulation does not define the measurement date or method here. The exemption in clause (ב) is simplified to one Bool (exemptDebtIssuer); the real conditions require investment-grade debentures, full investment of proceeds in bank or insurer debentures or deposits, and specific repayment links, which are not modeled. The regulator's discretion under clause (ד) is modeled only as a Bool that is assumed granted; whether the regulator would grant it is not assessed. The effect is only the duty to include the disclosures, not their content, which clause (א) ties to the rules that would apply if the investee were the issuer, with adaptations. Also omitted: clause (ד)'s condition that section 36 of the Law applies to the other entity. A failed test leaves other grounds open.",
+  "facts": {
+    "investmentMadeOrPlanned": "Bool",
+    "investedPercentOfAssets": "Nat",
+    "exemptDebtIssuer": "Bool",
+    "regulatorExempt": "Bool"
+  },
+  "when": "investmentMadeOrPlanned and investedPercentOfAssets >= 50 and not exemptDebtIssuer and not regulatorExempt",
+  "requires": "investmentMadeOrPlanned",
+  "examples": [
+    {
+      "input": {
+        "investmentMadeOrPlanned": true,
+        "investedPercentOfAssets": 50,
+        "exemptDebtIssuer": false,
+        "regulatorExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "investmentMadeOrPlanned": true,
+        "investedPercentOfAssets": 49,
+        "exemptDebtIssuer": false,
+        "regulatorExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investmentMadeOrPlanned": true,
+        "investedPercentOfAssets": 100,
+        "exemptDebtIssuer": false,
+        "regulatorExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "investmentMadeOrPlanned": true,
+        "investedPercentOfAssets": 80,
+        "exemptDebtIssuer": true,
+        "regulatorExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investmentMadeOrPlanned": true,
+        "investedPercentOfAssets": 60,
+        "exemptDebtIssuer": false,
+        "regulatorExempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investmentMadeOrPlanned": false,
+        "investedPercentOfAssets": 70,
+        "exemptDebtIssuer": false,
+        "regulatorExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "investmentMadeOrPlanned": true,
+        "investedPercentOfAssets": 0,
+        "exemptDebtIssuer": false,
+        "regulatorExempt": false
+      },
+      "supports": false
+    }
+  ]
+}

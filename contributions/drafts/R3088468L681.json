@@ -1,0 +1,87 @@
+{
+  "source": "R3088468L681:63e0e4f1ecf6ad93a899e1d5be3239e554fc6fb376b99a6bd8093de7617f7ef9",
+  "quote": "לא יעשה אדם המוכר או משווק רכב חדש דרך עיסוק, פרסומת לרכב חדש, אלא אם כן מופיעה בגוף הפרסומת מודעה שבה יפורטו",
+  "effect": "Such a new-vehicle advertisement does not comply with section 38(b).",
+  "limits": "Models only the core duty in 38(b): a business seller of a new motor vehicle (weight up to 3,500 kg) must place a notice in the ad body unless an exception applies. Treats 'דרך עיסוק' as businessSeller and 'רכב חדש' as adForNewVehicle, without modelling the statutory definitions in full. The 38(e) exception (TV or electronic ads with a website and a regulated colour or sign) is approximated by a single fact sitePlusColorAlternative, which assumes its conditions are met; the regulations under 38(f) are not checked. Not modelled: the required content of the notice (pollution grade, energy consumption), font and size rules in 38(e) and 38(f), attribution of ads to manufacturers or importers under 38(c), the exemption for foreign ads not aimed at Israel, the 38(d) showroom notice, and penalties. Assumes grossWeightKg is the permitted total weight. A failed test leaves other grounds open.",
+  "facts": {
+    "businessSeller": "Bool",
+    "adForNewVehicle": "Bool",
+    "grossWeightKg": "Nat",
+    "noticeIncluded": "Bool",
+    "sitePlusColorAlternative": "Bool"
+  },
+  "when": "businessSeller and adForNewVehicle and grossWeightKg <= 3500 and not noticeIncluded and not sitePlusColorAlternative",
+  "requires": "adForNewVehicle",
+  "examples": [
+    {
+      "input": {
+        "businessSeller": true,
+        "adForNewVehicle": true,
+        "grossWeightKg": 2000,
+        "noticeIncluded": false,
+        "sitePlusColorAlternative": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "businessSeller": true,
+        "adForNewVehicle": true,
+        "grossWeightKg": 2000,
+        "noticeIncluded": true,
+        "sitePlusColorAlternative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessSeller": false,
+        "adForNewVehicle": true,
+        "grossWeightKg": 2000,
+        "noticeIncluded": false,
+        "sitePlusColorAlternative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessSeller": true,
+        "adForNewVehicle": false,
+        "grossWeightKg": 2000,
+        "noticeIncluded": false,
+        "sitePlusColorAlternative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessSeller": true,
+        "adForNewVehicle": true,
+        "grossWeightKg": 3500,
+        "noticeIncluded": false,
+        "sitePlusColorAlternative": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "businessSeller": true,
+        "adForNewVehicle": true,
+        "grossWeightKg": 3501,
+        "noticeIncluded": false,
+        "sitePlusColorAlternative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "businessSeller": true,
+        "adForNewVehicle": true,
+        "grossWeightKg": 2000,
+        "noticeIncluded": false,
+        "sitePlusColorAlternative": true
+      },
+      "supports": false
+    }
+  ]
+}

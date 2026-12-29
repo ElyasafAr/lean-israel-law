@@ -1,0 +1,87 @@
+{
+  "source": "R3088227L2498:908e4ece63955f1b034c2be11a2fd47bc9da09055ecb3580338736ac47f9060f",
+  "quote": "לבקשת בעל מניה, אחד או יותר, שלו לפחות 25 אחוזים מההון המונפק או לפחות 25 אחוזים מזכויות ההצבעה בחברה",
+  "effect": "The Registrar may open an investigation on a shareholder's request when that shareholder holds at least 25% of issued capital or at least 25% of voting rights.",
+  "limits": "Covers only the shareholder-request route in subsection (a). Does not model the other requesters (audit committee, Attorney General, Registrar acting on his own initiative), the Registrar's appointment of an investigator under (b), or the cost-shifting and security rules in (c). The Registrar's power is discretionary (רשאי), so the effect says 'may', not 'must'. The 25% test is read as applying to each requesting shareholder individually ('שלו'), not aggregated across several shareholders; facts describe one requester. Whether the threshold is measured at a particular date is not stated and is not modeled. 'Reasonable suspicion' (יסוד סביר לחשש) is not defined in the section and is treated as a given Bool input. Cross-referenced investigation powers in sections 9 to 11 and 27(b) of the Investigation Committees Law are not modeled. The rule applies only to public-benefit companies, per the section's scope. A failed test leaves the other requester routes open.",
+  "facts": {
+    "publicBenefitCompany": "Bool",
+    "reasonableSuspicion": "Bool",
+    "shareholderRequest": "Bool",
+    "issuedCapitalPct": "Nat",
+    "votingRightsPct": "Nat"
+  },
+  "when": "publicBenefitCompany and reasonableSuspicion and shareholderRequest and (issuedCapitalPct >= 25 or votingRightsPct >= 25)",
+  "requires": "reasonableSuspicion",
+  "examples": [
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "reasonableSuspicion": true,
+        "shareholderRequest": true,
+        "issuedCapitalPct": 25,
+        "votingRightsPct": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "reasonableSuspicion": true,
+        "shareholderRequest": true,
+        "issuedCapitalPct": 24,
+        "votingRightsPct": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "reasonableSuspicion": true,
+        "shareholderRequest": true,
+        "issuedCapitalPct": 0,
+        "votingRightsPct": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "reasonableSuspicion": false,
+        "shareholderRequest": true,
+        "issuedCapitalPct": 30,
+        "votingRightsPct": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "reasonableSuspicion": true,
+        "shareholderRequest": false,
+        "issuedCapitalPct": 30,
+        "votingRightsPct": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitCompany": false,
+        "reasonableSuspicion": true,
+        "shareholderRequest": true,
+        "issuedCapitalPct": 50,
+        "votingRightsPct": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBenefitCompany": true,
+        "reasonableSuspicion": true,
+        "shareholderRequest": true,
+        "issuedCapitalPct": 40,
+        "votingRightsPct": 0
+      },
+      "supports": true
+    }
+  ]
+}

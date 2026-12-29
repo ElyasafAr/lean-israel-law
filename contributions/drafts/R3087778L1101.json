@@ -1,0 +1,88 @@
+{
+  "source": "R3087778L1101:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "לא יהיה ניתן להמציא לו את כתבי הטענות בתחום המדינה, אם הגיע לישראל והוא שוהה בה לצורך הדיון",
+  "effect": "In-state service of pleadings is barred for this defendant.",
+  "limits": "Applies where the defendant contested international jurisdiction, argued an inconvenient forum, or appointed an Israeli lawyer for that purpose; this contest condition is modeled as one Bool. Models only the in-state service bar for a defendant who arrived in Israel and stays there for the hearing. The bar runs until 14 days after the ruling on the challenge. Before any ruling (rulingIssued false) the bar is treated as continuing. A court-set other date (the passage allows one) is not modeled, so outcomes after the 14-day window may be wrong where the court set a different date. Does not model the parallel rules that the representing lawyer cannot be served and that the defendant's or lawyer's acts are not a waiver of the contest, nor service outside Israel. The source line header is line 1101; the operative text is on line 1102 of the pinned file. Wikisource text may differ from the official publication. Until a ruling issues, the elapsed-day field is ignored. The 15-day value with rulingIssued false checks that an unused value cannot start the clock.",
+  "facts": {
+    "jurisdictionContested": "Bool",
+    "inIsraelForHearing": "Bool",
+    "rulingIssued": "Bool",
+    "daysSinceRuling": "Nat"
+  },
+  "when": "jurisdictionContested and inIsraelForHearing and (not rulingIssued or daysSinceRuling <= 14)",
+  "requires": "jurisdictionContested",
+  "examples": [
+    {
+      "input": {
+        "jurisdictionContested": true,
+        "inIsraelForHearing": true,
+        "rulingIssued": false,
+        "daysSinceRuling": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jurisdictionContested": true,
+        "inIsraelForHearing": false,
+        "rulingIssued": false,
+        "daysSinceRuling": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jurisdictionContested": false,
+        "inIsraelForHearing": true,
+        "rulingIssued": false,
+        "daysSinceRuling": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jurisdictionContested": true,
+        "inIsraelForHearing": true,
+        "rulingIssued": true,
+        "daysSinceRuling": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jurisdictionContested": true,
+        "inIsraelForHearing": true,
+        "rulingIssued": true,
+        "daysSinceRuling": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jurisdictionContested": true,
+        "inIsraelForHearing": true,
+        "rulingIssued": true,
+        "daysSinceRuling": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jurisdictionContested": true,
+        "inIsraelForHearing": false,
+        "rulingIssued": true,
+        "daysSinceRuling": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jurisdictionContested": true,
+        "inIsraelForHearing": true,
+        "rulingIssued": false,
+        "daysSinceRuling": 15
+      },
+      "supports": true
+    }
+  ]
+}

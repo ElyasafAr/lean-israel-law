@@ -1,0 +1,71 @@
+{
+  "source": "R2991092L226:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "התאגיד יגיש לרשות דו\"ח תקופתי בכל שנה, תוך שלושה חדשים מתום שנת-הדיווח שלו, ובלבד שהדו\"ח יוגש ארבעה עשר יום או יותר לפני התאריך שנקבע לכינוס האסיפה הכללית שבה יוגשו הדו\"חות הכספיים של התאגיד",
+  "effect": "The annual report is timely under the three-month limb when it is filed within three months after the reporting year ends and at least 14 days before the general meeting date.",
+  "limits": "Models only the sufficient route: three months after year end plus the 14-day-before-meeting proviso. The alternative in the same proviso (filing within three days of the auditor's signed opinion) is not modeled, so supports=false does not mean the report is late. The 'לפי המוקדם' (whichever is earlier) wording is ambiguous and is not resolved here. Assumes a fixed general meeting date and a known reporting year end. daysBeforeAgm is assumed to be 0 when filing is not before the meeting. Ignores §7(ב) signature-date rules, any Authority extensions or exemptions, the definition of תאגיד and the reporting-year definition from elsewhere in the regulations, and the calendar-month arithmetic for 'three months'. A failed test would not establish lateness because the alternative route stays open.",
+  "facts": {
+    "isReportingCompany": "Bool",
+    "filedWithinThreeMonths": "Bool",
+    "daysBeforeAgm": "Nat"
+  },
+  "when": "isReportingCompany and filedWithinThreeMonths and daysBeforeAgm >= 14",
+  "requires": "isReportingCompany",
+  "examples": [
+    {
+      "input": {
+        "isReportingCompany": true,
+        "filedWithinThreeMonths": true,
+        "daysBeforeAgm": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "filedWithinThreeMonths": true,
+        "daysBeforeAgm": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "filedWithinThreeMonths": true,
+        "daysBeforeAgm": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "filedWithinThreeMonths": false,
+        "daysBeforeAgm": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": false,
+        "filedWithinThreeMonths": true,
+        "daysBeforeAgm": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "filedWithinThreeMonths": true,
+        "daysBeforeAgm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isReportingCompany": true,
+        "filedWithinThreeMonths": false,
+        "daysBeforeAgm": 0
+      },
+      "supports": false
+    }
+  ]
+}

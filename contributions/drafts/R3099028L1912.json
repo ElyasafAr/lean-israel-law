@@ -1,0 +1,88 @@
+{
+  "source": "R3099028L1912:ec624b4b9a7d4bd1f19b8a2f815fa608947daa48c7d6c89d7e875cee620492e7",
+  "quote": "לא טען המפר את טענותיו לפי הוראות [[סעיף 37א8(א)]] בתוך 30 ימים מיום שנמסרה לו ההודעה על כוונת חיוב או בתוך תקופה ארוכה יותר שנקבעה לפי [[סעיף 37א8(ב)]], אם נקבעה, יראו את ההודעה על כוונת חיוב, בתום התקופה האמורה, כדרישת תשלום שנמסרה למפר במועד האמור.",
+  "effect": "The notice of intent is deemed a payment demand at the end of the response period when the violator raised no arguments within that period.",
+  "limits": "Assumes the notice of intent was delivered under §37א7 (that section is not in this passage). Day counting is assumed to be calendar days; the passage does not define it. periodDays is 30, or the longer period set under §37א8(ב); the pinned text of §37א8(ב) allows an extension of up to 60 days, which this draft does not model beyond requiring periodDays >= 30. argumentsRaised means arguments under §37א8(א) were filed within the applicable period. The rule does not cover the administrator's own decision under (א), the extension under (א)(2), the reasons under (ג), the amount update under §37א10, or the payment deadline under §37א11. A failed test leaves other grounds open.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "argumentsRaised": "Bool",
+    "periodDays": "Nat",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "noticeDelivered and not argumentsRaised and periodDays >= 30 and daysSinceNotice >= periodDays",
+  "requires": "periodDays >= 30",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsRaised": false,
+        "periodDays": 30,
+        "daysSinceNotice": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsRaised": false,
+        "periodDays": 30,
+        "daysSinceNotice": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsRaised": true,
+        "periodDays": 30,
+        "daysSinceNotice": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsRaised": false,
+        "periodDays": 90,
+        "daysSinceNotice": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsRaised": false,
+        "periodDays": 90,
+        "daysSinceNotice": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "argumentsRaised": false,
+        "periodDays": 30,
+        "daysSinceNotice": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsRaised": false,
+        "periodDays": 30,
+        "daysSinceNotice": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsRaised": false,
+        "periodDays": 29,
+        "daysSinceNotice": 30
+      },
+      "supports": false
+    }
+  ]
+}

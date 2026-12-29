@@ -1,0 +1,63 @@
+{
+  "source": "R2970724L53:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "שכירות בבית מלון, בפנסיון או בבית אירוח אחר, לא יחול חוק זה עליה.",
+  "effect": "The tenant-protection law does not apply to this lease.",
+  "limits": "Covers the exclusion in subsection (a) as quoted. The carve-back in subsection (b), that the section does not limit the law for leases for managing hospitality business, is modeled as the hospitalityManagementPurpose fact and is not in the quote. The statute does not define 'other guesthouse' (בית אירוח אחר) or 'pension'; the test assumes the unit is in such an establishment. Ignores whether the tenant is a guest or a resident, mixed-use cases, and any other exclusion or protection rules in the statute. A failed test leaves other grounds open.",
+  "facts": {
+    "leaseIsTenancy": "Bool",
+    "inGuesthouse": "Bool",
+    "hospitalityManagementPurpose": "Bool"
+  },
+  "when": "leaseIsTenancy and inGuesthouse and not hospitalityManagementPurpose",
+  "requires": "leaseIsTenancy",
+  "examples": [
+    {
+      "input": {
+        "leaseIsTenancy": true,
+        "inGuesthouse": true,
+        "hospitalityManagementPurpose": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "leaseIsTenancy": true,
+        "inGuesthouse": true,
+        "hospitalityManagementPurpose": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsTenancy": true,
+        "inGuesthouse": false,
+        "hospitalityManagementPurpose": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsTenancy": true,
+        "inGuesthouse": false,
+        "hospitalityManagementPurpose": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsTenancy": false,
+        "inGuesthouse": true,
+        "hospitalityManagementPurpose": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "leaseIsTenancy": true,
+        "inGuesthouse": true,
+        "hospitalityManagementPurpose": false
+      },
+      "supports": true
+    }
+  ]
+}

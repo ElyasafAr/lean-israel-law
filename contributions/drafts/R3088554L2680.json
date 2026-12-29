@@ -1,0 +1,88 @@
+{
+  "source": "R3088554L2680:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "על אף האמור בכל דין, פורסם דוח בדבר זימון אסיפה של מחזיקים בניירות ערך של תאגיד (בסעיף זה - דוח), רשאי יושב ראש הרשות או עובד הרשות שהוא הסמיכו לכך להורות על דחיית המועד לכינוס האסיפה כפי שנקבע בדוח, למועד שלא יאוחר מ-35 ימים ממועד פרסום הדוח כאמור או ממועד פרסומם של דוח מתוקן או של מסמכים נוספים בקשר עם הדוח, אם נוכח כי יש צורך בכך כדי להבטיח את הגילוי הנאות הנדרש לשם שמירה על עניינו של ציבור המשקיעים בניירות הערך של התאגיד.",
+  "effect": "The Authority's chairman or an employee it authorized may postpone the holders' meeting date, despite any other law, to a date no later than 35 days after publication.",
+  "limits": "Assumes the Authority's chairman or an employee he authorized for this purpose is the decision-maker; the text does not state whether the authorization must be in writing. The 35-day limit is counted from publication of the report, or of a revised report or other related documents; the text does not settle which trigger governs when several occur, so the draft measures from the report's publication only. The 'notwithstanding any law' override is not modeled beyond the stated postponement power. The Authority's finding that postponement is necessary for adequate disclosure is treated as a Bool input and its reasoning is not modeled. The draft requires the new date to fall at least one day after publication; this is an interpretive reading, not express text, and it is built into the sufficient condition so that the requires clause is implied by it. Does not address whether the Authority may shorten the date, whether other provisions limit postponement beyond 35 days, or any procedure for notice of the new date. Applies only to a report on convening a meeting of holders of securities of a company. A failed test leaves other grounds open.",
+  "facts": {
+    "reportPublished": "Bool",
+    "officialAuthorized": "Bool",
+    "necessaryForDisclosure": "Bool",
+    "daysToNewDate": "Nat"
+  },
+  "when": "reportPublished and officialAuthorized and necessaryForDisclosure and daysToNewDate >= 1 and daysToNewDate <= 35",
+  "requires": "daysToNewDate > 0",
+  "examples": [
+    {
+      "input": {
+        "reportPublished": true,
+        "officialAuthorized": true,
+        "necessaryForDisclosure": true,
+        "daysToNewDate": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportPublished": true,
+        "officialAuthorized": true,
+        "necessaryForDisclosure": true,
+        "daysToNewDate": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportPublished": true,
+        "officialAuthorized": true,
+        "necessaryForDisclosure": true,
+        "daysToNewDate": 36
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportPublished": true,
+        "officialAuthorized": true,
+        "necessaryForDisclosure": false,
+        "daysToNewDate": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportPublished": true,
+        "officialAuthorized": false,
+        "necessaryForDisclosure": true,
+        "daysToNewDate": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportPublished": false,
+        "officialAuthorized": true,
+        "necessaryForDisclosure": true,
+        "daysToNewDate": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportPublished": true,
+        "officialAuthorized": true,
+        "necessaryForDisclosure": true,
+        "daysToNewDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportPublished": true,
+        "officialAuthorized": true,
+        "necessaryForDisclosure": true,
+        "daysToNewDate": 1
+      },
+      "supports": true
+    }
+  ]
+}

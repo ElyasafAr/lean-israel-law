@@ -1,0 +1,79 @@
+{
+  "source": "R3079189L1555:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "מסר המפר כתב התחייבות לפי סעיף זה, בתוך 30 ימים מיום מסירת ההודעה על התחייבות, לא יוטל עליו העיצום הכספי בשל אותה הפרה, אלא אם כן הפר את התחייבותו כאמור בסעיף קטן (ב).",
+  "effect": "No financial sanction is imposed for this violation when a commitment was submitted within 30 days of the commitment notice and was not breached.",
+  "limits": "Assumes the violation is one of the Law's orders under §92א, so the commitment route under §92א2(א) is available, and that the commitment notice was validly served. Treats 'בתוך 30 ימים' as an inclusive limit (day 30 counts) and counts days from delivery of the notice, which the source does not spell out. Does not decide whether a submitted commitment is valid or sufficient, or whether the Authority accepted it. 'Breached' is a single flag covering any breach of the commitment terms under §92א2(ב) or §92א3; partial breaches, cure periods, and the conditions the Authority may add under §92א2(ב) are not modeled. Does not address sanctions for other violations, later repeat violations (§92א3(2)), or the §92א3(ב) bar on a second commitment. Only the sanction for the same violation is barred.",
+  "facts": {
+    "noticeServed": "Bool",
+    "commitmentSubmitted": "Bool",
+    "daysSinceNotice": "Nat",
+    "commitmentBreached": "Bool"
+  },
+  "when": "noticeServed and commitmentSubmitted and daysSinceNotice <= 30 and not commitmentBreached",
+  "requires": "noticeServed",
+  "examples": [
+    {
+      "input": {
+        "noticeServed": true,
+        "commitmentSubmitted": true,
+        "daysSinceNotice": 10,
+        "commitmentBreached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "commitmentSubmitted": true,
+        "daysSinceNotice": 30,
+        "commitmentBreached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "commitmentSubmitted": true,
+        "daysSinceNotice": 31,
+        "commitmentBreached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "commitmentSubmitted": true,
+        "daysSinceNotice": 10,
+        "commitmentBreached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "commitmentSubmitted": false,
+        "daysSinceNotice": 5,
+        "commitmentBreached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": false,
+        "commitmentSubmitted": true,
+        "daysSinceNotice": 5,
+        "commitmentBreached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeServed": true,
+        "commitmentSubmitted": true,
+        "daysSinceNotice": 0,
+        "commitmentBreached": false
+      },
+      "supports": true
+    }
+  ]
+}

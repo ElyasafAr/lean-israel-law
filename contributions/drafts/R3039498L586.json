@@ -1,0 +1,79 @@
+{
+  "source": "R3039498L586:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "לא תגבה לשכת אשראי תשלום בסכום העולה על הסכום המרבי שקבע",
+  "effect": "A credit bureau charge for a section 12 or 13 service is within this rule only if it does not exceed the maximum the Governor set.",
+  "limits": "Assumes the Governor has set a maximum for the service; if no maximum is set the rule imposes no cap, and supports=false here does not mean the charge is unlawful. Does not cover the Governor's power to set the maximum itself, the annual reporting duty in subsection (b), or any sanction. Services under sections 12 and 13 are taken from the cross-reference and not checked against those sections. Assumes the charge and the maximum are in the same unit and that the charge is a single payment for one service. The quote is only the cap sentence of subsection (a).",
+  "facts": {
+    "serviceUnderSec1213": "Bool",
+    "maxSet": "Bool",
+    "chargeAmount": "Nat",
+    "maxAmount": "Nat"
+  },
+  "when": "serviceUnderSec1213 and maxSet and chargeAmount <= maxAmount",
+  "requires": "serviceUnderSec1213 and maxSet",
+  "examples": [
+    {
+      "input": {
+        "serviceUnderSec1213": true,
+        "maxSet": true,
+        "chargeAmount": 50,
+        "maxAmount": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceUnderSec1213": true,
+        "maxSet": true,
+        "chargeAmount": 100,
+        "maxAmount": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceUnderSec1213": true,
+        "maxSet": true,
+        "chargeAmount": 101,
+        "maxAmount": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderSec1213": true,
+        "maxSet": false,
+        "chargeAmount": 500,
+        "maxAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderSec1213": false,
+        "maxSet": true,
+        "chargeAmount": 80,
+        "maxAmount": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderSec1213": true,
+        "maxSet": true,
+        "chargeAmount": 0,
+        "maxAmount": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceUnderSec1213": true,
+        "maxSet": false,
+        "chargeAmount": 50,
+        "maxAmount": 100
+      },
+      "supports": false
+    }
+  ]
+}

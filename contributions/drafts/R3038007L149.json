@@ -1,0 +1,97 @@
+{
+  "source": "R3038007L149:7003461ae6ae61ed70c52e8af4c5e6261925e4f4e3c5e9dbd84414ba1ef33d9b",
+  "quote": "לא יבקש להצטרף לחברה אזורית אלא לאחר שקיבל את הסכמתם של הצרכנים שלהם הוא מספק את רוב כמות המים למטרת חקלאות",
+  "effect": "Such a water supplier may not request to join a regional company without its agricultural consumers' prior consent.",
+  "limits": "Covers only the request to join under §6ג(ד)(2). Assumes the supplier is within §6ג(ד)(1) scope, meaning a water or sewage supplier within a regional council's area. Treats 'most of the water supplied is for agriculture' as agriculturalWater * 2 > totalWater, using volumes of the same measure. Assumes agriculturalWater is part of totalWater (agriculturalWater <= totalWater); inputs violating this are excluded by the when clause. Treats the consent as a single Bool obtained before the request; the text does not say who must consent beyond the agricultural consumers, what form consent takes, or whether it can be withdrawn. Does not decide whether the regional company may admit the supplier once consent is given, nor how §6ג(ד)(1) council approval interacts with this bar. Other rules in the Act, including §6ג(ג) and the regulations under it, are omitted. A failed test leaves other grounds open.",
+  "facts": {
+    "regionalCouncilArea": "Bool",
+    "consumerConsent": "Bool",
+    "agriculturalWater": "Nat",
+    "totalWater": "Nat"
+  },
+  "when": "regionalCouncilArea and agriculturalWater <= totalWater and agriculturalWater * 2 > totalWater and not consumerConsent",
+  "requires": "totalWater > 0",
+  "examples": [
+    {
+      "input": {
+        "regionalCouncilArea": true,
+        "consumerConsent": false,
+        "agriculturalWater": 60,
+        "totalWater": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCouncilArea": true,
+        "consumerConsent": false,
+        "agriculturalWater": 51,
+        "totalWater": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCouncilArea": true,
+        "consumerConsent": false,
+        "agriculturalWater": 2,
+        "totalWater": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regionalCouncilArea": true,
+        "consumerConsent": false,
+        "agriculturalWater": 50,
+        "totalWater": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilArea": true,
+        "consumerConsent": true,
+        "agriculturalWater": 60,
+        "totalWater": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilArea": false,
+        "consumerConsent": false,
+        "agriculturalWater": 60,
+        "totalWater": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilArea": true,
+        "consumerConsent": false,
+        "agriculturalWater": 0,
+        "totalWater": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilArea": true,
+        "consumerConsent": false,
+        "agriculturalWater": 3,
+        "totalWater": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regionalCouncilArea": true,
+        "consumerConsent": false,
+        "agriculturalWater": 100,
+        "totalWater": 100
+      },
+      "supports": true
+    }
+  ]
+}

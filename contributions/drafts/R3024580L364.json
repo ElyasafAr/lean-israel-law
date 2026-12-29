@@ -1,0 +1,70 @@
+{
+  "source": "R3024580L364:a87b94324afca85f5f1667ef82add8f04f17325843b79315d381a5fcabacb8f8",
+  "quote": "צרכן הזכאי לגמלה לפי [[סעיף 2(א)(4) לחוק הבטחת הכנסה, התשמ\"א-1980]], ישלם תשלום מופחת בשיעור של 50% מהתעריף הביתי, בעד 400 הקוט\"ש הראשונים שצרך מדי חודש בשימוש ביתי בלבד",
+  "effect": "The consumer pays 50% of the home tariff on the first 400 kWh used monthly.",
+  "limits": "Covers only the default rate in subsection (א). Does not apply if the minister has set different rates or quantities under subsection (ב)(1); that case is modeled by the ministerChangedRule fact. Assumes the consumer is entitled to an income support benefit under section 2(a)(4) of the Income Support Law, and that entitlement is determined under that law, not here. Does not model the subsection (א1) extension for women aged 62 and over (years 2022 to 2025, now expired), the aggregate cap in subsection (ב)(2), proof of entitlement under subsection (ג), or billing mechanics. 'Home tariff' is taken as defined in the same subsection. The rule does not say what happens to consumption above 400 kWh beyond the default tariff; the effect states only the discount on the first 400 kWh. A failed test leaves other grounds open.",
+  "facts": {
+    "entitledToBenefit": "Bool",
+    "homeUseOnly": "Bool",
+    "ministerChangedRule": "Bool",
+    "monthlyKwh": "Nat"
+  },
+  "when": "entitledToBenefit and homeUseOnly and not ministerChangedRule and monthlyKwh > 0",
+  "requires": "entitledToBenefit",
+  "examples": [
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "homeUseOnly": true,
+        "ministerChangedRule": false,
+        "monthlyKwh": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "homeUseOnly": true,
+        "ministerChangedRule": false,
+        "monthlyKwh": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": false,
+        "homeUseOnly": true,
+        "ministerChangedRule": false,
+        "monthlyKwh": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "homeUseOnly": false,
+        "ministerChangedRule": false,
+        "monthlyKwh": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "homeUseOnly": true,
+        "ministerChangedRule": true,
+        "monthlyKwh": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entitledToBenefit": true,
+        "homeUseOnly": true,
+        "ministerChangedRule": false,
+        "monthlyKwh": 600
+      },
+      "supports": true
+    }
+  ]
+}

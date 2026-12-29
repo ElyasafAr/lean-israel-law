@@ -1,0 +1,88 @@
+{
+  "source": "R3038378L905:68581dafdadd161cb13352b16043f65949d24740498cb31e9e971a5312718a4a",
+  "quote": "לא מחק מידע פיננסי על אודות לקוח בתום שבע שנים מיום סיום מתן השירות",
+  "effect": "Failing to delete a customer's financial information at the end of seven years after service ended is an enumerated violation in Schedule 7, Part B, item 10.",
+  "limits": "The passage refers to section 27(c)(4), which is not reproduced here, so the deletion duty is taken as a given input (deletionDutyApplies) and not derived from that section. Assumes no exception applies, such as retention for legal proceedings or internal audit or supervision under section 27(c)(1) or a regulator's rule. Assumes 'at the end of seven years' means a count of at least 7 whole years since service ended, measured from the end of service. The separate seven-year limit in item 8 is not modeled. Does not model partial deletion, whether only some of the data was deleted, or whether the failure was intentional. A failed test leaves other grounds for the violation open. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "deletionDutyApplies": "Bool",
+    "serviceEnded": "Bool",
+    "yearsSinceServiceEnded": "Nat",
+    "dataDeleted": "Bool"
+  },
+  "when": "deletionDutyApplies and serviceEnded and not dataDeleted and yearsSinceServiceEnded >= 7",
+  "requires": "serviceEnded",
+  "examples": [
+    {
+      "input": {
+        "deletionDutyApplies": true,
+        "serviceEnded": true,
+        "yearsSinceServiceEnded": 7,
+        "dataDeleted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deletionDutyApplies": true,
+        "serviceEnded": true,
+        "yearsSinceServiceEnded": 6,
+        "dataDeleted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deletionDutyApplies": true,
+        "serviceEnded": true,
+        "yearsSinceServiceEnded": 12,
+        "dataDeleted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deletionDutyApplies": true,
+        "serviceEnded": true,
+        "yearsSinceServiceEnded": 7,
+        "dataDeleted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deletionDutyApplies": false,
+        "serviceEnded": true,
+        "yearsSinceServiceEnded": 9,
+        "dataDeleted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deletionDutyApplies": true,
+        "serviceEnded": false,
+        "yearsSinceServiceEnded": 0,
+        "dataDeleted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deletionDutyApplies": true,
+        "serviceEnded": true,
+        "yearsSinceServiceEnded": 3,
+        "dataDeleted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deletionDutyApplies": true,
+        "serviceEnded": false,
+        "yearsSinceServiceEnded": 7,
+        "dataDeleted": false
+      },
+      "supports": false
+    }
+  ]
+}

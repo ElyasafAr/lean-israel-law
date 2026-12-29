@@ -1,0 +1,71 @@
+{
+  "source": "R3085744L1182:fac2804abdf19362c07b923e6e183f7922bcfad26c7894368093a62345afa0bd",
+  "quote": "נתן בית המשפט צו לפירוק קרן, יקבע מועד לפירוק, ואולם מועד זה לא יהיה מוקדם משלושים ימים לאחר מתן הצו.",
+  "effect": "A court-ordered liquidation date falls at least 30 days after the order.",
+  "limits": "Covers only subsection (א), where a court has ordered liquidation of a fund. Does not cover liquidation without a court order under subsection (ב), which sets dates by reference to other sections. The 30 days is read as a lower bound only: the rule does not set an upper limit, and the court may choose a later date. Assumes days are counted as calendar days from the date of the order. Assumes the court-ordered case is the one the draft's facts describe. Section 107A allows the Minister of Finance to set earlier dates for exchange-traded (fund) liquidations by regulation; this draft does not account for those regulations. A failed test leaves other grounds open.",
+  "facts": {
+    "courtOrdered": "Bool",
+    "liquidationDateSet": "Bool",
+    "daysFromOrderToDate": "Nat"
+  },
+  "when": "courtOrdered and liquidationDateSet and daysFromOrderToDate >= 30",
+  "requires": "liquidationDateSet",
+  "examples": [
+    {
+      "input": {
+        "courtOrdered": true,
+        "liquidationDateSet": true,
+        "daysFromOrderToDate": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrdered": true,
+        "liquidationDateSet": true,
+        "daysFromOrderToDate": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrdered": true,
+        "liquidationDateSet": true,
+        "daysFromOrderToDate": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrdered": false,
+        "liquidationDateSet": true,
+        "daysFromOrderToDate": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrdered": true,
+        "liquidationDateSet": false,
+        "daysFromOrderToDate": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrdered": true,
+        "liquidationDateSet": true,
+        "daysFromOrderToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrdered": false,
+        "liquidationDateSet": true,
+        "daysFromOrderToDate": 10
+      },
+      "supports": false
+    }
+  ]
+}

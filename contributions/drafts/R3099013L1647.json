@@ -1,0 +1,163 @@
+{
+  "source": "R3099013L1647:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(ג) חלף המועד להגשת התנגדות כאמור בסעיף קטן (ב) ולא הוגשה התנגדות, ייווספו לסכום החוב, החל מאותו מועד ועד למועד התשלום בפועל, ריבית שקלית ודמי פיגורים; בסעיף קטן זה, \"החוב\" - סכום התביעה בתוספת ריבית שקלית.",
+  "effect": "לסכום החוב ייווספו ריבית שקלית ודמי פיגורים בעד היום הנבדק.",
+  "limits": "נבדק רק סעיף קטן (ג). billOrFixedSumClaim מציין שטר או תביעה על סכום קצוב שהוגשו לביצוע. objectionFiled מציין שהוגשה התנגדות עד המועד שנקבע לכך. testedDay הוא היום הנבדק, objectionDeadlineDay היום האחרון להגשת התנגדות, ו-paymentDay יום התשלום בפועל, או היום הנבדק אם טרם שולם, באותו מניין ימים. contractualInterest מציין שהוסכם על ריבית או פיצוי אחר על פיגור, ו-statutoryRemedy שהחיקוק שמכוחו הוגשה התביעה קובע סעד כזה או שולל הצמדה; אז חל סעיף קטן (ד). שיעור הריבית אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "billOrFixedSumClaim": "Bool",
+    "testedDay": "Nat",
+    "objectionDeadlineDay": "Nat",
+    "paymentDay": "Nat",
+    "objectionFiled": "Bool",
+    "contractualInterest": "Bool",
+    "statutoryRemedy": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "billOrFixedSumClaim and (testedDay > objectionDeadlineDay and testedDay <= paymentDay) and not objectionFiled and not contractualInterest and not statutoryRemedy and not otherArrangement",
+  "requires": "billOrFixedSumClaim",
+  "examples": [
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 201,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": false,
+        "statutoryRemedy": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": false,
+        "testedDay": 201,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": false,
+        "statutoryRemedy": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 201,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": true,
+        "contractualInterest": false,
+        "statutoryRemedy": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 201,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": true,
+        "statutoryRemedy": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 201,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": false,
+        "statutoryRemedy": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 201,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": false,
+        "statutoryRemedy": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 200,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": false,
+        "statutoryRemedy": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 202,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": false,
+        "statutoryRemedy": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 250,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": false,
+        "statutoryRemedy": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 251,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": false,
+        "statutoryRemedy": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "billOrFixedSumClaim": true,
+        "testedDay": 249,
+        "objectionDeadlineDay": 200,
+        "paymentDay": 250,
+        "objectionFiled": false,
+        "contractualInterest": false,
+        "statutoryRemedy": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

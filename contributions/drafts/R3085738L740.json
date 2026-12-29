@@ -1,0 +1,117 @@
+{
+  "source": "R3085738L740:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "ידחה המלווה, לבקשת מי שחייב לפרוע את ההלוואה (בסעיף זה - החייב), את מועדי פירעון ההלוואה לתקופה שביקש החייב, שלא תעלה על 12 חודשים ממועד הפטירה, ובלבד שהציג לפני המלווה תעודת פטירה.",
+  "effect": "The lender must defer the loan repayment dates for the period the obligor requests, capped at 12 months, after a customer's death.",
+  "limits": "Covers only the lender types listed in §44ד(א): a credit-license holder, a deposit-and-credit license holder, or a licensed credit-intermediation platform operator. Whether a loan is a 'housing loan' depends on the definition in §9א1(ד) of the Banking (Customer Service) Law, which is not reproduced here and is treated as an input. Assumes the deceased was the borrower. 'Obligor' (החייב) is whoever is obligated to repay, not necessarily an heir; the text does not say who qualifies. The 12-month cap is read as a limit on the requested deferral length; the text 'ממועד הפטירה' could also be read as measuring from death, and this draft does not resolve that. Omitted: §44ד(ב) (no collection of fees or default interest during deferral), §44ד(ג) (repayment options), §44ד(ד) (lender notice duty), and §44ד(ה) (no contracting out). Does not model whether a deferral request can be refused for other reasons. A failed test leaves other grounds open.",
+  "facts": {
+    "deathOccurred": "Bool",
+    "qualifyingLender": "Bool",
+    "housingLoan": "Bool",
+    "requestedByObligor": "Bool",
+    "deathCertificateShown": "Bool",
+    "requestedMonths": "Nat"
+  },
+  "when": "deathOccurred and qualifyingLender and housingLoan and requestedByObligor and deathCertificateShown and requestedMonths > 0 and requestedMonths <= 12",
+  "requires": "requestedMonths > 0",
+  "examples": [
+    {
+      "input": {
+        "deathOccurred": true,
+        "qualifyingLender": true,
+        "housingLoan": true,
+        "requestedByObligor": true,
+        "deathCertificateShown": true,
+        "requestedMonths": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deathOccurred": true,
+        "qualifyingLender": true,
+        "housingLoan": true,
+        "requestedByObligor": true,
+        "deathCertificateShown": true,
+        "requestedMonths": 12
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deathOccurred": true,
+        "qualifyingLender": true,
+        "housingLoan": true,
+        "requestedByObligor": true,
+        "deathCertificateShown": true,
+        "requestedMonths": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathOccurred": true,
+        "qualifyingLender": true,
+        "housingLoan": true,
+        "requestedByObligor": true,
+        "deathCertificateShown": true,
+        "requestedMonths": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathOccurred": true,
+        "qualifyingLender": true,
+        "housingLoan": true,
+        "requestedByObligor": true,
+        "deathCertificateShown": false,
+        "requestedMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathOccurred": true,
+        "qualifyingLender": true,
+        "housingLoan": false,
+        "requestedByObligor": true,
+        "deathCertificateShown": true,
+        "requestedMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathOccurred": true,
+        "qualifyingLender": false,
+        "housingLoan": true,
+        "requestedByObligor": true,
+        "deathCertificateShown": true,
+        "requestedMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathOccurred": true,
+        "qualifyingLender": true,
+        "housingLoan": true,
+        "requestedByObligor": false,
+        "deathCertificateShown": true,
+        "requestedMonths": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deathOccurred": false,
+        "qualifyingLender": true,
+        "housingLoan": true,
+        "requestedByObligor": true,
+        "deathCertificateShown": true,
+        "requestedMonths": 6
+      },
+      "supports": false
+    }
+  ]
+}

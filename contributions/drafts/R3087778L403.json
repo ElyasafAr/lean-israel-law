@@ -1,0 +1,106 @@
+{
+  "source": "R3087778L403:f6916e11d1494c9def6ad1d8980de21a38f2db0e8a8a560c05b57b6246b3f890",
+  "quote": "השאלון לא יכלול יותר מ-25 שאלות כולל שאלות משנה",
+  "effect": "The questionnaire exceeds the 25-question cap that applies to this case.",
+  "limits": "Assumes the questionnaire is one sent under §56(a) and that questions are counted including sub-questions, as the text says. The extended cap of 50 questions in §56(b) is treated as an exception: when it applies, this rule does not support the effect, and the rule does not test whether a questionnaire meets the 50 cap. The model treats the monetary remedy as a claim for money and reads the 2,500,000 NIS threshold as strictly greater than. The injury/road-accident category is modeled as a single Bool. The 30-day service window and the relevance requirement in §56(a) are not modeled. The rule does not say whether a court may vary the 25 cap by order, and this draft does not resolve that. The repealed subsection (ג) is ignored. Amendment tags are not modeled. For a nonmonetary remedy, a reported value of the matter in dispute alone does not establish that a monetary remedy was sought.",
+  "facts": {
+    "districtCourt": "Bool",
+    "monetaryRemedy": "Bool",
+    "claimNIS": "Nat",
+    "injuryOrRoadAccidentClaim": "Bool",
+    "questions": "Nat",
+    "questionnaireSent": "Bool"
+  },
+  "when": "not (districtCourt and ((monetaryRemedy and claimNIS > 2500000) or injuryOrRoadAccidentClaim)) and questions > 25 and questionnaireSent",
+  "requires": "questions > 25",
+  "examples": [
+    {
+      "input": {
+        "districtCourt": false,
+        "monetaryRemedy": true,
+        "claimNIS": 100000,
+        "injuryOrRoadAccidentClaim": false,
+        "questions": 26,
+        "questionnaireSent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtCourt": false,
+        "monetaryRemedy": true,
+        "claimNIS": 100000,
+        "injuryOrRoadAccidentClaim": false,
+        "questions": 25,
+        "questionnaireSent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "monetaryRemedy": true,
+        "claimNIS": 2500000,
+        "injuryOrRoadAccidentClaim": false,
+        "questions": 30,
+        "questionnaireSent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "monetaryRemedy": true,
+        "claimNIS": 3000000,
+        "injuryOrRoadAccidentClaim": false,
+        "questions": 30,
+        "questionnaireSent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "monetaryRemedy": false,
+        "claimNIS": 0,
+        "injuryOrRoadAccidentClaim": true,
+        "questions": 60,
+        "questionnaireSent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": false,
+        "monetaryRemedy": true,
+        "claimNIS": 100000,
+        "injuryOrRoadAccidentClaim": false,
+        "questions": 30,
+        "questionnaireSent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "districtCourt": false,
+        "monetaryRemedy": false,
+        "claimNIS": 0,
+        "injuryOrRoadAccidentClaim": true,
+        "questions": 30,
+        "questionnaireSent": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "districtCourt": true,
+        "monetaryRemedy": false,
+        "claimNIS": 3000000,
+        "injuryOrRoadAccidentClaim": false,
+        "questions": 30,
+        "questionnaireSent": true
+      },
+      "supports": true
+    }
+  ]
+}

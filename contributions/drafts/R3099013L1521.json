@@ -1,0 +1,71 @@
+{
+  "source": "R3099013L1521:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "סך כל החוב הפסוק או החובות הפסוקים במצטבר נגד החייב לטובת אותו זוכה אינו עולה על הסכום המרבי",
+  "effect": "The total judgment debt owed to this creditor passes the cap test in §78א(ג)(1)(ב).",
+  "limits": "Covers only the amount condition in §78א(ג)(1)(ב). The text's last clause counts amounts already collected under this section for the same creditor, so the total includes them; the draft follows that reading. The cap is 20,000 new shekels by default, but the Minister of Justice may change it under §78א(ט); the draft takes the cap as an input. Omitted: the other conditions in (ג)(1)(א) and (ג)–(ז), the creditor's enforcement-file requirement in (ג)(1), the bank order in (ב), the objection procedure in (ו), and the court's power to order repayment in (ח). Assumes the creditor is a creditor of a deceased debtor, as the subsection requires. A failed test leaves other grounds open.",
+  "facts": {
+    "creditorOfDeceased": "Bool",
+    "totalJudgmentDebtNIS": "Nat",
+    "capNIS": "Nat"
+  },
+  "when": "creditorOfDeceased and totalJudgmentDebtNIS <= capNIS",
+  "requires": "creditorOfDeceased",
+  "examples": [
+    {
+      "input": {
+        "creditorOfDeceased": true,
+        "totalJudgmentDebtNIS": 15000,
+        "capNIS": 20000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOfDeceased": true,
+        "totalJudgmentDebtNIS": 20000,
+        "capNIS": 20000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOfDeceased": true,
+        "totalJudgmentDebtNIS": 20001,
+        "capNIS": 20000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorOfDeceased": false,
+        "totalJudgmentDebtNIS": 5000,
+        "capNIS": 20000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorOfDeceased": true,
+        "totalJudgmentDebtNIS": 25000,
+        "capNIS": 30000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "creditorOfDeceased": true,
+        "totalJudgmentDebtNIS": 30000,
+        "capNIS": 20000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "creditorOfDeceased": false,
+        "totalJudgmentDebtNIS": 30000,
+        "capNIS": 20000
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "source": "R3099013L169:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "לא תוגש בקשה לביצוע פסק דין כאמור בסעיף קטן (א) אלא לאחר שחלף המועד שנקבע בפסק הדין לביצועו, ואם לא נקבע מועד כאמור - לאחר שחלפו 30 ימים מיום מתן פסק הדין",
+  "effect": "The enforcement request is not premature under the general timing rule of subsection (ב).",
+  "limits": "Covers only the general timing rule in section 6(ב) for filing an enforcement request on a judgment. Assumes the judgment was given and the request goes to an enforcement office under 6(א). If the judgment set a date, that date governs and the 30-day fallback is not used. If the judgment was given without the debtor present and the creditor had to serve it, the 30 days run from service, and the model's daysSinceJudgment fact must be the days counted from service in that case. Omitted exceptions: 6(ב1) lets the registrar allow an earlier filing when no date was set; 6(ג) lets a maintenance (alimony) judgment be filed before 30 days; 6(ג1) lets an eviction judgment be filed after 15 days. Also omitted: 6(ב2) interest rules for filings a year late, and 6(ד) identity-match and population-register conditions, which can still bar a request. A passing test shows only the timing condition, not that the request is admissible overall. The text was taken from the pinned revision and may have been amended since.",
+  "facts": {
+    "judgmentGiven": "Bool",
+    "deadlineSet": "Bool",
+    "deadlinePassed": "Bool",
+    "daysSinceJudgment": "Nat"
+  },
+  "when": "(judgmentGiven and deadlineSet and deadlinePassed) or (judgmentGiven and not deadlineSet and daysSinceJudgment >= 30)",
+  "requires": "judgmentGiven",
+  "examples": [
+    {
+      "input": {
+        "judgmentGiven": true,
+        "deadlineSet": true,
+        "deadlinePassed": true,
+        "daysSinceJudgment": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentGiven": true,
+        "deadlineSet": true,
+        "deadlinePassed": false,
+        "daysSinceJudgment": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentGiven": true,
+        "deadlineSet": false,
+        "deadlinePassed": false,
+        "daysSinceJudgment": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentGiven": true,
+        "deadlineSet": false,
+        "deadlinePassed": false,
+        "daysSinceJudgment": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentGiven": true,
+        "deadlineSet": false,
+        "deadlinePassed": false,
+        "daysSinceJudgment": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentGiven": false,
+        "deadlineSet": false,
+        "deadlinePassed": false,
+        "daysSinceJudgment": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "judgmentGiven": true,
+        "deadlineSet": true,
+        "deadlinePassed": true,
+        "daysSinceJudgment": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "judgmentGiven": true,
+        "deadlineSet": true,
+        "deadlinePassed": false,
+        "daysSinceJudgment": 31
+      },
+      "supports": false
+    }
+  ]
+}

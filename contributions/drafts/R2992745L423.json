@@ -1,0 +1,88 @@
+{
+  "source": "R2992745L423:c9650881671075b4cfb543ee0e0dac7f7090462ade0bcf5228e6ee319bc443a6",
+  "quote": "יודיע מנהל הבחירות, לא יאוחר מהיום ה-30 שלפני יום הבחירות, לבא כוח הרשימה ולממלא מקומו על הליקוי, והם רשאים לתקן את הליקוי לא יאוחר מהיום ה-28 שלפני יום הבחירות.",
+  "effect": "A defect in a list filed not under this chapter can be corrected by the list if the election administrator notified it at least 30 days before the election, the correction is made at least 28 days before the election, and the defect is not a non-curable defect under §40א.",
+  "limits": "Assumes the defect falls within the 'filed not under this chapter' category and that the notice and correction deadlines are counted as days before election day (lead days). The effect is conditional on the 40א exclusion, which the facts must classify correctly; the eight non-curable defects in §40א are not modeled individually. Does not model §40(b), which allows changing the identity of the body in defects under §40א(4) or (5), so a failed test here does not rule that alternative route out. Does not model what happens if the notice is late or the correction is missed beyond the stated deadline, and does not model §41 approval after correction. The source text was taken from the pinned revision 2992745 and the facts are assumed to be accurately determined from the case.",
+  "facts": {
+    "listFiledNotPerChapter": "Bool",
+    "nonCurableDefect": "Bool",
+    "noticeLead": "Nat",
+    "correctionLead": "Nat"
+  },
+  "when": "listFiledNotPerChapter and not nonCurableDefect and noticeLead >= 30 and correctionLead >= 28",
+  "requires": "listFiledNotPerChapter",
+  "examples": [
+    {
+      "input": {
+        "listFiledNotPerChapter": true,
+        "nonCurableDefect": false,
+        "noticeLead": 30,
+        "correctionLead": 28
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listFiledNotPerChapter": true,
+        "nonCurableDefect": false,
+        "noticeLead": 31,
+        "correctionLead": 29
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listFiledNotPerChapter": true,
+        "nonCurableDefect": false,
+        "noticeLead": 40,
+        "correctionLead": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listFiledNotPerChapter": true,
+        "nonCurableDefect": false,
+        "noticeLead": 29,
+        "correctionLead": 28
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFiledNotPerChapter": true,
+        "nonCurableDefect": false,
+        "noticeLead": 30,
+        "correctionLead": 27
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFiledNotPerChapter": true,
+        "nonCurableDefect": true,
+        "noticeLead": 30,
+        "correctionLead": 28
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFiledNotPerChapter": false,
+        "nonCurableDefect": false,
+        "noticeLead": 30,
+        "correctionLead": 28
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listFiledNotPerChapter": true,
+        "nonCurableDefect": false,
+        "noticeLead": 25,
+        "correctionLead": 25
+      },
+      "supports": false
+    }
+  ]
+}

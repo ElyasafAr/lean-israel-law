@@ -1,0 +1,87 @@
+{
+  "source": "R2970724L599:34380313113ed41466d0b6650ce2492056644017579c1d1c60d9d443c3dee60f",
+  "quote": "זכאי בעל הבית לחלק מחלקו לפי חוק זה בדמי המפתח העשויים לינתן בעד בית העסק",
+  "effect": "The landlord is entitled to a proportional share of key money for this partner change.",
+  "limits": "Covers only a tenant that is a partnership of business premises. Companies fall under §120 and residential premises are outside this rule. Requires that a partner was replaced and that the transfer was not by inheritance. The threshold is more than 50% of partnership profit rights, measured as a percentage. Does not model §122 (aggregating transfers within two years), §123 (court fixing the amount if no agreement), or §124 (holding period). Does not calculate the amount, and does not decide whether any key money is actually payable for the premises. Assumes the definitions in §1 apply. The Hebrew text contains the typo 'לינתן' which is preserved in the quote. A failed test leaves other grounds open.",
+  "facts": {
+    "tenantIsPartnership": "Bool",
+    "businessPremises": "Bool",
+    "partnerChanged": "Bool",
+    "byInheritance": "Bool",
+    "transferredPercent": "Nat"
+  },
+  "when": "tenantIsPartnership and businessPremises and partnerChanged and not byInheritance and transferredPercent > 50",
+  "requires": "tenantIsPartnership",
+  "examples": [
+    {
+      "input": {
+        "tenantIsPartnership": true,
+        "businessPremises": true,
+        "partnerChanged": true,
+        "byInheritance": false,
+        "transferredPercent": 51
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantIsPartnership": true,
+        "businessPremises": true,
+        "partnerChanged": true,
+        "byInheritance": false,
+        "transferredPercent": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantIsPartnership": true,
+        "businessPremises": true,
+        "partnerChanged": true,
+        "byInheritance": false,
+        "transferredPercent": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tenantIsPartnership": true,
+        "businessPremises": true,
+        "partnerChanged": true,
+        "byInheritance": true,
+        "transferredPercent": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantIsPartnership": false,
+        "businessPremises": true,
+        "partnerChanged": true,
+        "byInheritance": false,
+        "transferredPercent": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantIsPartnership": true,
+        "businessPremises": false,
+        "partnerChanged": true,
+        "byInheritance": false,
+        "transferredPercent": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tenantIsPartnership": true,
+        "businessPremises": true,
+        "partnerChanged": false,
+        "byInheritance": false,
+        "transferredPercent": 60
+      },
+      "supports": false
+    }
+  ]
+}

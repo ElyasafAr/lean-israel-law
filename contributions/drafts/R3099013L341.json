@@ -1,0 +1,97 @@
+{
+  "source": "R3099013L341:064fa9183d27e02699a885c507deef62fa09332c208d41a8cb56e536c4dde160",
+  "quote": "(ה)(1) לא יצווה רשם ההוצאה לפועל כאמור בסעיף קטן (א) או (ג) אם סך החובות הפסוקים בתיקי ההוצאה לפועל של החייב קטן מ-50,000 שקלים חדשים.\n:: (2) ניתן צו כאמור בסעיף קטן (א) או (ג) וסך החובות הפסוקים בתיקי ההוצאה לפועל של החייב פחת מ-40,000 שקלים חדשים, יבטל רשם ההוצאה לפועל את הצו האמור לפי בקשת החייב.\n:: (3) הוראות פסקאות (1) ו-(2) לא יחולו על חוב מזונות, והסכומים בתיקים בשל חוב כאמור לא יובאו בחשבון במניין החובות לעניין סעיף קטן זה.",
+  "effect": "על רשם ההוצאה לפועל לבטל את הצו.",
+  "limits": "נבדקת רק פסקה (2) שבסעיף קטן (ה), יחד עם פסקה (3). orderInForce מציין שצו לפי סעיף קטן (א) או (ג), על עיכוב יציאה או על התנייתה בערובה, ניתן ועודנו בתוקף. debtorRequestedCancellation מציין שהחייב ביקש את הביטול. totalDebtsAgorot הוא סך החובות הפסוקים בתיקי ההוצאה לפועל של החייב, באגורות ובלי חובות מזונות, לאחר שפחת; הסף הוא פחות מ-40,000 שקלים חדשים. orderForMaintenanceDebt מציין שהצו ניתן בשל חוב מזונות, שהפסקה אינה חלה עליו. ביטול לפי סעיף קטן (ג1) אינו נבדק. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "orderInForce": "Bool",
+    "debtorRequestedCancellation": "Bool",
+    "totalDebtsAgorot": "Nat",
+    "orderForMaintenanceDebt": "Bool",
+    "otherArrangement": "Bool"
+  },
+  "when": "orderInForce and debtorRequestedCancellation and (totalDebtsAgorot < 4000000) and not orderForMaintenanceDebt and not otherArrangement",
+  "requires": "orderInForce",
+  "examples": [
+    {
+      "input": {
+        "orderInForce": true,
+        "debtorRequestedCancellation": true,
+        "totalDebtsAgorot": 3999999,
+        "orderForMaintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "orderInForce": false,
+        "debtorRequestedCancellation": true,
+        "totalDebtsAgorot": 3999999,
+        "orderForMaintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "debtorRequestedCancellation": false,
+        "totalDebtsAgorot": 3999999,
+        "orderForMaintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "debtorRequestedCancellation": true,
+        "totalDebtsAgorot": 3999999,
+        "orderForMaintenanceDebt": true,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "debtorRequestedCancellation": true,
+        "totalDebtsAgorot": 3999999,
+        "orderForMaintenanceDebt": false,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "debtorRequestedCancellation": true,
+        "totalDebtsAgorot": 4000000,
+        "orderForMaintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "debtorRequestedCancellation": true,
+        "totalDebtsAgorot": 4000001,
+        "orderForMaintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "orderInForce": true,
+        "debtorRequestedCancellation": true,
+        "totalDebtsAgorot": 0,
+        "orderForMaintenanceDebt": false,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

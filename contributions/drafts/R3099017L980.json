@@ -1,0 +1,79 @@
+{
+  "source": "R3099017L980:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "לא טען המפר את טענותיו לפי הוראות [[סעיף 109ב2]], בתוך 45 ימים מיום שנמסרה לו ההודעה על כוונת חיוב, או בתוך תקופה ארוכה יותר שנקבעה לפי [[הסעיף האמור]], יראו הודעה זו, בתום התקופה האמורה, כדרישת תשלום שנמסרה למפר במועד האמור.",
+  "effect": "A notice of intent to charge that the violator did not answer within the argument period is deemed a payment demand at the end of that period.",
+  "limits": "Assumes the notice is a valid notice of intent under §109ב1 and was delivered on a known date. Day counting is assumed to run from delivery; the rule does not say whether the delivery day itself counts. The extension is assumed to be granted under §109ב2 and to be recorded as extensionDays (0 or 30 in that section). The rule does not address whether the violator's arguments were made in writing or orally, or whether arguments were timely but incomplete; argumentsMade is treated as a single Bool. The rule does not state the amount of the penalty (see §109ה) or the payment deadline (see §109ה1). The deemed date is treated as the end of the period, not the date of any later delivery. Other paths to a payment demand (section 109ב3(ב)(1) direct demands) are not covered. A failed test would leave the other grounds open.",
+  "facts": {
+    "noticeOfIntent": "Bool",
+    "argumentsMade": "Bool",
+    "extensionDays": "Nat",
+    "daysSinceNotice": "Nat"
+  },
+  "when": "noticeOfIntent and not argumentsMade and daysSinceNotice >= extensionDays + 45",
+  "requires": "daysSinceNotice >= 45",
+  "examples": [
+    {
+      "input": {
+        "noticeOfIntent": true,
+        "argumentsMade": false,
+        "extensionDays": 0,
+        "daysSinceNotice": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeOfIntent": true,
+        "argumentsMade": false,
+        "extensionDays": 0,
+        "daysSinceNotice": 44
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntent": true,
+        "argumentsMade": false,
+        "extensionDays": 30,
+        "daysSinceNotice": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntent": true,
+        "argumentsMade": false,
+        "extensionDays": 30,
+        "daysSinceNotice": 75
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeOfIntent": true,
+        "argumentsMade": true,
+        "extensionDays": 0,
+        "daysSinceNotice": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntent": false,
+        "argumentsMade": false,
+        "extensionDays": 0,
+        "daysSinceNotice": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeOfIntent": true,
+        "argumentsMade": false,
+        "extensionDays": 0,
+        "daysSinceNotice": 46
+      },
+      "supports": true
+    }
+  ]
+}

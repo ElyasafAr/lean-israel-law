@@ -1,0 +1,79 @@
+{
+  "source": "R3099011L1257:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "שיעור הרזרבה הכללית לא יפחת מאחוז אחד מסך הסכום הנקוב כהוצאה בתקציב השנתי של העירייה",
+  "effect": "The general reserve meets the statutory one-percent minimum of total budgeted expenses.",
+  "limits": "Applies only to a solid municipality (עירייה איתנה), whose definition is in other sections not in this passage; the test takes that status as an input. Assumes the reserve is a separate budget line as §208א(a) requires. Reads 'סך הסכום הנקוב כהוצאה בתקציב השנתי' as the total of expenses stated in the annual budget. Uses whole shekels with exact integer comparison and no rounding rule. Does not model the council-approval limit on transfers out of the reserve (§208א(b)), the quarterly transfer exception (§208א(c)), or the cross-references to §§210 and 211. Does not decide the case of a zero-expense budget, which is excluded. A failed test does not show the budget is invalid under other sections.",
+  "facts": {
+    "isSolidMunicipality": "Bool",
+    "generalReserve": "Nat",
+    "budgetedExpenses": "Nat"
+  },
+  "when": "isSolidMunicipality and budgetedExpenses > 0 and generalReserve * 100 >= budgetedExpenses",
+  "requires": "isSolidMunicipality",
+  "examples": [
+    {
+      "input": {
+        "isSolidMunicipality": true,
+        "generalReserve": 100,
+        "budgetedExpenses": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSolidMunicipality": true,
+        "generalReserve": 99,
+        "budgetedExpenses": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSolidMunicipality": true,
+        "generalReserve": 150,
+        "budgetedExpenses": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSolidMunicipality": true,
+        "generalReserve": 1,
+        "budgetedExpenses": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSolidMunicipality": true,
+        "generalReserve": 0,
+        "budgetedExpenses": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSolidMunicipality": false,
+        "generalReserve": 100,
+        "budgetedExpenses": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSolidMunicipality": false,
+        "generalReserve": 0,
+        "budgetedExpenses": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSolidMunicipality": true,
+        "generalReserve": 0,
+        "budgetedExpenses": 500
+      },
+      "supports": false
+    }
+  ]
+}

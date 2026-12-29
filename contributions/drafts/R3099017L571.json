@@ -1,0 +1,79 @@
+{
+  "source": "R3099017L571:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "החברה בנותנה את השירותים הכספיים אינה רשאית לתת אשראי או להתיר משיכת יתר מהחשבונות המתנהלים בחברה הבת.",
+  "effect": "The company giving financial services may not grant credit or permit overdraft on accounts managed in its subsidiary.",
+  "limits": "Covers only the pre-effective-date wording of section 88D, as pinned at lines 571-573 (the 'החל מהמועד הקובע' paragraph at line 573 is a separate rule, which applies once effectiveDateReached is true and is not modeled here). The effective date itself is an external input, not in this passage. Assumes the company is the licensee actually giving the financial services. Does not define 'אשראי' or 'משיכת יתר', does not address credit granted through third parties, exemptions, or sanctions, and does not address credit on accounts held directly by the company (outside this text). Facts are treated as already correctly classified.",
+  "facts": {
+    "companyGivesServices": "Bool",
+    "grantsCreditOrOverdraft": "Bool",
+    "accountInSubsidiary": "Bool",
+    "effectiveDateReached": "Bool"
+  },
+  "when": "companyGivesServices and grantsCreditOrOverdraft and accountInSubsidiary and not effectiveDateReached",
+  "requires": "grantsCreditOrOverdraft",
+  "examples": [
+    {
+      "input": {
+        "companyGivesServices": true,
+        "grantsCreditOrOverdraft": true,
+        "accountInSubsidiary": true,
+        "effectiveDateReached": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyGivesServices": false,
+        "grantsCreditOrOverdraft": true,
+        "accountInSubsidiary": true,
+        "effectiveDateReached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyGivesServices": true,
+        "grantsCreditOrOverdraft": false,
+        "accountInSubsidiary": true,
+        "effectiveDateReached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyGivesServices": true,
+        "grantsCreditOrOverdraft": true,
+        "accountInSubsidiary": false,
+        "effectiveDateReached": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyGivesServices": true,
+        "grantsCreditOrOverdraft": true,
+        "accountInSubsidiary": true,
+        "effectiveDateReached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyGivesServices": true,
+        "grantsCreditOrOverdraft": true,
+        "accountInSubsidiary": true,
+        "effectiveDateReached": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyGivesServices": false,
+        "grantsCreditOrOverdraft": false,
+        "accountInSubsidiary": false,
+        "effectiveDateReached": false
+      },
+      "supports": false
+    }
+  ]
+}

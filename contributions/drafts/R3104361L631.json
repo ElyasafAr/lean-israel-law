@@ -1,0 +1,79 @@
+{
+  "source": "R3104361L631:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "לא ייתן הנגיד רישיון נותן שירותי תשלום יציבותי לפי הוראות סעיף קטן (א), אלא אם כן מבקש הרישיון הוא חברה שהון המניות המונפק והנפרע שלו אינו פחות מהסכום שקבע הנגיד",
+  "effect": "The Governor may not grant a stability payment-services license to this applicant.",
+  "limits": "Covers only the bar in subsection (ב) on granting a stability license under subsection (א). The threshold amount is set by the Governor by order with the approval of the Minister of Finance and the Knesset Finance Committee; this draft treats requiredCapital as a given number and does not model the order. Assumes paidUpCapital means the issued and paid-up share capital and that the applicant's company status is established. Section 7(ג) is applied with modifications, which may add conditions not modeled here. The rule says nothing about the Governor's discretion under subsection (א) to grant a license when the bar does not apply, so a failed test does not show that a license would be granted. Other statutory grounds for refusal are not modeled.",
+  "facts": {
+    "stabilityLicenseSought": "Bool",
+    "applicantIsCompany": "Bool",
+    "paidUpCapital": "Nat",
+    "requiredCapital": "Nat"
+  },
+  "when": "stabilityLicenseSought and (not applicantIsCompany or paidUpCapital < requiredCapital)",
+  "requires": "stabilityLicenseSought",
+  "examples": [
+    {
+      "input": {
+        "stabilityLicenseSought": true,
+        "applicantIsCompany": true,
+        "paidUpCapital": 5,
+        "requiredCapital": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stabilityLicenseSought": true,
+        "applicantIsCompany": true,
+        "paidUpCapital": 4,
+        "requiredCapital": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stabilityLicenseSought": true,
+        "applicantIsCompany": false,
+        "paidUpCapital": 10,
+        "requiredCapital": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "stabilityLicenseSought": true,
+        "applicantIsCompany": true,
+        "paidUpCapital": 6,
+        "requiredCapital": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stabilityLicenseSought": false,
+        "applicantIsCompany": false,
+        "paidUpCapital": 0,
+        "requiredCapital": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stabilityLicenseSought": true,
+        "applicantIsCompany": true,
+        "paidUpCapital": 0,
+        "requiredCapital": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "stabilityLicenseSought": true,
+        "applicantIsCompany": false,
+        "paidUpCapital": 0,
+        "requiredCapital": 0
+      },
+      "supports": true
+    }
+  ]
+}

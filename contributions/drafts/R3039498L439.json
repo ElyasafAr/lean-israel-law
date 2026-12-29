@@ -1,0 +1,97 @@
+{
+  "source": "R3039498L439:b3dd37c2e09fc44fde526e2a30ecbd19ff76b51cb2245c9d7e7e6d3e5ecd5982",
+  "quote": "נותן אשראי שקיבל דוח אשראי לשם התקשרות בעסקת אשראי עם לקוח, או שקיבל דוח אשראי לשם הבטחת קיום תנאי עסקת אשראי שהתקשר בה ושינה לרעה את תנאי עסקת האשראי של לקוח, יודיע על כך מיד ללקוח וימסור לו את פרטי לשכת האשראי שממנה קיבל את דוח האשראי.",
+  "effect": "The credit provider must notify the customer immediately and give the customer the details of the credit bureau that issued the report.",
+  "limits": "Applies to the undated version of §31(א) that is in force before 26.7.2027, taken from the pinned line 440. The later dated version (line 441), which adds notice to a related party of an individual, is not modeled. Subsection (ב) lets the Minister, with the Committee's approval, set further delivery rules and conditions. These are not modeled and may change the duty. 'נותן אשראי' (credit provider) and 'לקוח' (customer) are defined terms elsewhere in the Act; the definitions are assumed, not checked. 'מיד' (immediately) is not quantified, so the test does not decide timing. The second branch reads 'שינה לרעה את תנאי עסקת האשראי' as a real adverse change to terms; the test treats termsWorsened as given. The rule does not say what happens if the customer already knows the bureau details; this is not modeled. A failed test leaves other grounds open.",
+  "facts": {
+    "providesCredit": "Bool",
+    "receivedBureauReport": "Bool",
+    "forNewDeal": "Bool",
+    "forSecuredDeal": "Bool",
+    "termsWorsened": "Bool"
+  },
+  "when": "providesCredit and receivedBureauReport and (forNewDeal or (forSecuredDeal and termsWorsened))",
+  "requires": "providesCredit",
+  "examples": [
+    {
+      "input": {
+        "providesCredit": true,
+        "receivedBureauReport": true,
+        "forNewDeal": true,
+        "forSecuredDeal": false,
+        "termsWorsened": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesCredit": false,
+        "receivedBureauReport": true,
+        "forNewDeal": true,
+        "forSecuredDeal": false,
+        "termsWorsened": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesCredit": true,
+        "receivedBureauReport": false,
+        "forNewDeal": false,
+        "forSecuredDeal": false,
+        "termsWorsened": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesCredit": true,
+        "receivedBureauReport": true,
+        "forNewDeal": false,
+        "forSecuredDeal": true,
+        "termsWorsened": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesCredit": true,
+        "receivedBureauReport": true,
+        "forNewDeal": false,
+        "forSecuredDeal": true,
+        "termsWorsened": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesCredit": true,
+        "receivedBureauReport": true,
+        "forNewDeal": true,
+        "forSecuredDeal": true,
+        "termsWorsened": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesCredit": true,
+        "receivedBureauReport": true,
+        "forNewDeal": false,
+        "forSecuredDeal": false,
+        "termsWorsened": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesCredit": true,
+        "receivedBureauReport": false,
+        "forNewDeal": true,
+        "forSecuredDeal": false,
+        "termsWorsened": false
+      },
+      "supports": false
+    }
+  ]
+}

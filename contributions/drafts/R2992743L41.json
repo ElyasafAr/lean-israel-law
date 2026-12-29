@@ -1,0 +1,107 @@
+{
+  "source": "R2992743L41:b33008d44dcd355a6b9c5886c503e469ad5bb57b72f8276565e4b8dd6818f250",
+  "quote": "רשאי מי שהציע את מועמדותו, בכפוף להוראות סעיף קטן (ב), להציע מועמד אחר במקומו, לא יאוחר מהיום העשירי שלאחר פטירת המועמד",
+  "effect": "The individual who proposed a deceased head-of-authority candidate may propose a replacement within ten days of the death, when the candidate was not nominated by a voter group.",
+  "limits": "Reads 'מי שהציע את מועמדותו' as the single individual who proposed the candidacy; §6א(ב) governs group-nominated candidates and is excluded here. Assumes the day count runs from the date of death and that day 10 is inclusive. Does not model the filing requirements of §6א(ג) (form, time, place, election administrator). Does not model the effect of §6ב or §6ג on the election date or on list placement. Does not decide whether the replacement is otherwise eligible. A failed test leaves the other nomination routes open. A negative example with inconsistent inputs tests rejection of that record. It does not establish a legal outcome for those facts.",
+  "facts": {
+    "candidateWasProposed": "Bool",
+    "candidateDied": "Bool",
+    "nominatedByGroup": "Bool",
+    "actorIsOriginalProposer": "Bool",
+    "daysSinceDeath": "Nat"
+  },
+  "when": "candidateWasProposed and candidateDied and not nominatedByGroup and actorIsOriginalProposer and daysSinceDeath <= 10",
+  "requires": "candidateDied",
+  "examples": [
+    {
+      "input": {
+        "candidateWasProposed": true,
+        "candidateDied": true,
+        "nominatedByGroup": false,
+        "actorIsOriginalProposer": true,
+        "daysSinceDeath": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateWasProposed": true,
+        "candidateDied": true,
+        "nominatedByGroup": false,
+        "actorIsOriginalProposer": true,
+        "daysSinceDeath": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateWasProposed": true,
+        "candidateDied": true,
+        "nominatedByGroup": false,
+        "actorIsOriginalProposer": true,
+        "daysSinceDeath": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateWasProposed": true,
+        "candidateDied": true,
+        "nominatedByGroup": false,
+        "actorIsOriginalProposer": true,
+        "daysSinceDeath": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateWasProposed": true,
+        "candidateDied": true,
+        "nominatedByGroup": true,
+        "actorIsOriginalProposer": true,
+        "daysSinceDeath": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateWasProposed": true,
+        "candidateDied": true,
+        "nominatedByGroup": false,
+        "actorIsOriginalProposer": false,
+        "daysSinceDeath": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateWasProposed": true,
+        "candidateDied": false,
+        "nominatedByGroup": false,
+        "actorIsOriginalProposer": true,
+        "daysSinceDeath": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateWasProposed": false,
+        "candidateDied": true,
+        "nominatedByGroup": false,
+        "actorIsOriginalProposer": false,
+        "daysSinceDeath": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateWasProposed": false,
+        "candidateDied": true,
+        "nominatedByGroup": false,
+        "actorIsOriginalProposer": true,
+        "daysSinceDeath": 5
+      },
+      "supports": false
+    }
+  ]
+}

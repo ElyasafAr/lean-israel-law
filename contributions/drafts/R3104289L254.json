@@ -1,0 +1,87 @@
+{
+  "source": "R3104289L254:56a05fac943aba449f746a4d28cfc7a2099daece086123f79801de4cda2af370",
+  "quote": "הוועד הפועל רשאי, בהחלטה מנומקת בכתב, לקבוע כי בוועדת תקינה מסוימת",
+  "effect": "The Executive Committee may exempt a standards committee from the listed requirements.",
+  "limits": "Covers only the exemption power in section 3כה(א) for a standards committee. The listed sections (3טז, 3יט, 3כ(א), 3כב, 3כג, 3כד) are not checked against the rest of the Act. 'Reasoned in writing' and 'convinced no harm' are treated as Bool inputs; the test does not judge whether reasons are adequate or the conviction is sound. Representative right is a Bool for the bodies in 3טז(א) being allowed to appoint a member; who those bodies are is not modeled. The veto in 3כה(ד) is simplified to one Bool for an objection by the chair, the supervisor, or a Treasury employee serving on the board; the rule that the objection must follow a conviction of harm is not modeled. Quorum, the procedure in 3כה(ב), the publication duty, and the partial exemption in 3כה(ג) are omitted. Votes are counted as members voting for the decision. Assumes the committee falls within the Act's scope.",
+  "facts": {
+    "reasonedInWriting": "Bool",
+    "noHarmFound": "Bool",
+    "votesFor": "Nat",
+    "representativeRight": "Bool",
+    "objectionRecorded": "Bool"
+  },
+  "when": "reasonedInWriting and noHarmFound and votesFor >= 8 and representativeRight and not objectionRecorded",
+  "requires": "votesFor >= 8",
+  "examples": [
+    {
+      "input": {
+        "reasonedInWriting": true,
+        "noHarmFound": true,
+        "votesFor": 8,
+        "representativeRight": true,
+        "objectionRecorded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reasonedInWriting": true,
+        "noHarmFound": true,
+        "votesFor": 7,
+        "representativeRight": true,
+        "objectionRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonedInWriting": true,
+        "noHarmFound": true,
+        "votesFor": 10,
+        "representativeRight": true,
+        "objectionRecorded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reasonedInWriting": false,
+        "noHarmFound": true,
+        "votesFor": 9,
+        "representativeRight": true,
+        "objectionRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonedInWriting": true,
+        "noHarmFound": false,
+        "votesFor": 9,
+        "representativeRight": true,
+        "objectionRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonedInWriting": true,
+        "noHarmFound": true,
+        "votesFor": 9,
+        "representativeRight": false,
+        "objectionRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonedInWriting": true,
+        "noHarmFound": true,
+        "votesFor": 9,
+        "representativeRight": true,
+        "objectionRecorded": true
+      },
+      "supports": false
+    }
+  ]
+}

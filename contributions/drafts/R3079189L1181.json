@@ -1,0 +1,106 @@
+{
+  "source": "R3079189L1181:cfd17fd384ee48eddc8115afece8bf6eb04913382c56dc811d48b987e1158e42",
+  "quote": "ובלבד שסכום כרית הביטחון הכללית לא יעלה על הנמוך מבין אלה:",
+  "effect": "The general cushion total may not exceed the combined actuarial deficit of the funds.",
+  "limits": "Covers only the lesser-of cap in §78טו1(ב): the cushion total may not exceed the lower of the statutory maximum (§78טו1(ד)/(ה), modeled as maxCap) and the combined actuarial deficit (§78טו1(ב)(2), modeled as deficitSum). The effect is the deficit half. Assumes the cushion total was computed under §78טו1(ג) and that the deficit sum excludes cushion-funded amounts, as the same clause requires. Reads 'lesser of' literally as a minimum. The maximum itself is not derived from §78טו1(ד)/(ה) here; maxCap is an input. Does not model §78טו1(ו)-(ח), the surplus rule, or the 11.8% mechanism in (ה)(2). Based on the pinned excerpt lines 1181-1183; the rest of the section text came from the packet and was not checked line by line against the pinned file beyond line 1206.",
+  "facts": {
+    "capApplied": "Bool",
+    "cushionTotal": "Nat",
+    "maxCap": "Nat",
+    "deficitSum": "Nat"
+  },
+  "when": "capApplied and cushionTotal <= maxCap and cushionTotal <= deficitSum",
+  "requires": "cushionTotal <= maxCap",
+  "examples": [
+    {
+      "input": {
+        "capApplied": true,
+        "cushionTotal": 50,
+        "maxCap": 100,
+        "deficitSum": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "capApplied": true,
+        "cushionTotal": 90,
+        "maxCap": 100,
+        "deficitSum": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "capApplied": true,
+        "cushionTotal": 80,
+        "maxCap": 100,
+        "deficitSum": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "capApplied": false,
+        "cushionTotal": 90,
+        "maxCap": 100,
+        "deficitSum": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "capApplied": true,
+        "cushionTotal": 0,
+        "maxCap": 100,
+        "deficitSum": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "capApplied": true,
+        "cushionTotal": 40,
+        "maxCap": 50,
+        "deficitSum": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "capApplied": true,
+        "cushionTotal": 30,
+        "maxCap": 50,
+        "deficitSum": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "capApplied": true,
+        "cushionTotal": 60,
+        "maxCap": 50,
+        "deficitSum": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "capApplied": true,
+        "cushionTotal": 80,
+        "maxCap": 80,
+        "deficitSum": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "capApplied": false,
+        "cushionTotal": 50,
+        "maxCap": 100,
+        "deficitSum": 80
+      },
+      "supports": false
+    }
+  ]
+}

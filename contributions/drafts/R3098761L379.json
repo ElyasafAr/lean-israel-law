@@ -1,0 +1,88 @@
+{
+  "source": "R3098761L379:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "(ב) אישר הרשם את הבקשה למסירת המידע על גובה חוב המזונות כאמור בתקנת משנה (א), יצורף להחלטתו פירוט של מדרגות החוב לכל תיקי המזונות של החייב; ציון מדרגת החוב יהיה בהתאם לאמור להלן:\n:: (1) מדרגה 1 - החוב עולה על 0 שקלים חדשים ואינו עולה על 15,000 שקלים חדשים;\n:: (2) מדרגה 2 - החוב עולה על 15,000 שקלים חדשים ואינו עולה על 50,000 שקלים חדשים;",
+  "effect": "מדרגת החוב שיש לציין היא מדרגה 2.",
+  "limits": "נבדקת רק תקנת משנה (ב)(2). registrarApprovedRequest מציין שרשם ההוצאה לפועל אישר בקשה למסירת מידע על גובה חוב המזונות לפי תקנת משנה (א). maintenanceDebtOfDebtor מציין שהחוב הנבדק הוא חוב מזונות של החייב, שמדרגתו מפורטת בהחלטה. debtAgorot הוא סכום החוב הזה באגורות: 1,500,000 אגורות הן 15,000 שקלים חדשים, ו-5,000,000 הן 50,000. השאלה אם המדרגה נקבעת לכל תיק או לכל התיקים יחד אינה מוכרעת. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "registrarApprovedRequest": "Bool",
+    "maintenanceDebtOfDebtor": "Bool",
+    "debtAgorot": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "registrarApprovedRequest and maintenanceDebtOfDebtor and (debtAgorot > 1500000 and debtAgorot <= 5000000) and not otherArrangement",
+  "requires": "registrarApprovedRequest",
+  "examples": [
+    {
+      "input": {
+        "registrarApprovedRequest": true,
+        "maintenanceDebtOfDebtor": true,
+        "debtAgorot": 5000000,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarApprovedRequest": false,
+        "maintenanceDebtOfDebtor": true,
+        "debtAgorot": 5000000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApprovedRequest": true,
+        "maintenanceDebtOfDebtor": false,
+        "debtAgorot": 5000000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApprovedRequest": true,
+        "maintenanceDebtOfDebtor": true,
+        "debtAgorot": 5000000,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApprovedRequest": true,
+        "maintenanceDebtOfDebtor": true,
+        "debtAgorot": 1500000,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApprovedRequest": true,
+        "maintenanceDebtOfDebtor": true,
+        "debtAgorot": 1500001,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registrarApprovedRequest": true,
+        "maintenanceDebtOfDebtor": true,
+        "debtAgorot": 5000001,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registrarApprovedRequest": true,
+        "maintenanceDebtOfDebtor": true,
+        "debtAgorot": 0,
+        "otherArrangement": false
+      },
+      "supports": false
+    }
+  ]
+}

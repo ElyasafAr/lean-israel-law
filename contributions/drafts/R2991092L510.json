@@ -1,0 +1,97 @@
+{
+  "source": "R2991092L510:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "כל אחד מחמשת בעלי התגמולים הגבוהים ביותר מבין נושאי המשרה הבכירה",
+  "effect": "A senior officer ranked among the five highest-paid senior officers must have his compensation detailed in the periodic report.",
+  "limits": "Covers only the senior-officer limb of section 21(א)(1). Omits (א)(2) and (א)(3) (other officers and interested parties), the (ב) post-year-end disclosure, and the (ג) definitions of 'שכר' and 'תגמול'. Assumes the rank is already computed on compensation as defined in the Sixth Schedule parts ב' and ג', which are not in this section. The aggregation rule for one person serving as senior officer in several companies is not modeled; the rank input is assumed to be aggregated already. Ties in ranking are not addressed by the text, so the rank is assumed to be a single well-defined number. The 'given in reporting year' and 'recognized in financial statements' facts are read from the wording of the section and are not checked against accounting rules. Relating the compensation to the office ('בקשר עם כהונתו') is taken as an input fact. Controlled-company officers are assumed to be included in the same ranking. A failed test leaves other grounds open.",
+  "facts": {
+    "seniorOfficer": "Bool",
+    "relatedToOffice": "Bool",
+    "givenInReportYear": "Bool",
+    "recognizedInStatements": "Bool",
+    "rank": "Nat"
+  },
+  "when": "seniorOfficer and relatedToOffice and givenInReportYear and recognizedInStatements and rank >= 1 and rank <= 5",
+  "requires": "rank > 0",
+  "examples": [
+    {
+      "input": {
+        "seniorOfficer": true,
+        "relatedToOffice": true,
+        "givenInReportYear": true,
+        "recognizedInStatements": true,
+        "rank": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seniorOfficer": true,
+        "relatedToOffice": true,
+        "givenInReportYear": true,
+        "recognizedInStatements": true,
+        "rank": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seniorOfficer": true,
+        "relatedToOffice": true,
+        "givenInReportYear": true,
+        "recognizedInStatements": true,
+        "rank": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seniorOfficer": true,
+        "relatedToOffice": true,
+        "givenInReportYear": true,
+        "recognizedInStatements": true,
+        "rank": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seniorOfficer": false,
+        "relatedToOffice": true,
+        "givenInReportYear": true,
+        "recognizedInStatements": true,
+        "rank": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seniorOfficer": true,
+        "relatedToOffice": false,
+        "givenInReportYear": true,
+        "recognizedInStatements": true,
+        "rank": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seniorOfficer": true,
+        "relatedToOffice": true,
+        "givenInReportYear": false,
+        "recognizedInStatements": true,
+        "rank": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seniorOfficer": true,
+        "relatedToOffice": true,
+        "givenInReportYear": true,
+        "recognizedInStatements": false,
+        "rank": 2
+      },
+      "supports": false
+    }
+  ]
+}

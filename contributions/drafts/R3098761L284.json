@@ -1,0 +1,106 @@
+{
+  "source": "R3098761L284:a1408c0cea3314e1fbb82cfd03912193e1fb760ecad5770e60c7c9910485b283",
+  "quote": "רשם ההוצאה לפועל רשאי, לפי בקשת אחד מבעלי הדין או ביוזמתו, להורות על קיומו של דיון מאוחד בחלק מתיקי החייב או בכולם, אם סבר שיש בכך כדי לייעל ולפשט את ההליכים או כדי למנוע תוצאות סותרות ביחס לבקשות דומות או מכל טעם אחר, לרבות קיום של דיון מאוחד בבקשה הנידונה לפניו ובבקשה דומה שהוגשה בתיק אחד או יותר באותה לשכת הוצאה לפועל או בכל לשכה אחרת.",
+  "effect": "רשם ההוצאה לפועל רשאי להורות על דיון מאוחד בתיקים.",
+  "limits": "requestedByParty מציין שבעל דין ביקש דיון מאוחד, ו-onRegistrarInitiative שהרשם פועל ביוזמתו; די באחד. filesOfSameDebtor מציין שכל התיקים הם של אותו חייב. filesToBeJoined הוא מספר התיקים; נדרשים שניים לפחות. registrarFoundReason מציין שהרשם סבר שהדיון המאוחד ייעל ויפשט את ההליכים, ימנע תוצאות סותרות בבקשות דומות, או שיש לו טעם אחר. זו רשות ולא חובה. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "filesOfSameDebtor": "Bool",
+    "registrarFoundReason": "Bool",
+    "requestedByParty": "Bool",
+    "onRegistrarInitiative": "Bool",
+    "filesToBeJoined": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "filesOfSameDebtor and registrarFoundReason and ((requestedByParty or onRegistrarInitiative) and (filesToBeJoined >= 2)) and not otherArrangement",
+  "requires": "filesOfSameDebtor",
+  "examples": [
+    {
+      "input": {
+        "filesOfSameDebtor": true,
+        "registrarFoundReason": true,
+        "requestedByParty": true,
+        "onRegistrarInitiative": false,
+        "filesToBeJoined": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filesOfSameDebtor": false,
+        "registrarFoundReason": true,
+        "requestedByParty": true,
+        "onRegistrarInitiative": false,
+        "filesToBeJoined": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filesOfSameDebtor": true,
+        "registrarFoundReason": false,
+        "requestedByParty": true,
+        "onRegistrarInitiative": false,
+        "filesToBeJoined": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filesOfSameDebtor": true,
+        "registrarFoundReason": true,
+        "requestedByParty": true,
+        "onRegistrarInitiative": false,
+        "filesToBeJoined": 2,
+        "otherArrangement": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filesOfSameDebtor": true,
+        "registrarFoundReason": true,
+        "requestedByParty": false,
+        "onRegistrarInitiative": false,
+        "filesToBeJoined": 2,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filesOfSameDebtor": true,
+        "registrarFoundReason": true,
+        "requestedByParty": false,
+        "onRegistrarInitiative": true,
+        "filesToBeJoined": 2,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filesOfSameDebtor": true,
+        "registrarFoundReason": true,
+        "requestedByParty": true,
+        "onRegistrarInitiative": false,
+        "filesToBeJoined": 1,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filesOfSameDebtor": true,
+        "registrarFoundReason": true,
+        "requestedByParty": true,
+        "onRegistrarInitiative": false,
+        "filesToBeJoined": 3,
+        "otherArrangement": false
+      },
+      "supports": true
+    }
+  ]
+}

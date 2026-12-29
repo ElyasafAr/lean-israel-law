@@ -1,0 +1,71 @@
+{
+  "source": "R3099036L247:aecb7d098451c595e6abd7e47c16da7e76ee916de594bf9a0f9f4af0845fc3ec",
+  "quote": "פחת מספר חברי הדירקטוריון הרשאים להשתתף בישיבותיו מהמנין החוקי לישיבותיו, ומצב זה נמשך למעלה מ-30 ימים",
+  "effect": "The government may appoint directors to complete the quorum when the quorum shortfall has lasted more than 30 days and the appointment committee was consulted.",
+  "limits": "Covers only the first prong (participating directors below the legal quorum for more than 30 days). The second prong (below the minimum number in company regulations for more than 60 days) is omitted. Assumes 'days' means continuous days of shortfall, which the text does not define. Treats the committee consultation as a yes/no fact and does not model its outcome. Does not define the legal quorum or who counts as a participating director (defined elsewhere in the Act). Does not decide whether an appointment is wise or required; 'may' is discretionary. A failed test leaves other grounds open.",
+  "facts": {
+    "lackingQuorum": "Bool",
+    "belowQuorumDays": "Nat",
+    "consultedCommittee": "Bool"
+  },
+  "when": "lackingQuorum and belowQuorumDays > 30 and consultedCommittee",
+  "requires": "lackingQuorum",
+  "examples": [
+    {
+      "input": {
+        "lackingQuorum": true,
+        "belowQuorumDays": 31,
+        "consultedCommittee": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lackingQuorum": true,
+        "belowQuorumDays": 30,
+        "consultedCommittee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lackingQuorum": true,
+        "belowQuorumDays": 60,
+        "consultedCommittee": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lackingQuorum": true,
+        "belowQuorumDays": 45,
+        "consultedCommittee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lackingQuorum": false,
+        "belowQuorumDays": 40,
+        "consultedCommittee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lackingQuorum": true,
+        "belowQuorumDays": 0,
+        "consultedCommittee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lackingQuorum": true,
+        "belowQuorumDays": 90,
+        "consultedCommittee": false
+      },
+      "supports": false
+    }
+  ]
+}

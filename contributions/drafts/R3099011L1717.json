@@ -1,0 +1,70 @@
+{
+  "source": "R3099011L1717:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "(1) בתקופה שמיום י\"ב בסיוון התשפ\"ג (1 ביוני 2023) עד יום ה' בטבת התשצ\"א (31 בדצמבר 2030), היטל בשל מערכת תיעול או בשל סלילת כבישים, מדרכות או רחובות, ובלבד שהמיתקן משמש לקירוי קומת גג במבנה המיועד לחניה או לקירוי מגרש המיועד לחניה פתוחה",
+  "effect": "The municipality may not levy a drainage or road-paving charge on this photovoltaic installation.",
+  "limits": "Covers only paragraph (1) of §252א, the temporary rule (הוראת שעה) for installations used to roof a parking roof floor or an open parking lot. The lead-in clause 'על אף האמור בכל דין' is taken to override other municipal-levy rules; this is a reading, not checked against case law. The window dates are modelled as a single Bool supplied by the user (startedInWindow); the text does not define 'שהקמתו החלה' (when construction starts), so the user must decide that fact. The definition of 'מיתקן פוטו-וולטאי' sits in the Planning and Building Law (חוק התכנון והבנייה) and is not reproduced here; pvInstallation is an input assumed to meet it. Not modelled: paragraph (2) (roofing of any area or building, conditioned on levies already paid), other levy types (e.g. arnona, water, sewage), and any effect on levies already paid. Unresolved: what 'קומת גג במבנה המיועד לחניה' covers in mixed-use buildings. The rule does not say whether the installation must fully cover the parking area. Test with Z3 not yet run.",
+  "facts": {
+    "pvInstallation": "Bool",
+    "startedInWindow": "Bool",
+    "coversParking": "Bool",
+    "levyDrainageOrRoad": "Bool"
+  },
+  "when": "pvInstallation and startedInWindow and coversParking and levyDrainageOrRoad",
+  "requires": "pvInstallation",
+  "examples": [
+    {
+      "input": {
+        "pvInstallation": true,
+        "startedInWindow": true,
+        "coversParking": true,
+        "levyDrainageOrRoad": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "pvInstallation": true,
+        "startedInWindow": true,
+        "coversParking": true,
+        "levyDrainageOrRoad": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pvInstallation": true,
+        "startedInWindow": true,
+        "coversParking": false,
+        "levyDrainageOrRoad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pvInstallation": true,
+        "startedInWindow": false,
+        "coversParking": true,
+        "levyDrainageOrRoad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pvInstallation": false,
+        "startedInWindow": true,
+        "coversParking": true,
+        "levyDrainageOrRoad": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "pvInstallation": true,
+        "startedInWindow": true,
+        "coversParking": true,
+        "levyDrainageOrRoad": true
+      },
+      "supports": true
+    }
+  ]
+}
