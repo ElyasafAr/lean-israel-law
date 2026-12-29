@@ -79,16 +79,21 @@ def verify(rows, dest, groups):
     names=set(re.findall(r"(?m)^theorem (\w+)",body))
     require(checks.keys()<={r["proof"] for r in rows} and
             all(refs and set(refs)<=names for refs in checks.values()),"Bad proof reference")
-    header=[(ROOT/"tools/Consequences.lean").read_text(),"namespace GapReview"]
+    path = check_lean(body, dest, "GapReview", drafts, packets)
+    for r in rows:
+        r["checks"]=checks.get(r["proof"],[])
+    return path
+
+
+def check_lean(body, dest, namespace, drafts, packets):
+    header=[(ROOT/"tools/Consequences.lean").read_text(),f"namespace {namespace}"]
     for k in sorted(set(re.findall(r"Draft\.(R\d+L\d+)\.",body))):
         header.extend(compile_rule(k,packets[k],drafts[k]).splitlines()[:2])
         header.append(f"end Draft.{k}")
     dest.mkdir(parents=True,exist_ok=True)
-    path=dest/"GapReview.lean"
-    path.write_text("\n".join(header+[body,"end GapReview","end Consequences",""]),encoding="utf-8")
+    path=dest/f"{namespace}.lean"
+    path.write_text("\n".join(header+[body,f"end {namespace}","end Consequences",""]),encoding="utf-8")
     subprocess.run(["lean","-DwarningAsError=true",str(path)],cwd=ROOT,check=True,timeout=900)
-    for r in rows:
-        r["checks"]=checks.get(r["proof"],[])
     return path
 
 
@@ -119,10 +124,12 @@ def integrate(payload, dest):
                 single=sum(b-a==2 for a,b in (r["bounds"] for r in rows)),
                 supplemental=sum(bool(r["checks"]) for r in rows),
                 controls=len({c for r in rows for c in r["checks"]}))
+    from deep_review import follow_up
+    followup_files = follow_up(data, dest)
     payload["gapReview"] = data
     report = dest/"gap-review.json"
     report.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    return [path, report]
+    return [path, report, *followup_files]
 
 
 if __name__=="__main__":

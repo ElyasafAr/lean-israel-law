@@ -19,6 +19,42 @@ Two drafts contain an input that cannot affect the result. See Inactive.lean for
 | Joint trigger review | 1 | 0 | 1 | 0 | 0 |
 | Total | 1,321 | 821 | 498 | 2 | 0 |
 
+## [Second review of the three open numerical questions](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-followups)
+
+One question is resolved for competent, single-relief 2026 filings. Two remain
+open. The original rows and decisions in gap-review.json preserve the first
+pass. Its followup object and deep-review.json record the latest decisions,
+reasons, limits, source links and references to 15 theorems in DeepReview.lean.
+The current totals are 69 boundaries, 68 scope or input issues, six model
+refinements, one resolution within scope and two open questions. The original
+triggers stay available to reproduce the Z3 examples.
+
+* **Rental tribunal.** In the modeled 2026 applications, subject-matter
+  jurisdiction excludes the standalone proceedings in regulation 3(5).
+  The paragraph 4 comparison is also outside the tribunal. Removing only
+  the explicit paragraph 5 exclusion leaves item 5 unchanged for every
+  amount in the modeled classes. The paragraph 9 protected-rent example
+  remains reachable. This result assumes the correct forum and addresses
+  neither a mistaken filing nor several claims joined in one case.
+* **Local rail.** With service and liability together, no payment, objection,
+  extension or special reasons and no premature submission for execution,
+  the specific bar under §36(b) is inactive on days 31–45. The proof
+  distinguishes the earliest execution date from actual submission. The
+  general charging decision still requires a separate assessment.
+* **Lift at 250 cm.** The accessible-route duty survives. Above 150 cm,
+  with the stated exceptions and alternatives excluded, the two hypothetical
+  readings tested disagree only at exactly 250 cm with a platform but no
+  lift. The separate school rule gives a necessary condition. It does not
+  decide the general substitution question. Where item 8.131(b) incorporates
+  SI 1918 part 3.1 (2023) §2.10, an escalator or moving walkway carrying
+  people between those levels inside the building independently requires
+  a lift serving them. A vertical platform alone cannot meet that condition.
+
+The follow-up uses sources listed in deep-lift.json, deep-rail.json and
+deep-fee.json. Contextual judgments and committee statements are identified
+as such. The theorem assumptions include legal classifications supplied by
+the reviewers. Formal verification cannot establish those interpretations.
+
 ## [Review of 146 numerical gaps](https://matanpaul.github.io/lean-israel-law/consequences.html#audit-gap-review)
 
 The 110 single-unit witnesses come first, followed by 36 wider examples
@@ -29,7 +65,7 @@ then searches for the nearest active value in each direction. With all
 other fields fixed, GapReview.lean proves both endpoints active and every
 interior natural number inactive. This local interval need not be unique.
 
-The four gap review files record reasons and authorities for 69 boundaries,
+The four initial gap review files record reasons and authorities for 69 boundaries,
 68 scope or input issues, six model refinements and three open questions.
 See gap-review.json for inputs, intervals, decisions and theorem names.
 66 additional theorems cover 77 reviews, sometimes under extra assumptions.
@@ -545,6 +581,7 @@ lean -DwarningAsError=true Candidates.lean
 lean -DwarningAsError=true OpponentSearch.lean
 lean -DwarningAsError=true OverlapReview.lean
 lean -DwarningAsError=true GapReview.lean
+lean -DwarningAsError=true DeepReview.lean
 for proof in Risk*.lean
 do
   lean -DwarningAsError=true "$proof" || exit 1
