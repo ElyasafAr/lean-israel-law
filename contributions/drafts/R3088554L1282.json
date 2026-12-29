@@ -1,0 +1,87 @@
+{
+  "source": "R3088554L1282:f4f4a746c15543bf540e64ce6146ee07b4ad2abe419fb54f530a6d8e0d421d34",
+  "quote": "מסר אלקטרוני שנשלח בהתאם להוראות [[סעיף 44ח]] לנמען, ונתקבל לגביו אישור הגעה אלקטרוני, יראו אותו כאילו הומצא לנמען בתום שני ימי עסקים ממועד ההגעה שצוין באישור האמור, אלא אם כן הוכח כי הנמען קיבל את המסר האלקטרוני האמור במועד מוקדם יותר.",
+  "effect": "The message is deemed delivered at the end of the second business day after the arrival time stated in the confirmation.",
+  "limits": "Applies only to a message sent under section 44H to the addressee with an electronic delivery confirmation received. The deeming is rebuttable: it does not apply if the addressee's earlier receipt is proven, and the draft treats that proof as a plain Bool without modelling how it is shown. Clause (b) moves an arrival time that falls on Friday, a rest day under section 18A of the Government and Justice Procedures Ordinance, or a statutory shabbaton day to the next business day; the draft does not model that shift and instead excludes such arrivals through the fact arrivalOnFridayOrRestDay. Clause (c), which deems electronic voting user-data messages delivered at the opening of the relevant meeting, overrides this rule and is excluded through votingUserData. The definition of business day is not in this passage and is assumed. The requirements of section 44H are taken as given rather than checked. Amendment history is not modelled.",
+  "facts": {
+    "sentPerSection44H": "Bool",
+    "confirmationReceived": "Bool",
+    "earlierReceiptProven": "Bool",
+    "votingUserData": "Bool",
+    "arrivalOnFridayOrRestDay": "Bool"
+  },
+  "when": "sentPerSection44H and confirmationReceived and not earlierReceiptProven and not votingUserData and not arrivalOnFridayOrRestDay",
+  "requires": "confirmationReceived",
+  "examples": [
+    {
+      "input": {
+        "sentPerSection44H": true,
+        "confirmationReceived": true,
+        "earlierReceiptProven": false,
+        "votingUserData": false,
+        "arrivalOnFridayOrRestDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sentPerSection44H": false,
+        "confirmationReceived": true,
+        "earlierReceiptProven": false,
+        "votingUserData": false,
+        "arrivalOnFridayOrRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentPerSection44H": true,
+        "confirmationReceived": false,
+        "earlierReceiptProven": false,
+        "votingUserData": false,
+        "arrivalOnFridayOrRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentPerSection44H": true,
+        "confirmationReceived": true,
+        "earlierReceiptProven": true,
+        "votingUserData": false,
+        "arrivalOnFridayOrRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentPerSection44H": true,
+        "confirmationReceived": true,
+        "earlierReceiptProven": false,
+        "votingUserData": true,
+        "arrivalOnFridayOrRestDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentPerSection44H": true,
+        "confirmationReceived": true,
+        "earlierReceiptProven": false,
+        "votingUserData": false,
+        "arrivalOnFridayOrRestDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sentPerSection44H": false,
+        "confirmationReceived": false,
+        "earlierReceiptProven": true,
+        "votingUserData": true,
+        "arrivalOnFridayOrRestDay": true
+      },
+      "supports": false
+    }
+  ]
+}
