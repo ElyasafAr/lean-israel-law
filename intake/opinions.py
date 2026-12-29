@@ -1,6 +1,7 @@
 """Private legal feedback. Never enqueue it in the GitHub worker."""
 import hashlib
 import json
+import re
 import secrets
 
 import contribute
@@ -26,6 +27,20 @@ def setup(service):
             CREATE INDEX IF NOT EXISTS opinion_queue ON opinions(state,updated);
         """)
         precedents.setup(db)
+
+
+def first_reviewer(service, digest):
+    """Provision a new account once. Revoked staff rows still prevent a restart from granting access."""
+    if not digest:
+        return
+    if not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise ValueError("Expected a legal reviewer key digest")
+    with service.transaction() as db:
+        if db.execute("SELECT 1 FROM opinion_staff LIMIT 1").fetchone():
+            return
+        # Never promote an existing contributor, even if a digest was accidentally reused.
+        row = db.execute("INSERT INTO accounts(digest,credit) VALUES(?, '')", (digest,))
+        db.execute("INSERT INTO opinion_staff VALUES(?)", (row.lastrowid,))
 
 
 def invite(service):

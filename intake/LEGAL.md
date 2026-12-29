@@ -130,3 +130,11 @@ Hosted operation is disabled by default. The existing HTTPS service needs `INTAK
 Read the original judgment and check dates, court, pinpoint, later treatment, dissent and the distinction between the order and reasons. Confirmations indicate fidelity to an author's view. They do not verify credentials, authority, consensus or legal validity. Record feedback after the author has responded. Repeating triage clears earlier proposals and responses. A new human-reviewed release is required to change a shared rule. Keep private submissions out of public pull requests.
 
 Run `python -m unittest discover -s tools -p test_legal_opinions.py` and `python -m intake.gantz` for the public-session tests and the guided proof and axiom checks.
+
+## Hosted review pilot
+
+Open [Zarik](https://volunteer-production-9d45eae4.up.railway.app/legal/overlay?case=3180%2F05) to test a correction. The hosted form takes an explicit operation and a Hebrew condition. The ten readings come from the versioned pilot. Lean checks the modeled examples. A lawyer must confirm the examples, preview the proposal against the shared version, add a pinpoint and opt in to sharing. The statutory draft stays separate.
+
+For the first reviewer on a host without shell access, create a new high-entropy key locally and place its lowercase SHA-256 digest in `INTAKE_FIRST_LEGAL_REVIEWER_SHA256` for one deployment. Keep the key private and separate from contributor credentials. The app creates a fresh staff account only when none has ever been issued. Clear the variable after provisioning. Existing reviewer rows, including revoked ones, prevent reactivation on restart. Additional reviewers use the CLI above.
+
+Use **Shared overlay → Reviewer access** on the ruling to review proposals, and [the opinion inbox](https://volunteer-production-9d45eae4.up.railway.app/legal/review) for other submissions.
