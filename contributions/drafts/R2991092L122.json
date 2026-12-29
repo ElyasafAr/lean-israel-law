@@ -1,0 +1,63 @@
+{
+  "source": "R2991092L122:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "יפורטו בדו\"ח כל האנשים המחזיקים כאמור",
+  "effect": "Every person holding these securities must be listed in the report.",
+  "limits": "Applies only where the reporting duty under these regulations applies to the securities. Covers only the listing of holders, not the separate requirement to state the number of securities held. The clearing-house exception is modelled as a Bool, and the rule is taken to apply only when that Bool is false. The passage does not define who counts as a holder, so the holders count is assumed to be the number of distinct persons the report must name. The 'at that time' (אותה עת) timing element is not modelled. Other reporting rules in §4 and §5 are not covered. A failed test leaves other grounds open.",
+  "facts": {
+    "reportingDutyApplies": "Bool",
+    "holders": "Nat",
+    "clearingHouseHolder": "Bool"
+  },
+  "when": "reportingDutyApplies and holders > 1 and not clearingHouseHolder",
+  "requires": "holders > 0",
+  "examples": [
+    {
+      "input": {
+        "reportingDutyApplies": true,
+        "holders": 2,
+        "clearingHouseHolder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingDutyApplies": true,
+        "holders": 1,
+        "clearingHouseHolder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingDutyApplies": true,
+        "holders": 3,
+        "clearingHouseHolder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingDutyApplies": false,
+        "holders": 2,
+        "clearingHouseHolder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportingDutyApplies": true,
+        "holders": 5,
+        "clearingHouseHolder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportingDutyApplies": true,
+        "holders": 0,
+        "clearingHouseHolder": false
+      },
+      "supports": false
+    }
+  ]
+}
