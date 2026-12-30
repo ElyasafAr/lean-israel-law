@@ -589,7 +589,7 @@ class TestOpinions(unittest.TestCase):
         self.assertEqual(judgment_url.principal(self.service, "לפי סעיף 9 לחוק המקרקעין."), opinions.KEY)
         self.assertEqual(self.call("/opinions", cookie=self.person)["items"], [])
 
-    def test_judgment_alone_generates_private_examples_and_keeps_deadline(self):
+    def generate_duty(self):
         from intake import obligations, ruling_ai
         self.service.section_ai = self.service.ruling_ai = True
         form = self.inferred("R3081404L548",
@@ -606,6 +606,64 @@ class TestOpinions(unittest.TestCase):
         with patch.object(obligations.local_ai, "infer", side_effect=model), patch.object(ruling_ai, "infer") as old:
             self.assertTrue(layers.work(self.service))
             old.assert_not_called()
+        return form, path
+
+    def test_pre_autosave_judgment_reopens_and_accepts_private_corrections(self):
+        import hashlib
+        from intake import ROOT
+
+        # Recreate the exact deployed #27265 script in a disposable runtime.
+        relative = "intake/static/provisions.js"
+        current = (ROOT / relative).read_text(encoding="utf-8")
+        previous = current.replace(" autosave.save();\n", "").replace(";autosave.save();", ";")
+        self.assertEqual(hashlib.sha256(previous.encode()).hexdigest(),
+                         "a6a6b8095460921b4e37fd46e1c51e62da42fd144511a16c98fde04efb4bed8a")
+        script = self.path.parent / relative
+        script.parent.mkdir(parents=True)
+        script.write_text(previous, encoding="utf-8")
+        with patch("intake.ROOT", self.path.parent):
+            form, path = self.generate_duty()
+            original = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual([len(s["cases"]) for s in original["comparison"]["sections"]], [2, 6])
+        phrase = "test passphrase for upgrade"
+        self.call("/legal/lock", dict(action="setup", passphrase=phrase), self.person)
+        self.service = Service(self.path, Backend(), queue=self.queue)
+        self.service.section_ai = self.service.ruling_ai = True
+        self.app = Application(self.service, public=True, legal=True)
+        self.call("/opinions", cookie=self.person, status=423)
+        self.assertEqual(self.call("/opinions", cookie=self.peer)["items"], [])
+        self.call("/legal/lock", dict(action="unlock", passphrase=phrase), self.person)
+        cookie = self.person + "; " + self.headers["Set-Cookie"].split(";")[0]
+        row = self.call("/opinions", cookie=cookie)["items"][0]
+        self.assertEqual(row, original)
+
+        script.write_text(current.replace("Not established", "Changed outcome"), encoding="utf-8")
+        with patch("intake.ROOT", self.path.parent):
+            stale = self.call("/opinions", cookie=cookie)["items"][0]
+            self.assertTrue(stale["stale"])
+            self.assertNotIn("comparison", stale)
+            self.call(path + "/respond", dict(version=row["version"], digest=row["proposal"],
+                                              answer="match", why=""), cookie, status=409)
+
+        with self.service.transaction() as db:
+            payload = json.loads(db.execute("SELECT payload FROM opinions WHERE id=?", (row["id"],)).fetchone()[0])
+        changed = dict(payload, passage="קטע שונה מפסק הדין")
+        self.assertNotEqual(opinions.comparison(self.service, changed)["digest"], row["proposal"])
+
+        row["relations"][1]["result"] = "חובה לפרסם נימוקים"
+        change = dict(version=row["version"], relations=row["relations"])
+        self.call(path + "/relations", change, cookie)
+        self.assertTrue(layers.work(self.service))
+        edited = self.call("/opinions", cookie=cookie)["items"][0]
+        self.assertEqual(edited["id"], original["id"])
+        self.assertEqual(edited["passage"], form["passage"])
+        self.assertEqual(edited["relations"], change["relations"])
+        self.assertNotEqual(edited["comparison"]["digest"], original["comparison"]["digest"])
+        self.assertNotIn("confirmation", edited)
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"], [])
+
+    def test_judgment_alone_generates_private_examples_and_keeps_deadline(self):
+        form, path = self.generate_duty()
         row = self.call("/opinions", cookie=self.person)["items"][0]
         self.assertTrue(row["generatedRelations"])
         keep, duty = row["relations"]
