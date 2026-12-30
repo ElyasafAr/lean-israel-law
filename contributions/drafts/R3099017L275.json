@@ -1,0 +1,77 @@
+{
+  "source": "R3099017L275:969ef9ca4de88a5dffcacfaab7778cfd53080df29f5326ed2fa9c72c8799d396",
+  "quote": "לא פרסם בעל רישיון את אמות המידה או שינוי שלהן או לא מסר הודעה על פרסומם בהתאם להוראות סעיף קטן זה, לא ייכנסו אמות המידה או השינוי לתוקף, ובעל הרישיון לא יהיה רשאי לתת הנחות ללקוח עסקי אלא אם כן הורה לו השר אחרת",
+  "effect": "A general licensee may not give business-customer discounts under these criteria when they or their change were not published or notified as required.",
+  "limits": "Reads 'not published or not notified in accordance with this subsection' as including the 14-day minimum lead time in subsection (ג); this reading is an interpretation. Assumes the licensee is a general licensee as defined in §37א1(א). Ministerial override is modeled as a single Bool that lifts the bar, although the text does not specify its form. Does not cover §37א1(ד) information requests, §37א1(ז), or §37(א) reasonableness, which remain separate grounds. Criteria for discounts are assumed to be the ones governed by this section. The facts are simplified: a real case may involve partial publication or a changed effective date.",
+  "facts": {
+    "generalLicensee": "Bool",
+    "publishedOnWebsite": "Bool",
+    "noticeGiven": "Bool",
+    "noticeDaysBefore": "Nat",
+    "ministerOverride": "Bool"
+  },
+  "when": "generalLicensee and (not publishedOnWebsite or not noticeGiven or noticeDaysBefore < 14) and not ministerOverride",
+  "requires": "generalLicensee",
+  "examples": [
+    {
+      "input": {
+        "generalLicensee": true,
+        "publishedOnWebsite": true,
+        "noticeGiven": true,
+        "noticeDaysBefore": 14,
+        "ministerOverride": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "publishedOnWebsite": false,
+        "noticeGiven": true,
+        "noticeDaysBefore": 20,
+        "ministerOverride": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "publishedOnWebsite": true,
+        "noticeGiven": false,
+        "noticeDaysBefore": 20,
+        "ministerOverride": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "publishedOnWebsite": true,
+        "noticeGiven": true,
+        "noticeDaysBefore": 13,
+        "ministerOverride": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "generalLicensee": true,
+        "publishedOnWebsite": false,
+        "noticeGiven": true,
+        "noticeDaysBefore": 20,
+        "ministerOverride": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "generalLicensee": false,
+        "publishedOnWebsite": false,
+        "noticeGiven": false,
+        "noticeDaysBefore": 0,
+        "ministerOverride": false
+      },
+      "supports": false
+    }
+  ]
+}
