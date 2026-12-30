@@ -1,0 +1,71 @@
+{
+  "source": "R3085738L529:59b995b03122eddfe2e846c29825b0d57355063b517eaa9f51fab8ff13c3f1cf",
+  "quote": "המפקח רשאי, בתוך התקופה האמורה בסעיף קטן (א), להתנגד למינוי נושא משרה בנותן השירותים הפיננסיים, ובלבד שנתן למועמד הזדמנות לטעון את טענותיו לפניו או לפני מי שהוא הסמיכו לכך מבין עובדיו",
+  "effect": "The supervisor's objection to the appointment is within the statutory power when issued 1 to 60 days before the start of tenure, after the candidate was heard.",
+  "limits": "Models only the objection power in §32(b), not the duty to give notice in §32(a) or the removal power in §32(c). Assumes the notice of intent was given and that daysBeforeStart counts whole days before the start of tenure. Reads 'within the period' as days 1 to 60 before start; the exact counting of the 60-day period is not settled by this passage. 'Heard' is modeled as a single Bool and does not check whether a delegate of the supervisor heard the candidate or whether the hearing was adequate. The factors the supervisor must weigh (experience, integrity, connections) are not modeled. Removal after appointment under §32(c) is excluded, so an objection issued after start returns false here. §34(א1) applies §32(ב) and (ג) to auditors with changes, which this draft does not cover. A failed test leaves other grounds open.",
+  "facts": {
+    "objectionIssued": "Bool",
+    "candidateHeard": "Bool",
+    "daysBeforeStart": "Nat"
+  },
+  "when": "objectionIssued and candidateHeard and daysBeforeStart >= 1 and daysBeforeStart <= 60",
+  "requires": "candidateHeard",
+  "examples": [
+    {
+      "input": {
+        "objectionIssued": true,
+        "candidateHeard": true,
+        "daysBeforeStart": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectionIssued": true,
+        "candidateHeard": false,
+        "daysBeforeStart": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionIssued": true,
+        "candidateHeard": true,
+        "daysBeforeStart": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionIssued": true,
+        "candidateHeard": true,
+        "daysBeforeStart": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectionIssued": true,
+        "candidateHeard": true,
+        "daysBeforeStart": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "objectionIssued": true,
+        "candidateHeard": true,
+        "daysBeforeStart": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "objectionIssued": false,
+        "candidateHeard": true,
+        "daysBeforeStart": 30
+      },
+      "supports": false
+    }
+  ]
+}
