@@ -1,0 +1,79 @@
+{
+  "source": "R3104361L243:d6d95cd21bcd52f0d0ff575345cfe27be242d43d783d76bafe14de5c3710c358",
+  "quote": "בקבלת פקדונות כספיים ובמתן אשראי כאחת",
+  "effect": "A non-bank entity may not combine deposit-taking with credit extension.",
+  "limits": "Models only §21(א)(1) for entities that are not banking corporations. Deposit-taking is a count of persons accepting money at the same time, using the 30-person threshold in §21(ב); the four listed deposit exclusions are collapsed into one fact, depositExempt. Credit extension is an input (extendsCredit) assumed to fall outside the credit exclusions listed in §21(ב). Does not model the §21(א1) licensed charity and gemilut hasadim exception, the §21(א)(2) securities-issuance rule, or the §21(ב) definitions of securities and bonds. Reads 'בעת ובעונה אחת' as simultaneous. Does not decide whether an entity is a banking corporation; that is an input.",
+  "facts": {
+    "isBank": "Bool",
+    "depositors": "Nat",
+    "depositExempt": "Bool",
+    "extendsCredit": "Bool"
+  },
+  "when": "not isBank and depositors >= 30 and not depositExempt and extendsCredit",
+  "requires": "not isBank",
+  "examples": [
+    {
+      "input": {
+        "isBank": true,
+        "depositors": 100,
+        "depositExempt": false,
+        "extendsCredit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBank": false,
+        "depositors": 30,
+        "depositExempt": false,
+        "extendsCredit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBank": false,
+        "depositors": 29,
+        "depositExempt": false,
+        "extendsCredit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBank": false,
+        "depositors": 30,
+        "depositExempt": true,
+        "extendsCredit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBank": false,
+        "depositors": 30,
+        "depositExempt": false,
+        "extendsCredit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBank": false,
+        "depositors": 50,
+        "depositExempt": false,
+        "extendsCredit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBank": true,
+        "depositors": 0,
+        "depositExempt": false,
+        "extendsCredit": false
+      },
+      "supports": false
+    }
+  ]
+}
