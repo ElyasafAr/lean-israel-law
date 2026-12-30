@@ -9,7 +9,7 @@ const council=(()=>{
    const headers=key?{Authorization:'Bearer '+key}:{};
    const options={headers};
    if(payload){headers['Content-Type']='application/json';options.method='POST';options.body=JSON.stringify(payload)}
-   const res=await legalFetch(endpoint.replace('?',(key?'/panel':'/shared')+'?'),options);
+   const res=await fetch(endpoint.replace('?',(key?'/panel':'/shared')+'?'),options);
    if(!res.ok)throw Error(res.status);
    return res.json();
  }
@@ -25,7 +25,7 @@ const council=(()=>{
    <button id="sharedMode" class="${active()?'primary':''}">${t('Shared overlay','פסיקה משותפת')} · v${shared.revision}</button>
    ${count()?`<span class="badge warn">${count()} ${t('pending','ממתינות להכרעה')}</span>`:''}</div>
    ${active()?`<div class="row"><button class="subtle" id="syncShared">${t('Refresh','רענון')}</button>
-   ${window.legalPages?'':reviewer?`<button id="endReview">${t('Sign out of review','יציאה מבדיקת הצעות')}</button>`:`<details><summary>${t('Reviewer access','כניסת צוות הבדיקה')}</summary>
+   ${reviewer?`<button id="endReview">${t('Sign out of review','יציאה מבדיקת הצעות')}</button>`:`<details><summary>${t('Reviewer access','כניסת צוות הבדיקה')}</summary>
    <form id="reviewLogin" class="row"><label>${t('Reviewer key','מפתח בודק')} <input type="password" name="key" autocomplete="off" required></label>
    <button>${t('Review proposals','לבדיקת ההצעות')}</button></form></details>`}</div>`:''}
    </div>`;

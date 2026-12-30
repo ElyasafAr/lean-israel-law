@@ -323,8 +323,8 @@ also sets an independent Secure, HttpOnly, SameSite=None count cookie.
 Only `GET /reply-count` accepts it. The project Pages origin
 (`https://matanpaul.github.io`) can read just `{"count":N}` with this cookie.
 Cross-origin access to volunteer submissions, replies and publication stays disabled.
-The separate [lawyer interface](LEGAL.md) uses an explicitly approved temporary
-grant for legal opinions only. The count cookie
+The [lawyer interface](LEGAL.md) and private draft APIs run exclusively on
+the Railway origin. Pages links only navigate there. The count cookie
 expires with the guest session and is revoked by **Forget this browser**.
 Personal keys never enable it. The first upgrade treats replies already
 present as read. Read receipts store message fingerprints separately from
