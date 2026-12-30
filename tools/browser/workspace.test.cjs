@@ -395,3 +395,59 @@ test("workspace requests five by default and respects explicit sizes", async t =
   }
   assert.deepEqual(offers, ["5","1","10"]);
 });
+
+test("draft lock clears both tabs and unlocks once for the browser", async t => {
+  const browser = await chromium.launch({channel:"chrome"});
+  t.after(() => browser.close());
+  const context = await browser.newContext({viewport:{width:390,height:840}});
+  context.setDefaultTimeout(8000);
+  let state = "off", phrase;
+  const errors = [];
+  context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
+  await context.route("**/*", async route => {
+    const req = route.request(), url = new URL(req.url()), key = url.pathname;
+    if (url.origin !== origin) return route.abort();
+    if (key === "/mode") return route.fulfill({json:{public:true,sectionAI:true,session:true,draftLock:state}});
+    if (key === "/legal/context") return route.fulfill({json:{}});
+    if (key === "/legal/lock") {
+      assert.equal(req.method(),"POST");
+      const data=req.postDataJSON();
+      if(data.action==="setup") phrase=data.passphrase;
+      if(data.action==="unlock" && data.passphrase!==phrase) return route.fulfill({status:403,json:{}});
+      state=data.action==="unlock"?"open":"locked";
+      return route.fulfill({json:{draftLock:state}});
+    }
+    if(key==="/legal" || /^\/[a-z-]+\.(js|css)$/.test(key))
+      return route.fulfill({path:path.join(root,"intake/static",key==="/legal"?"legal.html":key)});
+    return route.abort();
+  });
+  const first=await context.newPage(), second=await context.newPage();
+  for(const [page,lang] of [[first,"he"],[second,"en"]]){
+    await page.goto(origin+"/legal?lang="+lang);
+    await page.locator("#judgmentURL").waitFor();
+  }
+  await first.getByRole("button",{name:"נעילת טיוטות"}).click();
+  const secret="a test phrase for one profile";
+  await first.fill("#lock-phrase",secret);
+  await first.fill("#lock-confirm",secret);
+  await first.click("dialog .primary");
+  for(const page of [first,second]){
+    await page.locator("main.draft-lock").waitFor();
+    assert.equal(await page.locator("#panel").count(),0);
+  }
+  await second.reload();
+  await second.fill("#lock-phrase",secret+"wrong");
+  await second.click(".draft-lock .primary");
+  await second.locator(".draft-lock [role=alert]").waitFor();
+  await second.fill("#lock-phrase",secret);
+  await second.click(".draft-lock .primary");
+  for(const page of [first,second]) await page.locator("#judgmentURL").waitFor();
+  await first.reload();
+  await first.locator("#judgmentURL").waitFor();
+  assert.equal(await first.evaluate(()=>localStorage.length+sessionStorage.length),0);
+  await second.getByRole("button",{name:"Lock drafts"}).click();
+  assert.equal(await second.locator("#lock-phrase").count(),0);
+  await second.click("dialog .primary");
+  await first.locator("main.draft-lock").waitFor();
+  assert.deepEqual(errors,[]);
+});
