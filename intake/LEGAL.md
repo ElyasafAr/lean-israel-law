@@ -160,7 +160,13 @@ Both readings preserve the second buyer's priority result and separately test on
 
 Assume the interpretation applies. The compiler picks two existing examples with opposite outcomes and as few differing inputs as possible. It checks each with the finding true, false and unknown. A failed statutory route stays unsupported under either restriction, even with an unknown finding. A negative result leaves other legal grounds open.
 
-One local worker reads the private SQLite queue, regenerates the draft with `compile_rule`, proves preservation of the original result and runs the six examples in Lean. There is no GitHub job. An interrupted check resumes on restart. A late result cannot replace a revised or withdrawn opinion. If checking fails the opinion stays visible and can be revised to retry. The page checks for completed examples. The author's confirmation is bound to the version and candidate digest. Changes to the draft, generated program, opinion or readback invalidate the comparison. No process promotes an opinion into the shared rule or combines conflicting decisions.
+One local worker reads the private SQLite queue, regenerates the draft with `compile_rule`, proves preservation of the original result and runs the six examples in Lean. There is no GitHub job. An interrupted check resumes on restart. A late result cannot replace a revised or withdrawn opinion. If checking fails the opinion stays visible and can be revised to retry. The page checks for completed examples. The author's confirmation is bound to the version and candidate digest. Changes to the statutory draft, evidence, interpretation, Lean program or example outcomes require a fresh comparison. No process promotes an opinion into the shared rule or combines conflicting decisions.
+
+### What a confirmation covers
+
+[Comparison receipts](receipts.py) identify the checked content independently of the editor. A layout, translation or autosave change leaves a lawyer’s saved examples and response in place. When a change affects the **meaning** of a displayed result, include that meaning in the comparison data and update the comparison format if needed. Test the Hebrew and English labels against the expected outcomes.
+
+Older receipts included editor text. The server can reproduce those exact receipts using frozen, non-executable [historical inputs](receipt_v1/README.md). It still checks the underlying law, evidence and examples. An edit produces a fresh receipt and requires the lawyer’s confirmation.
 
 ## Decision references
 

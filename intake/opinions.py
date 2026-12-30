@@ -120,7 +120,12 @@ def comparison(service, record):
         return layers.candidate(service, record)[1]
     if eligible(record):
         context(service)
-        return getattr(service, "gantz", None)
+        from . import gantz
+        model = getattr(service, "gantz", None)
+        proposal = record.get("proposal")
+        if model and proposal and proposal != model["digest"] and proposal == gantz.previous_digest(service):
+            return dict(model, digest=proposal)
+        return model
 
 
 def unpack(service, db, row, staff=False):

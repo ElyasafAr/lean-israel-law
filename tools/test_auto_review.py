@@ -56,6 +56,14 @@ class AutoReview(unittest.TestCase):
         return self.view(data=dict(digest=view["digest"],version=view["version"],
                                    id=view["items"][n]["id"],answer=answer,note=note))
 
+    def test_existing_discovery_plan_and_response_survive_receipt_upgrade(self):
+        old = Path(automatic.__file__).parent / "receipt_v1"
+        sources = [(old / (name + ".txt")).read_text() for name in ("automatic", "ruling_ai")]
+        with patch.object(automatic.receipts, "discovery_sources", return_value=sources):
+            confirmed = self.submit(self.seed(), 0, "agree")
+        self.assertEqual(self.view(), confirmed)
+        self.assertEqual(automatic.receipts.discovery_sources("new", "engine"), ("new", "engine"))
+
     def test_replay(self):
         first = self.seed()
         self.assertEqual(first["items"][1]["current"]["repeat"],0)

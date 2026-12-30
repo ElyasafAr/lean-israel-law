@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import contribute
-from intake import opinions, series
+from intake import opinions, receipts, series
 from intake.service import Error, Preview, Service
 
 
@@ -31,6 +31,19 @@ class TestSeries(unittest.TestCase):
         patcher = patch.object(series, "sources", return_value=self.index.copy())
         self.sources = patcher.start()
         self.addCleanup(patcher.stop)
+
+    def test_upgrade_moves_only_reviews_with_matching_sources(self):
+        inputs = [self.service.series["source"], self.items, list(self.index.values()),
+                  opinions.SOURCE, opinions.DRAFT]
+        old = receipts.legacy("series", inputs)
+        with self.service.transaction() as db:
+            for digest, note in ((old, "original"), ("different", "obsolete")):
+                db.execute("INSERT INTO series_reviews VALUES(?,?,?,?,?,?,?)",
+                           (self.owner, digest, "580/10", "revise", note, 2, 100))
+        upgraded = series.prepare(self.service)
+        self.assertEqual(upgraded["digest"], self.data["digest"])
+        reviews = series.route(self.service, self.owner)["reviews"]
+        self.assertEqual([(r["note"], r["version"]) for r in reviews], [("original", 2)])
 
     def test_checked_changes(self):
         result = series.route(self.service, self.owner)

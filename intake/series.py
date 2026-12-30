@@ -3,13 +3,12 @@ import json
 from contextlib import closing
 import sqlite3
 
-from . import ROOT, discovery, gantz, opinions, rolling
+from . import ROOT, discovery, gantz, opinions, receipts, rolling
 from .service import require
 from .validation import lean
 
 DATA = ROOT / "case_law/gantz-series.json"
 CORE = ROOT / "tools/TreatmentSeries.lean"
-UI = ROOT / "intake/static/series.js"
 STEPS = {"keep", "knowledge", "inquiry", "estoppel"}
 ACTIONS = ("agree", "revise", "defer")
 
@@ -92,7 +91,9 @@ def prepare(service):
     if lean(source):
         raise ValueError("A proposed case comparison failed Lean.")
     pins = {(r["case"],r["date"]):index[(r["case"],r["date"])] for r in items}
-    digest = rolling.digest([source, items, list(pins.values()), opinions.SOURCE, opinions.DRAFT, UI.read_text()])
+    inputs = [source, items, list(pins.values()), opinions.SOURCE, opinions.DRAFT]
+    digest = receipts.content("series", [*inputs, snapshots])
+    previous = receipts.legacy("series", inputs)
     for i,item in enumerate(items):
         item["examples"] = [dict(test=test, before=snapshots[i][test], after=snapshots[i+1][test])
                             for test in item["tests"]]
@@ -101,6 +102,8 @@ def prepare(service):
         db.execute("""CREATE TABLE IF NOT EXISTS series_reviews(
           owner INTEGER, digest TEXT, docket TEXT, answer TEXT, note TEXT,
           version INTEGER, updated INTEGER, PRIMARY KEY(owner,digest,docket))""")
+        # Move only reviews for this verified set of sources and examples.
+        db.execute("UPDATE OR IGNORE series_reviews SET digest=? WHERE digest=?", (digest, previous))
     return dict(digest=digest,items=items,checks=len(snapshots)*len(TESTS),
                 pins=pins,source=source,baseline=opinions.context(service))
 

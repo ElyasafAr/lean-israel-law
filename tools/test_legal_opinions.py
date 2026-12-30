@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from intake import opinions, layers
+from intake import opinions, layers, receipts
 from intake.service import Service
 from intake.web import Application
 import contribute
@@ -608,20 +608,34 @@ class TestOpinions(unittest.TestCase):
             old.assert_not_called()
         return form, path
 
-    def test_pre_autosave_judgment_reopens_and_accepts_private_corrections(self):
-        import hashlib
-        from intake import ROOT
+    def test_editor_changes_preserve_examples_and_confirmations(self):
+        form, path = self.generate_duty()
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        original = Path.read_text
 
-        # Recreate the exact deployed #27265 script in a disposable runtime.
-        relative = "intake/static/provisions.js"
-        current = (ROOT / relative).read_text(encoding="utf-8")
-        previous = current.replace(" autosave.save();\n", "").replace(";autosave.save();", ";")
-        self.assertEqual(hashlib.sha256(previous.encode()).hexdigest(),
-                         "a6a6b8095460921b4e37fd46e1c51e62da42fd144511a16c98fde04efb4bed8a")
-        script = self.path.parent / relative
-        script.parent.mkdir(parents=True)
-        script.write_text(previous, encoding="utf-8")
-        with patch("intake.ROOT", self.path.parent):
+        def without_ui(path, *args, **kwargs):
+            if path.suffix == ".js":
+                self.fail("Legal checks must not read editor assets")
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "read_text", without_ui):
+            self.app = Application(self.service, public=True, legal=True)
+            self.assertEqual(self.call("/opinions", cookie=self.person)["items"], [row])
+            sent = self.call(path + "/respond", dict(version=row["version"], digest=row["proposal"],
+                                                     answer="match", why=""), self.person)
+            self.assertEqual(sent["comparison"], row["comparison"])
+            self.assertEqual(sent["confirmation"]["answer"], "match")
+            self.assertEqual(self.call("/opinions", cookie=self.person)["items"], [sent])
+            self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"][0]["passage"], form["passage"])
+
+    def test_pre_autosave_judgment_reopens_and_accepts_private_corrections(self):
+        # Issue the original nested receipt, including the older section IDs.
+        def original_receipt(kind, inputs):
+            if kind == "provisions":
+                kind = "provisions_before_autosave"
+            return receipts.legacy(kind, inputs)
+
+        with patch.object(receipts, "content", side_effect=original_receipt):
             form, path = self.generate_duty()
             original = self.call("/opinions", cookie=self.person)["items"][0]
         self.assertEqual([len(s["cases"]) for s in original["comparison"]["sections"]], [2, 6])
@@ -637,8 +651,8 @@ class TestOpinions(unittest.TestCase):
         row = self.call("/opinions", cookie=cookie)["items"][0]
         self.assertEqual(row, original)
 
-        script.write_text(current.replace("Not established", "Changed outcome"), encoding="utf-8")
-        with patch("intake.ROOT", self.path.parent):
+        # An actual change to the legal outcome still invalidates the check.
+        with patch.dict(layers.OPERATORS, separate="some false"):
             stale = self.call("/opinions", cookie=cookie)["items"][0]
             self.assertTrue(stale["stale"])
             self.assertNotIn("comparison", stale)
@@ -913,6 +927,31 @@ class TestOpinions(unittest.TestCase):
         failed = self.call("/opinions", cookie=self.person)["items"][0]
         self.assertEqual(failed["state"], "unchecked")
         self.assertNotIn("comparison", failed)
+
+    def test_legacy_gantz_and_rolling_receipts_survive_editor_release(self):
+        from intake import gantz, rolling, ruling_ai
+        old = gantz.previous_digest(self.service)
+        self.assertNotEqual(old, self.service.gantz["digest"])
+        # An existing Gantz proposal is still bound to its original version.
+        form = dict(self.form, track="judgment", position="separate", pins=["Barak 27"])
+        with patch.dict(self.service.gantz, digest=old):
+            saved = self.call("/opinions", form, self.person, status=201)
+        self.assertEqual(self.call("/opinions", cookie=self.person)["items"], [saved])
+        self.service.ruling_ai = True
+        parent = rolling.digest([old, rolling.PARENT, rolling.REMEDY, rolling.template()])
+        form = dict(self.inferred(opinions.KEY), parent=parent, **rolling.EXAMPLE)
+        self.call("/opinions", form, self.person, status=201)
+        with (patch.dict(self.service.gantz, digest=old),
+              patch.object(receipts, "content", side_effect=receipts.legacy),
+              patch.object(ruling_ai, "infer", return_value=dict(effect="exclude", sentence=1))):
+            self.assertTrue(layers.work(self.service))
+        row = self.call("/opinions", cookie=self.person)["items"][0]
+        self.assertEqual(row["parent"], parent)
+        response = dict(version=row["version"], answer="match", digest=row["comparison"]["digest"], why="")
+        sent = self.call("/opinions/" + row["id"] + "/respond", response, self.person)
+        self.assertEqual(sent["confirmation"]["answer"], "match")
+        with patch.dict(self.service.gantz, digest="changed"):
+            self.assertTrue(all(r["stale"] for r in self.call("/opinions", cookie=self.person)["items"]))
 
     def test_rolling_remedy_and_stale_parent(self):
         from intake import ruling_ai
