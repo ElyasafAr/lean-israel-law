@@ -1,0 +1,106 @@
+{
+  "source": "R3099011L2322:5028fb056e2a89941d1db3bd83f5a3f4ec0ac0f72682c7c53ed6843a59d5b012",
+  "quote": "והוא בפיגור לא פחות משלוש שנים, ונראה שאינו ניתן לגביה, מותר, באישורו של הממונה, ובעירייה איתנה - באישור המועצה, למחוק אותו מפנקסי העיריה",
+  "effect": "Deleting the sum from the municipal books is permitted.",
+  "limits": "Covers only §338 (not §339, which uses the Minister's approval and different criteria). Assumes the sum is owed to the municipality as arnona or for another reason. 'Not less than three years' in arrears is taken as arrearsYears >= 3; how arrears are counted is not defined here. 'Appears uncollectible' is a judgment left to the Supervisor and is modeled as a Bool. The meaning of 'financially sound' (איתנה) is not defined in this passage and is modeled as a Bool. Council approval is needed only for a financially sound municipality. The passage does not state the legal effect of deletion on the underlying debt, and it does not address the Supervisor's own procedure or appeal rights. A failed test leaves other grounds for deletion open.",
+  "facts": {
+    "owedToMunicipality": "Bool",
+    "arrearsYears": "Nat",
+    "appearsUncollectible": "Bool",
+    "supervisorApproved": "Bool",
+    "municipalityFinanciallySound": "Bool",
+    "councilApproved": "Bool"
+  },
+  "when": "owedToMunicipality and arrearsYears >= 3 and appearsUncollectible and supervisorApproved and (not municipalityFinanciallySound or councilApproved)",
+  "requires": "supervisorApproved",
+  "examples": [
+    {
+      "input": {
+        "owedToMunicipality": true,
+        "arrearsYears": 3,
+        "appearsUncollectible": true,
+        "supervisorApproved": true,
+        "municipalityFinanciallySound": false,
+        "councilApproved": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "owedToMunicipality": true,
+        "arrearsYears": 2,
+        "appearsUncollectible": true,
+        "supervisorApproved": true,
+        "municipalityFinanciallySound": false,
+        "councilApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owedToMunicipality": true,
+        "arrearsYears": 4,
+        "appearsUncollectible": false,
+        "supervisorApproved": true,
+        "municipalityFinanciallySound": false,
+        "councilApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owedToMunicipality": true,
+        "arrearsYears": 4,
+        "appearsUncollectible": true,
+        "supervisorApproved": false,
+        "municipalityFinanciallySound": false,
+        "councilApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owedToMunicipality": true,
+        "arrearsYears": 5,
+        "appearsUncollectible": true,
+        "supervisorApproved": true,
+        "municipalityFinanciallySound": true,
+        "councilApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owedToMunicipality": true,
+        "arrearsYears": 5,
+        "appearsUncollectible": true,
+        "supervisorApproved": true,
+        "municipalityFinanciallySound": true,
+        "councilApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "owedToMunicipality": false,
+        "arrearsYears": 5,
+        "appearsUncollectible": true,
+        "supervisorApproved": true,
+        "municipalityFinanciallySound": false,
+        "councilApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owedToMunicipality": true,
+        "arrearsYears": 4,
+        "appearsUncollectible": true,
+        "supervisorApproved": true,
+        "municipalityFinanciallySound": false,
+        "councilApproved": false
+      },
+      "supports": true
+    }
+  ]
+}
