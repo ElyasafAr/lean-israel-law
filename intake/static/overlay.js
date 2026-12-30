@@ -67,6 +67,7 @@ function render(){
  const lang=he?'he':'en',r=page.items[index],ctx=page.context;
  document.documentElement.dir=he?'rtl':'ltr';
  document.documentElement.lang=lang;
+ draftLock.language();
  document.title=t('Review court proposals','בדיקת הצעות פסיקה')+' · Lean Israel Law';
  query.set('lang',lang);query.set('case',r.case.split(' ').pop());query.set('decision',r.id);
  history.replaceState(null,'',url);
@@ -112,10 +113,10 @@ async function request(data){
  busy=true;clearTimeout(poll);$('error').hidden=true;$('content').inert=true;
  try{
   if(data&&page.hosted){
-    const session=await fetch('/session',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    const session=await draftLock.request('/session',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
     if(!session.ok)throw Error(session.status);
   }
-  const response=await fetch(endpoint,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+  const response=await draftLock.request(endpoint,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
   if(!response.ok)throw Error(response.status);
   page=await response.json();
   await council.load();
@@ -171,7 +172,12 @@ document.addEventListener('submit',e=>{
  if(answer==='withdraw'&&!confirm(t('Remove this response and its correction?','להסיר את התגובה ואת התיקון?')))return;
  request({id:page.items[index].id,digest:page.digest,answer,note:answer==='withdraw'?'':field.value,version:page.version});
 });
-request();
+fetch('/mode').then(response=>response.json()).then(mode=>{
+ if(draftLock.start(mode,he))request();
+}).catch(()=>{
+ $('error').hidden=false;
+ $('error').textContent=t('Reload to check draft access.','רעננו את הדף כדי לבדוק גישה לטיוטות.');
+});
 
 const proposed=new Map();
 function hostedChange(f){

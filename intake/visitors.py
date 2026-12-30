@@ -3,10 +3,12 @@ import hashlib
 import ipaddress
 import re
 import secrets
+import unicodedata
 
 from .service import require, token_hash
 
 COOKIE = "__Host-volunteer"
+DRAFT_COOKIE = "__Host-legal-unlock"
 BADGE = "__Host-volunteer-count"
 LIFETIME = 90 * 86400
 # Rolling windows in seconds, per network and across the service. Deleting cookies
@@ -14,6 +16,7 @@ LIFETIME = 90 * 86400
 LIMITS = {
     "browse": ((60, 60, 1200),),
     "session": ((600, 8, 100), (86400, 30, 1000)),
+    "unlock": ((600, 10, 150),),
     "claim": ((600, 6, 30), (3600, 15, 75), (86400, 30, 400)),
     "submit": ((600, 20, 60), (3600, 50, 150)),
 }
@@ -27,6 +30,9 @@ class Visitors:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS visitor_salt(id INTEGER PRIMARY KEY, salt BLOB);
                 CREATE TABLE IF NOT EXISTS badge_sessions(session TEXT PRIMARY KEY, badge TEXT UNIQUE NOT NULL);
+                CREATE TABLE IF NOT EXISTS draft_locks(
+                    session TEXT PRIMARY KEY, salt BLOB NOT NULL, verifier BLOB NOT NULL,
+                    unlocked TEXT, revision INTEGER NOT NULL);
                 CREATE TABLE IF NOT EXISTS requests(kind TEXT, network BLOB, at INTEGER, until INTEGER);
                 CREATE INDEX IF NOT EXISTS recent ON requests(kind, at);
                 CREATE INDEX IF NOT EXISTS cleanup ON requests(until);
@@ -40,7 +46,7 @@ class Visitors:
             db.execute("INSERT OR IGNORE INTO visitor_salt VALUES(1,?)", (secrets.token_bytes(32),))
             self.salt = db.execute("SELECT salt FROM visitor_salt WHERE id=1").fetchone()[0]
 
-    def limit(self, env, kind):
+    def limit(self, env, kind, *, session=None):
         # Only Railway's edge is trusted to supply X-Real-IP. Group IPv6 by /64.
         peer = env.get("HTTP_X_REAL_IP" if self.railway else "REMOTE_ADDR", "")
         try:
@@ -49,6 +55,9 @@ class Visitors:
             group = ip.packed[:8]
         except ValueError:
             group = b"unknown"
+        # A shared office must not share one passphrase retry budget.
+        if session is not None:
+            group = session.encode()
         network = hashlib.blake2b(group, key=self.salt, digest_size=16).digest()
         now = int(self.service.now())
         with self.service.transaction() as db:
@@ -67,13 +76,72 @@ class Visitors:
                             env.get("HTTP_COOKIE", ""))
         return token_hash(values[0]) if len(values) == 1 else None
 
-    def account(self, env):
+    def account(self, env, *, drafts=False):
         digest = self._cookie(env, COOKIE)
         if not digest:
             return None
         with self.service.transaction() as db:
-            return db.execute("SELECT owner, '' FROM sessions WHERE digest=? AND expires>?",
-                              (digest, int(self.service.now()))).fetchone()
+            account = db.execute("SELECT owner, '' FROM sessions WHERE digest=? AND expires>?",
+                                 (digest, int(self.service.now()))).fetchone()
+            if account and drafts:
+                require(self._lock_state(db, env, digest) != "locked", "Unlock your drafts first.", 423)
+            return account
+
+    def _lock_state(self, db, env, session):
+        row = db.execute("SELECT unlocked FROM draft_locks WHERE session=?", (session,)).fetchone()
+        if not row:
+            return "off"
+        return "open" if row[0] and row[0] == self._cookie(env, DRAFT_COOKIE) else "locked"
+
+    def draft_state(self, env):
+        with self.service.transaction() as db:
+            return self._lock_state(db, env, self._cookie(env, COOKIE))
+
+    def draft_lock(self, env, headers, data):
+        """Lock legal APIs only. Never replace the guest identity or move its expiry."""
+        session = self._cookie(env, COOKIE)
+        require(session, "Open your original workspace.", 401)
+        action = data.get("action")
+        require(action in ("setup", "lock", "unlock"), "Invalid action.")
+        if action == "lock":
+            require(set(data) == {"action"}, "Unexpected input.")
+        else:
+            require(set(data) == {"action", "passphrase"} and isinstance(data["passphrase"], str),
+                    "Enter your passphrase.")
+            phrase = unicodedata.normalize("NFC", data["passphrase"])
+            require(15 <= len(phrase.strip()) and len(phrase) <= 128, "Use 15 to 128 characters.")
+        with self.service.transaction() as db:
+            row = db.execute("SELECT salt,verifier,revision FROM draft_locks WHERE session=?",
+                             (session,)).fetchone()
+            require(bool(row) == (action != "setup"), "Refresh the workspace.", 409)
+            require(db.execute("SELECT 1 FROM sessions WHERE digest=? AND expires>?",
+                               (session, int(self.service.now()))).fetchone(), "Session expired.", 401)
+        # Keep expensive verification outside the SQLite writer transaction.
+        token = ""
+        if action != "lock":
+            self.limit(env, "unlock", session=session)
+            salt = row[0] if row else secrets.token_bytes(16)
+            verifier = hashlib.pbkdf2_hmac("sha256", phrase.encode(), salt, 600000)
+            if action == "unlock":
+                require(secrets.compare_digest(verifier, row[1]), "Incorrect passphrase.", 403)
+                token = secrets.token_urlsafe(32)
+        with self.service.transaction() as db:
+            require(db.execute("SELECT 1 FROM sessions WHERE digest=? AND expires>?",
+                               (session, int(self.service.now()))).fetchone(), "Session expired.", 401)
+            if action == "setup":
+                changed = db.execute("INSERT OR IGNORE INTO draft_locks VALUES (?,?,?,NULL,1)",
+                                     (session, salt, verifier))
+            elif action == "lock":
+                changed = db.execute("UPDATE draft_locks SET unlocked=NULL, revision=revision+1 WHERE session=?",
+                                     (session,))
+            else:
+                # A concurrent lock must win over an in-flight passphrase check.
+                changed = db.execute("UPDATE draft_locks SET unlocked=?, revision=revision+1 "
+                                     "WHERE session=? AND revision=?", (token_hash(token), session, row[2]))
+            require(changed.rowcount == 1, "Refresh the workspace.", 409)
+        age = "" if token else "Max-Age=0; "
+        headers.append(("Set-Cookie", f"{DRAFT_COOKIE}={token}; {age}Path=/; Secure; HttpOnly; SameSite=Strict"))
+        return {"draftLock": "open" if token else "locked"}
 
     def enable_badge(self, env, headers):
         # Only an authenticated first-party visit can provision the Pages count.
@@ -123,6 +191,7 @@ class Visitors:
                        "AND id NOT IN (SELECT owner FROM opinions)", (now,))
             db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
             db.execute("DELETE FROM badge_sessions WHERE session NOT IN (SELECT digest FROM sessions)")
+            db.execute("DELETE FROM draft_locks WHERE session NOT IN (SELECT digest FROM sessions)")
             if not end:
                 owner = db.execute("INSERT INTO accounts(digest,credit) VALUES(NULL,'')").lastrowid
                 db.execute("INSERT INTO sessions VALUES(?,?,?)", (token_hash(token), owner, now + age))

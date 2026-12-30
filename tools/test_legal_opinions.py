@@ -107,6 +107,76 @@ class TestOpinions(unittest.TestCase):
         self.assertEqual(self.call("/opinions", cookie=self.person)["items"][0]["id"], original["id"])
         self.assertEqual(self.call("/opinions", cookie=self.peer)["items"], [])
 
+    def test_draft_lock_preserves_drafts_and_rejects_old_unlock_cookies(self):
+        original = self.call("/opinions", self.form, self.person, status=201)
+        path = "/opinions/" + original["id"]
+        phrase = "משפט בדיקה ארוך שרק אני מכירה"
+        setup = dict(action="setup", passphrase=phrase)
+        unlock = dict(action="unlock", passphrase=phrase)
+        endpoint = "/legal/lock"
+        self.assertEqual(self.call("/mode", cookie=self.person)["draftLock"], "off")
+        self.call(endpoint, setup, status=401)
+        self.call(endpoint, setup, self.person, origin="https://matanpaul.github.io", status=403)
+        self.call(endpoint, setup, self.person, extra={"HTTP_SEC_FETCH_SITE": "cross-site"}, status=403)
+        self.call(endpoint, dict(action="setup", passphrase="short"), self.person, status=400)
+        self.assertEqual(self.call(endpoint, setup, self.person), {"draftLock": "locked"})
+        self.assertIn("Max-Age=0", self.headers["Set-Cookie"])
+        self.call(endpoint, dict(setup, passphrase="a different secret phrase"), self.person, status=409)
+        self.call("/session", {}, self.person)
+        self.assertNotIn("Set-Cookie", self.headers)
+        self.assertEqual(self.call("/mode", cookie=self.person)["draftLock"], "locked")
+        for route in ("/opinions", "/opinions/overlay", "/opinions/overlay/shared"):
+            self.call(route, cookie=self.person, status=423)
+        for route in ("/opinions", path, path+"/withdraw", path+"/respond", path+"/relations",
+                      "/opinions/from-link", "/opinions/overlay", "/opinions/overlay/shared"):
+            self.call(route, {}, self.person, status=423)
+        self.call(endpoint, dict(unlock, passphrase=phrase+"x"), self.person, status=403)
+        self.assertNotIn("Set-Cookie", self.headers)
+        self.assertEqual(self.call(endpoint, unlock, self.person), {"draftLock": "open"})
+        cookie = self.headers["Set-Cookie"]
+        for attr in ("__Host-legal-unlock=", "Secure", "HttpOnly", "SameSite=Strict", "Path=/"):
+            self.assertIn(attr, cookie)
+        self.assertNotIn("Max-Age", cookie)
+        access = cookie.split(";")[0]
+        self.assertNotIn(phrase.encode(), self.path.read_bytes())
+        self.assertNotIn(access.split("=")[1].encode(), self.path.read_bytes())
+        self.call("/opinions", cookie=access, status=401)
+        self.call("/opinions", cookie=self.person, status=423)
+        self.assertEqual(self.call("/opinions", cookie=self.peer+"; "+access)["items"], [])
+        combined = self.person+"; "+access
+        self.assertEqual(self.call("/mode", cookie=combined)["draftLock"], "open")
+        self.assertEqual(self.call("/opinions", cookie=combined)["items"][0]["id"], original["id"])
+        self.call(endpoint, {"action": "lock"}, combined)
+        self.call("/opinions", cookie=combined, status=423)
+        self.call(endpoint, unlock, self.person)
+        fresh = self.headers["Set-Cookie"].split(";")[0]
+        self.assertNotEqual(fresh, access)
+        self.call("/opinions", cookie=combined, status=423)
+        self.assertEqual(self.call("/opinions", cookie=self.person+"; "+fresh)["items"][0]["opinion"],
+                         self.form["opinion"])
+
+    def test_draft_lock_preserves_expiry_and_limits_attempts(self):
+        from intake.visitors import LIFETIME
+        self.assertEqual(LIFETIME, 90*86400)
+        endpoint = "/legal/lock"
+        phrase = "a unique test passphrase"
+        self.call(endpoint, dict(action="setup", passphrase=phrase), self.person)
+        for i in range(9):
+            self.call(endpoint, dict(action="unlock", passphrase=phrase+"wrong"), self.person, status=403)
+        self.call(endpoint, dict(action="unlock", passphrase=phrase), self.person, status=429)
+        # A second browser in the same office can still unlock its own workspace.
+        self.call(endpoint, dict(action="setup", passphrase=phrase), self.peer)
+        self.call(endpoint, dict(action="unlock", passphrase=phrase), self.peer)
+        with self.service.transaction() as db:
+            expiry = db.execute("SELECT MIN(expires) FROM sessions").fetchone()[0]
+        with patch.object(self.service, "now", return_value=expiry-1):
+            self.call(endpoint, dict(action="unlock", passphrase=phrase), self.person)
+            combined = self.person+"; "+self.headers["Set-Cookie"].split(";")[0]
+            self.call("/opinions", cookie=combined)
+        with patch.object(self.service, "now", return_value=expiry):
+            self.call("/opinions", cookie=combined, status=401)
+            self.call(endpoint, dict(action="unlock", passphrase=phrase), combined, status=401)
+
     def test_private_and_distinct(self):
         self.assertEqual(self.call("/legal/context")["source"], opinions.SOURCE)
         self.call("/opinions", self.form, status=401)

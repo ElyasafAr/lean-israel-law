@@ -105,6 +105,7 @@ formatted draft. Every ID belongs to one account.
 | Method | Path | Effect |
 |---|---|---|
 | GET | `/mode` | Reports preview mode. Public deployments also report `public` and whether a guest `session` is active. |
+| POST | `/legal/lock` | Optional guest draft lock. Setup and unlock use a passphrase. Lock revokes the unlock cookie on the server. Locked legal requests return 423. |
 | POST / DELETE | `/session` | Public deployments accept `{}` with a matching HTTPS Origin. Start or reuse a browser session, or revoke it. Returns 200. |
 | GET | `/tasks?size=5` | Defaults to five related sections. Offers one batch with ordered keys, pinned text, source links, paths and templates. No reservation. |
 | GET | `/findings/{finding_id}` | Returns one record from the bundled evidence snapshot. Available to guests before a session starts. |
@@ -324,7 +325,12 @@ Only `GET /reply-count` accepts it. The project Pages origin
 (`https://matanpaul.github.io`) can read just `{"count":N}` with this cookie.
 Cross-origin access to volunteer submissions, replies and publication stays disabled.
 The [lawyer interface](LEGAL.md) and private draft APIs run exclusively on
-the Railway origin. Pages links only navigate there. The count cookie
+the Railway origin. Pages links only navigate there. The optional lawyer lock
+stores a salted PBKDF2-HMAC-SHA256 verifier (600,000 iterations). A separate
+Secure, HttpOnly, SameSite=Strict session cookie is required while unlocked.
+Locking revokes its digest and preserves the guest session and expiry.
+Setup and unlock attempts are limited per session and across the service.
+The count cookie
 expires with the guest session and is revoked by **Forget this browser**.
 Personal keys never enable it. The first upgrade treats replies already
 present as read. Read receipts store message fingerprints separately from

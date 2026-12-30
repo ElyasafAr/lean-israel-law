@@ -29,7 +29,7 @@ async function api(path,body){
  const headers={};
  if(token)headers.Authorization='Bearer '+token;
  if(body)headers['Content-Type']='application/json';
- const r=await fetch(path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});
+ const r=await draftLock.request(path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});
  if(!r.ok)throw Object.assign(Error(({409:t('This version has changed. Reload before editing.','הגרסה השתנתה. יש לרענן את הדף לפני עריכה.'),401:t('Check your access or enable cookies.','בדקו את הגישה או אפשרו עוגיות.'),403:t('Reviewer access required.','נדרשת הרשאת בדיקה.'),429:t('Please try again later.','נא לנסות שוב מאוחר יותר.')})[r.status]||t('Request failed. Your text is still here.','הפעולה נכשלה. הטקסט נשמר בדף.')),{status:r.status});
  return r.json();
 }
@@ -190,6 +190,7 @@ function workspaceHeading(){
 function render(){
  clearTimeout(poll);
  document.documentElement.lang=he?'he':'en';document.documentElement.dir=he?'rtl':'ltr';
+ draftLock.language();
  const editing=view==='form',legacy=editing&&(track==='statute'||track==='judgment');
  const mine=editing||focused;
  $('actions').innerHTML=(staff?(token?btn('logout',t('Sign out','יציאה')):''):btn(mine?'list':'form',mine?t('My opinions','חוות הדעת שלי'):t('Write an opinion','כתיבת חוות דעת')))+btn('lang',he?'English':'עברית','subtle');
@@ -224,7 +225,7 @@ function render(){
 
 
 window.addEventListener('popstate',event=>{
- if(staff||!mode)return;
+ if(staff||!mode||mode.draftLock==='locked')return;
  sync();
  if(busy||dirty()&&!confirm(t('Discard the unsent draft?','למחוק את הטיוטה שטרם נשלחה?'))){
    history.pushState(null,'',url);return;
@@ -265,7 +266,7 @@ function sync(){
  Object.assign(drafts[track],{opinion:fd.get('opinion'),position:fd.get('position')||'',citation:fd.get('citation'),pins:fd.getAll('pins')});
 }
 function dirty(){return [...document.querySelectorAll('[name=why],[name=feedback]')].some(e=>e.value.trim())||Object.values(drafts).some(d=>isExample(d)&&!d.id?d.opinion!==data.chain.example.opinion:d.passage||d.reference||d.opinion||(d.position&&!['translate','infer'].includes(d.position))||d.citation||d.pins.length||d.condition||d.consequence||d.court||d.case||d.date)}
-window.addEventListener('beforeunload',e=>{sync();if(dirty()){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(draftLock.leaving)return;sync();if(dirty()){e.preventDefault();e.returnValue='';}});
 async function list(more=false){
  focused='';
  const path=staff?'/opinions/inbox':'/opinions';
@@ -279,7 +280,7 @@ async function run(fn){
  if(busy)return;busy=true;problem('');sync();
  const controls=[...document.querySelectorAll('button,textarea,select,input')];
  controls.forEach(e=>e.disabled=true);
- try{await fn();render();window.scrollTo(0,0);}
+ try{await fn();if(!staff&&mode.draftLock==='locked')return;render();window.scrollTo(0,0);}
  catch(e){if(view==='login')token='';problem(e instanceof TypeError?t('Connection interrupted. Check My opinions before retrying.','החיבור נקטע. בדקו את חוות הדעת שלי לפני ניסיון נוסף.'):e.message)}
  finally{busy=false;controls.forEach(e=>e.disabled=false)}
 }
@@ -444,6 +445,7 @@ document.addEventListener('submit',e=>{
 });
 run(async()=>{
  mode=await api('/mode');
+ if(!staff&&!draftLock.start(mode,he))return;
  if(!staff&&mode.sectionAI&&!url.searchParams.has('track'))track='opinion';
  if(track==='opinion'&&!mode.sectionAI)track='link';
  try{data=await api('/legal/context')}catch(e){

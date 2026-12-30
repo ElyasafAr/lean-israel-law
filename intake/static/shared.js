@@ -9,7 +9,7 @@ const council=(()=>{
    const headers=key?{Authorization:'Bearer '+key}:{};
    const options={headers};
    if(payload){headers['Content-Type']='application/json';options.method='POST';options.body=JSON.stringify(payload)}
-   const res=await fetch(endpoint.replace('?',(key?'/panel':'/shared')+'?'),options);
+   const res=await draftLock.request(endpoint.replace('?',(key?'/panel':'/shared')+'?'),options);
    if(!res.ok)throw Error(res.status);
    return res.json();
  }

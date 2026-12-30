@@ -8,7 +8,16 @@
 
 The [lawyer workspace](https://volunteer-production-9d45eae4.up.railway.app/legal) runs on the project's dedicated Railway host. Existing GitHub Pages bookmarks open it directly, carrying over public selections such as language, section and ruling. Type opinions and open drafts only on the Railway host.
 
-Use your original browser profile to see **My opinions** after a refresh or in another tab. The workspace uses the existing Secure, HttpOnly, SameSite=Strict guest cookie. Anyone with access to that profile can open the workspace during the guest session (up to 90 days). Use a separate profile on shared computers.
+Use your original browser profile to see **My opinions** after a refresh or in another tab. The guest session lasts up to 90 days from creation. The optional lock leaves that deadline unchanged.
+
+### Lock saved drafts on a shared computer
+
+1. Finish saving work in all tabs. Choose **Lock drafts** (נעילת טיוטות) from the legal workspace or court review. The control appears once a workspace session exists.
+2. The first time, enter a unique passphrase of 15–128 characters twice. Keep it private and decline any offer to save it on the shared computer.
+3. Choose **Lock all tabs**. This clears unsaved text from open lawyer tabs. Saved drafts, corrections and examples stay on Railway. Wait for the locked screen before stepping away.
+4. Enter the passphrase once in the same browser profile. Refreshes and new tabs share the unlocked session. Lock again before leaving the computer.
+
+There is no passphrase reset. The passphrase alone cannot restore access after clearing cookies, choosing **Forget this browser**, changing profiles or reaching the original expiry. Use a separate profile on a computer you do not trust. The lock covers the private legal workspace. It does not sign out volunteer tasks or retract anything already shared for review.
 
 GitHub Pages projects share an origin. Pages no longer receives a draft credential or serves the editor. Railway rejects cross-origin legal requests, retires previous Pages grants on upgrade and keeps guest sessions and drafts intact. The separate volunteer reply counter has no access to legal drafts.
 
