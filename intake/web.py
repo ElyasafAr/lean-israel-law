@@ -48,14 +48,20 @@ PAGES = "https://matanpaul.github.io"
 
 
 def pages_access(env, headers, path, method):
-    """Allow only the public lawyer client. Never authenticate a cross-site cookie or staff key."""
+    """Allow only the public lawyer client. Only the connection exchange accepts a cross-site cookie."""
     public = ("/mode", "/legal/context", "/legal/sections")
     shared = ("/opinions", "/opinions/overlay", "/opinions/overlay/shared")
     allowed = ("GET",) if path in public else ("GET", "POST") if path in shared else ("POST",)
-    require(path in public + shared or path == "/opinions/from-link" or
+    connection = path == "/legal/connection"
+    require(connection or path in public + shared or path == "/opinions/from-link" or
             re.fullmatch(r"/opinions/[0-9a-f]{32}(?:/(?:withdraw|respond|relations))?", path),
             "Use the service origin.", 403)
-    require(not env.get("HTTP_AUTHORIZATION") and not env.get("HTTP_COOKIE"), "Use private access.", 403)
+    require(not env.get("HTTP_AUTHORIZATION") and (connection or not env.get("HTTP_COOKIE")),
+            "Use private access.", 403)
+    if connection:
+        require(env["wsgi.url_scheme"] == "https", "Use HTTPS.", 403)
+        headers.extend([("Access-Control-Allow-Credentials", "true"),
+                        ("Access-Control-Expose-Headers", "X-Legal-Access, X-Legal-Seconds")])
     headers.extend([("Access-Control-Allow-Origin", PAGES), ("Vary", "Origin")])
     if method == "OPTIONS":
         requested = env.get("HTTP_ACCESS_CONTROL_REQUEST_HEADERS", "").lower().split(",")
@@ -117,6 +123,10 @@ class Application:
             pages_access(env, headers, path, method)
             if method == "OPTIONS":
                 return 200, {}
+        if path == "/legal/connection":
+            require(pages, "Use the project site.", 403)
+            visitors.legal_connection(env, headers, body(env))
+            return 200, {}
         if path == "/mode" and method == "GET":
             mode = {"standalone": True} if service.standalone else {}
             if self.legal:
@@ -175,8 +185,10 @@ class Application:
                         and env.get("HTTP_SEC_FETCH_SITE", "same-origin") == "same-origin",
                         "Use the service origin.", 403)
             if self.legal and visitors.railway and path == "/legal/access" and method == "POST":
-                require(not body(env), "Send an empty object.")
-                visitors.legal_grant(env, headers)
+                data = body(env)
+                require(set(data) <= {"remember"} and isinstance(data.get("remember", False), bool),
+                        "Choose a connection type.")
+                visitors.legal_grant(env, headers, remember=data.get("remember", False))
                 return 200, {}
             if path == "/session" and method in {"POST", "DELETE"}:
                 require(not body(env), "Send an empty object.")
