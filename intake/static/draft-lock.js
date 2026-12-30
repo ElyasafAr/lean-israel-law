@@ -21,13 +21,25 @@ const draftLock=(()=>{
    else if(state!=='locked'&&mode.session)button.hidden=false;
   }catch{} // A transient network failure must not erase work in progress.
  }
- async function request(path,options){
-  const response=await fetch(path,options);
+ async function request(path,options,readOnly=false){
+  let response;
+  // Two fresh tabs can otherwise start different guest sessions before
+  // the first response sets its cookie.
+  if(path==='/session'&&navigator.locks){
+   response=await navigator.locks.request('legal-first-edit',()=>fetch(path,options));
+  }else try{response=await fetch(path,options)}
+  catch(error){
+   // Several tabs can reopen at once. Retry interrupted reads, never actions.
+   if(!(error instanceof TypeError)||(!readOnly&&options?.method&&options.method!=='GET'))throw error;
+   await new Promise(resolve=>setTimeout(resolve,350));
+   response=await fetch(path,options);
+  }
   if(response.status===423)refresh();
   if(path==='/session'&&response.ok&&state)button.hidden=false;
   return response;
  }
  function language(){
+  autosave.language();
   button.textContent=t('Lock drafts','נעילת טיוטות');
  }
  function prompt(action){
@@ -40,7 +52,7 @@ const draftLock=(()=>{
   box.innerHTML=`<form class="stack" autocomplete="off">
    <h1 id="lock-title">${title}</h1>
    <p>${unlock?t('Unlock once in this browser profile to resume in all tabs.','פתיחה אחת בפרופיל הדפדפן הזה תחזיר את הגישה בכל הלשוניות.'):
-      t('Saved drafts and court corrections stay private. Unsaved text will be cleared in every tab.','טיוטות ותיקוני פסיקה שנשמרו יישארו במרחב הפרטי. טקסט שלא נשמר יימחק בכל הלשוניות.')}</p>
+      t('Your unfinished edits will be saved privately before locking. Nothing is sent for review.','השינויים בכל הלשוניות יישמרו באופן פרטי לפני הנעילה. דבר לא יישלח לבדיקה.')}</p>
    ${setup?`<p class="note warn">${t('Choose a unique passphrase of 15–128 characters. Keep it somewhere private. There is no reset.','בחרו סיסמה ייחודית באורך 15–128 תווים ושמרו אותה במקום פרטי. אין אפשרות לאפס אותה.')}</p>`:''}
    ${action==='lock'?'':input('lock-phrase',setup?t('New passphrase','סיסמה חדשה'):t('Passphrase','סיסמה'))}
    ${setup?input('lock-confirm',t('Repeat the passphrase','הקלידו שוב את הסיסמה')):''}
@@ -69,7 +81,8 @@ const draftLock=(()=>{
    form.inert=true;
    box.oncancel=e=>e.preventDefault();
    try{
-    const response=await fetch('/legal/lock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const submitLock=()=>fetch('/legal/lock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const response=unlock?await submitLock():await autosave.beforeLock(channel,submitLock);
     if(response.ok){
      form.reset();
      channel?.postMessage(unlock?'check':'locked');
@@ -81,7 +94,8 @@ const draftLock=(()=>{
     }else if(response.status===429)fail(t('Too many attempts. Try again in 10 minutes.','יותר מדי ניסיונות. נסו שוב בעוד 10 דקות.'));
     else throw Error();
    }catch{
-    fail(t('Could not confirm the change. Check your connection and retry.','לא ניתן לאשר את השינוי. בדקו את החיבור ונסו שוב.'));
+    if(!unlock)fail(t('Could not confirm saving and locking. Keep your tabs open, check your connection and retry.','השמירה והנעילה לא אושרו. השאירו את הלשוניות פתוחות, בדקו את החיבור ונסו שוב.'));
+    else fail(t('Could not confirm the change. Check your connection and retry.','לא ניתן לאשר את השינוי. בדקו את החיבור ונסו שוב.'));
    }finally{form.inert=false;box.oncancel=null}
   };
  }
@@ -92,7 +106,15 @@ const draftLock=(()=>{
   document.documentElement.dir=he?'rtl':'ltr';
   try{
    channel=new BroadcastChannel('legal-draft-lock');
-   channel.onmessage=event=>event.data==='locked'?refresh():check();
+   let thaw;
+   channel.onmessage=({data})=>{
+    if(data==='locked')return refresh();
+    if(data==='flush'||data==='resume'){
+     clearTimeout(thaw);
+     autosave.pause(data==='flush');
+     if(data==='flush')thaw=setTimeout(()=>autosave.pause(false),15000);
+    }else check();
+   };
   }catch{} // Recheck on return even if cross-tab messaging is unavailable.
   window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
   window.addEventListener('focus',check);

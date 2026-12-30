@@ -109,6 +109,7 @@ document.addEventListener('click',e=>{
  form.querySelectorAll('[data-added]').forEach(el=>el.remove());
  form.querySelectorAll('[name=effect]').forEach(el=>el.dispatchEvent(new Event('change',{bubbles:true})));
  delete form.dataset.changed;
+ autosave.save();
 });
 document.addEventListener('change',e=>{
  if(!e.target.matches('[data-relations] [name=effect]'))return;
@@ -135,7 +136,7 @@ document.addEventListener('click',async e=>{
      if(!row){
        f.querySelector('[data-provisions]').insertAdjacentHTML('beforeend',provisionRow(s,{},false,true));
        row=f.querySelector('[data-provisions]').lastElementChild;
-       row.dataset.added='true';f.dataset.changed='true';
+       row.dataset.added='true';f.dataset.changed='true';autosave.save();
      }
      hits.textContent='';
      row.querySelector('select').focus();

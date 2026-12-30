@@ -23,6 +23,7 @@ FILES = {
     "/dm-sans.woff2": (ROOT / "site-src/fonts/dm-sans.woff2", "font/woff2"),
 }
 OPINION_FILES = {
+    "/autosave.js": (STATIC / "autosave.js", "text/javascript; charset=utf-8"),
     "/draft-lock.js": (STATIC / "draft-lock.js", "text/javascript; charset=utf-8"),
     "/legal/overlay": (STATIC / "overlay.html", "text/html; charset=utf-8"),
     "/shared.js": (STATIC / "shared.js", "text/javascript; charset=utf-8"),
@@ -122,6 +123,7 @@ class Application:
             if visitors:
                 session = bool(visitors.account(env))
                 if self.legal:
+                    mode["autosave"] = True
                     mode["draftLock"] = visitors.draft_state(env) if session else "off"
                 return 200, dict(mode, preview=False, public=True, session=session)
             return 200, dict(mode, preview=service.backend.demo)
@@ -157,6 +159,8 @@ class Application:
                 require(origin and env["wsgi.url_scheme"] == "https"
                         and env.get("HTTP_SEC_FETCH_SITE", "same-origin") == "same-origin",
                         "Use the service origin.", 403)
+            if self.legal and path == "/legal/autosave" and method == "POST":
+                return 200, visitors.autosave(env, body(env))
             if self.legal and path == "/legal/lock" and method == "POST":
                 return 200, visitors.draft_lock(env, headers, body(env))
             if path == "/session" and method in {"POST", "DELETE"}:

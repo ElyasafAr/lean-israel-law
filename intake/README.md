@@ -105,6 +105,7 @@ formatted draft. Every ID belongs to one account.
 | Method | Path | Effect |
 |---|---|---|
 | GET | `/mode` | Reports preview mode. Public deployments also report `public` and whether a guest `session` is active. |
+| POST | `/legal/autosave` | Read, list, write or delete unfinished legal edits with the original unlocked guest session. Writes require the current revision. |
 | POST | `/legal/lock` | Optional guest draft lock. Setup and unlock use a passphrase. Lock revokes the unlock cookie on the server. Locked legal requests return 423. |
 | POST / DELETE | `/session` | Public deployments accept `{}` with a matching HTTPS Origin. Start or reuse a browser session, or revoke it. Returns 200. |
 | GET | `/tasks?size=5` | Defaults to five related sections. Offers one batch with ordered keys, pinned text, source links, paths and templates. No reservation. |
@@ -330,6 +331,10 @@ stores a salted PBKDF2-HMAC-SHA256 verifier (600,000 iterations). A separate
 Secure, HttpOnly, SameSite=Strict session cookie is required while unlocked.
 Locking revokes its digest and preserves the guest session and expiry.
 Setup and unlock attempts are limited per session and across the service.
+Private autosaves are kept in a separate SQLite table, limited to 48 edits
+of 128 KiB per guest session. They share its original expiration and are
+removed during session cleanup. The browser retains only an opaque edit ID
+for recovery in tab history. Web Locks coordinate pending writes across tabs.
 The count cookie
 expires with the guest session and is revoked by **Forget this browser**.
 Personal keys never enable it. The first upgrade treats replies already

@@ -177,6 +177,49 @@ class TestOpinions(unittest.TestCase):
             self.call("/opinions", cookie=combined, status=401)
             self.call(endpoint, dict(action="unlock", passphrase=phrase), combined, status=401)
 
+    def test_autosaves_are_private_versioned_and_separate_from_opinions(self):
+        endpoint = "/legal/autosave"
+        slot = "a"*32
+        value = {"editor": "legal", "writing": {"opinion": {"opinion": "טיוטה פרטית"}}}
+        data = dict(slot=slot, revision=0, state=value)
+        self.call(endpoint, data, status=401)
+        self.call(endpoint, data, self.person, origin="https://matanpaul.github.io", status=403)
+        self.call(endpoint, data, self.person, extra={"HTTP_SEC_FETCH_SITE": "cross-site"}, status=403)
+        self.call(endpoint, dict(data, slot="bad"), self.person, status=400)
+        self.call(endpoint, dict(data, state={"editor":"review"}), self.person, status=400)
+        self.call(endpoint, dict(data, state=dict(value, text="a"*135000)), self.person, status=413)
+        self.assertEqual(self.call(endpoint, data, self.person), {"revision":1})
+        self.assertEqual(self.call(endpoint, {"slot":slot}, self.person), {"revision":1,"state":value})
+        self.assertEqual(self.call(endpoint, {"slot":slot}, self.peer), {"revision":0,"state":None})
+        self.assertEqual(self.call(endpoint, {"list":True}, self.peer)["edits"], [])
+        self.call(endpoint, dict(data, state=None), self.person, status=409)
+        self.call(endpoint, dict(data, revision=1, state=None), self.peer, status=409)
+        self.call(endpoint, dict(data, revision=1), self.person)
+        self.assertEqual(self.call(endpoint, {"list":True}, self.person)["edits"][0]["revision"], 2)
+        self.assertEqual(self.call("/opinions", cookie=self.person)["items"], [])
+        self.assertEqual(self.call("/opinions/inbox", key=self.staff)["items"], [])
+        self.call(endpoint, dict(data, revision=2, state=None), self.person)
+        self.assertEqual(self.call(endpoint, {"list":True}, self.person)["edits"], [])
+
+    def test_autosave_requires_unlock_and_expires_with_original_profile(self):
+        endpoint = "/legal/autosave"
+        value = {"editor":"overlay", "notes":[["case", "תיקון"]]}
+        data = dict(slot="b"*32, revision=0, state=value)
+        phrase = "a unique test phrase"
+        self.call(endpoint, data, self.person)
+        self.call("/legal/lock", dict(action="setup", passphrase=phrase), self.person)
+        for payload in ({"list":True}, {"slot":data["slot"]}, dict(data, revision=1), dict(data, revision=1, state=None)):
+            self.call(endpoint, payload, self.person, status=423)
+        self.call("/legal/lock", dict(action="unlock", passphrase=phrase), self.person)
+        combined = self.person+"; "+self.headers["Set-Cookie"].split(";")[0]
+        self.assertEqual(self.call(endpoint, {"slot":data["slot"]}, combined)["state"], value)
+        with patch.object(self.service, "now", return_value=self.service.now()+90*86400):
+            self.call(endpoint, {"list":True}, combined, status=401)
+        self.call("/session", {}, combined, method="DELETE")
+        self.call(endpoint, {"list":True}, combined, status=401)
+        with self.service.transaction() as db:
+            self.assertFalse(db.execute("SELECT * FROM legal_edits").fetchall())
+
     def test_private_and_distinct(self):
         self.assertEqual(self.call("/legal/context")["source"], opinions.SOURCE)
         self.call("/opinions", self.form, status=401)

@@ -1,6 +1,7 @@
 """Private browser sessions for the public workspace. Never send their tokens in JSON."""
 import hashlib
 import ipaddress
+import json
 import re
 import secrets
 import unicodedata
@@ -16,6 +17,7 @@ LIFETIME = 90 * 86400
 LIMITS = {
     "browse": ((60, 60, 1200),),
     "session": ((600, 8, 100), (86400, 30, 1000)),
+    "autosave": ((60, 240, 6000),),
     "unlock": ((600, 10, 150),),
     "claim": ((600, 6, 30), (3600, 15, 75), (86400, 30, 400)),
     "submit": ((600, 20, 60), (3600, 50, 150)),
@@ -30,6 +32,9 @@ class Visitors:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS visitor_salt(id INTEGER PRIMARY KEY, salt BLOB);
                 CREATE TABLE IF NOT EXISTS badge_sessions(session TEXT PRIMARY KEY, badge TEXT UNIQUE NOT NULL);
+                CREATE TABLE IF NOT EXISTS legal_edits(
+                    session TEXT NOT NULL, slot TEXT NOT NULL, revision INTEGER NOT NULL,
+                    payload TEXT NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY(session, slot));
                 CREATE TABLE IF NOT EXISTS draft_locks(
                     session TEXT PRIMARY KEY, salt BLOB NOT NULL, verifier BLOB NOT NULL,
                     unlocked TEXT, revision INTEGER NOT NULL);
@@ -96,6 +101,52 @@ class Visitors:
     def draft_state(self, env):
         with self.service.transaction() as db:
             return self._lock_state(db, env, self._cookie(env, COOKIE))
+
+    def autosave(self, env, data):
+        """Unsubmitted editor state. It never enters the opinions or review tables."""
+        session = self._cookie(env, COOKIE)
+        require(session, "Open your workspace first.", 401)
+        listing = set(data) == {"list"} and data["list"] is True
+        slot = data.get("slot")
+        require(listing or isinstance(slot, str) and re.fullmatch(r"[a-f0-9]{32}", slot), "Invalid editor.")
+        reading = set(data) == {"slot"}
+        if not reading and not listing:
+            require(set(data) == {"slot", "revision", "state"} and type(data["revision"]) is int
+                    and 0 <= data["revision"] < 2**53, "Invalid revision.")
+            state = data["state"]
+            require(state is None or isinstance(state, dict) and state.get("editor") in ("legal", "overlay"),
+                    "Invalid editor state.")
+            payload = json.dumps(state, ensure_ascii=False, separators=(",", ":"))
+            require(len(payload.encode()) <= 128 * 1024, "Draft too large.", 413)
+        self.limit(env, "autosave", session=session)
+        with self.service.transaction() as db:
+            require(db.execute("SELECT 1 FROM sessions WHERE digest=? AND expires>?",
+                               (session, int(self.service.now()))).fetchone(), "Session expired.", 401)
+            # Check access and persist under the same writer lock as draft_lock.
+            require(self._lock_state(db, env, session) != "locked", "Unlock your drafts first.", 423)
+            if listing:
+                rows = db.execute("SELECT slot,revision,updated,json_extract(payload,'$.editor'),"
+                                  "json_extract(payload,'$.label') FROM legal_edits "
+                                  "WHERE session=? ORDER BY updated DESC,rowid DESC", (session,))
+                return {"edits": [dict(slot=k, revision=v, updated=at, editor=e, label=label)
+                                  for k, v, at, e, label in rows]}
+            row = db.execute("SELECT revision,payload FROM legal_edits WHERE session=? AND slot=?",
+                             (session, slot)).fetchone()
+            revision = row[0] if row else 0
+            if reading:
+                return {"revision": revision, "state": json.loads(row[1]) if row else None}
+            require(data["revision"] == revision, "Another tab saved a different edit.", 409)
+            if state is None:
+                db.execute("DELETE FROM legal_edits WHERE session=? AND slot=?", (session, slot))
+                return {"revision": 0}
+            if not row:
+                db.execute("DELETE FROM legal_edits WHERE session IN (SELECT digest FROM sessions WHERE expires<=?)",
+                           (int(self.service.now()),))
+                count, = db.execute("SELECT count(*) FROM legal_edits WHERE session=?", (session,)).fetchone()
+                require(count < 48, "Too many unfinished drafts.", 413)
+            db.execute("INSERT OR REPLACE INTO legal_edits VALUES(?,?,?,?,?)",
+                       (session, slot, revision+1, payload, int(self.service.now())))
+            return {"revision": revision+1}
 
     def draft_lock(self, env, headers, data):
         """Lock legal APIs only. Never replace the guest identity or move its expiry."""
@@ -192,6 +243,7 @@ class Visitors:
             db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
             db.execute("DELETE FROM badge_sessions WHERE session NOT IN (SELECT digest FROM sessions)")
             db.execute("DELETE FROM draft_locks WHERE session NOT IN (SELECT digest FROM sessions)")
+            db.execute("DELETE FROM legal_edits WHERE session NOT IN (SELECT digest FROM sessions)")
             if not end:
                 owner = db.execute("INSERT INTO accounts(digest,credit) VALUES(NULL,'')").lastrowid
                 db.execute("INSERT INTO sessions VALUES(?,?,?)", (token_hash(token), owner, now + age))

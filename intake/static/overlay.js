@@ -70,7 +70,7 @@ function render(){
  draftLock.language();
  document.title=t('Review court proposals','בדיקת הצעות פסיקה')+' · Lean Israel Law';
  query.set('lang',lang);query.set('case',r.case.split(' ').pop());query.set('decision',r.id);
- history.replaceState(null,'',url);
+ history.replaceState(autosave.slot?{editSlot:autosave.slot}:null,'',url);
  $('actions').innerHTML=`${page.sectionAI?`<a href="/legal?track=opinion&amp;lang=${lang}">${t('Check any section','בדיקת סעיף אחר')}</a>`:''}<a href="/legal?${esc(new URLSearchParams({track:'link',lang,section,discover:1,cites}))}">${page.hosted?t('Add another ruling','להוספת פסק דין אחר'):t('Discovery','לאיתור פסיקה')}</a><button id="lang">${t('עברית','English')}</button>`;
  $('intro').innerHTML=`<div class="label">${phrase(ctx.law)} · §${esc(ctx.section)} · ${council.summary()}</div>
  <h1>${page.hosted?t('Ten judgments after Gantz','עשרה פסקי דין אחרי גנז'):t('Review the rolling overlay','בדיקת הפסיקה המצטברת')} ${cites?'· '+phrase(cites):''}</h1>
@@ -107,6 +107,18 @@ function render(){
  <div class="row rule">${index?`<button data-go="${index-1}">${t('Previous','הקודם')}</button>`:''}
  ${index+1<options.length?`<button data-go="${index+1}">${t('Next judgment','לפסק הדין הבא')}</button>`:''}</div></article></div>`;
  if($('feedback'))$('feedback').inert=page.status==='checking';
+ if($('manual')&&manualEdits.has(r.id))$('manual').open=true;
+ if($('offer')&&(drafts.has(r.id)||proposed.has(r.id)))$('offer').hidden=true;
+}
+const manualEdits=new Set();
+function courtState(){
+ return {editor:'overlay',decision:page.items[index].id,label:page.items[index].case,section,cites,notes:[...drafts],proposals:[...proposed],manual:[...manualEdits]};
+}
+function restoreCourt(saved){
+ if(saved.section!==section||saved.cites!==cites)return;
+ for(const [id,note] of saved.notes)if(typeof note==='string')drafts.set(id,note);
+ for(const [id,change] of saved.proposals)proposed.set(id,change);
+ for(const id of saved.manual)manualEdits.add(id);
 }
 async function request(data){
  if(busy)return;
@@ -122,7 +134,10 @@ async function request(data){
   await council.load();
   index=page.items.findIndex(x=>x.id===query.get('decision'));
   if(index<0)index=Math.max(0,page.items.findIndex(x=>x.case.split(' ').pop()===query.get('case')));
-  if(data){drafts.delete(data.id);proposed.delete(data.id)}
+  if(data){
+   drafts.delete(data.id);proposed.delete(data.id);manualEdits.delete(data.id);
+   if(drafts.size||proposed.size)autosave.save();else autosave.clear();
+  }
   render();
   if(page.status==='checking')poll=setTimeout(()=>request(),page.sectionAI?4000:1500);
  }catch(e){
@@ -133,7 +148,7 @@ async function request(data){
   if(data)window.scrollTo(0,0);
  }
 }
-function go(n){index=n;render();window.scrollTo(0,0)}
+function go(n){index=n;render();if(autosave.editing)autosave.save();window.scrollTo(0,0)}
 document.addEventListener('change',e=>{if(e.target.id==='choose')go(Number(e.target.value))});
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');
@@ -172,8 +187,11 @@ document.addEventListener('submit',e=>{
  if(answer==='withdraw'&&!confirm(t('Remove this response and its correction?','להסיר את התגובה ואת התיקון?')))return;
  request({id:page.items[index].id,digest:page.digest,answer,note:answer==='withdraw'?'':field.value,version:page.version});
 });
-fetch('/mode').then(response=>response.json()).then(mode=>{
- if(draftLock.start(mode,he))request();
+draftLock.request('/mode').then(response=>response.json()).then(async mode=>{
+ if(!draftLock.start(mode,he))return;
+ await autosave.start(mode,'overlay',courtState,restoreCourt);
+ await request();
+ autosave.position();
 }).catch(()=>{
  $('error').hidden=false;
  $('error').textContent=t('Reload to check draft access.','רעננו את הדף כדי לבדוק גישה לטיוטות.');
@@ -197,8 +215,9 @@ function hostedFields(r){
 document.addEventListener('input',e=>{
  if(!page?.hosted||e.target.form?.id!=='feedback')return;
  if($('offer'))$('offer').hidden=true;
- if(e.target.name==='note'){if($('manual'))$('manual').open=false;return}
+ if(e.target.name==='note'){manualEdits.delete(page.items[index].id);if($('manual'))$('manual').open=false;return}
+ manualEdits.add(page.items[index].id);
  const p=hostedChange(e.target.form);
- proposed.set(page.items[index].id,p);
+ proposed.set(page.items[index].id,{...p,condition:e.target.form.elements.condition.value,result:e.target.form.elements.consequence.value});
  $('trigger').hidden=p.effect==='keep';$('otherGround').hidden=p.effect!=='separate';
 });

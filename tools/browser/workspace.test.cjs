@@ -402,23 +402,37 @@ test("draft lock clears both tabs and unlocks once for the browser", async t => 
   const context = await browser.newContext({viewport:{width:390,height:840}});
   context.setDefaultTimeout(8000);
   let state = "off", phrase;
+  const saves=new Map();
+  const urls=["https://example.org/private-one","https://example.org/private-two"];
+  const unexpected=[];
   const errors = [];
   context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
   await context.route("**/*", async route => {
     const req = route.request(), url = new URL(req.url()), key = url.pathname;
     if (url.origin !== origin) return route.abort();
-    if (key === "/mode") return route.fulfill({json:{public:true,sectionAI:true,session:true,draftLock:state}});
+    if (key === "/mode") return route.fulfill({json:{public:true,sectionAI:true,session:true,autosave:true,draftLock:state}});
     if (key === "/legal/context") return route.fulfill({json:{}});
+    if (key === "/legal/autosave") {
+      assert.equal(state==="locked",false);
+      const data=req.postDataJSON();
+      if(!data.state)return route.fulfill({json:saves.get(data.slot)});
+      assert.ok(!JSON.stringify(data).includes("test phrase"));
+      const revision=data.revision+1;
+      saves.set(data.slot,{revision,state:data.state});
+      return route.fulfill({json:{revision}});
+    }
     if (key === "/legal/lock") {
       assert.equal(req.method(),"POST");
       const data=req.postDataJSON();
       if(data.action==="setup") phrase=data.passphrase;
       if(data.action==="unlock" && data.passphrase!==phrase) return route.fulfill({status:403,json:{}});
+      if(data.action==="setup")assert.equal(saves.size,2);
       state=data.action==="unlock"?"open":"locked";
       return route.fulfill({json:{draftLock:state}});
     }
     if(key==="/legal" || /^\/[a-z-]+\.(js|css)$/.test(key))
       return route.fulfill({path:path.join(root,"intake/static",key==="/legal"?"legal.html":key)});
+    if(req.method()!=="GET")unexpected.push(key);
     return route.abort();
   });
   const first=await context.newPage(), second=await context.newPage();
@@ -426,14 +440,17 @@ test("draft lock clears both tabs and unlocks once for the browser", async t => 
     await page.goto(origin+"/legal?lang="+lang);
     await page.locator("#judgmentURL").waitFor();
   }
+  await first.fill("#judgmentURL input",urls[0]);
   await first.getByRole("button",{name:"נעילת טיוטות"}).click();
   const secret="a test phrase for one profile";
   await first.fill("#lock-phrase",secret);
   await first.fill("#lock-confirm",secret);
+  await second.fill("#judgmentURL input",urls[1]);
   await first.click("dialog .primary");
   for(const page of [first,second]){
     await page.locator("main.draft-lock").waitFor();
     assert.equal(await page.locator("#panel").count(),0);
+    assert.ok(!await page.evaluate(()=>JSON.stringify(history.state).includes("private-")));
   }
   await second.reload();
   await second.fill("#lock-phrase",secret+"wrong");
@@ -442,8 +459,12 @@ test("draft lock clears both tabs and unlocks once for the browser", async t => 
   await second.fill("#lock-phrase",secret);
   await second.click(".draft-lock .primary");
   for(const page of [first,second]) await page.locator("#judgmentURL").waitFor();
+  assert.equal(await first.inputValue("#judgmentURL input"),urls[0]);
+  assert.equal(await second.inputValue("#judgmentURL input"),urls[1]);
   await first.reload();
   await first.locator("#judgmentURL").waitFor();
+  assert.equal(await first.inputValue("#judgmentURL input"),urls[0]);
+  assert.deepEqual(unexpected,[]);
   assert.equal(await first.evaluate(()=>localStorage.length+sessionStorage.length),0);
   await second.getByRole("button",{name:"Lock drafts"}).click();
   assert.equal(await second.locator("#lock-phrase").count(),0);
