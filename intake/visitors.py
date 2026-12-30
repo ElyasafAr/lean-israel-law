@@ -8,6 +8,7 @@ from .service import require, token_hash
 
 COOKIE = "__Host-volunteer"
 BADGE = "__Host-volunteer-count"
+CONNECTION = "__Host-legal-connection"
 LIFETIME = 90 * 86400
 # Rolling windows in seconds, per network and across the service. Deleting cookies
 # cannot reset the limits on creating GitHub work or running the prover.
@@ -28,6 +29,8 @@ class Visitors:
                 CREATE TABLE IF NOT EXISTS visitor_salt(id INTEGER PRIMARY KEY, salt BLOB);
                 CREATE TABLE IF NOT EXISTS badge_sessions(session TEXT PRIMARY KEY, badge TEXT UNIQUE NOT NULL);
                 CREATE TABLE IF NOT EXISTS legal_grants(digest TEXT PRIMARY KEY, session TEXT NOT NULL, expires INTEGER NOT NULL);
+                CREATE TABLE IF NOT EXISTS legal_connections(
+                    digest TEXT PRIMARY KEY, session TEXT NOT NULL, expires INTEGER NOT NULL, pending_until INTEGER);
                 CREATE TABLE IF NOT EXISTS requests(kind TEXT, network BLOB, at INTEGER, until INTEGER);
                 CREATE INDEX IF NOT EXISTS recent ON requests(kind, at);
                 CREATE INDEX IF NOT EXISTS cleanup ON requests(until);
@@ -71,18 +74,64 @@ class Visitors:
             return db.execute("SELECT owner, '' FROM sessions WHERE digest=? AND expires>?",
                               (digest, int(self.service.now()))).fetchone()
 
-    def legal_grant(self, env, headers):
-        """A temporary credential for one Pages document, bound to the existing guest."""
+    @staticmethod
+    def _issue_grant(db, headers, session, expires, now):
+        token = secrets.token_urlsafe(32)
+        db.execute("DELETE FROM legal_grants WHERE expires<=?", (now,))
+        db.execute("INSERT INTO legal_grants VALUES (?,?,?)", (token_hash(token), session, expires))
+        headers.extend([("X-Legal-Access", token), ("X-Legal-Seconds", str(expires - now))])
+
+    def legal_grant(self, env, headers, *, remember=False):
+        """Only the first-party consent window can start a new one-hour period."""
         self.limit(env, "browse")
         now = int(self.service.now())
         session = self._cookie(env, COOKIE)
-        token = secrets.token_urlsafe(32)
         with self.service.transaction() as db:
-            require(db.execute("SELECT 1 FROM sessions WHERE digest=? AND expires>?",
-                               (session, now)).fetchone(), "Open a workspace first.", 401)
-            db.execute("DELETE FROM legal_grants WHERE expires<=?", (now,))
-            db.execute("INSERT INTO legal_grants VALUES (?,?,?)", (token_hash(token), session, now + 3600))
-        headers.append(("X-Legal-Access", token))
+            row = db.execute("SELECT expires FROM sessions WHERE digest=? AND expires>?", (session, now)).fetchone()
+            require(row, "Open a workspace first.", 401)
+            expires = min(row[0], now + 3600)
+            self._issue_grant(db, headers, session, expires, now)
+            if remember:
+                # Exchange once under the Pages top-level site, where the cookie will be used.
+                pair = secrets.token_urlsafe(32)
+                db.execute("DELETE FROM legal_connections WHERE expires<=? OR pending_until<=?", (now, now))
+                db.execute("INSERT INTO legal_connections VALUES (?,?,?,?)",
+                           (token_hash(pair), session, expires, now + 60))
+                headers.append(("X-Legal-Pair", pair))
+
+    def legal_connection(self, env, headers, data):
+        """Exchange consent, resume a document or revoke Pages access. Never create a guest."""
+        self.limit(env, "browse")
+        now = int(self.service.now())
+        grant = env.get("HTTP_X_LEGAL_ACCESS", "")
+        flags = "Path=/; Secure; HttpOnly; SameSite=None; Partitioned"
+        with self.service.transaction() as db:
+            if set(data) == {"disconnect"} and data["disconnect"] is True:
+                row = db.execute("SELECT session FROM legal_grants WHERE digest=? AND expires>?",
+                                 (token_hash(grant), now)).fetchone()
+                require(row, "Connection expired.", 401)
+                db.execute("DELETE FROM legal_connections WHERE session=?", row)
+                db.execute("DELETE FROM legal_grants WHERE session=?", row)
+                headers.append(("Set-Cookie", f"{CONNECTION}=; Max-Age=0; {flags}"))
+                return
+            require(not grant, "Unexpected grant.", 403)
+            if data:
+                require(set(data) == {"pair"} and isinstance(data["pair"], str) and
+                        re.fullmatch(r"[A-Za-z0-9_-]{43}", data["pair"]), "Invalid connection.")
+                digest = token_hash(data["pair"])
+            else:
+                digest = self._cookie(env, CONNECTION)
+            row = db.execute("SELECT c.session,c.expires,c.pending_until FROM legal_connections c "
+                             "JOIN sessions s ON c.session=s.digest WHERE c.digest=? AND c.expires>? AND s.expires>?",
+                             (digest, now, now)).fetchone()
+            if data:
+                require(row and row[2] and row[2] > now, "Consent expired.", 401)
+                token = secrets.token_urlsafe(32)
+                db.execute("UPDATE legal_connections SET digest=?,pending_until=NULL WHERE digest=?",
+                           (token_hash(token), digest))
+                headers.append(("Set-Cookie", f"{CONNECTION}={token}; Max-Age={row[1]-now}; {flags}"))
+            elif row and row[2] is None:
+                self._issue_grant(db, headers, row[0], row[1], now)
 
     def legal_account(self, token):
         require(re.fullmatch(r"[A-Za-z0-9_-]{43}", token), "Reconnect your workspace.", 401)
@@ -142,6 +191,8 @@ class Visitors:
                        "AND id NOT IN (SELECT owner FROM opinions)", (now,))
             db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
             db.execute("DELETE FROM badge_sessions WHERE session NOT IN (SELECT digest FROM sessions)")
+            db.execute("DELETE FROM legal_connections WHERE session NOT IN (SELECT digest FROM sessions)")
+            db.execute("DELETE FROM legal_grants WHERE session NOT IN (SELECT digest FROM sessions)")
             if not end:
                 owner = db.execute("INSERT INTO accounts(digest,credit) VALUES(NULL,'')").lastrowid
                 db.execute("INSERT INTO sessions VALUES(?,?,?)", (token_hash(token), owner, now + age))

@@ -52,10 +52,11 @@ test("Pages legal workspace connects on demand and leaves private data out of UR
   const page = await context.newPage();
   page.setDefaultTimeout(8000);
   const grant = "L".repeat(43);
-  let issued = 0, reads = 0;
+  const pair = "p".repeat(43), resumed = "R".repeat(43);
+  let issued = 0, reads = 0, paired = false;
   await context.route("**/*", async route => {
     const req = route.request(), url = new URL(req.url());
-    assert.ok(!url.href.includes(grant));
+    assert.ok([grant,pair,resumed].every(token=>!url.href.includes(token)));
     if (url.href.startsWith(project)) {
       const file = url.pathname.slice(new URL(project).pathname.length);
       return route.fulfill({path:path.join(site, file.endsWith("/") ? file+"index.html" : file)});
@@ -72,10 +73,28 @@ test("Pages legal workspace connects on demand and leaves private data out of UR
     if (url.pathname === "/legal/context") return route.fulfill({headers,json:{}});
     if (url.pathname === "/legal/access") {
       issued++;
-      return route.fulfill({headers:{"X-Legal-Access":grant},json:{}});
+      const remember = req.postDataJSON().remember;
+      return route.fulfill({headers:{"X-Legal-Access":grant,"X-Legal-Seconds":"3600",
+        ...(remember ? {"X-Legal-Pair":pair} : {})},json:{}});
+    }
+    if (url.pathname === "/legal/connection") {
+      headers["Access-Control-Allow-Credentials"]="true";
+      headers["Access-Control-Expose-Headers"]="X-Legal-Access, X-Legal-Seconds";
+      const data=req.postDataJSON();
+      if (data.pair) {
+        assert.equal(data.pair,pair);
+        paired=true;
+      } else if (data.disconnect) {
+        assert.equal(req.headers()["x-legal-access"],resumed);
+        paired=false;
+      } else if (paired) {
+        headers["X-Legal-Access"]=resumed;
+        headers["X-Legal-Seconds"]="1700";
+      }
+      return route.fulfill({headers,json:{}});
     }
     if (url.pathname === "/opinions") {
-      assert.equal(req.headers()["x-legal-access"],grant);
+      assert.equal(req.headers()["x-legal-access"],reads===1||reads===2 ? resumed : grant);
       assert.equal(req.headers().authorization,undefined);
       reads++;
       return route.fulfill({headers,json:{items:[],next:""}});
@@ -95,6 +114,33 @@ test("Pages legal workspace connects on demand and leaves private data out of UR
   assert.equal(reads,1);
   assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
   assert.equal(new URL(page.url()).pathname,"/lean-israel-law/legal/");
+  assert.ok(paired);
+  await page.reload();
+  const tab = await context.newPage();
+  await tab.goto(project+"legal/");
+  for (const doc of [page,tab]) {
+    await doc.locator("#disconnect").waitFor({timeout:6000});
+    await doc.click("[data-act=list]");
+    await doc.locator("#actions [data-act=form]").waitFor({timeout:6000});
+    assert.equal(await doc.evaluate(()=>localStorage.length+sessionStorage.length),0);
+  }
+  assert.equal(issued,1);
+  assert.equal(reads,3);
+  page.once("dialog",d=>d.accept());
+  await Promise.all([page.waitForEvent("load"),tab.waitForEvent("load",{timeout:6000}),page.click("#disconnect")]);
+  assert.equal(paired,false);
+  await tab.locator("#judgmentURL").waitFor();
+  assert.ok(await tab.locator("#disconnect").isHidden());
+  const once = tab.waitForEvent("popup",{timeout:6000});
+  await tab.click("[data-act=list]");
+  await (await once).click("#once");
+  await tab.locator("#actions [data-act=form]").waitFor();
+  assert.equal(issued,2);
+  assert.equal(reads,4);
+  assert.equal(paired,false);
+  await tab.reload();
+  await tab.locator("#judgmentURL").waitFor();
+  assert.ok(await tab.locator("#disconnect").isHidden());
 });
 
 async function verify(page, expected, expressions) {
