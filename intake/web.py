@@ -28,6 +28,8 @@ OPINION_FILES = {
     "/overlay.js": (STATIC / "overlay.js", "text/javascript; charset=utf-8"),
     "/legal/series": (STATIC / "series.html", "text/html; charset=utf-8"),
     "/series.js": (STATIC / "series.js", "text/javascript; charset=utf-8"),
+    "/legal/connect": (STATIC / "connect.html", "text/html; charset=utf-8"),
+    "/connect.js": (STATIC / "connect.js", "text/javascript; charset=utf-8"),
     "/legal": (STATIC / "legal.html", "text/html; charset=utf-8"),
     "/legal/review": (STATIC / "legal.html", "text/html; charset=utf-8"),
     "/legaleffects.js": (STATIC / "legaleffects.js", "text/javascript; charset=utf-8"),
@@ -43,6 +45,28 @@ OPINION_FILES = {
 }
 LIMIT = 400 * 1024
 PAGES = "https://matanpaul.github.io"
+
+
+def pages_access(env, headers, path, method):
+    """Allow only the public lawyer client. Never authenticate a cross-site cookie or staff key."""
+    public = ("/mode", "/legal/context", "/legal/sections")
+    shared = ("/opinions", "/opinions/overlay", "/opinions/overlay/shared")
+    allowed = ("GET",) if path in public else ("GET", "POST") if path in shared else ("POST",)
+    require(path in public + shared or path == "/opinions/from-link" or
+            re.fullmatch(r"/opinions/[0-9a-f]{32}(?:/(?:withdraw|respond|relations))?", path),
+            "Use the service origin.", 403)
+    require(not env.get("HTTP_AUTHORIZATION") and not env.get("HTTP_COOKIE"), "Use private access.", 403)
+    headers.extend([("Access-Control-Allow-Origin", PAGES), ("Vary", "Origin")])
+    if method == "OPTIONS":
+        requested = env.get("HTTP_ACCESS_CONTROL_REQUEST_HEADERS", "").lower().split(",")
+        require(env.get("HTTP_ACCESS_CONTROL_REQUEST_METHOD") in allowed and
+                all(h.strip() in ("content-type", "x-legal-access") for h in requested),
+                "Unsupported request.", 403)
+        headers.extend([("Access-Control-Allow-Headers", "Content-Type, X-Legal-Access"),
+                        ("Access-Control-Allow-Methods", ", ".join(allowed)),
+                        ("Access-Control-Max-Age", "600")])
+    else:
+        require(method in allowed, "Unsupported method.", 405)
 
 
 def body(env):
@@ -87,6 +111,12 @@ class Application:
         service = self.service
         path, method = env["PATH_INFO"], env["REQUEST_METHOD"]
         visitors = self.visitors
+        origin = env.get("HTTP_ORIGIN", "")
+        pages = bool(visitors and visitors.railway and self.legal and origin == PAGES and path != "/reply-count")
+        if pages:
+            pages_access(env, headers, path, method)
+            if method == "OPTIONS":
+                return 200, {}
         if path == "/mode" and method == "GET":
             mode = {"standalone": True} if service.standalone else {}
             if self.legal:
@@ -105,13 +135,12 @@ class Application:
             if visitors:
                 return 200, dict(mode, preview=False, public=True, session=bool(visitors.account(env)))
             return 200, dict(mode, preview=service.backend.demo)
-        origin = env.get("HTTP_ORIGIN", "")
         if visitors and visitors.railway and path == "/reply-count" and method == "GET":
             require(origin == PAGES and not env.get("HTTP_AUTHORIZATION"), "Use the project site.", 403)
             headers.extend([("Access-Control-Allow-Origin", PAGES),
                             ("Access-Control-Allow-Credentials", "true"), ("Vary", "Origin")])
             return 200, {"count": visitors.badge_count(env)}
-        require(not origin or origin == env["wsgi.url_scheme"] + "://" + env.get("HTTP_HOST", ""),
+        require(pages or not origin or origin == env["wsgi.url_scheme"] + "://" + env.get("HTTP_HOST", ""),
                 "Use the service origin.", 403)
         if self.legal and path == "/legal/discovery" and method == "GET":
             from . import discovery
@@ -141,10 +170,14 @@ class Application:
         finding = re.fullmatch(r"/findings/([0-9a-f]{64})", path)
         read = re.fullmatch(r"/submissions/([0-9a-f]{32})/read", path)
         if visitors and not auth:
-            if method != "GET":
+            if not pages and method != "GET":
                 require(origin and env["wsgi.url_scheme"] == "https"
                         and env.get("HTTP_SEC_FETCH_SITE", "same-origin") == "same-origin",
                         "Use the service origin.", 403)
+            if self.legal and visitors.railway and path == "/legal/access" and method == "POST":
+                require(not body(env), "Send an empty object.")
+                visitors.legal_grant(env, headers)
+                return 200, {}
             if path == "/session" and method in {"POST", "DELETE"}:
                 require(not body(env), "Send an empty object.")
                 visitors.session(env, headers, end=method == "DELETE")
@@ -152,7 +185,11 @@ class Application:
             if (path == "/tasks" or finding or catalog) and method == "GET":
                 visitors.limit(env, "browse")
             else:
-                account = visitors.account(env)
+                grant = env.get("HTTP_X_LEGAL_ACCESS", "")
+                if pages:
+                    account = visitors.legal_account(grant) if grant else None
+                else:
+                    account = visitors.account(env)
                 if (not account and method=="GET" and self.legal and hasattr(service,"hosted_series")
                         and path in ("/opinions/overlay","/opinions/overlay/shared")):
                     account = (-1,"")

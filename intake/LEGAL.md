@@ -4,9 +4,17 @@
 
 [Automatic interpretations and correction replay](../case_law/AUTOMATIC.md) covers the AI review, verified examples and the ten-case local test.
 
+## Open the project workspace
+
+[GitHub Pages](https://matanpaul.github.io/lean-israel-law/legal/) serves the contributor interface. Railway stores drafts, runs inference and Lean, and handles review. The [original Railway workspace](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion) remains available. Use the same browser profile for both.
+
+Search is public. To see **My opinions**, generate examples or edit the court pilot, approve the Railway connection window. It checks for the existing browser account first. If you expected drafts but it offers a new workspace, cancel and return to the original browser profile. Reloading the page or opening a new tab requires reconnecting. If a browser blocks pop-ups, use the original workspace link in the footer.
+
+The connection window verifies the opener origin and sends a temporary legal grant over a dedicated message channel after consent. The original Strict cookie never leaves Railway. The grant lives in the page's memory, lasts at most an hour and requires a valid underlying session. Forgetting the browser invalidates it. No drafts are copied between accounts. The trusted origin is `https://matanpaul.github.io`, which is shared by the account's Pages projects. Keep scripts on that origin trusted. Staff access remains on Railway.
+
 ## Start from a public judgment link
 
-On the [Hebrew review page](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion&lang=he), paste a direct public Bagats judgment URL under **התחילו מקישור לפסק דין** and choose **ניתוח פסק הדין**. No opinion or starting section is needed. [Maccabi](https://bagats.org.il/judgments/העליון/בגץ-2344-98.html) is a worked example. Verify the court, date and selected paragraphs against the full decision, then check each proposed relationship and the examples. Only **אישור ושליחה לבדיקה** sends the version to reviewers.
+On the [Hebrew review page](https://matanpaul.github.io/lean-israel-law/legal/?lang=he), paste a direct public Bagats judgment URL under **התחילו מקישור לפסק דין** and choose **ניתוח פסק הדין**. No opinion or starting section is needed. [Maccabi](https://bagats.org.il/judgments/העליון/בגץ-2344-98.html) is a worked example. Verify the court, date and selected paragraphs against the full decision, then check each proposed relationship and the examples. Only **אישור ושליחה לבדיקה** sends the version to reviewers.
 
 The [importer](judgment_url.py) accepts HTTPS judgment pages on bagats.org.il. It uses the full judgment block, excludes publisher commentary and resolves explicit law names against encoded provisions. It ranks citation sentences and passages near the disposition. The model selects supporting evidence for an obligation and any linked deadline. A shared word alone cannot anchor an order. This focused selection can miss other holdings, separate opinions, exceptions and later treatment. Review the original before relying on the proposal. For unsupported sites, PDFs or inconclusive matches, choose a provision and paste the relevant text manually.
 
@@ -14,7 +22,7 @@ Downloads are bounded, use a fixed host and do not follow redirects or forward b
 
 ## Opinion on any encoded section
 
-[Choose a section](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion) or use a direct link such as [Contracts §12](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion&section=R2974734L50). Paste one proposed interpretation in Hebrew, without private facts. No ruling or citation is required. The server stores the text in the browser account, compares it with the pinned statute and checks examples in Lean. Correct and rerun as needed. **Confirm and send for review** admits the current version to the staff inbox. Revision clears confirmation. Withdrawal deletes the active opinion. Personal interpretations never create court records or change the statute.
+[Choose a section](https://matanpaul.github.io/lean-israel-law/legal/) or use a direct link such as [Contracts §12](https://matanpaul.github.io/lean-israel-law/legal/?section=R2974734L50). Paste one proposed interpretation in Hebrew, without private facts. No ruling or citation is required. The server stores the text in the browser account, compares it with the pinned statute and checks examples in Lean. Correct and rerun as needed. **Confirm and send for review** admits the current version to the staff inbox. Revision clears confirmation. Withdrawal deletes the active opinion. Personal interpretations never create court records or change the statute.
 
 Search groups matches by title. Open the legislation, then choose a provision. The opinion form has an optional **Cite a judgment** action. It keeps the selected provision and text and adds citation fields. With or without a citation, **Generate examples to review** saves a draft visible only in the author’s account. **Correct and check again** keeps the citation and regenerates the examples privately. Only the author’s explicit confirmation sends the current version to the review team. The guided Land Law review is available under that provision only.
 
@@ -157,8 +165,8 @@ Run `python -m unittest discover -s tools -p test_legal_opinions.py` and `python
 
 ## Hosted review pilot
 
-Open [Zarik](https://volunteer-production-9d45eae4.up.railway.app/legal/overlay?case=3180%2F05) to test a correction. The hosted form accepts a Hebrew correction or an explicit operation and condition. The ten readings come from the versioned pilot. Lean checks the modeled examples. A lawyer must confirm the examples, preview the proposal against the shared version, add a pinpoint and opt in to sharing. The statutory draft stays separate.
+Open [Zarik](https://matanpaul.github.io/lean-israel-law/legal/overlay.html?case=3180%2F05) to test a correction. The hosted form accepts a Hebrew correction or an explicit operation and condition. The ten readings come from the versioned pilot. Lean checks the modeled examples. A lawyer must confirm the examples, preview the proposal against the shared version, add a pinpoint and opt in to sharing. The statutory draft stays separate.
 
 For the first reviewer on a host without shell access, create a new high-entropy key locally and place its lowercase SHA-256 digest in `INTAKE_FIRST_LEGAL_REVIEWER_SHA256` for one deployment. Keep the key private and separate from contributor credentials. The app creates a fresh staff account only when none has ever been issued. Clear the variable after provisioning. Existing reviewer rows, including revoked ones, prevent reactivation on restart. Additional reviewers use the CLI above.
 
-Use **Shared overlay → Reviewer access** on the ruling to review proposals, and [the opinion inbox](https://volunteer-production-9d45eae4.up.railway.app/legal/review) for other submissions.
+Use **Shared overlay → Reviewer access** on [Railway](https://volunteer-production-9d45eae4.up.railway.app/legal/overlay) to review proposals, and [the opinion inbox](https://volunteer-production-9d45eae4.up.railway.app/legal/review) for other submissions.

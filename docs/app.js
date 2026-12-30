@@ -23,6 +23,11 @@
       if (!el.dataset.original) el.dataset.original = el.placeholder;
       el.placeholder = lang === "en" ? el.dataset.placeholder : el.dataset.original;
     });
+    document.querySelectorAll("a[data-legal]").forEach(link => {
+      const address = new URL(link.href);
+      address.searchParams.set("lang", lang);
+      link.href = address.href;
+    });
     document.dispatchEvent(new Event("langchange"));
   }
 
