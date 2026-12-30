@@ -61,10 +61,12 @@ document.addEventListener('input',e=>{
 function importForm(){
  return `<form id="judgmentURL" class="picker sheet pad stack"><div class="stack tight">
  <h2>${t('Start with a judgment link','התחילו מקישור לפסק דין')}</h2>
- <p>${t('Paste a public Bagats link. We’ll find passages, match encoded provisions and check the proposed obligations privately.','הדביקו קישור פומבי מאתר בג״ץ AI. נאתר קטעים מפסק הדין, נציע סעיפים מתאימים ונבדוק את החובות שעולות מהפסיקה.')}</p></div>
- <div class="row"><label>${t('Judgment URL','קישור לפסק הדין')}<input type="url" name="url" required dir="ltr" maxlength="800" placeholder="https://bagats.org.il/judgments/…" value="${esc(judgmentURL)}" autocomplete="off"></label>
+ <p>${t('We’ll find relevant passages and suggest which provisions and duties to review.','נאתר קטעים רלוונטיים ונציע אילו סעיפים וחובות כדאי לבדוק.')}</p>
+ <p id="judgmentSource">${t('Only direct public judgment links from <b>bagats.org.il</b> are supported for now. For other sources, choose a provision below and paste the passage.','כרגע אפשר להדביק קישורים ישירים לפסקי דין פומביים מאתר <b dir="ltr">bagats.org.il</b> בלבד. למקור אחר, בחרו סעיף למטה והדביקו את הקטע הרלוונטי.')}</p></div>
+ <div class="row"><label>${t('Judgment URL','קישור לפסק הדין')}<input type="url" name="url" required dir="ltr" aria-describedby="judgmentSource" maxlength="800" placeholder="https://bagats.org.il/judgments/…" value="${esc(judgmentURL)}" autocomplete="off"></label>
  <button type="submit" class="primary">${t('Analyze judgment','ניתוח פסק הדין')} ${icon('arrow')}</button></div>
- <small class="privacy">${icon('lock')}${t('Only you see the draft until you confirm. For other sites, choose a provision and paste the text.','הטיוטה נשארת פרטית עד לאישור שלכם. למקור אחר, בחרו סעיף והדביקו את הטקסט.')}</small>
+ <div class="spread"><small class="privacy">${icon('lock')}${t('Only you see the draft until you confirm.','הטיוטה נשארת פרטית עד לאישור שלכם.')}</small>
+ <small>${link('https://github.com/matanpaul/lean-israel-law/issues/new?title=Judgment%20source%20request',t('Suggest another source on GitHub (public)','הציעו מקור נוסף ב־GitHub (פומבי)'))}</small></div>
  <span role="status" hidden>${t('Reading the judgment and locating references…','קוראים את פסק הדין ומאתרים הפניות…')}</span></form>`;
 }
 
