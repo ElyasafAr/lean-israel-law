@@ -1,0 +1,79 @@
+{
+  "source": "R2991092L640:8eb6d7ab5d75a36c00d9b213b35b7453f073fc80743b47a845a92a806fb1db9b",
+  "quote": "היה השינוי במספר המניות בהון המונפק נמוך מ-1% מההון המונפק של התאגיד, ייעשה הדיווח בדרך של דוח מרכז",
+  "effect": "A change in the number of issued shares below 1% of issued capital is reported by central report.",
+  "limits": "Covers only the change in the number of shares in issued capital under §31(א1). Treasury shares (§31(ב)) and bonds or options (§31(ב1)) are not modeled; §31(ב1) only cross-refers to (א1). The 1% test compares the single change with issued shares, and 'exactly 1%' does not qualify. Read 'ייעשה' as mandatory. The cumulative trigger in (א1)(1), the record-date trigger in (א1)(2) and the capital trigger in (א1)(3) are not modeled. The text says that in those cases the report is filed on the regulation 30 dates. This draft reads that as changing filing timing only, not the central-report form. The 1-to-5 filing window is not modeled. §31(ג) (institutional group changes) is not modeled beyond the cross-reference. A failed test leaves other grounds open.",
+  "facts": {
+    "issuedShareChange": "Bool",
+    "changedShares": "Nat",
+    "issuedShares": "Nat"
+  },
+  "when": "issuedShareChange and changedShares * 100 < issuedShares",
+  "requires": "issuedShares > 0",
+  "examples": [
+    {
+      "input": {
+        "issuedShareChange": true,
+        "changedShares": 5,
+        "issuedShares": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedShareChange": true,
+        "changedShares": 10,
+        "issuedShares": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedShareChange": true,
+        "changedShares": 11,
+        "issuedShares": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedShareChange": true,
+        "changedShares": 9,
+        "issuedShares": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedShareChange": false,
+        "changedShares": 5,
+        "issuedShares": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedShareChange": true,
+        "changedShares": 1,
+        "issuedShares": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuedShareChange": true,
+        "changedShares": 50,
+        "issuedShares": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuedShareChange": true,
+        "changedShares": 100,
+        "issuedShares": 5000
+      },
+      "supports": false
+    }
+  ]
+}
