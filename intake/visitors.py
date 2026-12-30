@@ -27,6 +27,7 @@ class Visitors:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS visitor_salt(id INTEGER PRIMARY KEY, salt BLOB);
                 CREATE TABLE IF NOT EXISTS badge_sessions(session TEXT PRIMARY KEY, badge TEXT UNIQUE NOT NULL);
+                CREATE TABLE IF NOT EXISTS legal_grants(digest TEXT PRIMARY KEY, session TEXT NOT NULL, expires INTEGER NOT NULL);
                 CREATE TABLE IF NOT EXISTS requests(kind TEXT, network BLOB, at INTEGER, until INTEGER);
                 CREATE INDEX IF NOT EXISTS recent ON requests(kind, at);
                 CREATE INDEX IF NOT EXISTS cleanup ON requests(until);
@@ -69,6 +70,29 @@ class Visitors:
         with self.service.transaction() as db:
             return db.execute("SELECT owner, '' FROM sessions WHERE digest=? AND expires>?",
                               (digest, int(self.service.now()))).fetchone()
+
+    def legal_grant(self, env, headers):
+        """A temporary credential for one Pages document, bound to the existing guest."""
+        self.limit(env, "browse")
+        now = int(self.service.now())
+        session = self._cookie(env, COOKIE)
+        token = secrets.token_urlsafe(32)
+        with self.service.transaction() as db:
+            require(db.execute("SELECT 1 FROM sessions WHERE digest=? AND expires>?",
+                               (session, now)).fetchone(), "Open a workspace first.", 401)
+            db.execute("DELETE FROM legal_grants WHERE expires<=?", (now,))
+            db.execute("INSERT INTO legal_grants VALUES (?,?,?)", (token_hash(token), session, now + 3600))
+        headers.append(("X-Legal-Access", token))
+
+    def legal_account(self, token):
+        require(re.fullmatch(r"[A-Za-z0-9_-]{43}", token), "Reconnect your workspace.", 401)
+        now = int(self.service.now())
+        with self.service.transaction() as db:
+            account = db.execute("SELECT s.owner, '' FROM sessions s JOIN legal_grants g ON g.session=s.digest "
+                                 "WHERE g.digest=? AND g.expires>? AND s.expires>?",
+                                 (token_hash(token), now, now)).fetchone()
+        require(account, "Reconnect your workspace.", 401)
+        return account
 
     def enable_badge(self, env, headers):
         # Only an authenticated first-party visit can provision the Pages count.
