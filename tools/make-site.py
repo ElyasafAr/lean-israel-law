@@ -150,32 +150,6 @@ def render(text, counts, special):
     return re.sub(r"\{\{([^{}]+)\}\}", fill, text)
 
 
-def lawyer_site(out):
-    """Build the public Pages client from the same templates used on Railway."""
-    source = ROOT / "intake/static"
-    dest = out / "legal"
-    for name, output in (("legal", "index"), ("overlay", "overlay")):
-        html = (source / f"{name}.html").read_text(encoding="utf-8")
-        html = html.replace('<title>', """<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://volunteer-production-9d45eae4.up.railway.app; base-uri 'none'; object-src 'none'; form-action 'none'">
-<script defer src="/pages.js"></script>
-<title>""")
-        html = html.replace('<div class="brand">', '<a href="../" class="brand">').replace(
-            '<bdi>Lean Israel Law</bdi></div>', '<bdi>Lean Israel Law</bdi></a>')
-        html = html.replace('src="/mark.svg"', 'src="../mark.svg"')
-        html = html.replace('</main>', '<footer><a id="direct" target="_blank" rel="noopener noreferrer"></a></footer>\n</main>')
-        for asset in re.findall(r'(?:src|href)="/([a-z]+\.(?:js|css))"', html):
-            if asset != "pages.js":
-                content = (source / asset).read_text(encoding="utf-8")
-                content = content.replace("url(/", "url(../fonts/")
-                for quote in ('"', "'"):
-                    content = content.replace(quote + "/legal?", quote + "./?")
-                    content = content.replace(quote + "/legal/overlay?", quote + "overlay.html?")
-                (dest / asset).write_text(content, encoding="utf-8")
-            version = hashlib.sha256((dest / asset).read_bytes()).hexdigest()[:10]
-            html = html.replace(f'"/{asset}"', f'"{asset}?v={version}"')
-        (dest / f"{output}.html").write_text(html, encoding="utf-8")
-
-
 def write_site(out, counts, special, verified, laws):
     rules, proofs = rule_data()
     data = findings(counts, verified)
@@ -184,7 +158,6 @@ def write_site(out, counts, special, verified, laws):
     browse = out / "browse.js"
     browse.write_text(f"window.FINDING_CATEGORIES = {catalog};\n" + browse.read_text(encoding="utf-8"),
                       encoding="utf-8")
-    lawyer_site(out)
     (out / ".nojekyll").touch()
     (out / "data").mkdir()
     (out / "data/CalculatorChecks.lean").write_text(proofs, encoding="utf-8")

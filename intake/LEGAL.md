@@ -6,13 +6,11 @@
 
 ## Open the project workspace
 
-[GitHub Pages](https://matanpaul.github.io/lean-israel-law/legal/) serves the contributor interface. Railway stores drafts, runs inference and Lean, and handles review. The [original Railway workspace](https://volunteer-production-9d45eae4.up.railway.app/legal?track=opinion) remains available. Use the same browser profile for both.
+The [lawyer workspace](https://volunteer-production-9d45eae4.up.railway.app/legal) runs on the project's dedicated Railway host. Existing GitHub Pages bookmarks open it directly, carrying over public selections such as language, section and ruling. Type opinions and open drafts only on the Railway host.
 
-Search is public. To see **My opinions**, generate examples or edit the court pilot, approve the Railway connection window. It checks for the existing browser account first. If you expected drafts but it offers a new workspace, cancel and return to the original browser profile. Choose browser access to reconnect automatically on refresh and in new tabs for up to one hour from approval. Anyone using that browser profile during this time can open the drafts. Choose **This tab only** to stop access on refresh. If the browser blocks the connection cookie, approval still works for the current page. If pop-ups are blocked, use the original workspace link in the footer.
+Use your original browser profile to see **My opinions** after a refresh or in another tab. The workspace uses the existing Secure, HttpOnly, SameSite=Strict guest cookie. Anyone with access to that profile can open the workspace during the guest session (up to 90 days). Use a separate profile on shared computers.
 
-**Disconnect all tabs** revokes the project's legal grants for the current Railway session. Save changes before disconnecting. The original workspace and its drafts remain accessible on Railway. On a shared computer, use a separate browser profile as the original Railway session outlives the Pages connection.
-
-The connection window verifies the opener origin and sends a temporary legal grant over a dedicated message channel after consent. The original Strict cookie never leaves Railway. Each document keeps its grant in memory. With browser consent, the client also exchanges a one-use code within 60 seconds for a separate Secure, HttpOnly, Partitioned cookie. Only the Pages origin can use it at `POST /legal/connection`. The server checks the original session and the fixed approval deadline before issuing each new grant. Normal draft requests omit cookies. Forgetting the browser on Railway invalidates all grants. No drafts are copied between accounts. The trusted origin is `https://matanpaul.github.io`, which is shared by the account's Pages projects. Keep scripts on that origin trusted. Staff access remains on Railway.
+GitHub Pages projects share an origin. Pages no longer receives a draft credential or serves the editor. Railway rejects cross-origin legal requests, retires previous Pages grants on upgrade and keeps guest sessions and drafts intact. The separate volunteer reply counter has no access to legal drafts.
 
 ## Start from a public judgment link
 

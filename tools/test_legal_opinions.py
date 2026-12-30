@@ -55,140 +55,57 @@ class TestOpinions(unittest.TestCase):
         self.call("/session", {})
         return self.headers["Set-Cookie"].split(";")[0]
 
-    def test_pages_reuses_only_the_connected_legal_workspace(self):
+    def test_legal_access_is_first_party_only(self):
         from intake.web import PAGES
         self.app.visitors.railway = True
         original = self.call("/opinions", self.form, self.person, status=201)
-        path = "/opinions/" + original["id"]
-        self.call("/legal/access", {}, status=401)
-        self.call("/legal/access", {}, self.person, origin=PAGES, status=403)
-        self.call("/legal/access", {}, self.person, status=403, extra={"HTTP_SEC_FETCH_SITE": "cross-site"})
-        self.assertEqual(self.call("/legal/access", {}, self.person), {})
-        grant = self.headers["X-Legal-Access"]
-        self.assertNotIn("Set-Cookie", self.headers)
-        self.assertNotIn("Access-Control-Allow-Origin", self.headers)
-        headers = {"HTTP_X_LEGAL_ACCESS": grant}
-        self.call("/opinions", origin=PAGES, status=401)
-        self.call("/opinions", origin=PAGES, cookie=self.person, status=403)
+        legacy = {"HTTP_X_LEGAL_ACCESS": "a"*43}
+        connection = "__Host-legal-connection=" + "b"*43
+        preflight = dict(HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+                         HTTP_ACCESS_CONTROL_REQUEST_HEADERS="content-type,x-legal-access")
+        for origin in (PAGES, "https://other.github.io", "null"):
+            for path in ("/mode", "/legal/context", "/legal/sections", "/legal/access", "/legal/connection",
+                         "/opinions", "/opinions/from-link", "/opinions/overlay", "/opinions/overlay/shared",
+                         "/opinions/inbox", "/opinions/"+original["id"]+"/withdraw"):
+                for method, extra in (("GET", legacy), ("POST", legacy), ("OPTIONS", preflight)):
+                    self.call(path, {}, self.person+"; "+connection, origin=origin, method=method,
+                              extra=extra, status=403)
+                    for header in ("Access-Control-Allow-Origin", "Access-Control-Allow-Credentials",
+                                   "X-Legal-Access", "X-Legal-Pair", "Set-Cookie"):
+                        self.assertNotIn(header, self.headers)
+        self.call("/opinions", cookie=self.person, origin="", extra=legacy, status=403)
+        self.call("/opinions", cookie=self.person, origin="", extra={"HTTP_SEC_FETCH_SITE":"cross-site"}, status=403)
+        self.call("/opinions", cookie=connection, status=401)
         self.call("/opinions", origin=PAGES, key=self.staff, status=403)
-        self.call("/opinions", extra=headers, status=401)
-        self.call("/opinions", origin="https://other.org", extra=headers, status=403)
-        for endpoint in ("/opinions/inbox", "/opinions/overlay/panel", "/submissions", "/tasks",
-                         "/claim", "/session", path + "/triage", path + "/propose", path + "/verify"):
-            self.call(endpoint, origin=PAGES, extra=headers, status=403)
-            self.assertNotIn("Access-Control-Allow-Origin", self.headers)
-        received = self.call("/opinions", origin=PAGES, extra=headers)
-        self.assertEqual(received["items"][0]["id"], original["id"])
-        self.assertNotIn(grant, json.dumps(received))
-        self.assertEqual(self.headers["Access-Control-Allow-Origin"], PAGES)
-        self.assertNotIn("Access-Control-Allow-Credentials", self.headers)
-        self.call("/legal/access", {}, self.peer)
-        other = {"HTTP_X_LEGAL_ACCESS": self.headers["X-Legal-Access"]}
-        self.assertEqual(self.call("/opinions", origin=PAGES, extra=other)["items"], [])
-        self.call(path+"/withdraw", {"version": 1}, extra=other, origin=PAGES, status=404)
-        self.call(path, dict(self.form, version=1, opinion="תיקון"), extra=headers, origin=PAGES)
-        self.assertEqual(self.call("/opinions", cookie=self.person)["items"][0]["opinion"], "תיקון")
-        with patch.object(self.service, "now", return_value=self.service.now()+3601):
-            self.call("/opinions", origin=PAGES, extra=headers, status=401)
-            self.assertEqual(self.call("/opinions", cookie=self.person)["items"][0]["id"], original["id"])
-        self.call("/session", {}, self.person, method="DELETE")
-        self.call("/opinions", origin=PAGES, extra=headers, status=401)
-
-    def test_pages_connection_reuses_only_explicit_browser_consent(self):
-        from intake.web import PAGES
-        self.app.visitors.railway = True
-        endpoint = "/legal/connection"
-        original = self.call("/opinions", self.form, self.person, status=201)
-        fields = dict(HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
-                      HTTP_ACCESS_CONTROL_REQUEST_HEADERS="content-type,x-legal-access")
-        self.call(endpoint, origin=PAGES, method="OPTIONS", extra=fields)
-        self.assertEqual(self.headers["Access-Control-Allow-Credentials"], "true")
-        self.assertEqual(self.headers["Access-Control-Allow-Origin"], PAGES)
-        self.call(endpoint, origin=PAGES, method="OPTIONS", extra=dict(fields,
-                  HTTP_ACCESS_CONTROL_REQUEST_HEADERS="authorization"), status=403)
-        self.call(endpoint, origin=PAGES, status=405)
-        self.call(endpoint, {}, self.person, origin=PAGES)
-        self.assertNotIn("X-Legal-Access", self.headers)
-        self.call("/legal/access", {}, self.person)
-        self.assertNotIn("X-Legal-Pair", self.headers)
-        self.call(endpoint, {"pair": self.headers["X-Legal-Access"]}, origin=PAGES, status=401)
-        self.call("/legal/access", {"remember": True}, self.person, origin=PAGES, status=403)
-        self.call("/legal/access", {"remember": True}, self.person)
-        grant = self.headers["X-Legal-Access"]
-        pair = self.headers["X-Legal-Pair"]
-        self.call(endpoint, {}, "__Host-legal-connection="+pair, origin=PAGES)
-        self.assertNotIn("X-Legal-Access", self.headers)
-        self.call(endpoint, {"pair": pair}, origin=PAGES)
-        cookie = self.headers["Set-Cookie"]
-        for attribute in ("Secure", "HttpOnly", "Partitioned", "SameSite=None", "Path=/"):
-            self.assertIn(attribute, cookie)
-        cookie = cookie.split(";")[0]
-        self.assertNotIn(pair, cookie)
-        self.call(endpoint, {"pair": pair}, origin=PAGES, status=401)
-        self.call(endpoint, {}, cookie, origin="https://other.org", status=403)
+        self.call("/legal/connect", status=410)
+        self.call("/connect.js", status=410)
+        self.call("/legal/connection", {}, connection, status=410)
+        self.call("/legal/access", {"remember": True}, self.person, status=410)
+        self.assertEqual(self.call("/opinions", cookie=self.peer)["items"], [])
+        saved = self.call("/opinions", cookie=self.person, origin="")["items"]
+        self.assertEqual(saved[0]["id"], original["id"])
+        self.assertEqual(self.headers["Cross-Origin-Resource-Policy"], "same-origin")
+        self.assertEqual(self.headers["Cross-Origin-Opener-Policy"], "same-origin")
+        self.assertIn("frame-ancestors 'none'", self.headers["Content-Security-Policy"])
         self.assertNotIn("Access-Control-Allow-Origin", self.headers)
-        self.call(endpoint, {}, cookie, key=self.staff, origin=PAGES, status=403)
-        self.call(endpoint, {}, cookie, status=403)
-        self.call("/opinions", cookie=cookie, status=401)
-        self.call("/opinions", cookie=cookie, origin=PAGES, status=403)
-        self.assertEqual(self.call(endpoint, {}, cookie, origin=PAGES), {})
-        second = self.headers["X-Legal-Access"]
-        self.assertNotEqual(grant, second)
-        self.assertNotIn("Set-Cookie", self.headers)
-        credentials = {"HTTP_X_LEGAL_ACCESS": second}
-        self.assertEqual(self.call("/opinions", origin=PAGES, extra=credentials)["items"][0]["id"], original["id"])
-        self.call(endpoint, {"disconnect": True}, cookie, origin=PAGES, status=401)
-        self.call(endpoint, {"disconnect": True}, cookie, origin=PAGES, extra=credentials)
-        self.assertIn("Max-Age=0", self.headers["Set-Cookie"])
-        self.call(endpoint, {}, cookie, origin=PAGES)
-        self.assertNotIn("X-Legal-Access", self.headers)
-        for token in (grant, second):
-            self.call("/opinions", origin=PAGES, extra={"HTTP_X_LEGAL_ACCESS": token}, status=401)
+
+    def test_upgrade_retires_pages_permissions_and_preserves_guest_drafts(self):
+        from intake.visitors import Visitors
+        from intake.service import token_hash
+        original = self.call("/opinions", self.form, self.person, status=201)
+        session = token_hash(self.person.split("=")[1])
+        expiry = int(self.service.now()) + 3600
+        with self.service.transaction() as db:
+            db.execute("CREATE TABLE legal_grants(digest TEXT PRIMARY KEY, session TEXT, expires INTEGER)")
+            db.execute("CREATE TABLE legal_connections(digest TEXT PRIMARY KEY, session TEXT, expires INTEGER, pending_until INTEGER)")
+            db.execute("INSERT INTO legal_grants VALUES(?,?,?)", (token_hash("a"*43), session, expiry))
+            db.execute("INSERT INTO legal_connections VALUES(?,?,?,NULL)", (token_hash("b"*43), session, expiry))
+        self.app.visitors = Visitors(self.service, railway=True)
+        with self.service.transaction() as db:
+            self.assertFalse(db.execute("SELECT * FROM legal_grants").fetchall())
+            self.assertFalse(db.execute("SELECT * FROM legal_connections").fetchall())
         self.assertEqual(self.call("/opinions", cookie=self.person)["items"][0]["id"], original["id"])
-
-    def test_pages_connection_absolute_expiry_and_logout(self):
-        from intake.web import PAGES
-        self.app.visitors.railway = True
-        endpoint = "/legal/connection"
-        now = int(self.service.now())
-        with patch.object(self.service, "now", return_value=now):
-            self.call("/legal/access", {"remember": True}, self.person)
-            late = self.headers["X-Legal-Pair"]
-            self.call("/legal/access", {"remember": True}, self.person)
-            self.call(endpoint, {"pair": self.headers["X-Legal-Pair"]}, origin=PAGES)
-            cookie = self.headers["Set-Cookie"].split(";")[0]
-        with patch.object(self.service, "now", return_value=now+3590):
-            self.call(endpoint, {"pair": late}, origin=PAGES, status=401)
-            self.call(endpoint, {}, cookie, origin=PAGES)
-            self.assertEqual(self.headers["X-Legal-Seconds"], "10")
-            grant = {"HTTP_X_LEGAL_ACCESS": self.headers["X-Legal-Access"]}
-        with patch.object(self.service, "now", return_value=now+3600):
-            self.call(endpoint, {}, cookie, origin=PAGES)
-            self.assertNotIn("X-Legal-Access", self.headers)
-            self.call("/opinions", origin=PAGES, extra=grant, status=401)
-        self.call("/session", {}, self.person, method="DELETE")
-        self.call(endpoint, {}, cookie, origin=PAGES)
-        self.assertNotIn("X-Legal-Access", self.headers)
-        self.call("/opinions", origin=PAGES, extra=grant, status=401)
-
-    def test_pages_public_and_preflight(self):
-        from intake.web import PAGES
-        self.app.visitors.railway = True
-        self.assertFalse(self.call("/mode", origin=PAGES)["session"])
-        self.assertEqual(self.headers["Access-Control-Allow-Origin"], PAGES)
-        self.assertEqual(self.call("/legal/context", origin=PAGES)["source"], opinions.SOURCE)
-        self.assertEqual(self.call("/legal/sections?key=R2974734L50", origin=PAGES)["target"], "R2974734L50")
-        fields = dict(HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
-                      HTTP_ACCESS_CONTROL_REQUEST_HEADERS="content-type,x-legal-access")
-        self.call("/opinions/from-link", method="OPTIONS", origin=PAGES, extra=fields)
-        self.assertIn("X-Legal-Access", self.headers["Access-Control-Allow-Headers"])
-        self.call("/session", method="OPTIONS", origin=PAGES, extra=fields, status=403)
-        self.call("/legal/sections", method="OPTIONS", origin=PAGES, extra=fields, status=403)
-        fields["HTTP_ACCESS_CONTROL_REQUEST_HEADERS"] = "authorization"
-        self.call("/opinions", method="OPTIONS", origin=PAGES, extra=fields, status=403)
-        self.app.visitors.railway = False
-        self.call("/legal/sections", origin=PAGES, status=403)
-        self.call("/legal/access", {}, self.person, status=404)
+        self.assertEqual(self.call("/opinions", cookie=self.peer)["items"], [])
 
     def test_private_and_distinct(self):
         self.assertEqual(self.call("/legal/context")["source"], opinions.SOURCE)

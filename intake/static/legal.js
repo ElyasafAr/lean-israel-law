@@ -29,7 +29,7 @@ async function api(path,body){
  const headers={};
  if(token)headers.Authorization='Bearer '+token;
  if(body)headers['Content-Type']='application/json';
- const r=await (window.legalPages?.request||fetch)(path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});
+ const r=await fetch(path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});
  if(!r.ok)throw Object.assign(Error(({409:t('This version has changed. Reload before editing.','הגרסה השתנתה. יש לרענן את הדף לפני עריכה.'),401:t('Check your access or enable cookies.','בדקו את הגישה או אפשרו עוגיות.'),403:t('Reviewer access required.','נדרשת הרשאת בדיקה.'),429:t('Please try again later.','נא לנסות שוב מאוחר יותר.')})[r.status]||t('Request failed. Your text is still here.','הפעולה נכשלה. הטקסט נשמר בדף.')),{status:r.status});
  return r.json();
 }
@@ -208,7 +208,6 @@ function render(){
  $('foot').classList.toggle('picker',editing&&!selected&&!legacy);
  toggleInputs();
  if(view==='list'&&!staff&&items.some(r=>r.state==='checking'))poll=setTimeout(refreshChecks,2200);
- if(window.legalPages)window.legalPages.language(he);
  $('foot').innerHTML=`<span>${mode.preview?t('Saved on this computer only.','נשמר במחשב זה בלבד.'):t('Private project workspace','מרחב פרטי של המיזם')}</span>${staff?'':t('Opinions go to human review before any change.','כל חוות דעת עוברת בדיקה אנושית לפני שינוי.') }`;
  if(track==='judgment'&&mode.gantzAI)url.searchParams.set('input',aiInput?'ai':'manual');else url.searchParams.delete('input');
  url.searchParams.set('lang',he?'he':'en');url.searchParams.set('track',track);if(['link','opinion'].includes(track)&&selected)url.searchParams.set('section',selected.target);else url.searchParams.delete('section');
@@ -273,8 +272,7 @@ async function list(more=false){
  const params=new URLSearchParams();
  if(filterSection)params.set('section',filterSection);
  if(more)params.set('before',cursor);
- if(window.legalPages)await window.legalPages.connect();
- const r=!window.legalPages&&!staff&&mode.public&&!(await api('/mode')).session?{items:[],next:''}:await api(path+'?'+params);
+ const r=!staff&&mode.public&&!(await api('/mode')).session?{items:[],next:''}:await api(path+'?'+params);
  items=more?items.concat(r.items):r.items;cursor=r.next;view='list';
 }
 async function run(fn){

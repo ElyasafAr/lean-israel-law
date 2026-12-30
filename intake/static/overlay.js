@@ -3,7 +3,6 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const url=new URL(location.href),query=url.searchParams,section=query.get('section')||'R2962156L47',cites=query.has('section')?(query.get('cites')||''):'ע"א 2643/97';
 const endpoint='/opinions/overlay?'+new URLSearchParams({section,cites});
-const legalFetch=window.legalPages?.request||fetch;
 const drafts=new Map();
 let he=query.get('lang')!=='en',page,index=0,busy=false,poll;
 const t=(en,iw)=>he?iw:en;
@@ -68,7 +67,6 @@ function render(){
  const lang=he?'he':'en',r=page.items[index],ctx=page.context;
  document.documentElement.dir=he?'rtl':'ltr';
  document.documentElement.lang=lang;
- if(window.legalPages)window.legalPages.language(he);
  document.title=t('Review court proposals','בדיקת הצעות פסיקה')+' · Lean Israel Law';
  query.set('lang',lang);query.set('case',r.case.split(' ').pop());query.set('decision',r.id);
  history.replaceState(null,'',url);
@@ -82,9 +80,6 @@ function render(){
    failed:t('Verification failed. The last checked version is still shown.','האימות נכשל. מוצגת הגרסה האחרונה שנבדקה.')
  };
  $('notice').textContent=status[page.status]||'';
- if(window.legalPages&&!window.legalPages.connected()){
-  $('notice').innerHTML='<button type="button" class="primary" id="connect">'+t('Open my drafts to review or correct','פתיחת הטיוטות שלי לבדיקה ולתיקון')+'</button>';
- }
  const link=/^ע"א (\d+)\/(\d+)$/.exec(r.case),ev=r.plan.evidence;
  const mark=x=>council.active()?'':x.review?.stale?' ↻':x.review?.answer==='agree'?' ✓':x.corrected?' ✎':'';
  const options=page.items.map((x,i)=>`<option value="${i}" ${index===i?'selected':''}>${i+1}. ${esc(x.case)} · ${council.name(i)}${mark(x)}</option>`);
@@ -103,7 +98,7 @@ function render(){
  ${council.active()?council.body():`<div class="note stack tight"><b>${r.corrected?t('Your proposal','ההצעה שלך'):page.hosted?t('Proposed reading','הפרשנות המוצעת'):t('AI proposal','הצעת הבינה המלאכותית')} · ${effect(r.current)}</b>
  <div>${reading(r.current)}</div>
  ${r.corrected?`<details><summary>${t('Original proposal','ההצעה המקורית')}</summary>${reading(r.plan)}</details>`:''}</div>
- ${page.hosted&&(!window.legalPages||window.legalPages.connected())?form(r)+council.offer(r):""}
+ ${page.hosted?form(r)+council.offer(r):""}
  ${examples(r)}
  ${page.items.slice(0,index+1).some(x=>x.corrected)?`<div class="note"><b>${t('Replayed with your corrections','חושב מחדש עם התיקונים שלך')}</b>
  <div class="row">${page.items.slice(0,index+1).map((x,n)=>x.corrected?`<button data-go="${n}">${label(n)} · ${effect(x.current)}</button>`:'').join('')}</div></div>`:''}
@@ -117,10 +112,10 @@ async function request(data){
  busy=true;clearTimeout(poll);$('error').hidden=true;$('content').inert=true;
  try{
   if(data&&page.hosted){
-    const session=await legalFetch('/session',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    const session=await fetch('/session',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
     if(!session.ok)throw Error(session.status);
   }
-  const response=await legalFetch(endpoint,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+  const response=await fetch(endpoint,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
   if(!response.ok)throw Error(response.status);
   page=await response.json();
   await council.load();
@@ -143,9 +138,6 @@ document.addEventListener('click',e=>{
  const button=e.target.closest('button');
  if(!button||busy)return;
  if(button.id==='lang'){he=!he;render()}
- if(button.id==='connect')window.legalPages.connect().then(()=>request()).catch(error=>{
-  $('error').hidden=false;$('error').textContent=error.message;
- });
  if(button.dataset.go!==undefined)go(Number(button.dataset.go));
 });
 document.addEventListener('input',e=>{

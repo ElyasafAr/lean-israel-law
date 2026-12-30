@@ -43,104 +43,36 @@ async function open(t, language, pageName, corrupt = false) {
   return page;
 }
 
-test("Pages legal workspace connects on demand and leaves private data out of URLs", async t => {
-  const pages = "https://matanpaul.github.io";
-  const project = pages + "/lean-israel-law/";
+test("Pages legal bookmarks open only the dedicated workspace with public selections", async t => {
+  const project = "https://matanpaul.github.io/lean-israel-law/";
   const api = "https://volunteer-production-9d45eae4.up.railway.app";
-  const context = await browser.newContext({viewport:{width:390,height:840}});
-  t.after(() => context.close());
-  const page = await context.newPage();
-  page.setDefaultTimeout(8000);
-  const grant = "L".repeat(43);
-  const pair = "p".repeat(43), resumed = "R".repeat(43);
-  let issued = 0, reads = 0, paired = false;
-  await context.route("**/*", async route => {
+  const page = await browser.newPage();
+  t.after(() => page.close());
+  const requests = [];
+  await page.route("**/*", async route => {
     const req = route.request(), url = new URL(req.url());
-    assert.ok([grant,pair,resumed].every(token=>!url.href.includes(token)));
     if (url.href.startsWith(project)) {
       const file = url.pathname.slice(new URL(project).pathname.length);
       return route.fulfill({path:path.join(site, file.endsWith("/") ? file+"index.html" : file)});
     }
-    if (url.origin !== api) return route.abort();
-    if (["/legal/connect","/connect.js","/legal.css"].includes(url.pathname)) {
-      const file = url.pathname === "/legal/connect" ? "connect.html" : url.pathname.slice(1);
-      return route.fulfill({path:path.join(site, "../intake/static",file)});
-    }
-    const headers = {"Access-Control-Allow-Origin":pages};
-    if (url.pathname === "/mode") {
-      return route.fulfill({headers,json:{public:true,sectionAI:true,session:req.headers().origin!==pages}});
-    }
-    if (url.pathname === "/legal/context") return route.fulfill({headers,json:{}});
-    if (url.pathname === "/legal/access") {
-      issued++;
-      const remember = req.postDataJSON().remember;
-      return route.fulfill({headers:{"X-Legal-Access":grant,"X-Legal-Seconds":"3600",
-        ...(remember ? {"X-Legal-Pair":pair} : {})},json:{}});
-    }
-    if (url.pathname === "/legal/connection") {
-      headers["Access-Control-Allow-Credentials"]="true";
-      headers["Access-Control-Expose-Headers"]="X-Legal-Access, X-Legal-Seconds";
-      const data=req.postDataJSON();
-      if (data.pair) {
-        assert.equal(data.pair,pair);
-        paired=true;
-      } else if (data.disconnect) {
-        assert.equal(req.headers()["x-legal-access"],resumed);
-        paired=false;
-      } else if (paired) {
-        headers["X-Legal-Access"]=resumed;
-        headers["X-Legal-Seconds"]="1700";
-      }
-      return route.fulfill({headers,json:{}});
-    }
-    if (url.pathname === "/opinions") {
-      assert.equal(req.headers()["x-legal-access"],reads===1||reads===2 ? resumed : grant);
-      assert.equal(req.headers().authorization,undefined);
-      reads++;
-      return route.fulfill({headers,json:{items:[],next:""}});
-    }
-    return route.abort();
+    requests.push([req.method(), req.resourceType(), url.href, req.headers().referer]);
+    return route.fulfill({contentType:"text/html",body:"<main>Workspace</main>"});
   });
-  await page.goto(project+"legal/");
-  await page.locator("#judgmentURL").waitFor();
-  assert.equal(issued,0);
-  assert.equal(reads,0);
-  const connected = page.waitForEvent("popup");
-  await page.click("[data-act=list]");
-  const popup = await connected;
-  await popup.getByRole("button",{name:"חיבור המרחב הקיים"}).click({timeout:6000});
-  await page.locator("#actions [data-act=form]").waitFor();
-  assert.equal(issued,1);
-  assert.equal(reads,1);
-  assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
-  assert.equal(new URL(page.url()).pathname,"/lean-israel-law/legal/");
-  assert.ok(paired);
-  await page.reload();
-  const tab = await context.newPage();
-  await tab.goto(project+"legal/");
-  for (const doc of [page,tab]) {
-    await doc.locator("#disconnect").waitFor({timeout:6000});
-    await doc.click("[data-act=list]");
-    await doc.locator("#actions [data-act=form]").waitFor({timeout:6000});
-    assert.equal(await doc.evaluate(()=>localStorage.length+sessionStorage.length),0);
+  for (const [bookmark, destination] of [
+    ["?lang=he&section=R2974734L50&track=opinion&token=private#ignored",
+     "/legal?lang=he&section=R2974734L50&track=opinion"],
+    ["overlay.html?case=3180%2F05&lang=en&next=https://example.org",
+     "/legal/overlay?lang=en&case=3180%2F05"],
+    ["index.html?section=invalid&track=private&lang=other", "/legal"]
+  ]) {
+    await page.goto(project+"legal/"+bookmark);
+    await page.waitForURL(api+destination,{timeout:6000});
+    assert.deepEqual(requests.splice(0), [["GET","document",api+destination,undefined]]);
   }
-  assert.equal(issued,1);
-  assert.equal(reads,3);
-  page.once("dialog",d=>d.accept());
-  await Promise.all([page.waitForEvent("load"),tab.waitForEvent("load",{timeout:6000}),page.click("#disconnect")]);
-  assert.equal(paired,false);
-  await tab.locator("#judgmentURL").waitFor();
-  assert.ok(await tab.locator("#disconnect").isHidden());
-  const once = tab.waitForEvent("popup",{timeout:6000});
-  await tab.click("[data-act=list]");
-  await (await once).click("#once");
-  await tab.locator("#actions [data-act=form]").waitFor();
-  assert.equal(issued,2);
-  assert.equal(reads,4);
-  assert.equal(paired,false);
-  await tab.reload();
-  await tab.locator("#judgmentURL").waitFor();
-  assert.ok(await tab.locator("#disconnect").isHidden());
+  assert.deepEqual(fs.readdirSync(path.join(site,"legal")).sort(), ["index.html","open.js","overlay.html"]);
+  for (const file of ["index.html","review.html"]) {
+    assert.ok(read(file).includes('data-legal rel="noreferrer" href="'+api+'/legal"'));
+  }
 });
 
 async function verify(page, expected, expressions) {
