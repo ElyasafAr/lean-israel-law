@@ -87,6 +87,7 @@ async function startImport(f,fd){
  try{
    if(mode.public)await api('/session',{});
    const saved=await api('/opinions/from-link',{reference:fd.get('url').trim(),language:he?'he':'en'});
+   autosave.clear();
    items=[saved];view='list';focused=saved.id;notice='';cursor='';filterSection='';judgmentURL='';
  }catch(err){
    const messages={
@@ -187,6 +188,100 @@ function workspaceHeading(){
  return `<div class="picker"><h1>${track==='link'?t('Which section does the judgment address?','לאיזה סעיף מתייחס פסק הדין?'):t('Which section would you like to interpret?','על איזה סעיף תרצו לחוות דעה?')}</h1>
  <p>${track==='link'?t('Select a provision to attach a judgment and explain its effect.','בחרו סעיף כדי לצרף אליו פסק דין ולהסביר את השפעתו.'):t('Find a law or regulation, choose a provision and test your interpretation with examples.','חפשו חוק או תקנות, בחרו סעיף ובדקו את הפרשנות שלכם בעזרת דוגמאות.')}</p></div>`;
 }
+// Only editable values. Never persist a review credential, AI output, or permission to share.
+const editKeys=['opinion','position','citation','condition','consequence','passage','reference','case','court','date','operation'];
+function editorState(){
+ sync();
+ const writing={};
+ for(const [kind,d] of Object.entries(drafts)){
+  const values=Object.fromEntries(editKeys.filter(k=>typeof d[k]==='string').map(k=>[k,d[k]]));
+  writing[kind]={...values,pins:d.pins||[],manual:!!d.manual,id:d.id,version:d.version};
+ }
+ const changes=[];
+ for(const f of document.querySelectorAll('form[data-relations],form[data-effects]')){
+  const id=f.dataset.relations||f.dataset.effects;
+  const item=items.find(r=>r.id===id);
+  if(!item)continue;
+  if(f.dataset.changed){
+   const rows=[...f.querySelectorAll('[data-target]')].map(row=>({
+    target:row.dataset.target,source:row.dataset.source,draft:row.dataset.draft,
+    effect:row.querySelector('select').value,condition:row.querySelector('[name=condition]').value,
+    result:row.querySelector('[name=result]').value
+   }));
+   changes.push({id,version:item.version,rows});
+  }
+  if(f.elements.why?.value)changes.push({id,version:item.version,why:f.elements.why.value});
+ }
+ return {editor:'legal',label:selected?.title||items.find(r=>r.id===focused)?.title||'',ai:aiInput,view,track,section:selected?.target||'',writing,judgmentURL,focused,filterSection,changes};
+}
+let resumeChanges;
+async function restoreEditor(saved){
+ if(saved.track!==track||saved.section!==(selected?.target||''))throw Error(t('Reopen the original section to resume.','פתחו מחדש את הסעיף המקורי כדי להמשיך.'));
+ for(const kind of Object.keys(drafts)){
+  const d=saved.writing[kind];
+  if(!d)continue;
+  const next=empty();
+  for(const key of editKeys)if(typeof d[key]==='string')next[key]=d[key];
+  next.pins=pinIds.filter(pin=>d.pins?.includes(pin));
+  next.manual=d.manual===true;
+  if(/^[a-f0-9]{32}$/.test(d.id)&&Number.isSafeInteger(d.version)){
+   next.id=d.id;next.version=d.version;
+  }
+  drafts[kind]=next;
+ }
+ judgmentURL=saved.judgmentURL||'';
+ if(saved.view==='list'){
+  filterSection=saved.filterSection||'';
+  await list();
+  const ids=[saved.focused,...saved.changes.map(change=>change.id)].filter(Boolean);
+  while(cursor&&ids.some(id=>!items.some(r=>r.id===id)))await list(true);
+  focused=saved.focused||'';
+  for(const change of saved.changes){
+   for(const row of change.rows||[]){
+    // Fetch the provision again, never rebuild markup from stored HTML.
+    if(!items.find(r=>r.id===change.id)?.scope?.items.some(x=>x.target===row.target)){
+     row.section=await fetchSection(row.target);
+    }
+   }
+  }
+  resumeChanges=saved.changes;
+ }
+}
+function restoreCorrections(changes){
+ for(const change of changes){
+  const item=items.find(r=>r.id===change.id);
+  const form=[...document.forms].find(f=>(change.rows?f.dataset.relations:f.dataset.effects)===change.id&&
+   (change.rows||f.elements.why));
+  if(!form||item?.version!==change.version){
+   problem(t('This review changed. Your earlier edits are shown separately.','הבדיקה השתנתה. השינויים הקודמים מוצגים בנפרד.'));
+   const copy=document.createElement('textarea');
+   copy.readOnly=true;
+   copy.value=change.why||change.rows.map(r=>[r.target,r.effect,r.condition,r.result].join(' ')).join('\n');
+   $('panel').prepend(copy);
+   continue;
+  }
+  if(!change.rows){form.elements.why.value=change.why;continue}
+  form.closest('details').open=true;
+  form.dataset.changed='true';
+  for(const data of change.rows){
+   let row=[...form.querySelectorAll('[data-target]')].find(r=>r.dataset.target===data.target);
+   if(!row&&data.section){
+    const parent=form.querySelector('[data-provisions]');
+    parent.insertAdjacentHTML('beforeend',provisionRow(data.section,{},false,true));
+    row=parent.lastElementChild;
+    row.dataset.added='true';
+   }
+   if(!row)continue;
+   if(row.dataset.source!==data.source||row.dataset.draft!==data.draft){
+    form.querySelector('[type=submit]').disabled=true;
+    problem(t('Provision changed. Copy your edits and recheck the current provision.','הסעיף השתנה. העתיקו את השינויים ובדקו את הנוסח העדכני.'));
+   }
+   for(const k of ['effect','condition','result'])row.querySelector('[name='+k+']').value=data[k];
+   row.querySelector('select').dispatchEvent(new Event('change',{bubbles:true}));
+  }
+ }
+}
+
 function render(){
  clearTimeout(poll);
  document.documentElement.lang=he?'he':'en';document.documentElement.dir=he?'rtl':'ltr';
@@ -220,7 +315,8 @@ function render(){
  }
  // Only public picker state belongs in browser history. Never persist draft text here.
  const state=editing&&!legacy&&!discoveryPage?{picker:true,track,scope,query,number,matches,offset,previousSearch,selected}:null;
- history.replaceState(state,'',url);
+ history.replaceState(autosave.slot?{...state,editSlot:autosave.slot}:state,'',url);
+ if(resumeChanges){restoreCorrections(resumeChanges);resumeChanges=null}
 }
 
 
@@ -266,7 +362,7 @@ function sync(){
  Object.assign(drafts[track],{opinion:fd.get('opinion'),position:fd.get('position')||'',citation:fd.get('citation'),pins:fd.getAll('pins')});
 }
 function dirty(){return [...document.querySelectorAll('[name=why],[name=feedback]')].some(e=>e.value.trim())||Object.values(drafts).some(d=>isExample(d)&&!d.id?d.opinion!==data.chain.example.opinion:d.passage||d.reference||d.opinion||(d.position&&!['translate','infer'].includes(d.position))||d.citation||d.pins.length||d.condition||d.consequence||d.court||d.case||d.date)}
-window.addEventListener('beforeunload',e=>{if(draftLock.leaving)return;sync();if(dirty()){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(draftLock.leaving||autosave.saved)return;sync();if(dirty()){e.preventDefault();e.returnValue='';}});
 async function list(more=false){
  focused='';
  const path=staff?'/opinions/inbox':'/opinions';
@@ -280,7 +376,10 @@ async function run(fn){
  if(busy)return;busy=true;problem('');sync();
  const controls=[...document.querySelectorAll('button,textarea,select,input')];
  controls.forEach(e=>e.disabled=true);
- try{await fn();if(!staff&&mode.draftLock==='locked')return;render();window.scrollTo(0,0);}
+ try{await fn();if(!staff&&mode.draftLock==='locked')return;
+  render();window.scrollTo(0,0);
+  if(resuming){resuming=false;autosave.position()}
+  else if(autosave.editing)autosave.save();}
  catch(e){if(view==='login')token='';problem(e instanceof TypeError?t('Connection interrupted. Check My opinions before retrying.','החיבור נקטע. בדקו את חוות הדעת שלי לפני ניסיון נוסף.'):e.message)}
  finally{busy=false;controls.forEach(e=>e.disabled=false)}
 }
@@ -326,6 +425,7 @@ document.addEventListener('click',e=>{
    if(a==='citation')await loadDiscovery(id===''?'':discoveryPage.filters[Number(id)].case,0);
    if(a==='results')await loadDiscovery(discoveryPage.cited,Number(id));
    if(a==='closeDiscovery')discoveryPage=null;
+   if(a==='change'||a==='byLink')autosave.clear();
    if(a==='byLink'){
      judgmentURL=drafts.link.reference||'';
      selected=null;matches=null;scope=null;previousSearch=null;offset=0;query='';number='';
@@ -391,6 +491,7 @@ document.addEventListener('click',e=>{
    }
    if(a==='withdraw'){
      await api('/opinions/'+id+'/withdraw',{version:r.version});
+     autosave.clear();
      items=items.filter(x=>x.id!==id);if(drafts[r.track].id===id)drafts[r.track]=empty();
      if(r.track!=='statute')await list();
      notice=t('Opinion withdrawn.','חוות הדעת נמשכה.');
@@ -406,6 +507,7 @@ document.addEventListener('submit',e=>{
    if(f.dataset.relations){
      const id=f.dataset.relations,i=items.findIndex(r=>r.id===id);
      items[i]=await api('/opinions/'+id+'/relations',{version:items[i].version,relations:readRelations(f)});
+     autosave.clear();
      focused=id;filterSection='';notice='';view='list';return;
    }
    if(f.dataset.effects){
@@ -414,6 +516,7 @@ document.addEventListener('submit',e=>{
      const answer=e.submitter.value, why=(fd.get('why')||'').trim();
      if(answer==='revise'&&!why)throw Error(t('Please explain the correction.','נא להסביר את התיקון.'));
      items[i]=await api('/opinions/'+id+'/respond',{version:r.version,digest:r.comparison.digest,answer,why});
+     autosave.clear();
      notice=['link','opinion'].includes(r.track)?'':t('Response recorded for the reviewer.','התשובה נרשמה לצוות הבדיקה.');
      return;
    }
@@ -432,6 +535,7 @@ document.addEventListener('submit',e=>{
      if(track==='statute'&&['omission','overreach'].includes(d.position)&&d.operation)Object.assign(body,{operation:d.operation,condition:d.condition});
      if(d.id)body.version=d.version;
      const saved=await api('/opinions'+(d.id?'/'+d.id:''),body);
+     autosave.clear();
      filterSection='';drafts[track]=empty();items=[saved];view='list';cursor='';
      notice=['opinion','link'].includes(track)?'':['translate','infer'].includes(d.position)?t('Saved privately. The check runs automatically.','נשמר באופן פרטי. הבדיקה מתבצעת אוטומטית.'):mode.preview?t('Saved to the local review queue on this computer.','חוות הדעת נשמרה בתור הבדיקה המקומי במחשב זה.'):t('Opinion received privately. The review team can now read it.','חוות הדעת התקבלה באופן פרטי וזמינה לצוות הבדיקה.');
      if(['opinion','link'].includes(track)){focused=saved.id;return}
@@ -443,6 +547,7 @@ document.addEventListener('submit',e=>{
    }
  });
 });
+let resuming=true;
 run(async()=>{
  mode=await api('/mode');
  if(!staff&&!draftLock.start(mode,he))return;
@@ -461,4 +566,5 @@ run(async()=>{
    try{if(track==='link'&&mode.discovery&&url.searchParams.has('discover'))await loadDiscovery(url.searchParams.get('cites')||'',0)}
    catch{problem(t('Section unavailable. Search for a current draft.','הסעיף אינו זמין. נא לחפש טיוטה עדכנית.'))}
  }
+ if(!staff)await autosave.start(mode,'legal',editorState,restoreEditor);
 });
