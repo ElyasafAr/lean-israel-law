@@ -9,7 +9,7 @@ import time
 
 import contribute
 from rule_drafts import compile_rule
-from . import ROOT, gantz_ai, ruling_ai, local_ai, precedents, provisions
+from . import receipts, gantz_ai, ruling_ai, local_ai, precedents, provisions
 from .service import require
 from .validation import lean
 
@@ -200,10 +200,9 @@ def candidate(service, record):
                          f"({str(supported).lower()}, {literal[result]}) := by decide +kernel")
             cases.append(dict(original=supported, finding=finding, result=result))
     source = "\n".join([*lines, "end Proposed", ""])
-    identity = [source, cases, {k: v for k, v in record.items() if k not in ("proposal", "confirmation")},
-                (ROOT / "intake/static/layers.js").read_text(encoding="utf-8")]
-    digest = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
-    return source, dict(digest=digest, cases=cases, effect=info["effect"], operation=effect,
+    inputs = [source, cases, receipts.fields(record)]
+    receipt = receipts.comparison("layers", inputs, record.get("proposal"))
+    return source, dict(digest=receipt, cases=cases, effect=info["effect"], operation=effect,
                         examples=[positive, negative])
 
 

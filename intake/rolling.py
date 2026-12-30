@@ -3,7 +3,7 @@ import hashlib
 import itertools
 import json
 
-from . import ROOT, gantz, opinions, ruling_ai
+from . import receipts, ROOT, gantz, opinions, ruling_ai
 from .service import require
 
 EXAMPLE = dict(court="בית המשפט העליון", case="ע״א 1405/19", date="2020-11-16",
@@ -41,8 +41,11 @@ def example_parent(service, record, linked):
 
 def check(service, record):
     chain = context(service)
-    require(chain and record["target"] == chain["target"] and record["parent"] == chain["parent"],
-            "Reload the earlier decisions.", 409)
+    require(chain and record["target"] == chain["target"], "Reload the earlier decisions.", 409)
+    if record["parent"] != chain["parent"]:
+        previous = gantz.previous_digest(service)
+        require(previous and record["parent"] == digest([previous, PARENT, REMEDY, template()]),
+                "Reload the earlier decisions.", 409)
     require(record["date"] > "2014-02-27", "Select a decision after the earlier cases.")
 
 
@@ -91,6 +94,6 @@ def candidate(service, record, plan):
                   "  rfl", ""])
     code = "\n".join(lines)
     program += code
-    identity = [program, cases, plan, {k: v for k, v in record.items() if k not in ("proposal", "confirmation")},
-                (ROOT / "intake/static/rolling.js").read_text(encoding="utf-8"), EXAMPLE]
-    return program, dict(digest=digest(identity), cases=cases, plan=plan, code=code)
+    inputs = [program, cases, plan, receipts.fields(record), EXAMPLE]
+    receipt = receipts.comparison("rolling", inputs, record.get("proposal"))
+    return program, dict(digest=receipt, cases=cases, plan=plan, code=code)

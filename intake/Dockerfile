@@ -47,6 +47,7 @@ COPY site-src/fonts site-src/fonts/
 COPY lean-toolchain LICENSE NOTICE.md ./
 COPY intake/*.py intake/start.sh intake/
 COPY intake/static intake/static/
+COPY intake/receipt_v1 intake/receipt_v1/
 COPY tools/Discovered.lean tools/
 COPY case_law/decisions.json case_law/gantz-series.json case_law/
 RUN gosu intake lean --version && gosu intake python -c "from intake.findings import catalog; import contribute; from intake.validation import lean; assert catalog() and contribute.inventory() and not lean('example : 2 + 2 = 4 := by decide')"

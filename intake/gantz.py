@@ -5,7 +5,7 @@ import json
 import contribute
 from rule_drafts import compile_rule
 
-from . import ROOT, opinions
+from . import ROOT, opinions, receipts
 from .validation import lean
 
 # Inputs are maintained here, never drawn from submissions. The UI displays
@@ -50,10 +50,17 @@ def verify(service):
     cases = [dict(id=k, priority=p, result=r, alternative="barSupported" if k == "possession" else r)
              for k, _, _, p, r in CASES]
     # A different question, example or proof needs fresh contributor feedback.
-    identity = json.dumps([opinions.QUESTION, opinions.SOURCE, opinions.DRAFT,
-                           opinions.CASE, source, cases,
-                           (ROOT / "intake/static/legaleffects.js").read_text(encoding="utf-8")], sort_keys=True).encode()
-    return dict(digest=hashlib.sha256(identity).hexdigest(), cases=cases, baselineExamples=count)
+    inputs = [opinions.QUESTION, opinions.SOURCE, opinions.DRAFT, opinions.CASE, source, cases]
+    current = receipts.content("legaleffects", inputs)
+    service.gantz_inputs = inputs
+    return dict(digest=current, cases=cases, baselineExamples=count)
+
+
+def previous_digest(service):
+    # Only accept a historical parent while its verified content still matches.
+    inputs = getattr(service, "gantz_inputs", None)
+    if inputs and service.gantz and service.gantz["digest"] == receipts.content("legaleffects", inputs):
+        return receipts.legacy("legaleffects", inputs)
 
 
 if __name__ == "__main__":

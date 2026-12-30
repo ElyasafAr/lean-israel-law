@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from types import SimpleNamespace
 
-from . import ROOT, auto_read, auto_chain, discovery, layers, local_ai, rolling, ruling_ai
+from . import ROOT, auto_read, auto_chain, discovery, layers, local_ai, receipts, rolling, ruling_ai
 from .service import require
 import contribute
 
@@ -28,8 +28,8 @@ def group(db, service, section, cited):
     require(not cited or ctx["target"] != info["effect"],"Unknown prior ground.",409)
     rows = sorted(auto_read.candidates(db,info,cited),
                   key=lambda r:(r["day"] or "9999",r["key"]))
-    engine = rolling.digest([ctx,info,local_ai.REVISION,Path(__file__).read_text(),
-                             Path(ruling_ai.__file__).read_text(),Path(auto_read.__file__).read_text(),
+    sources = receipts.discovery_sources(Path(__file__).read_text(), Path(ruling_ai.__file__).read_text())
+    engine = rolling.digest([ctx,info,local_ai.REVISION,*sources,Path(auto_read.__file__).read_text(),
                              Path(auto_chain.__file__).read_text(),auto_chain.CORE.read_text(),
                              (ROOT/"tools/Gantz.lean").read_text() if cited==auto_read.GANTZ else ""])
     for r in rows:

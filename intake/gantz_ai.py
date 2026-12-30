@@ -1,10 +1,8 @@
 """Local Hebrew inference for Gantz. Only evidence-backed enum values reach the compiler."""
-import hashlib
-import json
 import re
 
-from . import local_ai
-from .local_ai import ROOT, REVISION, WEIGHTS, available
+from . import receipts, local_ai
+from .local_ai import REVISION, WEIGHTS, available
 
 FIELDS = {"possession": "secondTookPossession", "search": "secondChecked", "note": "secondRecordedNote"}
 ANCHORS = {"possession": r"חזק|אחז|תפס|תפש|החזיק",
@@ -142,7 +140,6 @@ theorem priorityUnchanged (d : Deal) (r : Record) :
         add(name, result, facts, deal, registered)
     code += "\n".join(tests) + "\nend ProposedGantz\n"
     program = base + "\n" + code
-    identity = [program, cases, evidence, {k: v for k, v in record.items() if k not in ("proposal", "confirmation")},
-                (ROOT / "intake/static/gantzai.js").read_text(encoding="utf-8")]
-    digest = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
-    return program, dict(digest=digest, cases=cases, evidence=evidence, code=code)
+    inputs = [program, cases, evidence, receipts.fields(record)]
+    receipt = receipts.comparison("gantzai", inputs, record.get("proposal"))
+    return program, dict(digest=receipt, cases=cases, evidence=evidence, code=code)
